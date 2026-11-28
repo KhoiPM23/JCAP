@@ -150,6 +150,76 @@ public class LearnerLearningServiceTests
     }
 
     [Fact]
+    public async Task LibraryVocabularySearch_ExcludesHiddenItems_DeduplicatesAssignments_AndOpensUnassignedDetails()
+    {
+        await using var db = Db();
+        var firstTopic = Topic("First topic");
+        var secondTopic = Topic("Second topic");
+        var hiddenTopic = Topic("Hidden topic", active: false);
+        var unassigned = new Vocabulary { Word = "子猫", Reading = "こねこ", Meaning = "Mèo con" };
+        var hidden = new Vocabulary { Word = "隠れ猫", Meaning = "Mèo trốn", JLPTLevel = "N5", IsActive = false };
+        db.Vocabularies.AddRange(unassigned, hidden);
+        await db.SaveChangesAsync();
+
+        var exact = new Vocabulary { Word = "猫", Reading = "ねこ", Meaning = "Con mèo", JLPTLevel = "N5" };
+        db.TopicVocabularies.AddRange(
+            new() { Topic = firstTopic, Vocabulary = exact },
+            new() { Topic = secondTopic, Vocabulary = exact });
+        Link(db, hiddenTopic, "vocabularies", "隠し猫", 0);
+        Link(db, firstTopic, "vocabularies", "山猫", 0, level: "N4");
+        await db.SaveChangesAsync();
+
+        var service = new LearnerLearningService(db);
+        var query = new LearnerLibraryQuery { Keyword = " 猫 ", JLPTLevel = "N5", PageSize = 1 };
+        var first = await service.SearchAsync("vocabularies", query);
+        Assert.Equal(2, first.Total);
+        Assert.Equal(exact.Id, Assert.Single(first.Items).Id);
+        query.Page = 99;
+        var second = await service.SearchAsync("vocabularies", query);
+        Assert.Equal(2, second.Page);
+        Assert.Equal(unassigned.Id, Assert.Single(second.Items).Id);
+
+        var detail = await service.LibraryDetailAsync("vocabularies", unassigned.Id, query);
+        Assert.Null(detail.Topic);
+        Assert.Equal(exact.Id, detail.PreviousId);
+        Assert.Equal(1, detail.PreviousPage);
+        Assert.Equal(404, (await Assert.ThrowsAsync<LearningRequestException>(
+            () => service.LibraryDetailAsync("vocabularies", hidden.Id, query))).Status);
+        var hiddenByTopicId = await db.Vocabularies.Where(v => v.Word == "隠し猫").Select(v => v.Id).SingleAsync();
+        Assert.Equal(404, (await Assert.ThrowsAsync<LearningRequestException>(
+            () => service.LibraryDetailAsync("vocabularies", hiddenByTopicId, query))).Status);
+    }
+
+    [Fact]
+    public async Task LibraryGrammarSearch_FiltersByLevelAndFormation_AndKeepsDetailInformation()
+    {
+        await using var db = Db();
+        var grammar = new Grammar
+        {
+            Pattern = "〜てもいい", Reading = "てもいい", Meaning = "Được phép",
+            JLPTLevel = "N5", Formation = "Vて + もいい", Explanation = "Dùng khi xin phép."
+        };
+        db.Grammars.AddRange(grammar, new()
+        {
+            Pattern = "〜てもいいですか", Meaning = "Có thể không", JLPTLevel = "N4", Formation = "Vて + もいい"
+        });
+        db.Vocabularies.Add(new() { Word = "てもいい", Meaning = "Vocabulary only", JLPTLevel = "N5" });
+        await db.SaveChangesAsync();
+
+        var service = new LearnerLearningService(db);
+        var query = new LearnerLibraryQuery { Keyword = "Vて +", JLPTLevel = "N5" };
+        var result = await service.SearchAsync("grammars", query);
+        Assert.Equal(grammar.Id, Assert.Single(result.Items).Id);
+        Assert.Equal(2, (await service.SearchAsync("grammars", new() { Keyword = "てもいい" })).Total);
+        var detail = await service.LibraryDetailAsync("grammars", grammar.Id, query);
+        Assert.Equal("Vて + もいい", detail.Item.Formation);
+        Assert.Equal("Dùng khi xin phép.", detail.Explanation);
+        Assert.Null(detail.NextId);
+        await Assert.ThrowsAsync<LearningRequestException>(
+            () => service.SearchAsync("grammars", new() { JLPTLevel = "N6" }));
+    }
+
+    [Fact]
     public async Task CatalogValidation_RejectsUnboundedParameters_AndReadsDoNotModifyData()
     {
         await using var db = Db(); var topic = Topic(); Link(db, topic, "vocabularies", "Word", 0); await db.SaveChangesAsync();

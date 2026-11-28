@@ -2,11 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Icon } from '../../components/jcap/Icon';
 import { EmptyState } from '../../components/jcap/EmptyState';
-import { JpText } from '../../components/jcap/JpText';
 import type { LearnerContentPage, LearnerTopic, LearningContentKind } from '../../types/learnerLearning';
 import { catalogHref, contentKind, positivePage } from './learningNavigation';
 import { LearningFailure, LearningLoading, LearningPage, LevelBadge, Pagination, useLearningResource } from './LearningShared';
-import './learningContents.css';
+import { LearningContentList } from './LearningContentList';
 
 export function LearningTopicContentsView() {
   const { topicId } = useParams();
@@ -118,27 +117,11 @@ export function LearningTopicContentsView() {
             : loading ? <LearningLoading />
               : data && <>
                 <div aria-live="polite" className="sr-only">{data.contents.total} kết quả · trang {data.contents.page}</div>
-                {data.contents.items.length ? <>
-                  <div className="ll-column-headings" aria-hidden="true">
-                    <span>{isVocabulary ? 'Từ và cách đọc' : 'Mẫu và cách đọc'}</span>
-                    <span>Nghĩa tiếng Việt</span>
-                  </div>
-                  <ul className="lc-content-list">
-                    {data.contents.items.map(item => <li key={item.id}>
-                      <Link className="lc-content-row" to={`/learning/topics/${topicId}/${kind}/${item.id}?${params}`}>
-                        <div className="ll-word">
-                          <JpText text={item.text} className="lc-row-japanese" />
-                          {item.reading && <p className="lc-row-reading" lang="ja">{item.reading}</p>}
-                        </div>
-                        <div className="ll-definition">
-                          <p className="lc-row-meaning">{item.meaning}</p>
-                          {item.partOfSpeech && <p className="lc-row-pos">{item.partOfSpeech}</p>}
-                        </div>
-                        <span className="lc-row-arrow"><Icon name="chevron_right" size={20} /></span>
-                      </Link>
-                    </li>)}
-                  </ul>
-                </> : <EmptyState
+                {data.contents.items.length ? <LearningContentList
+                  kind={kind}
+                  items={data.contents.items}
+                  href={id => `/learning/topics/${topicId}/${kind}/${id}?${params}`}
+                /> : <EmptyState
                   icon={keyword ? 'search_off' : 'menu_book'}
                   title={keyword ? 'Không có học liệu phù hợp' : isVocabulary ? 'Chưa có từ vựng trong chủ đề' : 'Chưa có ngữ pháp trong chủ đề'}
                   action={keyword ? <button className="jc-btn jc-btn--ghost" onClick={() => search('')}>Xóa tìm kiếm</button> : <Link className="jc-btn jc-btn--ghost" to={back}>Về kho học liệu</Link>}

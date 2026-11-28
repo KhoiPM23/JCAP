@@ -16,6 +16,10 @@ public class LearnerContentQuery
     [Range(1, 1000000)] public int Page { get; set; } = 1;
     [Range(1, 100)] public int PageSize { get; set; } = 20;
 }
+public class LearnerLibraryQuery : LearnerContentQuery
+{
+    [RegularExpression("N[1-5]")] public string? JLPTLevel { get; set; }
+}
 public record LearnerTopic(int Id, string Name, string JLPTLevel, string? Description, int VocabularyCount, int GrammarCount);
 public record LearnerContentRow(int Id, string Text, string? Reading, string Meaning, string JLPTLevel,
     string? PartOfSpeech, string? Formation, int ExampleCount);
@@ -23,6 +27,6 @@ public record LearnerContentPage(LearnerTopic Topic, LearningPage<LearnerContent
 public record LearnerExample(int Id, string JapaneseText, string? VietnameseTranslation, string? Furigana,
     string? ExternalId, LearnerSource? Source);
 public record LearnerSource(string Name, string Version, string SourceUrl, string License, string LicenseUrl, string Attribution, string? ExternalId);
-public record LearnerContentDetail(LearnerTopic Topic, LearnerContentRow Item, string? Explanation, string? UsageNotes,
+public record LearnerContentDetail(LearnerTopic? Topic, LearnerContentRow Item, string? Explanation, string? UsageNotes,
     List<LearnerExample> Examples, List<LearnerSource> Sources, List<LearnerTopic> Topics,
     int? PreviousId, int? NextId, int PreviousPage, int NextPage);

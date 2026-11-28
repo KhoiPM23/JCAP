@@ -519,6 +519,7 @@ export const AppRouter: React.FC = () => {
           <Route path="topics" element={<LearningTopicsView />} />
           <Route path="topics/:topicId" element={<LearningTopicContentsView />} />
           <Route path="topics/:topicId/:kind/:contentId" element={<LearningContentDetailView />} />
+          <Route path=":kind/:contentId" element={<LearningContentDetailView />} />
         </Route>
         
         {/* UC07: Xem ho so hoc vien */}

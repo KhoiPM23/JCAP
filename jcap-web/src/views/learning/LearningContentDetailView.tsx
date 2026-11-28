@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Icon } from '../../components/jcap/Icon';
 import { JpText } from '../../components/jcap/JpText';
 import type { LearnerContentDetail, LearnerSource } from '../../types/learnerLearning';
-import { catalogHref, contentKind, exampleText, sourceHref } from './learningNavigation';
+import { catalogHref, contentKind, exampleText, LEARNING_LEVELS, libraryHref, sourceHref } from './learningNavigation';
 import { LearningFailure, LearningLoading, LearningPage, LevelBadge, useLearningResource } from './LearningShared';
 import './learningDetail.css';
 
@@ -29,27 +29,32 @@ export function LearningContentDetailView() {
   const kind = contentKind(routeKind ?? null);
   const isVocabulary = kind === 'vocabularies';
   const validKind = routeKind === 'vocabularies' || routeKind === 'grammars';
+  const detailPath = topicId ? `topics/${topicId}/${kind}` : kind;
   const request = new URLSearchParams({ pageSize: '20' });
-  const keyword = (params.get('keyword') || '').slice(0, 200);
+  const keyword = (params.get(topicId ? 'keyword' : 'q') || '').slice(0, 200);
   if (keyword) request.set('keyword', keyword);
+  const level = params.get('level');
+  if (!topicId && level && LEARNING_LEVELS.includes(level)) request.set('jlptLevel', level);
   const { data, loading, error, reload } = useLearningResource<LearnerContentDetail>(
-    `topics/${topicId}/${validKind ? kind : 'invalid'}/${contentId}?${request}`
+    `${validKind ? detailPath : 'invalid'}/${contentId}?${request}`
   );
   const listParams = new URLSearchParams(params);
-  listParams.set('tab', kind);
-  const list = `/learning/topics/${topicId}?${listParams}`;
+  if (topicId) listParams.set('tab', kind);
+  const list = topicId ? `/learning/topics/${topicId}?${listParams}` : libraryHref(kind, params);
   function neighbor(id: number, page: number) {
     const next = new URLSearchParams(listParams);
     next.set('page', String(page));
-    return `/learning/topics/${topicId}/${kind}/${id}?${next}`;
+    return `/learning/${detailPath}/${id}?${next}`;
   }
 
   return <LearningPage>
     <div className="ld-page">
       <nav className="lc-breadcrumb" aria-label="Đường dẫn">
-        <Link to={catalogHref(params)}>Kho học liệu</Link>
-        <Icon name="chevron_right" size={16} />
-        <Link to={list}>{data?.topic.name || 'Chủ đề'}</Link>
+        <Link to={topicId ? catalogHref(params) : list}>Kho học liệu</Link>
+        {topicId && <>
+          <Icon name="chevron_right" size={16} />
+          <Link to={list}>{data?.topic?.name || 'Chủ đề'}</Link>
+        </>}
         <Icon name="chevron_right" size={16} />
         <span aria-current="page">{isVocabulary ? 'Chi tiết từ vựng' : 'Chi tiết ngữ pháp'}</span>
       </nav>

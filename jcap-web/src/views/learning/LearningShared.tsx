@@ -9,10 +9,11 @@ import './learning.css';
 
 const listScrollPositions = new Map<string, number>();
 
-export function useLearningResource<T>(path: string, delay = 0) {
+export function useLearningResource<T>(path: string | null, delay = 0) {
   const [retry, setRetry] = useState(0);
   const [state, setState] = useState<{ path: string; data: T | null; loading: boolean; error: LearnerLearningError | null }>({ path: '', data: null, loading: true, error: null });
   useEffect(() => {
+    if (path === null) return;
     const controller = new AbortController();
     setState({ path, data: null, loading: true, error: null });
     const timer = window.setTimeout(() => {
@@ -21,7 +22,7 @@ export function useLearningResource<T>(path: string, delay = 0) {
     }, delay);
     return () => { window.clearTimeout(timer); controller.abort(); };
   }, [path, delay, retry]);
-  return { ...(state.path === path ? state : { data: null, loading: true, error: null }), reload: () => setRetry(n => n + 1) };
+  return { ...(state.path === path ? state : { data: null, loading: path !== null, error: null }), reload: () => setRetry(n => n + 1) };
 }
 export function LearningPage({ children, rememberScroll = false }: { children: ReactNode; rememberScroll?: boolean }) {
   const { pathname, search } = useLocation();
