@@ -866,6 +866,12 @@
 .fcb .jc-modal__body { display: flex; flex-direction: column; gap: 12px }
 .fcb .fcb-modal-actions { display: flex; flex-direction: column; gap: 8px; width: 100% }
 .fcb .dm:disabled { cursor: not-allowed }
+.fcb .kcard .face.back > * { flex-shrink: 0 }
+.fcb .kc-tools .jc-iconbtn:disabled { opacity: .38 }
+.fcb .rb[aria-disabled="true"]:hover { background: var(--paper-50) }
+.fcb .rb.good[aria-disabled="true"]:hover { background: var(--ai) }
+.fcb .hr3-x { margin-bottom: 2px !important }
+.fcb .cr-xe { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .fcb .fcb-toast { position: fixed; left: 50%; bottom: 96px; z-index: 60; transform: translateX(-50%) }
 
 /* Màn thấp (vd 1366×768): thu gọn để không phải cuộn */
@@ -884,13 +890,20 @@
   .fcb .tp-more { height: 32px }
   .fcb .tp-st { margin: 4px 0 }
   .fcb .tp-a { margin-top: 10px }
+  .fcb .ssl .sum { margin-top: 10px; padding-block: 10px }
+  .fcb .ss-p .sum-n b { font-size: 40px }
+  .fcb .ssl .mix li { height: 28px }
+  .fcb .ss-up { margin-top: 8px }
+  .fcb .ss-up li { height: 28px }
+  .fcb .ssl .rules { margin-top: 8px !important }
 }
 
 @media (max-width: 767px), (max-width: 1023px) and (max-height: 500px) and (pointer: coarse) {
   .fcb { height: auto; padding: 0 0 8px; overflow: visible; background: transparent }
   .jx-app.is-mobile .fcb { margin: -4px -16px -16px }
   .fcb .book { display: flex; flex-direction: column; margin: 0 }
-  .fcb .tabs2 { order: -1 }
+  .fcb .tabs2 { order: -1; scrollbar-width: none }
+  .fcb .tabs2::-webkit-scrollbar { display: none }
   .fcb .spread { display: grid; grid-template-rows: none }
   .fcb .pg-l, .fcb .pg-r { overflow: visible }
   .fcb .pg-r { height: auto }

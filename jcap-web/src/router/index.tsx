@@ -51,12 +51,8 @@ const AdminExploreSpotEditorView = React.lazy(() => import('../views/admin/Admin
 const ChangePasswordView = React.lazy(() => import('../views/ChangePasswordView').then((m) => ({ default: m.ChangePasswordView })));
 const ResultsView = React.lazy(() => import('../views/results/ResultsView').then((m) => ({ default: m.ResultsView })));
 const SettingsView = React.lazy(() => import('../views/SettingsView').then((m) => ({ default: m.SettingsView })));
-const FlashcardSetsView = React.lazy(() => import('../views/self-study/FlashcardSetsView').then((m) => ({ default: m.FlashcardSetsView })));
 const FlashcardBookView = React.lazy(() => import('../views/self-study/FlashcardBookView').then((m) => ({ default: m.FlashcardBookView })));
-const FlashcardSessionView = React.lazy(() => import('../views/self-study/FlashcardSessionView').then((m) => ({ default: m.FlashcardSessionView })));
 const FlashcardTestView = React.lazy(() => import('../views/self-study/FlashcardTestView').then((m) => ({ default: m.FlashcardTestView })));
-const FlashcardQuizHistoryView = React.lazy(() => import('../views/self-study/FlashcardQuizHistoryView').then((m) => ({ default: m.FlashcardQuizHistoryView })));
-const FlashcardReviewHistoryView = React.lazy(() => import('../views/self-study/FlashcardReviewHistoryView').then((m) => ({ default: m.FlashcardReviewHistoryView })));
 const LearnerFeedbackView = React.lazy(() => import('../views/LearnerFeedbackView').then((m) => ({ default: m.LearnerFeedbackView })));
 const AdminFeedbackView = React.lazy(() => import('../views/admin/AdminFeedbackView').then((m) => ({ default: m.AdminFeedbackView })));
 const AdminNotificationView = React.lazy(() => import('../views/admin/AdminNotificationView').then((m) => ({ default: m.AdminNotificationView })));
@@ -459,24 +455,6 @@ export const AppRouter: React.FC = () => {
         }
       />
 
-      {/* Fullscreen Flashcard SRS Study Session (Zen Mode, outside MainLayout) */}
-      <Route
-        path="/flashcards/study/:topicId/:contentType"
-        element={
-          <PrivateRoute>
-            <FlashcardSessionView />
-          </PrivateRoute>
-        }
-      />
-      <Route
-        path="/flashcards/study/:topicId"
-        element={
-          <PrivateRoute>
-            <FlashcardSessionView />
-          </PrivateRoute>
-        }
-      />
-
       {/* Protected routes wrapped in MainLayout */}
       <Route
         element={
@@ -510,10 +488,12 @@ export const AppRouter: React.FC = () => {
 
         {/* FE-05: Học thẻ ghi nhớ (Flashcard & SRS Review) */}
         <Route path="/flashcards" element={<FlashcardBookView />} />
-        <Route path="/flashcards/bookmarks" element={<FlashcardSetsView />} />
+        <Route path="/flashcards/bookmarks" element={<FlashcardBookView />} />
         <Route path="/flashcards/sets/:topicId/:contentType" element={<FlashcardBookView />} />
-        <Route path="/flashcards/history" element={<FlashcardReviewHistoryView />} />
-        <Route path="/flashcards/test/history" element={<FlashcardQuizHistoryView />} />
+        <Route path="/flashcards/history" element={<FlashcardBookView />} />
+        <Route path="/flashcards/test/history" element={<FlashcardBookView />} />
+        <Route path="/flashcards/study/:topicId/:contentType" element={<FlashcardBookView />} />
+        <Route path="/flashcards/study/:topicId" element={<FlashcardBookView />} />
 
         {/* Kho học liệu (Learning Topics & Content) */}
         <Route path="/learning" element={<React.Suspense fallback={<div className="p-8 text-sumi-muted" role="status">Đang tải kho học liệu…</div>}><Outlet /></React.Suspense>}>

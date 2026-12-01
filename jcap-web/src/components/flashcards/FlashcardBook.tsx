@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useTheme } from '../../contexts/ThemeContext';
 import { Icon, IconButton, TextField } from '../jcap';
 import './flashcardBook.css';
@@ -14,8 +14,17 @@ export interface EdgeTab {
 /** Tab ở cạnh sổ: tab đang mở tô đặc và thò ra ngoài; điện thoại thành hàng chip trên đầu */
 export const BookEdgeTabs: React.FC<{ tabs: EdgeTab[] }> = ({ tabs }) => {
   const CLASS: Record<string, string> = { N5: 'n5', N4: 'n4', N3: 'n3', saved: 'sv', history: 'hs', test: 'kt', study: 'ks' };
+  const nav = useRef<HTMLElement>(null);
+  const active = tabs.find((t) => t.on)?.id;
+  // Điện thoại: hàng chip cuộn ngang, đưa chip đang chọn vào khung
+  useEffect(() => {
+    const box = nav.current;
+    const chip = box?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!box || !chip || box.scrollWidth <= box.clientWidth) return;
+    box.scrollLeft += chip.getBoundingClientRect().right - box.getBoundingClientRect().right + 16;
+  }, [active]);
   return (
-    <nav className="tabs2" aria-label="Phần của sổ">
+    <nav ref={nav} className="tabs2" aria-label="Phần của sổ">
       {tabs.map((t) => (
         <button key={t.id} type="button" className={`t2 ${CLASS[t.id] ?? ''}${t.on ? ' on' : ''}`} aria-current={t.on ? 'page' : undefined} onClick={t.onSelect}>
           {t.label}

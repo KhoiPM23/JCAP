@@ -14,6 +14,8 @@ export type Level = 'N5' | 'N4' | 'N3';
 export const LEVELS: Level[] = ['N5', 'N4', 'N3'];
 export type TypeFilter = 'all' | 'vocabulary' | 'grammar';
 
+export const QUESTION_TYPE_LABEL = { true_false: 'Đúng / Sai', multiple_choice: 'Trắc nghiệm', matching: 'Ghép thẻ', written: 'Tự gõ' } as const;
+
 export const topicKey = (s: Pick<FlashcardSetSummary, 'topicId' | 'contentType'>) => `${s.topicId}-${s.contentType.toLowerCase()}`;
 export const typeLabel = (contentType: string) =>
   contentType.toLowerCase() === 'grammar' ? 'Ngữ pháp' : contentType.toLowerCase() === 'mixed' ? 'Hỗn hợp' : 'Từ vựng';

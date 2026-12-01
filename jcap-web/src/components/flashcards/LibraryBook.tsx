@@ -21,8 +21,10 @@ import { BookPager } from './BookPager';
 import { BookSearchResults } from './BookSearchResults';
 import { edgeTabs } from './edgeTabs';
 import { FlashcardBook, PageMessage, PageSkeleton } from './FlashcardBook';
+import { HistoryTab } from './HistoryTab';
+import { SavedTab } from './SavedTab';
 import { todayLabel } from './format';
-import { bookUrl, cardsUrl, dueUrl, studyUrl, testUrl, type BookRoute } from './paths';
+import { SAVED_EXTRA_URL, SAVED_STUDY_URL, bookUrl, cardsUrl, dueUrl, studyUrl, testUrl, type BookRoute } from './paths';
 import { DueModeModal, QuotaModal, type QuotaTarget } from './QuotaModal';
 import { TodayPage } from './TodayPage';
 import { TopicCards } from './TopicCards';
@@ -58,7 +60,10 @@ const DemoSets: React.FC<{ go: (url: string) => void }> = ({ go }) => (
 );
 
 /** Cuốn sổ ở chế độ thư viện: trang trái là việc hôm nay, trang phải là chủ đề, mục lục, danh sách thẻ hoặc kết quả tìm */
-export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 'cards' }>; data: FlashcardBookData }> = ({ route, data }) => {
+export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 'cards' | 'saved' | 'history' }>; data: FlashcardBookData }> = ({
+  route,
+  data,
+}) => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const { sets, quota, status, loadDetail, details } = data;
@@ -75,8 +80,11 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
   const rawType = params.get('loai');
   let type: TypeFilter = rawType === 'vocabulary' || rawType === 'grammar' ? rawType : 'all';
   const asked = params.get('cap') as Level | null;
+  const named = sets.find((s) => topicKey(s) === params.get('chuDe'));
   const level: Level =
-    (routed?.jlptLevel as Level) ?? (asked && LEVELS.includes(asked) ? asked : (LEVELS.find((l) => sets.some((s) => s.jlptLevel === l)) ?? 'N5'));
+    (routed?.jlptLevel as Level) ??
+    (asked && LEVELS.includes(asked) ? asked : ((named?.jlptLevel as Level) ?? LEVELS.find((l) => sets.some((s) => s.jlptLevel === l)) ?? 'N5'));
+  const bookTab = route.kind === 'book' || route.kind === 'cards';
   if (routed && type !== 'all' && routed.contentType.toLowerCase() !== type) type = 'all';
   const list = useMemo(() => filterSets(sets, level, type), [sets, level, type]);
   const wanted = routed ? topicKey(routed) : params.get('chuDe');
@@ -98,7 +106,16 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentKey, details[currentKey] === undefined]);
 
-  const go = (url: string, replace = false) => navigate(url, { replace, state: { from: bookUrl({ level, type, topic: current ? ref(current) : undefined }) } });
+  // Nơi quay về sau khi ôn hoặc kiểm tra
+  const here =
+    route.kind === 'saved'
+      ? '/flashcards/bookmarks'
+      : route.kind === 'history'
+        ? route.section === 'test'
+          ? '/flashcards/test/history'
+          : '/flashcards/history'
+        : bookUrl({ level, type, topic: current ? ref(current) : undefined });
+  const go = (url: string, replace = false) => navigate(url, { replace, state: { from: here } });
 
   const openIndex = (i: number, dir: 'n' | 'p', ofList = list, atType = type) => {
     const s = ofList[i];
@@ -116,7 +133,7 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
     openIndex(next.findIndex((x) => topicKey(x) === topicKey(s)), 'n', next, atType);
   };
 
-  const canTurn = status === 'ok' && !query.trim() && !toc && !demo && list.length > 1;
+  const canTurn = status === 'ok' && bookTab && !query.trim() && !toc && !demo && list.length > 1;
   useEffect(() => {
     if (!canTurn || quotaTarget || dueOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -138,6 +155,21 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
   });
   const learnNew = (s: FlashcardSetSummary) => (needsQuotaDialog(quota, s.newCards) ? setQuotaTarget(quotaFor(s)) : go(studyUrl(ref(s), 'new')));
 
+  /** Luyện thẻ đã lưu: không còn thẻ đến hạn mà thẻ mới vượt hạn mức thì hỏi trước */
+  const practiceSaved = () => {
+    const dueSaved = data.saved.filter((b) => b.srsState === 'Due').length;
+    const newSaved = data.saved.filter((b) => b.srsState === 'New').length;
+    if (dueSaved === 0 && newSaved > 0 && needsQuotaDialog(quota, newSaved)) {
+      setQuotaTarget({
+        setTitle: 'Kho thẻ cá nhân đã lưu',
+        newCards: newSaved,
+        learnedCards: data.saved.length - newSaved,
+        studyUrl: SAVED_STUDY_URL,
+        extraUrl: SAVED_EXTRA_URL,
+      });
+    } else go(SAVED_STUDY_URL);
+  };
+
   const toggleSave = async (card: FlashcardCardItem) => {
     const res = await data.toggleCardSaved(currentKey, card.itemType, card.itemId);
     if (!res.ok) setError(res.message || 'Chưa lưu được thẻ. Thử lại sau.');
@@ -145,7 +177,7 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
 
   const due = dueSummary(quota, sets);
   const now = new Date();
-  const tabs = edgeTabs(level, data.saved.length, (url) => {
+  const tabs = edgeTabs(route.kind === 'saved' ? 'saved' : route.kind === 'history' ? 'history' : level, data.saved.length, (url) => {
     setQuery('');
     setToc(false);
     navigate(url);
@@ -153,7 +185,20 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
 
   // ---- trang phải
   let right: React.ReactNode;
-  if (status === 'loading') right = <PageSkeleton label="Đang mở sổ…" />;
+  if (query.trim() && status === 'ok') {
+    right = <BookSearchResults query={query} found={searchTopics(sets, query)} onOpen={openSet} onClear={() => setQuery('')} />;
+  } else if (route.kind === 'saved') {
+    right = <SavedTab data={data} onPractice={practiceSaved} onTest={go} onBrowse={() => navigate('/flashcards')} />;
+  } else if (route.kind === 'history') {
+    right = (
+      <HistoryTab
+        section={route.section}
+        onSection={(s) => navigate(s === 'test' ? '/flashcards/test/history' : '/flashcards/history', { replace: true })}
+        onOpen={go}
+        onBrowse={() => navigate('/flashcards')}
+      />
+    );
+  } else if (status === 'loading') right = <PageSkeleton label="Đang mở sổ…" />;
   else if (status === 'error') {
     right = (
       <PageMessage big icon="cloud_off" title="Chưa mở được sổ từ vựng" text="Kiểm tra kết nối mạng rồi thử lại. Tiến độ học của bạn vẫn được giữ.">
@@ -173,8 +218,6 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
         onSave={toggleSave}
       />
     );
-  } else if (query.trim()) {
-    right = <BookSearchResults query={query} found={searchTopics(sets, query)} onOpen={openSet} onClear={() => setQuery('')} />;
   } else if (sets.length === 0) right = <DemoSets go={go} />;
   else if (route.kind === 'cards' && !routed) {
     right = (
@@ -273,7 +316,7 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
       }
       right={right}
       strip={
-        status === 'ok' && !demo && !query.trim() && sets.length > 0 ? (
+        status === 'ok' && bookTab && !demo && !query.trim() && sets.length > 0 ? (
           <BookPager
             list={list}
             current={index}
