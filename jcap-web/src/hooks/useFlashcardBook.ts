@@ -26,7 +26,9 @@ export function useFlashcardBook() {
   const [saved, setSaved] = useState<BookmarkItem[]>([]);
   const [savedStatus, setSavedStatus] = useState<LoadStatus>('loading');
   const [details, setDetails] = useState<Record<string, DetailEntry>>({});
+  /** Bộ đang tải hoặc đã có trong bộ nhớ tạm */
   const pending = useRef(new Set<string>());
+  const cached = useRef(new Set<string>());
   const loadId = useRef(0);
 
   const reload = useCallback(async (silent = false) => {
@@ -73,23 +75,17 @@ export function useFlashcardBook() {
   }, [reloadSaved]);
 
   const loadDetail = useCallback(async (key: string, topicId: string, contentType: FlashcardContentType, force = false) => {
-    if (pending.current.has(key)) return;
+    if (pending.current.has(key) || (cached.current.has(key) && !force)) return;
     if (topicId === 'demo') {
-      setDetails((d) => (d[key] && !force ? d : { ...d, [key]: { status: 'ok', data: getDemoSetDetail(contentType) } }));
+      cached.current.add(key);
+      setDetails((d) => ({ ...d, [key]: { status: 'ok', data: getDemoSetDetail(contentType) } }));
       return;
     }
-    let skip = false;
-    setDetails((d) => {
-      if (d[key]?.status === 'ok' && !force) {
-        skip = true;
-        return d;
-      }
-      return d[key]?.status === 'ok' ? d : { ...d, [key]: { status: 'loading' } };
-    });
-    if (skip) return;
     pending.current.add(key);
+    setDetails((d) => (d[key]?.status === 'ok' ? d : { ...d, [key]: { status: 'loading' } }));
     const res = await flashcardService.getSetDetail(Number(topicId), contentType);
     pending.current.delete(key);
+    if (res.success && res.data) cached.current.add(key);
     setDetails((d) => ({
       ...d,
       [key]: res.success && res.data ? { status: 'ok', data: res.data } : { status: 'error', message: res.message || 'Không tải được các thẻ của bộ này.' },
@@ -128,6 +124,7 @@ export function useFlashcardBook() {
   const refresh = useCallback(() => {
     setDetails({});
     pending.current.clear();
+    cached.current.clear();
     void reload(true);
     void reloadSaved();
   }, [reload, reloadSaved]);

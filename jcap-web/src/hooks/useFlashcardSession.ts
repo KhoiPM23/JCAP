@@ -11,7 +11,7 @@ const stopSpeech = () => {
 
 /**
  * Phiên ôn thẻ: bắt đầu phiên, hàng đợi, đánh giá, Cần học lại tối đa 2 lần, Cần chú ý, ôn nhanh thẻ khó,
- * ôn thêm tự do, thoát giữa chừng và tiếp tục. Chuyển từ FlashcardSessionView, giữ nguyên cách gọi API.
+ * ôn thêm tự do, thoát giữa chừng và tiếp tục. Chuyển từ màn phiên ôn cũ, giữ nguyên cách gọi API.
  * Component dùng hook này được dựng lại (đổi key) mỗi lần điều hướng nên tham số không đổi trong vòng đời.
  */
 export function useFlashcardSession(params: StudyParams) {

@@ -52,7 +52,6 @@ const ChangePasswordView = React.lazy(() => import('../views/ChangePasswordView'
 const ResultsView = React.lazy(() => import('../views/results/ResultsView').then((m) => ({ default: m.ResultsView })));
 const SettingsView = React.lazy(() => import('../views/SettingsView').then((m) => ({ default: m.SettingsView })));
 const FlashcardBookView = React.lazy(() => import('../views/self-study/FlashcardBookView').then((m) => ({ default: m.FlashcardBookView })));
-const FlashcardTestView = React.lazy(() => import('../views/self-study/FlashcardTestView').then((m) => ({ default: m.FlashcardTestView })));
 const LearnerFeedbackView = React.lazy(() => import('../views/LearnerFeedbackView').then((m) => ({ default: m.LearnerFeedbackView })));
 const AdminFeedbackView = React.lazy(() => import('../views/admin/AdminFeedbackView').then((m) => ({ default: m.AdminFeedbackView })));
 const AdminNotificationView = React.lazy(() => import('../views/admin/AdminNotificationView').then((m) => ({ default: m.AdminNotificationView })));
@@ -445,16 +444,6 @@ export const AppRouter: React.FC = () => {
         }
       />
 
-      {/* Fullscreen Flashcard Quizlet-style Test Mode */}
-      <Route
-        path="/flashcards/test/:topicId/:contentType"
-        element={
-          <PrivateRoute>
-            <FlashcardTestView />
-          </PrivateRoute>
-        }
-      />
-
       {/* Protected routes wrapped in MainLayout */}
       <Route
         element={
@@ -494,6 +483,7 @@ export const AppRouter: React.FC = () => {
         <Route path="/flashcards/test/history" element={<FlashcardBookView />} />
         <Route path="/flashcards/study/:topicId/:contentType" element={<FlashcardBookView />} />
         <Route path="/flashcards/study/:topicId" element={<FlashcardBookView />} />
+        <Route path="/flashcards/test/:topicId/:contentType" element={<FlashcardBookView />} />
 
         {/* Kho học liệu (Learning Topics & Content) */}
         <Route path="/learning" element={<React.Suspense fallback={<div className="p-8 text-sumi-muted" role="status">Đang tải kho học liệu…</div>}><Outlet /></React.Suspense>}>
