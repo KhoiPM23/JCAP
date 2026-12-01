@@ -33,9 +33,9 @@ export const isMapPath = (p: string) => p === '/' || p.startsWith('/explore');
  * vẫn dùng màu cứng của giao diện cũ, nên ở chế độ tối được đặt trong một tấm sáng để chữ không bị chìm.
  */
 const THEMED_PATHS = ['/stamps', '/scenarios', '/shadowing', '/shadowing/catalog', '/profile', '/subscription', '/credits/subscription', '/settings', '/flashcards', '/placement-test/history'];
-/** Diễn đàn, Hỗ trợ và Thư viện Shadowing: sáng dùng giấy ấm của Khám phá (HANDOFF 9h–9j), tối dùng hoc-tap-dem */
+/** Diễn đàn, Hỗ trợ, Thư viện Shadowing và Flashcard: sáng dùng giấy ấm của Khám phá (HANDOFF 9h–9l), tối dùng hoc-tap-dem */
 const isPaperPath = (p: string) =>
-  p.startsWith('/community') || p.startsWith('/forum') || p.startsWith('/feedback') || p === '/shadowing' || p === '/shadowing/catalog';
+  p.startsWith('/community') || p.startsWith('/forum') || p.startsWith('/feedback') || p.startsWith('/flashcards') || p === '/shadowing' || p === '/shadowing/catalog';
 
 const isThemedPath = (p: string) =>
   p === '/learning' ||
@@ -156,8 +156,10 @@ export const LearnerShell: React.FC = () => {
   const map = looksMap;
   const pending = !mapRoute && looksMap;
   const asleep = !mapRoute && !looksMap;
-  const currentKey = useRef(pathname);
-  currentKey.current = pathname;
+  // Flashcard là một cuốn sổ: đổi tab hay chủ đề chỉ đổi đường dẫn, không dựng lại trang
+  const pageKey = pathname.startsWith('/flashcards') ? '/flashcards' : pathname;
+  const currentKey = useRef(pageKey);
+  currentKey.current = pageKey;
   const ghostRef = useRef<HTMLDivElement>(null);
   const lightIsland = isDark && !mapRoute && !isThemedPath(pathname);
   // Sổ con dấu & Bản đồ Nhiệm vụ Hội thoại AI: cả trang theo giấy Khám phá + sóng biển Seigaiha thanh nhã
@@ -230,8 +232,8 @@ export const LearnerShell: React.FC = () => {
       <div className="jx-pgbg" aria-hidden="true" />
 
       {!mapRoute && (
-        <main key={mobile ? pathname : undefined} className={cx('jx-page', pending && 'is-pending', isWavyPage && 'jx-waves')}>
-          <PageFrame key={pathname} routeKey={pathname} currentKey={currentKey} ghostRef={ghostRef} className="jx-page-inner px-4 py-5 md:p-8">
+        <main key={mobile ? pageKey : undefined} className={cx('jx-page', pending && 'is-pending', isWavyPage && 'jx-waves')}>
+          <PageFrame key={pageKey} routeKey={pageKey} currentKey={currentKey} ghostRef={ghostRef} className="jx-page-inner px-4 py-5 md:p-8">
             {lightIsland ? (
               <div data-theme="hoc-tap" className="jx-light-island">
                 <Outlet />

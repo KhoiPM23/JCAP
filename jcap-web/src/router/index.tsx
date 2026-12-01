@@ -52,7 +52,7 @@ const ChangePasswordView = React.lazy(() => import('../views/ChangePasswordView'
 const ResultsView = React.lazy(() => import('../views/results/ResultsView').then((m) => ({ default: m.ResultsView })));
 const SettingsView = React.lazy(() => import('../views/SettingsView').then((m) => ({ default: m.SettingsView })));
 const FlashcardSetsView = React.lazy(() => import('../views/self-study/FlashcardSetsView').then((m) => ({ default: m.FlashcardSetsView })));
-const FlashcardSetDetailView = React.lazy(() => import('../views/self-study/FlashcardSetDetailView').then((m) => ({ default: m.FlashcardSetDetailView })));
+const FlashcardBookView = React.lazy(() => import('../views/self-study/FlashcardBookView').then((m) => ({ default: m.FlashcardBookView })));
 const FlashcardSessionView = React.lazy(() => import('../views/self-study/FlashcardSessionView').then((m) => ({ default: m.FlashcardSessionView })));
 const FlashcardTestView = React.lazy(() => import('../views/self-study/FlashcardTestView').then((m) => ({ default: m.FlashcardTestView })));
 const FlashcardQuizHistoryView = React.lazy(() => import('../views/self-study/FlashcardQuizHistoryView').then((m) => ({ default: m.FlashcardQuizHistoryView })));
@@ -509,9 +509,9 @@ export const AppRouter: React.FC = () => {
         <Route path="/placement-test/history" element={<PlacementTestHistoryView />} />
 
         {/* FE-05: Học thẻ ghi nhớ (Flashcard & SRS Review) */}
-        <Route path="/flashcards" element={<FlashcardSetsView />} />
+        <Route path="/flashcards" element={<FlashcardBookView />} />
         <Route path="/flashcards/bookmarks" element={<FlashcardSetsView />} />
-        <Route path="/flashcards/sets/:topicId/:contentType" element={<FlashcardSetDetailView />} />
+        <Route path="/flashcards/sets/:topicId/:contentType" element={<FlashcardBookView />} />
         <Route path="/flashcards/history" element={<FlashcardReviewHistoryView />} />
         <Route path="/flashcards/test/history" element={<FlashcardQuizHistoryView />} />
 
