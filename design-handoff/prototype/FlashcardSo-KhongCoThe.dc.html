@@ -338,8 +338,8 @@ body{margin:0}
 .pg-date{font-size:13px;color:var(--sumi-muted)}
 .pg-h{margin-top:6px!important;font-size:26px;line-height:40px;font-weight:700}
 .pg-h.jp{font-family:var(--font-mincho);font-size:30px}
-.pg-hs{font-size:13px;color:var(--sumi-muted);margin-bottom:18px!important}
-.todo{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.pg-hs{font-size:13px;color:var(--sumi-muted);margin-bottom:12px!important}
+.todo{margin-top:12px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .todo li{display:flex;align-items:center;gap:12px;height:40px;font-size:15px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .td-b{padding:0;border:0;background:none;text-align:left;cursor:pointer}
 .td-b:hover{color:var(--ai);text-decoration:underline}
@@ -358,13 +358,17 @@ body{margin:0}
 .ql svg{display:block}
 .ql-s{margin-top:6px!important;font-size:12.5px;color:var(--sumi-muted)}
 .ql-b{padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--ai);text-decoration:underline;cursor:pointer}
-.pg-saved{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border:0;border-radius:14px;background:var(--shu-soft);font:inherit;font-size:14px;color:var(--sumi);text-align:left;cursor:pointer}
-.pg-saved>.msr{flex:none;color:var(--shu)}
-.pg-saved .sv-t{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
-.pg-saved .sv-t>b{font-weight:700;white-space:nowrap}
-.pg-saved .sv-w{color:var(--sumi-muted)}
-.pg-saved:hover{box-shadow:inset 0 0 0 1.5px var(--shu)}
-.pg-saved[aria-disabled=true]{cursor:default}.pg-saved[aria-disabled=true]:hover{box-shadow:none}.pg-saved[aria-disabled=true]>.msr:last-child{display:none}
+.todo li.td-due{height:44px;margin:0 -10px 2px;padding:0 10px;border-radius:10px;border-bottom-color:transparent;background:var(--shu-soft)}
+.td-due .ck{box-shadow:inset 0 0 0 2px var(--shu)}
+.td-due .td-b{flex:1;min-width:0;text-align:left}
+.td-due .td-b b{color:var(--shu)}
+.td-go{flex:none;font-size:20px;color:var(--shu)}
+.td-due:hover{box-shadow:inset 0 0 0 1.5px var(--shu)}
+.todo li.td-due.done,.todo li.td-due.fresh{height:40px;margin:0;padding:0;border-radius:0;background:none;border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.td-due.done:hover,.td-due.fresh:hover{box-shadow:none}
+.td-due.done .td-go{display:none}.td-due.fresh .td-go{color:var(--sumi-faint)}
+.td-due.fresh .ck{box-shadow:inset 0 0 0 2px var(--sumi-faint)}.td-due .ck.on{box-shadow:none}.td-due.fresh .td-b b,.td-due.done .td-b b{color:inherit}
+.td-b[aria-disabled=true]{cursor:default}
 /* trang phải */
 .pg-wrap{position:relative}
 .edge{position:absolute;top:8px;bottom:8px;right:-5px;width:100%;border-radius:0 24px 24px 0;background:var(--paper-50);box-shadow:0 0 0 1px var(--line)}
@@ -390,17 +394,25 @@ body{margin:0}
 .vm{color:var(--sumi-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tp-more{position:relative;display:flex;align-items:center;gap:12px;height:40px;font-size:13px}
 .en-n{font-size:12px;font-style:italic;color:var(--sumi-faint)}
-.tp-st{position:relative;display:flex;align-items:center;gap:12px;margin:10px 0 8px}
+.tp-st{position:relative;display:flex;align-items:center;gap:12px;margin:12px 0 4px}
+.tp-pb{position:relative;margin-top:18px}
+.sbar{display:block}
 .tp-st .sp{flex:1}
 .st{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
 .st .msr{font-size:15px}
 .st.ok{background:var(--success-soft);color:var(--success)}.st.lr{background:var(--ai-soft);color:var(--ai)}.st.new{background:var(--paper-200);color:var(--sumi-muted)}
-.tp-n{display:flex;gap:16px;font-size:12.5px;color:var(--sumi-muted)}
-.tp-n b{font-size:16px;color:var(--sumi);margin-right:3px}
+.tp-n{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0;padding:0;list-style:none;font-size:12.5px;color:var(--sumi-muted)}
+.tp-n li{display:inline-flex;align-items:baseline;gap:6px}
+.tp-n b{font-size:15px;font-weight:600;color:var(--sumi)}
+.tp-n li.z b{color:var(--sumi-faint)}
+.tp-n .lg-dot{align-self:center;width:8px;height:8px;border-radius:50%;flex:none}
+.d-due{background:var(--shu)}.d-ok{background:var(--ai)}.d-new{background:var(--paper-50);box-shadow:inset 0 0 0 1.5px var(--paper-300)}
 .tp-next{position:relative;display:flex;align-items:center;gap:6px;margin-top:8px!important;font-size:12.5px;font-weight:600;color:var(--success)}
 .tp-next .msr{font-size:16px}
-.tp-a{position:relative;display:flex;flex-direction:column;gap:8px;margin-top:16px;margin-right:96px}
+.tp-a{position:relative;display:flex;flex-direction:column;gap:8px;margin-top:16px}
+@media (max-height:800px){.tp-pb{margin-right:96px}}
 .tp-m,.tp-s{display:flex;gap:8px}
+.tp-s{margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
 .tp-a .jc-btn{flex:1 1 0;min-width:0}
 .tp-x{display:flex;flex-basis:100%;gap:18px;margin-top:4px}
 .tx{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0;border:0;background:none;font-size:14px;font-weight:700;color:var(--ai);cursor:pointer}
@@ -628,15 +640,15 @@ body{margin:0}
   .spread{grid-template-columns:1fr;margin:0 12px;border-radius:20px}
   .spread::before,.edge,.turn{display:none}
   .pg-l{min-height:0;padding:14px 16px;border-right:0;border-bottom:1px dashed var(--line)}
-  .pg-l .pg-date,.pg-l .pg-h,.pg-l .pg-hs,.pg-l .todo{display:none}
+  .pg-l .pg-date,.pg-l .pg-h,.pg-l .pg-hs{display:none}
   .pg-today{display:block;padding:14px 16px}.pg-today.no-m{display:none}
-  .pg-today .ql{margin-top:0}.pg-today .pg-saved{margin-top:10px}
+  .pg-today .ql{margin-top:0}.pg-today .todo{margin:0 0 12px;border-top:0}.pg-today .todo li:not(.td-due){display:none}.pg-today .todo li.td-due{margin:0}
   .pg-r{min-height:0;padding:20px 18px 24px;border-radius:0 0 20px 20px}
   .pg-empty.big{min-height:420px}
     .tp-t{font-size:26px;line-height:32px}
   .vocab .jp{width:96px;min-width:96px;max-width:96px;font-size:18px}.vocab::before{left:96px}
   .tp-st{flex-wrap:wrap}.tp-n{gap:10px}
-  .tp-a{margin-right:0}.tp-m{flex-direction:column}.tp-m .jc-btn{flex:none;width:100%}.tp-s .jc-btn{padding:0 8px;gap:6px;font-size:13.5px}
+  .tp-pb{margin-right:0}.tp-m{flex-direction:column}.tp-m .jc-btn{flex:none;width:100%}.tp-s .jc-btn{padding:0 8px;gap:6px;font-size:13.5px}
   .curl{position:static;width:100%;height:auto;margin-top:14px;padding:10px 0 0;justify-content:center;background:none;border-top:1px solid var(--line)}
   .curl span{max-width:none}
   .cr,.cr.sv{grid-template-columns:minmax(0,1fr) auto}.cr>.cr-n{display:none}.cr>.cr-w,.cr.sv>.cr-w{grid-column:1;grid-row:1}.cr>.cr-m,.cr.sv>.cr-m{grid-column:1/-1;grid-row:2;-webkit-line-clamp:2}.cr>.cs,.cr.sv>.cs{grid-column:1/-1;grid-row:3}.cr>.cr-a,.cr.sv>.cr-a{grid-column:2;grid-row:1}
@@ -805,12 +817,12 @@ body{margin:0}
   <p class="pg-date">Thứ Hai, 30 tháng 11</p>
   <h2 class="pg-h jp" lang="ja">今日の復習</h2><p class="pg-hs">Việc hôm nay</p>
   <ul class="todo">
+    <li class="{{fc.dueCls}}"><span class="{{fc.dueCk}}" aria-hidden="true">{{fc.dueCkIc}}</span><button type="button" class="td-b" aria-disabled="{{fc.dueOff}}" onClick="{{fc.startDue}}"><b>{{fc.dueB}}</b> {{fc.dueT}}</button><span class="msr td-go" aria-hidden="true">chevron_right</span></li>
     <sc-for list="{{fc.todo}}" as="d" hint-placeholder-count="5"><li class="{{d.cls}}"><span class="{{d.ckCls}}" aria-hidden="true">{{d.ck}}</span><button type="button" class="td-b" onClick="{{d.go}}"><b>{{d.b}}</b> {{d.t}}</button></li></sc-for>
   </ul>
   <div class="ql"><div class="ql-h"><span>Thẻ mới hôm nay</span><b class="tnum">{{fc.qUsed}}/{{fc.qTotal}}</b></div>
     <svg viewBox="0 0 1000 6" preserveAspectRatio="none" width="100%" height="6" aria-hidden="true"><rect class="sb0" width="1000" height="6" rx="3"/><rect class="{{fc.qCls}}" width="{{fc.qW}}" height="6" rx="3"/></svg>
     <p class="ql-s">{{fc.qLine}}<sc-if value="{{fc.qOut}}" hint-placeholder-val="{{false}}"> <button type="button" class="ql-b" onClick="{{fc.openBuy}}">Mở thêm +10 thẻ (5 Credit)</button></sc-if></p></div>
-  <button type="button" class="pg-saved" aria-disabled="{{fc.dueOff}}" onClick="{{fc.startDue}}"><span class="msr fill" aria-hidden="true">{{fc.dueIcon}}</span><span class="sv-t"><b>Thẻ đến hạn</b><span class="sv-w">{{fc.dueLine}}</span></span><span class="msr" aria-hidden="true">chevron_right</span></button>
 </div></sc-if><sc-if value="{{fc.isTest}}" hint-placeholder-val="{{false}}"><sc-if value="{{fc.k.isSetup}}" hint-placeholder-val="{{true}}"><div class="pg-l tl">
   <p class="tl-k"><sc-if value="{{fc.k.hasLevel}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="JCAP.JlptBadge" level="{{fc.k.level}}" size="sm"></x-import></sc-if><span class="tag">{{fc.k.typeLabel}}</span><span class="tnum">{{fc.k.cardsN}} thẻ</span></p>
   <h2 class="tl-h"><span class="jp" lang="ja">小テスト</span><span>Kiểm tra nhanh</span></h2>
@@ -858,16 +870,16 @@ body{margin:0}
   <sc-if value="{{fc.t.hasDesc}}" hint-placeholder-val="{{true}}"><p class="tp-d">{{fc.t.desc}}</p></sc-if>
   <ol class="vocab"><sc-for list="{{fc.t.words}}" as="w" hint-placeholder-count="5"><li><span class="{{w.cls}}" lang="ja">{{w.front}}</span><span class="vm">{{w.meaning}}</span></li></sc-for></ol>
   <p class="tp-more"><button type="button" class="more-b" onClick="{{fc.openCards}}">Xem cả {{fc.t.total}} thẻ</button><sc-if value="{{fc.t.en}}" hint-placeholder-val="{{false}}"><span class="en-n">Chưa có nghĩa tiếng Việt, đang hiện nghĩa tiếng Anh</span></sc-if></p>
-  <div class="tp-st"><sc-if value="{{fc.t.showSt}}" hint-placeholder-val="{{false}}"><span class="{{fc.t.stCls}}">{{fc.t.stIcon}}{{fc.t.stateLabel}}</span></sc-if><span class="sp"></span>
-    <span class="tp-n"><span><b class="tnum due-t">{{fc.t.due}}</b> đến hạn</span><span><b class="tnum">{{fc.t.known}}</b> đã nhớ</span><span><b class="tnum">{{fc.t.newc}}</b> chưa học</span></span></div>
-  <svg class="sbar" viewBox="0 0 1000 6" preserveAspectRatio="none" width="100%" height="6" aria-hidden="true"><rect class="sb0" width="1000" height="6" rx="3"/><rect class="b-ok" width="{{fc.t.w1}}" height="6" rx="3"/><rect class="b-due" x="{{fc.t.w1}}" width="{{fc.t.w2}}" height="6" rx="3"/></svg>
+  <div class="tp-pb">
+  <svg class="sbar" viewBox="0 0 1000 4" preserveAspectRatio="none" width="100%" height="4" aria-hidden="true"><rect class="sb0" width="1000" height="4" rx="2"/><rect class="b-due" width="{{fc.t.w2}}" height="4" rx="2"/><rect class="b-ok" x="{{fc.t.w2}}" width="{{fc.t.w1}}" height="4" rx="2"/></svg>
+  <div class="tp-st"><ul class="tp-n"><li class="{{fc.t.dueNCls}}"><span class="lg-dot d-due" aria-hidden="true"></span><b class="tnum">{{fc.t.due}}</b><span>đến hạn</span></li><li class="{{fc.t.knownNCls}}"><span class="lg-dot d-ok" aria-hidden="true"></span><b class="tnum">{{fc.t.known}}</b><span>đã nhớ</span></li><li class="{{fc.t.newNCls}}"><span class="lg-dot d-new" aria-hidden="true"></span><b class="tnum">{{fc.t.newc}}</b><span>chưa học</span></li></ul><span class="sp"></span><sc-if value="{{fc.t.showSt}}" hint-placeholder-val="{{false}}"><span class="{{fc.t.stCls}}">{{fc.t.stIcon}}{{fc.t.stateLabel}}</span></sc-if></div>
   <sc-if value="{{fc.t.hasNext}}" hint-placeholder-val="{{false}}"><p class="tp-next"><span class="msr" aria-hidden="true">event</span>Đến hạn kế tiếp: {{fc.t.next}}</p></sc-if>
   <div class="tp-a"><div class="tp-m">
     <sc-if value="{{fc.t.hasDue}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="JCAP.Button" variant="primary" icon="event_repeat" on-click="{{fc.startSetDue}}">Ôn {{fc.t.due}} thẻ đến hạn</x-import></sc-if>
     <sc-if value="{{fc.t.hasNew}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="JCAP.Button" variant="{{fc.t.newVariant}}" icon="school" on-click="{{fc.startNew}}">{{fc.t.newLabel}}</x-import></sc-if>
     <sc-if value="{{fc.t.canFree}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="JCAP.Button" variant="{{fc.t.freeVariant}}" icon="all_inclusive" on-click="{{fc.startFree}}">Ôn thêm tự do</x-import></sc-if>
-    </div><div class="tp-s"><x-import component-from-global-scope="JCAP.Button" variant="secondary" icon="visibility" on-click="{{fc.openCards}}">Xem cả thẻ</x-import><x-import component-from-global-scope="JCAP.Button" variant="secondary" icon="quiz" on-click="{{fc.startTest}}">Làm bài kiểm tra</x-import></div>
-  </div>
+    </div><div class="tp-s"><x-import component-from-global-scope="JCAP.Button" variant="ghost" icon="visibility" on-click="{{fc.openCards}}">Xem cả thẻ</x-import><x-import component-from-global-scope="JCAP.Button" variant="ghost" icon="quiz" on-click="{{fc.startTest}}">Làm bài kiểm tra</x-import></div>
+  </div></div>
   <button type="button" class="curl" onClick="{{fc.next}}" aria-label="Lật sang trang sau: {{fc.nextTitle}}"><span>{{fc.nextTitle}}</span><span class="msr" aria-hidden="true">arrow_forward</span></button>
 </article></sc-if>
       <sc-if value="{{fc.vToc}}" hint-placeholder-val="{{false}}"><section class="pg-r toc" aria-labelledby="toc-t">
@@ -1597,6 +1609,7 @@ function fcVals(self) {
     var words = s.cards.slice(0, 5).map(function (c) { return { front: c[1], meaning: c[3], cls: 'jp' + (c[1].length > 7 ? ' xs' : c[1].length > 4 ? ' sm' : '') }; });
     v.t = { title: s.title, desc: s.desc, hasDesc: !!s.desc, noDesc: !s.desc, level: s.level, typeLabel: s.type === 'Grammar' ? 'Ngữ pháp' : 'Từ vựng', total: s.total, glyph: s.glyph,
       due: s.due, known: known, newc: newc, words: words, en: s.cards.some(function (c) { return c[4] === 1; }),
+      dueNCls: s.due ? '' : 'z', knownNCls: known ? '' : 'z', newNCls: newc ? '' : 'z',
       w1: Math.round(1000 * known / s.total), w2: Math.round(1000 * s.due / s.total), hasDue: s.due > 0, hasNew: newc > 0,
       canFree: s.learned > 0 && s.due === 0, freeVariant: newc > 0 ? 'ghost' : 'primary',
       newLabel: s.learned === 0 ? 'Bắt đầu học bộ này' : 'Học tiếp ' + newc + ' thẻ mới', newVariant: s.due ? 'secondary' : 'primary',
@@ -1611,8 +1624,10 @@ function fcVals(self) {
   // ---- trang trái
   var dueAll = 0, dueV = 0, dueG = 0, learnedAny = false; SETS.forEach(function (s) { dueAll += s.due; if (s.learned > 0) learnedAny = true; if (s.type === 'Grammar') dueG += s.due; else dueV += s.due; });
   v.dueAll = dueAll; v.dueOff = learnedAny && !dueAll;
-  v.dueIcon = dueAll ? 'event_repeat' : learnedAny ? 'check_circle' : 'school';
-  v.dueLine = dueAll ? dueAll + ' thẻ' : learnedAny ? 'Đã ôn xong hôm nay' : 'Bạn chưa có thẻ nào cần ôn. Chọn một bộ để bắt đầu.';
+  v.dueCls = 'td-due ' + (dueAll ? 'on' : learnedAny ? 'done' : 'fresh');
+  v.dueCk = dueAll || !learnedAny ? 'ck' : 'ck on'; v.dueCkIc = dueAll || !learnedAny ? '' : 'check';
+  v.dueB = dueAll ? 'Ôn ' + dueAll + ' thẻ' : 'Thẻ đến hạn';
+  v.dueT = dueAll ? 'đến hạn hôm nay' : learnedAny ? 'đã ôn xong hôm nay' : 'chọn một bộ để bắt đầu';
   v.startDue = function () { if (!learnedAny) { set({ tab: 'book', view: 'toc', tp: 1 }); return; } if (!dueAll) return; set({ modal: 'dueMode' }); };
   function startDueMode(m) { var ids = []; SETS.forEach(function (s0) { if (m === 'mix' || s0.type === m) s0.cards.forEach(function (c, ci) { if (s0.stt.charAt(ci) === 'd') ids.push(c[0]); }); });
     var nm = m === 'mix' ? 'Hỗn hợp' : m === 'Vocabulary' ? 'Từ vựng' : 'Ngữ pháp'; ids = ktShuf(ids, ktRng(11));
