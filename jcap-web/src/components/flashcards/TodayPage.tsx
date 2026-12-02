@@ -3,8 +3,24 @@ import type { FlashcardQuota } from '../../types/flashcard';
 import { Icon, ProgressBar } from '../jcap';
 import type { TodayTask } from './bookLogic';
 
-export const TodoList: React.FC<{ tasks: TodayTask[]; onOpen: (topic: string) => void }> = ({ tasks, onOpen }) => (
+type DueState = 'due' | 'done' | 'fresh';
+
+/** Dòng đầu danh sách: thẻ đến hạn (mở hộp chọn chế độ), đã ôn xong (không bấm), chưa học thẻ nào (mở Mục lục) */
+export const DueRow: React.FC<{ state: DueState; total: number; onSelect: () => void }> = ({ state, total, onSelect }) => (
+  <li className={`td-due ${state === 'due' ? 'on' : state}`}>
+    <span className={state === 'done' ? 'ck on' : 'ck'} aria-hidden="true">
+      {state === 'done' && <Icon name="check" size={15} />}
+    </span>
+    <button type="button" className="td-b" aria-disabled={state === 'done'} onClick={state === 'done' ? undefined : onSelect}>
+      <b>{state === 'due' ? `Ôn ${total} thẻ` : 'Thẻ đến hạn'}</b> {state === 'due' ? 'đến hạn hôm nay' : state === 'done' ? 'đã ôn xong hôm nay' : 'chọn một bộ để bắt đầu'}
+    </button>
+    {state !== 'done' && <Icon name="chevron_right" size={20} className="td-go" />}
+  </li>
+);
+
+export const TodoList: React.FC<{ tasks: TodayTask[]; onOpen: (topic: string) => void; first?: React.ReactNode }> = ({ tasks, onOpen, first }) => (
   <ul className="todo">
+    {first}
     {tasks.map((t) => (
       <li key={t.key} className={t.done ? 'done' : undefined}>
         <span className={t.done ? 'ck on' : 'ck'} aria-hidden="true">
@@ -46,36 +62,16 @@ export const QuotaCard: React.FC<{ quota: FlashcardQuota; onBuy: () => void }> =
   );
 };
 
-const STRIP = {
-  due: { icon: 'event_repeat' },
-  done: { icon: 'check_circle' },
-  fresh: { icon: 'school' },
-} as const;
-
-/** Dải "Thẻ đến hạn": có thẻ (mở hộp chọn chế độ), đã ôn xong (không bấm), chưa học thẻ nào (mở Mục lục) */
-export const DueStrip: React.FC<{ state: 'due' | 'done' | 'fresh'; total: number; onSelect?: () => void }> = ({ state, total, onSelect }) => (
-  <button type="button" className={`pg-saved is-${state}`} aria-disabled={state === 'done' || !onSelect} onClick={state === 'done' ? undefined : onSelect}>
-    <Icon name={STRIP[state].icon} size={22} fill />
-    <span className="sv-t">
-      <b>Thẻ đến hạn</b>
-      <span className="sv-w">
-        {state === 'due' ? `${total} thẻ` : state === 'done' ? 'Đã ôn xong hôm nay' : 'Bạn chưa có thẻ nào cần ôn. Chọn một bộ để bắt đầu.'}
-      </span>
-    </span>
-    {state !== 'done' && onSelect && <Icon name="chevron_right" size={20} />}
-  </button>
-);
-
 export interface TodayPageProps {
   date: string;
   tasks: TodayTask[];
   quota: FlashcardQuota | null;
-  due: { state: 'due' | 'done' | 'fresh'; total: number };
-  /** Điện thoại chỉ hiện khung hạn mức và dải đến hạn ở trang chủ đề */
+  due: { state: DueState; total: number };
+  /** Điện thoại chỉ hiện dòng thẻ đến hạn và khung hạn mức, ở trang chủ đề */
   phoneVisible: boolean;
   onOpenTopic: (topic: string) => void;
   onBuy: () => void;
-  /** Không truyền: dải chỉ để xem (chưa có bộ thẻ nào) */
+  /** Không truyền (chưa có bộ thẻ nào): không có dòng thẻ đến hạn */
   onDue?: () => void;
 }
 
@@ -87,8 +83,7 @@ export const TodayPage: React.FC<TodayPageProps> = ({ date, tasks, quota, due, p
       今日の復習
     </h2>
     <p className="pg-hs">Việc hôm nay</p>
-    <TodoList tasks={tasks} onOpen={onOpenTopic} />
+    <TodoList tasks={tasks} onOpen={onOpenTopic} first={onDue && <DueRow state={due.state} total={due.total} onSelect={onDue} />} />
     {quota && <QuotaCard quota={quota} onBuy={onBuy} />}
-    <DueStrip state={due.state} total={due.total} onSelect={onDue} />
   </div>
 );

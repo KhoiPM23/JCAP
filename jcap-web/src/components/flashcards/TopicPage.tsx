@@ -83,63 +83,69 @@ export const TopicPage: React.FC<TopicPageProps> = (p) => {
         </button>
       </p>
 
-      <div className="tp-st">
-        {s.dueCards === 0 && (
-          <span className={`st ${finished ? 'ok' : s.learnedCards ? 'lr' : 'new'}`}>
-            {finished && <Icon name="task_alt" size={15} />}
-            {topicStateText(s)}
-          </span>
-        )}
-        <span className="sp" />
-        <span className="tp-n">
-          <span>
-            <b className="tnum due-t">{s.dueCards}</b> đến hạn
-          </span>
-          <span>
-            <b className="tnum">{known}</b> đã nhớ
-          </span>
-          <span>
-            <b className="tnum">{s.newCards}</b> chưa học
-          </span>
-        </span>
-      </div>
-      <svg className="sbar" viewBox="0 0 1000 6" preserveAspectRatio="none" width="100%" height="6" aria-hidden="true">
-        <rect className="sb0" width="1000" height="6" rx="3" />
-        <rect className="b-ok" width={(1000 * known) / total} height="6" rx="3" />
-        <rect className="b-due" x={(1000 * known) / total} width={(1000 * s.dueCards) / total} height="6" rx="3" />
-      </svg>
-      {s.dueCards === 0 && s.newCards === 0 && s.nextDueAt && (
-        <p className="tp-next">
-          <Icon name="event" size={16} />
-          Đến hạn kế tiếp: {formatVnDate(s.nextDueAt)}
-        </p>
-      )}
-
-      <div className="tp-a">
-        <div className="tp-m">
-          {actions.due && (
-            <Button variant="primary" icon="event_repeat" onClick={p.onDue}>
-              Ôn {s.dueCards} thẻ đến hạn
-            </Button>
-          )}
-          {actions.learnNew && (
-            <Button variant={actions.newVariant} icon="school" onClick={p.onNew}>
-              {actions.newLabel}
-            </Button>
-          )}
-          {actions.free && (
-            <Button variant={actions.freeVariant} icon="all_inclusive" onClick={p.onFree}>
-              Ôn thêm tự do
-            </Button>
+      {/* Thanh tiến độ, chú giải và nút cùng một cột, cùng chiều rộng với bảng từ */}
+      <div className="tp-pb">
+        <svg className="sbar" viewBox="0 0 1000 4" preserveAspectRatio="none" width="100%" height="4" aria-hidden="true">
+          <rect className="sb0" width="1000" height="4" rx="2" />
+          <rect className="b-due" width={(1000 * s.dueCards) / total} height="4" rx="2" />
+          <rect className="b-ok" x={(1000 * s.dueCards) / total} width={(1000 * known) / total} height="4" rx="2" />
+        </svg>
+        <div className="tp-st">
+          <ul className="tp-n">
+            {(
+              [
+                ['d-due', s.dueCards, 'đến hạn'],
+                ['d-ok', known, 'đã nhớ'],
+                ['d-new', s.newCards, 'chưa học'],
+              ] as const
+            ).map(([dot, n, label]) => (
+              <li key={dot} className={n ? undefined : 'z'}>
+                <span className={`lg-dot ${dot}`} aria-hidden="true" />
+                <b className="tnum">{n}</b> <span>{label}</span>
+              </li>
+            ))}
+          </ul>
+          <span className="sp" />
+          {s.dueCards === 0 && (
+            <span className={`st ${finished ? 'ok' : s.learnedCards ? 'lr' : 'new'}`}>
+              {finished && <Icon name="task_alt" size={15} />}
+              {topicStateText(s)}
+            </span>
           )}
         </div>
-        <div className="tp-s">
-          <Button variant="secondary" icon="visibility" onClick={p.onCards}>
-            Xem cả thẻ
-          </Button>
-          <Button variant="secondary" icon="quiz" onClick={p.onTest}>
-            Làm bài kiểm tra
-          </Button>
+        {s.dueCards === 0 && s.newCards === 0 && s.nextDueAt && (
+          <p className="tp-next">
+            <Icon name="event" size={16} />
+            Đến hạn kế tiếp: {formatVnDate(s.nextDueAt)}
+          </p>
+        )}
+
+        <div className="tp-a">
+          <div className="tp-m">
+            {actions.due && (
+              <Button variant="primary" icon="event_repeat" onClick={p.onDue}>
+                Ôn {s.dueCards} thẻ đến hạn
+              </Button>
+            )}
+            {actions.learnNew && (
+              <Button variant={actions.newVariant} icon="school" onClick={p.onNew}>
+                {actions.newLabel}
+              </Button>
+            )}
+            {actions.free && (
+              <Button variant={actions.freeVariant} icon="all_inclusive" onClick={p.onFree}>
+                Ôn thêm tự do
+              </Button>
+            )}
+          </div>
+          <div className="tp-s">
+            <Button variant="ghost" icon="visibility" onClick={p.onCards}>
+              Xem cả thẻ
+            </Button>
+            <Button variant="ghost" icon="quiz" onClick={p.onTest}>
+              Làm bài kiểm tra
+            </Button>
+          </div>
         </div>
       </div>
       {p.count > 1 && (
