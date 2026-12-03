@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useAuth } from '../../contexts/AuthContext';
+import { roleplayResultService } from '../../services/roleplayResultService';
 import { ukiyoSound } from '../../utils/ukiyoSoundEngine';
 
 const Sparkles: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
@@ -117,14 +117,18 @@ export interface OmikujiFortune {
   luckyNumber: number;
 }
 
-export const COIN_REWARDS: Record<OmikujiRank, { coins: number; labelVi: string; shortLabelVi: string; kanjiTitle: string }> = {
-  大吉: { coins: 15, labelVi: 'Đại Cát Phúc Lộc', shortLabelVi: 'Đại Cát', kanjiTitle: '大吉福禄' },
-  中吉: { coins: 10, labelVi: 'Trung Cát Hưng Vượng', shortLabelVi: 'Trung Cát', kanjiTitle: '中吉興旺' },
-  小吉: { coins: 5, labelVi: 'Tiểu Cát Tiến Bộ', shortLabelVi: 'Tiểu Cát', kanjiTitle: '小吉進歩' },
-  吉: { coins: 5, labelVi: 'Cát Tường Bình An', shortLabelVi: 'Cát Tường', kanjiTitle: '吉事円満' },
-  末吉: { coins: 3, labelVi: 'Mạt Cát Hậu Vận', shortLabelVi: 'Mạt Cát', kanjiTitle: '大器晩成' },
-  凶: { coins: 3, labelVi: 'Hóa Hung Thành Cát', shortLabelVi: 'Khởi sắc', kanjiTitle: '厄災消除' },
+/** Tên quẻ. Số Credit thưởng do server tính (RoleplayRankPolicy.Omikuji), giao diện chỉ hiển thị. */
+export const OMIKUJI_LABELS: Record<OmikujiRank, { labelVi: string; shortLabelVi: string; kanjiTitle: string }> = {
+  大吉: { labelVi: 'Đại Cát Phúc Lộc', shortLabelVi: 'Đại Cát', kanjiTitle: '大吉福禄' },
+  中吉: { labelVi: 'Trung Cát Hưng Vượng', shortLabelVi: 'Trung Cát', kanjiTitle: '中吉興旺' },
+  小吉: { labelVi: 'Tiểu Cát Tiến Bộ', shortLabelVi: 'Tiểu Cát', kanjiTitle: '小吉進歩' },
+  吉: { labelVi: 'Cát Tường Bình An', shortLabelVi: 'Cát Tường', kanjiTitle: '吉事円満' },
+  末吉: { labelVi: 'Mạt Cát Hậu Vận', shortLabelVi: 'Mạt Cát', kanjiTitle: '大器晩成' },
+  凶: { labelVi: 'Hóa Hung Thành Cát', shortLabelVi: 'Khởi sắc', kanjiTitle: '厄災消除' },
 };
+
+const isOmikujiRank = (value: unknown): value is OmikujiRank =>
+  typeof value === 'string' && value in OMIKUJI_LABELS;
 
 const OMIKUJI_DATABASE: Record<OmikujiRank, OmikujiFortune[]> = {
   大吉: [
@@ -238,19 +242,27 @@ const OMIKUJI_DATABASE: Record<OmikujiRank, OmikujiFortune[]> = {
 };
 
 export interface OmikujiFortuneCardProps {
-  score: number;
+  /** Id kết quả buổi luyện (RoleplayResult.Id), dùng để nhận thưởng */
+  resultId: number;
   scenarioTitle?: string;
-  resultId?: string | number;
+  /** Quẻ và số Credit thưởng do server tính */
+  rank?: string;
+  rewardCredits?: number;
+  /** Khác null: buổi này đã nhận thưởng */
+  claimedAt?: string | null;
+  claimAction?: string | null;
   className?: string;
 }
 
 export const OmikujiFortuneCard: React.FC<OmikujiFortuneCardProps> = ({
-  score,
-  scenarioTitle,
   resultId,
+  scenarioTitle,
+  rank,
+  rewardCredits,
+  claimedAt,
+  claimAction: initialClaimAction,
   className = '',
 }) => {
-  const { user } = useAuth();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [ceremonyStep, setCeremonyStep] = useState<'shaking' | 'revealedStick' | 'unfurled'>('shaking');
   const timersRef = useRef<number[]>([]);
@@ -262,39 +274,24 @@ export const OmikujiFortuneCard: React.FC<OmikujiFortuneCardProps> = ({
 
   useEffect(() => clearCeremonyTimers, []);
 
-  const storageKey = resultId ? `jcap_omikuji_claimed_${resultId}` : null;
-  const [hasClaimedCoins, setHasClaimedCoins] = useState<boolean>(() => {
-    if (typeof window !== 'undefined' && storageKey) {
-      return localStorage.getItem(storageKey) === 'true';
-    }
-    return false;
-  });
-  const [claimAction, setClaimAction] = useState<'tied' | 'saved' | null>(() => {
-    if (typeof window !== 'undefined' && storageKey) {
-      const savedType = localStorage.getItem(`${storageKey}_type`);
-      return (savedType as 'tied' | 'saved') || null;
-    }
-    return null;
-  });
+  // Trạng thái nhận thưởng lấy từ server, không lưu ở trình duyệt
+  const [hasClaimedCoins, setHasClaimedCoins] = useState<boolean>(Boolean(claimedAt));
+  const [claimAction, setClaimAction] = useState<'tied' | 'saved' | null>(
+    initialClaimAction === 'tied' || initialClaimAction === 'saved' ? initialClaimAction : null,
+  );
+  const [isClaiming, setIsClaiming] = useState(false);
+  const [claimError, setClaimError] = useState<string | null>(null);
 
-  const deducedRank: OmikujiRank = (() => {
-    if (score >= 90) return '大吉';
-    if (score >= 78) return '中吉';
-    if (score >= 68) return '小吉';
-    if (score >= 55) return '吉';
-    if (score >= 40) return '末吉';
-    return '凶';
-  })();
-
+  const deducedRank: OmikujiRank = isOmikujiRank(rank) ? rank : '吉';
   const activeFortune = OMIKUJI_DATABASE[deducedRank][0];
-  const reward = COIN_REWARDS[deducedRank];
+  const reward = { ...OMIKUJI_LABELS[deducedRank], coins: rewardCredits ?? 0 };
 
   const handleOpenCeremony = () => {
     clearCeremonyTimers();
     ukiyoSound.playWoodblockSnap();
     setIsModalOpen(true);
 
-    // Nếu đã nhận xu, mở thẳng lá sớ đã thỉnh, khóa tuyệt đối việc gieo lại
+    // Đã nhận thưởng thì mở thẳng lá sớ đã thỉnh, không cho gieo lại
     if (hasClaimedCoins) {
       setCeremonyStep('unfurled');
       return;
@@ -323,29 +320,29 @@ export const OmikujiFortuneCard: React.FC<OmikujiFortuneCardProps> = ({
     setCeremonyStep('unfurled');
   };
 
-  const persistCoinClaim = (action: 'tied' | 'saved') => {
-    if (hasClaimedCoins) return;
-    ukiyoSound.playCoinJingle();
+  const persistCoinClaim = async (action: 'tied' | 'saved') => {
+    if (hasClaimedCoins || isClaiming) return;
+    setIsClaiming(true);
+    setClaimError(null);
 
-    const currentBalance = typeof user?.creditBalance === 'number' ? user.creditBalance : 0;
-    const newBalance = currentBalance + reward.coins;
+    const response = await roleplayResultService.claimOmikuji(resultId, action);
+    setIsClaiming(false);
+
+    if (!response.success || !response.data) {
+      setClaimError(response.message || 'Chưa nhận được Credit. Hãy thử lại.');
+      return;
+    }
+
+    if (!response.data.alreadyClaimed) ukiyoSound.playCoinJingle();
+    // Số dư lấy từ server sau khi đã cộng thật
     window.dispatchEvent(
       new CustomEvent('jcap_profile_updated', {
-        detail: { creditBalance: newBalance },
+        detail: { creditBalance: response.data.creditBalance },
       })
     );
 
     setHasClaimedCoins(true);
-    setClaimAction(action);
-
-    if (storageKey) {
-      try {
-        localStorage.setItem(storageKey, 'true');
-        localStorage.setItem(`${storageKey}_type`, action);
-      } catch {
-        // ignore storage errors
-      }
-    }
+    setClaimAction(response.data.action === 'tied' ? 'tied' : 'saved');
   };
 
   const getRankBadgeClasses = (rank: OmikujiRank) => {
@@ -426,7 +423,7 @@ export const OmikujiFortuneCard: React.FC<OmikujiFortuneCardProps> = ({
                   : 'bg-amber-100 text-amber-900 border border-amber-300'
               }`}
             >
-              {hasClaimedCoins ? `✓ Đã nhận +${reward.coins} Xu` : 'Lộc Xu may mắn'}
+              {hasClaimedCoins ? `Đã nhận +${reward.coins} Credit` : `Thưởng +${reward.coins} Credit`}
             </span>
           </div>
 
@@ -446,7 +443,7 @@ export const OmikujiFortuneCard: React.FC<OmikujiFortuneCardProps> = ({
                   Quẻ vận đang chờ khai mở
                 </p>
                 <p className="text-xs text-stone-700 font-medium leading-relaxed mt-0.5">
-                  Hãy lắc ống xăm để rút quẻ may mắn và nhận thưởng Xu sau phiên hội thoại.
+                  Lắc ống xăm để rút quẻ và nhận +{reward.coins} Credit cho buổi hội thoại này.
                 </p>
               </>
             )}
@@ -553,7 +550,7 @@ export const OmikujiFortuneCard: React.FC<OmikujiFortuneCardProps> = ({
                       </h3>
                       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-bold font-mono">
                         <CoinsIcon className="w-3.5 h-3.5 text-amber-700" />
-                        <span>Phúc lộc: +{reward.coins} Xu</span>
+                        <span>Phúc lộc: +{reward.coins} Credit</span>
                       </div>
                     </div>
 
@@ -582,7 +579,7 @@ export const OmikujiFortuneCard: React.FC<OmikujiFortuneCardProps> = ({
                         <span className="inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300/80 text-[11px] font-bold font-mono">
                           <CoinsIcon className="w-3 h-3 text-amber-700" />
                           <span>
-                            {hasClaimedCoins ? `Đã nhận +${reward.coins} Xu` : `Phúc lộc: +${reward.coins} Xu`}
+                            {hasClaimedCoins ? `Đã nhận +${reward.coins} Credit` : `Phúc lộc: +${reward.coins} Credit`}
                           </span>
                         </span>
                       </div>
@@ -630,7 +627,7 @@ export const OmikujiFortuneCard: React.FC<OmikujiFortuneCardProps> = ({
                       ))}
                     </div>
 
-                    {/* Hành động nghi thức — Khóa hoàn toàn re-roll sau khi nhận xu */}
+                    {/* Nhận thưởng: mỗi buổi một lần, server chặn nhận lần hai */}
                     <div className="pt-2.5 border-t border-stone-200/80">
                       {hasClaimedCoins ? (
                         <div className="space-y-2">
@@ -638,8 +635,8 @@ export const OmikujiFortuneCard: React.FC<OmikujiFortuneCardProps> = ({
                             <CoinsIcon className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                             <span>
                               {claimAction === 'tied'
-                                ? `Đã buộc sớ giải hạn · Nhận +${reward.coins} Xu bình an`
-                                : `Đã thỉnh bùa hộ mệnh · Nhận +${reward.coins} Xu may mắn`}
+                                ? `Đã buộc sớ giải hạn · Nhận +${reward.coins} Credit`
+                                : `Đã thỉnh bùa hộ mệnh · Nhận +${reward.coins} Credit`}
                             </span>
                           </div>
                           <button
@@ -653,21 +650,28 @@ export const OmikujiFortuneCard: React.FC<OmikujiFortuneCardProps> = ({
                       ) : activeFortune.rank === '凶' || activeFortune.rank === '末吉' ? (
                         <button
                           type="button"
-                          onClick={() => persistCoinClaim('tied')}
+                          onClick={() => void persistCoinClaim('tied')}
+                          disabled={isClaiming}
                           className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-stone-900 px-5 py-2.5 text-xs font-bold text-white hover:bg-black transition active:scale-[0.98] cursor-pointer shadow-xs"
                         >
                           <CoinsIcon className="w-4 h-4 text-amber-300" />
-                          <span>Buộc sớ giải hạn & Nhận +{reward.coins} Xu</span>
+                          <span>{isClaiming ? 'Đang nhận Credit…' : `Buộc sớ giải hạn & Nhận +${reward.coins} Credit`}</span>
                         </button>
                       ) : (
                         <button
                           type="button"
-                          onClick={() => persistCoinClaim('saved')}
+                          onClick={() => void persistCoinClaim('saved')}
+                          disabled={isClaiming}
                           className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#991B1B] to-[#B91C1C] px-5 py-2.5 text-xs font-bold text-white hover:brightness-110 transition active:scale-[0.98] cursor-pointer shadow-xs"
                         >
                           <CoinsIcon className="w-4 h-4 text-amber-200" />
-                          <span>Thỉnh bùa bình an & Nhận +{reward.coins} Xu</span>
+                          <span>{isClaiming ? 'Đang nhận Credit…' : `Thỉnh bùa bình an & Nhận +${reward.coins} Credit`}</span>
                         </button>
+                      )}
+                      {claimError && (
+                        <p role="alert" className="mt-2 text-center text-xs font-semibold text-[var(--danger)]">
+                          {claimError}
+                        </p>
                       )}
                     </div>
                   </div>

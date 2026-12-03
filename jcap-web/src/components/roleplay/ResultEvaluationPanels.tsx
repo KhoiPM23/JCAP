@@ -1,16 +1,23 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRightIcon, CheckIcon } from "../common/Icons";
+import { resolveRank } from "../../utils/roleplayRank";
 
-export const getGaugeRank = (s: number) => {
-  if (s >= 90) return { title: "XUẤT SẮC", color: "text-amber-300" };
-  if (s >= 80) return { title: "THÀNH THẠO", color: "text-emerald-300" };
-  if (s >= 70) return { title: "KHÁ TỐT", color: "text-sky-300" };
-  if (s >= 60) return { title: "ĐẠT CHUẨN", color: "text-blue-200" };
-  return { title: "CHƯA ĐẠT", color: "text-rose-300" };
+/** Tên hạng dưới vòng điểm: cùng thang với danh sách (極 ≥ 95, 優 ≥ 90, 良 ≥ 80, 可 ≥ 60, 研 < 60), không dùng chữ "đạt" */
+export const getGaugeRank = (s: number, kanjiRank?: string | null) => {
+  const rank = resolveRank(kanjiRank, s);
+  const color =
+    rank.code === "極" || rank.code === "優"
+      ? "text-amber-300"
+      : rank.code === "良"
+        ? "text-emerald-300"
+        : rank.code === "可"
+          ? "text-sky-300"
+          : "text-rose-300";
+  return { title: rank.name, color };
 };
 
-export const AnimatedScoreGauge = ({ score }: { score: number }) => {
+export const AnimatedScoreGauge = ({ score, kanjiRank }: { score: number; kanjiRank?: string | null }) => {
   // Điểm số không chạy từ 0 mà hiệu chỉnh từ khoảng cận đích (e.g. 70% điểm thực tế)
   const startScore = useMemo(() => {
     if (score <= 15) return 0;
@@ -18,7 +25,7 @@ export const AnimatedScoreGauge = ({ score }: { score: number }) => {
   }, [score]);
   const [displayScore, setDisplayScore] = useState(startScore);
   const [fillPercent, setFillPercent] = useState(0);
-  const rankInfo = useMemo(() => getGaugeRank(score), [score]);
+  const rankInfo = useMemo(() => getGaugeRank(score, kanjiRank), [score, kanjiRank]);
 
   // Xác định hệ 3 màu động theo tiêu chuẩn: Đạt chuẩn (>= 75: Xanh ngọc), Trung bình (50-74: Vàng hổ phách), Thấp (< 50: Đỏ son)
   const colorTier = useMemo(() => {

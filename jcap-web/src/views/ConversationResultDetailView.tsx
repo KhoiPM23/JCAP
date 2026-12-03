@@ -38,6 +38,7 @@ import { ukiyoSound } from "../utils/ukiyoSoundEngine";
 import { sanitizeDisplayJapanese, alignFuriganaWithOriginal, cleanPedagogicMeaning } from "../utils/japaneseSanitizer";
 import { resolveMediaUrl, resolveApiUrl } from "../utils/apiBase";
 import { parseGeneralFeedbackSections } from "../utils/feedbackParser";
+import { notPassedReason, resolveRank } from "../utils/roleplayRank";
 import {
   buildAdaptiveRecommendations,
   cleanAdjustmentCategory,
@@ -556,7 +557,8 @@ export const ConversationResultDetailView: React.FC = () => {
     }
   };
 
-  const [isTranscriptOpen, setIsTranscriptOpen] = useState(false);
+  // Lời thoại hiện sẵn khi mở tab, không cần thêm nút "Mở rộng đoạn thoại"
+  const [isTranscriptOpen, setIsTranscriptOpen] = useState(true);
   const [isBreakdownOpen, setIsBreakdownOpen] = useState(false);
   const [expandedTurnIds, setExpandedTurnIds] = useState<Set<number>>(new Set());
   const [turnFilter, setTurnFilter] = useState<'all' | 'good' | 'warning'>('all');
@@ -591,6 +593,18 @@ export const ConversationResultDetailView: React.FC = () => {
       warning,
     };
   }, [result?.messages]);
+
+  // Các lượt cần lưu ý mở sẵn phần đánh giá để thấy ngay chỗ sai
+  useEffect(() => {
+    const flagged = (result?.messages || [])
+      .filter((m) => {
+        if ((m.sender || '').toLowerCase() !== 'user' || !m.id) return false;
+        const status = (m.linguisticFeedback?.quickStatus || m.linguisticFeedback?.status || 'good').toLowerCase();
+        return status === 'warning' || status === 'error';
+      })
+      .map((m) => m.id as number);
+    setExpandedTurnIds(new Set(flagged));
+  }, [result?.id, result?.messages]);
 
   const handleSetTurnFilter = (filter: 'all' | 'good' | 'warning') => {
     setTurnFilter(filter);
@@ -962,6 +976,17 @@ export const ConversationResultDetailView: React.FC = () => {
     );
   }
 
+  // Hạng theo điểm (một thang cho cả danh sách và trang này); đạt/chưa đạt là điều kiện riêng
+  const rank = resolveRank(result.kanjiRank, result.overallScore);
+  const notPassed = notPassedReason(
+    result.passStatus,
+    result.overallScore,
+    result.completedMissions?.length || 0,
+    result.allMissions?.length || 0,
+  );
+  // Buổi gõ phím: server không chấm Trôi chảy và tính lại ba phần còn lại 50 / 37,5 / 12,5
+  const isVoiceExempt = Boolean(result.scoreBreakdown?.isVoiceExempt);
+
   return (
     <div data-theme="phong-luyen" style={{ background: 'transparent' }} className="jx-touch-page relative py-2 px-1 sm:px-2">
       <section className="mx-auto w-full max-w-5xl pb-10">
@@ -1090,8 +1115,15 @@ export const ConversationResultDetailView: React.FC = () => {
                   }`}
                 >
                   <span className="font-sans">
-                    {result.passStatus ? "ĐẠT CHUẨN" : "CHƯA ĐẠT"}
+                    {result.passStatus ? "Đạt" : "Chưa đạt"}
                   </span>
+                </span>
+
+                <span
+                  className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white border border-white/20"
+                  title="Hạng theo điểm: 極 từ 95, 優 từ 90, 良 từ 80, 可 từ 60, 研 dưới 60"
+                >
+                  <span className="font-jp">{rank.code}</span> · {rank.name}
                 </span>
               </div>
 
@@ -1160,7 +1192,7 @@ export const ConversationResultDetailView: React.FC = () => {
                 animated
               />
 
-              <AnimatedScoreGauge score={result.overallScore} />
+              <AnimatedScoreGauge score={result.overallScore} kanjiRank={result.kanjiRank} />
             </div>
           </div>
         </header>
@@ -1183,12 +1215,11 @@ export const ConversationResultDetailView: React.FC = () => {
               ? 'bg-rose-600'
               : 'bg-amber-600';
 
-          const headline = primaryAlert
-            ? primaryAlert.title
-            : `Phiên này chưa đạt (${result.overallScore}/100)`;
+          // Chưa đạt thì nói rõ lý do trước (ví dụ điểm cao nhưng còn thiếu nhiệm vụ)
+          const headline = notPassed ?? primaryAlert?.title ?? '';
           const detailMsg = primaryAlert
             ? primaryAlert.message
-            : 'Hãy xem lại mục cần sửa bên dưới và luyện lại một lượt nữa để giữ nhịp độ ổn định.';
+            : 'Xem lại các lượt cần lưu ý bên dưới rồi luyện lại tình huống này.';
 
           return (
             <div className={`rounded-2xl border px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-2xs ${bannerStyle}`}>
@@ -1277,22 +1308,15 @@ export const ConversationResultDetailView: React.FC = () => {
 
           return (
             <section className="mt-8 rounded-3xl border border-[var(--line)] bg-[var(--paper-50)]/95 p-5 sm:p-6 shadow-xs font-sans">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div>
-                  <h2 className="text-sm font-extrabold uppercase tracking-wider text-[var(--sumi)]">
-                    4 Trụ cột Điểm Phiên Thực chiến
-                  </h2>
-                  <p className="text-xs text-[var(--sumi-muted)] mt-0.5">
-                    Phản ánh trực tiếp kết quả buổi đối thoại này. Toàn bộ dữ liệu được đồng bộ vào Hồ sơ Năng lực.
-                  </p>
-                </div>
-                <Link
-                  to="/profile/competency"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--ai)]/30 bg-[var(--ai-soft)]/60 hover:bg-[var(--ai)] hover:text-white px-3.5 py-2 text-xs font-bold text-[var(--ai)] transition shrink-0"
-                >
-                  <span>Mở Hồ sơ Năng lực</span>
-                  <ArrowRightIcon className="w-3.5 h-3.5" />
-                </Link>
+              <div className="mb-4">
+                <h2 className="text-sm font-extrabold text-[var(--sumi)]">
+                  Điểm theo từng phần
+                </h2>
+                <p className="text-xs text-[var(--sumi-muted)] mt-0.5">
+                  {isVoiceExempt
+                    ? 'Buổi gõ phím không chấm Trôi chảy, ba phần còn lại được tính lại theo tỉ lệ.'
+                    : 'Bốn phần cộng lại thành điểm tổng của buổi này.'}
+                </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -1300,7 +1324,7 @@ export const ConversationResultDetailView: React.FC = () => {
                 <div className="rounded-2xl border border-[var(--line)] bg-white p-4 min-h-[120px] flex flex-col justify-between gap-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-bold text-[var(--sumi-muted)]">Nhiệm vụ bối cảnh</span>
-                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-700">40%</span>
+                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-700">{isVoiceExempt ? '50%' : '40%'}</span>
                   </div>
                   <div className="my-auto">
                     <strong className="text-2xl font-black font-mono text-[var(--sumi)]">{missionPct}đ</strong>
@@ -1316,7 +1340,7 @@ export const ConversationResultDetailView: React.FC = () => {
                 <div className="rounded-2xl border border-[var(--line)] bg-white p-4 min-h-[120px] flex flex-col justify-between gap-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-bold text-[var(--sumi-muted)]">Ngôn ngữ &amp; Văn phong</span>
-                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-700">30%</span>
+                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-700">{isVoiceExempt ? '37,5%' : '30%'}</span>
                   </div>
                   <div className="my-auto">
                     <strong className="text-2xl font-black font-mono text-[var(--ai)]">{langAvg}đ</strong>
@@ -1330,7 +1354,7 @@ export const ConversationResultDetailView: React.FC = () => {
                 <div className="rounded-2xl border border-[var(--line)] bg-white p-4 min-h-[120px] flex flex-col justify-between gap-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-bold text-[var(--sumi-muted)]">Phát âm &amp; Trôi chảy</span>
-                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-700">20%</span>
+                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-700">{isVoiceExempt ? 'Không tính' : '20%'}</span>
                   </div>
                   {oralAvg !== null ? (
                     <>
@@ -1344,7 +1368,7 @@ export const ConversationResultDetailView: React.FC = () => {
                   ) : (
                     <div className="my-auto">
                       <span className="inline-flex items-center rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-bold text-amber-800">
-                        Chưa chấm âm học
+                        {isVoiceExempt ? 'Buổi gõ phím, không chấm phần này' : 'Chưa chấm âm học'}
                       </span>
                     </div>
                   )}
@@ -1354,7 +1378,7 @@ export const ConversationResultDetailView: React.FC = () => {
                 <div className="rounded-2xl border border-[var(--line)] bg-white p-4 min-h-[120px] flex flex-col justify-between gap-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-bold text-[var(--sumi-muted)]">Tự chủ đàm thoại</span>
-                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-700">10%</span>
+                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-700">{isVoiceExempt ? '12,5%' : '10%'}</span>
                   </div>
                   <div className="my-auto">
                     <strong className="text-2xl font-black font-mono text-indigo-700">{autonomyVal}đ</strong>
@@ -1368,12 +1392,14 @@ export const ConversationResultDetailView: React.FC = () => {
           );
         })()}
 
-        {/* MINH BẠCH CÁCH TÍNH ĐIỂM TỔNG (SCORE BREAKDOWN & TRANSPARENCY ACCORDION) */}
+        {/* CÁCH TÍNH ĐIỂM TỔNG: chỉ hiện số liệu server gửi (scoreBreakdown); không có thì ẩn, không tự tính lại */}
+        {result.scoreBreakdown?.adjustments && result.scoreBreakdown.adjustments.length > 0 && (
         <div className="mt-6 overflow-hidden rounded-3xl border border-[var(--line)] bg-white/95 p-4 sm:p-5 shadow-xs font-sans transition-all">
           <button
             id="score-breakdown-toggle"
             type="button"
             onClick={() => setIsBreakdownOpen((prev) => !prev)}
+            aria-expanded={isBreakdownOpen}
             className="w-full flex flex-wrap items-center justify-between gap-3 text-left cursor-pointer group"
           >
             <div className="flex items-center gap-2.5">
@@ -1381,35 +1407,26 @@ export const ConversationResultDetailView: React.FC = () => {
                 <BarChartIcon className="w-4 h-4" />
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-bold text-[var(--sumi)] font-sans">
-                    Chi tiết cách tính điểm tổng
-                  </h3>
-                  <span className="text-[10px] text-[var(--ai)] font-bold bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">
-                    {isBreakdownOpen ? 'Thu gọn ▲' : 'Xem chi tiết ▼'}
-                  </span>
-                </div>
+                <h3 className="text-sm font-bold text-[var(--sumi)] font-sans">
+                  Cách tính điểm tổng
+                </h3>
                 <p className="text-[11px] text-[var(--sumi-faint)]">
-                  Quy tắc tính điểm chuẩn: 40% Nhiệm vụ + 30% Ngôn ngữ & Văn phong + 20% Độ trôi chảy & Phản xạ + 10% Tự chủ
+                  {isVoiceExempt
+                    ? 'Buổi gõ phím: 50% Nhiệm vụ + 37,5% Ngôn ngữ & Văn phong + 12,5% Tự chủ (không chấm Trôi chảy)'
+                    : '40% Nhiệm vụ + 30% Ngôn ngữ & Văn phong + 20% Trôi chảy & Phản xạ + 10% Tự chủ'}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 ml-auto">
-              <span className="text-xs font-semibold text-slate-500">
-                Tổng kết:
-              </span>
-              <span className="px-3 py-1 rounded-xl bg-[var(--ai-soft)] text-[var(--ai)] font-extrabold text-sm border border-[var(--ai)]/20 font-mono">
-                {result.overallScore}/100
-              </span>
-            </div>
+            <span className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-[var(--ai)]">
+              {isBreakdownOpen ? 'Thu gọn' : 'Xem chi tiết'}
+              <Icon name={isBreakdownOpen ? 'expand_less' : 'expand_more'} size={18} />
+            </span>
           </button>
 
           {isBreakdownOpen && (
             <div className="mt-3 pt-3 border-t border-[var(--line)] divide-y divide-stone-100 animate-slide-up">
-              {result.scoreBreakdown?.adjustments &&
-              result.scoreBreakdown.adjustments.length > 0
-                ? result.scoreBreakdown.adjustments.map((adj, idx) => (
+              {result.scoreBreakdown.adjustments.map((adj, idx) => (
                     <div
                       key={idx}
                       className="flex items-center justify-between py-2.5 text-xs"
@@ -1442,93 +1459,25 @@ export const ConversationResultDetailView: React.FC = () => {
                               : "0đ"}
                       </span>
                     </div>
-                  ))
-                : [
-                    {
-                      cat: "Nhiệm vụ kịch bản (50%)",
-                      desc: `${result.completedMissions?.length || 0}/${result.allMissions?.length || result.completedMissions?.length || 1} mục tiêu hoàn thành`,
-                      pts: Math.round(
-                        ((result.completedMissions?.length || 0) /
-                          Math.max(
-                            1,
-                            result.allMissions?.length ||
-                              result.completedMissions?.length ||
-                              1,
-                          )) *
-                          50,
-                      ),
-                    },
-                    {
-                      cat: "Ngữ pháp & Cấu trúc (20%)",
-                      desc: `Độ chính xác thể, chia động từ và trợ từ (${result.grammarScore}/100)`,
-                      pts: Math.round(result.grammarScore * 0.2),
-                    },
-                    {
-                      cat: "Vốn từ vựng (20%)",
-                      desc: `Sử dụng đúng từ ngữ chủ đề và phản xạ từ vựng (${result.vocabularyScore}/100)`,
-                      pts: Math.round(result.vocabularyScore * 0.2),
-                    },
-                    {
-                      cat: "Văn phong & Phép lịch sự (10%)",
-                      desc: `Văn phong giao tiếp phù hợp bối cảnh (${result.impressionScore}/100)`,
-                      pts: Math.round(result.impressionScore * 0.1),
-                    },
-                    {
-                      cat: "Độ tự chủ giao tiếp",
-                      desc:
-                        (result.autonomyScore ?? 100) >= 95
-                          ? "Tự chủ 100% (Phản xạ độc lập, không dựa dẫm câu gợi ý)"
-                          : `Điểm tự chủ ${result.autonomyScore ?? 100}/100 (Có mở xem mẫu câu hoặc hỗ trợ bản dịch)`,
-                      pts:
-                        (result.autonomyScore ?? 100) >= 95
-                          ? 0
-                          : -Math.round(
-                              (100 - (result.autonomyScore ?? 100)) / 10,
-                            ),
-                    },
-                  ].map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-center justify-between py-2.5 text-xs"
-                    >
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-                        <span className="font-bold text-slate-800 min-w-[200px]">
-                          {item.cat}
-                        </span>
-                        <span className="text-slate-500 text-[11px]">
-                          {item.desc}
-                        </span>
-                      </div>
-                      <span
-                        className={`shrink-0 font-bold font-mono text-xs px-2.5 py-0.5 rounded-lg border ${
-                          item.pts > 0
-                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                            : item.pts < 0
-                              ? "bg-rose-50 text-rose-700 border-rose-200"
-                              : "bg-slate-50 text-slate-600 border-slate-200"
-                        }`}
-                      >
-                        {item.pts > 0
-                          ? `+${item.pts}đ`
-                          : item.pts < 0
-                            ? `${item.pts}đ`
-                            : "0đ"}
-                      </span>
-                    </div>
                   ))}
             </div>
           )}
         </div>
+        )}
 
         {/* 3 SEGMENTED RESULT TABS (Chống ngợp chữ — Chia nhóm đọc có chủ đích) */}
         <div className="mt-7 flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--line)] bg-[var(--paper-100)]/80 p-1.5 font-sans">
           {[
             { key: 'overview' as const, label: 'Tổng quan & Nhận xét', badge: null },
-            { key: 'transcript' as const, label: 'Chi tiết Lời thoại', badge: result.messages?.length || 0 },
+            {
+              key: 'transcript' as const,
+              label: turnCounts.warning > 0 ? `Lời thoại · ${turnCounts.warning} lượt cần lưu ý` : 'Lời thoại',
+              badge: null,
+            },
             {
               key: 'reinforcement' as const,
-              label: 'Củng cố & Lộ trình',
-              badge: (result.weakVocabularies?.length || 0) + (result.weakGrammars?.length || 0),
+              label: 'Luyện tiếp',
+              badge: ((result.weakVocabularies?.length || 0) + (result.weakGrammars?.length || 0)) || null,
             },
           ].map((tab) => {
             const isActive = activeResultTab === tab.key;
@@ -1596,20 +1545,19 @@ export const ConversationResultDetailView: React.FC = () => {
                     </span>
                   </div>
 
+                  {/* Điểm tổng đã có ở đầu trang; ô này chỉ so với lần trước */}
                   <div className="bg-[var(--paper-100)] rounded-2xl p-3 border border-[var(--line)]/60 mb-2.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-[11px] font-medium text-[var(--sumi-faint)]">Điểm phiên này:</span>
-                      <strong className="text-sm font-black text-[var(--sumi)] font-mono">{attempt.overallScore}đ</strong>
-                    </div>
-                    {attempt.previousOverallScore !== undefined && attempt.previousOverallScore !== null && (
-                      <div className="flex items-center justify-between text-xs mt-1 pt-1 border-t border-[var(--line)]/40">
-                        <span className="text-[10px] text-[var(--sumi-faint)]">Lần trước: {attempt.previousOverallScore}đ</span>
-                        <span className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.2 text-[10px] font-bold font-mono ${
+                    {attempt.previousOverallScore !== undefined && attempt.previousOverallScore !== null ? (
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="text-[11px] font-medium text-[var(--sumi-faint)]">So với lần trước ({attempt.previousOverallScore} điểm)</span>
+                        <span className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-bold font-mono ${
                           attempt.scoreDelta > 0 ? 'bg-emerald-100 text-emerald-800' : attempt.scoreDelta === 0 ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800'
                         }`}>
-                          {attempt.scoreDelta > 0 ? `▲ +${attempt.scoreDelta}đ` : attempt.scoreDelta === 0 ? '― 0đ' : `▼ ${attempt.scoreDelta}đ`}
+                          {attempt.scoreDelta > 0 ? `+${attempt.scoreDelta}` : attempt.scoreDelta === 0 ? 'Bằng' : `${attempt.scoreDelta}`}
                         </span>
                       </div>
+                    ) : (
+                      <p className="text-[11px] font-medium text-[var(--sumi-faint)]">Lần đầu luyện tình huống này</p>
                     )}
                     {attempt.isPersonalBest && (
                       <div className="mt-1.5 flex items-center gap-1 text-[10px] font-bold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-md border border-amber-200">
@@ -1629,92 +1577,64 @@ export const ConversationResultDetailView: React.FC = () => {
 
               {/* Tile 2: Quẻ Vận Omikuji Shinto Truyền Thống & Lời Sấm Sư Phạm */}
               <OmikujiFortuneCard
-                score={result.overallScore}
+                resultId={result.id}
                 scenarioTitle={result.scenarioTitle}
-                resultId={result.id || result.roleplaySessionId}
+                rank={result.omikujiRank}
+                rewardCredits={result.omikujiRewardCredits}
+                claimedAt={result.omikujiClaimedAt}
+                claimAction={result.omikujiClaimAction}
                 className="h-full"
               />
 
-              {/* Tile 3: Mức độ hòa hợp & Ấn tượng đối thoại từ nhân vật */}
-              <div className="flex flex-col justify-between rounded-3xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/50 via-white to-sky-50/40 p-5 shadow-xs transition hover:border-indigo-300 hover:shadow-sm">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2 min-w-0 max-w-[calc(100%-80px)]">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 to-sky-500 text-white text-base shadow-2xs shrink-0">
-                        <CheckCircleIcon className="w-4 h-4 text-white" />
+              {/* Tile 3: Quan hệ với nhân vật — chỉ dữ liệu server lưu (mức thân thiết, danh xưng) */}
+              {(() => {
+                const affinity = Math.min(100, Math.max(0, Math.round(result.npcAffinityScore ?? 0)));
+                return (
+                  <div className="flex flex-col justify-between rounded-3xl border border-[var(--line)] bg-white/95 p-5 shadow-xs">
+                    <div>
+                      <div className="flex items-center gap-2 mb-3 min-w-0">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--ai-soft)] text-[var(--ai)] shrink-0">
+                          <CheckCircleIcon className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="text-xs font-bold text-[var(--sumi)] font-sans truncate">
+                            Quan hệ với nhân vật
+                          </h3>
+                          <p className="text-[10px] text-[var(--sumi-muted)] truncate">
+                            {result.aiPersona || 'Nhân vật AI'}
+                          </p>
+                        </div>
                       </div>
-                      <div className="min-w-0 truncate">
-                        <h3 className="text-xs font-bold text-indigo-950 font-sans truncate">
-                          Ấn tượng đối thoại
-                        </h3>
-                        <p className="text-[10px] text-indigo-700/80 truncate">
-                          {result.aiPersona || 'Đối tác hội thoại'}
-                        </p>
-                      </div>
-                    </div>
-                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold shrink-0 whitespace-nowrap ${
-                      result.overallScore >= 80
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : result.overallScore >= 60
-                        ? 'bg-sky-100 text-sky-800'
-                        : 'bg-amber-100 text-amber-800'
-                    }`}>
-                      {result.overallScore >= 80 ? 'Thiện cảm cao' : result.overallScore >= 60 ? 'Thuận lợi' : 'Cần trau chuốt'}
-                    </span>
-                  </div>
 
-                  <div className="mb-2">
-                    <span className="inline-block rounded-full bg-indigo-100 text-indigo-900 px-2.5 py-0.5 text-[11px] font-bold border border-indigo-200 mb-1">
-                      {result.overallScore >= 80
-                        ? 'Giao tiếp chuẩn mực · Lịch thiệp'
-                        : result.overallScore >= 60
-                        ? 'Đàm thoại trôi chảy · Hiểu ý'
-                        : 'Đôi chỗ ngập ngừng · Cần rèn thêm'}
-                    </span>
-                    <p className="text-[11px] text-[var(--sumi)] font-medium leading-relaxed">
-                      {(() => {
-                        const persona = (result.aiPersona || '').toLowerCase();
-                        if (persona.includes('quán') || persona.includes('店員') || persona.includes('nhân viên')) {
-                          return result.overallScore >= 75
-                            ? 'Nhân viên phục vụ rất hài lòng với cách gọi món nhanh nhẹn và đúng quy tắc của bạn.'
-                            : 'Nhân viên cơ bản đã hiểu ý bạn, hãy chú ý nói rõ trợ từ và số lượng hơn nhé.';
-                        }
-                        if (persona.includes('ga') || persona.includes('駅員')) {
-                          return result.overallScore >= 75
-                            ? 'Nhân viên nhà ga nắm bắt yêu cầu tức thì, hướng dẫn lộ trình thuận lợi.'
-                            : 'Nhân viên nhà ga cần hỏi lại một số thông tin để xác nhận đúng tuyến tàu.';
-                        }
-                        if (persona.includes('phỏng vấn') || persona.includes('面接') || persona.includes('quản lý')) {
-                          return result.overallScore >= 75
-                            ? 'Người phỏng vấn đánh giá cao thái độ lễ độ, dùng từ khiêm nhường chuẩn mực.'
-                            : 'Cần chú ý duy trì thể lịch sự (です・ます) và tự tin mở rộng ý trả lời hơn.';
-                        }
-                        return 'Đối phương cảm thấy cuộc trò chuyện diễn ra tự nhiên, hiểu rõ thông điệp bạn truyền tải.';
-                      })()}
-                    </p>
-                  </div>
-                </div>
-
-                {(() => {
-                  const rapportPct = Math.min(100, Math.max(20, Math.round(result.impressionScore || result.overallScore)));
-                  return (
-                    <div className="pt-2 border-t border-indigo-100">
-                      <div className="flex items-center justify-between text-[10px] text-indigo-800 font-medium mb-1">
-                        <span>Độ hòa hợp &amp; thông suốt</span>
-                        <span className="font-extrabold font-mono text-indigo-950">
-                          {rapportPct}%
+                      {result.npcRelationshipTitle && (
+                        <span className="inline-block rounded-full bg-[var(--ai-soft)] text-[var(--ai)] px-2.5 py-0.5 text-[11px] font-bold border border-[var(--ai)]/20">
+                          {result.npcRelationshipTitle}
                         </span>
+                      )}
+                      <p className="mt-2 text-[11px] text-[var(--sumi-muted)] leading-relaxed">
+                        Mỗi buổi đạt với nhân vật này tăng thêm 10 điểm thân thiết.
+                      </p>
+                    </div>
+
+                    <div className="pt-2 mt-3 border-t border-[var(--line)]">
+                      <div className="flex items-center justify-between text-[10px] text-[var(--sumi-muted)] font-medium mb-1">
+                        <span>Mức thân thiết</span>
+                        <span className="font-extrabold font-mono text-[var(--sumi)]">{affinity}/100</span>
                       </div>
-                      <div className="w-full h-2 bg-indigo-100 rounded-full overflow-hidden p-0.5 border border-indigo-200">
-                        <div
-                          className="h-full bg-gradient-to-r from-indigo-500 to-teal-500 rounded-full transition-all duration-1000 ease-out"
-                          style={{ width: `${rapportPct}%` }}
-                        />
+                      <div
+                        className="w-full h-2 bg-[var(--paper-200)] rounded-full overflow-hidden"
+                        role="progressbar"
+                        aria-label="Mức thân thiết với nhân vật"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={affinity}
+                      >
+                        <div className="h-full bg-[var(--ai)] rounded-full" style={{ width: `${affinity}%` }} />
                       </div>
                     </div>
-                  );
-                })()}
-              </div>
+                  </div>
+                );
+              })()}
             </div>
           );
         })()}
@@ -2118,55 +2038,6 @@ export const ConversationResultDetailView: React.FC = () => {
 
         {activeResultTab === 'reinforcement' && (
         <>
-        {/* ============================================================ */}
-        {/* KHỐI ĐỀ XUẤT CỦNG CỐ THEO CHỦ ĐỀ LIÊN KẾT KHO HỌC LIỆU       */}
-        {/* ============================================================ */}
-        {result && (() => {
-          const currentScenario = availableScenarios.find((s) => s.id === result.scenarioId);
-          const topicCode = currentScenario?.topicCode || 'DINING';
-          const topicName = currentScenario?.topicName || (topicCode === 'DINING' ? 'Ẩm thực' : topicCode === 'TRANSPORT' ? 'Di chuyển' : 'Đời sống');
-
-          return (
-            <div className="mt-6 overflow-hidden rounded-3xl border border-[var(--line-strong)] bg-gradient-to-r from-[var(--paper-50)] via-white to-[var(--ai-soft)]/40 p-5 sm:p-6 shadow-xs washi-parchment relative">
-              <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                <div className="flex items-start gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-[var(--ai-soft)] border border-[var(--ai)]/30 text-[var(--ai)] flex items-center justify-center shrink-0 shadow-2xs">
-                    <BookOpenIcon className="w-6 h-6 text-[var(--ai)]" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--ai)] font-mono">
-                        Kho học liệu chủ đề
-                      </span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--ai)] text-white">
-                        {topicName}
-                      </span>
-                    </div>
-                    <h3 className="text-base font-bold text-[var(--sumi)] font-sans mt-0.5">
-                      Củng cố kiến thức theo chủ đề: {topicName}
-                    </h3>
-                    <p className="mt-1 text-xs text-[var(--sumi-muted)] leading-relaxed max-w-xl font-sans">
-                      Luyện tập chuyên sâu bài học từ vựng, ngữ pháp tương ứng trong kho học liệu để chuẩn bị cho các phiên đối thoại cấp độ cao hơn.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/learning/topics?topic=${topicCode}`)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--ai)] hover:bg-[var(--ai-hover)] active:scale-95 text-white font-bold text-xs shadow-xs transition cursor-pointer tactile-press"
-                  >
-                    <BookOpenIcon className="w-4 h-4" />
-                    <span>Mở kho học liệu chủ đề</span>
-                    <ArrowRightIcon className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          );
-        })()}
-
         {/* ============================================================ */}
         {/* LỘ TRÌNH CỦNG CỐ THÍCH ỨNG (ADAPTIVE REINFORCEMENT PATH)     */}
         {/* ============================================================ */}
@@ -2692,14 +2563,6 @@ export const ConversationResultDetailView: React.FC = () => {
                     </button>
                   </div>
                 )}
-
-                <button
-                  type="button"
-                  onClick={() => setIsTranscriptOpen(!isTranscriptOpen)}
-                  className="rounded-xl border border-[var(--line)] bg-white px-3 py-1 text-xs font-semibold text-[var(--sumi-muted)] hover:bg-[var(--paper-100)] active:scale-95 transition shadow-2xs font-sans cursor-pointer"
-                >
-                  {isTranscriptOpen ? "Thu gọn đoạn thoại ▲" : "Mở rộng đoạn thoại ▼"}
-                </button>
               </div>
             </div>
 
@@ -3326,17 +3189,6 @@ export const ConversationResultDetailView: React.FC = () => {
                       <span>{isStartingBlind ? "Đang mở phòng..." : "Thử thách phản xạ 10s"}</span>
                     </button>
                   )}
-                  <Link
-                    to="/profile/competency"
-                    className="inline-flex items-center gap-1.5 rounded-2xl border border-[var(--line)] bg-white hover:bg-[var(--paper-100)] px-3.5 py-2 text-xs font-bold text-[var(--sumi)] shadow-2xs active:scale-95 transition cursor-pointer"
-                  >
-                    <svg className="w-3.5 h-3.5 text-[var(--ai)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="18" y1="20" x2="18" y2="10" />
-                      <line x1="12" y1="20" x2="12" y2="4" />
-                      <line x1="6" y1="20" x2="6" y2="14" />
-                    </svg>
-                    <span>Bản đồ năng lực</span>
-                  </Link>
                 </div>
               </div>
 
@@ -3447,6 +3299,55 @@ export const ConversationResultDetailView: React.FC = () => {
             </section>
           );
         })()}
+
+        {/* ============================================================ */}
+        {/* KHỐI ĐỀ XUẤT CỦNG CỐ THEO CHỦ ĐỀ LIÊN KẾT KHO HỌC LIỆU       */}
+        {/* ============================================================ */}
+        {result && (() => {
+          const currentScenario = availableScenarios.find((s) => s.id === result.scenarioId);
+          const topicCode = currentScenario?.topicCode || 'DINING';
+          const topicName = currentScenario?.topicName || (topicCode === 'DINING' ? 'Ẩm thực' : topicCode === 'TRANSPORT' ? 'Di chuyển' : 'Đời sống');
+
+          return (
+            <div className="mt-6 overflow-hidden rounded-3xl border border-[var(--line-strong)] bg-gradient-to-r from-[var(--paper-50)] via-white to-[var(--ai-soft)]/40 p-5 sm:p-6 shadow-xs washi-parchment relative">
+              <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-12 h-12 rounded-2xl bg-[var(--ai-soft)] border border-[var(--ai)]/30 text-[var(--ai)] flex items-center justify-center shrink-0 shadow-2xs">
+                    <BookOpenIcon className="w-6 h-6 text-[var(--ai)]" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--ai)] font-mono">
+                        Kho học liệu chủ đề
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--ai)] text-white">
+                        {topicName}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-bold text-[var(--sumi)] font-sans mt-0.5">
+                      Củng cố kiến thức theo chủ đề: {topicName}
+                    </h3>
+                    <p className="mt-1 text-xs text-[var(--sumi-muted)] leading-relaxed max-w-xl font-sans">
+                      Luyện tập chuyên sâu bài học từ vựng, ngữ pháp tương ứng trong kho học liệu để chuẩn bị cho các phiên đối thoại cấp độ cao hơn.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/learning/topics?topic=${topicCode}`)}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--ai)] hover:bg-[var(--ai-hover)] active:scale-95 text-white font-bold text-xs shadow-xs transition cursor-pointer tactile-press"
+                  >
+                    <BookOpenIcon className="w-4 h-4" />
+                    <span>Mở kho học liệu chủ đề</span>
+                    <ArrowRightIcon className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
         </>
         )}
 
@@ -3470,13 +3371,6 @@ export const ConversationResultDetailView: React.FC = () => {
               <span>Kho Flashcards</span>
             </Link>
             <Link
-              to="/profile/competency"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-white hover:border-[var(--ai)]/40 hover:bg-[var(--paper-100)] px-3.5 py-2 text-xs font-semibold text-[var(--sumi)] shadow-2xs transition active:scale-[0.98]"
-            >
-              <BarChartIcon className="w-3.5 h-3.5 text-[var(--ai)] shrink-0" />
-              <span>Bản đồ năng lực</span>
-            </Link>
-            <Link
               to="/scenarios"
               className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-white hover:border-[var(--ai)]/40 hover:bg-[var(--paper-100)] px-3.5 py-2 text-xs font-semibold text-[var(--sumi)] shadow-2xs transition active:scale-[0.98]"
             >
@@ -3498,7 +3392,7 @@ export const ConversationResultDetailView: React.FC = () => {
               to="/roleplay/results"
               className="inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold text-[var(--sumi-muted)] hover:text-[var(--sumi)] hover:bg-white transition active:scale-[0.98]"
             >
-              <span>Xem toàn bộ lịch sử →</span>
+              <span>Xem toàn bộ lịch sử</span>
             </Link>
           </div>
         </div>
