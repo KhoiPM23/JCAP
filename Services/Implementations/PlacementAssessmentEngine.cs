@@ -22,6 +22,8 @@ namespace JCAP.Services.Implementations
             PropertyNameCaseInsensitive = true
         };
 
+        private const int DeterministicSeed = 20260501;
+
         // Danh sách cụm từ báo hiệu khó khăn giao tiếp (Communication Difficulty)
         private static readonly string[] CommunicationDifficultyPhrases =
         [
@@ -195,7 +197,8 @@ namespace JCAP.Services.Implementations
             var systemInstruction = BuildSystemInstruction(state, userFullName);
             var userPrompt = BuildUserPrompt(state, userText);
 
-            var aiReq = AiRequest.CreateJson(systemInstruction, userPrompt, temperature: 0.3);
+            var aiReq = AiRequest.CreateJson(systemInstruction, userPrompt, temperature: 0.0);
+            aiReq.Seed = DeterministicSeed;
             aiReq.PreferredModel = state.PreferredAiModel;
             aiReq.FallbackOnAnyError = true;
             var aiResp = await _aiClient.GenerateAsync(aiReq, cancellationToken);
@@ -252,6 +255,7 @@ namespace JCAP.Services.Implementations
                 int vocabScore;
                 int pragmaticsScore;
 
+                var rawDemonstratedBand = demonstratedBand;
                 if (observableEvidence != null)
                 {
                     (taskScore, grammarScore, vocabScore, pragmaticsScore, demonstratedBand) =
@@ -259,7 +263,7 @@ namespace JCAP.Services.Implementations
                             userText,
                             inputCat,
                             detectedIntent,
-                            demonstratedBand,
+                            rawDemonstratedBand,
                             observableEvidence,
                             errorCodes,
                             isClarificationOrStrategy);
@@ -346,6 +350,18 @@ namespace JCAP.Services.Implementations
                     // Reset bộ đếm off-topic liên tiếp ngay khi có câu đúng chủ đề
                     state.ConsecutiveOffTopicCount = 0;
                     state.ValidEvidenceTurnCount++;
+
+                    if (observableEvidence != null)
+                    {
+                        evidenceNote = BuildConsistentEvidenceNote(
+                            evidenceNote,
+                            rawDemonstratedBand,
+                            demonstratedBand,
+                            observableEvidence,
+                            errorCodes,
+                            userText,
+                            isClarificationOrStrategy);
+                    }
                 }
 
                 var overallTurnScore = ComputeTurnOverallScore(taskScore, grammarScore, vocabScore, pragmaticsScore);
@@ -1055,15 +1071,15 @@ HƯỚNG DẪN ĐÁNH GIÁ (TURN ANALYSIS GUIDANCE):
    - ""grammarErrors"": Mảng liệt kê cụ thể lỗi trợ từ/chia thể nếu có (mảng rỗng [] nếu ""NoError"").
    - ""lexicalUsage"":
      + ""Rich_SituationalSpecific"": Dùng chính xác từ vựng chuyên biệt bối cảnh khách sạn/trung cấp (予約, 3泊, 追加料金, 予算, 変更, 空き, 朝食, 検討, 出発, 対応...).
-     + ""Adequate_StandardTopic"": Từ vựng giao tiếp thông dụng phù hợp tình huống (チェックイン, 静かな部屋, エレベーター, 隣, 高い, 朝ごはん, 大丈夫...).
-     + ""Basic_Minimal"": Chỉ dùng từ cơ bản tối thiểu hoặc lặp từ (はい, いいえ, 部屋, いい...).
+     + ""Adequate_StandardTopic"": Từ vựng giao tiếp thông dụng hoặc mẫu xưng hô/lễ tân phù hợp tình huống (〜と申します, チェックイン, 静かな部屋, エレベーター, 隣, 高い, 朝ごはん, 大丈夫...).
+     + ""Basic_Minimal"": Chỉ dùng từ cơ bản tối thiểu rời rạc hoặc lặp từ (はい, いいえ, 部屋, いい...).
      + ""Inaccurate_WrongWord"": Dùng sai từ vựng gây lệch nghĩa.
    - ""politenessRegister"":
      + ""Advanced_KeigoOrCushioned"": Dùng kính ngữ/khiêm nhường ngữ (〜と申します, 〜ていただけますか, 〜可能でしょうか, ご対応いただき) HOẶC từ đệm rào đón lịch thiệp (恐れ入りますが, すみませんが, ちょっと…, 〜んですが).
      + ""Standard_Teineigo"": Duy trì thể lịch sự chuẩn mực (〜です/〜ます, 〜をお願いします, 〜てもらえませんか, ありがとうございます).
      + ""Inconsistent_Mixed"": Trộn lẫn không nhất quán giữa thể lịch sự và thể thông thường (lưu ý: mệnh đề phụ đứng trước から/ので dùng thể thông thường kết hợp mệnh đề chính です/ます là ĐÚNG chuẩn ngữ pháp, tính là ""Standard_Teineigo"").
      + ""Abrupt_Casual"": Nói trống không cụt lủn hoặc dùng thể xuồng xã Tameguchi với lễ tân (như '部屋、うるさい。変えて').
-   - Trong ""evidenceNote"", hãy nêu rõ cấu trúc ngữ pháp/từ vựng học viên đã dùng và trích dẫn mốc bài học 『できる日本語』 tương ứng từ bảng tham chiếu trên để giải thích vì sao lượt nói đạt N5, N4 hay N3.
+   - Trong ""evidenceNote"", CHỈ mô tả bằng chứng ngôn ngữ quan sát được (cấu trúc câu, từ vựng, lỗi ngữ pháp nếu có, mức độ lịch sự và mốc bài học 『できる日本語』 liên quan) — KHÔNG tự viết câu chốt kết luận bậc cuối cùng (như 'đạt N4' hay 'chuẩn N5'), vì hệ thống Backend sẽ tự gắn kết luận bậc chính thức sau bước hậu kiểm tất định.
 
 YÊU CẦU ĐÁNH GIÁ VÀ TRẢ LỜI:
 Hãy phân tích câu nói của học viên và trả lời bằng 1 JSON hợp lệ có đúng cấu trúc sau (không kèm markdown ngoài JSON):
@@ -1081,7 +1097,7 @@ Hãy phân tích câu nói của học viên và trả lời bằng 1 JSON hợp
       ""lexicalUsage"": ""Rich_SituationalSpecific | Adequate_StandardTopic | Basic_Minimal | Inaccurate_WrongWord"",
       ""politenessRegister"": ""Advanced_KeigoOrCushioned | Standard_Teineigo | Inconsistent_Mixed | Abrupt_Casual""
     }},
-    ""evidenceNote"": ""Nhận xét cụ thể về cấu trúc, từ vựng, độ lịch sự và đối chiếu mốc bài học Dekiru Nihongo (N5/N4/N3)""
+    ""evidenceNote"": ""Mô tả ngắn gọn, cụ thể bằng chứng về cấu trúc, từ vựng, độ lịch sự và bài học Dekiru Nihongo liên quan (không tự chốt kết luận bậc cuối cùng)""
   }},
   ""replyJapanese"": ""Câu nói tiếp theo của Lễ tân bằng tiếng Nhật (tự nhiên, lịch thiệp theo chuẩn lễ tân, thông thường 2-3 câu ngắn gọn, rõ ý và không quá 130 ký tự, đảm bảo nêu đầy đủ thông tin tình huống bắt buộc)"",
   ""replyVietnamese"": ""Dịch câu Lễ tân sang tiếng Việt tự nhiên""
@@ -1155,49 +1171,27 @@ Hãy phân tích câu nói của học viên và trả lời bằng 1 JSON hợp
             }
 
             var trimmed = userText?.Trim() ?? string.Empty;
+            var norm = NormalizeEvidence(trimmed, detectedIntent, evidence, ruleErrorCodes);
+            bool isFragment = norm.IsFragment;
+            bool isSimple = norm.IsSimple;
+            bool isCompound = norm.IsCompound;
+            bool isComplex = norm.IsComplex;
+            var effectiveTask = norm.EffectiveTask;
+            var effectiveLexical = norm.EffectiveLexical;
+            var effectivePoliteness = norm.EffectivePoliteness;
 
-            // BƯỚC 1: HẬU KIỂM C# & CHUẨN HÓA BẰNG CHỨNG QUAN SÁT (EVIDENCE NORMALIZATION)
-            var effectiveSeverity = evidence.GrammarErrorSeverity ?? "NoError";
-            if (effectiveSeverity.Equals("NoError", StringComparison.OrdinalIgnoreCase) && evidence.GrammarErrors.Count > 0)
-            {
-                effectiveSeverity = "MinorSlip_MeaningIntact";
-            }
+            bool isMajorGrammarError = norm.IsMajorGrammarError;
+            bool isMinorGrammarError = norm.IsMinorGrammarError;
+            bool isAbruptOrMixedPolite = norm.IsAbruptOrMixedPolite;
+            bool isAdvancedPolite = norm.IsAdvancedPolite;
+            bool isRichLexical = norm.IsRichLexical;
+            bool isInaccurateLexical = norm.IsInaccurateLexical;
+            bool isProactiveTask = norm.IsProactiveTask;
+            bool isUnfulfilledTask = norm.IsUnfulfilledTask;
 
-            bool hasPolite = HasPoliteMarker(trimmed);
-            var effectivePoliteness = evidence.PolitenessRegister ?? "Standard_Teineigo";
-            if (trimmed.Length > 4 && !hasPolite &&
-                (effectivePoliteness.Equals("Standard_Teineigo", StringComparison.OrdinalIgnoreCase) ||
-                 effectivePoliteness.Equals("Advanced_KeigoOrCushioned", StringComparison.OrdinalIgnoreCase)))
-            {
-                effectivePoliteness = "Inconsistent_Mixed";
-            }
-
-            var effectiveTask = evidence.TaskAchievement ?? "Fulfilled_Core";
-            bool isInfoInquiry = IsRelevantInformationInquiryIntent(detectedIntent, trimmed);
-            if (isInfoInquiry && effectiveTask.Equals("Partial_IncompleteInfo", StringComparison.OrdinalIgnoreCase))
-            {
-                // Khách chủ động hỏi thông tin phòng/phụ phí/bữa sáng có câu hỏi rõ ràng -> Hoàn thành đúng mục tiêu lượt hỏi
-                effectiveTask = "Fulfilled_Core";
-            }
-
-            bool isFragment = evidence.SentenceStructure.Equals("Fragment_WordOnly", StringComparison.OrdinalIgnoreCase);
-            bool isSimple = evidence.SentenceStructure.Equals("Simple_CompleteClause", StringComparison.OrdinalIgnoreCase);
-            bool isCompound = evidence.SentenceStructure.Equals("Compound_LinkedClause", StringComparison.OrdinalIgnoreCase);
-            bool isComplex = evidence.SentenceStructure.Equals("Complex_MultiClause", StringComparison.OrdinalIgnoreCase);
-
-            bool isMajorGrammarError = effectiveSeverity.Equals("MajorError_MeaningAffected", StringComparison.OrdinalIgnoreCase);
-            bool isMinorGrammarError = effectiveSeverity.Equals("MinorSlip_MeaningIntact", StringComparison.OrdinalIgnoreCase);
-            bool isAbruptOrMixedPolite = effectivePoliteness.Equals("Abrupt_Casual", StringComparison.OrdinalIgnoreCase) ||
-                                         effectivePoliteness.Equals("Inconsistent_Mixed", StringComparison.OrdinalIgnoreCase);
-            bool isAdvancedPolite = effectivePoliteness.Equals("Advanced_KeigoOrCushioned", StringComparison.OrdinalIgnoreCase);
-            bool isRichLexical = evidence.LexicalUsage.Equals("Rich_SituationalSpecific", StringComparison.OrdinalIgnoreCase);
-            bool isInaccurateLexical = evidence.LexicalUsage.Equals("Inaccurate_WrongWord", StringComparison.OrdinalIgnoreCase);
-            bool isProactiveTask = effectiveTask.Equals("Exceeded_ProactiveDetail", StringComparison.OrdinalIgnoreCase);
-            bool isUnfulfilledTask = effectiveTask.Equals("Unfulfilled_Unclear", StringComparison.OrdinalIgnoreCase);
-
-            bool hasN3Signal = HasN3LinguisticSignal(trimmed);
-            bool hasN4Signal = HasN4LinguisticSignal(trimmed);
-            int ruleErrorCount = ruleErrorCodes?.Count ?? 0;
+            bool hasN3Signal = norm.HasN3Signal;
+            bool hasN4Signal = norm.HasN4Signal;
+            int ruleErrorCount = norm.RuleErrorCount;
 
             // BƯỚC 2: XÁC ĐỊNH BẬC NĂNG LỰC BỘC LỘ (VALIDATED BAND: N5 | N4 | N3) ĐỘC LẬP TRƯỚC KHI CHẤM ĐIỂM
             string validatedBand;
@@ -1325,7 +1319,7 @@ Hãy phân tích câu nói của học viên và trả lời bằng 1 JSON hợp
             }
 
             // 3.3. Vocabulary Range Score (20%) — Chấm độ phù hợp & phong phú từ vựng so với chuẩn của bậc
-            int vocabScore = (validatedBand, evidence.LexicalUsage) switch
+            int vocabScore = (validatedBand, effectiveLexical) switch
             {
                 // Khung N5: Dùng đúng từ vựng chủ đề sơ cấp (Adequate_StandardTopic) đạt 90đ
                 ("N5", "Rich_SituationalSpecific") => 95,
@@ -1372,12 +1366,337 @@ Hãy phân tích câu nói của học viên và trả lời bằng 1 JSON hợp
                 _ => 82
             };
 
-            if (isClarificationOrStrategy && hasPolite)
+            if (isClarificationOrStrategy && norm.HasPolite)
             {
                 pragmaticsScore = Math.Max(pragmaticsScore, 86);
             }
 
             return (taskScore, grammarScore, vocabScore, pragmaticsScore, validatedBand);
+        }
+
+        private sealed record NormalizedTurnEvidence(
+            string EffectiveSeverity,
+            bool HasPolite,
+            string EffectivePoliteness,
+            string EffectiveTask,
+            string EffectiveLexical,
+            bool IsFragment,
+            bool IsSimple,
+            bool IsCompound,
+            bool IsComplex,
+            bool IsMajorGrammarError,
+            bool IsMinorGrammarError,
+            bool IsAbruptOrMixedPolite,
+            bool IsAdvancedPolite,
+            bool IsRichLexical,
+            bool IsInaccurateLexical,
+            bool IsProactiveTask,
+            bool IsUnfulfilledTask,
+            bool HasN3Signal,
+            bool HasN4Signal,
+            int RuleErrorCount);
+
+        private static NormalizedTurnEvidence NormalizeEvidence(
+            string trimmedUserText,
+            string detectedIntent,
+            PlacementTurnObservableEvidence evidence,
+            IReadOnlyList<string>? ruleErrorCodes)
+        {
+            // BƯỚC 1: HẬU KIỂM C# & CHUẨN HÓA BẰNG CHỨNG QUAN SÁT (EVIDENCE NORMALIZATION)
+            var effectiveSeverity = evidence.GrammarErrorSeverity ?? "NoError";
+            if (effectiveSeverity.Equals("NoError", StringComparison.OrdinalIgnoreCase) && evidence.GrammarErrors.Count > 0)
+            {
+                effectiveSeverity = "MinorSlip_MeaningIntact";
+            }
+
+            bool hasPolite = HasPoliteMarker(trimmedUserText);
+            var effectivePoliteness = evidence.PolitenessRegister ?? "Standard_Teineigo";
+            if (trimmedUserText.Length > 4 && !hasPolite &&
+                (effectivePoliteness.Equals("Standard_Teineigo", StringComparison.OrdinalIgnoreCase) ||
+                 effectivePoliteness.Equals("Advanced_KeigoOrCushioned", StringComparison.OrdinalIgnoreCase)))
+            {
+                effectivePoliteness = "Inconsistent_Mixed";
+            }
+
+            var effectiveTask = evidence.TaskAchievement ?? "Fulfilled_Core";
+            bool isInfoInquiry = IsRelevantInformationInquiryIntent(detectedIntent, trimmedUserText);
+            if (isInfoInquiry && effectiveTask.Equals("Partial_IncompleteInfo", StringComparison.OrdinalIgnoreCase))
+            {
+                // Khách chủ động hỏi thông tin phòng/phụ phí/bữa sáng có câu hỏi rõ ràng -> Hoàn thành đúng mục tiêu lượt hỏi
+                effectiveTask = "Fulfilled_Core";
+            }
+
+            bool isFragment = evidence.SentenceStructure.Equals("Fragment_WordOnly", StringComparison.OrdinalIgnoreCase);
+            bool isSimple = evidence.SentenceStructure.Equals("Simple_CompleteClause", StringComparison.OrdinalIgnoreCase);
+            bool isCompound = evidence.SentenceStructure.Equals("Compound_LinkedClause", StringComparison.OrdinalIgnoreCase);
+            bool isComplex = evidence.SentenceStructure.Equals("Complex_MultiClause", StringComparison.OrdinalIgnoreCase);
+
+            var effectiveLexical = evidence.LexicalUsage ?? "Adequate_StandardTopic";
+            if (!isFragment &&
+                effectiveLexical.Equals("Basic_Minimal", StringComparison.OrdinalIgnoreCase) &&
+                HasSituationalTopicLexicalMarker(trimmedUserText))
+            {
+                effectiveLexical = "Adequate_StandardTopic";
+            }
+
+            bool isMajorGrammarError = effectiveSeverity.Equals("MajorError_MeaningAffected", StringComparison.OrdinalIgnoreCase);
+            bool isMinorGrammarError = effectiveSeverity.Equals("MinorSlip_MeaningIntact", StringComparison.OrdinalIgnoreCase);
+            bool isAbruptOrMixedPolite = effectivePoliteness.Equals("Abrupt_Casual", StringComparison.OrdinalIgnoreCase) ||
+                                         effectivePoliteness.Equals("Inconsistent_Mixed", StringComparison.OrdinalIgnoreCase);
+            bool isAdvancedPolite = effectivePoliteness.Equals("Advanced_KeigoOrCushioned", StringComparison.OrdinalIgnoreCase);
+            bool isRichLexical = effectiveLexical.Equals("Rich_SituationalSpecific", StringComparison.OrdinalIgnoreCase);
+            bool isInaccurateLexical = effectiveLexical.Equals("Inaccurate_WrongWord", StringComparison.OrdinalIgnoreCase);
+            bool isProactiveTask = effectiveTask.Equals("Exceeded_ProactiveDetail", StringComparison.OrdinalIgnoreCase);
+            bool isUnfulfilledTask = effectiveTask.Equals("Unfulfilled_Unclear", StringComparison.OrdinalIgnoreCase);
+
+            bool hasN3Signal = HasN3LinguisticSignal(trimmedUserText);
+            bool hasN4Signal = HasN4LinguisticSignal(trimmedUserText);
+            int ruleErrorCount = ruleErrorCodes?.Count ?? 0;
+
+            return new NormalizedTurnEvidence(
+                effectiveSeverity,
+                hasPolite,
+                effectivePoliteness,
+                effectiveTask,
+                effectiveLexical,
+                isFragment,
+                isSimple,
+                isCompound,
+                isComplex,
+                isMajorGrammarError,
+                isMinorGrammarError,
+                isAbruptOrMixedPolite,
+                isAdvancedPolite,
+                isRichLexical,
+                isInaccurateLexical,
+                isProactiveTask,
+                isUnfulfilledTask,
+                hasN3Signal,
+                hasN4Signal,
+                ruleErrorCount);
+        }
+
+        /// <summary>
+        /// Tạo responseSchema cho Gemini REST API nhằm khóa cứng cấu trúc JSON và các enum của turnAnalysis.
+        /// </summary>
+        internal static object BuildTurnResponseSchema(string currentEvent)
+        {
+            var intentSchema = new Dictionary<string, object>
+            {
+                ["type"] = "STRING"
+            };
+
+            string[]? allowedIntents = currentEvent switch
+            {
+                "EVT-01" => ["ConfirmReservation", "ConfirmReservationWithQuietRequest", "GreetingOnlyOrIncomplete", "RequestSimplification", "RequestRepetition", "OffTopic", "AbusiveOrSpam"],
+                "EVT-02" => ["RequestRoomChange", "AcceptAssignedRoom", "AskRoomInfo", "RequestSimplification", "RequestRepetition", "OffTopic", "AbusiveOrSpam"],
+                "EVT-03" => ["AcceptDeluxeUpgrade", "KeepOriginalStandardRoom", "AskUpgradeDetails", "RequestSimplification", "RequestRepetition", "OffTopic", "AbusiveOrSpam"],
+                "EVT-04" => ["AddBreakfast", "DeclineBreakfast", "AskBreakfastInfo", "RequestSimplification", "RequestRepetition", "OffTopic", "AbusiveOrSpam"],
+                "EVT-05" => ["ConfirmAndThank", "RequestSimplification", "RequestRepetition", "OffTopic", "AbusiveOrSpam"],
+                _ => null
+            };
+
+            if (allowedIntents != null)
+            {
+                intentSchema["enum"] = allowedIntents;
+            }
+
+            var evidenceSchema = new Dictionary<string, object>
+            {
+                ["type"] = "OBJECT",
+                ["properties"] = new Dictionary<string, object>
+                {
+                    ["taskAchievement"] = new Dictionary<string, object>
+                    {
+                        ["type"] = "STRING",
+                        ["enum"] = new[] { "Exceeded_ProactiveDetail", "Fulfilled_Core", "Partial_IncompleteInfo", "Unfulfilled_Unclear" }
+                    },
+                    ["sentenceStructure"] = new Dictionary<string, object>
+                    {
+                        ["type"] = "STRING",
+                        ["enum"] = new[] { "Complex_MultiClause", "Compound_LinkedClause", "Simple_CompleteClause", "Fragment_WordOnly" }
+                    },
+                    ["grammarErrorSeverity"] = new Dictionary<string, object>
+                    {
+                        ["type"] = "STRING",
+                        ["enum"] = new[] { "NoError", "MinorSlip_MeaningIntact", "MajorError_MeaningAffected" }
+                    },
+                    ["grammarErrors"] = new Dictionary<string, object>
+                    {
+                        ["type"] = "ARRAY",
+                        ["items"] = new Dictionary<string, object> { ["type"] = "STRING" }
+                    },
+                    ["lexicalUsage"] = new Dictionary<string, object>
+                    {
+                        ["type"] = "STRING",
+                        ["enum"] = new[] { "Rich_SituationalSpecific", "Adequate_StandardTopic", "Basic_Minimal", "Inaccurate_WrongWord" }
+                    },
+                    ["politenessRegister"] = new Dictionary<string, object>
+                    {
+                        ["type"] = "STRING",
+                        ["enum"] = new[] { "Advanced_KeigoOrCushioned", "Standard_Teineigo", "Inconsistent_Mixed", "Abrupt_Casual" }
+                    }
+                },
+                ["required"] = new[]
+                {
+                    "taskAchievement",
+                    "sentenceStructure",
+                    "grammarErrorSeverity",
+                    "grammarErrors",
+                    "lexicalUsage",
+                    "politenessRegister"
+                }
+            };
+
+            var turnAnalysisSchema = new Dictionary<string, object>
+            {
+                ["type"] = "OBJECT",
+                ["properties"] = new Dictionary<string, object>
+                {
+                    ["inputCategory"] = new Dictionary<string, object>
+                    {
+                        ["type"] = "STRING",
+                        ["enum"] = new[] { "Valid", "OffTopic", "AbusiveOrSpam" }
+                    },
+                    ["detectedIntent"] = intentSchema,
+                    ["demonstratedBand"] = new Dictionary<string, object>
+                    {
+                        ["type"] = "STRING",
+                        ["enum"] = new[] { "N5", "N4", "N3", "Unobserved" }
+                    },
+                    ["evidence"] = evidenceSchema,
+                    ["evidenceNote"] = new Dictionary<string, object>
+                    {
+                        ["type"] = "STRING"
+                    }
+                },
+                ["required"] = new[]
+                {
+                    "inputCategory",
+                    "detectedIntent",
+                    "demonstratedBand",
+                    "evidence",
+                    "evidenceNote"
+                }
+            };
+
+            return new Dictionary<string, object>
+            {
+                ["type"] = "OBJECT",
+                ["properties"] = new Dictionary<string, object>
+                {
+                    ["userVietnameseMeaning"] = new Dictionary<string, object> { ["type"] = "STRING" },
+                    ["turnAnalysis"] = turnAnalysisSchema,
+                    ["replyJapanese"] = new Dictionary<string, object> { ["type"] = "STRING" },
+                    ["replyVietnamese"] = new Dictionary<string, object> { ["type"] = "STRING" }
+                },
+                ["required"] = new[]
+                {
+                    "userVietnameseMeaning",
+                    "turnAnalysis",
+                    "replyJapanese",
+                    "replyVietnamese"
+                }
+            };
+        }
+
+        /// <summary>
+        /// Đồng bộ nội dung EvidenceNote theo bậc đánh giá tất định cuối cùng (ValidatedBand) của Backend,
+        /// đảm bảo phần mô tả ngôn ngữ và kết luận bậc luôn nhất quán và giải thích minh bạch lý do nâng/hạ bậc.
+        /// </summary>
+        public static string BuildConsistentEvidenceNote(
+            string? rawEvidenceNote,
+            string rawDemonstratedBand,
+            string validatedBand,
+            PlacementTurnObservableEvidence evidence,
+            IReadOnlyList<string> ruleErrorCodes,
+            string userText,
+            bool isClarificationOrStrategy = false)
+        {
+            var trimmed = userText?.Trim() ?? string.Empty;
+            var norm = NormalizeEvidence(trimmed, string.Empty, evidence, ruleErrorCodes);
+
+            var baseNote = (rawEvidenceNote ?? string.Empty).Trim();
+            if (string.IsNullOrWhiteSpace(baseNote))
+            {
+                var structLabel = norm.IsComplex ? "câu phức đa mệnh đề"
+                    : norm.IsCompound ? "câu ghép nối mệnh đề"
+                    : norm.IsSimple ? "câu đơn hoàn chỉnh"
+                    : "cụm từ ngắn";
+                var vocabLabel = norm.IsRichLexical ? "từ vựng chuyên biệt tình huống khách sạn"
+                    : norm.EffectiveLexical.Equals("Adequate_StandardTopic", StringComparison.OrdinalIgnoreCase) ? "từ vựng giao tiếp phù hợp chủ đề"
+                    : norm.IsInaccurateLexical ? "từ vựng chưa chính xác"
+                    : "từ vựng cơ bản";
+                var politeLabel = norm.IsAdvancedPolite ? "thể kính ngữ/khiêm nhường ngữ trang trọng"
+                    : norm.EffectivePoliteness.Equals("Standard_Teineigo", StringComparison.OrdinalIgnoreCase) ? "thể lịch sự chuẩn mực"
+                    : norm.EffectivePoliteness.Equals("Inconsistent_Mixed", StringComparison.OrdinalIgnoreCase) ? "pha trộn thể lịch sự và thể thông thường"
+                    : "thể suồng sã/trống không";
+
+                var grammarPart = evidence.GrammarErrors.Count > 0
+                    ? $", có lỗi nhẹ ({string.Join("; ", evidence.GrammarErrors)})"
+                    : norm.IsMajorGrammarError ? ", có lỗi ngữ pháp nghiêm trọng"
+                    : norm.IsMinorGrammarError ? ", có lỗi ngữ pháp nhẹ"
+                    : ", không mắc lỗi ngữ pháp";
+
+                baseNote = $"Học viên sử dụng {structLabel} với {vocabLabel} và {politeLabel}{grammarPart}";
+            }
+
+            int rawRank = GetBandRank(rawDemonstratedBand);
+            int validatedRank = GetBandRank(validatedBand);
+
+            string conclusionSuffix;
+            if (validatedBand == "N5" && (rawRank > 1 || norm.IsCompound || norm.IsComplex))
+            {
+                var downgradeReasons = new List<string>();
+                if (norm.EffectivePoliteness.Equals("Abrupt_Casual", StringComparison.OrdinalIgnoreCase))
+                {
+                    downgradeReasons.Add("dùng thể suồng sã/trống không với lễ tân");
+                }
+                else if (norm.EffectivePoliteness.Equals("Inconsistent_Mixed", StringComparison.OrdinalIgnoreCase))
+                {
+                    downgradeReasons.Add("trộn lẫn thể lịch sự và thể thông thường trong bối cảnh lễ tân");
+                }
+                if (norm.IsMajorGrammarError)
+                {
+                    downgradeReasons.Add("có lỗi ngữ pháp nghiêm trọng ảnh hưởng ngữ nghĩa");
+                }
+                if (norm.RuleErrorCount >= 2)
+                {
+                    downgradeReasons.Add("mắc nhiều lỗi ngữ pháp đặc thù");
+                }
+                if (norm.IsFragment)
+                {
+                    downgradeReasons.Add("câu ngắn rời rạc thiếu vị ngữ");
+                }
+                if (norm.IsInaccurateLexical)
+                {
+                    downgradeReasons.Add("dùng sai từ vựng gây lệch nghĩa");
+                }
+                if (norm.IsUnfulfilledTask || (!isClarificationOrStrategy && norm.EffectiveTask.Equals("Partial_IncompleteInfo", StringComparison.OrdinalIgnoreCase)))
+                {
+                    downgradeReasons.Add("chưa đáp ứng đầy đủ thông tin cốt lõi của tình huống");
+                }
+
+                conclusionSuffix = downgradeReasons.Count > 0
+                    ? $"→ Đánh giá hệ thống: {validatedBand} (hạ bậc do {string.Join("; ", downgradeReasons)})."
+                    : $"→ Đánh giá hệ thống: {validatedBand}.";
+            }
+            else if (validatedRank > rawRank && rawRank > 0)
+            {
+                var upgradeReason = validatedBand == "N3"
+                    ? "đạt đầy đủ tiêu chí câu phức/ghép, từ vựng và kính ngữ trung cấp (N3)"
+                    : "có dấu hiệu kính ngữ/khiêm nhường ngữ hoặc cấu trúc sơ trung cấp (N4)";
+                conclusionSuffix = $"→ Đánh giá hệ thống: {validatedBand} (nâng bậc do {upgradeReason}).";
+            }
+            else
+            {
+                conclusionSuffix = $"→ Đánh giá hệ thống: {validatedBand}.";
+            }
+
+            var separator = baseNote.EndsWith('.') || baseNote.EndsWith('。') || baseNote.EndsWith('!') || baseNote.EndsWith('?')
+                ? " "
+                : ". ";
+            return baseNote + separator + conclusionSuffix;
         }
 
         private static readonly string[] N3LinguisticMarkers =
@@ -1443,6 +1762,27 @@ Hãy phân tích câu nói của học viên và trả lời bằng 1 JSON hợp
                    intent.Contains("AskUpgradeDetails", StringComparison.OrdinalIgnoreCase) ||
                    intent.Contains("AskBreakfastInfo", StringComparison.OrdinalIgnoreCase) ||
                    intent.Contains("Inquiry", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static readonly string[] SituationalTopicLexicalMarkers =
+        [
+            "申します", "チェックイン", "予約", "静か", "エレベーター",
+            "デラックス", "スタンダード", "ツイン", "朝食", "朝ごはん",
+            "朝ご飯", "バイキング", "ビュッフェ", "追加料金", "予算",
+            "案内", "ゆっくり", "変更", "キャンセル"
+        ];
+
+        public static bool HasSituationalTopicLexicalMarker(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return false;
+            foreach (var marker in SituationalTopicLexicalMarkers)
+            {
+                if (text.Contains(marker, StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private static readonly string[] PoliteMarkers =

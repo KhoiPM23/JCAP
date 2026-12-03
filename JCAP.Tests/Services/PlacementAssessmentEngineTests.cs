@@ -534,5 +534,192 @@ namespace JCAP.Tests.Services
             Assert.NotNull(capturedRequest);
             Assert.Contains("chấp nhận mọi tên hợp lệ", capturedRequest!.SystemInstruction, StringComparison.OrdinalIgnoreCase);
         }
+
+        [Fact]
+        public async Task EvaluateTurnAsync_SendsDeterministicParametersWithoutResponseSchema()
+        {
+            AiRequest? capturedRequest = null;
+            var aiMock = new Mock<IAiClient>();
+            aiMock.Setup(x => x.GenerateAsync(It.IsAny<AiRequest>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync((AiRequest req, CancellationToken _) =>
+                {
+                    capturedRequest = req;
+                    return AiResponse.Ok(@"{
+                        ""userVietnameseMeaning"": ""Tôi tên là Tanaka."",
+                        ""turnAnalysis"": {
+                            ""inputCategory"": ""Valid"",
+                            ""detectedIntent"": ""ConfirmReservation"",
+                            ""demonstratedBand"": ""N4"",
+                            ""evidence"": {
+                                ""taskAchievement"": ""Fulfilled_Core"",
+                                ""sentenceStructure"": ""Simple_CompleteClause"",
+                                ""grammarErrorSeverity"": ""NoError"",
+                                ""grammarErrors"": [],
+                                ""lexicalUsage"": ""Adequate_StandardTopic"",
+                                ""politenessRegister"": ""Advanced_KeigoOrCushioned""
+                            },
+                            ""evidenceNote"": ""Khách tự giới thiệu bằng khiêm nhường ngữ.""
+                        },
+                        ""replyJapanese"": ""田中様、ご予約ありがとうございます。512号室をご用意しております。"",
+                        ""replyVietnamese"": ""Cảm ơn quý khách Tanaka. Chúng tôi đã chuẩn bị phòng 512 ạ.""
+                    }");
+                });
+
+            var engine = CreateEngine(aiMock);
+            var state = new PlacementAssessmentState { CurrentEvent = "EVT-01", CurrentDifficultyBand = "N4" };
+
+            await engine.EvaluateTurnAsync(state, new PlacementTestMessageRequestDto { Message = "田中と申します" }, string.Empty);
+
+            Assert.NotNull(capturedRequest);
+            Assert.Equal(0.0, capturedRequest!.Temperature);
+            Assert.NotNull(capturedRequest.Seed);
+            Assert.Null(capturedRequest.ResponseSchema);
+        }
+
+        [Fact]
+        public void ComputeDeterministicTurnScores_Session114And115Turn1_NormalizesLexicalFloorForTanakaToMoushimasu()
+        {
+            var basicEvidence = new PlacementTurnObservableEvidence
+            {
+                TaskAchievement = "Fulfilled_Core",
+                SentenceStructure = "Simple_CompleteClause",
+                GrammarErrorSeverity = "NoError",
+                LexicalUsage = "Basic_Minimal",
+                PolitenessRegister = "Advanced_KeigoOrCushioned"
+            };
+            var adequateEvidence = new PlacementTurnObservableEvidence
+            {
+                TaskAchievement = "Fulfilled_Core",
+                SentenceStructure = "Simple_CompleteClause",
+                GrammarErrorSeverity = "NoError",
+                LexicalUsage = "Adequate_StandardTopic",
+                PolitenessRegister = "Advanced_KeigoOrCushioned"
+            };
+
+            var basicResult = PlacementAssessmentEngine.ComputeDeterministicTurnScores(
+                "田中と申します", "Valid", "ConfirmReservation", "N4", basicEvidence, Array.Empty<string>());
+            var adequateResult = PlacementAssessmentEngine.ComputeDeterministicTurnScores(
+                "田中と申します", "Valid", "ConfirmReservation", "N4", adequateEvidence, Array.Empty<string>());
+
+            Assert.Equal(adequateResult, basicResult);
+            Assert.Equal((86, 88, 86, 94, "N4"), basicResult);
+        }
+
+        [Fact]
+        public async Task EvaluateTurnAsync_Session114And115Turn5_DowngradesMixedPolitenessToN5AndSynchronizesEvidenceNote()
+        {
+            var aiMock = new Mock<IAiClient>();
+            aiMock.Setup(x => x.GenerateAsync(It.IsAny<AiRequest>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(AiResponse.Ok(@"{
+                    ""userVietnameseMeaning"": ""Chưa ạ. Nếu có gì tôi sẽ hỏi sau. Cảm ơn đã hướng dẫn. Rất mong chờ."",
+                    ""turnAnalysis"": {
+                        ""inputCategory"": ""Valid"",
+                        ""detectedIntent"": ""ConfirmAndThank"",
+                        ""demonstratedBand"": ""N4"",
+                        ""evidence"": {
+                            ""taskAchievement"": ""Fulfilled_Core"",
+                            ""sentenceStructure"": ""Compound_LinkedClause"",
+                            ""grammarErrorSeverity"": ""MinorSlip_MeaningIntact"",
+                            ""grammarErrors"": [""あと聞きます -> あとで聞きます""],
+                            ""lexicalUsage"": ""Adequate_StandardTopic"",
+                            ""politenessRegister"": ""Inconsistent_Mixed""
+                        },
+                        ""evidenceNote"": ""Học viên sử dụng câu ghép nối đơn giản thể hiện sự đồng ý kết thúc và cảm ơn, có pha trộn thể lịch sự và thể thông thường.""
+                    },
+                    ""replyJapanese"": ""それでは、デラックスルームの801号室の鍵でございます。ごゆっくりお寛ぎくださいませ。"",
+                    ""replyVietnamese"": ""Đây là chìa khóa phòng Deluxe 801. Chúc quý khách nghỉ ngơi thoải mái ạ.""
+                }"));
+
+            var engine = CreateEngine(aiMock);
+            var state = new PlacementAssessmentState { CurrentEvent = "EVT-05", CurrentDifficultyBand = "N3" };
+
+            var (updatedState, outcome) = await engine.EvaluateTurnAsync(
+                state,
+                new PlacementTestMessageRequestDto { Message = "まだです。何かあったらあと聞きます。案内してくれてありがとう。たのしみ" },
+                string.Empty);
+
+            Assert.Equal("N5", outcome.DemonstratedBand);
+            Assert.Equal(80, outcome.OverallTurnScore);
+            Assert.Contains("Đánh giá hệ thống: N5", outcome.EvidenceNote);
+            Assert.Contains("hạ bậc do", outcome.EvidenceNote);
+            Assert.Contains("trộn lẫn thể lịch sự và thể thông thường", outcome.EvidenceNote);
+            Assert.Equal(outcome.EvidenceNote, updatedState.EventSummaries[0].SummaryExplanation);
+        }
+
+        [Fact]
+        public async Task EvaluateTurnAsync_BlankEvidenceNoteFromAi_SynthesizesFallbackAndAppendsSystemBand()
+        {
+            var aiMock = new Mock<IAiClient>();
+            aiMock.Setup(x => x.GenerateAsync(It.IsAny<AiRequest>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(AiResponse.Ok(@"{
+                    ""userVietnameseMeaning"": ""À, thực ra tôi có lịch ăn sáng rồi nên không cần đâu ạ."",
+                    ""turnAnalysis"": {
+                        ""inputCategory"": ""Valid"",
+                        ""detectedIntent"": ""DeclineBreakfast"",
+                        ""demonstratedBand"": ""N4"",
+                        ""evidence"": {
+                            ""taskAchievement"": ""Fulfilled_Core"",
+                            ""sentenceStructure"": ""Compound_LinkedClause"",
+                            ""grammarErrorSeverity"": ""NoError"",
+                            ""grammarErrors"": [],
+                            ""lexicalUsage"": ""Adequate_StandardTopic"",
+                            ""politenessRegister"": ""Standard_Teineigo""
+                        },
+                        ""evidenceNote"": """"
+                    },
+                    ""replyJapanese"": ""かしこまりました。他にご質問はございますか？"",
+                    ""replyVietnamese"": ""Tôi đã rõ ạ. Quý khách còn câu hỏi nào khác không ạ?""
+                }"));
+
+            var engine = CreateEngine(aiMock);
+            var state = new PlacementAssessmentState { CurrentEvent = "EVT-04", CurrentDifficultyBand = "N3" };
+
+            var (updatedState, outcome) = await engine.EvaluateTurnAsync(
+                state,
+                new PlacementTestMessageRequestDto { Message = "えええ、実は朝ご飯の予定がありますから、それは大丈夫です。" },
+                string.Empty);
+
+            Assert.False(string.IsNullOrWhiteSpace(outcome.EvidenceNote));
+            Assert.EndsWith("→ Đánh giá hệ thống: N4.", outcome.EvidenceNote);
+            Assert.Equal(outcome.EvidenceNote, updatedState.EventSummaries[0].SummaryExplanation);
+        }
+
+        [Fact]
+        public async Task EvaluateTurnAsync_Turn1UpgradeFromN5ToN4_AppendsUpgradeReasonToEvidenceNote()
+        {
+            var aiMock = new Mock<IAiClient>();
+            aiMock.Setup(x => x.GenerateAsync(It.IsAny<AiRequest>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(AiResponse.Ok(@"{
+                    ""userVietnameseMeaning"": ""Tôi tên là Tanaka."",
+                    ""turnAnalysis"": {
+                        ""inputCategory"": ""Valid"",
+                        ""detectedIntent"": ""ConfirmReservation"",
+                        ""demonstratedBand"": ""N5"",
+                        ""evidence"": {
+                            ""taskAchievement"": ""Fulfilled_Core"",
+                            ""sentenceStructure"": ""Simple_CompleteClause"",
+                            ""grammarErrorSeverity"": ""NoError"",
+                            ""grammarErrors"": [],
+                            ""lexicalUsage"": ""Basic_Minimal"",
+                            ""politenessRegister"": ""Advanced_KeigoOrCushioned""
+                        },
+                        ""evidenceNote"": ""Khách giới thiệu tên ngắn gọn bằng mẫu khiêm nhường ngữ cơ bản.""
+                    },
+                    ""replyJapanese"": ""田中様、ご予約ありがとうございます。512号室をご用意しております。"",
+                    ""replyVietnamese"": ""Cảm ơn quý khách Tanaka. Chúng tôi đã chuẩn bị phòng 512 ạ.""
+                }"));
+
+            var engine = CreateEngine(aiMock);
+            var state = new PlacementAssessmentState { CurrentEvent = "EVT-01", CurrentDifficultyBand = "N4" };
+
+            var (_, outcome) = await engine.EvaluateTurnAsync(
+                state,
+                new PlacementTestMessageRequestDto { Message = "田中と申します" },
+                string.Empty);
+
+            Assert.Equal("N4", outcome.DemonstratedBand);
+            Assert.Equal(86, outcome.VocabularyRangeScore);
+            Assert.Contains("→ Đánh giá hệ thống: N4 (nâng bậc do", outcome.EvidenceNote);
+        }
     }
 }
