@@ -524,6 +524,9 @@ namespace JCAP.Data
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                entity.Property(e => e.OmikujiClaimAction)
+                    .HasMaxLength(16);
+
                 entity.HasOne(e => e.User)
                     .WithMany()
                     .HasForeignKey(e => e.UserId)

@@ -275,8 +275,13 @@ public class RoleplayEvaluationServiceTests
 
         Assert.NotNull(result);
         Assert.NotNull(result.ScoreBreakdown);
-        Assert.Contains(result.ScoreBreakdown!.Adjustments, a =>
-            a.Description.Contains("Miễn trừ chấm âm học") || a.Category.Contains("Miễn trừ"));
+        // Buổi không có giọng nói: Trôi chảy không tính, ba phần còn lại ghi theo trọng số đã tính lại
+        // và cộng lại đúng bằng điểm tổng.
+        Assert.True(result.ScoreBreakdown!.IsVoiceExempt);
+        Assert.Contains(result.ScoreBreakdown.Adjustments, a => a.Category == "Độ trôi chảy & Phản xạ (không tính)" && a.DeltaPoints == 0);
+        Assert.Contains(result.ScoreBreakdown.Adjustments, a => a.Category == "Nhiệm vụ kịch bản (50%)");
+        Assert.DoesNotContain(result.ScoreBreakdown.Adjustments, a => a.Category.Contains("(20%)") || a.Category.Contains("(40%)"));
+        Assert.Equal(result.OverallScore, result.ScoreBreakdown.Adjustments.Sum(a => a.DeltaPoints));
         Assert.Equal(0, result.FluencyScore);
         Assert.Equal(0, result.PronunciationScore);
         Assert.Equal(0, result.SpeechConfidenceScore);

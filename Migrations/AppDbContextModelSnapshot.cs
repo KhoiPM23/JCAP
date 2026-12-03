@@ -2055,6 +2055,16 @@ namespace JCAP.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
+                    b.Property<string>("OmikujiClaimAction")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<DateTime?>("OmikujiClaimedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("OmikujiRewardCredits")
+                        .HasColumnType("int");
+
                     b.Property<int>("OverallScore")
                         .HasColumnType("int");
 
