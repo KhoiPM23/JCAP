@@ -262,8 +262,8 @@ Theo `design-handoff/BRIEF-ket-qua.md`. Prototype: `prototype/KetQua.dc.html` (b
    - Mỗi thẻ: tên 16px đậm, nhãn mức bên phải (≥ 80 "Tốt" `--score-good`, ≥ 60 "Khá" `--score-mid`, < 60 "Cần luyện thêm" `--score-low`, nền `*-soft`, bo tròn), số 40px font Lora, `ProgressBar` sm, câu giải thích 14px `--sumi-muted`.
    - Dưới ba thẻ, một dòng: "Bạn làm tốt:" + `Badge` success (`strengths`), "Nên chú ý:" + `Badge` warning (`targetFocusAreas`).
    - Số buổi (`totalSessionsCompleted`) đã nằm trong khối tóm tắt. `totalPracticeTurns` không hiện để trang gọn.
-3. **"Các buổi đã luyện"** + `totalCount`, bên phải `SegmentedControl` sm Tất cả / Đạt chuẩn / Cần rèn luyện (có `count`). Danh sách là một tờ, mỗi dòng là một nút (→ `/roleplay/results/:id`):
-   - ô chữ Hán 44px · tên tình huống 16px đậm, dưới là thời điểm thân thiện ("Hôm nay, 21:40", "Hôm qua, 20:15", ngày cũ hơn ghi "18/11, 22:02") + `JlptBadge` · bên phải "86 điểm" (18px đậm) và tên hạng (極 Xuất sắc, 優 Ưu tú, 良 Khá tốt, 可 Đạt chuẩn, 研 Cần rèn luyện thêm) · triện 40px (đạt: mực son, chưa đạt: ô nét đứt) · `chevron_right`.
+3. **"Các buổi đã luyện"** + `totalCount`, bên phải ô tìm theo tên tình huống (`TextField` icon `search`), `SegmentedControl` sm Mọi cấp / N5 / N4 / N3 và Tất cả / Đạt / Chưa đạt. Cả ba lọc ở server (`search`, `jlptLevel`, `passStatus`) nên áp dụng cho toàn bộ lịch sử (nhóm chốt 03/12/2026). Danh sách là một tờ, mỗi dòng là một nút (→ `/roleplay/results/:id`):
+   - ô chữ Hán 44px · tên tình huống 16px đậm, dưới là thời điểm thân thiện ("Hôm nay, 21:40", "Hôm qua, 20:15", ngày cũ hơn ghi "18/11, 22:02") + `JlptBadge` · bên phải "86 điểm" (18px đậm) và tên hạng theo `kanjiRank` của server (極 Xuất sắc ≥ 95, 優 Rất tốt ≥ 90, 良 Tốt ≥ 80, 可 Khá ≥ 60, 研 Cần luyện thêm < 60; tên hạng không dùng chữ "đạt"), buổi chưa đạt thêm "· Chưa đạt" · triện 40px ghi chữ hạng (đạt: mực son, chưa đạt: ô nét đứt; theo `passStatus`, không theo hạng) · `chevron_right`.
    - 8 dòng mỗi trang, phân trang bằng `IconButton` + "Trang 1 trên 2".
 
 **Tab Shadowing**
