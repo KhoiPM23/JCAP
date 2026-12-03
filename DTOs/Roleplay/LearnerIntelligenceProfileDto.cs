@@ -71,6 +71,16 @@ namespace JCAP.DTOs.Roleplay
         public bool HasVoiceData { get; set; }
 
         /// <summary>
+        /// Nguồn khởi tạo hồ sơ khi chưa có phiên hội thoại chuẩn (VD: "PlacementTest"), tự trở về null khi có phiên chuẩn.
+        /// </summary>
+        public string? SeededFrom { get; set; }
+
+        /// <summary>
+        /// Danh sách các trục kỹ năng chưa được đo thực tế (VD: ["reflex", "mora", "autonomy"] hoặc ["mora"]).
+        /// </summary>
+        public List<string> UnobservedAxes { get; set; } = new();
+
+        /// <summary>
         /// Danh sách điểm mạnh đúc kết
         /// </summary>
         public List<string> Strengths { get; set; } = new();

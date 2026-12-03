@@ -234,6 +234,8 @@ export interface LearnerIntelligenceProfileDto {
   totalPracticeTurns: number;
   voicePracticeTurns?: number;
   hasVoiceData?: boolean;
+  seededFrom?: string | null;
+  unobservedAxes?: string[];
   strengths: string[];
   targetFocusAreas: string[];
   omikujiRank: string;
