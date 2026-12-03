@@ -18,6 +18,7 @@ namespace JCAP.Services.Implementations
         private readonly PlacementAssessmentEngine _engine;
         private readonly IVoiceVoxService? _voiceVoxService;
         private readonly IConfiguration? _configuration;
+        private readonly IPlacementAdaptiveBridgeService? _adaptiveBridge;
         private readonly ILogger<PlacementTestService> _logger;
 
         private static readonly JsonSerializerOptions JsonOpts = new()
@@ -93,17 +94,68 @@ namespace JCAP.Services.Implementations
             PlacementAssessmentEngine engine,
             ILogger<PlacementTestService> logger,
             IVoiceVoxService? voiceVoxService = null,
-            IConfiguration? configuration = null)
+            IConfiguration? configuration = null,
+            IPlacementAdaptiveBridgeService? adaptiveBridge = null)
         {
             _dbContext = dbContext;
             _engine = engine;
             _logger = logger;
             _voiceVoxService = voiceVoxService;
             _configuration = configuration;
+            _adaptiveBridge = adaptiveBridge;
         }
 
         private bool IsRetakeAllowedForTesting()
             => _configuration?.GetValue<bool?>("PlacementTest:AllowRetakeForTesting") ?? false;
+
+        private async Task TrySeedAdaptiveProfileAsync(
+            string userId,
+            int sessionId,
+            PlacementTestCompleteResponseDto finalResult,
+            PlacementAssessmentState state,
+            CancellationToken cancellationToken)
+        {
+            if (_adaptiveBridge == null)
+            {
+                return;
+            }
+
+            try
+            {
+                var seedOutcome = await _adaptiveBridge.SeedColdStartFromPlacementAsync(
+                    userId,
+                    sessionId,
+                    finalResult,
+                    state,
+                    cancellationToken);
+
+                if (seedOutcome.Applied)
+                {
+                    _logger.LogInformation(
+                        "Placement adaptive bridge applied for user {UserId}, session {SessionId}: {Reason} ({Level})",
+                        userId,
+                        sessionId,
+                        seedOutcome.Reason,
+                        seedOutcome.EstimatedAdaptiveJlptLevel);
+                }
+                else
+                {
+                    _logger.LogDebug(
+                        "Placement adaptive bridge skipped for user {UserId}, session {SessionId}: {Reason}",
+                        userId,
+                        sessionId,
+                        seedOutcome.Reason);
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(
+                    ex,
+                    "Placement adaptive bridge failed for user {UserId}, session {SessionId}; placement result remains preserved.",
+                    userId,
+                    sessionId);
+            }
+        }
 
         public async Task<ApiResponse<PlacementTestStatusDto>> GetStatusAsync(string userId, CancellationToken cancellationToken = default)
         {
@@ -450,6 +502,7 @@ namespace JCAP.Services.Implementations
             session.UpdatedAt = DateTime.UtcNow;
 
             // Xử lý hoàn tất nếu kết thúc phiên
+            PlacementTestCompleteResponseDto? completedFinalResult = null;
             if (outcome.IsConcluded)
             {
                 session.CompletedAt = DateTime.UtcNow;
@@ -459,6 +512,7 @@ namespace JCAP.Services.Implementations
                 {
                     session.Status = "Completed";
                     var finalResult = _engine.ComputeFinalResult(session.Id, updatedState);
+                    completedFinalResult = finalResult;
 
                     if (user != null)
                     {
@@ -487,6 +541,11 @@ namespace JCAP.Services.Implementations
             }
 
             await _dbContext.SaveChangesAsync(cancellationToken);
+
+            if (completedFinalResult != null)
+            {
+                await TrySeedAdaptiveProfileAsync(userId, session.Id, completedFinalResult, updatedState, cancellationToken);
+            }
 
             // Pre-synthesize câu đầu tiên của phản hồi AI để khớp với sentence-streaming phía Frontend
             // (không pre-synthesize cả đoạn dài để tránh nghẽn CPU VOICEVOX nếu người học ngắt giữa chừng)
@@ -600,6 +659,11 @@ namespace JCAP.Services.Implementations
             }
 
             await _dbContext.SaveChangesAsync(cancellationToken);
+
+            if (finalResult.PlacementTestStatus == "Completed")
+            {
+                await TrySeedAdaptiveProfileAsync(userId, session.Id, finalResult, state, cancellationToken);
+            }
 
             return ApiResponse<PlacementTestCompleteResponseDto>.Ok(finalResult, "Hoàn tất bài kiểm tra xếp lớp.");
         }
