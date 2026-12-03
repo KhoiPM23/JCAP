@@ -83,42 +83,44 @@ export const TopicPage: React.FC<TopicPageProps> = (p) => {
         </button>
       </p>
 
-      {/* Thanh tiến độ, chú giải và nút cùng một cột, cùng chiều rộng với bảng từ */}
+      {/* Màn rộng: nút bên trái, tiến độ bên phải (CSS order); màn hẹp: tiến độ trên, nút dưới */}
       <div className="tp-pb">
-        <svg className="sbar" viewBox="0 0 1000 4" preserveAspectRatio="none" width="100%" height="4" aria-hidden="true">
-          <rect className="sb0" width="1000" height="4" rx="2" />
-          <rect className="b-due" width={(1000 * s.dueCards) / total} height="4" rx="2" />
-          <rect className="b-ok" x={(1000 * s.dueCards) / total} width={(1000 * known) / total} height="4" rx="2" />
-        </svg>
-        <div className="tp-st">
-          <ul className="tp-n">
-            {(
-              [
-                ['d-due', s.dueCards, 'đến hạn'],
-                ['d-ok', known, 'đã nhớ'],
-                ['d-new', s.newCards, 'chưa học'],
-              ] as const
-            ).map(([dot, n, label]) => (
-              <li key={dot} className={n ? undefined : 'z'}>
-                <span className={`lg-dot ${dot}`} aria-hidden="true" />
-                <b className="tnum">{n}</b> <span>{label}</span>
-              </li>
-            ))}
-          </ul>
-          <span className="sp" />
-          {s.dueCards === 0 && (
-            <span className={`st ${finished ? 'ok' : s.learnedCards ? 'lr' : 'new'}`}>
-              {finished && <Icon name="task_alt" size={15} />}
-              {topicStateText(s)}
-            </span>
+        <div className="tp-sum">
+          <svg className="sbar" viewBox="0 0 1000 4" preserveAspectRatio="none" width="100%" height="4" aria-hidden="true">
+            <rect className="sb0" width="1000" height="4" rx="2" />
+            <rect className="b-due" width={(1000 * s.dueCards) / total} height="4" rx="2" />
+            <rect className="b-ok" x={(1000 * s.dueCards) / total} width={(1000 * known) / total} height="4" rx="2" />
+          </svg>
+          <div className="tp-st">
+            <ul className="tp-n">
+              {(
+                [
+                  ['d-due', s.dueCards, 'đến hạn'],
+                  ['d-ok', known, 'đã nhớ'],
+                  ['d-new', s.newCards, 'chưa học'],
+                ] as const
+              ).map(([dot, n, label]) => (
+                <li key={dot} className={n ? undefined : 'z'}>
+                  <span className={`lg-dot ${dot}`} aria-hidden="true" />
+                  <b className="tnum">{n}</b> <span>{label}</span>
+                </li>
+              ))}
+            </ul>
+            <span className="sp" />
+            {s.dueCards === 0 && (
+              <span className={`st ${finished ? 'ok' : s.learnedCards ? 'lr' : 'new'}`}>
+                {finished && <Icon name="task_alt" size={15} />}
+                {topicStateText(s)}
+              </span>
+            )}
+          </div>
+          {s.dueCards === 0 && s.newCards === 0 && s.nextDueAt && (
+            <p className="tp-next">
+              <Icon name="event" size={16} />
+              Đến hạn kế tiếp: {formatVnDate(s.nextDueAt)}
+            </p>
           )}
         </div>
-        {s.dueCards === 0 && s.newCards === 0 && s.nextDueAt && (
-          <p className="tp-next">
-            <Icon name="event" size={16} />
-            Đến hạn kế tiếp: {formatVnDate(s.nextDueAt)}
-          </p>
-        )}
 
         <div className="tp-a">
           <div className="tp-m">
@@ -139,10 +141,10 @@ export const TopicPage: React.FC<TopicPageProps> = (p) => {
             )}
           </div>
           <div className="tp-s">
-            <Button variant="ghost" icon="visibility" onClick={p.onCards}>
+            <Button variant="ghost" size="sm" icon="visibility" onClick={p.onCards}>
               Xem cả thẻ
             </Button>
-            <Button variant="ghost" icon="quiz" onClick={p.onTest}>
+            <Button variant="ghost" size="sm" icon="quiz" onClick={p.onTest}>
               Làm bài kiểm tra
             </Button>
           </div>

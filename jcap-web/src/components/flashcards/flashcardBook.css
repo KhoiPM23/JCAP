@@ -361,15 +361,16 @@
 .fcb .vm { color:var(--sumi-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
 .fcb .tp-more { position:relative;display:flex;align-items:center;gap:12px;height:40px;font-size:13px }
 .fcb .en-n { font-size:12px;font-style:italic;color:var(--sumi-faint) }
-.fcb .tp-st { position:relative;display:flex;align-items:center;gap:12px;margin:12px 0 4px }
+.fcb .tp-st { position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0 }
 .fcb .tp-st .sp { flex:1 }
-.fcb .tp-pb { position:relative;margin-top:18px }
+.fcb .tp-pb { position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:center;gap:24px;margin-top:18px }
+.fcb .tp-sum { min-width:0;order:2 }
 .fcb .st { display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700 }
 .fcb .st .jc-icon { font-size:15px }
 .fcb .st.ok { background:var(--success-soft);color:var(--success) }
 .fcb .st.lr { background:var(--ai-soft);color:var(--ai) }
 .fcb .st.new { background:var(--paper-200);color:var(--sumi-muted) }
-.fcb .tp-n { display:flex;flex-wrap:wrap;gap:4px 22px;font-size:12.5px;color:var(--sumi-muted) }
+.fcb .tp-n { display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--sumi-muted) }
 .fcb .tp-n li { display:inline-flex;align-items:baseline;gap:6px }
 .fcb .tp-n b { font-size:15px;font-weight:600;color:var(--sumi) }
 .fcb .tp-n li.z b { color:var(--sumi-faint) }
@@ -380,10 +381,14 @@
 .fcb .sbar { display:block }
 .fcb .tp-next { position:relative;display:flex;align-items:center;gap:6px;margin-top:8px!important;font-size:12.5px;font-weight:600;color:var(--success) }
 .fcb .tp-next .jc-icon { font-size:16px }
-.fcb .tp-a { position:relative;display:flex;flex-direction:column;gap:8px;margin-top:16px }
+.fcb .tp-a { position:relative;display:flex;flex-direction:column;gap:8px }
 .fcb .tp-m,.fcb .tp-s { display:flex;gap:8px }
+.fcb .tp-m { flex-direction:column }
 .fcb .tp-a .jc-btn { flex:1 1 0;min-width:0 }
-.fcb .tp-s { margin-top:4px;padding-top:12px;border-top:1px solid var(--line) }
+.fcb .tp-m .jc-btn { flex:none }
+.fcb .tp-s { flex-wrap:wrap;row-gap:2px }
+.fcb .tp-s .jc-btn { flex:1 1 auto;padding-inline:6px;gap:6px }
+.fcb .tp-s { margin-top:2px;padding-top:8px;border-top:1px solid var(--line) }
 .fcb .curl { position:absolute;right:0;bottom:0;z-index:2;display:flex;align-items:flex-end;justify-content:flex-end;gap:6px;width:130px;height:80px;padding:0 16px 14px 0;border:0;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ai);
   background:linear-gradient(315deg,var(--paper-100) 0 28%,color-mix(in srgb,var(--sumi) 6%,var(--paper-200)) 28% 30%,transparent 30%) }
 .fcb .curl span { max-width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
@@ -637,8 +642,8 @@
   .fcb .vocab::before { left:96px }
   .fcb .tp-st { flex-wrap:wrap }
   .fcb .tp-n { gap:10px }
-  .fcb .tp-pb { margin-right:0 }
-  .fcb .tp-m { flex-direction:column }
+  .fcb .tp-pb { display:block;margin-right:0 }
+  .fcb .tp-a { margin-top:16px }
   .fcb .tp-m .jc-btn { flex:none;width:100% }
   .fcb .tp-s .jc-btn { padding:0 8px;gap:6px;font-size:13.5px }
   .fcb .curl { position:static;width:100%;height:auto;margin-top:14px;padding:10px 0 0;justify-content:center;background:none;border-top:1px solid var(--line) }
@@ -905,9 +910,15 @@
 
 .fcb .fcb-toast { position: fixed; left: 50%; bottom: 96px; z-index: 60; transform: translateX(-50%) }
 
-/* Cửa sổ thấp: chừa góc giấy cuộn ở bên phải, thanh, chú giải và nút cùng thu lại */
-@media (min-width: 768px) and (max-height: 799px) {
-  .fcb .tp-pb { margin-right: 96px }
+/* Trang chủ đề, màn rộng: cột nút vừa đủ nội dung bên trái, tiến độ lấp phần còn lại; hai nút phụ nằm ngang */
+@media (min-width: 1181px) {
+  .fcb .tp-pb { grid-template-columns: auto minmax(0,1fr); gap: 24px }
+  .fcb .tp-a { gap: 6px }
+  .fcb .tp-m { gap: 6px }
+  .fcb .tp-a .tp-m .jc-btn { height: 36px; padding: 0 12px; gap: 6px; font-size: 13px }
+  .fcb .tp-a .tp-s { flex-direction: row; flex-wrap: nowrap; gap: 4px; padding-top: 6px }
+  .fcb .tp-a .tp-s .jc-btn { flex: 1 1 auto; height: 30px; padding: 0 4px; gap: 4px; font-size: 12.5px }
+  .fcb .tp-a .tp-s .jc-icon { font-size: 16px !important; width: 16px !important; height: 16px !important }
 }
 
 /* Cửa sổ hẹp: dãy chấm và hai hàng nút không chen nhau */
@@ -920,9 +931,11 @@
 }
 @media (min-width: 768px) and (max-width: 1180px) {
   .fcb .pg-l, .fcb .pg-r { padding-inline: 24px }
-  .fcb .tp-pb { margin-right: 0 }
+  .fcb .tp-pb { display: block; margin-right: 0 }
+  .fcb .tp-a { margin-top: 14px }
+  .fcb .tp-m { flex-direction: row }
+  .fcb .tp-m .jc-btn { flex: 1 1 200px }
   .fcb .tp-m, .fcb .tp-s { flex-wrap: wrap }
-  .fcb .tp-a .jc-btn { flex: 1 1 200px }
   .fcb .tp-n { gap: 4px 14px }
   .fcb .strip { gap: 10px }
   .fcb .strip .dots { gap: 4px }
@@ -944,7 +957,7 @@
   .fcb .tp-more { height: 32px }
   .fcb .tp-pb { margin-top: 10px }
   .fcb .tp-st { margin: 8px 0 0 }
-  .fcb .tp-a { margin-top: 10px; gap: 8px }
+  .fcb .tp-a { gap: 6px }
   .fcb .tp-s { padding-top: 6px }
   .fcb .ssl .sum { margin-top: 10px; padding-block: 10px }
   .fcb .ss-p .sum-n b { font-size: 40px }
