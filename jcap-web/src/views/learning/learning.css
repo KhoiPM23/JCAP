@@ -1,5 +1,5 @@
-.lc-page{min-height:100%;background:var(--paper-100);color:var(--sumi);padding:32px 28px 40px;font-family:var(--font-sans)}
-.lc-container{max-width:1160px;margin:0 auto;min-width:0}
+.lc-page{min-height:100%;background:transparent;color:var(--sumi);padding:0 0 40px;font-family:var(--font-sans)}
+.lc-container{max-width:1180px;margin:0 auto;min-width:0}
 .lc-page h1,.lc-page h2,.lc-page p{margin:0}
 .lc-heading{margin-bottom:25px}
 .lc-eyebrow{display:block;color:var(--ai);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:9px}

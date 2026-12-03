@@ -46,7 +46,7 @@ public class ScenarioServiceKnowledgeTests
     }
 
     [Fact]
-    public async Task CreateScenarioAsync_RejectsFreeTextWithoutValidRepoIds()
+    public async Task CreateScenarioAsync_AcceptsExternalKnowledgeWithoutRepoIds()
     {
         using var db = CreateInMemoryDbContext();
         SeedRepository(db);
@@ -70,8 +70,10 @@ public class ScenarioServiceKnowledgeTests
 
         var res = await service.CreateScenarioAsync(dto);
 
-        Assert.False(res.Success);
-        Assert.Contains("Kho học liệu", res.Message);
+        Assert.True(res.Success);
+        var savedVocab = db.TargetVocabularies.Single(v => v.Word == "BiaTuDo");
+        Assert.Null(savedVocab.VocabularyId);
+        Assert.Equal("びあ", savedVocab.Reading);
     }
 
     [Fact]

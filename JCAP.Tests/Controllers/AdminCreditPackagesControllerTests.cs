@@ -502,7 +502,7 @@ namespace JCAP.Tests.Controllers
         #region UC15: Delete Credit Package (Delete)
 
         [Fact]
-        public async Task Delete_ExistingPackage_PerformsSoftDeleteAndReturnsOk()
+        public async Task Delete_ExistingPackage_PerformsHardDeleteAndReturnsOk()
         {
             // Arrange
             using var context = CreateInMemoryDbContext();
@@ -528,12 +528,11 @@ namespace JCAP.Tests.Controllers
             var okResult = Assert.IsType<OkObjectResult>(actionResult.Result);
             var apiResponse = Assert.IsType<ApiResponse<CreditPackage>>(okResult.Value);
             Assert.True(apiResponse.Success);
-            Assert.False(apiResponse.Data!.IsActive);
+            Assert.Equal(10, apiResponse.Data!.Id);
 
-            // Xác nhận Soft delete: Bản ghi vẫn còn trong database nhưng IsActive = false
+            // Xác nhận Hard delete: Bản ghi đã bị xóa khỏi database
             var inDb = await context.CreditPackages.FindAsync(10);
-            Assert.NotNull(inDb);
-            Assert.False(inDb.IsActive);
+            Assert.Null(inDb);
         }
 
         [Fact]
@@ -554,7 +553,7 @@ namespace JCAP.Tests.Controllers
         }
 
         [Fact]
-        public async Task Delete_AlreadyInactivePackage_ReturnsOk()
+        public async Task Delete_AlreadyInactivePackage_RemovesFromDatabaseAndReturnsOk()
         {
             // Arrange
             using var context = CreateInMemoryDbContext();
@@ -580,11 +579,9 @@ namespace JCAP.Tests.Controllers
             var okResult = Assert.IsType<OkObjectResult>(actionResult.Result);
             var apiResponse = Assert.IsType<ApiResponse<CreditPackage>>(okResult.Value);
             Assert.True(apiResponse.Success);
-            Assert.False(apiResponse.Data!.IsActive);
 
             var inDb = await context.CreditPackages.FindAsync(11);
-            Assert.NotNull(inDb);
-            Assert.False(inDb.IsActive);
+            Assert.Null(inDb);
         }
 
         #endregion

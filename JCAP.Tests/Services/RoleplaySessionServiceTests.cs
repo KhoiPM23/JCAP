@@ -1678,7 +1678,8 @@ public class RoleplaySessionServiceTests
         using (var seedDb = new AppDbContext(options))
         {
             var (_, levelConfig, mission) = SeedBasicScenario(seedDb);
-            seedDb.Users.Add(new ApplicationUser { Id = "user-race-exact", CreditBalance = 2 });
+            // 6 credits: đủ mức tối thiểu (>= 5) cho đúng 1 lượt (trừ 2 -> còn 4 < 5, chặn lượt thứ 2)
+            seedDb.Users.Add(new ApplicationUser { Id = "user-race-exact", CreditBalance = 6 });
             seedDb.RoleplaySessions.Add(new RoleplaySession
             {
                 Id = 810,
@@ -1761,7 +1762,7 @@ public class RoleplaySessionServiceTests
 
         using var verifyDb = new AppDbContext(options);
         var finalUser = await verifyDb.Users.SingleAsync(u => u.Id == "user-race-exact");
-        Assert.Equal(0, finalUser.CreditBalance);
+        Assert.Equal(4, finalUser.CreditBalance);
 
         var txs = await verifyDb.CreditTransactions.Where(t => t.UserId == "user-race-exact").ToListAsync();
         Assert.Single(txs);
@@ -2074,6 +2075,208 @@ public class RoleplaySessionServiceTests
         Assert.DoesNotContain(
             dbContext.ChangeTracker.Entries<LearnerBehaviorSignal>(),
             e => e.State == EntityState.Added);
+    }
+
+    [Fact]
+    public async Task SendMessageAsync_BlocksNonSubscriptionUser_WhenCreditBalanceBelowMinimum5()
+    {
+        using var dbContext = CreateInMemoryDbContext();
+        var (_, levelConfig, mission) = SeedBasicScenario(dbContext);
+
+        var user = new ApplicationUser { Id = "user-below-min", CreditBalance = 4 };
+        var userManagerMock = CreateUserManagerMock(user);
+
+        dbContext.RoleplaySessions.Add(new RoleplaySession
+        {
+            Id = 820,
+            UserId = user.Id,
+            ScenarioLevelConfigurationId = levelConfig.Id,
+            Status = "Active"
+        });
+        dbContext.RoleplaySessionMissions.Add(new RoleplaySessionMission
+        {
+            RoleplaySessionId = 820,
+            MissionId = mission.Id,
+            IsCompleted = false
+        });
+        await dbContext.SaveChangesAsync();
+
+        var aiMock = new Mock<IAiRoleplayService>();
+        var errorDetector = new VietnameseLearnerErrorDetector();
+        var telemetryEvaluator = new TelemetryEvaluatorService(dbContext, errorDetector);
+        var service = new RoleplaySessionService(
+            dbContext,
+            userManagerMock.Object,
+            aiMock.Object,
+            new Mock<ILogger<RoleplaySessionService>>().Object,
+            errorDetector,
+            telemetryEvaluator,
+            new Mock<IPersonaMemoryService>().Object);
+
+        var result = await service.SendMessageAsync(user.Id, 820, new SendRoleplayMessageRequestDto
+        {
+            Message = "ラーメンをください。"
+        });
+
+        Assert.False(result.Success);
+        Assert.Contains("5", result.Message ?? string.Empty);
+        Assert.Equal(4, user.CreditBalance);
+    }
+
+    [Fact]
+    public async Task SendMessageAsync_BlocksExhaustedSubscriptionUser_WhenAutoUseExtraCreditsIsOff_EvenWithHighBalance()
+    {
+        using var dbContext = CreateInMemoryDbContext();
+        var (_, levelConfig, mission) = SeedBasicScenario(dbContext);
+
+        var user = new ApplicationUser
+        {
+            Id = "user-sub-toggle-off",
+            CreditBalance = 100,
+            SubscriptionPlanId = "plan-pro",
+            SubscriptionStartedAt = DateTime.UtcNow.AddDays(-1),
+            SubscriptionExpiresAt = DateTime.UtcNow.AddDays(29),
+            AllowAutoUseExtraCredits = false
+        };
+        var userManagerMock = CreateUserManagerMock(user);
+
+        // Exhaust 5-hour quota (50/50)
+        dbContext.CreditTransactions.Add(new CreditTransaction
+        {
+            UserId = user.Id,
+            Amount = -50,
+            Type = "Deduct",
+            Status = "Paid",
+            CoveredBySubscription = true,
+            SubscriptionPlanId = "plan-pro",
+            Description = "[Gói tháng] Exhausted 5h quota",
+            CreatedAt = DateTime.UtcNow.AddMinutes(-10)
+        });
+        dbContext.RoleplaySessions.Add(new RoleplaySession
+        {
+            Id = 821,
+            UserId = user.Id,
+            ScenarioLevelConfigurationId = levelConfig.Id,
+            Status = "Active"
+        });
+        dbContext.RoleplaySessionMissions.Add(new RoleplaySessionMission
+        {
+            RoleplaySessionId = 821,
+            MissionId = mission.Id,
+            IsCompleted = false
+        });
+        await dbContext.SaveChangesAsync();
+
+        var aiMock = new Mock<IAiRoleplayService>();
+        var errorDetector = new VietnameseLearnerErrorDetector();
+        var telemetryEvaluator = new TelemetryEvaluatorService(dbContext, errorDetector);
+        var service = new RoleplaySessionService(
+            dbContext,
+            userManagerMock.Object,
+            aiMock.Object,
+            new Mock<ILogger<RoleplaySessionService>>().Object,
+            errorDetector,
+            telemetryEvaluator,
+            new Mock<IPersonaMemoryService>().Object);
+
+        var result = await service.SendMessageAsync(user.Id, 821, new SendRoleplayMessageRequestDto
+        {
+            Message = "ラーメンをください。"
+        });
+
+        Assert.False(result.Success);
+        Assert.Contains("tắt", result.Message ?? string.Empty, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(100, user.CreditBalance); // Must NOT touch CreditBalance!
+    }
+
+    [Fact]
+    public async Task SendMessageAsync_NeverOverdraftsSubscriptionQuota_AndSplitsOverflowOnlyWhenToggleIsOn()
+    {
+        using var dbContext = CreateInMemoryDbContext();
+        var (_, levelConfig, mission) = SeedBasicScenario(dbContext);
+
+        var user = new ApplicationUser
+        {
+            Id = "user-sub-cap",
+            CreditBalance = 10,
+            SubscriptionPlanId = "plan-pro",
+            SubscriptionStartedAt = DateTime.UtcNow.AddDays(-1),
+            SubscriptionExpiresAt = DateTime.UtcNow.AddDays(29),
+            AllowAutoUseExtraCredits = true
+        };
+        var userManagerMock = CreateUserManagerMock(user);
+        userManagerMock.Setup(m => m.UpdateAsync(It.IsAny<ApplicationUser>()))
+            .ReturnsAsync(IdentityResult.Success);
+
+        // 49/50 used -> only 1 token left in 5h window
+        dbContext.CreditTransactions.Add(new CreditTransaction
+        {
+            UserId = user.Id,
+            Amount = -49,
+            Type = "Deduct",
+            Status = "Paid",
+            CoveredBySubscription = true,
+            SubscriptionPlanId = "plan-pro",
+            Description = "[Gói tháng] Prior usage",
+            CreatedAt = DateTime.UtcNow.AddMinutes(-10)
+        });
+        dbContext.RoleplaySessions.Add(new RoleplaySession
+        {
+            Id = 822,
+            UserId = user.Id,
+            ScenarioLevelConfigurationId = levelConfig.Id,
+            Status = "Active"
+        });
+        dbContext.RoleplaySessionMissions.Add(new RoleplaySessionMission
+        {
+            RoleplaySessionId = 822,
+            MissionId = mission.Id,
+            IsCompleted = false
+        });
+        await dbContext.SaveChangesAsync();
+
+        var aiMock = new Mock<IAiRoleplayService>();
+        aiMock.Setup(a => a.ProcessTurnAsync(
+            It.IsAny<Scenario>(),
+            It.IsAny<ScenarioLevelConfiguration>(),
+            It.IsAny<List<RoleplayMessage>>(),
+            It.IsAny<string>(),
+            It.IsAny<List<Mission>>(),
+            It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AiTurnResult
+            {
+                // Long reply so EstimateCreditCost > 1 (specifically 3 credits)
+                JapaneseReply = "いらっしゃいませ！本日の特製醤油ラーメンと味噌ラーメンがとてもおすすめでございます。お飲み物はいかがなさいますか？",
+                VietnameseMeaning = "Chao mung quy khach.",
+                LinguisticFeedback = new LinguisticFeedbackDto { Status = "Good", Summary = "Tot" }
+            });
+
+        var errorDetector = new VietnameseLearnerErrorDetector();
+        var telemetryEvaluator = new TelemetryEvaluatorService(dbContext, errorDetector);
+        var service = new RoleplaySessionService(
+            dbContext,
+            userManagerMock.Object,
+            aiMock.Object,
+            new Mock<ILogger<RoleplaySessionService>>().Object,
+            errorDetector,
+            telemetryEvaluator,
+            new Mock<IPersonaMemoryService>().Object);
+
+        var result = await service.SendMessageAsync(user.Id, 822, new SendRoleplayMessageRequestDto
+        {
+            Message = "おすすめのラーメンを一つお願いします。"
+        });
+
+        Assert.True(result.Success);
+        var subUsedTotal = dbContext.CreditTransactions
+            .Where(t => t.UserId == user.Id && t.CoveredBySubscription)
+            .Sum(t => -t.Amount);
+        Assert.Equal(50, subUsedTotal); // Capped strictly at 50/50, NEVER overdrafted!
+        var extraUsed = dbContext.CreditTransactions
+            .Where(t => t.UserId == user.Id && !t.CoveredBySubscription && t.Type == "Deduct")
+            .Sum(t => -t.Amount);
+        Assert.True(extraUsed > 0); // Overflow charged to CreditBalance because AllowAutoUseExtraCredits == true
+        Assert.Equal(10 - extraUsed, user.CreditBalance);
     }
 }
 

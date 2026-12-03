@@ -120,6 +120,7 @@ export interface RoleplaySessionDetailsDto {
   creditCost?: number;
   creditBalance?: number;
   hasActiveSubscription?: boolean;
+  allowAutoUseExtraCredits?: boolean;
   remainingSubscriptionQuota?: number | null;
   isSubscriptionQuotaExhausted?: boolean;
   creditWarningMessage?: string | null;
@@ -165,6 +166,7 @@ export interface RoleplayTurnResponseDto {
   creditBalance?: number;
   creditsSpentThisTurn?: number;
   hasActiveSubscription?: boolean;
+  allowAutoUseExtraCredits?: boolean;
   remainingSubscriptionQuota?: number | null;
   isSubscriptionQuotaExhausted?: boolean;
   creditWarningMessage?: string | null;

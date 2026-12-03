@@ -30,6 +30,9 @@ namespace JCAP.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
 
+                    b.Property<bool>("AllowAutoUseExtraCredits")
+                        .HasColumnType("bit");
+
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
@@ -114,6 +117,9 @@ namespace JCAP.Migrations
 
                     b.Property<string>("Role")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SandboxBackupJson")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("SecurityStamp")

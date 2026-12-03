@@ -5,6 +5,7 @@ import type {
   CreditHistoryResponse,
   CreditTransaction,
   UserQuota,
+  AutoUseExtraCreditsResponse,
 } from '../types/credit';
 import { resolveApiUrl } from '../utils/apiBase';
 
@@ -318,6 +319,128 @@ class CreditService {
         success: false,
         message: 'Không thể kết nối đến máy chủ.',
       };
+    }
+  }
+
+  /**
+   * Bật/tắt công tắc tự động dùng Credit nạp thêm khi hết hạn mức gói tháng (lưu trực tiếp xuống DB)
+   */
+  public async updateAutoUseExtraCredits(enabled: boolean): Promise<ApiResponse<AutoUseExtraCreditsResponse>> {
+    const token = localStorage.getItem('jcap_token');
+    if (!token) {
+      return {
+        success: false,
+        message: 'Vui lòng đăng nhập để thay đổi cài đặt.',
+      };
+    }
+
+    try {
+      const response = await fetch(`${BASE_URL}/auto-use-credit`, {
+        method: 'PUT',
+        headers: this.getHeaders(),
+        body: JSON.stringify({ enabled }),
+      });
+
+      const data = await response.json().catch(() => null);
+      if (response.ok && data) {
+        return data;
+      }
+
+      return {
+        success: false,
+        message: data?.message || `Không thể cập nhật cài đặt (${response.status})`,
+      };
+    } catch {
+      return {
+        success: false,
+        message: 'Không thể kết nối đến máy chủ.',
+      };
+    }
+  }
+
+  /**
+   * DEBUG / TEST (chỉ Development): Bật/tắt chế độ Test (Sandbox).
+   * Bật: chụp số dư & gói thật rồi về 0 xu. Tắt: khôi phục nguyên trạng dữ liệu thật.
+   */
+  public async toggleSandboxMode(enabled: boolean): Promise<ApiResponse<UserQuota>> {
+    try {
+      const response = await fetch(`${BASE_URL}/debug/sandbox?enabled=${enabled}`, {
+        method: 'POST',
+        headers: this.getHeaders(),
+      });
+      const data = await response.json().catch(() => null);
+      if (response.ok && data) return data;
+      return { success: false, message: data?.message || `Lỗi chuyển chế độ Test (${response.status})` };
+    } catch {
+      return { success: false, message: 'Không thể kết nối đến máy chủ.' };
+    }
+  }
+
+  /**
+   * DEBUG / TEST (chỉ Development): Gán nhanh gói tháng (plan-pro / plan-promax) trong chế độ Test
+   */
+  public async simulateGrantSubscription(planId: 'plan-pro' | 'plan-promax' = 'plan-pro'): Promise<ApiResponse<UserQuota>> {
+    try {
+      const response = await fetch(`${BASE_URL}/debug/grant-subscription?planId=${encodeURIComponent(planId)}`, {
+        method: 'POST',
+        headers: this.getHeaders(),
+      });
+      const data = await response.json().catch(() => null);
+      if (response.ok && data) return data;
+      return { success: false, message: data?.message || `Lỗi gán gói hội viên (${response.status})` };
+    } catch {
+      return { success: false, message: 'Không thể kết nối đến máy chủ.' };
+    }
+  }
+
+  /**
+   * DEBUG / TEST: Giả lập tua nhanh thời gian (giờ / ngày) để test hồi phục 5h, tuần và hết hạn gói tháng (30 ngày)
+   */
+  public async simulateTimeAdvance(hours: number = 0, days: number = 0): Promise<ApiResponse<UserQuota>> {
+    try {
+      const response = await fetch(`${BASE_URL}/debug/simulate-time?hours=${hours}&days=${days}`, {
+        method: 'POST',
+        headers: this.getHeaders(),
+      });
+      const data = await response.json().catch(() => null);
+      if (response.ok && data) return data;
+      return { success: false, message: data?.message || `Lỗi giả lập thời gian (${response.status})` };
+    } catch {
+      return { success: false, message: 'Không thể kết nối đến máy chủ.' };
+    }
+  }
+
+  /**
+   * DEBUG / TEST: Giả lập dùng hết hạn mức 5h hoặc tuần của gói tháng
+   */
+  public async simulateExhaustQuota(scope: '5h' | 'week' = '5h'): Promise<ApiResponse<UserQuota>> {
+    try {
+      const response = await fetch(`${BASE_URL}/debug/exhaust-quota?scope=${scope}`, {
+        method: 'POST',
+        headers: this.getHeaders(),
+      });
+      const data = await response.json().catch(() => null);
+      if (response.ok && data) return data;
+      return { success: false, message: data?.message || `Lỗi giả lập hết hạn mức (${response.status})` };
+    } catch {
+      return { success: false, message: 'Không thể kết nối đến máy chủ.' };
+    }
+  }
+
+  /**
+   * DEBUG / TEST: Đặt nhanh số dư CreditBalance của người dùng hiện tại
+   */
+  public async simulateSetCredits(amount: number): Promise<ApiResponse<UserQuota>> {
+    try {
+      const response = await fetch(`${BASE_URL}/debug/set-credits?amount=${amount}`, {
+        method: 'POST',
+        headers: this.getHeaders(),
+      });
+      const data = await response.json().catch(() => null);
+      if (response.ok && data) return data;
+      return { success: false, message: data?.message || `Lỗi đặt số dư Credit (${response.status})` };
+    } catch {
+      return { success: false, message: 'Không thể kết nối đến máy chủ.' };
     }
   }
 

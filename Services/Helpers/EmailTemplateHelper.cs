@@ -201,5 +201,111 @@ namespace JCAP.Services.Helpers
                 </html>
                 """;
         }
+
+        /// <summary>
+        /// Tạo nội dung HTML thông báo khi Admin Khóa (BAN), Mở khóa (UNBAN) hoặc Xóa vĩnh viễn (DELETE) tài khoản.
+        /// </summary>
+        public static string BuildAccountStatusNotificationBody(string fullName, string actionType, string? reason)
+        {
+            var encodedName = WebUtility.HtmlEncode(string.IsNullOrWhiteSpace(fullName) ? "bạn" : fullName);
+            var encodedReason = string.IsNullOrWhiteSpace(reason) ? null : WebUtility.HtmlEncode(reason.Trim());
+
+            var (heading, badgeColor, badgeText, leadMessage, footerNote) = actionType switch
+            {
+                "BAN" => (
+                    "Tài khoản của bạn đã bị tạm khóa",
+                    "#DC2626",
+                    "TẠM KHÓA TÀI KHOẢN",
+                    "Quản trị viên hệ thống JCAP vừa tạm khóa tài khoản của bạn. Trong thời gian bị khóa, bạn sẽ không thể đăng nhập hoặc sử dụng các tính năng luyện tập.",
+                    "Nếu bạn cho rằng đây là nhầm lẫn hoặc cần khiếu nại, vui lòng liên hệ đội ngũ hỗ trợ JCAP."
+                ),
+                "UNBAN" => (
+                    "Tài khoản của bạn đã được mở khóa",
+                    "#059669",
+                    "MỞ KHÓA TÀI KHOẢN",
+                    "Quản trị viên hệ thống JCAP đã mở khóa lại tài khoản của bạn. Bạn có thể đăng nhập và tiếp tục luyện tập bình thường ngay bây giờ.",
+                    "Chúc bạn có những giờ luyện nói tiếng Nhật hiệu quả cùng JCAP."
+                ),
+                _ => (
+                    "Tài khoản của bạn đã bị xóa khỏi hệ thống",
+                    "#B91C1C",
+                    "XÓA TÀI KHOẢN VĨNH VIỄN",
+                    "Tài khoản JCAP cùng toàn bộ dữ liệu liên quan của bạn đã được quản trị viên xóa vĩnh viễn khỏi hệ thống.",
+                    "Nếu bạn muốn sử dụng lại JCAP trong tương lai, bạn có thể đăng ký một tài khoản mới bằng email này."
+                )
+            };
+
+            var reasonBlock = encodedReason is null
+                ? string.Empty
+                : $"""
+                    <div style="background-color: #F1F5F9; border-left: 4px solid {badgeColor}; border-radius: 8px; padding: 14px 16px; margin: 20px 0;">
+                        <p style="margin: 0 0 4px 0; font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase;">
+                            Lý do / Ghi chú từ Quản trị viên
+                        </p>
+                        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #0F172A;">
+                            {encodedReason}
+                        </p>
+                    </div>
+                  """;
+
+            return $$"""
+                <!DOCTYPE html>
+                <html lang="vi">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>{{heading}}</title>
+                </head>
+                <body style="margin: 0; padding: 0; background-color: #F8FAFC; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1E293B;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #F8FAFC; padding: 40px 15px;">
+                        <tr>
+                            <td align="center">
+                                <table role="presentation" width="100%" style="max-width: 580px; background-color: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); border: 1px solid #E2E8F0;">
+                                    <tr>
+                                        <td style="background-color: #071A44; padding: 28px 36px; text-align: center;">
+                                            <h1 style="margin: 0; color: #FFFFFF; font-size: 24px; font-weight: 700; letter-spacing: 0.5px;">
+                                                JCAP Platform
+                                            </h1>
+                                            <p style="margin: 6px 0 0 0; color: #94A3B8; font-size: 13px;">
+                                                Thông báo trạng thái tài khoản
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 36px 36px 28px 36px;">
+                                            <span style="display: inline-block; background-color: {{badgeColor}}; color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.4px; margin-bottom: 14px;">
+                                                {{badgeText}}
+                                            </span>
+                                            <h2 style="margin: 0 0 16px 0; color: #0F172A; font-size: 20px; font-weight: 600;">
+                                                {{heading}}
+                                            </h2>
+                                            <p style="margin: 0 0 14px 0; font-size: 15px; line-height: 1.6; color: #334155;">
+                                                Xin chào <strong>{{encodedName}}</strong>,
+                                            </p>
+                                            <p style="margin: 0 0 16px 0; font-size: 15px; line-height: 1.6; color: #334155;">
+                                                {{leadMessage}}
+                                            </p>
+                                            {{reasonBlock}}
+                                            <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 24px 0 18px 0;" />
+                                            <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #64748B;">
+                                                {{footerNote}}
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="background-color: #F8FAFC; padding: 20px 36px; text-align: center; border-top: 1px solid #E2E8F0;">
+                                            <p style="margin: 0; font-size: 12px; color: #94A3B8;">
+                                                &copy; 2026 JCAP - Nền tảng luyện nói tiếng Nhật phản xạ cùng AI.
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </body>
+                </html>
+                """;
+        }
     }
 }

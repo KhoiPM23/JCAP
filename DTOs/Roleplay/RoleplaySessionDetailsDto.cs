@@ -21,6 +21,7 @@ public class RoleplaySessionDetailsDto
     public int CreditBalance { get; set; }
     public bool IsNaturallyConcluded { get; set; }
     public bool HasActiveSubscription { get; set; }
+    public bool AllowAutoUseExtraCredits { get; set; }
     public int? RemainingSubscriptionQuota { get; set; }
     public bool IsSubscriptionQuotaExhausted { get; set; }
     public string? CreditWarningMessage { get; set; }
