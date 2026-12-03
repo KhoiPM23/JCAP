@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useAuth } from '../../contexts/AuthContext';
 import type { FlashcardBookData } from '../../hooks/useFlashcardBook';
 import type { FlashcardCardItem, FlashcardContentType, FlashcardSetSummary } from '../../types/flashcard';
 import { getDemoSetDetail } from '../../views/self-study/demoFlashcardData';
@@ -30,6 +31,7 @@ import { TodayPage } from './TodayPage';
 import { TopicCards } from './TopicCards';
 import { TopicPage } from './TopicPage';
 import { TopicToc } from './TopicToc';
+import { isFirstOpenThisLogin, markOpenedThisLogin, rememberPlace } from './bookMemory';
 
 const ref = (s: FlashcardSetSummary) => ({ topicId: s.topicId, contentType: s.contentType });
 
@@ -65,11 +67,23 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
   data,
 }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [params] = useSearchParams();
   const { sets, quota, status, loadDetail, details } = data;
 
   const [query, setQuery] = useState('');
-  const [toc, setToc] = useState(false);
+  const { token } = useAuth();
+  // Lần đầu mở sổ sau khi đăng nhập: trang phải là Mục lục để chọn chủ đề, không mở thẳng trang đầu.
+  // Quay lại sổ từ mục khác mà lần trước đang mở Mục lục thì mở lại Mục lục (FlashcardBookView truyền qua state).
+  const [toc, setToc] = useState(
+    () =>
+      route.kind === 'book' &&
+      ((location.state as { toc?: unknown } | null)?.toc === true || (!params.get('chuDe') && isFirstOpenThisLogin(token))),
+  );
+  useEffect(() => {
+    if (toc) markOpenedThisLogin(token);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [turn, setTurn] = useState<{ dir: 'n' | 'p'; n: number } | null>(null);
   const [quotaTarget, setQuotaTarget] = useState<QuotaTarget | null>(null);
   const [dueOpen, setDueOpen] = useState(false);
@@ -116,6 +130,12 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
           : '/flashcards/history'
         : bookUrl({ level, type, topic: current ? ref(current) : undefined });
   const go = (url: string, replace = false) => navigate(url, { replace, state: { from: here } });
+
+  // Nhớ trang đang xem để rời sang mục khác rồi quay lại vẫn đúng chỗ
+  const place = route.kind === 'cards' ? (routed ? location.pathname + location.search : '') : route.kind === 'book' && !current ? '' : here;
+  useEffect(() => {
+    if (status === 'ok' && place && !demo) rememberPlace(token, { url: place, toc: route.kind === 'book' && toc });
+  }, [status, place, demo, token, route.kind, toc]);
 
   const openIndex = (i: number, dir: 'n' | 'p', ofList = list, atType = type) => {
     const s = ofList[i];
