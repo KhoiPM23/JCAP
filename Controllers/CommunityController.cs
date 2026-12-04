@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
 using System.Linq;
 using System.Security.Claims;
 using System.Security.Cryptography;
@@ -34,6 +37,15 @@ namespace JCAP.Controllers
             "RESOURCES",
             "LOUNGE"
         };
+
+        private static readonly SemaphoreSlim _auxTableLock = new(1, 1);
+        private static bool _auxTablesReady;
+
+        // Fallback lưu trong bộ nhớ chỉ dùng khi chạy unit test với EF InMemory
+        private static readonly ConcurrentDictionary<string, HashSet<int>> InMemoryCommentUpvotes = new();
+        private static readonly ConcurrentDictionary<int, List<CommunityCommentEditHistoryDto>> InMemoryCommentEdits = new();
+        private static readonly ConcurrentDictionary<string, List<CommunityNotificationDto>> InMemoryNotifications = new();
+        private static int _inMemoryNotificationSeq;
 
         private readonly AppDbContext _context;
         private readonly string? _cloudinaryCloudName;
@@ -138,10 +150,86 @@ namespace JCAP.Controllers
             return (int)(value % 9000) + 1000;
         }
 
+        private async Task EnsureCommentAuxTablesAsync(CancellationToken cancellationToken)
+        {
+            if (!_context.Database.IsRelational() || _auxTablesReady)
+            {
+                return;
+            }
+
+            await _auxTableLock.WaitAsync(cancellationToken);
+            try
+            {
+                if (_auxTablesReady) return;
+                const string sql = @"
+IF OBJECT_ID(N'[dbo].[CommunityCommentUpvotes]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[CommunityCommentUpvotes] (
+        [Id] int NOT NULL IDENTITY,
+        [CommunityCommentId] int NOT NULL,
+        [UserId] nvarchar(450) NOT NULL,
+        [CreatedAt] datetime2 NOT NULL,
+        CONSTRAINT [PK_CommunityCommentUpvotes] PRIMARY KEY ([Id]),
+        CONSTRAINT [FK_CommunityCommentUpvotes_CommunityComments_CommunityCommentId] FOREIGN KEY ([CommunityCommentId]) REFERENCES [dbo].[CommunityComments] ([Id]) ON DELETE CASCADE
+    );
+    CREATE UNIQUE INDEX [IX_CommunityCommentUpvotes_CommentId_UserId] ON [dbo].[CommunityCommentUpvotes] ([CommunityCommentId], [UserId]);
+END;
+IF OBJECT_ID(N'[dbo].[CommunityCommentEditHistories]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[CommunityCommentEditHistories] (
+        [Id] int NOT NULL IDENTITY,
+        [CommunityCommentId] int NOT NULL,
+        [PreviousContent] nvarchar(max) NOT NULL,
+        [EditedAt] datetime2 NOT NULL,
+        CONSTRAINT [PK_CommunityCommentEditHistories] PRIMARY KEY ([Id]),
+        CONSTRAINT [FK_CommunityCommentEditHistories_CommunityComments_CommunityCommentId] FOREIGN KEY ([CommunityCommentId]) REFERENCES [dbo].[CommunityComments] ([Id]) ON DELETE CASCADE
+    );
+    CREATE INDEX [IX_CommunityCommentEditHistories_CommentId_EditedAt] ON [dbo].[CommunityCommentEditHistories] ([CommunityCommentId], [EditedAt]);
+END;
+IF OBJECT_ID(N'[dbo].[CommunityNotifications]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[CommunityNotifications] (
+        [Id] int NOT NULL IDENTITY,
+        [RecipientUserId] nvarchar(450) NOT NULL,
+        [ActorUserId] nvarchar(450) NULL,
+        [ActorName] nvarchar(200) NOT NULL,
+        [Type] nvarchar(40) NOT NULL,
+        [PostId] int NOT NULL,
+        [CommentId] int NULL,
+        [Message] nvarchar(500) NOT NULL,
+        [Excerpt] nvarchar(200) NOT NULL,
+        [IsRead] bit NOT NULL DEFAULT 0,
+        [CreatedAt] datetime2 NOT NULL,
+        CONSTRAINT [PK_CommunityNotifications] PRIMARY KEY ([Id]),
+        CONSTRAINT [FK_CommunityNotifications_CommunityPosts_PostId] FOREIGN KEY ([PostId]) REFERENCES [dbo].[CommunityPosts] ([Id]) ON DELETE CASCADE
+    );
+    CREATE INDEX [IX_CommunityNotifications_Recipient_CreatedAt] ON [dbo].[CommunityNotifications] ([RecipientUserId], [IsRead], [CreatedAt] DESC);
+END;";
+                await _context.Database.ExecuteSqlRawAsync(sql, cancellationToken);
+                _auxTablesReady = true;
+            }
+            finally
+            {
+                _auxTableLock.Release();
+            }
+        }
+
+        private async Task<CommunityPostDto> BuildPostDtoAsync(
+            CommunityPost post,
+            string? currentUserId,
+            CancellationToken cancellationToken)
+        {
+            var commentIds = post.Comments.Select(c => c.Id).Distinct().ToList();
+            var upvotedCommentIds = await GetUpvotedCommentIdsAsync(commentIds, currentUserId, cancellationToken);
+            var editHistories = await GetCommentEditHistoriesAsync(commentIds, cancellationToken);
+            return MapPostToDto(post, currentUserId, upvotedCommentIds, editHistories);
+        }
+
         [HttpGet("posts")]
         [AllowAnonymous]
         public async Task<IActionResult> GetPosts(CancellationToken cancellationToken)
         {
+            await EnsureCommentAuxTablesAsync(cancellationToken);
             var currentUserId = GetClaimUserId();
 
             var posts = await _context.CommunityPosts
@@ -154,7 +242,11 @@ namespace JCAP.Controllers
                 .ThenByDescending(p => p.CreatedAt)
                 .ToListAsync(cancellationToken);
 
-            var result = posts.Select(p => MapPostToDto(p, currentUserId)).ToList();
+            var allCommentIds = posts.SelectMany(p => p.Comments).Select(c => c.Id).Distinct().ToList();
+            var upvotedCommentIds = await GetUpvotedCommentIdsAsync(allCommentIds, currentUserId, cancellationToken);
+            var editHistories = await GetCommentEditHistoriesAsync(allCommentIds, cancellationToken);
+
+            var result = posts.Select(p => MapPostToDto(p, currentUserId, upvotedCommentIds, editHistories)).ToList();
             return Ok(ApiResponse<List<CommunityPostDto>>.Ok(result));
         }
 
@@ -162,6 +254,7 @@ namespace JCAP.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> GetPostById(string id, CancellationToken cancellationToken)
         {
+            await EnsureCommentAuxTablesAsync(cancellationToken);
             if (!TryParsePostId(id, out var postId))
             {
                 return NotFound(ApiResponse<object>.Fail("Không tìm thấy bài thảo luận."));
@@ -184,7 +277,7 @@ namespace JCAP.Controllers
             post.Views += 1;
             await _context.SaveChangesAsync(cancellationToken);
 
-            return Ok(ApiResponse<CommunityPostDto>.Ok(MapPostToDto(post, currentUserId)));
+            return Ok(ApiResponse<CommunityPostDto>.Ok(await BuildPostDtoAsync(post, currentUserId, cancellationToken)));
         }
 
         [HttpPost("posts")]
@@ -293,7 +386,7 @@ namespace JCAP.Controllers
             await _context.SaveChangesAsync(cancellationToken);
 
             return Ok(ApiResponse<CommunityPostDto>.Ok(
-                MapPostToDto(post, actor.UserId),
+                MapPostToDto(post, actor.UserId, null, null),
                 "Đã đăng bài thảo luận lên diễn đàn cộng đồng."));
         }
 
@@ -304,6 +397,7 @@ namespace JCAP.Controllers
             [FromBody] CreateCommunityCommentRequest request,
             CancellationToken cancellationToken)
         {
+            await EnsureCommentAuxTablesAsync(cancellationToken);
             if (!TryParsePostId(id, out var postId))
             {
                 return NotFound(ApiResponse<object>.Fail("Không tìm thấy bài thảo luận."));
@@ -366,7 +460,7 @@ namespace JCAP.Controllers
                     return BadRequest(ApiResponse<object>.Fail("Không tìm thấy bình luận cha trong bài viết này."));
                 }
 
-                // Giữ cấu trúc tối đa 2 cấp để bình luận không bị ẩn khỏi giao diện
+                // Giữ cấu trúc tối đa 2 cấp kiểu TikTok để tránh thụt lùi quá sâu
                 parentId = parentComment.ParentCommentId ?? parentComment.Id;
             }
 
@@ -425,15 +519,181 @@ namespace JCAP.Controllers
                 post.Comments.Add(comment);
             }
 
+            // Tạo thông báo diễn đàn cho chủ bình luận cha (nếu là trả lời) và/hoặc chủ bài viết
+            var notifiedUsers = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { actor.UserId };
+            var commentSnippet = TruncateExcerpt(
+                string.IsNullOrWhiteSpace(cleanContent) ? "Đã gửi một tệp đính kèm" : cleanContent,
+                140);
+
+            if (comment.ParentCommentId.HasValue)
+            {
+                var parentCmt = post.Comments.FirstOrDefault(c => c.Id == comment.ParentCommentId.Value);
+                if (parentCmt != null
+                    && !string.IsNullOrWhiteSpace(parentCmt.AuthorUserId)
+                    && notifiedUsers.Add(parentCmt.AuthorUserId))
+                {
+                    await CreateNotificationAsync(
+                        recipientUserId: parentCmt.AuthorUserId,
+                        actorUserId: actor.UserId,
+                        actorName: comment.AuthorDisplayName,
+                        type: "COMMENT_REPLY",
+                        postId: post.Id,
+                        commentId: comment.Id,
+                        message: "đã trả lời bình luận của bạn",
+                        excerpt: commentSnippet,
+                        createdAt: now,
+                        cancellationToken: cancellationToken);
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(post.AuthorUserId) && notifiedUsers.Add(post.AuthorUserId))
+            {
+                await CreateNotificationAsync(
+                    recipientUserId: post.AuthorUserId,
+                    actorUserId: actor.UserId,
+                    actorName: comment.AuthorDisplayName,
+                    type: "POST_COMMENT",
+                    postId: post.Id,
+                    commentId: comment.Id,
+                    message: "đã bình luận vào bài viết của bạn",
+                    excerpt: commentSnippet,
+                    createdAt: now,
+                    cancellationToken: cancellationToken);
+            }
+
             return Ok(ApiResponse<CommunityPostDto>.Ok(
-                MapPostToDto(post, actor.UserId),
+                await BuildPostDtoAsync(post, actor.UserId, cancellationToken),
                 "Đã gửi bình luận."));
+        }
+
+        [HttpPost("comments/{commentId:int}/upvote")]
+        [EnableRateLimiting("community-write")]
+        public async Task<IActionResult> ToggleCommentUpvote(int commentId, CancellationToken cancellationToken)
+        {
+            await EnsureCommentAuxTablesAsync(cancellationToken);
+
+            var actor = await ResolveActorAsync(cancellationToken);
+            if (actor == null)
+            {
+                return Unauthorized(ApiResponse<object>.Fail("Phiên đăng nhập không hợp lệ."));
+            }
+
+            var comment = await _context.CommunityComments
+                .FirstOrDefaultAsync(c => c.Id == commentId, cancellationToken);
+            if (comment == null)
+            {
+                return NotFound(ApiResponse<object>.Fail("Không tìm thấy bình luận."));
+            }
+
+            var wasUpvoted = await ToggleCommentUpvoteStoreAsync(commentId, actor.UserId, cancellationToken);
+            comment.Upvotes = wasUpvoted
+                ? Math.Max(0, comment.Upvotes - 1)
+                : comment.Upvotes + 1;
+
+            await _context.SaveChangesAsync(cancellationToken);
+
+            if (!wasUpvoted
+                && !string.IsNullOrWhiteSpace(comment.AuthorUserId)
+                && !string.Equals(comment.AuthorUserId, actor.UserId, StringComparison.OrdinalIgnoreCase))
+            {
+                await CreateNotificationAsync(
+                    recipientUserId: comment.AuthorUserId,
+                    actorUserId: actor.UserId,
+                    actorName: actor.DisplayName,
+                    type: "COMMENT_UPVOTE",
+                    postId: comment.CommunityPostId,
+                    commentId: comment.Id,
+                    message: "đã thích bình luận của bạn",
+                    excerpt: TruncateExcerpt(comment.Content, 140),
+                    createdAt: DateTime.UtcNow,
+                    cancellationToken: cancellationToken);
+            }
+
+            var post = await _context.CommunityPosts
+                .AsNoTracking()
+                .Include(p => p.Attachments)
+                .Include(p => p.PostUpvotes)
+                .Include(p => p.Comments)
+                    .ThenInclude(c => c.Attachments)
+                .FirstOrDefaultAsync(p => p.Id == comment.CommunityPostId, cancellationToken);
+
+            if (post == null)
+            {
+                return NotFound(ApiResponse<object>.Fail("Không tìm thấy bài thảo luận."));
+            }
+
+            return Ok(ApiResponse<CommunityPostDto>.Ok(await BuildPostDtoAsync(post, actor.UserId, cancellationToken)));
+        }
+
+        [HttpPut("comments/{commentId:int}")]
+        [EnableRateLimiting("community-write")]
+        public async Task<IActionResult> UpdateComment(
+            int commentId,
+            [FromBody] UpdateCommunityCommentRequest request,
+            CancellationToken cancellationToken)
+        {
+            await EnsureCommentAuxTablesAsync(cancellationToken);
+
+            var actor = await ResolveActorAsync(cancellationToken);
+            if (actor == null)
+            {
+                return Unauthorized(ApiResponse<object>.Fail("Phiên đăng nhập không hợp lệ."));
+            }
+
+            var cleanContent = (request?.Content ?? string.Empty).Trim();
+            if (string.IsNullOrWhiteSpace(cleanContent))
+            {
+                return BadRequest(ApiResponse<object>.Fail("Nội dung bình luận không được để trống."));
+            }
+            if (cleanContent.Length > AttachmentSecurityHelper.MaxCommentContentLength)
+            {
+                return BadRequest(ApiResponse<object>.Fail(
+                    $"Nội dung bình luận không được vượt quá {AttachmentSecurityHelper.MaxCommentContentLength} ký tự."));
+            }
+
+            var comment = await _context.CommunityComments
+                .FirstOrDefaultAsync(c => c.Id == commentId, cancellationToken);
+            if (comment == null)
+            {
+                return NotFound(ApiResponse<object>.Fail("Không tìm thấy bình luận."));
+            }
+
+            if (!string.Equals(comment.AuthorUserId, actor.UserId, StringComparison.OrdinalIgnoreCase))
+            {
+                return StatusCode(403, ApiResponse<object>.Fail("Bạn chỉ có thể chỉnh sửa bình luận của chính mình."));
+            }
+
+            if (!string.Equals(comment.Content, cleanContent, StringComparison.Ordinal))
+            {
+                var now = DateTime.UtcNow;
+                await RecordCommentEditHistoryAsync(comment.Id, comment.Content, now, cancellationToken);
+                comment.Content = cleanContent;
+                await _context.SaveChangesAsync(cancellationToken);
+            }
+
+            var post = await _context.CommunityPosts
+                .AsNoTracking()
+                .Include(p => p.Attachments)
+                .Include(p => p.PostUpvotes)
+                .Include(p => p.Comments)
+                    .ThenInclude(c => c.Attachments)
+                .FirstOrDefaultAsync(p => p.Id == comment.CommunityPostId, cancellationToken);
+
+            if (post == null)
+            {
+                return NotFound(ApiResponse<object>.Fail("Không tìm thấy bài thảo luận."));
+            }
+
+            return Ok(ApiResponse<CommunityPostDto>.Ok(
+                await BuildPostDtoAsync(post, actor.UserId, cancellationToken),
+                "Đã cập nhật bình luận."));
         }
 
         [HttpPost("posts/{id}/upvote")]
         [EnableRateLimiting("community-write")]
         public async Task<IActionResult> ToggleUpvote(string id, CancellationToken cancellationToken)
         {
+            await EnsureCommentAuxTablesAsync(cancellationToken);
             if (!TryParsePostId(id, out var postId))
             {
                 return NotFound(ApiResponse<object>.Fail("Không tìm thấy bài thảo luận."));
@@ -480,13 +740,31 @@ namespace JCAP.Controllers
 
             await _context.SaveChangesAsync(cancellationToken);
 
-            return Ok(ApiResponse<CommunityPostDto>.Ok(MapPostToDto(post, actor.UserId)));
+            if (existingUpvote == null
+                && !string.IsNullOrWhiteSpace(post.AuthorUserId)
+                && !string.Equals(post.AuthorUserId, actor.UserId, StringComparison.OrdinalIgnoreCase))
+            {
+                await CreateNotificationAsync(
+                    recipientUserId: post.AuthorUserId,
+                    actorUserId: actor.UserId,
+                    actorName: actor.DisplayName,
+                    type: "POST_UPVOTE",
+                    postId: post.Id,
+                    commentId: null,
+                    message: "đã thích bài viết của bạn",
+                    excerpt: TruncateExcerpt(post.Title, 140),
+                    createdAt: DateTime.UtcNow,
+                    cancellationToken: cancellationToken);
+            }
+
+            return Ok(ApiResponse<CommunityPostDto>.Ok(await BuildPostDtoAsync(post, actor.UserId, cancellationToken)));
         }
 
         [HttpPost("posts/{id}/toggle-solved")]
         [EnableRateLimiting("community-write")]
         public async Task<IActionResult> ToggleSolved(string id, CancellationToken cancellationToken)
         {
+            await EnsureCommentAuxTablesAsync(cancellationToken);
             if (!TryParsePostId(id, out var postId))
             {
                 return NotFound(ApiResponse<object>.Fail("Không tìm thấy bài thảo luận."));
@@ -518,13 +796,14 @@ namespace JCAP.Controllers
             post.IsSolved = !post.IsSolved;
             await _context.SaveChangesAsync(cancellationToken);
 
-            return Ok(ApiResponse<CommunityPostDto>.Ok(MapPostToDto(post, actor.UserId)));
+            return Ok(ApiResponse<CommunityPostDto>.Ok(await BuildPostDtoAsync(post, actor.UserId, cancellationToken)));
         }
 
         [HttpPost("posts/{id}/toggle-pin")]
         [EnableRateLimiting("community-write")]
         public async Task<IActionResult> TogglePin(string id, CancellationToken cancellationToken)
         {
+            await EnsureCommentAuxTablesAsync(cancellationToken);
             if (!TryParsePostId(id, out var postId))
             {
                 return NotFound(ApiResponse<object>.Fail("Không tìm thấy bài thảo luận."));
@@ -555,7 +834,7 @@ namespace JCAP.Controllers
             post.IsPinned = !post.IsPinned;
             await _context.SaveChangesAsync(cancellationToken);
 
-            return Ok(ApiResponse<CommunityPostDto>.Ok(MapPostToDto(post, actor.UserId)));
+            return Ok(ApiResponse<CommunityPostDto>.Ok(await BuildPostDtoAsync(post, actor.UserId, cancellationToken)));
         }
 
         [HttpDelete("posts/{id}")]
@@ -608,6 +887,8 @@ namespace JCAP.Controllers
         [EnableRateLimiting("community-write")]
         public async Task<IActionResult> DeleteComment(int commentId, CancellationToken cancellationToken)
         {
+            await EnsureCommentAuxTablesAsync(cancellationToken);
+
             var actor = await ResolveActorAsync(cancellationToken);
             if (actor == null)
             {
@@ -664,8 +945,524 @@ namespace JCAP.Controllers
             await _context.SaveChangesAsync(cancellationToken);
 
             return Ok(ApiResponse<CommunityPostDto>.Ok(
-                MapPostToDto(post, actor.UserId),
+                await BuildPostDtoAsync(post, actor.UserId, cancellationToken),
                 "Đã xóa bình luận."));
+        }
+
+        [HttpGet("notifications")]
+        public async Task<IActionResult> GetNotifications(
+            [FromQuery] int limit = 30,
+            CancellationToken cancellationToken = default)
+        {
+            await EnsureCommentAuxTablesAsync(cancellationToken);
+
+            var actor = await ResolveActorAsync(cancellationToken);
+            if (actor == null)
+            {
+                return Unauthorized(ApiResponse<object>.Fail("Phiên đăng nhập không hợp lệ."));
+            }
+
+            var safeLimit = Math.Clamp(limit, 1, 50);
+            var response = await GetNotificationsForUserAsync(actor.UserId, safeLimit, cancellationToken);
+            return Ok(ApiResponse<CommunityNotificationsResponseDto>.Ok(response));
+        }
+
+        [HttpPost("notifications/{notificationId:int}/read")]
+        public async Task<IActionResult> MarkNotificationRead(
+            int notificationId,
+            CancellationToken cancellationToken = default)
+        {
+            await EnsureCommentAuxTablesAsync(cancellationToken);
+
+            var actor = await ResolveActorAsync(cancellationToken);
+            if (actor == null)
+            {
+                return Unauthorized(ApiResponse<object>.Fail("Phiên đăng nhập không hợp lệ."));
+            }
+
+            await MarkNotificationReadStoreAsync(actor.UserId, notificationId, cancellationToken);
+            return Ok(ApiResponse<object>.Ok(new { id = notificationId, isRead = true }));
+        }
+
+        [HttpPost("notifications/read-all")]
+        public async Task<IActionResult> MarkAllNotificationsRead(CancellationToken cancellationToken = default)
+        {
+            await EnsureCommentAuxTablesAsync(cancellationToken);
+
+            var actor = await ResolveActorAsync(cancellationToken);
+            if (actor == null)
+            {
+                return Unauthorized(ApiResponse<object>.Fail("Phiên đăng nhập không hợp lệ."));
+            }
+
+            await MarkAllNotificationsReadStoreAsync(actor.UserId, cancellationToken);
+            return Ok(ApiResponse<object>.Ok(new { allRead = true }));
+        }
+
+        private static string TruncateExcerpt(string? text, int maxLength)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return string.Empty;
+            var normalized = text.Trim().Replace("\r", " ").Replace("\n", " ");
+            return normalized.Length <= maxLength ? normalized : normalized[..maxLength].TrimEnd() + "…";
+        }
+
+        private async Task CreateNotificationAsync(
+            string recipientUserId,
+            string? actorUserId,
+            string actorName,
+            string type,
+            int postId,
+            int? commentId,
+            string message,
+            string excerpt,
+            DateTime createdAt,
+            CancellationToken cancellationToken)
+        {
+            if (string.IsNullOrWhiteSpace(recipientUserId)) return;
+
+            var safeActorName = string.IsNullOrWhiteSpace(actorName) ? "Thành viên JCAP" : actorName.Trim();
+            if (safeActorName.Length > 190) safeActorName = safeActorName[..190];
+            var safeExcerpt = TruncateExcerpt(excerpt, 180);
+
+            if (!_context.Database.IsRelational())
+            {
+                var list = InMemoryNotifications.GetOrAdd(recipientUserId, _ => new List<CommunityNotificationDto>());
+                var id = Interlocked.Increment(ref _inMemoryNotificationSeq);
+                lock (list)
+                {
+                    list.Insert(0, new CommunityNotificationDto
+                    {
+                        Id = id.ToString(),
+                        Type = type,
+                        ActorName = safeActorName,
+                        Message = message,
+                        Excerpt = safeExcerpt,
+                        PostId = postId.ToString(),
+                        CommentId = commentId?.ToString(),
+                        IsRead = false,
+                        CreatedAt = SpecifyUtc(createdAt)
+                    });
+                }
+                return;
+            }
+
+            var conn = _context.Database.GetDbConnection();
+            var shouldClose = conn.State != ConnectionState.Open;
+            if (shouldClose) await conn.OpenAsync(cancellationToken);
+
+            try
+            {
+                using var cmd = conn.CreateCommand();
+                AddParameter(cmd, "@rid", recipientUserId);
+                AddParameter(cmd, "@aid", (object?)actorUserId ?? DBNull.Value);
+                AddParameter(cmd, "@aname", safeActorName);
+                AddParameter(cmd, "@type", type);
+                AddParameter(cmd, "@pid", postId);
+                AddParameter(cmd, "@cid", (object?)commentId ?? DBNull.Value);
+                AddParameter(cmd, "@msg", message);
+                AddParameter(cmd, "@exc", safeExcerpt);
+                AddParameter(cmd, "@now", createdAt);
+                cmd.CommandText = @"
+INSERT INTO [dbo].[CommunityNotifications]
+    ([RecipientUserId], [ActorUserId], [ActorName], [Type], [PostId], [CommentId], [Message], [Excerpt], [IsRead], [CreatedAt])
+VALUES
+    (@rid, @aid, @aname, @type, @pid, @cid, @msg, @exc, 0, @now)";
+                await cmd.ExecuteNonQueryAsync(cancellationToken);
+            }
+            catch
+            {
+                // Không làm gián đoạn thao tác chính nếu ghi thông báo gặp lỗi
+            }
+            finally
+            {
+                if (shouldClose) await conn.CloseAsync();
+            }
+        }
+
+        private async Task<CommunityNotificationsResponseDto> GetNotificationsForUserAsync(
+            string userId,
+            int limit,
+            CancellationToken cancellationToken)
+        {
+            if (!_context.Database.IsRelational())
+            {
+                if (!InMemoryNotifications.TryGetValue(userId, out var list))
+                {
+                    return new CommunityNotificationsResponseDto();
+                }
+                lock (list)
+                {
+                    var items = list.Take(limit).ToList();
+                    var unread = list.Count(n => !n.IsRead);
+                    return new CommunityNotificationsResponseDto { Items = items, UnreadCount = unread };
+                }
+            }
+
+            var result = new CommunityNotificationsResponseDto();
+            var conn = _context.Database.GetDbConnection();
+            var shouldClose = conn.State != ConnectionState.Open;
+            if (shouldClose) await conn.OpenAsync(cancellationToken);
+
+            try
+            {
+                using (var cmd = conn.CreateCommand())
+                {
+                    AddParameter(cmd, "@uid", userId);
+                    AddParameter(cmd, "@lim", limit);
+                    cmd.CommandText = @"
+SELECT TOP (@lim) [Id], [Type], [ActorName], [Message], [Excerpt], [PostId], [CommentId], [IsRead], [CreatedAt]
+FROM [dbo].[CommunityNotifications]
+WHERE [RecipientUserId] = @uid
+ORDER BY [CreatedAt] DESC, [Id] DESC";
+                    using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+                    while (await reader.ReadAsync(cancellationToken))
+                    {
+                        result.Items.Add(new CommunityNotificationDto
+                        {
+                            Id = reader.GetInt32(0).ToString(),
+                            Type = reader.GetString(1),
+                            ActorName = reader.GetString(2),
+                            Message = reader.GetString(3),
+                            Excerpt = reader.GetString(4),
+                            PostId = reader.GetInt32(5).ToString(),
+                            CommentId = reader.IsDBNull(6) ? null : reader.GetInt32(6).ToString(),
+                            IsRead = reader.GetBoolean(7),
+                            CreatedAt = SpecifyUtc(reader.GetDateTime(8))
+                        });
+                    }
+                }
+
+                using (var cnt = conn.CreateCommand())
+                {
+                    AddParameter(cnt, "@uid", userId);
+                    cnt.CommandText = "SELECT COUNT(1) FROM [dbo].[CommunityNotifications] WHERE [RecipientUserId] = @uid AND [IsRead] = 0";
+                    var scalar = await cnt.ExecuteScalarAsync(cancellationToken);
+                    result.UnreadCount = scalar != null && scalar != DBNull.Value ? Convert.ToInt32(scalar) : 0;
+                }
+            }
+            catch
+            {
+                // Trả rỗng nếu bảng chưa sẵn sàng
+            }
+            finally
+            {
+                if (shouldClose) await conn.CloseAsync();
+            }
+
+            return result;
+        }
+
+        private async Task MarkNotificationReadStoreAsync(
+            string userId,
+            int notificationId,
+            CancellationToken cancellationToken)
+        {
+            if (!_context.Database.IsRelational())
+            {
+                if (InMemoryNotifications.TryGetValue(userId, out var list))
+                {
+                    lock (list)
+                    {
+                        var found = list.FirstOrDefault(n => n.Id == notificationId.ToString());
+                        if (found != null) found.IsRead = true;
+                    }
+                }
+                return;
+            }
+
+            var conn = _context.Database.GetDbConnection();
+            var shouldClose = conn.State != ConnectionState.Open;
+            if (shouldClose) await conn.OpenAsync(cancellationToken);
+
+            try
+            {
+                using var cmd = conn.CreateCommand();
+                AddParameter(cmd, "@uid", userId);
+                AddParameter(cmd, "@id", notificationId);
+                cmd.CommandText = "UPDATE [dbo].[CommunityNotifications] SET [IsRead] = 1 WHERE [Id] = @id AND [RecipientUserId] = @uid";
+                await cmd.ExecuteNonQueryAsync(cancellationToken);
+            }
+            catch
+            {
+                // Ignore
+            }
+            finally
+            {
+                if (shouldClose) await conn.CloseAsync();
+            }
+        }
+
+        private async Task MarkAllNotificationsReadStoreAsync(
+            string userId,
+            CancellationToken cancellationToken)
+        {
+            if (!_context.Database.IsRelational())
+            {
+                if (InMemoryNotifications.TryGetValue(userId, out var list))
+                {
+                    lock (list)
+                    {
+                        foreach (var n in list) n.IsRead = true;
+                    }
+                }
+                return;
+            }
+
+            var conn = _context.Database.GetDbConnection();
+            var shouldClose = conn.State != ConnectionState.Open;
+            if (shouldClose) await conn.OpenAsync(cancellationToken);
+
+            try
+            {
+                using var cmd = conn.CreateCommand();
+                AddParameter(cmd, "@uid", userId);
+                cmd.CommandText = "UPDATE [dbo].[CommunityNotifications] SET [IsRead] = 1 WHERE [RecipientUserId] = @uid AND [IsRead] = 0";
+                await cmd.ExecuteNonQueryAsync(cancellationToken);
+            }
+            catch
+            {
+                // Ignore
+            }
+            finally
+            {
+                if (shouldClose) await conn.CloseAsync();
+            }
+        }
+
+        private async Task<HashSet<int>> GetUpvotedCommentIdsAsync(
+            List<int> commentIds,
+            string? currentUserId,
+            CancellationToken cancellationToken)
+        {
+            var result = new HashSet<int>();
+            if (commentIds.Count == 0 || string.IsNullOrWhiteSpace(currentUserId))
+            {
+                return result;
+            }
+
+            if (!_context.Database.IsRelational())
+            {
+                if (InMemoryCommentUpvotes.TryGetValue(currentUserId, out var set))
+                {
+                    lock (set)
+                    {
+                        foreach (var id in commentIds)
+                        {
+                            if (set.Contains(id)) result.Add(id);
+                        }
+                    }
+                }
+                return result;
+            }
+
+            var conn = _context.Database.GetDbConnection();
+            var shouldClose = conn.State != ConnectionState.Open;
+            if (shouldClose) await conn.OpenAsync(cancellationToken);
+
+            try
+            {
+                using var cmd = conn.CreateCommand();
+                var paramNames = new List<string>(commentIds.Count);
+                for (var i = 0; i < commentIds.Count; i++)
+                {
+                    var pName = $"@c{i}";
+                    paramNames.Add(pName);
+                    AddParameter(cmd, pName, commentIds[i]);
+                }
+                AddParameter(cmd, "@uid", currentUserId);
+                cmd.CommandText = $"SELECT [CommunityCommentId] FROM [dbo].[CommunityCommentUpvotes] WHERE [UserId] = @uid AND [CommunityCommentId] IN ({string.Join(",", paramNames)})";
+
+                using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+                while (await reader.ReadAsync(cancellationToken))
+                {
+                    result.Add(reader.GetInt32(0));
+                }
+            }
+            catch
+            {
+                // Ignore if table unavailable
+            }
+            finally
+            {
+                if (shouldClose) await conn.CloseAsync();
+            }
+
+            return result;
+        }
+
+        private async Task<bool> ToggleCommentUpvoteStoreAsync(
+            int commentId,
+            string userId,
+            CancellationToken cancellationToken)
+        {
+            if (!_context.Database.IsRelational())
+            {
+                var set = InMemoryCommentUpvotes.GetOrAdd(userId, _ => new HashSet<int>());
+                lock (set)
+                {
+                    if (set.Contains(commentId))
+                    {
+                        set.Remove(commentId);
+                        return true;
+                    }
+                    set.Add(commentId);
+                    return false;
+                }
+            }
+
+            var conn = _context.Database.GetDbConnection();
+            var shouldClose = conn.State != ConnectionState.Open;
+            if (shouldClose) await conn.OpenAsync(cancellationToken);
+
+            try
+            {
+                using (var del = conn.CreateCommand())
+                {
+                    AddParameter(del, "@cid", commentId);
+                    AddParameter(del, "@uid", userId);
+                    del.CommandText = "DELETE FROM [dbo].[CommunityCommentUpvotes] WHERE [CommunityCommentId] = @cid AND [UserId] = @uid";
+                    if (await del.ExecuteNonQueryAsync(cancellationToken) > 0)
+                    {
+                        return true;
+                    }
+                }
+
+                using (var ins = conn.CreateCommand())
+                {
+                    AddParameter(ins, "@cid", commentId);
+                    AddParameter(ins, "@uid", userId);
+                    AddParameter(ins, "@now", DateTime.UtcNow);
+                    ins.CommandText = "INSERT INTO [dbo].[CommunityCommentUpvotes] ([CommunityCommentId], [UserId], [CreatedAt]) VALUES (@cid, @uid, @now)";
+                    await ins.ExecuteNonQueryAsync(cancellationToken);
+                    return false;
+                }
+            }
+            finally
+            {
+                if (shouldClose) await conn.CloseAsync();
+            }
+        }
+
+        private async Task<Dictionary<int, List<CommunityCommentEditHistoryDto>>> GetCommentEditHistoriesAsync(
+            List<int> commentIds,
+            CancellationToken cancellationToken)
+        {
+            var map = new Dictionary<int, List<CommunityCommentEditHistoryDto>>();
+            if (commentIds.Count == 0)
+            {
+                return map;
+            }
+
+            if (!_context.Database.IsRelational())
+            {
+                foreach (var id in commentIds)
+                {
+                    if (InMemoryCommentEdits.TryGetValue(id, out var list))
+                    {
+                        lock (list)
+                        {
+                            map[id] = list.OrderByDescending(e => e.EditedAt).ToList();
+                        }
+                    }
+                }
+                return map;
+            }
+
+            var conn = _context.Database.GetDbConnection();
+            var shouldClose = conn.State != ConnectionState.Open;
+            if (shouldClose) await conn.OpenAsync(cancellationToken);
+
+            try
+            {
+                using var cmd = conn.CreateCommand();
+                var paramNames = new List<string>(commentIds.Count);
+                for (var i = 0; i < commentIds.Count; i++)
+                {
+                    var pName = $"@c{i}";
+                    paramNames.Add(pName);
+                    AddParameter(cmd, pName, commentIds[i]);
+                }
+                cmd.CommandText = $"SELECT [Id], [CommunityCommentId], [PreviousContent], [EditedAt] FROM [dbo].[CommunityCommentEditHistories] WHERE [CommunityCommentId] IN ({string.Join(",", paramNames)}) ORDER BY [EditedAt] DESC, [Id] DESC";
+
+                using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+                while (await reader.ReadAsync(cancellationToken))
+                {
+                    var editId = reader.GetInt32(0);
+                    var cId = reader.GetInt32(1);
+                    var prevContent = reader.GetString(2);
+                    var editedAt = SpecifyUtc(reader.GetDateTime(3));
+
+                    if (!map.TryGetValue(cId, out var list))
+                    {
+                        list = new List<CommunityCommentEditHistoryDto>();
+                        map[cId] = list;
+                    }
+                    list.Add(new CommunityCommentEditHistoryDto
+                    {
+                        Id = editId.ToString(),
+                        PreviousContent = prevContent,
+                        EditedAt = editedAt
+                    });
+                }
+            }
+            catch
+            {
+                // Ignore if table unavailable
+            }
+            finally
+            {
+                if (shouldClose) await conn.CloseAsync();
+            }
+
+            return map;
+        }
+
+        private async Task RecordCommentEditHistoryAsync(
+            int commentId,
+            string previousContent,
+            DateTime editedAt,
+            CancellationToken cancellationToken)
+        {
+            if (!_context.Database.IsRelational())
+            {
+                var list = InMemoryCommentEdits.GetOrAdd(commentId, _ => new List<CommunityCommentEditHistoryDto>());
+                lock (list)
+                {
+                    list.Add(new CommunityCommentEditHistoryDto
+                    {
+                        Id = (list.Count + 1).ToString(),
+                        PreviousContent = previousContent,
+                        EditedAt = SpecifyUtc(editedAt)
+                    });
+                }
+                return;
+            }
+
+            var conn = _context.Database.GetDbConnection();
+            var shouldClose = conn.State != ConnectionState.Open;
+            if (shouldClose) await conn.OpenAsync(cancellationToken);
+
+            try
+            {
+                using var cmd = conn.CreateCommand();
+                AddParameter(cmd, "@cid", commentId);
+                AddParameter(cmd, "@prev", previousContent);
+                AddParameter(cmd, "@now", editedAt);
+                cmd.CommandText = "INSERT INTO [dbo].[CommunityCommentEditHistories] ([CommunityCommentId], [PreviousContent], [EditedAt]) VALUES (@cid, @prev, @now)";
+                await cmd.ExecuteNonQueryAsync(cancellationToken);
+            }
+            finally
+            {
+                if (shouldClose) await conn.CloseAsync();
+            }
+        }
+
+        private static void AddParameter(DbCommand cmd, string name, object value)
+        {
+            var param = cmd.CreateParameter();
+            param.ParameterName = name;
+            param.Value = value;
+            cmd.Parameters.Add(param);
         }
 
         private static DateTime SpecifyUtc(DateTime value)
@@ -675,7 +1472,11 @@ namespace JCAP.Controllers
                 : DateTime.SpecifyKind(value, DateTimeKind.Utc);
         }
 
-        private static CommunityPostDto MapPostToDto(CommunityPost post, string? currentUserId)
+        private static CommunityPostDto MapPostToDto(
+            CommunityPost post,
+            string? currentUserId,
+            HashSet<int>? upvotedCommentIds,
+            Dictionary<int, List<CommunityCommentEditHistoryDto>>? editHistories)
         {
             var isOwnPost = !string.IsNullOrWhiteSpace(currentUserId)
                 && string.Equals(post.AuthorUserId, currentUserId, StringComparison.OrdinalIgnoreCase);
@@ -724,6 +1525,9 @@ namespace JCAP.Controllers
                     {
                         var isOwnComment = !string.IsNullOrWhiteSpace(currentUserId)
                             && string.Equals(c.AuthorUserId, currentUserId, StringComparison.OrdinalIgnoreCase);
+                        var history = editHistories != null && editHistories.TryGetValue(c.Id, out var h)
+                            ? h
+                            : new List<CommunityCommentEditHistoryDto>();
 
                         return new CommunityCommentDto
                         {
@@ -739,8 +1543,11 @@ namespace JCAP.Controllers
                             IsOwnComment = isOwnComment,
                             Content = c.Content,
                             CreatedAt = SpecifyUtc(c.CreatedAt),
+                            IsEdited = history.Count > 0,
+                            EditedAt = history.Count > 0 ? history[0].EditedAt : null,
+                            EditHistory = history,
                             Upvotes = c.Upvotes,
-                            UpvotedByMe = false,
+                            UpvotedByMe = upvotedCommentIds != null && upvotedCommentIds.Contains(c.Id),
                             IsAcceptedAnswer = c.IsAcceptedAnswer,
                             Attachments = c.Attachments
                                 .OrderBy(a => a.Id)

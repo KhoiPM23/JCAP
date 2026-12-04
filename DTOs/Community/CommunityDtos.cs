@@ -13,6 +13,13 @@ namespace JCAP.DTOs.Community
         public string? Url { get; set; }
     }
 
+    public class CommunityCommentEditHistoryDto
+    {
+        public string Id { get; set; } = string.Empty;
+        public string PreviousContent { get; set; } = string.Empty;
+        public DateTime EditedAt { get; set; }
+    }
+
     public class CommunityCommentDto
     {
         public string Id { get; set; } = string.Empty;
@@ -27,6 +34,9 @@ namespace JCAP.DTOs.Community
         public bool IsOwnComment { get; set; }
         public string Content { get; set; } = string.Empty;
         public DateTime CreatedAt { get; set; }
+        public bool IsEdited { get; set; }
+        public DateTime? EditedAt { get; set; }
+        public List<CommunityCommentEditHistoryDto> EditHistory { get; set; } = new();
         public int Upvotes { get; set; }
         public bool UpvotedByMe { get; set; }
         public bool IsAcceptedAnswer { get; set; }
@@ -85,5 +95,31 @@ namespace JCAP.DTOs.Community
         public bool IsAnonymous { get; set; }
 
         public List<CommunityAttachmentDto>? Attachments { get; set; }
+    }
+
+    public class UpdateCommunityCommentRequest
+    {
+        [Required(ErrorMessage = "Nội dung bình luận không được để trống.")]
+        [MaxLength(5000, ErrorMessage = "Nội dung bình luận không được vượt quá 5.000 ký tự.")]
+        public string Content { get; set; } = string.Empty;
+    }
+
+    public class CommunityNotificationDto
+    {
+        public string Id { get; set; } = string.Empty;
+        public string Type { get; set; } = string.Empty; // POST_COMMENT | COMMENT_REPLY | POST_UPVOTE | COMMENT_UPVOTE
+        public string ActorName { get; set; } = string.Empty;
+        public string Message { get; set; } = string.Empty;
+        public string Excerpt { get; set; } = string.Empty;
+        public string PostId { get; set; } = string.Empty;
+        public string? CommentId { get; set; }
+        public bool IsRead { get; set; }
+        public DateTime CreatedAt { get; set; }
+    }
+
+    public class CommunityNotificationsResponseDto
+    {
+        public List<CommunityNotificationDto> Items { get; set; } = new();
+        public int UnreadCount { get; set; }
     }
 }

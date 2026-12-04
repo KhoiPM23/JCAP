@@ -12,7 +12,7 @@ import { ImageLightbox } from './ImageLightbox';
 import { NewTicketModal } from './NewTicketModal';
 import { AdminFeedbackGrid, FeedbackForm, FeedbackList } from './Suggestions';
 import { SupportHeader, type SupportTab } from './SupportHeader';
-import { countByStatus, filterTickets, suggestionTickets, supportTickets, type TicketFilter, type Viewer } from './thread';
+import { countByStatus, filterTickets, suggestionTickets, supportTickets, type CategoryFilter, type TicketFilter, type Viewer } from './thread';
 import { TicketList } from './TicketList';
 import { TicketReplyBox } from './TicketReplyBox';
 import { TicketThread } from './TicketThread';
@@ -32,6 +32,7 @@ export const SupportDesk: React.FC<{ viewer: Viewer; theme: string }> = ({ viewe
 
   const [tab, setTab] = useState<SupportTab>('issues');
   const [filter, setFilter] = useState<TicketFilter>('ALL');
+  const [category, setCategory] = useState<CategoryFilter>('ALL');
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<number | null>(null);
   /** Điện thoại: danh sách và nội dung phiếu là hai màn */
@@ -52,7 +53,8 @@ export const SupportDesk: React.FC<{ viewer: Viewer; theme: string }> = ({ viewe
 
   const issues = supportTickets(data.tickets);
   const ideas = suggestionTickets(data.tickets);
-  const shown = filterTickets(issues, filter, query);
+  const byCategory = category === 'ALL' ? issues : issues.filter((t) => t.category === category);
+  const shown = filterTickets(issues, filter, query, category);
   const selected = issues.find((t) => t.id === selectedId) ?? null;
 
   // Mở trang (hoặc phiếu đang chọn không còn) thì chọn phiếu đầu danh sách
@@ -200,9 +202,12 @@ export const SupportDesk: React.FC<{ viewer: Viewer; theme: string }> = ({ viewe
         <TicketList
           viewer={viewer}
           tickets={shown}
-          counts={countByStatus(issues)}
+          allIssues={issues}
+          counts={countByStatus(byCategory)}
           filter={filter}
           onFilter={setFilter}
+          category={category}
+          onCategory={setCategory}
           query={query}
           onQuery={admin ? setQuery : undefined}
           selectedId={selected?.id ?? null}

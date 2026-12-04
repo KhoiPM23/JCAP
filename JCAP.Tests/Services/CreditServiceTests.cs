@@ -353,5 +353,144 @@ namespace JCAP.Tests.Services
             Assert.Equal("Pending", newerTx.Status);
             Assert.Equal("Cancelled", expiredTx.Status);
         }
+
+        [Fact]
+        public async Task ToggleSandboxModeAsync_SnapshotsRealState_ResetsToZero_AndRestoresExactRealStateOnExit()
+        {
+            // Arrange
+            using var dbContext = CreateInMemoryDbContext();
+            var originalExpiry = DateTime.UtcNow.AddDays(18);
+            var originalStart = DateTime.UtcNow.AddDays(-12);
+            var user = new ApplicationUser
+            {
+                Id = "user-sandbox-1",
+                CreditBalance = 47,
+                SubscriptionPlanId = "plan-pro",
+                SubscriptionStartedAt = originalStart,
+                SubscriptionExpiresAt = originalExpiry,
+                AllowAutoUseExtraCredits = true
+            };
+
+            // Giao dịch thật trước khi bật Sandbox
+            dbContext.CreditTransactions.Add(new CreditTransaction
+            {
+                Id = 100,
+                UserId = user.Id,
+                Amount = -10,
+                Type = "Deduct",
+                Status = "Paid",
+                CoveredBySubscription = true,
+                Description = "[Gói tháng] Lượt hội thoại thật",
+                CreatedAt = DateTime.UtcNow.AddHours(-1)
+            });
+            await dbContext.SaveChangesAsync();
+
+            var userManagerMock = CreateUserManagerMock();
+            userManagerMock.Setup(x => x.FindByIdAsync(user.Id)).ReturnsAsync(user);
+            userManagerMock.Setup(x => x.UpdateAsync(It.IsAny<ApplicationUser>())).ReturnsAsync(IdentityResult.Success);
+
+            var service = new CreditService(
+                dbContext,
+                userManagerMock.Object,
+                Options.Create(new PayOsSettings()),
+                new Mock<IConfiguration>().Object,
+                new Mock<ILogger<CreditService>>().Object);
+
+            // Act 1: Bật Sandbox -> về 0 xu, không gói, công tắc tắt
+            var onRes = await service.ToggleSandboxModeAsync(user.Id, true);
+            Assert.True(onRes.Success);
+            Assert.NotNull(onRes.Data);
+            Assert.True(onRes.Data.IsSandboxMode);
+            Assert.Equal(0, onRes.Data.ExtraCreditBalance);
+            Assert.False(onRes.Data.HasActiveSubscription);
+            Assert.False(onRes.Data.AllowAutoUseExtraCredits);
+
+            // Act 2: Trong Sandbox -> gán gói Pro Max, đặt 10 xu, làm hết token 5h
+            var grantRes = await service.SimulateGrantSubscriptionAsync(user.Id, "plan-promax");
+            Assert.True(grantRes.Success);
+            Assert.Equal("plan-promax", grantRes.Data!.PlanId);
+            Assert.Equal(0, grantRes.Data.FiveHourUsedCredits); // Cô lập với -10 thật
+
+            var sandboxHistory = await service.GetHistoryAsync(user.Id, 1, 20);
+            Assert.True(sandboxHistory.Success);
+            Assert.Contains(sandboxHistory.Data!.Transactions, t => t.Type == "Subscription" && t.Status == "Paid");
+
+            var setCreditsRes = await service.SimulateSetCreditBalanceAsync(user.Id, 10);
+            Assert.True(setCreditsRes.Success);
+            Assert.Equal(10, setCreditsRes.Data!.ExtraCreditBalance);
+
+            var exhaustRes = await service.SimulateExhaustQuotaAsync(user.Id, "5h");
+            Assert.True(exhaustRes.Success);
+            Assert.Equal(0, exhaustRes.Data!.FiveHourRemainingCredits);
+
+            // Act 3: Tắt Sandbox -> khôi phục nguyên trạng 47 xu, gói Pro, công tắc bật và giữ giao dịch thật (-10)
+            var offRes = await service.ToggleSandboxModeAsync(user.Id, false);
+            Assert.True(offRes.Success);
+            Assert.NotNull(offRes.Data);
+            Assert.False(offRes.Data.IsSandboxMode);
+            Assert.Equal(47, offRes.Data.ExtraCreditBalance);
+            Assert.Equal("plan-pro", offRes.Data.PlanId);
+            Assert.True(offRes.Data.HasActiveSubscription);
+            Assert.True(offRes.Data.AllowAutoUseExtraCredits);
+            Assert.Equal(10, offRes.Data.FiveHourUsedCredits);
+            Assert.Null(user.SandboxBackupJson);
+        }
+
+        [Fact]
+        public async Task ToggleSandboxModeAsync_AfterRealBalanceChanges_SnapshotsUpdatedRealBalance()
+        {
+            // Arrange
+            using var dbContext = CreateInMemoryDbContext();
+            var user = new ApplicationUser
+            {
+                Id = "user-sandbox-2",
+                CreditBalance = 47
+            };
+
+            var userManagerMock = CreateUserManagerMock();
+            userManagerMock.Setup(x => x.FindByIdAsync(user.Id)).ReturnsAsync(user);
+            userManagerMock.Setup(x => x.UpdateAsync(It.IsAny<ApplicationUser>())).ReturnsAsync(IdentityResult.Success);
+
+            var service = new CreditService(
+                dbContext,
+                userManagerMock.Object,
+                Options.Create(new PayOsSettings()),
+                new Mock<IConfiguration>().Object,
+                new Mock<ILogger<CreditService>>().Object);
+
+            // Người dùng dùng dịch vụ thật ngoài Sandbox: 47 -> 42 xu
+            user.CreditBalance = 42;
+
+            // Bật Sandbox -> về 0 xu -> đổi linh tinh thành 99 xu -> Tắt Sandbox phải về đúng 42 (không phải 47)
+            var onRes = await service.ToggleSandboxModeAsync(user.Id, true);
+            Assert.True(onRes.Success);
+            Assert.Equal(0, user.CreditBalance);
+
+            await service.SimulateSetCreditBalanceAsync(user.Id, 99);
+            Assert.Equal(99, user.CreditBalance);
+
+            var offRes = await service.ToggleSandboxModeAsync(user.Id, false);
+            Assert.True(offRes.Success);
+            Assert.Equal(42, user.CreditBalance);
+            Assert.Equal(42, offRes.Data!.ExtraCreditBalance);
+        }
+
+        [Fact]
+        public async Task CreditController_DebugEndpoints_ReturnNotFoundInProduction()
+        {
+            // Arrange
+            var creditServiceMock = new Mock<JCAP.Services.Interfaces.ICreditService>();
+            var envMock = new Mock<Microsoft.AspNetCore.Hosting.IWebHostEnvironment>();
+            envMock.Setup(e => e.EnvironmentName).Returns(Microsoft.Extensions.Hosting.Environments.Production);
+
+            var controller = new JCAP.Controllers.CreditController(creditServiceMock.Object, envMock.Object);
+
+            // Act & Assert
+            Assert.IsType<Microsoft.AspNetCore.Mvc.NotFoundResult>(await controller.ToggleSandboxMode(true));
+            Assert.IsType<Microsoft.AspNetCore.Mvc.NotFoundResult>(await controller.SimulateGrantSubscription("plan-pro"));
+            Assert.IsType<Microsoft.AspNetCore.Mvc.NotFoundResult>(await controller.SimulateTime(5, 0));
+            Assert.IsType<Microsoft.AspNetCore.Mvc.NotFoundResult>(await controller.SimulateExhaustQuota("5h"));
+            Assert.IsType<Microsoft.AspNetCore.Mvc.NotFoundResult>(await controller.SimulateSetCredits(10));
+        }
     }
 }

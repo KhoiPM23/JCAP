@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   type NotificationItem,
   STYLE_TYPE_META,
@@ -8,6 +8,8 @@ import {
   markNotificationAsRead,
   markAllNotificationsAsRead,
 } from '../../services/mockNotificationStore';
+import { communityService } from '../../services/communityService';
+import type { CommunityNotification } from '../../types/community';
 import { Icon } from '../jcap';
 
 /**
@@ -77,46 +79,88 @@ function formatFullDateTime(isoString?: string): string {
   }
 }
 
+type UnifiedNotification =
+  | { kind: 'SYSTEM'; sortTime: number; item: NotificationItem; isRead: boolean }
+  | { kind: 'FORUM'; sortTime: number; item: CommunityNotification; isRead: boolean };
+
+const FORUM_NOTIF_META: Record<
+  CommunityNotification['type'],
+  { icon: string; color: string; label: string }
+> = {
+  POST_COMMENT: { icon: 'chat_bubble', color: '#2D88FF', label: 'Diễn đàn' },
+  COMMENT_REPLY: { icon: 'reply', color: '#10B981', label: 'Trả lời' },
+  POST_UPVOTE: { icon: 'thumb_up', color: '#F59E0B', label: 'Lượt thích' },
+  COMMENT_UPVOTE: { icon: 'thumb_up', color: '#F59E0B', label: 'Lượt thích' },
+};
+
 /**
  * Nút Chuông Thông báo dạng Facebook cho Học viên:
- * - Chỉ xuất hiện ở góc trên cùng bên phải của trang chủ / Hành trình
- * - Tự động ẩn đi khi tương tác mở chi tiết tỉnh trên bản đồ (?tinh=...) hoặc chuyển sang tính năng khác
- * - Có chấm đỏ khi có thông báo chưa đọc
- * - Khi click mở danh sách thông báo kiểu Facebook với 3 tab: "Tất cả", "Bảo trì", "Sự kiện"
- * - Khi click vào một thông báo, hiện popup modal chi tiết (tiêu đề, nội dung, ngày bắt đầu, nút Đóng)
- *   và tự động đánh dấu đã đọc (không còn bôi đậm, mất chấm xanh).
+ * - Xuất hiện ở góc trên cùng bên phải trên Trang chủ / Hành trình và Diễn đàn
+ * - Tự động ẩn khi tương tác mở chi tiết tỉnh trên bản đồ (?tinh=...)
+ * - Gộp thông báo hệ thống + thông báo tương tác Diễn đàn (bình luận, trả lời, lượt thích)
+ * - Bấm vào thông báo Diễn đàn sẽ đánh dấu đã đọc và nhảy thẳng tới bài viết / bình luận đó
  */
 export const LearnerNotificationBell: React.FC = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [isOpen, setIsOpen] = useState(false);
-  const [filterTab, setFilterTab] = useState<'ALL' | 'MAINTENANCE' | 'PROMOTION'>('ALL');
+  const [filterTab, setFilterTab] = useState<'ALL' | 'FORUM' | 'MAINTENANCE' | 'PROMOTION'>('ALL');
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [forumNotifications, setForumNotifications] = useState<CommunityNotification[]>([]);
   const [readIds, setReadIds] = useState<string[]>([]);
   const [activeDetailItem, setActiveDetailItem] = useState<NotificationItem | null>(null);
 
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Chỉ hiển thị ở trang chủ / Hành trình ('/' hoặc '/explore'). Bấm sang tính năng khác sẽ tự mất.
+  // Hiển thị ở trang chủ / Hành trình và trang Diễn đàn
   const isMapHome = location.pathname === '/' || location.pathname.startsWith('/explore');
-  // Khi học viên tương tác mở tỉnh (có query param ?tinh=...) như trong Hình 2 thì ẩn chuông đi
-  const isInteractingWithPrefecture = Boolean(searchParams.get('tinh'));
+  const isForumPage = location.pathname.startsWith('/community') || location.pathname.startsWith('/forum');
+  const isVisiblePage = isMapHome; void isForumPage;
+  // Khi học viên tương tác mở tỉnh (có query param ?tinh=...) thì ẩn chuông đi
+  const isInteractingWithPrefecture = isMapHome && Boolean(searchParams.get('tinh'));
 
-  const loadData = () => {
+  const loadSystemData = useCallback(() => {
     setNotifications(getActiveLearnerNotifications());
     setReadIds(getReadNotificationIds());
-  };
+  }, []);
+
+  const loadForumData = useCallback(async () => {
+    const res = await communityService.getNotifications(30);
+    setForumNotifications(res.items);
+  }, []);
 
   useEffect(() => {
-    loadData();
-    const handleUpdated = () => loadData();
+    loadSystemData();
+    const handleUpdated = () => loadSystemData();
+    const handleForumRefresh = () => {
+      void loadForumData();
+    };
     window.addEventListener('jcap_notifications_updated', handleUpdated);
+    window.addEventListener('jcap_community_notifications_refresh', handleForumRefresh);
     window.addEventListener('storage', handleUpdated);
     return () => {
       window.removeEventListener('jcap_notifications_updated', handleUpdated);
+      window.removeEventListener('jcap_community_notifications_refresh', handleForumRefresh);
       window.removeEventListener('storage', handleUpdated);
     };
-  }, []);
+  }, [loadSystemData, loadForumData]);
+
+  useEffect(() => {
+    if (!isVisiblePage) return;
+    void loadForumData();
+    const timer = window.setInterval(() => {
+      void loadForumData();
+    }, 30000);
+    return () => window.clearInterval(timer);
+  }, [isVisiblePage, location.pathname, loadForumData]);
+
+  // Khi mở dropdown thì làm mới thông báo diễn đàn để luôn kịp thời
+  useEffect(() => {
+    if (isOpen) {
+      void loadForumData();
+    }
+  }, [isOpen, loadForumData]);
 
   // Đóng dropdown khi click ra ngoài hoặc bấm Esc
   useEffect(() => {
@@ -144,198 +188,163 @@ export const LearnerNotificationBell: React.FC = () => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  // Lọc thông báo theo 3 phân loại: Tất cả, Bảo trì, Sự kiện
+  const unifiedList = useMemo<UnifiedNotification[]>(() => {
+    const sys: UnifiedNotification[] = notifications.map((item) => ({
+      kind: 'SYSTEM',
+      sortTime: new Date(item.startAt || item.createdAt || 0).getTime() || 0,
+      item,
+      isRead: readIds.includes(item.id),
+    }));
+    const forum: UnifiedNotification[] = forumNotifications.map((item) => ({
+      kind: 'FORUM',
+      sortTime: new Date(item.createdAt || 0).getTime() || 0,
+      item,
+      isRead: item.isRead,
+    }));
+    return [...forum, ...sys].sort((a, b) => b.sortTime - a.sortTime);
+  }, [notifications, forumNotifications, readIds]);
+
   const filteredList = useMemo(() => {
-    if (filterTab === 'ALL') return notifications;
-    return notifications.filter((n) => n.styleType === filterTab);
-  }, [notifications, filterTab]);
+    if (filterTab === 'ALL') return unifiedList;
+    if (filterTab === 'FORUM') return unifiedList.filter((u) => u.kind === 'FORUM');
+    return unifiedList.filter((u) => u.kind === 'SYSTEM' && u.item.styleType === filterTab);
+  }, [unifiedList, filterTab]);
+
+  const forumUnreadCount = useMemo(
+    () => forumNotifications.filter((n) => !n.isRead).length,
+    [forumNotifications],
+  );
 
   const unreadCount = useMemo(() => {
-    return notifications.filter((n) => !readIds.includes(n.id)).length;
-  }, [notifications, readIds]);
+    const sysUnread = notifications.filter((n) => !readIds.includes(n.id)).length;
+    return sysUnread + forumUnreadCount;
+  }, [notifications, readIds, forumUnreadCount]);
 
-  if (!isMapHome || isInteractingWithPrefecture) return null;
+  if (!isVisiblePage || isInteractingWithPrefecture) return null;
 
-  const handleOpenDetail = (item: NotificationItem) => {
+  const handleOpenSystemDetail = (item: NotificationItem) => {
     markNotificationAsRead(item.id);
     setReadIds((prev) => (prev.includes(item.id) ? prev : [...prev, item.id]));
     setActiveDetailItem(item);
   };
 
+  const handleOpenForumNotification = (item: CommunityNotification) => {
+    if (!item.isRead) {
+      setForumNotifications((prev) =>
+        prev.map((n) => (n.id === item.id ? { ...n, isRead: true } : n)),
+      );
+      void communityService.markNotificationRead(item.id);
+    }
+    setIsOpen(false);
+    const params = new URLSearchParams();
+    params.set('post', item.postId);
+    if (item.commentId) {
+      params.set('comment', item.commentId);
+    }
+    navigate(`/community?${params.toString()}`);
+  };
+
+  const handleMarkAllRead = () => {
+    markAllNotificationsAsRead();
+    setReadIds(notifications.map((n) => n.id));
+    if (forumUnreadCount > 0) {
+      setForumNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+      void communityService.markAllNotificationsRead();
+    }
+  };
+
+  const TABS: { id: typeof filterTab; label: string; badge?: number }[] = [
+    { id: 'ALL', label: 'Tất cả' },
+    { id: 'FORUM', label: 'Diễn đàn', badge: forumUnreadCount },
+    { id: 'MAINTENANCE', label: 'Bảo trì' },
+    { id: 'PROMOTION', label: 'Sự kiện' },
+  ];
+
+  const renderRow = (key: string, opts: { isRead: boolean; tag: string; tagColor: string; title: React.ReactNode; body?: string; time: string; onClick: () => void }) => (
+    <button key={key} type="button" onClick={opts.onClick} className={`jx-ntf-row${opts.isRead ? '' : ' is-unread'}`}>
+      <span className="jx-ntf-main">
+        <span className="jx-ntf-meta">
+          <span className="jx-ntf-tag" style={{ color: opts.tagColor, background: `color-mix(in srgb, ${opts.tagColor} 14%, transparent)` }}>
+            {opts.tag}
+          </span>
+          <span className="jx-ntf-time">{opts.time}</span>
+        </span>
+        <span className="jx-ntf-title">{opts.title}</span>
+        {opts.body && <span className="jx-ntf-body">{opts.body}</span>}
+      </span>
+      {!opts.isRead && <span className="jx-ntf-dot" aria-label="Chưa đọc" />}
+    </button>
+  );
+
   return (
     <>
-      {/* Chuông tròn nhỏ ở góc trên cùng bên phải màn hình Trang chủ (Hành trình) */}
-      <div
-        ref={containerRef}
-        className="jx-notification-anchor fixed top-4 right-4 z-40 select-none font-sans"
-        style={{ pointerEvents: 'auto' }}
-      >
+      <div ref={containerRef} className="jx-notification-anchor jx-ntf" style={{ position: 'fixed', top: 16, right: 16, zIndex: 40 }}>
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className={`relative w-11 h-11 rounded-full flex items-center justify-center transition-all shadow-md cursor-pointer ${
-            isOpen
-              ? 'bg-blue-600 text-white ring-4 ring-blue-500/30'
-              : 'bg-white/95 hover:bg-white text-slate-700 hover:text-slate-900 border border-slate-200/80 backdrop-blur-md'
-          }`}
-          aria-label="Thông báo hệ thống"
+          className={`jx-ntf-bell${isOpen ? ' is-open' : ''}`}
+          aria-label="Thông báo"
+          aria-expanded={isOpen}
           title="Thông báo"
         >
-          <Icon name="notifications" size={24} fill={isOpen || unreadCount > 0} />
-
-          {/* Chấm đỏ báo hiệu khi có thông báo chưa đọc */}
-          {unreadCount > 0 && (
-            <span className="absolute top-1 right-1 flex h-3.5 w-3.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-red-500 border-2 border-white" />
-            </span>
-          )}
+          <Icon name="notifications" size={22} fill={isOpen || unreadCount > 0} />
+          {unreadCount > 0 && <span className="jx-ntf-count">{unreadCount > 9 ? '9+' : unreadCount}</span>}
         </button>
 
-        {/* Dropdown danh sách Thông báo kiểu Facebook */}
         {isOpen && (
-          <div className="jx-notification-panel absolute top-13 right-0 w-[360px] sm:w-[390px] max-h-[85vh] bg-[#242526] text-[#E4E6EB] rounded-2xl shadow-2xl border border-[#3E4042] overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-150">
-            {/* Header thông báo */}
-            <div className="p-4 pb-2 border-b border-[#3E4042]/70">
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="text-xl font-bold text-white tracking-tight">Thông báo</h2>
+          <div className="jx-notification-panel jx-ntf-panel" role="dialog" aria-label="Thông báo">
+            <div className="jx-ntf-head">
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                <h2 style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>Thông báo</h2>
                 {unreadCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      markAllNotificationsAsRead();
-                      setReadIds(notifications.map((n) => n.id));
-                    }}
-                    className="text-xs font-medium text-[#4599FF] hover:underline cursor-pointer"
-                  >
-                    Đánh dấu tất cả đã đọc
+                  <button type="button" onClick={handleMarkAllRead} className="jx-ntf-link">
+                    Đánh dấu đã đọc
                   </button>
                 )}
               </div>
-
-              {/* 3 Tab phân loại: 1. Tất cả, 2. Bảo trì, 3. Sự kiện */}
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setFilterTab('ALL')}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                    filterTab === 'ALL'
-                      ? 'bg-[#2D88FF] text-white shadow-xs'
-                      : 'bg-[#3A3B3C] text-[#E4E6EB] hover:bg-[#4E4F50]'
-                  }`}
-                >
-                  Tất cả
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setFilterTab('MAINTENANCE')}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ${
-                    filterTab === 'MAINTENANCE'
-                      ? 'bg-[#F59E0B] text-slate-950 font-bold shadow-xs'
-                      : 'bg-[#3A3B3C] text-[#E4E6EB] hover:bg-[#4E4F50]'
-                  }`}
-                >
-                  <span>🔧</span>
-                  <span>Bảo trì</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setFilterTab('PROMOTION')}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ${
-                    filterTab === 'PROMOTION'
-                      ? 'bg-[#E11D48] text-white font-bold shadow-xs'
-                      : 'bg-[#3A3B3C] text-[#E4E6EB] hover:bg-[#4E4F50]'
-                  }`}
-                >
-                  <span>🎉</span>
-                  <span>Sự kiện</span>
-                </button>
+              <div className="jx-ntf-tabs" role="tablist">
+                {TABS.map((t) => (
+                  <button key={t.id} type="button" role="tab" aria-selected={filterTab === t.id} className={`jx-ntf-tab${filterTab === t.id ? ' on' : ''}`} onClick={() => setFilterTab(t.id)}>
+                    {t.label}
+                    {!!t.badge && <span className="jx-ntf-tab-badge">{t.badge > 9 ? '9+' : t.badge}</span>}
+                  </button>
+                ))}
               </div>
             </div>
 
-            {/* Danh sách thông báo */}
-            <div className="flex-1 overflow-y-auto divide-y divide-[#3E4042]/40 max-h-[460px]">
+            <div className="jx-ntf-list">
               {filteredList.length === 0 ? (
-                <div className="py-12 px-6 text-center text-[#B0B3B8] text-sm">
-                  <div className="text-3xl mb-2 opacity-50">🔔</div>
-                  Không có thông báo nào trong mục này.
-                </div>
+                <div className="jx-ntf-empty">Không có thông báo nào trong mục này.</div>
               ) : (
-                filteredList.map((item) => {
-                  const isRead = readIds.includes(item.id);
+                filteredList.map((entry) => {
+                  if (entry.kind === 'FORUM') {
+                    const item = entry.item;
+                    const meta = FORUM_NOTIF_META[item.type] || FORUM_NOTIF_META.POST_COMMENT;
+                    return renderRow(`forum-${item.id}`, {
+                      isRead: entry.isRead,
+                      tag: meta.label,
+                      tagColor: meta.color,
+                      title: (
+                        <>
+                          <strong>{item.actorName}</strong> {item.message}
+                        </>
+                      ),
+                      body: item.excerpt ? `“${item.excerpt}”` : undefined,
+                      time: formatNotificationTime(item.createdAt),
+                      onClick: () => handleOpenForumNotification(item),
+                    });
+                  }
+                  const item = entry.item;
                   const meta = STYLE_TYPE_META[item.styleType] || STYLE_TYPE_META.ANNOUNCEMENT;
-                  const timeDisplay = formatNotificationTime(item.startAt || item.createdAt);
-
-                  return (
-                    <div
-                      key={item.id}
-                      onClick={() => handleOpenDetail(item)}
-                      className={`p-3.5 flex items-start gap-3 transition-colors cursor-pointer select-none ${
-                        isRead ? 'hover:bg-[#3A3B3C]/50 opacity-90' : 'bg-[#2E3B4E]/40 hover:bg-[#2E3B4E]/70'
-                      }`}
-                    >
-                      {/* Avatar / Icon đại diện loại thông báo */}
-                      <div className="relative shrink-0 mt-0.5">
-                        <div
-                          className="w-11 h-11 rounded-full flex items-center justify-center text-white shadow-md"
-                          style={{ backgroundColor: meta.accentColor }}
-                        >
-                          <Icon name={meta.icon} size={22} fill />
-                        </div>
-                      </div>
-
-                      {/* Nội dung thông báo */}
-                      <div className="flex-1 min-w-0 pr-1">
-                        <div className="flex items-center gap-1.5 mb-1">
-                          <span
-                            className="text-[10px] font-bold px-1.5 py-0.2 rounded"
-                            style={{
-                              backgroundColor: `${meta.accentColor}25`,
-                              color: meta.accentColor,
-                            }}
-                          >
-                            {meta.label}
-                          </span>
-                        </div>
-
-                        {/* Tiêu đề & nội dung: Nếu chưa đọc thì chữ đậm hơn */}
-                        <h4
-                          className={`text-sm leading-snug line-clamp-1 ${
-                            isRead ? 'font-normal text-[#D0D2D6]' : 'font-bold text-white'
-                          }`}
-                        >
-                          {item.title}
-                        </h4>
-
-                        <p
-                          className={`text-xs mt-1 line-clamp-2 leading-relaxed ${
-                            isRead ? 'text-[#9A9DA2]' : 'text-[#C5C7CB]'
-                          }`}
-                        >
-                          {item.content}
-                        </p>
-
-                        <div className="flex items-center gap-2 mt-1.5">
-                          <span
-                            className={`text-[11px] ${
-                              isRead ? 'text-[#8A8D91]' : 'text-[#4599FF] font-semibold'
-                            }`}
-                          >
-                            🕒 {timeDisplay}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Chấm xanh bên phải như Facebook khi chưa đọc */}
-                      {!isRead && (
-                        <div className="shrink-0 self-center">
-                          <span className="block w-3 h-3 rounded-full bg-[#2D88FF] shadow-xs" />
-                        </div>
-                      )}
-                    </div>
-                  );
+                  return renderRow(`sys-${item.id}`, {
+                    isRead: entry.isRead,
+                    tag: meta.label,
+                    tagColor: meta.accentColor,
+                    title: item.title,
+                    body: item.content,
+                    time: formatNotificationTime(item.startAt || item.createdAt),
+                    onClick: () => handleOpenSystemDetail(item),
+                  });
                 })
               )}
             </div>
@@ -343,76 +352,65 @@ export const LearnerNotificationBell: React.FC = () => {
         )}
       </div>
 
-      {/* Popup Bảng nhỏ hiển thị chi tiết thông báo khi click vào 1 mục */}
       {activeDetailItem && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs font-sans animate-in fade-in duration-150"
-          onClick={() => setActiveDetailItem(null)}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[440px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden text-slate-900 animate-in zoom-in-95 duration-150"
-          >
-            {/* Header màu sắc theo loại thông báo */}
-            <div
-              className={`p-5 text-white bg-gradient-to-r ${
-                STYLE_TYPE_META[activeDetailItem.styleType]?.headerGradient || 'from-blue-600 to-indigo-600'
-              }`}
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold tracking-wide">
-                  <span>{activeDetailItem.styleType === 'MAINTENANCE' ? '🔧' : activeDetailItem.styleType === 'PROMOTION' ? '🎉' : '📢'}</span>
-                  <span>{STYLE_TYPE_META[activeDetailItem.styleType]?.label || 'Thông báo'}</span>
-                </span>
-                <span className="text-[11px] text-white/85">
-                  {formatNotificationTime(activeDetailItem.startAt || activeDetailItem.createdAt)}
-                </span>
-              </div>
-              <h3 className="text-lg font-bold tracking-tight leading-snug">
-                {activeDetailItem.title}
-              </h3>
-            </div>
-
-            {/* Thân chi tiết: Nội dung & Mốc thời gian thực tế rõ ràng */}
-            <div className="p-5 space-y-4">
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                  Nội dung chi tiết
-                </span>
-                <div className="text-sm text-slate-700 whitespace-pre-line leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-100 max-h-[240px] overflow-y-auto">
-                  {activeDetailItem.content}
-                </div>
-              </div>
-
-              {/* Hộp mốc thời gian thực tế rõ ràng */}
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 space-y-2 text-xs">
-                <div className="flex items-center justify-between text-slate-600">
-                  <span className="font-medium">Thời gian bắt đầu:</span>
-                  <span className="font-bold text-slate-900">
-                    {formatFullDateTime(activeDetailItem.startAt || activeDetailItem.createdAt)}
-                  </span>
-                </div>
-                {activeDetailItem.endAt && activeDetailItem.endAt.trim() !== '' && (
-                  <div className="flex items-center justify-between text-slate-600 pt-1.5 border-t border-slate-200/50">
-                    <span className="font-medium">Thời gian kết thúc:</span>
-                    <span className="font-bold text-slate-900">
-                      {formatFullDateTime(activeDetailItem.endAt)}
+        <div className="jx-ntf-overlay" onClick={() => setActiveDetailItem(null)}>
+          <div className="jx-ntf-modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+            {(() => {
+              const meta = STYLE_TYPE_META[activeDetailItem.styleType] || STYLE_TYPE_META.ANNOUNCEMENT;
+              return (
+                <>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                    <span className="jx-ntf-tag" style={{ color: meta.accentColor, background: `color-mix(in srgb, ${meta.accentColor} 14%, transparent)` }}>
+                      {meta.label}
                     </span>
+                    <button type="button" className="jx-ntf-x" onClick={() => setActiveDetailItem(null)} aria-label="Đóng">
+                      <Icon name="close" size={20} />
+                    </button>
                   </div>
-                )}
-              </div>
-
-              {/* Nút Đóng */}
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={() => setActiveDetailItem(null)}
-                  className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all cursor-pointer shadow-md"
-                >
-                  Đóng
-                </button>
-              </div>
-            </div>
+                  <h3 style={{ fontSize: 18, lineHeight: '26px', fontWeight: 700, margin: '10px 0 12px' }}>{activeDetailItem.title}</h3>
+                  <div className="jx-ntf-content">
+                    {activeDetailItem.content.split(/(https?:\/\/[^\s]+)/g).map((part, idx) =>
+                      /^https?:\/\/[^\s]+$/.test(part) ? (
+                        <a
+                          key={idx}
+                          href={part}
+                          onClick={(e) => {
+                            if (typeof window !== 'undefined' && part.startsWith(window.location.origin)) {
+                              e.preventDefault();
+                              setActiveDetailItem(null);
+                              setIsOpen(false);
+                              navigate(part.slice(window.location.origin.length) || '/');
+                            }
+                          }}
+                          target={typeof window !== 'undefined' && part.startsWith(window.location.origin) ? undefined : '_blank'}
+                          rel="noopener noreferrer"
+                          style={{ color: 'var(--shu)', fontWeight: 600, textDecoration: 'underline', wordBreak: 'break-all' }}
+                        >
+                          {part}
+                        </a>
+                      ) : (
+                        <React.Fragment key={idx}>{part}</React.Fragment>
+                      ),
+                    )}
+                  </div>
+                  <div className="jx-ntf-times">
+                    <div>
+                      <span>Bắt đầu</span>
+                      <strong>{formatFullDateTime(activeDetailItem.startAt || activeDetailItem.createdAt)}</strong>
+                    </div>
+                    {activeDetailItem.endAt && activeDetailItem.endAt.trim() !== '' && (
+                      <div>
+                        <span>Kết thúc</span>
+                        <strong>{formatFullDateTime(activeDetailItem.endAt)}</strong>
+                      </div>
+                    )}
+                  </div>
+                  <button type="button" className="jx-ntf-close" onClick={() => setActiveDetailItem(null)}>
+                    Đã hiểu
+                  </button>
+                </>
+              );
+            })()}
           </div>
         </div>
       )}

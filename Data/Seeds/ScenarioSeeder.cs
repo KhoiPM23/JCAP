@@ -37,10 +37,11 @@ namespace JCAP.Data.Seeds
 
                     if (existingScenario != null)
                     {
-                        // Khôi phục mã kịch bản chuẩn ngữ nghĩa
-                        if (existingScenario.ScenarioCode != seedScenario.ScenarioCode)
+                        // Chuẩn hóa mã kịch bản cố định theo dạng SCN_{Id}
+                        var canonicalCode = $"SCN_{existingScenario.Id}";
+                        if (existingScenario.ScenarioCode != canonicalCode)
                         {
-                            existingScenario.ScenarioCode = seedScenario.ScenarioCode;
+                            existingScenario.ScenarioCode = canonicalCode;
                         }
                         existingScenario.Description = seedScenario.Description;
                         existingScenario.Thumbnail = seedScenario.Thumbnail;

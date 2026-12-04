@@ -4,6 +4,7 @@ import type { Jlpt } from '../jcap';
 import { formatFileSize } from '../../services/feedbackService';
 import type { ForumAttachment, ForumPost } from '../../types/community';
 import { channelOf, channelStyle, woodStyle } from './channels';
+import { isPreviewableFile } from './FilePreviewModal';
 import { ForumAvatar } from './ForumAvatar';
 import { timeAgo } from './format';
 
@@ -17,6 +18,7 @@ export interface PostCardProps {
   onPin: () => void;
   onDelete: () => void;
   onImage: (attachment: ForumAttachment) => void;
+  onPreviewFile?: (attachment: ForumAttachment) => void;
   /** Phần bình luận, chỉ dựng khi bài đang mở */
   children?: React.ReactNode;
 }
@@ -39,6 +41,7 @@ export const PostCard: React.FC<PostCardProps> = ({
   onPin,
   onDelete,
   onImage,
+  onPreviewFile,
   children,
 }) => {
   const channel = channelOf(post.channel);
@@ -155,6 +158,7 @@ export const PostCard: React.FC<PostCardProps> = ({
           <ul className="fm-files">
             {files.map((a) => {
               const kind = fileKind(a.fileName);
+              const canPreview = !!onPreviewFile && isPreviewableFile(a.fileName);
               return (
                 <li key={a.id} className="fm-file">
                   <span className={`ft ${kind.style ? 'wood' : ''}`} style={kind.style} aria-hidden="true">
@@ -164,6 +168,17 @@ export const PostCard: React.FC<PostCardProps> = ({
                     <span className="fn">{a.fileName}</span>
                     <span className="fs">{`${kind.label} · ${formatFileSize(a.fileSize)}`}</span>
                   </span>
+                  {canPreview && (
+                    <button
+                      type="button"
+                      className="jc-iconbtn jc-iconbtn--ghost jc-iconbtn--sm"
+                      onClick={() => onPreviewFile(a)}
+                      aria-label={`Xem trước ${a.fileName}`}
+                      title="Xem trước"
+                    >
+                      <Icon name="visibility" size={18} />
+                    </button>
+                  )}
                   <a className="jc-iconbtn jc-iconbtn--ghost jc-iconbtn--sm" href={a.url} target="_blank" rel="noreferrer" aria-label={`Tải ${a.fileName}`} title="Tải về">
                     <Icon name="download" size={18} />
                   </a>
@@ -185,8 +200,15 @@ export const PostCard: React.FC<PostCardProps> = ({
           <Icon name="thumb_up" size={20} fill={post.upvotedByMe} />
           {post.upvotes}
         </button>
-        <button type="button" className="fm-act" aria-label={`${post.comments.length} bình luận`} onClick={onToggle}>
-          <Icon name="chat_bubble" size={20} />
+        <button
+          type="button"
+          className={`fm-act ${open ? 'on' : ''}`}
+          aria-expanded={open}
+          aria-controls={bodyId}
+          aria-label={`${post.comments.length} bình luận`}
+          onClick={onToggle}
+        >
+          <Icon name="chat_bubble" size={20} fill={open} />
           {post.comments.length}
         </button>
         {canSolve && (
@@ -195,11 +217,6 @@ export const PostCard: React.FC<PostCardProps> = ({
             {post.isSolved ? 'Đã giải đáp' : 'Đánh dấu đã giải đáp'}
           </button>
         )}
-        <span className="fm-sp" />
-        <button type="button" className="fm-act open-btn" aria-expanded={open} aria-controls={bodyId} onClick={onToggle}>
-          <span>{open ? 'Thu gọn' : 'Xem bài'}</span>
-          <Icon name={open ? 'expand_less' : 'expand_more'} size={20} />
-        </button>
       </footer>
 
       {open && children}

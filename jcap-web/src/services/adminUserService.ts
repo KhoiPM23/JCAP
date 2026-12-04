@@ -134,5 +134,44 @@ export const adminUserService = {
       };
     }
   },
+
+  /**
+   * Xóa vĩnh viễn tài khoản người dùng khỏi hệ thống (kèm gửi email thông báo)
+   */
+  async deleteUser(userId: string, reason?: string): Promise<ApiResponse<boolean>> {
+    const token = localStorage.getItem('jcap_token');
+    if (!token) {
+      return {
+        success: false,
+        message: 'Chưa đăng nhập tài khoản Quản trị viên.',
+      };
+    }
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/${encodeURIComponent(userId)}`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ reason }),
+      });
+
+      const result = (await response.json().catch(() => null)) as ApiResponse<boolean> | null;
+      if (result) {
+        return result;
+      }
+
+      return {
+        success: false,
+        message: `Không thể xóa tài khoản (HTTP ${response.status}).`,
+      };
+    } catch {
+      return {
+        success: false,
+        message: 'Lỗi kết nối đến máy chủ khi xóa tài khoản.',
+      };
+    }
+  },
 };
 

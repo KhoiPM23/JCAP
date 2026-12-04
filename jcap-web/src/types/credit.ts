@@ -55,10 +55,18 @@ export interface UserQuota {
   fiveHourResetsInText: string;
 
   extraCreditBalance: number;
+  allowAutoUseExtraCredits?: boolean;
   planId?: string;
   planName: string;
   planTier: string;
   hasActiveSubscription?: boolean;
   subscriptionExpiresAt?: string | null;
   subscriptionDaysRemaining?: number;
+  isSandboxMode?: boolean;
+}
+
+export interface AutoUseExtraCreditsResponse {
+  allowAutoUseExtraCredits: boolean;
+  extraCreditBalance: number;
+  hasActiveSubscription: boolean;
 }

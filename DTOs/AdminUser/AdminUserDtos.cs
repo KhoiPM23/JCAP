@@ -43,3 +43,8 @@ public class ChangeUserAccountStatusDto
     public string? Reason { get; set; }
 }
 
+public class DeleteUserRequestDto
+{
+    public string? Reason { get; set; }
+}
+

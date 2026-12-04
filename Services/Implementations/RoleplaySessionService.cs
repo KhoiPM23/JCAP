@@ -448,6 +448,12 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             && user.SubscriptionExpiresAt.HasValue
             && user.SubscriptionExpiresAt.Value > DateTime.UtcNow;
 
+        if (!isAdmin && user != null && !hasActiveSubscription && user.AllowAutoUseExtraCredits)
+        {
+            user.AllowAutoUseExtraCredits = false;
+            await _userManager.UpdateAsync(user);
+        }
+
         var (remainingQuota, isQuotaExhausted, creditWarningMessage) =
             await EvaluateCreditAndQuotaStatusAsync(user, isAdmin, hasActiveSubscription, cancellationToken);
 
@@ -483,6 +489,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             CreditBalance = user?.CreditBalance ?? 0,
             IsNaturallyConcluded = session.IsNaturallyConcluded,
             HasActiveSubscription = hasActiveSubscription,
+            AllowAutoUseExtraCredits = hasActiveSubscription && (user?.AllowAutoUseExtraCredits ?? false),
             RemainingSubscriptionQuota = remainingQuota,
             IsSubscriptionQuotaExhausted = isQuotaExhausted,
             CreditWarningMessage = creditWarningMessage,

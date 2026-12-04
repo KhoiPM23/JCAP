@@ -94,17 +94,33 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                 {
                     canUseSubQuota = true;
                 }
-                else if (userForDeduct.CreditBalance <= 0)
+                else if (!userForDeduct.AllowAutoUseExtraCredits)
                 {
-                    _logger.LogWarning("User {UserId} hết hạn ngạch gói tháng và số dư credit bằng 0.", userId);
-                    return ApiResponse<RoleplayTurnResponseDto>.Fail(quotaErr);
+                    _logger.LogWarning("User {UserId} hết hạn ngạch gói tháng và công tắc tự dùng Credit dự phòng đang tắt.", userId);
+                    return ApiResponse<RoleplayTurnResponseDto>.Fail(
+                        $"{quotaErr} Công tắc tự dùng Credit dự phòng đang tắt — vui lòng bật công tắc trong mục Gói & Hạn mức (cần tối thiểu {MinCreditRequiredForTurn} credits) hoặc chờ hồi phục.");
+                }
+                else if (userForDeduct.CreditBalance < MinCreditRequiredForTurn)
+                {
+                    _logger.LogWarning("User {UserId} hết hạn ngạch gói tháng và số dư credit dự phòng < {Min} ({Bal}).", userId, MinCreditRequiredForTurn, userForDeduct.CreditBalance);
+                    return ApiResponse<RoleplayTurnResponseDto>.Fail(
+                        $"Token gói tháng đã hết và số dư Credit dự phòng không đủ (hiện có {userForDeduct.CreditBalance}/{MinCreditRequiredForTurn} credits tối thiểu). Vui lòng chờ hạn ngạch hồi phục hoặc nạp thêm Credit.");
                 }
             }
-            else if (userForDeduct.CreditBalance <= 0)
+            else
             {
-                _logger.LogWarning("User {UserId} gửi tin nhắn nhưng số dư credit bằng 0. Đã chặn lượt nói.", userId);
-                return ApiResponse<RoleplayTurnResponseDto>.Fail(
-                    "Số dư credit của bạn không đủ để tiếp tục lượt nói. Vui lòng nạp thêm để tiếp tục kịch bản.");
+                if (userForDeduct.AllowAutoUseExtraCredits)
+                {
+                    userForDeduct.AllowAutoUseExtraCredits = false;
+                    await _userManager.UpdateAsync(userForDeduct);
+                }
+
+                if (userForDeduct.CreditBalance < MinCreditRequiredForTurn)
+                {
+                    _logger.LogWarning("User {UserId} gửi tin nhắn nhưng số dư credit < {Min} ({Bal}). Đã chặn lượt nói.", userId, MinCreditRequiredForTurn, userForDeduct.CreditBalance);
+                    return ApiResponse<RoleplayTurnResponseDto>.Fail(
+                        $"Số dư credit của bạn không đủ để tiếp tục lượt nói (hiện có {userForDeduct.CreditBalance}/{MinCreditRequiredForTurn} credits tối thiểu). Vui lòng nạp thêm Credit hoặc đăng ký Gói tháng để tiếp tục kịch bản.");
+                }
             }
         }
 
@@ -529,20 +545,115 @@ public partial class RoleplaySessionService : IRoleplaySessionService
 
                 if (canUseSubQuota)
                 {
+                    var nowSub = DateTime.UtcNow;
                     var plan = SubscriptionPlanCatalog.FindOrDefault(userForDeduct.SubscriptionPlanId);
-                    creditsSpentThisTurn = creditsDue;
-                    pendingCreditTransaction = new CreditTransaction
+                    var subDeductQuery = _dbContext.CreditTransactions
+                        .AsNoTracking()
+                        .Where(t => t.UserId == userId
+                            && t.Type == "Deduct"
+                            && (t.CoveredBySubscription || (t.Description != null && t.Description.StartsWith("[Gói tháng]"))));
+
+                    var used5hNow = await subDeductQuery
+                        .Where(t => t.CreatedAt >= nowSub.AddHours(-5))
+                        .SumAsync(t => -t.Amount, cancellationToken);
+                    var usedWeekNow = await subDeductQuery
+                        .Where(t => t.CreatedAt >= nowSub.AddDays(-7))
+                        .SumAsync(t => -t.Amount, cancellationToken);
+
+                    int remainingSubQuota = Math.Max(0, Math.Min(plan.FiveHourQuota - used5hNow, plan.WeeklyQuota - usedWeekNow));
+                    int subCovered = Math.Min(creditsDue, remainingSubQuota);
+                    int overflowCredits = creditsDue - subCovered;
+
+                    if (subCovered > 0)
                     {
-                        UserId = userId,
-                        Amount = -creditsDue,
-                        Type = "Deduct",
-                        Status = "Paid",
-                        CoveredBySubscription = true,
-                        SubscriptionPlanId = plan.Id,
-                        Description = $"[Gói tháng] Lượt hội thoại AI: {levelConfig.Scenario?.Title ?? "Kịch bản"} ({levelConfig.JLPTLevel})",
-                        CreatedAt = DateTime.UtcNow
-                    };
-                    _dbContext.CreditTransactions.Add(pendingCreditTransaction);
+                        pendingCreditTransaction = new CreditTransaction
+                        {
+                            UserId = userId,
+                            Amount = -subCovered,
+                            Type = "Deduct",
+                            Status = "Paid",
+                            CoveredBySubscription = true,
+                            SubscriptionPlanId = plan.Id,
+                            Description = $"[Gói tháng] Lượt hội thoại AI: {levelConfig.Scenario?.Title ?? "Kịch bản"} ({levelConfig.JLPTLevel})",
+                            CreatedAt = nowSub
+                        };
+                        _dbContext.CreditTransactions.Add(pendingCreditTransaction);
+                    }
+
+                    int extraCharged = 0;
+                    // Chỉ bù phần vượt trần gói tháng vào ví CreditBalance nếu công tắc tự dùng Credit đang BẬT và ví đủ số dư bù
+                    if (overflowCredits > 0 && userForDeduct.AllowAutoUseExtraCredits)
+                    {
+                        int freshBal = userForDeduct.CreditBalance;
+                        if (useTransaction)
+                        {
+                            var dbBal = await _dbContext.Users
+                                .AsNoTracking()
+                                .Where(u => u.Id == userId)
+                                .Select(u => (int?)u.CreditBalance)
+                                .FirstOrDefaultAsync(cancellationToken);
+                            if (dbBal.HasValue)
+                            {
+                                freshBal = dbBal.Value;
+                                userForDeduct.CreditBalance = freshBal;
+                            }
+                        }
+
+                        if (freshBal >= overflowCredits)
+                        {
+                            if (useTransaction)
+                            {
+                                int rows = await _dbContext.Users
+                                    .Where(u => u.Id == userId && u.CreditBalance >= overflowCredits)
+                                    .ExecuteUpdateAsync(
+                                        setters => setters.SetProperty(u => u.CreditBalance, u => u.CreditBalance - overflowCredits),
+                                        cancellationToken);
+                                if (rows > 0)
+                                {
+                                    extraCharged = overflowCredits;
+                                    var entry = _dbContext.Entry(userForDeduct);
+                                    if (entry.State != EntityState.Detached)
+                                    {
+                                        entry.Property(u => u.CreditBalance).IsModified = false;
+                                        await entry.ReloadAsync(cancellationToken);
+                                    }
+                                    else
+                                    {
+                                        userForDeduct.CreditBalance -= overflowCredits;
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                userForDeduct.CreditBalance -= overflowCredits;
+                                var upd = await _userManager.UpdateAsync(userForDeduct);
+                                if (upd is { Succeeded: true })
+                                {
+                                    extraCharged = overflowCredits;
+                                }
+                                else
+                                {
+                                    userForDeduct.CreditBalance += overflowCredits;
+                                }
+                            }
+
+                            if (extraCharged > 0)
+                            {
+                                _dbContext.CreditTransactions.Add(new CreditTransaction
+                                {
+                                    UserId = userId,
+                                    Amount = -extraCharged,
+                                    Type = "Deduct",
+                                    Status = "Paid",
+                                    CoveredBySubscription = false,
+                                    Description = $"Lượt hội thoại AI (bù vượt hạn mức gói tháng): {levelConfig.Scenario?.Title ?? "Kịch bản"} ({levelConfig.JLPTLevel})",
+                                    CreatedAt = nowSub
+                                });
+                            }
+                        }
+                    }
+
+                    creditsSpentThisTurn = subCovered + extraCharged;
                 }
                 else
                 {
@@ -561,7 +672,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                         }
                     }
 
-                    if (userForDeduct.CreditBalance <= 0)
+                    if (userForDeduct.CreditBalance < MinCreditRequiredForTurn)
                     {
                         DetachPendingEntities();
                         if (dbTransaction != null)
@@ -569,7 +680,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                             await dbTransaction.RollbackAsync(cancellationToken);
                         }
                         return ApiResponse<RoleplayTurnResponseDto>.Fail(
-                            "Số dư credit của bạn không đủ để tiếp tục lượt nói. Vui lòng nạp thêm để tiếp tục kịch bản.");
+                            $"Số dư credit của bạn không đủ để tiếp tục lượt nói (cần tối thiểu {MinCreditRequiredForTurn} credits). Vui lòng nạp thêm để tiếp tục kịch bản.");
                     }
 
                     creditsSpentThisTurn = Math.Min(creditsDue, userForDeduct.CreditBalance);
@@ -1065,6 +1176,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             CreditBalance = latestCreditBalance,
             CreditsSpentThisTurn = creditsSpentThisTurn,
             HasActiveSubscription = hasActiveSubscription,
+            AllowAutoUseExtraCredits = hasActiveSubscription && userForDeduct.AllowAutoUseExtraCredits,
             RemainingSubscriptionQuota = postTurnRemainingQuota,
             IsSubscriptionQuotaExhausted = postTurnQuotaExhausted,
             CreditWarningMessage = postTurnWarningMessage,
