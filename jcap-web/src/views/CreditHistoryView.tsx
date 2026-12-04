@@ -232,6 +232,8 @@ export const CreditHistoryView: React.FC = () => {
         return 'Sử dụng hội thoại';
       case 'voucher':
         return 'Mã quà tặng';
+      case 'reward':
+        return 'Thưởng quẻ Omikuji';
       default:
         return type;
     }

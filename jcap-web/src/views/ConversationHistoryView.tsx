@@ -1,430 +1,440 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { roleplayResultService } from '../services/roleplayResultService';
 import { roleplayService } from '../services/roleplayService';
 import type { LearnerIntelligenceProfileDto } from '../types/roleplay';
-import { formatDateMedium } from '../utils/dateUtils';
-import { ResultHankoStamp } from '../components/common/ResultHankoStamp';
-import type {
-  RoleplayResultHistoryResponse,
-  RoleplayResultSummary,
-} from '../types/roleplayResult';
+import type { RoleplayResultSummary } from '../types/roleplayResult';
+import { Alert, Button, EmptyState, Icon, IconButton, JlptBadge, TextField } from '../components/jcap';
+import type { Jlpt } from '../components/jcap';
+import { Collapse } from '../components/results/Collapse';
+import { resolveRank } from '../utils/roleplayRank';
+import { friendlyDateTime, groupByTime, rowTime, scenarioEmblem, skillLevel } from '../utils/resultsDisplay';
+import { slideOut } from '../utils/pageSlide';
 
-type ResultFilter = 'all' | 'passed' | 'not-passed';
+/**
+ * Tab Hội thoại AI của trang Kết quả (HANDOFF mục 9f, vòng 4 hướng B):
+ * khối Hồ sơ (ba chỉ số cùng thang /100 + "Nên luyện tiếp") → các buổi đã luyện nhóm theo thời gian.
+ * Lọc Đạt/Chưa đạt, cấp JLPT và từ khoá đều ở server; "Xem thêm" tải trang kế và nối vào dưới.
+ */
+
+type PassFilter = 'all' | 'passed' | 'not-passed';
 type JlptFilter = 'all' | 'N5' | 'N4' | 'N3';
 
 const PAGE_SIZE = 8;
+const SEARCH_DELAY_MS = 300;
 
-const formatDate = (value: string) => formatDateMedium(value);
+const isJlpt = (v: string | undefined): v is Jlpt => v === 'N5' || v === 'N4' || v === 'N3';
 
-const getScoreRank = (score: number) => {
-  if (score >= 90) return { title: 'Xuất sắc', badgeClass: 'bg-amber-100 text-amber-900 border-amber-300' };
-  if (score >= 80) return { title: 'Thành thạo', badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-300' };
-  if (score >= 70) return { title: 'Khá tốt', badgeClass: 'bg-sky-100 text-sky-900 border-sky-300' };
-  if (score >= 60) return { title: 'Đạt chuẩn', badgeClass: 'bg-blue-100 text-blue-900 border-blue-200' };
-  return { title: 'Chưa đạt', badgeClass: 'bg-rose-100 text-rose-900 border-rose-300' };
+interface Metric {
+  key: string;
+  name: string;
+  value: number;
+  desc: string;
+}
+
+const ProfileMetric: React.FC<{ m: Metric; weak: boolean }> = ({ m, weak }) => {
+  const [open, setOpen] = useState(false);
+  const lv = skillLevel(m.value);
+  const descId = `kq-m-${m.key}`;
+  return (
+    <div className={`lb-m${weak ? ' weak' : ''}`}>
+      <p className="hd">
+        <span className="nm">{m.name}</span>
+        <button
+          type="button"
+          className="info"
+          aria-label={`${open ? 'Ẩn' : 'Xem'} giải thích chỉ số ${m.name}`}
+          aria-expanded={open}
+          aria-controls={descId}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <Icon name="info" size={16} />
+        </button>
+        {weak && <span className="flag">Thấp nhất</span>}
+      </p>
+      <p className="v">
+        <span className="num">{m.value}</span>
+        <small>/100</small>
+      </p>
+      <div className="lb-bar" role="img" aria-label={`${m.name} ${m.value} trên 100`}>
+        <i style={{ width: `${Math.max(0, Math.min(100, m.value))}%` }} />
+      </div>
+      <span className={`lb-lv ${lv.tone}`}>{lv.label}</span>
+      <Collapse open={open} id={descId}>
+        <p className="ds">{m.desc}</p>
+      </Collapse>
+    </div>
+  );
 };
 
-const getScenarioCrest = (title: string) => {
-  const t = title.toLowerCase();
-  if (t.includes('giúp') || t.includes('cụ già') || t.includes('băng qua')) return { topicLabel: 'Hỗ trợ', theme: 'border-teal-600/40 bg-teal-50/80 text-teal-900' };
-  if (t.includes('baito') || t.includes('phỏng vấn') || t.includes('công sở') || t.includes('làm thêm')) return { topicLabel: 'Công sở', theme: 'border-indigo-600/40 bg-indigo-50/80 text-indigo-900' };
-  if (t.includes('ramen') || t.includes('cà phê') || t.includes('quán ăn') || t.includes('món ăn') || t.includes('gọi món') || t.includes('đặt món') || /\b(?:mì|uống)\b/i.test(t)) return { topicLabel: 'Ẩm thực', theme: 'border-amber-600/40 bg-amber-50/80 text-amber-900' };
-  if (t.includes('ga ') || t.includes('nhà ga') || t.includes('tàu') || t.includes('bay') || t.includes('vé') || t.includes('sân bay')) return { topicLabel: 'Di chuyển', theme: 'border-sky-600/40 bg-sky-50/80 text-sky-900' };
-  if (t.includes('konbini') || t.includes('mua sắm') || t.includes('cửa hàng tiện lợi') || t.includes('siêu thị')) return { topicLabel: 'Đời sống', theme: 'border-emerald-600/40 bg-emerald-50/80 text-emerald-900' };
-  if (t.includes('khách sạn') || t.includes('đặt phòng') || t.includes('nhận phòng')) return { topicLabel: 'Khách sạn', theme: 'border-indigo-600/40 bg-indigo-50/80 text-indigo-900' };
-  if (t.includes('hỏi đường') || t.includes('chỉ đường')) return { topicLabel: 'Chỉ đường', theme: 'border-teal-600/40 bg-teal-50/80 text-teal-900' };
-  if (t.includes('bệnh') || t.includes('thuốc') || t.includes('khám')) return { topicLabel: 'Y tế', theme: 'border-rose-600/40 bg-rose-50/80 text-rose-900' };
-  return { topicLabel: 'Hội thoại', theme: 'border-blue-600/40 bg-blue-50/80 text-blue-900' };
-};
-
-const ResultRow = React.memo(({ result }: { result: RoleplayResultSummary }) => {
-  const rank = getScoreRank(result.overallScore);
-  const crest = getScenarioCrest(result.scenarioTitle);
+const ProfileBlock: React.FC<{ profile: LearnerIntelligenceProfileDto; lastAt?: string }> = ({ profile, lastAt }) => {
+  const navigate = useNavigate();
+  const metrics: Metric[] = [
+    { key: 'reflex', name: 'Phản xạ', value: Math.round(profile.speakingReflexIndex), desc: 'Bạn trả lời nhanh và tự nhiên đến đâu, tính trên các buổi nói qua micro.' },
+    { key: 'particle', name: 'Trợ từ', value: Math.round(profile.particleAccuracyRate), desc: 'Mức dùng đúng は, が, を, に, で trong câu bạn nói.' },
+    { key: 'keigo', name: 'Kính ngữ', value: Math.round(profile.keigoCommandScore), desc: 'Mức nói lịch sự đúng với từng người trong tình huống.' },
+  ];
+  const weakest = metrics.reduce((a, b) => (b.value < a.value ? b : a));
+  const strengths = profile.strengths?.filter(Boolean) ?? [];
+  const focus = profile.targetFocusAreas?.filter(Boolean) ?? [];
+  const updated = profile.lastPracticedAtUtc || lastAt;
 
   return (
-    <article className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-stone-200/90 bg-white p-4 sm:p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[var(--ai)]/50 hover:shadow-md">
-      {/* Nền gợn sóng Seigaiha mờ khi di chuột */}
-      <div className="absolute right-0 top-0 bottom-0 w-48 opacity-0 group-hover:opacity-10 pointer-events-none transition-opacity duration-500 bg-[radial-gradient(circle_at_center,var(--ai)_2px,transparent_3px)] bg-[size:16px_16px]" />
-
-      <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
-        {/* Cụm huy hiệu kịch bản & Thông tin - Căn giữa hoàn hảo */}
-        <div className="flex items-center gap-4 min-w-0">
-          {/* Biểu trưng trình độ & chủ đề */}
-          <div
-            className={`w-16 h-14 sm:w-[72px] sm:h-16 my-auto rounded-2xl border-2 flex flex-col items-center justify-center shrink-0 shadow-2xs font-sans select-none px-1 ${crest.theme}`}
-            title={`Chủ đề ${crest.topicLabel} · ${result.jlptLevel}`}
-          >
-            <span className="text-lg sm:text-xl font-black font-mono leading-none">{result.jlptLevel}</span>
-            <span className="text-[9px] font-sans font-bold uppercase tracking-tight opacity-85 mt-1 truncate max-w-full text-center">
-              {crest.topicLabel}
-            </span>
-          </div>
-
-          <div className="min-w-0 flex-1">
-            <div className="mb-1.5 flex flex-wrap items-center gap-2">
-              <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold border font-sans ${rank.badgeClass}`}>
-                {rank.title}
-              </span>
-
-              <span className="text-[11px] text-slate-400 font-medium">
-                Hoàn thành {formatDate(result.completedAt)}
-              </span>
-            </div>
-
-            <h2 className="text-base sm:text-lg font-bold font-sans text-slate-900 group-hover:text-[var(--ai)] transition-colors line-clamp-1">
-              {result.scenarioTitle}
-            </h2>
-
-            <div className="mt-1 flex items-center gap-3 text-xs text-slate-500">
-              <span>Phiên đối thoại #{result.roleplaySessionId}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Cụm Dấu Triện Hanko & Điểm số - Căn giữa trục tâm đồng nhất */}
-        <div className="jx-result-card-actions flex items-center justify-between md:justify-end gap-3 sm:gap-4 pt-3 md:pt-0 border-t md:border-t-0 border-stone-100 self-center">
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-            {/* Dấu Triện Hanko (Passed / Failed Ink Seal) - Đồng bộ chuẩn Wabi-Sabi */}
-            <ResultHankoStamp passed={result.passStatus} size="sm" />
-
-            {/* Điểm số đồng trục */}
-            <div className="flex flex-col justify-center text-right">
-              <div className="flex items-baseline justify-end gap-0.5 leading-none">
-                <strong className="text-3xl sm:text-4xl font-black font-sans tracking-tight text-slate-900 font-mono leading-none">
-                  {result.overallScore}
-                </strong>
-                <span className="text-xs font-semibold text-slate-400 leading-none">/100</span>
-              </div>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mt-1">
-                Tổng kết
-              </span>
-            </div>
-          </div>
-
-          <Link
-            to={`/roleplay/results/${result.id}`}
-            className="inline-flex h-10 sm:h-11 items-center justify-center rounded-xl bg-[var(--ai)] px-4 sm:px-5 text-xs sm:text-sm font-bold text-white shadow-xs transition-all hover:bg-[var(--ai-hover)] hover:shadow-sm active:scale-95 cursor-pointer shrink-0"
-          >
-            <span>Xem kết quả</span>
-            <span aria-hidden="true" className="ml-1.5 transition-transform group-hover:translate-x-1">→</span>
-          </Link>
-        </div>
+    <section className="lb-prof" aria-labelledby="lb-ph">
+      <div className="lb-ph">
+        <h2 id="lb-ph">Hồ sơ sau {profile.totalSessionsCompleted} buổi Hội thoại AI</h2>
+        {updated && <p className="tn">Cập nhật {friendlyDateTime(updated).toLowerCase()}</p>}
       </div>
-    </article>
+      <div className="lb-met">
+        {metrics.map((m) => (
+          <ProfileMetric key={m.key} m={m} weak={m === weakest} />
+        ))}
+      </div>
+      {profile.nextRecommendedScenarioTitle && (
+        <div className="lb-next">
+          <span className="emb" aria-hidden="true" lang="ja">
+            {scenarioEmblem(profile.nextRecommendedScenarioTitle)}
+          </span>
+          <div className="w">
+            <p className="ey">Nên luyện tiếp</p>
+            <p className="ti">{profile.nextRecommendedScenarioTitle}</p>
+            <p className="why">
+              {/* Chỉ ghi lý do gợi ý khi API trả nextRecommendedReason; còn lại chỉ nêu kỹ năng thấp nhất */}
+              {profile.nextRecommendedReason ? (
+                profile.nextRecommendedReason
+              ) : (
+                <>
+                  Kỹ năng thấp nhất lúc này:{' '}
+                  <b>
+                    {weakest.name} ({weakest.value}/100)
+                  </b>
+                </>
+              )}
+            </p>
+          </div>
+          <div className="cta">
+            {profile.nextRecommendedScenarioId ? (
+              <Button variant="primary" icon="play_arrow" onClick={() => navigate(`/scenarios/${profile.nextRecommendedScenarioId}`)}>
+                Luyện ngay
+              </Button>
+            ) : null}
+          </div>
+          {(strengths.length > 0 || focus.length > 0) && (
+            <p className="lb-sf">
+              {strengths.length > 0 && (
+                <span>
+                  <b>Làm tốt:</b> {strengths.join(', ')}
+                </span>
+              )}
+              {focus.length > 0 && (
+                <span>
+                  <b>Nên chú ý:</b> {focus.join(', ')}
+                </span>
+              )}
+            </p>
+          )}
+        </div>
+      )}
+    </section>
   );
-});
+};
 
-ResultRow.displayName = 'ResultRow';
+const ResultRow: React.FC<{ result: RoleplayResultSummary }> = ({ result }) => {
+  const navigate = useNavigate();
+  const rank = resolveRank(result.kanjiRank, result.overallScore);
+  const level = result.jlptLevel?.toUpperCase();
+  const sub = `${rank.name}${result.passStatus ? '' : ' · Chưa đạt'}`;
+  return (
+    <li>
+      <button
+        type="button"
+        className="lb-row"
+        aria-label={`${result.scenarioTitle}, ${result.overallScore} điểm, ${sub}`}
+        onClick={(e) =>
+          slideOut((e.currentTarget as HTMLElement).closest('.kq'), 'kq-out-l', () =>
+            navigate(`/roleplay/results/${result.id}`, { state: { slide: 'in-r' } }),
+          )
+        }
+      >
+        <span className="lb-tt">
+          <span className="lb-t">{result.scenarioTitle}</span>
+          <span className="lb-meta">
+            <span className="tn">{rowTime(result.completedAt)}</span>
+            {isJlpt(level) && <JlptBadge level={level} size="sm" />}
+          </span>
+        </span>
+        <span className="lb-sc">
+          <b className="num tn">{result.overallScore}</b>
+          <span>
+            {rank.name}
+            {!result.passStatus && <span className="no"> · Chưa đạt</span>}
+          </span>
+        </span>
+        <span className={`lb-seal ${result.passStatus ? 'on' : 'off'}`} aria-hidden="true" lang="ja">
+          {rank.code}
+        </span>
+      </button>
+    </li>
+  );
+};
+
+const ListSkeleton: React.FC = () => (
+  <div className="lb-skel" role="status" aria-label="Đang tải kết quả">
+    <div className="lb-prof">
+      <div className="lb-met">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="lb-m">
+            <span className="kq-sk0" style={{ width: '40%', height: 14 }} />
+            <span className="kq-sk0" style={{ width: '50%', height: 40 }} />
+            <span className="kq-sk0" style={{ width: '100%', height: 4 }} />
+          </div>
+        ))}
+      </div>
+    </div>
+    <ol className="lb-list" aria-hidden="true">
+      {[0, 1, 2, 3].map((i) => (
+        <li key={i} className="kq-skrow">
+          <span style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <span className="kq-sk0" style={{ width: '55%', height: 16 }} />
+            <span className="kq-sk0" style={{ width: '25%', height: 12 }} />
+          </span>
+          <span className="kq-sk0" style={{ width: 40, height: 28 }} />
+          <span className="kq-sk0" style={{ width: 36, height: 36 }} />
+        </li>
+      ))}
+    </ol>
+  </div>
+);
 
 export const ConversationHistoryView: React.FC = () => {
-  const [page, setPage] = useState(1);
-  const [filter, setFilter] = useState<ResultFilter>('all');
+  const navigate = useNavigate();
+  const [passFilter, setPassFilter] = useState<PassFilter>('all');
   const [jlptFilter, setJlptFilter] = useState<JlptFilter>('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [history, setHistory] = useState<RoleplayResultHistoryResponse | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchInput, setSearchInput] = useState('');
+  const [search, setSearch] = useState('');
+  const [items, setItems] = useState<RoleplayResultSummary[]>([]);
+  const [page, setPage] = useState(1);
+  const [totalCount, setTotalCount] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
+  const [anim, setAnim] = useState(0);
   const [profile, setProfile] = useState<LearnerIntelligenceProfileDto | null>(null);
-
-  const filteredItems = useMemo(() => {
-    const items = history?.items ?? [];
-    const normalizedQuery = searchQuery.trim().toLowerCase();
-    return items.filter((item) => {
-      if (jlptFilter !== 'all' && item.jlptLevel?.toUpperCase() !== jlptFilter) {
-        return false;
-      }
-      if (normalizedQuery) {
-        const matchTitle = item.scenarioTitle?.toLowerCase().includes(normalizedQuery);
-        const matchSession = `#${item.roleplaySessionId}`.includes(normalizedQuery) || String(item.roleplaySessionId).includes(normalizedQuery);
-        const matchJlpt = item.jlptLevel?.toLowerCase().includes(normalizedQuery);
-        return Boolean(matchTitle || matchSession || matchJlpt);
-      }
-      return true;
-    });
-  }, [history?.items, jlptFilter, searchQuery]);
-
-  const hasClientFilters = jlptFilter !== 'all' || searchQuery.trim().length > 0;
+  const [profileLoaded, setProfileLoaded] = useState(false);
 
   useEffect(() => {
-    let isCurrent = true;
+    let alive = true;
     void roleplayService.getIntelligenceProfile().then((res) => {
-      if (isCurrent && res.success && res.data) {
-        setProfile(res.data);
-      }
+      if (!alive) return;
+      if (res.success && res.data) setProfile(res.data);
+      setProfileLoaded(true);
     });
     return () => {
-      isCurrent = false;
+      alive = false;
     };
   }, []);
 
+  // Gõ xong mới tìm, không gọi API theo từng phím
   useEffect(() => {
-    let isCurrent = true;
-    const passStatus = filter === 'all' ? undefined : filter === 'passed';
+    const t = window.setTimeout(() => setSearch(searchInput.trim()), SEARCH_DELAY_MS);
+    return () => window.clearTimeout(t);
+  }, [searchInput]);
 
-    const loadHistory = async () => {
-      setIsLoading(true);
-      setError(null);
-      const response = await roleplayResultService.getHistory(page, PAGE_SIZE, passStatus);
-
-      if (!isCurrent) return;
-      if (!response.success || !response.data) {
-        setHistory(null);
-        setError(response.message || 'Không thể tải lịch sử luyện tập.');
-      } else {
-        setHistory(response.data);
-      }
-      setIsLoading(false);
-    };
-
-    void loadHistory();
+  // Đổi bộ lọc: tải lại từ trang 1 (lọc ở server, trên toàn bộ lịch sử)
+  useEffect(() => {
+    let alive = true;
+    const passStatus = passFilter === 'all' ? undefined : passFilter === 'passed';
+    setIsLoading(true);
+    setError(null);
+    void roleplayResultService
+      .getHistory(1, PAGE_SIZE, passStatus, { jlptLevel: jlptFilter === 'all' ? undefined : jlptFilter, search })
+      .then((res) => {
+        if (!alive) return;
+        if (!res.success || !res.data) {
+          setItems([]);
+          setError(res.message || 'Không tải được danh sách buổi đã luyện.');
+        } else {
+          setItems(res.data.items);
+          setTotalCount(res.data.totalCount);
+          setTotalPages(res.data.totalPages);
+          setPage(1);
+          setAnim((a) => a + 1);
+        }
+        setIsLoading(false);
+      });
     return () => {
-      isCurrent = false;
+      alive = false;
     };
-  }, [filter, page]);
+  }, [passFilter, jlptFilter, search, reloadKey]);
 
-  const changeFilter = (nextFilter: ResultFilter) => {
-    setFilter(nextFilter);
-    setPage(1);
+  const loadMore = async () => {
+    if (loadingMore || page >= totalPages) return;
+    setLoadingMore(true);
+    const passStatus = passFilter === 'all' ? undefined : passFilter === 'passed';
+    const res = await roleplayResultService.getHistory(page + 1, PAGE_SIZE, passStatus, {
+      jlptLevel: jlptFilter === 'all' ? undefined : jlptFilter,
+      search,
+    });
+    setLoadingMore(false);
+    if (res.success && res.data) {
+      const seen = new Set(items.map((i) => i.id));
+      setItems((prev) => [...prev, ...res.data!.items.filter((i) => !seen.has(i.id))]);
+      setPage(res.data.page);
+      setTotalPages(res.data.totalPages);
+      setTotalCount(res.data.totalCount);
+    }
   };
 
+  const groups = useMemo(() => groupByTime(items, (i) => i.completedAt), [items]);
+  const searching = search.length > 0 || jlptFilter !== 'all';
+  const hasAnyFilter = searching || passFilter !== 'all';
+  const remaining = Math.max(0, totalCount - items.length);
+  const isNewLearner = !isLoading && !error && !hasAnyFilter && totalCount === 0;
+
+  const clearFilters = () => {
+    if (searching) {
+      setSearchInput('');
+      setSearch('');
+      setJlptFilter('all');
+      setSearchOpen(false);
+    } else setPassFilter('all');
+  };
+
+  if (isLoading && !profileLoaded) return <ListSkeleton />;
+
+  if (isNewLearner && !(profile && profile.totalSessionsCompleted > 0)) {
+    return (
+      <div className="lb-empty">
+        <EmptyState icon="forum" title="Bạn chưa có buổi Hội thoại AI nào">
+          Hoàn thành một buổi Hội thoại AI để thấy điểm từng buổi và hồ sơ phản xạ của bạn ở đây.
+        </EmptyState>
+        <div className="acts">
+          <Button variant="primary" icon="forum" onClick={() => navigate('/scenarios')}>
+            Chọn tình huống để luyện
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="jx-touch-page relative bg-transparent text-slate-800 pb-6">
-      <section className="mx-auto w-full max-w-5xl pb-6">
-        {/* BANNER CHIẾN TÍCH ĐỐI THOẠI (RPG CHRONICLE HEADER) */}
-        <header className="relative mb-8 overflow-hidden rounded-[32px] bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#1E3A8A] px-7 py-9 text-white shadow-xl md:px-10 border border-slate-700/50">
-          {/* Lớp nền sóng Seigaiha Nhật Bản */}
-          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,#38BDF8_2px,transparent_3px)] bg-[size:24px_24px] pointer-events-none" />
-          
-          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full border-[36px] border-sky-400/10 pointer-events-none" />
-          <div className="absolute bottom-0 right-32 h-32 w-32 translate-y-1/2 rotate-12 rounded-3xl bg-indigo-500/15 pointer-events-none" />
+    <>
+      {profile && profile.totalSessionsCompleted > 0 && <ProfileBlock profile={profile} lastAt={items[0]?.completedAt} />}
 
-          <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-300 font-mono">
-                  Nhật ký luyện tập
-                </span>
-              </div>
-
-              <h1 className="text-3xl font-black font-sans tracking-tight md:text-4xl text-white">
-                Lịch sử hội thoại
-              </h1>
-
-              <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-300">
-                Lưu trữ các phiên hội thoại đã hoàn thành để xem lại điểm số, nhận xét và điểm cần cải thiện.
-              </p>
-            </div>
-          </div>
-        </header>
-
-        {/* TÓM TẮT 4 CHỈ SỐ NĂNG LỰC CHÍNH */}
-        {profile && (
-          <div className="mb-7 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <div className="relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-4 shadow-xs transition hover:border-indigo-400 hover:shadow-sm">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block font-sans">
-                Phiên hoàn thành
-              </span>
-              <strong className="text-2xl sm:text-3xl font-black text-slate-900 mt-1 block font-mono">
-                {profile.totalSessionsCompleted}
-              </strong>
-              <span className="text-[10px] text-slate-400 font-medium">
-                {profile.totalPracticeTurns} lượt đối thoại
-              </span>
-            </div>
-
-            <div className="relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-4 shadow-xs transition hover:border-sky-400 hover:shadow-sm">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block font-sans">
-                Điểm phản xạ
-              </span>
-              <strong className="text-2xl sm:text-3xl font-black text-[var(--ai)] mt-1 block font-mono">
-                {Math.round(profile.speakingReflexIndex)}
-                <span className="text-xs font-semibold text-slate-400 ml-0.5">/100</span>
-              </strong>
-              <span className="text-[10px] text-slate-400 font-medium">
-                Độ phản xạ tự nhiên
-              </span>
-            </div>
-
-            <div className="relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-4 shadow-xs transition hover:border-emerald-400 hover:shadow-sm">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block font-sans">
-                Chuẩn trợ từ
-              </span>
-              <strong className="text-2xl sm:text-3xl font-black text-emerald-700 mt-1 block font-mono">
-                {Math.round(profile.particleAccuracyRate)}%
-              </strong>
-              <span className="text-[10px] text-slate-400 font-medium">
-                Vững は / が / を / に / で
-              </span>
-            </div>
-
-            <div className="relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-4 shadow-xs transition hover:border-indigo-400 hover:shadow-sm">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block font-sans">
-                Vững kính ngữ
-              </span>
-              <strong className="text-2xl sm:text-3xl font-black text-indigo-800 mt-1 block font-mono">
-                {Math.round(profile.keigoCommandScore)}%
-              </strong>
-              <span className="text-[10px] text-slate-400 font-medium">
-                Thể lịch sự và kính ngữ
-              </span>
-            </div>
-          </div>
-        )}
-
-        {/* BỘ LỌC KẾT QUẢ */}
-        <div className="mb-6 space-y-3">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold font-sans text-slate-900 flex items-center gap-2">
-                <span>Danh sách kết quả</span>
-                {history && (
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold font-mono">
-                    {hasClientFilters ? `${filteredItems.length}/${history.items.length}` : history.totalCount}
-                  </span>
-                )}
-              </h2>
-              <p className="mt-0.5 text-xs text-slate-500">
-                Chọn một phiên hội thoại để xem chi tiết đánh giá và nhận xét từ AI.
-              </p>
-            </div>
-
-            <div className="inline-flex w-fit rounded-2xl border border-stone-200 bg-white p-1 shadow-2xs">
-              {([
+      <section className="lb-lh" aria-labelledby="lb-lh">
+        <div className="lb-lt">
+          <h2 id="lb-lh">
+            Các buổi đã luyện
+            {!isLoading && !error && <span className="n tn">{totalCount}</span>}
+          </h2>
+        </div>
+        <div className="lb-bar2">
+          <div className="lb-tabs" role="group" aria-label="Lọc theo kết quả">
+            {(
+              [
                 ['all', 'Tất cả'],
-                ['passed', 'Đạt chuẩn'],
+                ['passed', 'Đạt'],
                 ['not-passed', 'Chưa đạt'],
-              ] as const).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => changeFilter(value)}
-                  className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
-                    filter === value
-                      ? 'bg-[var(--ai)] text-white shadow-xs'
-                      : 'text-slate-600 hover:bg-stone-100 hover:text-slate-900'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                className={`lb-tab${passFilter === value ? ' on' : ''}`}
+                aria-pressed={passFilter === value}
+                onClick={() => setPassFilter(value)}
+              >
+                {label}
+              </button>
+            ))}
           </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="relative flex-1 max-w-md">
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Tìm tình huống hoặc #phiên..."
-                aria-label="Tìm tình huống hoặc mã phiên"
-                className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-[var(--ai)] focus:outline-none shadow-2xs"
-              />
+          <div className="lb-tools">
+            <div className={`lb-search${searchOpen ? ' open' : ''}`}>
+              {searchOpen ? (
+                <TextField
+                  type="search"
+                  icon="search"
+                  autoFocus
+                  value={searchInput}
+                  onChange={(e) => setSearchInput(e.target.value)}
+                  onBlur={() => {
+                    if (!searchInput.trim()) setSearchOpen(false);
+                  }}
+                  placeholder="Tìm theo tên tình huống"
+                  aria-label="Tìm buổi Hội thoại AI"
+                />
+              ) : (
+                <IconButton icon="search" label="Tìm theo tên tình huống" variant="ghost" onClick={() => setSearchOpen(true)} />
+              )}
             </div>
-
-            <div className="jx-mobile-wrap inline-flex w-fit items-center gap-1 rounded-2xl border border-stone-200 bg-white p-1 shadow-2xs">
-              {(['all', 'N5', 'N4', 'N3'] as const).map((lv) => (
-                <button
-                  key={lv}
-                  type="button"
-                  aria-pressed={jlptFilter === lv}
-                  onClick={() => setJlptFilter(lv)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
-                    jlptFilter === lv
-                      ? 'bg-[var(--ai)] text-white shadow-xs'
-                      : 'text-slate-600 hover:bg-stone-100 hover:text-slate-900'
-                  }`}
-                >
-                  {lv === 'all' ? 'Tất cả JLPT' : lv}
-                </button>
-              ))}
-            </div>
+            <label className="lb-sel">
+              <span className="kb-vh">Cấp JLPT</span>
+              <select value={jlptFilter} onChange={(e) => setJlptFilter(e.target.value as JlptFilter)}>
+                <option value="all">Mọi cấp</option>
+                <option value="N5">N5</option>
+                <option value="N4">N4</option>
+                <option value="N3">N3</option>
+              </select>
+              <Icon name="expand_more" size={20} />
+            </label>
           </div>
         </div>
 
-        {/* DANH SÁCH CUỘN THƯ KẾT QUẢ */}
         {isLoading ? (
-          <div className="space-y-3.5" aria-label="Đang nạp biên bản chiến tích">
-            {[1, 2, 3].map((item) => (
-              <div key={item} className="h-28 animate-pulse rounded-3xl bg-white border border-stone-200/60 shadow-2xs" />
-            ))}
-          </div>
+          <ListSkeleton />
         ) : error ? (
-          <div className="rounded-3xl border border-rose-200 bg-rose-50 p-6 text-sm font-medium text-rose-800">
-            {error}
+          <div className="rs-err" role="alert">
+            <Alert tone="danger" title="Không tải được danh sách">
+              Kiểm tra kết nối mạng rồi bấm Thử lại. Các buổi luyện của bạn vẫn được lưu.
+            </Alert>
+            <Button icon="refresh" onClick={() => setReloadKey((k) => k + 1)}>
+              Thử lại
+            </Button>
           </div>
-        ) : history && filteredItems.length > 0 ? (
-          <div className="space-y-3.5">
-            {filteredItems.map((result) => (
-              <ResultRow key={result.id} result={result} />
-            ))}
-          </div>
-        ) : history && history.items.length > 0 ? (
-          <div className="rounded-3xl border border-dashed border-stone-300 bg-white px-6 py-10 text-center shadow-xs">
-            <h2 className="text-base font-bold text-slate-900 font-sans">Không tìm thấy phiên phù hợp bộ lọc hiện tại</h2>
-            <p className="mx-auto mt-1 max-w-md text-xs text-slate-500">
-              Thử đổi từ khóa tìm kiếm hoặc cấp độ JLPT để xem các phiên đối thoại trong trang này.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery('');
-                setJlptFilter('all');
-              }}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[var(--ai)] hover:bg-[var(--ai-hover)] px-4 py-2 text-xs font-bold text-white transition shadow-xs cursor-pointer"
-            >
-              Xóa bộ lọc
-            </button>
-          </div>
-        ) : (
-          <div className="rounded-[32px] border border-dashed border-stone-300 bg-white px-6 py-14 text-center shadow-xs">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--ai-soft)] border border-[var(--ai)]/20 text-[var(--ai)] shadow-2xs">
-              <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                <path d="M3 3v5h5" />
-                <path d="M12 7v5l4 2" />
-              </svg>
+        ) : items.length > 0 ? (
+          <>
+            <div className={`lb-groups lb-a${anim % 2}`}>
+              {groups.map((g) => (
+                <div key={g.name} className="lb-g">
+                  <h3>{g.name}</h3>
+                  <ol className="lb-list">
+                    {g.items.map((r) => (
+                      <ResultRow key={r.id} result={r} />
+                    ))}
+                  </ol>
+                </div>
+              ))}
             </div>
-            <h2 className="text-lg font-bold text-slate-900 font-sans">Chưa có kết quả trong danh mục này</h2>
-            <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-slate-500">
-              Hoàn thành các tình huống hội thoại cùng nhân vật AI để lưu lại kết quả tại đây.
-            </p>
-            <Link
-              to="/scenarios"
-              className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-[var(--ai)] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[var(--ai-hover)] shadow-xs"
+            {remaining > 0 && (
+              <div className="lb-more">
+                <Button variant="ghost" icon="expand_more" loading={loadingMore} onClick={() => void loadMore()}>
+                  Xem thêm {Math.min(PAGE_SIZE, remaining)} buổi cũ hơn
+                </Button>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="lb-empty">
+            <EmptyState
+              icon={searching ? 'search_off' : 'filter_alt_off'}
+              compact
+              title={searching ? 'Không tìm thấy buổi phù hợp' : 'Chưa có buổi nào ở mục này'}
             >
-              <span>Vào thư viện tình huống</span>
-              <span>→</span>
-            </Link>
+              {searching
+                ? 'Thử từ khoá ngắn hơn hoặc chọn "Mọi cấp".'
+                : passFilter === 'not-passed'
+                  ? 'Mọi buổi của bạn đều đạt. Thử một tình huống ở cấp cao hơn.'
+                  : 'Một buổi đạt khi bạn hoàn thành mọi nhiệm vụ và được từ 60 điểm.'}
+            </EmptyState>
+            <div className="acts">
+              <Button onClick={clearFilters}>{searching ? 'Xoá bộ lọc' : 'Xem tất cả'}</Button>
+            </div>
           </div>
         )}
-
-        {/* PHÂN TRANG CHIẾN TÍCH */}
-        {history && history.totalPages > 1 ? (
-          <nav className="mt-8 flex items-center justify-between" aria-label="Phân trang kết quả">
-            <button
-              type="button"
-              disabled={page <= 1}
-              onClick={() => setPage((current) => Math.max(1, current - 1))}
-              className="rounded-xl border border-stone-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 disabled:cursor-not-allowed disabled:opacity-40 hover:bg-stone-50 transition cursor-pointer shadow-2xs"
-            >
-              ← Trang trước
-            </button>
-            <span className="text-xs font-semibold text-slate-500 font-mono">
-              Trang {history.page} / {history.totalPages}
-            </span>
-            <button
-              type="button"
-              disabled={page >= history.totalPages}
-              onClick={() => setPage((current) => current + 1)}
-              className="rounded-xl border border-stone-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 disabled:cursor-not-allowed disabled:opacity-40 hover:bg-stone-50 transition cursor-pointer shadow-2xs"
-            >
-              Trang sau →
-            </button>
-          </nav>
-        ) : null}
       </section>
-    </div>
+    </>
   );
 };

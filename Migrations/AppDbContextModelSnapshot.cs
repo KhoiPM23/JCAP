@@ -1329,6 +1329,11 @@ namespace JCAP.Migrations
 
                     b.HasIndex("UserId", "StartedAt");
 
+                    b.HasIndex("UserId", "SourceType", "TopicId", "ContentType")
+                        .IsUnique()
+                        .HasDatabaseName("IX_FlashcardStudySessions_OneOpenPerSet")
+                        .HasFilter("[EndedAt] IS NULL AND [IsExtraPractice] = 0");
+
                     b.ToTable("FlashcardStudySessions");
                 });
 
@@ -2060,6 +2065,16 @@ namespace JCAP.Migrations
                         .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("OmikujiClaimAction")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<DateTime?>("OmikujiClaimedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("OmikujiRewardCredits")
+                        .HasColumnType("int");
 
                     b.Property<int>("OverallScore")
                         .HasColumnType("int");
