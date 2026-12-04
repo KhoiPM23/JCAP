@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>JCAP · Kết quả Vòng 3 (gọn, thân thiện) · Hội thoại AI</title>
+<title>Kết quả · Danh sách (hướng B)</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="ds/jcap/tokens.css">
 <link rel="stylesheet" href="ds/jcap/components/bundle.css">
@@ -214,7 +214,8 @@ button{font-family:inherit}
 .rs-err{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .rs-err .jc-alert{align-self:stretch}
 .rs-empty{border-radius:var(--radius-xl);background:var(--paper-50);border:1px solid var(--line);padding:24px}
-.rs-empty .acts{display:flex;justify-content:center;gap:10px;margin-top:-4px;padding-bottom:12px}
+.rs-empty .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:-4px;padding-bottom:12px}
+.rs-empty .acts .jc-btn{max-width:100%;white-space:normal;height:auto;min-height:44px}
 .rs-mbar,.rs-mnav{display:none}
 /* chế độ tối: các màu điểm, cấp độ và trạng thái cần sáng hơn để đọc được trên nền tối */
 [data-theme="hoc-tap-dem"]{--shu:#e2674f;--success:#6cc7a8;--success-soft:#173029;--warning:#e5ad55;--warning-soft:#3a2d16;--danger:#f2958a;--danger-soft:#3d1f1b;--info:#8cc3e8;--score-good:#6cc7bf;--score-good-soft:#163130;--score-mid:#e5ad55;--score-mid-soft:#3a2d16;--score-low:#f2958a;--score-low-soft:#3d1f1b;--n5:#9ccf8f;--n5-soft:#1f2e1c;--n4:#86c4dc;--n4-soft:#17303a;--n3:#c7a6ea;--n3-soft:#2c2338}
@@ -355,10 +356,11 @@ button{font-family:inherit}
   .f-sk .v .f-num{font-size:30px;line-height:34px}
   .f-sk .jc-progress{grid-column:1 / -1}
   .f-sk p{grid-column:1 / -1}
-  .f-row{grid-template-columns:40px minmax(0,1fr) auto;padding:14px 16px;gap:0 12px}
+  .f-row{grid-template-columns:40px minmax(0,1fr) minmax(0,104px);padding:14px 16px;gap:0 12px}
   .f-row .rs-emb{width:40px;height:40px;font-size:17px;align-self:start}
   .f-row .f-chev{display:none}
   .f-res .rs-seal{display:none}
+  .f-res .s{max-width:104px}.f-res .s span{text-align:right}
   .f-sum{flex-direction:column;align-items:flex-start;padding:18px}
   .f-sum .sep{display:none}
   .f-srow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t s" "a a";gap:12px;padding:14px 16px}
@@ -372,6 +374,145 @@ button{font-family:inherit}
   .f-sent{grid-template-columns:1fr;padding:14px}
   .f-sent .side{flex-direction:row;align-items:center;justify-content:space-between}
 }
+/* ===== Danh sách hướng B ===== */
+.lb{color:var(--sumi);font-family:var(--font-sans)}
+.lb *{box-sizing:border-box}
+.lb h1,.lb h2,.lb h3,.lb p,.lb ol,.lb ul,.lb dl,.lb dd{margin:0;padding:0}
+.lb ol,.lb ul{list-style:none}
+.lb :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.lb .num{font-family:"Lora",var(--font-mincho),serif;font-variant-numeric:lining-nums proportional-nums}
+.lb .tn{font-variant-numeric:tabular-nums}
+.lb-in{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+.kb-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* đầu trang */
+.lb-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.lb-head h1{font-size:30px;line-height:38px;font-weight:700;letter-spacing:-.01em}
+/* hồ sơ */
+.lb-prof{border-radius:var(--radius-xl);background:var(--paper-50);border:1px solid var(--line);overflow:hidden}
+.lb-ph{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:20px 28px 0}
+.lb-ph h2{font-size:16px;line-height:24px;font-weight:700}
+.lb-ph p{font-size:13px;line-height:20px;color:var(--sumi-muted)}
+.lb-met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:16px 12px 20px}
+.lb-m{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px 16px 14px;border-radius:var(--radius-lg);min-width:0}
+.lb-m+.lb-m::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:var(--line)}
+.lb-m.weak{background:var(--score-low-soft)}
+.lb-m.weak::before,.lb-m.weak+.lb-m::before{display:none}
+.lb-m .hd{display:flex;align-items:center;gap:4px;min-height:28px}
+.lb-m .nm{font-size:14px;line-height:20px;font-weight:600;color:var(--sumi-muted)}
+.lb-m .info{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:-4px 0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--sumi-faint);cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.lb-m .info:hover,.lb-m .info[aria-expanded="true"]{background:var(--paper-200);color:var(--sumi)}
+.lb-m .flag{margin-left:auto;font-size:12px;line-height:16px;font-weight:700;color:var(--score-low)}
+.lb-m .v{display:flex;align-items:baseline;gap:4px}
+.lb-m .v .num{font-size:42px;line-height:46px;font-weight:600}
+.lb-m .v small{font-size:15px;font-weight:600;color:var(--sumi-muted)}
+.lb-bar{height:4px;border-radius:2px;background:var(--paper-200);overflow:hidden}
+.lb-bar i{display:block;height:100%;border-radius:2px;background:var(--ai);transform-origin:left;animation:lbGrow .9s cubic-bezier(.2,.8,.2,1) .15s backwards}
+.lb-m.weak .lb-bar{background:var(--paper-50)}
+@keyframes lbGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.lb-lv{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:600}
+.lb-lv::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.lb-lv.good{color:var(--score-good)}.lb-lv.mid{color:var(--score-mid)}.lb-lv.low{color:var(--score-low)}
+.lb-m .ds{font-size:13px;line-height:20px;color:var(--sumi-muted)}
+/* gợi ý */
+.lb-next{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:6px 18px;padding:18px 28px 20px;border-top:1px solid var(--line);background:var(--paper-100)}
+.lb-next .emb{grid-row:span 2;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--ai-soft);color:var(--ai);font-family:var(--font-mincho);font-weight:700;font-size:22px}
+.lb-next .w{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lb-next .ey{font-size:13px;line-height:18px;color:var(--sumi-muted)}
+.lb-next .ti{font-size:18px;line-height:26px;font-weight:700}
+.lb-next .why{font-size:14px;line-height:22px;color:var(--sumi-muted)}
+.lb-next .why b{color:var(--score-low);font-weight:700}
+.lb-next .cta{grid-row:span 2}
+.lb-sf{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:2px 20px;font-size:13px;line-height:20px;color:var(--sumi-muted)}
+.lb-sf b{color:var(--sumi);font-weight:600}
+/* danh sách */
+.lb-lh{display:flex;flex-direction:column;gap:12px}
+.lb-lt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
+.lb-lt h2{font-size:20px;line-height:28px;font-weight:700}
+.lb-lt h2 .n{margin-left:8px;font-size:15px;font-weight:600;color:var(--sumi-muted)}
+.lb-bar2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;border-bottom:1px solid var(--line)}
+.lb-tabs{display:flex;gap:4px}
+.lb-tab{position:relative;min-height:44px;padding:0 14px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--sumi-muted);cursor:pointer;transition:color .2s ease}
+.lb-tab::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:2px;background:var(--ai);transform:scaleX(0);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.lb-tab:hover{color:var(--sumi)}
+.lb-tab.on{color:var(--ai)}
+.lb-tab.on::after{transform:scaleX(1)}
+.lb-tools{display:flex;align-items:center;gap:8px;padding-bottom:6px}
+.lb-search{display:flex;align-items:center;width:40px;transition:width .3s cubic-bezier(.2,.8,.2,1)}
+.lb-search.open{width:280px}
+.lb-search .jc-field{flex:1;min-width:0;margin:0}
+.lb-sel{position:relative;display:inline-flex;align-items:center}
+.lb-sel select{appearance:none;-webkit-appearance:none;height:40px;padding:0 34px 0 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper-50);color:var(--sumi);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.lb-sel .jc-icon{position:absolute;right:10px;pointer-events:none;color:var(--sumi-muted)}
+.lb-groups{display:flex;flex-direction:column;gap:22px}
+.lb-g h3{margin:0 0 8px 4px;font-size:13px;line-height:20px;font-weight:700;color:var(--sumi-muted)}
+.lb-list{border-radius:var(--radius-xl);background:var(--paper-50);border:1px solid var(--line);overflow:hidden}
+.lb-list>li+li{border-top:1px solid var(--line)}
+@keyframes lbIn0{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes lbIn1{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lb-a0 .lb-g{animation:lbIn0 .3s ease-out backwards}.lb-a1 .lb-g{animation:lbIn1 .3s ease-out backwards}
+.lb-a0 .lb-g:nth-child(2),.lb-a1 .lb-g:nth-child(2){animation-delay:.05s}.lb-a0 .lb-g:nth-child(n+3),.lb-a1 .lb-g:nth-child(n+3){animation-delay:.1s}
+.lb-row{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;align-items:center;gap:0 16px;width:100%;min-height:72px;padding:12px 20px;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background-color .18s ease}
+.lb-row:hover{background:var(--paper-100)}
+.lb-emb{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--ai-soft);color:var(--ai);font-family:var(--font-mincho);font-weight:700;font-size:18px}
+.lb-tt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lb-t{font-size:15px;line-height:22px;font-weight:600;overflow-wrap:anywhere}
+.lb-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;line-height:20px;color:var(--sumi-muted)}
+.lb-sc{display:flex;flex-direction:column;align-items:flex-end;gap:1px;white-space:nowrap}
+.lb-sc .num{font-size:22px;line-height:26px;font-weight:600}
+.lb-sc>span{font-size:12px;line-height:16px;color:var(--sumi-muted)}
+.lb-sc>span.no{color:var(--warning);font-weight:600}
+.lb-seal{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:6px;font-family:var(--font-mincho);font-weight:700;font-size:20px;line-height:1}
+.lb-seal.on{color:var(--shu);border:2px solid currentColor;box-shadow:inset 0 0 0 1.5px var(--paper-50),inset 0 0 0 2.6px currentColor;transform:rotate(-5deg);filter:url(#inkfx);mix-blend-mode:multiply}
+.lb-seal.off{color:var(--sumi-faint);border:1.5px dashed var(--line-strong)}
+[data-theme$="-dem"] .lb-seal.on{mix-blend-mode:normal}
+.lb-more{display:flex;justify-content:center;padding-top:4px}
+.lb-empty{border-radius:var(--radius-xl);background:var(--paper-50);border:1px solid var(--line);padding:24px}
+.lb-empty .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding-bottom:12px}
+/* shadowing */
+.lb-srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 16px;min-height:72px;padding:12px 12px 12px 20px}
+.lb-sact{display:flex;align-items:center;gap:4px}
+.lb-sact .jc-iconbtn .jc-icon{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.lb-sact .jc-iconbtn[aria-expanded="true"] .jc-icon{transform:rotate(180deg)}
+.lb-shl>li{transition:background-color .2s ease}
+.lb-shl>li.open{background:var(--paper-100)}
+.kb-col{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;overflow:hidden;transition:grid-template-rows .28s cubic-bezier(.4,0,.2,1),opacity .16s ease,visibility 0s linear .28s}
+.kb-col.open{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .34s cubic-bezier(.2,.8,.2,1),opacity .26s ease .06s,visibility 0s}
+.kb-colin{min-height:0;overflow:hidden;contain:paint}
+.lb .f-det{padding:0 20px 20px}
+.lb-m .kb-col{margin-top:-8px;transition-property:grid-template-rows,opacity,margin-top,visibility}
+.lb-m .kb-col.open{margin-top:0}
+@media (prefers-reduced-motion:reduce){.lb-bar i,.lb-g{animation:none!important}.kb-col,.kb-col.open,.lb-search,.lb-tab::after,.lb-row,.lb-sact .jc-iconbtn .jc-icon{transition:none!important}}
+/* điện thoại */
+@media (max-width:760px){
+  .lb-in{gap:28px}
+  .lb-head h1{font-size:24px;line-height:32px}
+  .lb-head .jc-seg{flex:1 1 100%}
+  .lb-ph{padding:16px 16px 0}
+  .lb-met{padding:10px 4px 12px}
+  .lb-m{padding:10px 10px 12px;gap:6px}
+  .lb-m .v .num{font-size:30px;line-height:34px}
+  .lb-m .v small{font-size:13px}
+  .lb-m .flag{display:none}
+  .lb-m .info{display:none}
+  .lb-lv{font-size:12px}
+  .lb-next{grid-template-columns:40px minmax(0,1fr);padding:16px;gap:6px 12px}
+  .lb-next .emb{width:40px;height:40px;font-size:18px;grid-row:auto}
+  .lb-next .cta{grid-row:auto;grid-column:1 / -1}
+  .lb-next .cta .jc-btn{width:100%;justify-content:center}
+  .lb-sf{grid-column:1 / -1}
+  .lb-bar2{flex-direction:column-reverse;align-items:stretch}
+  .lb-tools{justify-content:space-between}
+  .lb-search.open{width:100%}
+  .lb-row{grid-template-columns:minmax(0,1fr) auto;padding:12px 16px;gap:0 12px}
+  .lb-row .lb-emb{width:36px;height:36px;font-size:16px}
+  .lb-row .lb-seal{display:none}
+  .lb-sc{white-space:normal;max-width:92px;text-align:right}
+  .lb-sc>span{overflow-wrap:anywhere}
+  .lb-srow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t s" "a a";gap:10px 12px;padding:14px}
+  .lb-srow>.lb-tt{grid-area:t}.lb-srow>.lb-sc{grid-area:s;align-self:start}.lb-srow>.lb-sact{grid-area:a;justify-content:space-between}
+  .lb .f-det{padding:0 12px 16px}
+}
+
 </style>
 </helmet>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -382,11 +523,11 @@ button{font-family:inherit}
   <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.6 2.75" result="m"/>
   <feComposite in="d" in2="m" operator="in"/>
 </filter></defs></svg>
-<div data-theme="hoc-tap" style="min-height: 1360px; background: var(--paper-100); color: var(--sumi); font-family: var(--font-sans);">
+<div data-theme="{{rs.theme}}" style="min-height: 100vh; background: var(--paper-100); color: var(--sumi); font-family: var(--font-sans);">
   <div class="rs-page">
     <aside aria-label="Thanh điều hướng" style="flex: 0 0 240px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 16px 12px 12px; background: var(--paper-50); border-right: 1px solid var(--line);">
       <div style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 6px;">
-        <x-import component-from-global-scope="JCAP.Logo" src="/_blob/7edefd7813c04c88c51c3424c28856ad" size="{{i36}}" with-name="{{no}}"></x-import>
+        <x-import component-from-global-scope="JCAP.Logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTUyLDQwIEgxNDggQTIyLDIyIDAgMCAxIDE3MCw2MiBWMTI4IEEyMiwyMiAwIDAgMSAxNDgsMTUwIEg4NCBMNTgsMTc0IEw2MiwxNTAgSDUyIEEyMiwyMiAwIDAgMSAzMCwxMjggVjYyIEEyMiwyMiAwIDAgMSA1Miw0MCBaIiBzdHJva2U9IiMxRjM1NTciIHN0cm9rZS13aWR0aD0iOSI+PC9wYXRoPgo8cGF0aCBkPSJNNzksODIgTDczLDE1MCBNMTIxLDgyIEwxMjcsMTUwIE02MiwxMDEgSDEzOCIgc3Ryb2tlPSIjMUYzNTU3IiBzdHJva2Utd2lkdGg9IjkiPjwvcGF0aD4KPHBhdGggZD0iTTUwLDc2IFExMDAsNjIgMTUwLDc2IiBzdHJva2U9IiNCNDhBM0MiIHN0cm9rZS13aWR0aD0iMTEiPjwvcGF0aD4KPC9nPjwvc3ZnPg==" size="{{i36}}" with-name="{{no}}"></x-import>
         <span style="flex-grow: 1; font-size: 18px; font-weight: 700; letter-spacing: .08em;">JCAP</span>
         <button type="button" class="ib" aria-label="Đóng thanh bên" title="Đóng thanh bên"><x-import component-from-global-scope="JCAP.Icon" name="left_panel_close" size="{{i22}}"></x-import></button>
       </div>
@@ -417,123 +558,169 @@ button{font-family:inherit}
     <main class="rs-main">
 <div class="rs">
   <div class="rs-mbar"><x-import component-from-global-scope="JCAP.AppHeader" name="Minh Anh" level="N4" credits="{{rs.credits}}" on-menu="{{rs.noop}}"></x-import></div>
-  <div class="rs-in">
-    <header class="rs-head">
-      <div><h1>Kết quả</h1><p>Xem lại các buổi đã luyện và điểm của từng buổi.</p></div>
-      <x-import component-from-global-scope="JCAP.SegmentedControl" aria-label="Loại kết quả" options="{{rs.tabOpts}}" value="{{rs.tab}}" on-change="{{rs.setTab}}"></x-import>
+  <div class="rs-in lb">
+  <div class="lb-in">
+    <header class="lb-head">
+      <h1>Kết quả</h1>
+      <x-import component-from-global-scope="JCAP.SegmentedControl" aria-label="Loại kết quả" size="sm" options="{{v.tabOpts}}" value="{{v.tab}}" on-change="{{v.setTab}}"></x-import>
     </header>
-    <sc-if value="{{rs.loading}}" hint-placeholder-val="{{false}}"><div class="rs-skel" aria-busy="true" aria-label="Đang tải kết quả">
-        <div class="rs-prof"><div class="rs-m4"><div><x-import component-from-global-scope="JCAP.Skeleton" variant="text" lines="2"></x-import></div><div><x-import component-from-global-scope="JCAP.Skeleton" variant="text" lines="2"></x-import></div><div><x-import component-from-global-scope="JCAP.Skeleton" variant="text" lines="2"></x-import></div><div><x-import component-from-global-scope="JCAP.Skeleton" variant="text" lines="2"></x-import></div></div></div>
-        <ol class="rs-led"><li class="rs-skrow"><span class="rs-emb rs-sk0"></span><div><x-import component-from-global-scope="JCAP.Skeleton" variant="text" lines="2" width="60%"></x-import></div><span class="rs-sk1"></span></li><li class="rs-skrow"><span class="rs-emb rs-sk0"></span><div><x-import component-from-global-scope="JCAP.Skeleton" variant="text" lines="2" width="60%"></x-import></div><span class="rs-sk1"></span></li><li class="rs-skrow"><span class="rs-emb rs-sk0"></span><div><x-import component-from-global-scope="JCAP.Skeleton" variant="text" lines="2" width="60%"></x-import></div><span class="rs-sk1"></span></li><li class="rs-skrow"><span class="rs-emb rs-sk0"></span><div><x-import component-from-global-scope="JCAP.Skeleton" variant="text" lines="2" width="60%"></x-import></div><span class="rs-sk1"></span></li></ol>
-      </div></sc-if>
-    <sc-if value="{{rs.error}}" hint-placeholder-val="{{false}}"><div class="rs-err" role="alert"><x-import component-from-global-scope="JCAP.Alert" tone="danger" title="{{rs.errTitle}}">Kiểm tra kết nối mạng rồi bấm Thử lại. Các buổi luyện của bạn vẫn được lưu.</x-import><x-import component-from-global-scope="JCAP.Button" variant="secondary" icon="refresh" on-click="{{rs.retry}}">Thử lại</x-import></div></sc-if>
-    <sc-if value="{{rs.isAi}}" hint-placeholder-val="{{true}}">
-      <sc-if value="{{rs.aiReady}}" hint-placeholder-val="{{true}}">
-        <section class="f-hi" aria-label="Tóm tắt">
-          <span class="rs-emb" aria-hidden="true">{{rs.pf.nextEmb}}</span>
-          <div class="w"><p>Bạn đã hoàn thành <b>{{rs.pf.sessions}} buổi</b> Hội thoại AI. Buổi tiếp theo nên luyện: <b>{{rs.pf.next}}</b>.</p><p class="sm">Gợi ý dựa trên các kỹ năng bên dưới.</p></div>
-          <span><x-import component-from-global-scope="JCAP.Button" variant="primary" icon="play_arrow" on-click="{{rs.goScen}}">Luyện ngay</x-import></span>
-        </section>
-        <section class="f-sec" aria-labelledby="f-sk-h">
-          <div class="f-sh"><h2 id="f-sk-h">Kỹ năng của bạn</h2><span class="note">Cập nhật sau mỗi buổi Hội thoại AI</span></div>
-          <div class="f-skills">
-            <sc-for list="{{rs.skills}}" as="k" hint-placeholder-count="3">
-              <div class="f-sk"><div class="hd"><h3>{{k.name}}</h3><span class="{{k.lvCls}}">{{k.lv}}</span></div>
-                <p class="v"><span class="f-num">{{k.val}}</span><small>{{k.unit}}</small></p><x-import component-from-global-scope="JCAP.ProgressBar" value="{{k.val}}" size="sm"></x-import><p>{{k.desc}}</p></div>
-            </sc-for>
+
+    <sc-if value="{{v.loading}}" hint-placeholder-val="{{false}}"><div class="lb-prof" aria-busy="true" aria-label="Đang tải kết quả"><div class="lb-met"><div class="lb-m"><x-import component-from-global-scope="JCAP.Skeleton" variant="text" lines="3"></x-import></div><div class="lb-m"><x-import component-from-global-scope="JCAP.Skeleton" variant="text" lines="3"></x-import></div><div class="lb-m"><x-import component-from-global-scope="JCAP.Skeleton" variant="text" lines="3"></x-import></div></div></div><div class="lb-list"><x-import component-from-global-scope="JCAP.Skeleton" variant="card"></x-import></div></sc-if>
+    <sc-if value="{{v.error}}" hint-placeholder-val="{{false}}"><div class="rs-err" role="alert"><x-import component-from-global-scope="JCAP.Alert" tone="danger" title="{{v.errTitle}}">Kiểm tra kết nối mạng rồi bấm Thử lại. Các buổi luyện của bạn vẫn được lưu.</x-import><x-import component-from-global-scope="JCAP.Button" variant="secondary" icon="refresh" on-click="{{v.retry}}">Thử lại</x-import></div></sc-if>
+
+    <sc-if value="{{v.aiReady}}" hint-placeholder-val="{{true}}">
+    <section class="lb-prof" aria-labelledby="lb-ph">
+      <div class="lb-ph"><h2 id="lb-ph">Hồ sơ sau {{v.pf.sessions}} buổi Hội thoại AI</h2><p class="tn">Cập nhật {{v.pf.last}}</p></div>
+      <div class="lb-met">
+        <sc-for list="{{v.mets}}" as="m" hint-placeholder-count="3">
+        <div class="{{m.cls}}">
+          <p class="hd"><span class="nm">{{m.name}}</span><button type="button" class="info" aria-label="{{m.infoAria}}" aria-expanded="{{m.open}}" onClick="{{m.tog}}"><x-import component-from-global-scope="JCAP.Icon" name="info" size="{{v.i16}}"></x-import></button><sc-if value="{{m.weak}}" hint-placeholder-val="{{false}}"><span class="flag">Thấp nhất</span></sc-if></p>
+          <p class="v"><span class="num">{{m.val}}</span><small>{{m.unit}}</small></p>
+          <div class="lb-bar" role="img" aria-label="{{m.aria}}"><i style="{{m.barStyle}}"></i></div>
+          <span class="{{m.lvCls}}">{{m.lv}}</span>
+          <div class="{{m.col}}"><div class="kb-colin"><p class="ds">{{m.desc}}</p></div></div>
+        </div>
+        </sc-for>
+      </div>
+      <div class="lb-next">
+        <span class="emb" aria-hidden="true" lang="ja">{{v.pf.nextEmb}}</span>
+        <div class="w">
+          <p class="ey">Nên luyện tiếp</p>
+          <p class="ti">{{v.pf.next}}</p>
+          <p class="why">Kỹ năng thấp nhất lúc này: <b>{{v.weakName}} ({{v.weakTxt}})</b></p>
+        </div>
+        <div class="cta"><x-import component-from-global-scope="JCAP.Button" variant="primary" icon="play_arrow" on-click="{{v.noop}}">Luyện ngay</x-import></div>
+        <p class="lb-sf"><span><b>Làm tốt:</b> {{v.strengths}}</span><span><b>Nên chú ý:</b> {{v.focus}}</span></p>
+      </div>
+    </section>
+
+    <section class="lb-lh" aria-labelledby="lb-lh">
+      <div class="lb-lt"><h2 id="lb-lh">Các buổi đã luyện<span class="n tn">{{v.total}}</span></h2></div>
+      <div class="lb-bar2">
+        <div class="lb-tabs" role="group" aria-label="Lọc theo kết quả">
+          <sc-for list="{{v.fTabs}}" as="t" hint-placeholder-count="3"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+        </div>
+        <div class="lb-tools">
+          <div class="{{v.searchCls}}">
+            <sc-if value="{{v.searchOpen}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="JCAP.TextField" icon="search" placeholder="Tìm theo tên tình huống" aria-label="Tìm buổi Hội thoại AI" value="{{v.q}}" on-change="{{v.setQ}}"></x-import></sc-if>
+            <sc-if value="{{v.searchClosed}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="JCAP.IconButton" icon="search" label="Tìm theo tên tình huống" variant="ghost" on-click="{{v.openSearch}}"></x-import></sc-if>
           </div>
-          <div class="f-sf"><div><span class="l">Bạn làm tốt:</span><sc-for list="{{rs.strengthsTxt}}" as="x" hint-placeholder-count="2"><x-import component-from-global-scope="JCAP.Badge" tone="success">{{x}}</x-import></sc-for></div><div><span class="l">Nên chú ý:</span><sc-for list="{{rs.focusTxt}}" as="x" hint-placeholder-count="2"><x-import component-from-global-scope="JCAP.Badge" tone="warning">{{x}}</x-import></sc-for></div></div>
-        </section>
-        <section class="f-sec" aria-labelledby="f-ls-h">
-          <div class="f-sh"><h2 id="f-ls-h">Các buổi đã luyện<span class="n">{{rs.aiTotal}}</span></h2><x-import component-from-global-scope="JCAP.SegmentedControl" aria-label="Lọc theo kết quả" size="sm" options="{{rs.fOpts}}" value="{{rs.f}}" on-change="{{rs.setF}}"></x-import></div>
-          <sc-if value="{{rs.aiHasRows}}" hint-placeholder-val="{{true}}">
-            <ol class="f-list" aria-label="Các buổi Hội thoại AI, mới nhất trước">
-              <sc-for list="{{rs.aiRows}}" as="r" hint-placeholder-count="8">
-                <li><button type="button" class="f-row" aria-label="{{r.aria}}" onClick="{{r.go}}">
-                  <span class="rs-emb" aria-hidden="true">{{r.emb}}</span>
-                  <span class="tt"><span class="t">{{r.title}}</span><span class="m">{{r.when}}<x-import component-from-global-scope="JCAP.JlptBadge" level="{{r.lv}}" size="sm"></x-import></span></span>
-                  <span class="f-res"><span class="s"><b>{{r.pts}}</b><span>{{r.gname}}</span></span><span class="{{r.sealCls}}" aria-hidden="true">{{r.k}}</span></span>
-                  <span class="f-chev"><x-import component-from-global-scope="JCAP.Icon" name="chevron_right" size="{{rs.i20}}"></x-import></span>
-                </button></li>
-              </sc-for>
-            </ol>
-            <sc-if value="{{rs.aiMulti}}" hint-placeholder-val="{{true}}"><nav class="rs-pager" aria-label="Phân trang kết quả"><x-import component-from-global-scope="JCAP.IconButton" icon="chevron_left" label="Trang trước" variant="ghost" disabled="{{rs.aiFirst}}" on-click="{{rs.aiPrev}}"></x-import><span>Trang {{rs.aiPg}} trên {{rs.aiPages}}</span><x-import component-from-global-scope="JCAP.IconButton" icon="chevron_right" label="Trang sau" variant="ghost" disabled="{{rs.aiLast}}" on-click="{{rs.aiNext}}"></x-import></nav></sc-if>
-          </sc-if>
-          <sc-if value="{{rs.aiNoRows}}" hint-placeholder-val="{{false}}"><div class="rs-empty"><x-import component-from-global-scope="JCAP.EmptyState" icon="filter_alt_off" title="Chưa có kết quả trong danh mục này" compact="{{yes}}">{{rs.fEmpty}}</x-import><div class="acts"><x-import component-from-global-scope="JCAP.Button" variant="secondary" on-click="{{rs.fAll}}">Xem tất cả</x-import><x-import component-from-global-scope="JCAP.Button" variant="primary" icon="forum" on-click="{{rs.goScen}}">Bắt đầu một buổi Hội thoại AI</x-import></div></div></sc-if>
-        </section>
-</sc-if>
-      <sc-if value="{{rs.aiNew}}" hint-placeholder-val="{{false}}"><div class="rs-empty kq-new"><x-import component-from-global-scope="JCAP.EmptyState" icon="forum" title="Bạn chưa có buổi Hội thoại AI nào">Hoàn thành một buổi Hội thoại AI để thấy điểm từng buổi và hồ sơ phản xạ của bạn ở đây.</x-import><div class="acts"><x-import component-from-global-scope="JCAP.Button" variant="primary" icon="forum" on-click="{{rs.goScen}}">Chọn tình huống để luyện</x-import></div></div></sc-if>
+          <label class="lb-sel"><span class="kb-vh">Cấp JLPT</span><select value="{{v.lv}}" onChange="{{v.setLvEv}}"><option value="all">Mọi cấp</option><option value="N5">N5</option><option value="N4">N4</option><option value="N3">N3</option></select><x-import component-from-global-scope="JCAP.Icon" name="expand_more" size="{{v.i20}}"></x-import></label>
+        </div>
+      </div>
+      <sc-if value="{{v.hasRows}}" hint-placeholder-val="{{true}}">
+      <div class="{{v.groupsCls}}">
+        <sc-for list="{{v.groups}}" as="g" hint-placeholder-count="3">
+        <div class="lb-g">
+          <h3>{{g.name}}</h3>
+          <ol class="lb-list">
+            <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+            <li><button type="button" class="lb-row" aria-label="{{r.aria}}" onClick="{{r.go}}">
+              <span class="lb-tt"><span class="lb-t">{{r.title}}</span><span class="lb-meta"><span class="tn">{{r.time}}</span><x-import component-from-global-scope="JCAP.JlptBadge" level="{{r.lv}}" size="sm"></x-import></span></span>
+              <span class="lb-sc"><b class="num tn">{{r.score}}</b><span class="{{r.subCls}}">{{r.sub}}</span></span>
+              <span class="{{r.sealCls}}" aria-hidden="true" lang="ja">{{r.k}}</span>
+            </button></li>
+            </sc-for>
+          </ol>
+        </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{v.canMore}}" hint-placeholder-val="{{true}}"><div class="lb-more"><x-import component-from-global-scope="JCAP.Button" variant="ghost" icon="expand_more" on-click="{{v.more}}">{{v.moreLabel}}</x-import></div></sc-if>
+      </sc-if>
+      <sc-if value="{{v.noRows}}" hint-placeholder-val="{{false}}"><div class="lb-empty"><x-import component-from-global-scope="JCAP.EmptyState" icon="{{v.noIcon}}" title="{{v.noTitle}}" compact="{{v.yes}}">{{v.noText}}</x-import><div class="acts"><x-import component-from-global-scope="JCAP.Button" variant="secondary" on-click="{{v.clear}}">{{v.clearLabel}}</x-import></div></div></sc-if>
+    </section>
     </sc-if>
-    <sc-if value="{{rs.isSh}}" hint-placeholder-val="{{false}}">
-      <sc-if value="{{rs.shReady}}" hint-placeholder-val="{{true}}">
-        <section class="f-sum" aria-label="Tổng quan Shadowing">
-          <div class="it"><x-import component-from-global-scope="JCAP.ScoreRing" value="{{rs.shAvg}}" size="{{rs.i72}}"></x-import><div><b>Điểm trung bình</b><p>Tính trên {{rs.shCount}} buổi đã luyện</p></div></div>
-          <span class="sep" aria-hidden="true"></span>
-          <div class="it"><span class="f-num big">{{rs.shMin}}</span><div><b>phút luyện tổng cộng</b><p>{{rs.shSents}} câu đã được chấm</p></div></div>
-        </section>
-        <section class="f-sec" aria-labelledby="f-sl-h">
-          <div class="f-sh"><h2 id="f-sl-h">Các buổi đã luyện<span class="n">{{rs.shTotal}}</span></h2><div class="rs-flt"><x-import component-from-global-scope="JCAP.TextField" icon="search" placeholder="Tìm theo tên bài hoặc tình huống" aria-label="Tìm buổi luyện" value="{{rs.q}}" on-change="{{rs.setQ}}"></x-import><x-import component-from-global-scope="JCAP.SegmentedControl" aria-label="Lọc theo cấp JLPT" size="sm" options="{{rs.lvOpts}}" value="{{rs.lv}}" on-change="{{rs.setLv}}"></x-import></div></div>
-          <sc-if value="{{rs.shHasRows}}" hint-placeholder-val="{{true}}">
-            <ol class="f-list f-shl" aria-label="Các buổi Shadowing, mới nhất trước">
-              <sc-for list="{{rs.shRows}}" as="s" hint-placeholder-count="5">
-                <li class="{{s.cls}}">
-                  <div class="f-srow">
-                    <div class="tt" style="display: flex; flex-direction: column; gap: 4px; min-width: 0;"><span class="rs-title">{{s.title}}</span><span class="rs-meta" style="font-size: 14px;">{{s.when}}<x-import component-from-global-scope="JCAP.JlptBadge" level="{{s.lv}}" size="sm"></x-import><span>{{s.metaTxt}}</span></span></div>
-                    <div class="f-res"><span class="s"><b>{{s.pts}}</b><span>{{s.rankTxt}}</span></span></div>
-                    <div class="f-acts"><span class="rs-xp"><x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="expand_more" aria-expanded="{{s.open}}" aria-controls="{{s.did}}" on-click="{{s.toggle}}">{{s.xLabel2}}</x-import></span><x-import component-from-global-scope="JCAP.Button" variant="secondary" size="sm" icon="replay" on-click="{{s.again}}">Luyện lại</x-import></div>
-                  </div>
-                  <sc-if value="{{s.open}}" hint-placeholder-val="{{false}}">
-                  <div class="f-det" id="{{s.did}}">
-                    <p class="sumline">{{s.detTxt}}</p>
-                    <ol style="display: flex; flex-direction: column; gap: 10px;" aria-label="Từng câu bạn đã nói">
-                      <sc-for list="{{s.sents}}" as="t" hint-placeholder-count="3">
-                      <li class="f-sent">
-                  <div class="body">
-                    <x-import component-from-global-scope="JCAP.WordDiff" tokens="{{t.tokens}}" show-legend="{{t.legend}}"></x-import>
-                    <p class="said">Bạn đã nói: <span lang="ja">{{t.said}}</span></p>
-                    <p class="vi">{{t.vi}}</p>
-                    <sc-if value="{{t.fb}}" hint-placeholder-val="{{true}}"><p class="fb"><x-import component-from-global-scope="JCAP.Icon" name="tips_and_updates" size="{{rs.i20}}"></x-import><span>{{t.fb}}</span></p></sc-if>
-                  </div>
-                  <div class="side"><span class="{{t.cls}}" aria-label="{{t.aria}}"><b>{{t.score}}</b>{{t.word}}</span><x-import component-from-global-scope="JCAP.AudioPlayer" variant="chip" label="Nghe mẫu"></x-import></div>
-                </li>
-                      </sc-for>
-                    </ol>
-                    <div class="rs-dfoot"><x-import component-from-global-scope="JCAP.Button" variant="primary" icon="replay" on-click="{{rs.again}}">Luyện lại cả bài</x-import></div>
-                  </div>
-                  </sc-if>
-                </li>
-              </sc-for>
-            </ol>
-            <sc-if value="{{rs.shMulti}}" hint-placeholder-val="{{true}}"><nav class="rs-pager" aria-label="Phân trang buổi luyện"><x-import component-from-global-scope="JCAP.IconButton" icon="chevron_left" label="Trang trước" variant="ghost" disabled="{{rs.shFirst}}" on-click="{{rs.shPrev}}"></x-import><span>Trang {{rs.shPg}} trên {{rs.shPages}}</span><x-import component-from-global-scope="JCAP.IconButton" icon="chevron_right" label="Trang sau" variant="ghost" disabled="{{rs.shLast}}" on-click="{{rs.shNext}}"></x-import></nav></sc-if>
-          </sc-if>
-          <sc-if value="{{rs.shNoRows}}" hint-placeholder-val="{{false}}"><div class="rs-empty"><x-import component-from-global-scope="JCAP.EmptyState" icon="search_off" title="Không tìm thấy buổi luyện phù hợp" compact="{{yes}}">{{rs.shNoText}}</x-import><div class="acts"><x-import component-from-global-scope="JCAP.Button" variant="secondary" icon="close" on-click="{{rs.clearQ}}">Xoá bộ lọc</x-import></div></div></sc-if>
-        </section>
-</sc-if>
-      <sc-if value="{{rs.shNew}}" hint-placeholder-val="{{false}}"><div class="rs-empty kq-new"><x-import component-from-global-scope="JCAP.EmptyState" icon="record_voice_over" title="Bạn chưa có buổi Shadowing nào">Chọn một bài trong thư viện, nghe câu mẫu rồi nói theo. Điểm từng câu sẽ được lưu ở đây.</x-import><div class="acts"><x-import component-from-global-scope="JCAP.Button" variant="primary" icon="library_music" on-click="{{rs.goShadow}}">Mở thư viện Shadowing</x-import></div></div></sc-if>
+    <sc-if value="{{v.aiNew}}" hint-placeholder-val="{{false}}"><div class="lb-empty"><x-import component-from-global-scope="JCAP.EmptyState" icon="forum" title="Bạn chưa có buổi Hội thoại AI nào">Hoàn thành một buổi Hội thoại AI để thấy điểm từng buổi và hồ sơ phản xạ của bạn ở đây.</x-import><div class="acts"><x-import component-from-global-scope="JCAP.Button" variant="primary" icon="forum" on-click="{{v.noop}}">Chọn tình huống để luyện</x-import></div></div></sc-if>
+
+    <sc-if value="{{v.shReady}}" hint-placeholder-val="{{false}}">
+    <section class="lb-prof" aria-labelledby="lb-sph">
+      <div class="lb-ph"><h2 id="lb-sph">Tổng quan {{v.shCount}} buổi Shadowing</h2><p>Điểm tính theo từng câu bạn nói theo mẫu</p></div>
+      <div class="lb-met">
+        <sc-for list="{{v.shMets}}" as="m" hint-placeholder-count="3">
+        <div class="lb-m"><p class="hd"><span class="nm">{{m.name}}</span></p><p class="v"><span class="num">{{m.val}}</span><small>{{m.unit}}</small></p><p class="ds">{{m.sub}}</p></div>
+        </sc-for>
+      </div>
+    </section>
+    <section class="lb-lh" aria-labelledby="lb-slh">
+      <div class="lb-lt"><h2 id="lb-slh">Các buổi đã luyện<span class="n tn">{{v.shTotal}}</span></h2></div>
+      <div class="lb-bar2">
+        <div class="lb-tabs" role="group" aria-label="Lọc theo cấp JLPT">
+          <sc-for list="{{v.lvTabs}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+        </div>
+        <div class="lb-tools">
+          <div class="{{v.searchCls}}">
+            <sc-if value="{{v.searchOpen}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="JCAP.TextField" icon="search" placeholder="Tìm theo tên bài hoặc tình huống" aria-label="Tìm buổi Shadowing" value="{{v.q}}" on-change="{{v.setQ}}"></x-import></sc-if>
+            <sc-if value="{{v.searchClosed}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="JCAP.IconButton" icon="search" label="Tìm theo tên bài hoặc tình huống" variant="ghost" on-click="{{v.openSearch}}"></x-import></sc-if>
+          </div>
+        </div>
+      </div>
+      <sc-if value="{{v.shHasRows}}" hint-placeholder-val="{{true}}">
+      <div class="{{v.groupsCls}}">
+        <sc-for list="{{v.shGroups}}" as="g" hint-placeholder-count="2">
+        <div class="lb-g">
+          <h3>{{g.name}}</h3>
+          <ol class="lb-list lb-shl">
+            <sc-for list="{{g.rows}}" as="s" hint-placeholder-count="3">
+            <li class="{{s.cls}}">
+              <div class="lb-srow">
+                <span class="lb-tt"><span class="lb-t">{{s.title}}</span><span class="lb-meta"><span class="tn">{{s.time}}</span><x-import component-from-global-scope="JCAP.JlptBadge" level="{{s.lv}}" size="sm"></x-import><span>{{s.metaTxt}}</span></span></span>
+                <span class="lb-sc"><b class="num tn">{{s.score}}</b><span>{{s.rankTxt}}</span></span>
+                <span class="lb-sact"><x-import component-from-global-scope="JCAP.Button" variant="secondary" size="sm" icon="replay" on-click="{{v.noop}}">Luyện lại</x-import><x-import component-from-global-scope="JCAP.IconButton" icon="expand_more" label="{{s.xLabel}}" variant="ghost" aria-expanded="{{s.open}}" on-click="{{s.toggle}}"></x-import></span>
+              </div>
+              <div class="{{s.col}}"><div class="kb-colin">
+                <div class="f-det">
+                  <p class="sumline">{{s.detTxt}}</p>
+                  <ol style="display: flex; flex-direction: column; gap: 10px;" aria-label="Từng câu bạn đã nói">
+                    <sc-for list="{{s.sents}}" as="t" hint-placeholder-count="3">
+                    <li class="f-sent">
+                      <div class="body">
+                        <x-import component-from-global-scope="JCAP.WordDiff" tokens="{{t.tokens}}" show-legend="{{t.legend}}"></x-import>
+                        <p class="said">Bạn đã nói: <span lang="ja">{{t.said}}</span></p>
+                        <p class="vi">{{t.vi}}</p>
+                        <sc-if value="{{t.fb}}" hint-placeholder-val="{{true}}"><p class="fb"><x-import component-from-global-scope="JCAP.Icon" name="tips_and_updates" size="{{v.i20}}"></x-import><span>{{t.fb}}</span></p></sc-if>
+                      </div>
+                      <div class="side"><span class="{{t.cls}}" aria-label="{{t.aria}}"><b>{{t.score}}</b>{{t.word}}</span><x-import component-from-global-scope="JCAP.IconButton" icon="volume_up" label="Nghe câu mẫu" variant="ghost" size="sm" on-click="{{v.noop}}"></x-import></div>
+                    </li>
+                    </sc-for>
+                  </ol>
+                </div>
+              </div></div>
+            </li>
+            </sc-for>
+          </ol>
+        </div>
+        </sc-for>
+      </div>
+      </sc-if>
+      <sc-if value="{{v.shNoRows}}" hint-placeholder-val="{{false}}"><div class="lb-empty"><x-import component-from-global-scope="JCAP.EmptyState" icon="search_off" title="Không tìm thấy buổi luyện phù hợp" compact="{{v.yes}}">{{v.shNoText}}</x-import><div class="acts"><x-import component-from-global-scope="JCAP.Button" variant="secondary" on-click="{{v.clear}}">Xoá bộ lọc</x-import></div></div></sc-if>
+    </section>
     </sc-if>
+    <sc-if value="{{v.shNew}}" hint-placeholder-val="{{false}}"><div class="lb-empty"><x-import component-from-global-scope="JCAP.EmptyState" icon="record_voice_over" title="Bạn chưa có buổi Shadowing nào">Chọn một bài trong thư viện, nghe câu mẫu rồi nói theo. Điểm từng câu sẽ được lưu ở đây.</x-import><div class="acts"><x-import component-from-global-scope="JCAP.Button" variant="primary" icon="library_music" on-click="{{v.noop}}">Mở thư viện Shadowing</x-import></div></div></sc-if>
   </div>
+  </div>
+
   <div class="rs-mnav"><x-import component-from-global-scope="JCAP.BottomNav" items="{{rs.navItems}}" value="results"></x-import></div>
 </div>
     </main>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1360}}'>
-
+<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","default":"ai","options":["ai","sh"]},"theme":{"editor":"enum","default":"hoc-tap","options":["hoc-tap","hoc-tap-dem"]},"mode":{"editor":"enum","default":"ok","options":["ok","new","loading","error"]},"f":{"editor":"enum","default":"all","options":["all","pass","fail"]},"q":{"editor":"text","default":""},"lv":{"editor":"enum","default":"all","options":["all","N5","N4","N3"]},"open":{"editor":"text","default":"sh1"},"onOpen":{"editor":null},"$preview":{"width":1440,"height":1500}}'>
 var RS_AI = [
-  ['Gọi món tại quán mì Ramen', 'N5', 86, true, '20/11', '21:40'],
+  ['Mua đồ ở cửa hàng tiện lợi', 'N5', 96, true, '20/11', '21:40'],
+  ['Mua vé tàu ở ga', 'N4', 88, true, '20/11', '18:05'],
   ['Hỏi đường đến bảo tàng Ueno', 'N5', 72, true, '19/11', '20:15'],
-  ['Mua đồ ở cửa hàng tiện lợi', 'N5', 91, true, '18/11', '22:02'],
+  ['Mua đồ ở cửa hàng tiện lợi', 'N5', 82, true, '18/11', '22:02'],
   ['Khám bệnh ở phòng khám', 'N4', 54, false, '17/11', '19:30'],
-  ['Nhận phòng khách sạn', 'N4', 63, true, '16/11', '08:45'],
+  ['Nhận phòng khách sạn', 'N4', 83, true, '16/11', '08:45'],
   ['Mua vé tàu đi Kyoto', 'N4', 58, false, '14/11', '21:10'],
   ['Phỏng vấn xin việc làm thêm', 'N3', 47, false, '12/11', '20:00'],
-  ['Gọi món tại quán mì Ramen', 'N5', 68, true, '10/11', '12:20'],
+  ['Gọi món tại quán mì Ramen', 'N5', 68, false, '10/11', '12:20'],
   ['Hỏi đường đến bảo tàng Ueno', 'N5', 55, false, '08/11', '18:05'],
-  ['Mua đồ ở cửa hàng tiện lợi', 'N5', 77, true, '06/11', '21:55'],
-  ['Nhận phòng khách sạn', 'N4', 81, true, '04/11', '09:30'],
-  ['Khám bệnh ở phòng khám', 'N4', 49, false, '02/11', '20:40']
+  ['Nhận phòng khách sạn', 'N4', 77, true, '04/11', '09:30'],
+  ['Khám bệnh ở phòng khám', 'N4', 63, false, '02/11', '20:40']
 ];
+var RS_DET = { 'Mua đồ ở cửa hàng tiện lợi|20/11': 'cao', 'Mua vé tàu ở ga|20/11': 'map', 'Khám bệnh ở phòng khám|17/11': 'fail', 'Nhận phòng khách sạn|16/11': 'keyboard' };
 var RS_PF = { sessions: 12, turns: 96, reflex: 58, particle: 76, keigo: 49, last: '20/11/2026, 21:40',
   strengths: ['Chào hỏi tự nhiên', 'Hỏi lại khi chưa nghe rõ'], focus: ['Kính ngữ khi nhờ vả', 'Trợ từ に và で'], next: 'Nhận phòng khách sạn' };
 var RS_S1 = [
@@ -569,130 +756,98 @@ var RS_SH = [
 ];
 
 
-function rsGrade(s) { return s >= 90 ? ['極', 'Xuất sắc'] : s >= 80 ? ['優', 'Ưu tú'] : s >= 70 ? ['良', 'Khá tốt'] : s >= 60 ? ['可', 'Đạt chuẩn'] : ['研', 'Cần rèn luyện thêm']; }
-function rsRank(s) { return s >= 90 ? ['S', 'Rất xuất sắc', 's'] : s >= 80 ? ['A', 'Rất tốt', 'a'] : s >= 65 ? ['B', 'Đạt chuẩn', 'b'] : ['C', 'Cần luyện thêm', 'c']; }
+function rsGrade(s) { return s >= 95 ? ['極', 'Xuất sắc'] : s >= 90 ? ['優', 'Rất tốt'] : s >= 80 ? ['良', 'Tốt'] : s >= 60 ? ['可', 'Khá'] : ['研', 'Cần luyện thêm']; }
+function rsRank(s) { return s >= 90 ? ['S', 'Rất xuất sắc', 's'] : s >= 80 ? ['A', 'Rất tốt', 'a'] : s >= 65 ? ['B', 'Khá', 'b'] : ['C', 'Cần luyện thêm', 'c']; }
 function rsEmb(t) { t = t.toLowerCase();
   if (/hỏi đường/.test(t)) return '道'; if (/quán|món|nhà hàng/.test(t)) return '食'; if (/ga |tàu|sân bay/.test(t)) return '駅';
   if (/cửa hàng|mua đồ|siêu thị/.test(t)) return '店'; if (/khách sạn|nhận phòng/.test(t)) return '宿'; if (/khám|bệnh/.test(t)) return '医'; return '会'; }
 function rsDur(sec) { if (sec == null) return 'Không lưu thời lượng'; var m = Math.floor(sec / 60), s = sec % 60; return m + ' phút ' + (s < 10 ? '0' : '') + s + ' giây'; }
-function resultsVals(self, st0, setRs, hk) {
-  hk = hk || {}; var nf = function () {};
-  var st = Object.assign({ tab: 'ai', f: 'all', pg: 1, q: '', lv: 'all', open: 'sh1', spg: 1, mode: 'ok', prop: false, propBtn: false }, st0 || {});
-  function set(p) { setRs(Object.assign({}, st, p)); }
-  var mode = st.mode, ok = mode !== 'loading' && mode !== 'error';
-  var ai = RS_AI.filter(function (x) { return mode === 'fewPass' ? x[3] : true; });
-  var nPass = ai.filter(function (x) { return x[3]; }).length;
-  var fl = ai.filter(function (x) { return st.f === 'all' || (st.f === 'pass' ? x[3] : !x[3]); });
-  var aiPages = Math.max(1, Math.ceil(fl.length / 8)), aiPg = Math.min(st.pg, aiPages);
-  var aiRows = fl.slice((aiPg - 1) * 8, aiPg * 8).map(function (x) {
-    var g = rsGrade(x[2]);
-    return { title: x[0], lv: x[1], score: x[2], d: x[4], t: x[5], emb: rsEmb(x[0]), k: g[0], gname: g[1], passText: (x[3] ? 'Đạt chuẩn' : 'Chưa đạt') === g[1] ? '' : (x[3] ? 'Đạt chuẩn' : 'Chưa đạt'),
-      sealCls: 'rs-seal ' + (x[3] ? 'on' : 'off'), go: function () {},
-      aria: x[0] + ', ' + x[2] + ' trên 100 điểm, hạng ' + g[1] + ', ' + (x[3] ? 'đạt chuẩn' : 'chưa đạt') + ', ngày ' + x[4] + ' lúc ' + x[5] + '. Mở chi tiết' };
-  });
-  var sh = mode === 'new' ? [] : RS_SH;
-  var q = (st.q || '').toLowerCase();
-  var sf = sh.filter(function (x) { return (st.lv === 'all' || x[3] === st.lv) && (!q || (x[1] + ' ' + x[2]).toLowerCase().indexOf(q) >= 0); });
-  var shPages = Math.max(1, Math.ceil(sf.length / 5)), shPg = Math.min(st.spg, shPages);
-  var shRows = sf.slice((shPg - 1) * 5, shPg * 5).map(function (x) {
-    var r = rsRank(x[5]), o = st.open === x[0];
-    return { d: x[10], t: x[11], title: x[1], scen: x[2] ? 'Tình huống: ' + x[2] : 'Không gắn tình huống', lv: x[3], role: x[4], score: x[5],
-      legacy: x[6], ranked: !x[6], rank: 'Hạng ' + r[0], rname: r[1], rcls: 'rs-rank ' + r[2],
-      rankLine: x[6] ? 'Bản ghi cũ, không xếp hạng' : 'Hạng ' + r[0] + ', ' + r[1].toLowerCase(),
-      dur: rsDur(x[7]), sent: x[8] + ' câu đã chấm', sentN: x[8] + ' câu', match: x[9] == null ? 'Chưa có độ khớp' : 'Khớp ' + x[9] + '%', matchV: x[9] == null ? 'chưa có' : x[9] + '%',
-      open: o, cls: o ? 'open' : '', did: 'rs-det-' + x[0], xLabel: o ? 'Thu gọn' : 'Chi tiết',
-      toggle: function () { set({ open: o ? null : x[0], prop: false }); }, again: hk.again || nf,
-      sents: x[12].map(function (t, i) { var c = t.score >= 80 ? ['good', 'Tốt'] : t.score >= 65 ? ['mid', 'Khá'] : ['low', 'Cần sửa'];
-        return { n: i + 1, tokens: t.tokens, legend: i === 0, said: t.said, vi: t.vi, fb: t.fb, score: t.score, word: c[1], cls: 'rs-pt ' + c[0], aria: 'Câu ' + (i + 1) + ': ' + t.score + ' điểm, ' + c[1].toLowerCase() }; }) };
-  });
-  var withDur = sh.filter(function (x) { return x[7] != null; });
-  var avg = sh.length ? Math.round(sh.reduce(function (a, x) { return a + x[5]; }, 0) / sh.length) : 0;
-  return {
-    i16: 16, i20: 20, i72: 72, credits: 120, noop: function () {},
-    tab: st.tab, isAi: st.tab === 'ai' && ok, isSh: st.tab === 'sh' && ok,
-    tabOpts: [{ value: 'ai', label: 'Hội thoại AI', icon: 'forum' }, { value: 'sh', label: 'Shadowing', icon: 'record_voice_over' }],
-    setTab: function (v) { set({ tab: v }); },
-    loading: mode === 'loading', error: mode === 'error', errTitle: st.tab === 'ai' ? 'Không tải được kết quả Hội thoại AI' : 'Không tải được các buổi Shadowing',
-    retry: function () { set({ mode: 'ok' }); },
-    aiReady: mode !== 'new', aiNew: mode === 'new', pf: Object.assign({ nextEmb: rsEmb(RS_PF.next) }, RS_PF), last: RS_PF.last,
-    goScen: hk.goScen || nf, goShadow: hk.goShadow || nf, again: hk.again || nf,
-    f: st.f, setF: function (v) { set({ f: v, pg: 1 }); }, fAll: function () { set({ f: 'all', pg: 1 }); },
-    fEmpty: st.f === 'fail' ? 'Mọi buổi của bạn đều đạt từ 60 điểm trở lên. Thử một tình huống ở cấp cao hơn để thử sức.' : st.f === 'pass' ? 'Chưa có buổi nào đạt từ 60 điểm. Luyện lại một tình huống quen thuộc để cải thiện điểm.' : 'Hoàn thành một buổi Hội thoại AI, kết quả sẽ hiện ở đây.',
-    fOpts: [{ value: 'all', label: 'Tất cả', count: ai.length }, { value: 'pass', label: 'Đạt chuẩn', count: nPass }, { value: 'fail', label: 'Cần rèn luyện', count: ai.length - nPass }],
-    aiTotal: fl.length, aiRows: aiRows, aiHasRows: aiRows.length > 0, aiNoRows: aiRows.length === 0,
-    aiPg: aiPg, aiPages: aiPages, aiMulti: aiPages > 1, aiFirst: aiPg <= 1, aiLast: aiPg >= aiPages,
-    aiPrev: function () { set({ pg: Math.max(1, aiPg - 1) }); }, aiNext: function () { set({ pg: Math.min(aiPages, aiPg + 1) }); },
-    shReady: mode !== 'new', shNew: mode === 'new', shAvg: avg, shCount: sh.length, shMin: Math.round(withDur.reduce(function (a, x) { return a + x[7]; }, 0) / 60), shDurN: withDur.length,
-    q: st.q, setQ: function (e) { set({ q: e && e.target ? e.target.value : e, spg: 1 }); }, clearQ: function () { set({ q: '', lv: 'all', spg: 1 }); },
-    lv: st.lv, setLv: function (v) { set({ lv: v, spg: 1 }); },
-    lvOpts: [{ value: 'all', label: 'Tất cả' }, { value: 'N5', label: 'N5' }, { value: 'N4', label: 'N4' }, { value: 'N3', label: 'N3' }],
-    shTotal: sf.length, shRows: shRows, shHasRows: shRows.length > 0, shNoRows: shRows.length === 0,
-    shNoText: st.q ? 'Không có buổi nào có "' + st.q + '" trong tên bài hoặc tình huống. Thử từ khoá ngắn hơn.' : 'Chưa có buổi nào ở cấp ' + st.lv + '. Chọn "Tất cả" để xem mọi buổi.',
-    shPg: shPg, shPages: shPages, shMulti: shPages > 1, shFirst: shPg <= 1, shLast: shPg >= shPages,
-    shPrev: function () { set({ spg: Math.max(1, shPg - 1), open: null }); }, shNext: function () { set({ spg: Math.min(shPages, shPg + 1), open: null }); },
-    prop: !!st.prop, propBtn: !!st.propBtn && !st.prop, showProp: function () { set({ prop: true }); },
-    navItems: [{ id: 'map', label: 'Hành trình', icon: 'travel_explore' }, { id: 'role', label: 'Hội thoại', icon: 'forum' }, { id: 'shadow', label: 'Shadowing', icon: 'record_voice_over' }, { id: 'results', label: 'Kết quả', icon: 'insights' }, { id: 'stamps', label: 'Sổ dấu', icon: 'approval' }]
-  };
-}
-
-
-function rsWeek(d) { var day = +d.split('/')[0]; return day >= 16 ? 'Tuần này, 16 đến 22/11' : day >= 9 ? 'Tuần trước, 9 đến 15/11' : 'Đầu tháng 11'; }
-function rsTone(s) { return s >= 80 ? 'good' : s >= 60 ? 'mid' : 'low'; }
-function results2Vals(self, st0, setRs, hk) {
-  var v = resultsVals(self, st0, setRs, hk);
-  var L = RS_AI[0], g = rsGrade(L[2]), pv = null;
-  for (var i = 1; i < RS_AI.length; i++) if (RS_AI[i][0] === L[0]) { pv = RS_AI[i][2]; break; }
-  var dl = pv == null ? null : L[2] - pv;
-  v.lastR = { title: L[0], lv: L[1], score: L[2], dt: L[4] + '/2026, ' + L[5], emb: rsEmb(L[0]), k: g[0], gname: g[1], pass: L[3] ? 'đạt chuẩn' : 'chưa đạt',
-    sealCls: 'kq-bigseal ' + (L[3] ? 'on' : 'off'), hasDelta: dl != null, delta: dl == null ? '' : (dl >= 0 ? '+' : '−') + Math.abs(dl) + ' so với lần trước',
-    deltaCls: 'kq-delta ' + (dl >= 0 ? 'up' : 'down'), deltaIcon: dl >= 0 ? 'trending_up' : 'trending_down' };
-  var B = RS_AI.slice(0, 12).reverse(), slot = 1100 / B.length;
-  v.bars = B.map(function (x, i) { var h = x[2] * 1.5, cx = i * slot + slot / 2;
-    return { x: (cx - 18).toFixed(1), y: (170 - h).toFixed(1), h: h.toFixed(1), cx: cx.toFixed(1), ty: (170 - h - 8).toFixed(1), s: x[2], d: x[4], cls: 'kq-bar ' + rsTone(x[2]) }; });
-  v.aiRows.forEach(function (r) { r.tone = 'kq-card ' + rsTone(r.score); r.dt = r.d + ', ' + r.t; });
-  var wk = [], ix = {};
-  v.aiRows.forEach(function (r) { var w = rsWeek(r.d); if (!(w in ix)) { ix[w] = wk.length; wk.push({ name: w, items: [] }); } wk[ix[w]].items.push(r); });
-  v.weeks = wk;
-  var cnt = { S: 0, A: 0, B: 0, C: 0 }, n = 0, sents = 0;
-  RS_SH.forEach(function (x) { sents += +x[8].split('/')[0]; if (!x[6]) { cnt[rsRank(x[5])[0]]++; n++; } });
-  var NM = { S: 'Rất xuất sắc', A: 'Rất tốt', B: 'Đạt chuẩn', C: 'Cần luyện thêm' };
-  var acc = 0;
-  v.dist = ['S', 'A', 'B', 'C'].map(function (k) { var w = n ? cnt[k] / n * 1000 : 0, x = acc; acc += w; return { k: k, name: NM[k], n: cnt[k], cls: 'kq-seg ' + k.toLowerCase(), show: cnt[k] > 0, x: (x + (x ? 3 : 0)).toFixed(1), w: Math.max(0, w - (x ? 3 : 0)).toFixed(1) }; });
-  v.distAria = ['S', 'A', 'B', 'C'].map(function (k) { return cnt[k] + ' buổi hạng ' + k; }).join(', ');
-  v.distN = n; v.shSents = sents;
-  v.shRows.forEach(function (s) { var c = s.legacy ? 'legacy' : s.rcls.split(' ')[1]; s.rbox = 'kq-rank ' + c; s.letter = s.legacy ? '—' : s.rank.replace('Hạng ', ''); s.rsub = s.legacy ? 'Bản ghi cũ' : s.rname; s.icls = 's-item' + (s.open ? ' open' : '');
-    s.sents.forEach(function (t) { t.scol = 'scol ' + t.cls.split(' ')[1]; t.lab = 'Câu ' + t.n; }); });
-  return v;
-}
-
-function rsDay(d) { return d === '20/11' ? 'Hôm nay' : d === '19/11' ? 'Hôm qua' : d; }
-function rsLv(v) { return v >= 80 ? ['Tốt', 'good'] : v >= 60 ? ['Khá', 'mid'] : ['Cần luyện thêm', 'low']; }
-function results4Vals(self, st0, setRs, hk) {
-  var st = Object.assign({ tab: 'ai', mode: 'ok', open: null }, st0 || {});
-  var v = results2Vals(self, st, setRs, hk);
-  var P = v.pf;
-  v.skills = [
-    { name: 'Phản xạ', val: P.reflex, unit: '/100', desc: 'Bạn trả lời nhanh và tự nhiên đến đâu.' },
-    { name: 'Trợ từ', val: P.particle, unit: '%', desc: 'Dùng đúng は, が, を, に, で trong câu nói.' },
-    { name: 'Kính ngữ', val: P.keigo, unit: '%', desc: 'Nói lịch sự đúng mức với từng người.' }
-  ].map(function (s) { var l = rsLv(s.val); s.lv = l[0]; s.lvCls = 'f-lv ' + l[1]; return s; });
-  v.strengthsTxt = P.strengths; v.focusTxt = P.focus;
-  v.aiRows.forEach(function (r) { r.when = rsDay(r.d) + ', ' + r.t; r.pts = r.score + ' điểm'; });
-  v.shRows.forEach(function (s) { s.when = rsDay(s.d) + ', ' + s.t; s.pts = s.score + ' điểm'; s.rankTxt = s.legacy ? 'Bản ghi cũ' : s.rank + ', ' + s.rname.toLowerCase();
-    s.xLabel2 = s.open ? 'Thu gọn' : 'Xem lại từng câu'; s.metaTxt = 'Vai ' + s.role + (s.scen.indexOf('Tình huống: ') === 0 ? ', ' + s.scen.replace('Tình huống: ', '') : '');
-    s.detTxt = s.sentN + ' đã chấm' + (s.matchV === 'chưa có' ? '' : ', khớp nội dung ' + s.matchV) + (s.dur.indexOf('Không') === 0 ? '' : ', luyện ' + s.dur); });
-  return v;
-}
+function lbGroup(d) { var day = +d.split('/')[0]; return d === '20/11' ? 'Hôm nay' : d === '19/11' ? 'Hôm qua' : day >= 16 ? 'Tuần này' : 'Trước đó'; }
+function lbTime(d, t) { return (d === '20/11' || d === '19/11') ? t : d + ', ' + t; }
+function lbLv(v) { return v >= 80 ? ['Tốt', 'good'] : v >= 60 ? ['Khá', 'mid'] : ['Cần luyện thêm', 'low']; }
+function lbGroups(rows) { var out = [], ix = {}; rows.forEach(function (r) { var g = r.group; if (!(g in ix)) { ix[g] = out.length; out.push({ name: g, rows: [] }); } out[ix[g]].rows.push(r); }); return out; }
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { rs: {"tab": "ai"} };
+    var P = props || {};
+    this.state = { tab: P.tab || 'ai', mode: P.mode || 'ok', f: P.f || 'all', q: P.q || '', lv: P.lv || 'all', open: P.open === 'none' ? null : (P.open || 'sh1'), limit: 8, info: {}, search: !!P.q, anim: 0 };
   }
   renderVals() {
-    var self = this, st = this.state || {};
+    var self = this, st = this.state, P = this.props;
+    var set = function (p) { self.setState(Object.assign({ anim: st.anim + 1 }, p)); };
+    var mode = st.mode, ok = mode !== 'loading' && mode !== 'error', isAi = st.tab === 'ai', isSh = st.tab === 'sh';
+    /* hồ sơ */
+    var PF = RS_PF;
+    var raw = [
+      { k: 'reflex', name: 'Phản xạ', val: PF.reflex, unit: '/100', desc: 'Bạn trả lời nhanh và tự nhiên đến đâu, tính trên các buổi nói qua micro.' },
+      { k: 'particle', name: 'Trợ từ', val: PF.particle, unit: '/100', desc: 'Mức dùng đúng は, が, を, に, で trong câu bạn nói.' },
+      { k: 'keigo', name: 'Kính ngữ', val: PF.keigo, unit: '/100', desc: 'Mức nói lịch sự đúng với từng người trong tình huống.' }
+    ];
+    var weakest = raw.reduce(function (a, b) { return b.val < a.val ? b : a; });
+    var mets = raw.map(function (m) {
+      var l = lbLv(m.val), w = m === weakest, open = !!st.info[m.k];
+      return { name: m.name, val: m.val, unit: m.unit, desc: m.desc, weak: w, cls: 'lb-m' + (w ? ' weak' : ''), lv: l[0], lvCls: 'lb-lv ' + l[1],
+        barStyle: 'width:' + m.val + '%' + (w ? ';background:var(--score-low)' : ''), aria: m.name + ' ' + m.val + (m.unit === '%' ? ' phần trăm' : ' trên 100') + ', mức ' + l[0].toLowerCase(),
+        open: open, col: 'kb-col' + (open ? ' open' : ''), infoAria: 'Giải thích chỉ số ' + m.name,
+        tog: function () { var o = Object.assign({}, st.info); o[m.k] = !open; self.setState({ info: o }); } };
+    });
+    /* danh sách AI */
+    var q = (st.q || '').toLowerCase().trim();
+    var ai = mode === 'new' ? [] : RS_AI;
+    var fl = ai.filter(function (x) { return (st.f === 'all' || (st.f === 'pass' ? x[3] : !x[3])) && (st.lv === 'all' || x[1] === st.lv) && (!q || x[0].toLowerCase().indexOf(q) >= 0); });
+    var shown = fl.slice(0, st.limit).map(function (x) {
+      var g = rsGrade(x[2]);
+      return { group: lbGroup(x[4]), title: x[0], lv: x[1], score: x[2], time: lbTime(x[4], x[5]), emb: rsEmb(x[0]), k: g[0],
+        sub: x[3] ? g[1] : g[1] + ' · Chưa đạt', subCls: x[3] ? '' : 'no', sealCls: 'lb-seal ' + (x[3] ? 'on' : 'off'),
+        aria: x[0] + ', ' + x[2] + ' điểm, hạng ' + g[1] + ', ' + (x[3] ? 'đạt' : 'chưa đạt') + ', ' + lbTime(x[4], x[5]) + '. Mở chi tiết',
+        go: function () { if (P.onOpen) P.onOpen(RS_DET[x[0] + '|' + x[4]] || (x[3] ? 'cao' : 'fail')); } };
+    });
+    var filtering = !!q || st.lv !== 'all';
+    /* shadowing */
+    var sh = mode === 'new' ? [] : RS_SH;
+    var sf = sh.filter(function (x) { return (st.lv === 'all' || x[3] === st.lv) && (!q || (x[1] + ' ' + x[2]).toLowerCase().indexOf(q) >= 0); });
+    var shRows = sf.map(function (x) {
+      var r = rsRank(x[5]), o = st.open === x[0];
+      var scen = x[2] ? ', ' + x[2] : '';
+      return { group: lbGroup(x[10]), title: x[1], lv: x[3], score: x[5], time: lbTime(x[10], x[11]), metaTxt: 'Vai ' + x[4] + scen,
+        rankTxt: x[6] ? 'Bản ghi cũ' : 'Hạng ' + r[0] + ' · ' + r[1], open: o, cls: o ? 'open' : '', col: 'kb-col' + (o ? ' open' : ''),
+        xLabel: o ? 'Thu gọn từng câu' : 'Xem lại từng câu',
+        detTxt: x[8] + ' câu đã chấm' + (x[9] == null ? '' : ', khớp nội dung ' + x[9] + '%') + (x[7] == null ? '' : ', luyện ' + rsDur(x[7])),
+        toggle: function () { self.setState({ open: o ? null : x[0] }); },
+        sents: x[12].map(function (t, i) { var c = t.score >= 80 ? ['good', 'Tốt'] : t.score >= 65 ? ['mid', 'Khá'] : ['low', 'Cần sửa'];
+          return { tokens: t.tokens, legend: i === 0, said: t.said, vi: t.vi, fb: t.fb, score: t.score, word: c[1], cls: 'rs-pt ' + c[0], aria: 'Câu ' + (i + 1) + ': ' + t.score + ' điểm, ' + c[1].toLowerCase() }; }) };
+    });
+    var withDur = sh.filter(function (x) { return x[7] != null; });
+    var avg = sh.length ? Math.round(sh.reduce(function (a, x) { return a + x[5]; }, 0) / sh.length) : 0;
+    var sents = sh.reduce(function (a, x) { return a + (+x[8].split('/')[0]); }, 0);
+    var mins = Math.round(withDur.reduce(function (a, x) { return a + x[7]; }, 0) / 60);
+    var clear = function () { set({ q: '', lv: 'all', f: 'all', limit: 8, search: false }); };
+    var v = {
+      i16: 16, i20: 20, yes: true, noop: function () {},
+      tab: st.tab, setTab: function (x) { set({ tab: x, q: '', lv: 'all', f: 'all', limit: 8, search: false }); },
+      tabOpts: [{ value: 'ai', label: 'Hội thoại AI', icon: 'forum' }, { value: 'sh', label: 'Shadowing', icon: 'record_voice_over' }],
+      loading: mode === 'loading', error: mode === 'error', errTitle: isAi ? 'Không tải được kết quả Hội thoại AI' : 'Không tải được các buổi Shadowing', retry: function () { set({ mode: 'ok' }); },
+      aiReady: ok && isAi && mode !== 'new', aiNew: ok && isAi && mode === 'new', shReady: ok && isSh && mode !== 'new', shNew: ok && isSh && mode === 'new',
+      pf: Object.assign({ nextEmb: rsEmb(PF.next) }, PF), mets: mets, weakName: weakest.name, weakTxt: weakest.val + (weakest.unit === '%' ? '%' : '/100'),
+      strengths: PF.strengths.join(', '), focus: PF.focus.join(', '),
+      total: fl.length, fTabs: [['all', 'Tất cả'], ['pass', 'Đạt'], ['fail', 'Chưa đạt']].map(function (t) { var on = st.f === t[0]; return { label: t[1], on: on, cls: 'lb-tab' + (on ? ' on' : ''), pick: function () { set({ f: t[0], limit: 8 }); } }; }),
+      lvTabs: [['all', 'Mọi cấp'], ['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3']].map(function (t) { var on = st.lv === t[0]; return { label: t[1], on: on, cls: 'lb-tab' + (on ? ' on' : ''), pick: function () { set({ lv: t[0] }); } }; }),
+      searchOpen: st.search, searchClosed: !st.search, searchCls: 'lb-search' + (st.search ? ' open' : ''), openSearch: function () { self.setState({ search: true }); },
+      q: st.q, setQ: function (e) { self.setState({ q: e && e.target ? e.target.value : e, limit: 8 }); },
+      lv: st.lv, setLvEv: function (e) { set({ lv: e && e.target ? e.target.value : e, limit: 8 }); },
+      groupsCls: 'lb-groups lb-a' + (st.anim % 2), groups: lbGroups(shown), hasRows: shown.length > 0, noRows: fl.length === 0,
+      canMore: fl.length > st.limit, moreLabel: 'Xem thêm ' + Math.min(8, fl.length - st.limit) + ' buổi cũ hơn', more: function () { self.setState({ limit: st.limit + 8 }); },
+      noIcon: filtering ? 'search_off' : 'filter_alt_off', noTitle: filtering ? 'Không tìm thấy buổi phù hợp' : 'Chưa có buổi nào ở mục này',
+      noText: filtering ? 'Thử từ khoá ngắn hơn hoặc chọn "Mọi cấp".' : (st.f === 'fail' ? 'Mọi buổi của bạn đều đạt. Thử một tình huống ở cấp cao hơn.' : 'Một buổi đạt khi bạn hoàn thành mọi nhiệm vụ và được từ 60 điểm.'),
+      clear: clear, clearLabel: filtering ? 'Xoá bộ lọc' : 'Xem tất cả',
+      shCount: sh.length, shMets: [{ name: 'Điểm trung bình', val: avg, unit: '/100', sub: 'Trên ' + sh.length + ' buổi đã luyện' }, { name: 'Thời gian luyện', val: mins, unit: 'phút', sub: 'Tính trên ' + withDur.length + ' buổi có lưu thời lượng' }, { name: 'Câu đã chấm', val: sents, unit: 'câu', sub: 'Mỗi câu có điểm và nhận xét' }],
+      shTotal: sf.length, shGroups: lbGroups(shRows), shHasRows: shRows.length > 0, shNoRows: sh.length > 0 && sf.length === 0,
+      shNoText: q ? 'Không có buổi nào khớp "' + st.q + '". Thử từ khoá ngắn hơn.' : 'Chưa có buổi nào ở cấp ' + st.lv + '.'
+    };
     return {
-      yes: true, no: false, i16: 16, i20: 20, i22: 22, i36: 36, iconSm: 20, iconMd: 22,
-      rs: results4Vals(self, st.rs, function (p) { self.setState({ rs: p }); })
+      yes: true, no: false, i16: 16, i20: 20, i22: 22, i36: 36, v: v,
+      rs: { theme: P.theme || 'hoc-tap', credits: 120, noop: function () {}, i20: 20,
+        navItems: [{ id: 'map', label: 'Hành trình', icon: 'travel_explore' }, { id: 'role', label: 'Hội thoại', icon: 'forum' }, { id: 'shadow', label: 'Shadowing', icon: 'record_voice_over' }, { id: 'results', label: 'Kết quả', icon: 'insights' }, { id: 'stamps', label: 'Sổ dấu', icon: 'approval' }] }
     };
   }
 }

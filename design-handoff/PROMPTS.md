@@ -52,9 +52,9 @@ Dán lần lượt từng câu vào khung chat Claude Code. Gõ `@` để gắn 
 
 > Làm mục 9e trong @design-handoff/HANDOFF.md cho LoginView, RegisterView, EmailVerificationPendingView, ForgotPasswordView và AuthLayout, đối chiếu khối .auth trong @design-handoff/prototype/AppPrototype.dc.html. Giữ nguyên toàn bộ logic auth và AuthContext, chỉ đổi giao diện. Lập kế hoạch trước và chờ tôi duyệt.
 
-## Bước 12 · Trang Kết quả
+## Bước 12 · Trang Kết quả (danh sách, hướng B)
 
-> Làm mục 9f (vòng 3) trong @design-handoff/HANDOFF.md, đối chiếu @design-handoff/prototype/KetQua.dc.html và @design-handoff/BRIEF-ket-qua.md. Sửa trang Kết quả (/roleplay/results, tab lưu ở ?tab=). Giữ nguyên API và cách lấy dữ liệu, chỉ đổi giao diện. Bỏ bộ lọc và hai cột "Giáo trình", "Bài học" của Shadowing, thay bằng lọc theo cấp JLPT. Thêm các màu tối trong mục 9f vào khối hoc-tap-dem. Lập kế hoạch trước và chờ tôi duyệt.
+> Làm mục 9f (vòng 4 hướng B) trong @design-handoff/HANDOFF.md, đối chiếu @design-handoff/prototype/KetQua.dc.html (đổi prop `tab`, `mode` để xem các trạng thái) và phần A của @design-handoff/BRIEF-ket-qua-v2.md. Dựng lại trang /roleplay/results (tab lưu ở ?tab=): khối Hồ sơ một tờ với ba chỉ số cùng thang /100 và hàng "Nên luyện tiếp", danh sách nhóm theo thời gian, tab gạch chân Tất cả/Đạt/Chưa đạt, ô tìm thu gọn và ô chọn cấp; tìm, lọc cấp và lọc Đạt/Chưa đạt gửi lên server (`search`, `jlptLevel`, `passStatus`), "Xem thêm" tải trang kế. Tab Shadowing cùng kiểu. Thang hạng theo `kanjiRank`, triện theo `passStatus`. Giữ nguyên API, chỉ đổi giao diện. Import @design-handoff/tokens/ket-qua-theme.css sau tokens.css và đặt class `kq-theme` + `data-theme` (hoc-tap / hoc-tap-dem) ở gốc trang; chỉ dùng token trong file này, không mã màu rời. Lập kế hoạch trước và chờ tôi duyệt.
 
 ## Bước 13 · Shadowing tại mốc (khung chat cạnh ngăn thông tin)
 
@@ -147,6 +147,26 @@ Làm thành 3 lượt. Xong lượt nào thì chạy thử và commit lượt đ
 **18c · Kiểm tra trong sổ và điện thoại**
 
 > Tiếp mục 9l: dựng kiểm tra trong sổ (TestLeft với TestSetup, AnswerSheet, TestSummary; TestQuestion bốn dạng; TestResult bút đỏ; SubmitModal). Tách logic từ FlashcardTestView ra hook useFlashcardTest, giữ nguyên cách sinh đề, đáp án nhiễu, chấm, so khớp Kanji/kana và submitAttempt. Bỏ hẳn tuỳ chọn hẹn giờ; "Chấm ngay" và "Chế độ nghe" là hai Switch. Số câu **mặc định tối đa 20**, nút nhanh 5/10/15/20/Tất cả. Bốn phạm vi (Tất cả, Đã học, Đến hạn hôm nay, Đã lưu) có cả khi nguồn là Thẻ đã lưu. Chấm ngay hiện đáp án đúng cùng giải thích của thẻ; phím R nghe lại câu hỏi (gợi ý phím cập nhật theo); trang xem lại bút đỏ 3 câu mỗi trang, mỗi câu có ví dụ của thẻ. Ghép thẻ chọn từ ngân hàng 語群, không kéo thả. Kết quả có nút làm lại câu sai, **học lại bằng thẻ lật mở cả bộ thẻ nguồn (hoặc cả kho Đã lưu), không chỉ thẻ sai**, lưu câu sai, làm đề mới, trạng thái lưu kết quả có Thử lại. Đối chiếu @design-handoff/prototype/FlashcardSo-KiemTra.dc.html, FlashcardSo-LamBai.dc.html, FlashcardSo-KetQua.dc.html. Bản ≤760px theo mục "Điện thoại" của 9l. Quét lại toàn bộ Flashcard: không emoji, không màu cứng, không nút chỉ có icon ở khu vực nút chính. Chạy `npm run build` và `npm test`, chụp màn hình 1440 và 390 so với prototype. Lập kế hoạch trước và chờ tôi duyệt.
+
+## Bước 19 · Trang chi tiết một buổi Hội thoại AI (hướng B)
+
+Làm thành 3 lượt, xong lượt nào chạy thử và commit lượt đó. Đối chiếu @design-handoff/prototype/KetQuaChiTiet.dc.html (đổi prop `variant` cao/fail/keyboard/map/admin, `mode` page/flow, `step`) và bản tương tác @design-handoff/prototype/KetQuaApp.dc.html.
+
+**19a · Khung trang, thanh trên, tầng 1 và tầng 2**
+
+> Đọc mục 9m (vòng 4 hướng B) trong @design-handoff/HANDOFF.md và phần B của @design-handoff/BRIEF-ket-qua-v2.md (B.3 là luật đã chốt). Dựng lại trang /roleplay/results/:id. Import @design-handoff/tokens/ket-qua-theme.css sau tokens.css và đặt class `kq-theme` + `data-theme` (hoc-tap / hoc-tap-dem) ở gốc trang; chỉ dùng token trong file này, không mã màu rời. Gồm: thanh trên (nút quay lại theo nơi đến, một nhóm nút bo tròn Xem gọn từng bước / Sao chép tóm tắt / In hoặc lưu PDF / Năng lực cá nhân), bố cục cột chính + cột bên dính ≥ 1100px và thanh nút dính đáy < 1100px, khối kết quả (dòng kết luận theo luật B.1, nhiệm vụ còn thiếu, so với lần trước, mã buổi, triện theo hankoStampType, hạng theo kanjiRank, chúc mừng khi justCompleted), tầng 2 "điều nên sửa" (tối đa 3 thẻ xếp Cần sửa trước Cần chú ý, so sánh Bạn đã nói / Nên nói, mở đánh giá đầy đủ) và khối "Từ và mẫu câu nên ôn" với Lưu thẻ / Lưu tất cả. Trạng thái đang tải, lỗi, không có lời thoại. Không đổi API, RoleplayResultDetail, công thức điểm. Lập kế hoạch trước và chờ tôi duyệt.
+
+**19b · Bước tiếp theo, tầng 3, phần thưởng và hộp quẻ**
+
+> Tiếp mục 9m: dựng "Bước tiếp theo" (một gợi ý chính + "Xem thêm lựa chọn khác"), tầng 3 đóng sẵn (Điểm của bạn đến từ đâu với bảng cách tính từ scoreBreakdown.adjustments, Nhận xét chi tiết, Toàn bộ hội thoại có lọc và công cụ từng lượt), "Phần thưởng của buổi này" (thẻ Tiến độ kịch bản chứa hộp quẻ, thẻ Quan hệ với nhân vật) và hàng liên kết cuối trang. Hộp quẻ Omikuji: SVG gỗ dùng token Credit, kích thước vùng cố định 280×196 + dòng chữ 36px, đủ 6 trạng thái trong 9m (lắc mời bấm, xóc, que trồi ra từ lỗ bằng clipPath, lá quẻ bay ra, tự gọi POST /api/roleplay/results/{id}/omikuji với `saved`, Toast cộng Credit, lỗi có Thử lại). Lấy SVG từ prototype, đổi id cho khỏi trùng. Lập kế hoạch trước và chờ tôi duyệt.
+
+**19c · Luồng từng bước, chuyển động và điện thoại**
+
+> Tiếp mục 9m: dựng chế độ luồng 4 bước (mặc định khi vào từ cuối buổi với justCompleted, mặc định trang đầy đủ khi mở từ lịch sử/bản đồ/admin), thanh dưới dính đáy (nút icon lùi bước bên trái, "Tiếp theo: …" + nút "Tiếp" rộng theo chữ bên phải), chuyển qua lại với trang đầy đủ. Làm đủ phần "Chuyển động" của 9m: đổi bước có rời đi rồi vào theo hướng, mở/thu chạy chiều cao mượt bằng grid-template-rows, mũi tên xoay, danh sách ↔ chi tiết trượt, tất cả tắt khi prefers-reduced-motion. Bản ≤ 760px theo 9m, không cuộn ngang ở 390px. Dữ liệu mẫu trong prototype không đưa vào code. Chạy `npm run build` và `npm test`, chụp màn hình 1440 và 390, sáng và tối, so với canvas UI_results. Lập kế hoạch trước và chờ tôi duyệt.
+
+## Bước 19d · Rà màu khu Kết quả (dùng khi đã làm 12 và 19)
+
+> Đọc @design-handoff/tokens/ket-qua-theme.md và import @design-handoff/tokens/ket-qua-theme.css sau tokens.css. Đặt `class="kq-theme"` và `data-theme` ở gốc trang /roleplay/results và /roleplay/results/:id. Rà mọi component của hai trang: thay mã màu cứng, màu Tailwind rời và token đoán sai bằng token theo bảng (mục 2 là token theo vai trò `--kq-*`, mục 3 là màu hộp quẻ). Chế độ tối phải dùng giá trị `hoc-tap-dem` trong file này (tông xanh đêm), không phải bản trong tokens.css. Không đổi bố cục, API, logic. Chụp 1440 và 390, sáng và tối, so với canvas UI_results và liệt kê chỗ còn lệch. Lập kế hoạch trước và chờ tôi duyệt.
 
 ## Mẹo khi làm
 

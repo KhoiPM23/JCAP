@@ -57,34 +57,34 @@ Phạm vi gồm hai phần:
 - Dòng nhỏ: "JCAP · Phòng Luyện", "Kết quả #{id} · Giờ Việt Nam".
 
 **Hero (khối nền tối)**
-- JLPT {cấp}, nhãn "ĐẠT CHUẨN"/"CHƯA ĐẠT", dòng nhỏ "Tổng kết phiên hội thoại", tên tình huống (tiêu đề lớn).
+- JLPT {cấp}, nhãn "Đạt"/"Chưa đạt", nhãn hạng "{chữ Hán} · {tên hạng}" (ví dụ "良 · Tốt"), dòng nhỏ "Tổng kết phiên hội thoại", tên tình huống (tiêu đề lớn).
 - Huy hiệu năng lực `competencyBadges` (ví dụ "Phản xạ Tức thì"), đã lọc bớt huy hiệu không đúng (dùng gợi ý thì không có "Phản xạ Độc lập").
 - "Hoàn thành lúc {thời điểm}".
-- Con dấu triện lớn (có hiệu ứng đóng dấu) và vòng điểm `overallScore` chạy số.
+- Con dấu triện lớn "Đạt chuẩn"/"Chưa đạt" (có hiệu ứng đóng dấu) và vòng điểm `overallScore` chạy số, dưới số là tên hạng.
 - Khi vừa xong buổi (`justCompleted`) mà đạt và ≥ 80 điểm hoặc phá kỷ lục cá nhân: pháo hoa 2,8 giây với chữ "Hoàn thành xuất sắc!" hoặc "Kỷ lục cá nhân mới!".
 
-**Nhắc nhở** (chỉ khi chưa đạt hoặc hồ sơ có cảnh báo `coachingAlerts`): dải màu theo mức (tích cực / cảnh báo / nguy hiểm), tiêu đề + nội dung (mặc định "Phiên này chưa đạt (x/100)" + "Hãy xem lại mục cần sửa bên dưới và luyện lại một lượt nữa…"), nút "Xem Năng lực cá nhân".
+**Nhắc nhở** (chỉ khi chưa đạt hoặc hồ sơ có cảnh báo `coachingAlerts`): dải màu theo mức (tích cực / cảnh báo / nguy hiểm). Chưa đạt thì tiêu đề là lý do: "Chưa đạt: còn n nhiệm vụ chưa xong", "Chưa đạt: còn n nhiệm vụ chưa xong và điểm dưới 60", "Chưa đạt: điểm x/100, cần từ 60". Nội dung là lời nhắc của hồ sơ, mặc định "Xem lại các lượt cần lưu ý bên dưới rồi luyện lại tình huống này." Nút "Xem Năng lực cá nhân".
 
 **Bản đồ Khám phá** (khi tình huống gắn địa danh): nhãn "Bản đồ Khám phá", tên con dấu ga nhận được (`awardedEkiStampName`), câu giải thích, nút "Quay lại Bản đồ".
 
-**"4 Trụ cột Điểm Phiên Thực chiến"** + nút "Mở Hồ sơ Năng lực": bốn ô có trọng số.
+**"Điểm theo từng phần"** + câu "Bốn phần cộng lại thành điểm tổng của buổi này." (buổi gõ phím: "Buổi gõ phím không chấm Trôi chảy, ba phần còn lại được tính lại theo tỉ lệ."). Bốn ô có trọng số:
 
-| Trụ cột | Trọng số | Số hiện | Dòng phụ |
+| Phần | Trọng số (buổi gõ phím) | Số hiện | Dòng phụ |
 |---|---|---|---|
-| Nhiệm vụ bối cảnh | 40% | % nhiệm vụ đạt | "x/y đạt" |
-| Ngôn ngữ & Văn phong | 30% | trung bình Ngữ pháp, Từ vựng, Văn phong | "Ngữ pháp a · Từ vựng b · Văn phong c" |
-| Phát âm & Trôi chảy | 20% | `fluencyScore` | "Trôi chảy a · Rõ âm b"; nói bằng bàn phím thì "Chưa chấm âm học" |
-| Tự chủ đàm thoại | 10% | `autonomyScore` | Tự lực hoàn toàn (≥ 95) / Có hỗ trợ nhẹ (≥ 75) / Dựa gợi ý nhiều |
+| Nhiệm vụ bối cảnh | 40% (50%) | % nhiệm vụ đạt | "x/y đạt" |
+| Ngôn ngữ & Văn phong | 30% (37,5%) | Ngữ pháp × 0,4 + Từ vựng × 0,3 + Văn phong × 0,3 | "Ngữ pháp a · Từ vựng b · Văn phong c" |
+| Phát âm & Trôi chảy | 20% (Không tính) | `fluencyScore` | "Trôi chảy a · Rõ âm b"; buổi gõ phím: "Buổi gõ phím, không chấm phần này" |
+| Tự chủ đàm thoại | 10% (12,5%) | `autonomyScore` | Tự lực hoàn toàn (≥ 95) / Có hỗ trợ nhẹ (≥ 75) / Dựa gợi ý nhiều |
 
-**"Chi tiết cách tính điểm tổng"** (mở/đóng): dòng quy tắc "40% Nhiệm vụ + 30% Ngôn ngữ & Văn phong + 20% Độ trôi chảy & Phản xạ + 10% Tự chủ", điểm tổng. Mở ra: danh sách điều chỉnh từ server `scoreBreakdown.adjustments` (hạng mục, mô tả, ±điểm; "Khóa trần"/"Chưa đạt" tô vàng). Không có thì ẩn cả khối. Xem mục B.3.
+**"Cách tính điểm tổng"** (mở/đóng, chỉ hiện khi server gửi `scoreBreakdown.adjustments`): dòng quy tắc theo loại buổi ("40% Nhiệm vụ + 30% Ngôn ngữ & Văn phong + 20% Trôi chảy & Phản xạ + 10% Tự chủ", hoặc bản 50 / 37,5 / 12,5 cho buổi gõ phím), nút "Xem chi tiết"/"Thu gọn". Mở ra: từng dòng điều chỉnh (hạng mục, mô tả, ±điểm); các dòng cộng lại đúng điểm tổng.
 
-**Ba tab nội dung:** "Tổng quan & Nhận xét", "Chi tiết Lời thoại" (kèm số lượt), "Củng cố & Lộ trình" (kèm số điểm cần ôn).
+**Ba tab nội dung:** "Tổng quan & Nhận xét", "Lời thoại · n lượt cần lưu ý" (không có lượt cần lưu ý thì chỉ "Lời thoại"), "Luyện tiếp" (kèm số điểm cần ôn khi có).
 
 **Tab 1. Tổng quan & Nhận xét**
 - Hàng ba ô:
-  1. *Tiến độ kịch bản:* "Lần #n", điểm lần này, lần trước và chênh lệch (▲ +x / ― 0 / ▼ −x), "Kỷ lục cá nhân mới!", câu tóm tắt tiến bộ (`attemptComparison`).
+  1. *Tiến độ kịch bản:* "Lần #n", "So với lần trước (x điểm)" + chênh lệch (+x / Bằng / −x) hoặc "Lần đầu luyện tình huống này", "Kỷ lục cá nhân mới!", câu tóm tắt tiến bộ (`attemptComparison`). Không lặp điểm tổng.
   2. *Quẻ Omikuji:* lá quẻ theo điểm (大吉 ≥ 90, 中吉 ≥ 78, 小吉, 吉, 末吉, 凶) với lời khuyên, có nghi thức mở quẻ và thưởng Credit thật (mỗi buổi một lần). Xem mục B.3.
-  3. *Ấn tượng đối thoại:* tên nhân vật AI (`aiPersona`), nhãn Thiện cảm cao / Thuận lợi / Cần trau chuốt (theo điểm tổng), một câu nhận xét chọn sẵn theo loại nhân vật (quán ăn, nhà ga, phỏng vấn…), thanh "Độ hòa hợp & thông suốt" (lấy từ `impressionScore`).
+  3. *Quan hệ với nhân vật:* tên nhân vật AI (`aiPersona`), danh xưng quan hệ (`npcRelationshipTitle`, ví dụ "Khách quen"), câu "Mỗi buổi đạt với nhân vật này tăng thêm 10 điểm thân thiết.", thanh "Mức thân thiết" `npcAffinityScore`/100.
 - Cột trái:
   - *Nhận xét tổng quan* (tách từ `generalFeedbackText`): đoạn tóm tắt; "Điểm nhấn theo lượt (n)" với nhãn từng lượt, hiện 2 dòng, "Xem thêm (+k)".
   - *Điểm làm tốt* và *Cần cải thiện*: hai danh sách gạch đầu dòng.
@@ -93,8 +93,8 @@ Phạm vi gồm hai phần:
   - Ghi chú nhỏ: nhận xét chỉ hỗ trợ học, không thay kết quả JLPT.
 - Cột phải *Nhiệm vụ kịch bản*: "x/y mục tiêu", "✓ Hoàn thành xuất sắc"/"Chưa hoàn tất hết", thanh tiến độ, từng nhiệm vụ (`allMissions`: thứ tự, nội dung, Đã đạt/Chưa đạt).
 
-**Tab 2. Chi tiết Lời thoại** (mặc định thu gọn, phải bấm "Mở rộng đoạn thoại")
-- Đầu khối: "n lượt thoại", "Mở tất cả đánh giá", "Thu gọn tất cả", "Thu gọn/Mở rộng đoạn thoại".
+**Tab 2. Lời thoại** (hiện sẵn khi mở tab; các lượt cần lưu ý mở sẵn phần đánh giá)
+- Đầu khối: "n lượt thoại", "Mở tất cả đánh giá", "Thu gọn tất cả".
 - Lọc: Tất cả / ✓ Đạt chuẩn / ⚠ Cần lưu ý (mỗi nút có số đếm), câu giải thích bộ lọc.
 - Mỗi lượt (thẻ "Bạn" hoặc "AI"):
   - "Lượt #n · Bạn nói" / "AI phản hồi"; với câu của bạn: nhãn Rất tốt / Cần chú ý / Cần sửa, điểm tự chủ của lượt khi có dùng gợi ý ("72đ Cấp 2"), "% rõ" khi nói qua micro.
@@ -102,8 +102,7 @@ Phạm vi gồm hai phần:
   - Câu tiếng Nhật (furigana bật mặc định), nghĩa tiếng Việt khi bấm Dịch.
   - Phần đánh giá (khi mở): tóm tắt; cách nhập (Nói qua micro / Nhập bàn phím), Độ rõ âm %, Phản xạ (giây), Nhịp điệu Chậm/Vừa phải/Nhanh; "Phân tích ngôn ngữ chi tiết" (mỗi mục: đúng/cảnh báo/lỗi, khía cạnh, nhận xét); "Mẹo văn hóa bản xứ"; "Lưu ý văn phong & thể văn" + "Gợi ý thay thế"; "Diễn đạt bản xứ" + "Nghe câu mẫu" + "Sao chép"; hai trình phát sóng âm "Bản thu của bạn" và "Mẫu bản xứ Tokyo".
 
-**Tab 3. Củng cố & Lộ trình**
-- *Kho học liệu chủ đề:* "Củng cố kiến thức theo chủ đề: {chủ đề}", nút "Mở kho học liệu chủ đề" → `/learning/topics?topic=…`.
+**Tab 3. Luyện tiếp** (thứ tự: ôn thẻ → Shadowing → tình huống kế → kho học liệu)
 - *Lộ trình củng cố thích ứng*, hai phần:
   - **Điểm cần ôn tập (n)** + lời khuyên ôn thẻ (`flashcardAdviceVi`), nút "Lưu tất cả (n)" vào Flashcard, liên kết "Kho thẻ". Hai tab Từ vựng (n) / Ngữ pháp (n):
     - Từ vựng (`weakVocabularies`): chữ + furigana, nghĩa, nhãn "Cần ôn · 40đ" / "Chưa dùng · 0đ", nút nghe, "Lưu thẻ"/"Đã lưu". Hiện 4, "Xem tất cả (+k)".
@@ -111,9 +110,10 @@ Phạm vi gồm hai phần:
     - Không có điểm yếu: "Xuất sắc! Không phát hiện điểm yếu từ vựng hoặc ngữ pháp".
     - Lưu xong hiện toast có nút "Xem trực tiếp trong Flashcard".
   - **Luyện phát âm bổ trợ · Shadowing (n)** (`recommendedShadowingDialogues`): mỗi bài có JLPT, số câu, "% tương thích", tên, lý do gợi ý, nút "Luyện Shadowing ngay" và nút xem chi tiết bài. Không có thì "Khám phá thư viện Shadowing".
-- *Lộ trình Kịch bản Thích ứng Tiếp theo*: nhãn "Gợi ý nâng tầm phản xạ" (đạt) hoặc "Luyện tập khắc phục điểm yếu" (chưa đạt), câu tóm tắt điểm yếu, nút **"Thử thách phản xạ 10s"** (mở lại tình huống này ở chế độ không gợi ý, trả lời trong 10 giây), "Bản đồ năng lực". Ba thẻ tình huống gợi ý: nhãn ("Củng cố · N5", "Đề xuất · N4", "Nâng cao · N3"…), "% phù hợp", ảnh, cấp + chủ đề, tên, mô tả 2 dòng, "Trọng tâm rèn luyện", nút "Vào kịch bản này"; một thẻ được làm nổi là lựa chọn hàng đầu.
+- *Lộ trình Kịch bản Thích ứng Tiếp theo*: nhãn "Gợi ý nâng tầm phản xạ" (đạt) hoặc "Luyện tập khắc phục điểm yếu" (chưa đạt), câu tóm tắt điểm yếu, nút **"Thử thách phản xạ 10s"** (mở lại tình huống này ở chế độ không gợi ý, trả lời trong 10 giây). Ba thẻ tình huống gợi ý: nhãn ("Củng cố · N5", "Đề xuất · N4", "Nâng cao · N3"…), "% phù hợp", ảnh, cấp + chủ đề, tên, mô tả 2 dòng, "Trọng tâm rèn luyện", nút "Vào kịch bản này"; một thẻ được làm nổi là lựa chọn hàng đầu.
+- *Kho học liệu chủ đề:* "Củng cố kiến thức theo chủ đề: {chủ đề}", nút "Mở kho học liệu chủ đề" → `/learning/topics?topic=…`.
 
-**Thanh cuối trang:** "Luyện lại kịch bản này" (chính), "Kho Flashcards", "Bản đồ năng lực", "Thư viện kịch bản", "Quay lại Bản đồ" (khi có), "Xem toàn bộ lịch sử".
+**Thanh cuối trang:** "Luyện lại kịch bản này" (chính), "Kho Flashcards", "Thư viện kịch bản", "Quay lại Bản đồ" (khi có), "Xem toàn bộ lịch sử".
 
 **Trạng thái:** đang tải ("Đang tải chi tiết kết quả hội thoại…" + 3 khối xám), lỗi ("Không thể mở kết quả" + lý do + nút quay lại). Chưa có trạng thái riêng cho buổi không có lời thoại hoặc không có nhận xét.
 
@@ -121,9 +121,11 @@ Phạm vi gồm hai phần:
 
 | Nhóm | Trường |
 |---|---|
-| Chung | `scenarioTitle`, `jlptLevel`, `overallScore`, `passStatus`, `completedAt`, `aiPersona`, `kanjiRank` (極 優 良 可 研), `hankoStampType` (Master/Pass/Improve), `hankoStampText`, `competencyBadges[]` |
+| Chung | `scenarioTitle`, `jlptLevel`, `overallScore`, `passStatus`, `completedAt`, `aiPersona`, `kanjiRank` (極 優 良 可 研), `hankoStampType` (Master/Pass/Improve, theo `passStatus`), `hankoStampText` (大変よくできました / 合格 / 精進), `competencyBadges[]` |
+| Nhân vật | `npcRelationshipTitle`, `npcAffinityScore` (0–100) |
+| Quẻ Omikuji | `omikujiRank` (大吉 中吉 小吉 吉 末吉 凶), `omikujiRewardCredits`, `omikujiClaimedAt` (null = chưa nhận), `omikujiClaimAction` (tied/saved) |
 | Điểm thành phần /100 | `grammarScore`, `vocabularyScore`, `impressionScore` (văn phong), `fluencyScore`, `pronunciationScore`, `speechConfidenceScore`, `autonomyScore`; trung bình `averageResponseLatencySeconds`, `averageSpeechPace` |
-| Cách tính | `scoreBreakdown`: điểm nhiệm vụ, số nhiệm vụ, điểm ngữ pháp/từ vựng/văn phong, thưởng kết thúc tự nhiên, bị khoá trần do chưa xong, điểm cuối, `adjustments[]` (hạng mục, mô tả, ±điểm) |
+| Cách tính | `scoreBreakdown`: `isVoiceExempt` (buổi gõ phím), điểm nhiệm vụ, số nhiệm vụ, điểm ngữ pháp/từ vựng/văn phong, thưởng kết thúc tự nhiên, bị khoá trần do chưa xong, điểm cuối, `adjustments[]` (hạng mục, mô tả, ±điểm) |
 | Nhiệm vụ | `allMissions[]` (thứ tự, nội dung, đạt chưa), `completedMissions[]` |
 | Nhận xét | `generalFeedbackText` (tách thành tóm tắt, điểm nhấn theo lượt, làm tốt, cần cải thiện, phát âm/trôi chảy, câu tự nhiên hơn) |
 | Lần thử | `attemptComparison`: lần thứ mấy, điểm lần trước, chênh lệch, kỷ lục, phản xạ và nhịp nói lần này/lần trước, câu tóm tắt |
