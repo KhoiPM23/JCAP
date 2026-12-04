@@ -35,6 +35,11 @@ namespace JCAP.Services.Implementations
             PropertyNameCaseInsensitive = true
         };
 
+        private static readonly JsonSerializerOptions SnapshotJsonOpts = new()
+        {
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+        };
+
         // Khóa theo từng userId để chống race condition (React StrictMode / double-click / multi-tab) khi khởi tạo hoặc huỷ phiên
         private static readonly ConcurrentDictionary<string, SemaphoreSlim> UserSessionLocks = new();
 
@@ -784,7 +789,7 @@ namespace JCAP.Services.Implementations
                             user.PlacementTestStatus = finalResult.PlacementTestStatus;
                             user.InitialEstimatedLevel = finalResult.InitialEstimatedLevel;
                             user.InitialConfidenceTier = finalResult.InitialConfidenceTier;
-                            user.InitialProficiencySnapshotJson = JsonSerializer.Serialize(finalResult);
+                            user.InitialProficiencySnapshotJson = JsonSerializer.Serialize(finalResult, SnapshotJsonOpts);
                             user.PlacementTestCompletedAtUtc = DateTime.UtcNow;
 
                             if (finalResult.InitialEstimatedLevel.StartsWith("N"))
@@ -928,7 +933,7 @@ namespace JCAP.Services.Implementations
                 {
                     user.InitialEstimatedLevel = finalResult.InitialEstimatedLevel;
                     user.InitialConfidenceTier = finalResult.InitialConfidenceTier;
-                    user.InitialProficiencySnapshotJson = JsonSerializer.Serialize(finalResult);
+                    user.InitialProficiencySnapshotJson = JsonSerializer.Serialize(finalResult, SnapshotJsonOpts);
                     user.PlacementTestCompletedAtUtc = DateTime.UtcNow;
                 }
 

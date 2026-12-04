@@ -265,14 +265,22 @@ export const LearnerProfileView: React.FC = () => {
               const latestReassessScore = placementStatus?.latestReassessmentOverallScore ?? null;
               const latestReassessAt = placementStatus?.latestReassessmentCompletedAtUtc ?? null;
 
-              let parsedSnapshot: PlacementTestCompleteResponseDto | null = null;
+              let parsedSnapshot: (PlacementTestCompleteResponseDto & {
+                OverallScore?: number | null;
+                Disclaimer?: string | null;
+              }) | null = null;
               if (snapshotJson) {
                 try {
-                  parsedSnapshot = JSON.parse(snapshotJson) as PlacementTestCompleteResponseDto;
+                  parsedSnapshot = JSON.parse(snapshotJson) as PlacementTestCompleteResponseDto & {
+                    OverallScore?: number | null;
+                    Disclaimer?: string | null;
+                  };
                 } catch {
                   parsedSnapshot = null;
                 }
               }
+              const snapshotOverallScore = parsedSnapshot?.overallScore ?? parsedSnapshot?.OverallScore ?? null;
+              const snapshotDisclaimer = parsedSnapshot?.disclaimer ?? parsedSnapshot?.Disclaimer ?? null;
 
               const statusBadge =
                 ptState === 'Completed'
@@ -321,7 +329,7 @@ export const LearnerProfileView: React.FC = () => {
                         <span className="mt-0.5 block text-sm font-bold text-sumi">
                           {latestReassessLevel
                             ? `${latestReassessTier || '—'}${latestReassessScore != null ? ` • ${latestReassessScore}/100` : ''}`
-                            : `${confTier || '—'}${parsedSnapshot?.overallScore != null ? ` • ${parsedSnapshot.overallScore}/100` : ''}`}
+                            : `${confTier || '—'}${snapshotOverallScore != null ? ` • ${snapshotOverallScore}/100` : ''}`}
                         </span>
                       </div>
                       <div>
@@ -524,8 +532,8 @@ export const LearnerProfileView: React.FC = () => {
                     </div>
                   )}
 
-                  {parsedSnapshot?.disclaimer && (
-                    <p className="m-0 text-[11px] italic text-sumi-faint">{parsedSnapshot.disclaimer}</p>
+                  {snapshotDisclaimer && (
+                    <p className="m-0 text-[11px] italic text-sumi-faint">{snapshotDisclaimer}</p>
                   )}
                 </section>
               );

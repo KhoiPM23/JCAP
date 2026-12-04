@@ -475,6 +475,13 @@ public class PlacementTestServiceTests
         Assert.Equal("N4", user.JLPTLevel);
         Assert.NotNull(user.InitialProficiencySnapshotJson);
         Assert.NotNull(user.PlacementTestCompletedAtUtc);
+
+        using var snapshotDoc = JsonDocument.Parse(user.InitialProficiencySnapshotJson!);
+        var root = snapshotDoc.RootElement;
+        Assert.True(root.TryGetProperty("overallScore", out var overallScoreEl) && overallScoreEl.ValueKind == JsonValueKind.Number);
+        Assert.True(root.TryGetProperty("disclaimer", out var disclaimerEl) && !string.IsNullOrWhiteSpace(disclaimerEl.GetString()));
+        Assert.False(root.TryGetProperty("OverallScore", out _));
+        Assert.False(root.TryGetProperty("Disclaimer", out _));
     }
 
     [Fact]
