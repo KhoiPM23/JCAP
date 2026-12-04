@@ -1806,4 +1806,281 @@ public class PlacementTestServiceTests
     }
 
     #endregion
+
+    #region Phase 3: Reassessment Unlock, Daily Practice Limit, Independent Mode & Sandbox
+
+    private static PlacementTestService CreatePhase3Service(
+        AppDbContext db,
+        bool placementSandboxEnabled = false,
+        IPlacementAdaptiveBridgeService? adaptiveBridge = null,
+        Mock<IAiClient>? aiMock = null,
+        bool allowRetake = false)
+    {
+        var cfg = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["PlacementTest:AllowRetakeForTesting"] = allowRetake ? "true" : "false",
+                ["PlacementTest:EnableSandboxControls"] = placementSandboxEnabled ? "true" : "false"
+            })
+            .Build();
+
+        var settingsService = new SystemSettingsService(db, cfg);
+        return new PlacementTestService(
+            db,
+            CreateEngine(aiMock),
+            NullLogger<PlacementTestService>.Instance,
+            voiceVoxService: null,
+            configuration: cfg,
+            adaptiveBridge: adaptiveBridge,
+            systemSettingsService: settingsService);
+    }
+
+    private static async Task SeedCompletedInitialPlacementAsync(
+        AppDbContext db,
+        string userId,
+        DateTime completedAtUtc,
+        string estimatedLevel = "N5")
+    {
+        var user = CreateUser(userId, "Completed", estimatedLevel, estimatedLevel);
+        user.InitialConfidenceTier = "High";
+        user.InitialProficiencySnapshotJson = "{\"InitialEstimatedLevel\":\"" + estimatedLevel + "\",\"OverallScore\":62}";
+        user.PlacementTestCompletedAtUtc = completedAtUtc;
+        db.Users.Add(user);
+
+        var initialState = new PlacementAssessmentState
+        {
+            AssessmentMode = PlacementTestService.ModeInitial,
+            CurrentEvent = "CONCLUDED",
+            TerminationReason = "CompletedNormally",
+            ValidEvidenceTurnCount = 4,
+            TurnEvidences =
+            [
+                new PlacementTurnEvidence { TurnIndex = 1, EventCode = "EVT-01", InputClassification = "Valid", DemonstratedBand = estimatedLevel, TaskFulfillmentScore = 80, GrammarAccuracyScore = 80, VocabularyRangeScore = 80, PragmaticsScore = 80 },
+                new PlacementTurnEvidence { TurnIndex = 2, EventCode = "EVT-02", InputClassification = "Valid", DemonstratedBand = estimatedLevel, TaskFulfillmentScore = 80, GrammarAccuracyScore = 80, VocabularyRangeScore = 80, PragmaticsScore = 80 },
+                new PlacementTurnEvidence { TurnIndex = 3, EventCode = "EVT-03", InputClassification = "Valid", DemonstratedBand = estimatedLevel, TaskFulfillmentScore = 80, GrammarAccuracyScore = 80, VocabularyRangeScore = 80, PragmaticsScore = 80 },
+                new PlacementTurnEvidence { TurnIndex = 4, EventCode = "EVT-04", InputClassification = "Valid", DemonstratedBand = estimatedLevel, TaskFulfillmentScore = 80, GrammarAccuracyScore = 80, VocabularyRangeScore = 80, PragmaticsScore = 80 }
+            ],
+            EventSummaries =
+            [
+                new PlacementEventEvidenceSummary { EventCode = "EVT-01", OutcomeStatus = "Fulfilled", HighestDemonstratedBand = estimatedLevel },
+                new PlacementEventEvidenceSummary { EventCode = "EVT-02", OutcomeStatus = "Fulfilled", HighestDemonstratedBand = estimatedLevel },
+                new PlacementEventEvidenceSummary { EventCode = "EVT-03", OutcomeStatus = "Fulfilled", HighestDemonstratedBand = estimatedLevel },
+                new PlacementEventEvidenceSummary { EventCode = "EVT-04", OutcomeStatus = "Fulfilled", HighestDemonstratedBand = estimatedLevel }
+            ]
+        };
+
+        db.RoleplaySessions.Add(new RoleplaySession
+        {
+            Id = 100,
+            UserId = userId,
+            SessionType = "PlacementTest",
+            Status = "Completed",
+            CreatedAt = completedAtUtc.AddMinutes(-5),
+            CompletedAt = completedAtUtc,
+            AssessmentStateJson = JsonSerializer.Serialize(initialState)
+        });
+
+        await db.SaveChangesAsync();
+    }
+
+    [Fact]
+    public async Task Phase3_ReassessmentLockedAt2SessionsAndUnder14Days_RejectsStart()
+    {
+        using var db = CreateInMemoryContext();
+        var officialDone = DateTime.UtcNow.AddDays(-5);
+        await SeedCompletedInitialPlacementAsync(db, "learner-1", officialDone);
+
+        // 1 older standard session BEFORE official placement (must NOT count) + 2 standard sessions AFTER
+        db.RoleplaySessions.AddRange(
+            new RoleplaySession { Id = 201, UserId = "learner-1", SessionType = "Standard", Status = "Completed", CompletedAt = officialDone.AddDays(-1) },
+            new RoleplaySession { Id = 202, UserId = "learner-1", SessionType = "Standard", Status = "Completed", CompletedAt = officialDone.AddHours(2) },
+            new RoleplaySession { Id = 203, UserId = "learner-1", SessionType = "Standard", Status = "Completed", CompletedAt = officialDone.AddDays(1) }
+        );
+        await db.SaveChangesAsync();
+
+        var service = CreatePhase3Service(db);
+        var status = await service.GetStatusAsync("learner-1");
+        Assert.True(status.Success);
+        Assert.NotNull(status.Data!.ReassessmentProgress);
+        Assert.Equal(2, status.Data.ReassessmentProgress!.StandardSessionsSinceLastOfficial);
+        Assert.False(status.Data.ReassessmentProgress.IsReassessmentUnlocked);
+        Assert.Equal("Locked", status.Data.ReassessmentProgress.UnlockReason);
+
+        var startRes = await service.StartOrResumeSessionAsync("learner-1", reset: true, requestedMode: PlacementTestService.ModeLevelUpReassessment);
+        Assert.False(startRes.Success);
+        Assert.Contains("chưa đủ điều kiện", startRes.Message, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task Phase3_ReassessmentUnlocksAt3StandardSessions_AndMethodAKeepsInitialSnapshotImmutable()
+    {
+        using var db = CreateInMemoryContext();
+        var officialDone = DateTime.UtcNow.AddDays(-2);
+        await SeedCompletedInitialPlacementAsync(db, "learner-1", officialDone, estimatedLevel: "N5");
+
+        db.RoleplaySessions.AddRange(
+            new RoleplaySession { Id = 211, UserId = "learner-1", SessionType = "Standard", Status = "Completed", CompletedAt = officialDone.AddHours(1) },
+            new RoleplaySession { Id = 212, UserId = "learner-1", SessionType = "Standard", Status = "Completed", CompletedAt = officialDone.AddHours(2) },
+            new RoleplaySession { Id = 213, UserId = "learner-1", SessionType = "Standard", Status = "Completed", CompletedAt = officialDone.AddHours(3) }
+        );
+        await db.SaveChangesAsync();
+
+        var bridgeMock = new Mock<IPlacementAdaptiveBridgeService>();
+        var service = CreatePhase3Service(db, adaptiveBridge: bridgeMock.Object);
+
+        var status = await service.GetStatusAsync("learner-1");
+        Assert.True(status.Data!.ReassessmentProgress!.IsReassessmentUnlocked);
+        Assert.True(status.Data.ReassessmentProgress.IsUnlockedBySessions);
+        Assert.Equal("Sessions", status.Data.ReassessmentProgress.UnlockReason);
+
+        var startRes = await service.StartOrResumeSessionAsync("learner-1", reset: true, requestedMode: PlacementTestService.ModeLevelUpReassessment);
+        Assert.True(startRes.Success);
+        Assert.Equal(PlacementTestService.ModeLevelUpReassessment, startRes.Data!.AssessmentMode);
+
+        // Simulate strong N4 evidence inside the reassessment session and complete it
+        var reassessSession = await db.RoleplaySessions.FindAsync(startRes.Data.SessionId);
+        var state = JsonSerializer.Deserialize<PlacementAssessmentState>(reassessSession!.AssessmentStateJson!)!;
+        state.CurrentEvent = "CONCLUDED";
+        state.TerminationReason = "CompletedNormally";
+        state.TurnEvidences =
+        [
+            new PlacementTurnEvidence { TurnIndex = 1, EventCode = "EVT-01", InputClassification = "Valid", DemonstratedBand = "N4", TaskFulfillmentScore = 90, GrammarAccuracyScore = 90, VocabularyRangeScore = 90, PragmaticsScore = 90 },
+            new PlacementTurnEvidence { TurnIndex = 2, EventCode = "EVT-02", InputClassification = "Valid", DemonstratedBand = "N4", TaskFulfillmentScore = 90, GrammarAccuracyScore = 90, VocabularyRangeScore = 90, PragmaticsScore = 90 },
+            new PlacementTurnEvidence { TurnIndex = 3, EventCode = "EVT-03", InputClassification = "Valid", DemonstratedBand = "N4", TaskFulfillmentScore = 90, GrammarAccuracyScore = 90, VocabularyRangeScore = 90, PragmaticsScore = 90 }
+        ];
+        state.EventSummaries =
+        [
+            new PlacementEventEvidenceSummary { EventCode = "EVT-01", OutcomeStatus = "Fulfilled", HighestDemonstratedBand = "N4" },
+            new PlacementEventEvidenceSummary { EventCode = "EVT-02", OutcomeStatus = "Fulfilled", HighestDemonstratedBand = "N4" },
+            new PlacementEventEvidenceSummary { EventCode = "EVT-03", OutcomeStatus = "Fulfilled", HighestDemonstratedBand = "N4" }
+        ];
+        reassessSession.AssessmentStateJson = JsonSerializer.Serialize(state);
+        await db.SaveChangesAsync();
+
+        var completeRes = await service.CompleteSessionAsync("learner-1", reassessSession.Id);
+        Assert.True(completeRes.Success);
+        Assert.Equal(PlacementTestService.ModeLevelUpReassessment, completeRes.Data!.AssessmentMode);
+        Assert.Equal("N4", completeRes.Data.InitialEstimatedLevel);
+
+        // Method A guarantees: Initial* snapshot stays N5 (immutable), Adaptive bridge NEVER called, JLPTLevel upgrades N5 -> N4, unlock progress resets to 0/3
+        var user = await db.Users.FindAsync("learner-1");
+        Assert.Equal("N5", user!.InitialEstimatedLevel);
+        Assert.Equal("{\"InitialEstimatedLevel\":\"N5\",\"OverallScore\":62}", user.InitialProficiencySnapshotJson);
+        Assert.Equal("N4", user.JLPTLevel);
+        bridgeMock.Verify(
+            x => x.SeedColdStartFromPlacementAsync(
+                It.IsAny<string>(), It.IsAny<int>(), It.IsAny<PlacementTestCompleteResponseDto>(), It.IsAny<PlacementAssessmentState?>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+
+        var statusAfter = await service.GetStatusAsync("learner-1");
+        Assert.False(statusAfter.Data!.ReassessmentProgress!.IsReassessmentUnlocked);
+        Assert.Equal(0, statusAfter.Data.ReassessmentProgress.StandardSessionsSinceLastOfficial);
+        Assert.Equal("N4", statusAfter.Data.LatestReassessmentLevel);
+    }
+
+    [Fact]
+    public async Task Phase3_ReassessmentUnlocksAt14DaysCooldownWithZeroStandardSessions()
+    {
+        using var db = CreateInMemoryContext();
+        await SeedCompletedInitialPlacementAsync(db, "learner-1", DateTime.UtcNow.AddDays(-14).AddMinutes(-5));
+
+        var service = CreatePhase3Service(db);
+        var status = await service.GetStatusAsync("learner-1");
+
+        Assert.True(status.Data!.ReassessmentProgress!.IsReassessmentUnlocked);
+        Assert.True(status.Data.ReassessmentProgress.IsUnlockedByTime);
+        Assert.Equal("Time", status.Data.ReassessmentProgress.UnlockReason);
+
+        var startRes = await service.StartOrResumeSessionAsync("learner-1", reset: true, requestedMode: PlacementTestService.ModeLevelUpReassessment);
+        Assert.True(startRes.Success);
+        Assert.Equal(PlacementTestService.ModeLevelUpReassessment, startRes.Data!.AssessmentMode);
+    }
+
+    [Fact]
+    public async Task Phase3_PracticeRetake_Enforces2PerDayLimitAndLeavesUserAndAdaptiveUntouched()
+    {
+        using var db = CreateInMemoryContext();
+        await SeedCompletedInitialPlacementAsync(db, "learner-1", DateTime.UtcNow.AddDays(-1), estimatedLevel: "N5");
+
+        var bridgeMock = new Mock<IPlacementAdaptiveBridgeService>();
+        var service = CreatePhase3Service(db, adaptiveBridge: bridgeMock.Object);
+
+        // Turn 1 of 2 today
+        var p1 = await service.StartOrResumeSessionAsync("learner-1", reset: true, requestedMode: PlacementTestService.ModePracticeRetake);
+        Assert.True(p1.Success);
+        Assert.Equal(PlacementTestService.ModePracticeRetake, p1.Data!.AssessmentMode);
+        await service.CompleteSessionAsync("learner-1", p1.Data.SessionId);
+
+        // Turn 2 of 2 today
+        var p2 = await service.StartOrResumeSessionAsync("learner-1", reset: true, requestedMode: PlacementTestService.ModePracticeRetake);
+        Assert.True(p2.Success);
+        Assert.Equal(PlacementTestService.ModePracticeRetake, p2.Data!.AssessmentMode);
+        await service.CompleteSessionAsync("learner-1", p2.Data.SessionId);
+
+        var statusAfter2 = await service.GetStatusAsync("learner-1");
+        Assert.Equal(2, statusAfter2.Data!.DailyPracticeUsedToday);
+        Assert.Equal(0, statusAfter2.Data.DailyPracticeRemaining);
+        Assert.False(statusAfter2.Data.CanStartPracticeRetake);
+
+        // Turn 3 of same VN day -> blocked
+        var p3 = await service.StartOrResumeSessionAsync("learner-1", reset: true, requestedMode: PlacementTestService.ModePracticeRetake);
+        Assert.False(p3.Success);
+        Assert.Contains("2/2", p3.Message);
+
+        var user = await db.Users.FindAsync("learner-1");
+        Assert.Equal("N5", user!.InitialEstimatedLevel);
+        Assert.Equal("N5", user.JLPTLevel);
+        bridgeMock.Verify(
+            x => x.SeedColdStartFromPlacementAsync(
+                It.IsAny<string>(), It.IsAny<int>(), It.IsAny<PlacementTestCompleteResponseDto>(), It.IsAny<PlacementAssessmentState?>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task Phase3_SandboxControls_BlockedWhenDisabledAndWorkWhenEnabled()
+    {
+        using var db = CreateInMemoryContext();
+        await SeedCompletedInitialPlacementAsync(db, "learner-1", DateTime.UtcNow, estimatedLevel: "N4");
+
+        // Disabled sandbox -> all 4 methods fail
+        var disabledSvc = CreatePhase3Service(db, placementSandboxEnabled: false);
+        Assert.False((await disabledSvc.SandboxUnlockReassessmentAsync("learner-1")).Success);
+        Assert.False((await disabledSvc.SandboxLockReassessmentAsync("learner-1")).Success);
+        Assert.False((await disabledSvc.SandboxResetDailyPracticeAsync("learner-1")).Success);
+        Assert.False((await disabledSvc.SandboxResetToNotStartedAsync("learner-1")).Success);
+
+        // Enabled sandbox -> verify all 4 controls
+        var enabledSvc = CreatePhase3Service(db, placementSandboxEnabled: true);
+
+        // 1. Unlock (-15d)
+        var unlocked = await enabledSvc.SandboxUnlockReassessmentAsync("learner-1");
+        Assert.True(unlocked.Success);
+        Assert.True(unlocked.Data!.ReassessmentProgress!.IsReassessmentUnlocked);
+
+        // 2. Lock back
+        var locked = await enabledSvc.SandboxLockReassessmentAsync("learner-1");
+        Assert.True(locked.Success);
+        Assert.False(locked.Data!.ReassessmentProgress!.IsReassessmentUnlocked);
+
+        // 3. Consume 2 practice retakes then reset daily practice
+        var p1 = await enabledSvc.StartOrResumeSessionAsync("learner-1", reset: true, requestedMode: PlacementTestService.ModePracticeRetake);
+        await enabledSvc.CompleteSessionAsync("learner-1", p1.Data!.SessionId);
+        var p2 = await enabledSvc.StartOrResumeSessionAsync("learner-1", reset: true, requestedMode: PlacementTestService.ModePracticeRetake);
+        await enabledSvc.CompleteSessionAsync("learner-1", p2.Data!.SessionId);
+        Assert.Equal(0, (await enabledSvc.GetStatusAsync("learner-1")).Data!.DailyPracticeRemaining);
+
+        var resetDaily = await enabledSvc.SandboxResetDailyPracticeAsync("learner-1");
+        Assert.True(resetDaily.Success);
+        Assert.Equal(2, resetDaily.Data!.DailyPracticeRemaining);
+        Assert.True(resetDaily.Data.CanStartPracticeRetake);
+
+        // 4. Reset to NotStarted
+        var resetAll = await enabledSvc.SandboxResetToNotStartedAsync("learner-1");
+        Assert.True(resetAll.Success);
+        Assert.Equal("NotStarted", resetAll.Data!.PlacementTestStatus);
+        Assert.Null(resetAll.Data.InitialEstimatedLevel);
+        Assert.False(resetAll.Data.HasSeenPlacementPrompt);
+    }
+
+    #endregion
 }

@@ -8,14 +8,43 @@ namespace JCAP.DTOs.PlacementTest
         public string PlacementTestStatus { get; set; } = "NotStarted"; // NotStarted | Skipped | InProgress | InsufficientEvidence | Completed
         public bool HasSeenPlacementPrompt { get; set; } = false;
         public int? ActiveSessionId { get; set; }
+        public string? ActiveSessionMode { get; set; }
         public bool AllowRetakeForTesting { get; set; } = false;
         public bool CanStartOrRetake { get; set; } = true;
         public string? InitialEstimatedLevel { get; set; }
         public string? InitialConfidenceTier { get; set; }
         public string? InitialProficiencySnapshotJson { get; set; }
         public DateTime? PlacementTestCompletedAtUtc { get; set; }
+        public PlacementReassessmentProgressDto? ReassessmentProgress { get; set; }
+        public int DailyPracticeUsedToday { get; set; }
+        public int DailyPracticeLimit { get; set; } = 2;
+        public int DailyPracticeRemaining { get; set; } = 2;
+        public bool CanStartPracticeRetake { get; set; }
+        public bool PlacementSandboxEnabled { get; set; }
+        public string? LatestReassessmentLevel { get; set; }
+        public string? LatestReassessmentConfidenceTier { get; set; }
+        public int? LatestReassessmentOverallScore { get; set; }
+        public DateTime? LatestReassessmentCompletedAtUtc { get; set; }
         public HotelContextPackageDto ContextPackage { get; set; } = new();
         public List<PlacementEventEvidenceSummary> EventSummaries { get; set; } = [];
+    }
+
+    /// <summary>
+    /// Tiến độ mở khóa Đánh giá nâng trình (đủ số phiên hội thoại thường hoặc đủ thời gian chờ).
+    /// </summary>
+    public sealed class PlacementReassessmentProgressDto
+    {
+        public int StandardSessionsSinceLastOfficial { get; set; }
+        public int RequiredStandardSessions { get; set; } = 3;
+        public int DaysSinceLastOfficial { get; set; }
+        public int RequiredDays { get; set; } = 14;
+        public int DaysRemaining { get; set; }
+        public bool IsUnlockedBySessions { get; set; }
+        public bool IsUnlockedByTime { get; set; }
+        public bool IsReassessmentUnlocked { get; set; }
+        public string UnlockReason { get; set; } = "Locked"; // Sessions | Time | Locked
+        public int ProgressPercent { get; set; }
+        public DateTime? LastOfficialCompletedAtUtc { get; set; }
     }
 
     /// <summary>
@@ -25,6 +54,7 @@ namespace JCAP.DTOs.PlacementTest
     {
         public int SessionId { get; set; }
         public string Status { get; set; } = "Active";
+        public string AssessmentMode { get; set; } = "Initial";
         public string CurrentEvent { get; set; } = "EVT-01";
         public string CurrentDifficultyBand { get; set; } = "N4";
         public bool IsResumed { get; set; }
@@ -94,6 +124,7 @@ namespace JCAP.DTOs.PlacementTest
     public sealed class PlacementTestCompleteResponseDto
     {
         public int SessionId { get; set; }
+        public string AssessmentMode { get; set; } = "Initial";
         public string PlacementTestStatus { get; set; } = "Completed"; // Completed | InsufficientEvidence
         public string InitialEstimatedLevel { get; set; } = "N5";
         public string InitialConfidenceTier { get; set; } = "Medium";
@@ -116,6 +147,7 @@ namespace JCAP.DTOs.PlacementTest
     {
         public int SessionId { get; set; }
         public string Status { get; set; } = "Completed"; // Completed | InsufficientEvidence | Active | TerminatedEarly
+        public string AssessmentMode { get; set; } = "Initial";
         public string InitialEstimatedLevel { get; set; } = "Chưa xác định";
         public string InitialConfidenceTier { get; set; } = "Low";
         public int OverallScore { get; set; }
@@ -136,6 +168,7 @@ namespace JCAP.DTOs.PlacementTest
     {
         public int SessionId { get; set; }
         public string Status { get; set; } = "Completed";
+        public string AssessmentMode { get; set; } = "Initial";
         public string InitialEstimatedLevel { get; set; } = "Chưa xác định";
         public string InitialConfidenceTier { get; set; } = "Low";
         public int OverallScore { get; set; }

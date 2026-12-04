@@ -20,7 +20,7 @@ import { usePhoneViewport } from '../hooks/usePhoneViewport';
  */
 export const LearnerProfileView: React.FC = () => {
   const navigate = useNavigate();
-  const { logout } = useAuth();
+  const { logout, refreshUser } = useAuth();
   const mobile = usePhoneViewport();
   const [confirmLogout, setConfirmLogout] = useState(false);
   const journey = useExploreJourney();
@@ -32,6 +32,10 @@ export const LearnerProfileView: React.FC = () => {
   const [roleplayCount, setRoleplayCount] = useState<number | null>(null);
   const [shadowingCount, setShadowingCount] = useState<number | null>(null);
   const [placementStatus, setPlacementStatus] = useState<PlacementTestStatusDto | null>(null);
+  const [sandboxOpen, setSandboxOpen] = useState<boolean>(false);
+  const [sandboxBusy, setSandboxBusy] = useState<boolean>(false);
+  const [sandboxNotice, setSandboxNotice] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
+  const [confirmSandboxResetAll, setConfirmSandboxResetAll] = useState<boolean>(false);
 
   const fetchProfile = async () => {
     setIsLoading(true);
@@ -96,6 +100,32 @@ export const LearnerProfileView: React.FC = () => {
     setSavingLevel(false);
     if (res.success && res.data) setProfile(res.data);
     else setLevelError(res.message || 'Chưa đổi được mục tiêu. Hãy thử lại.');
+  };
+
+  const runPlacementSandbox = async (
+    fn: () => Promise<{ success: boolean; data?: PlacementTestStatusDto; message?: string }>,
+    reloadProfile: boolean = false
+  ) => {
+    if (sandboxBusy) return;
+    setSandboxBusy(true);
+    setSandboxNotice(null);
+    try {
+      const res = await fn();
+      if (res.success && res.data) {
+        setPlacementStatus(res.data);
+        setSandboxNotice({ tone: 'success', text: res.message || 'Đã cập nhật trạng thái Sandbox.' });
+        if (reloadProfile) {
+          await fetchProfile();
+          void refreshUser();
+        }
+      } else {
+        setSandboxNotice({ tone: 'error', text: res.message || 'Không thể thực hiện thao tác Sandbox.' });
+      }
+    } catch {
+      setSandboxNotice({ tone: 'error', text: 'Lỗi kết nối khi gọi Sandbox.' });
+    } finally {
+      setSandboxBusy(false);
+    }
   };
 
   if (isLoading) {
@@ -213,12 +243,21 @@ export const LearnerProfileView: React.FC = () => {
             {(() => {
               const ptState = placementStatus?.placementTestStatus ?? profile.placementTestStatus ?? 'NotStarted';
               const activeSessionId = placementStatus?.activeSessionId ?? null;
-              const allowRetake = placementStatus?.allowRetakeForTesting ?? false;
-              const canStartOrRetake = placementStatus?.canStartOrRetake ?? (ptState !== 'Completed' || allowRetake || activeSessionId !== null);
               const estLevel = placementStatus?.initialEstimatedLevel ?? profile.initialEstimatedLevel;
               const confTier = placementStatus?.initialConfidenceTier ?? profile.initialConfidenceTier;
               const completedAt = placementStatus?.placementTestCompletedAtUtc ?? profile.placementTestCompletedAtUtc;
               const snapshotJson = placementStatus?.initialProficiencySnapshotJson ?? profile.initialProficiencySnapshotJson;
+              const progress = placementStatus?.reassessmentProgress ?? null;
+              const isReassessUnlocked = progress?.isReassessmentUnlocked ?? false;
+              const dailyUsed = placementStatus?.dailyPracticeUsedToday ?? 0;
+              const dailyLimit = placementStatus?.dailyPracticeLimit ?? 2;
+              const dailyRemaining = placementStatus?.dailyPracticeRemaining ?? Math.max(0, dailyLimit - dailyUsed);
+              const canPractice = placementStatus?.canStartPracticeRetake ?? (ptState === 'Completed' && dailyRemaining > 0);
+              const sandboxEnabled = placementStatus?.placementSandboxEnabled ?? false;
+              const latestReassessLevel = placementStatus?.latestReassessmentLevel ?? null;
+              const latestReassessTier = placementStatus?.latestReassessmentConfidenceTier ?? null;
+              const latestReassessScore = placementStatus?.latestReassessmentOverallScore ?? null;
+              const latestReassessAt = placementStatus?.latestReassessmentCompletedAtUtc ?? null;
 
               let parsedSnapshot: PlacementTestCompleteResponseDto | null = null;
               if (snapshotJson) {
@@ -251,7 +290,7 @@ export const LearnerProfileView: React.FC = () => {
                         <Badge tone={statusBadge.tone}>{statusBadge.label}</Badge>
                       </div>
                       <p className="m-0 text-sm leading-[22px] text-sumi-muted">
-                        Phỏng vấn tình huống Khách sạn Sakura (0 Credit) giúp ước lượng năng lực giao tiếp ban đầu từ N5 đến N3.
+                        Phỏng vấn tình huống Khách sạn Sakura (0 Credit) giúp ước lượng năng lực giao tiếp từ N5 đến N3.
                       </p>
                     </div>
                   </div>
@@ -259,56 +298,225 @@ export const LearnerProfileView: React.FC = () => {
                   {estLevel && (
                     <div className="grid grid-cols-1 gap-3 rounded-jc-md border border-line bg-paper-100/70 p-3.5 sm:grid-cols-3">
                       <div>
-                        <span className="block text-[11px] font-semibold uppercase tracking-wide text-sumi-muted">Trình độ ước lượng</span>
-                        <span className="mt-0.5 inline-block text-xl font-black text-ai font-mono">{estLevel}</span>
+                        <span className="block text-[11px] font-semibold uppercase tracking-wide text-sumi-muted">Mốc đầu vào bất biến</span>
+                        <div className="mt-0.5 flex flex-wrap items-baseline gap-1.5">
+                          <span className="text-xl font-black text-ai font-mono">{estLevel}</span>
+                          {latestReassessLevel && (
+                            <span className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                              → Nâng trình: {latestReassessLevel}
+                            </span>
+                          )}
+                        </div>
                       </div>
                       <div>
-                        <span className="block text-[11px] font-semibold uppercase tracking-wide text-sumi-muted">Độ tin cậy / Điểm</span>
+                        <span className="block text-[11px] font-semibold uppercase tracking-wide text-sumi-muted">
+                          {latestReassessLevel ? 'Đánh giá nâng trình gần nhất' : 'Độ tin cậy / Điểm'}
+                        </span>
                         <span className="mt-0.5 block text-sm font-bold text-sumi">
-                          {confTier || '—'}
-                          {parsedSnapshot?.overallScore != null ? ` • ${parsedSnapshot.overallScore}/100` : ''}
+                          {latestReassessLevel
+                            ? `${latestReassessTier || '—'}${latestReassessScore != null ? ` • ${latestReassessScore}/100` : ''}`
+                            : `${confTier || '—'}${parsedSnapshot?.overallScore != null ? ` • ${parsedSnapshot.overallScore}/100` : ''}`}
                         </span>
                       </div>
                       <div>
-                        <span className="block text-[11px] font-semibold uppercase tracking-wide text-sumi-muted">Lần cập nhật gần nhất</span>
+                        <span className="block text-[11px] font-semibold uppercase tracking-wide text-sumi-muted">
+                          {latestReassessAt ? 'Nâng trình gần nhất' : 'Ngày đánh giá đầu vào'}
+                        </span>
                         <span className="mt-0.5 block text-xs font-medium text-sumi">
-                          {completedAt ? formatDateTime(completedAt) : '—'}
+                          {latestReassessAt
+                            ? formatDateTime(latestReassessAt)
+                            : completedAt
+                            ? formatDateTime(completedAt)
+                            : '—'}
                         </span>
                       </div>
+                    </div>
+                  )}
+
+                  {ptState === 'Completed' && progress && (
+                    <div
+                      className={`rounded-jc-md border p-3.5 ${
+                        isReassessUnlocked
+                          ? 'border-emerald-200 bg-emerald-50/70'
+                          : 'border-line bg-paper-100/60'
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className={`font-bold ${isReassessUnlocked ? 'text-emerald-800' : 'text-sumi'}`}>
+                          {isReassessUnlocked
+                            ? progress.unlockReason === 'Sessions'
+                              ? 'Đã mở khóa Đánh giá nâng trình (đủ số phiên hội thoại)'
+                              : 'Đã mở khóa Đánh giá nâng trình (đủ thời gian chờ)'
+                            : 'Tiến độ mở khóa Đánh giá nâng trình'}
+                        </span>
+                        <span className="font-mono font-bold text-sumi-muted">
+                          {progress.standardSessionsSinceLastOfficial}/{progress.requiredStandardSessions} phiên hội thoại
+                        </span>
+                      </div>
+                      <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                        <div
+                          className={`h-full rounded-full transition-all duration-300 ${
+                            isReassessUnlocked ? 'bg-emerald-600' : 'bg-ai'
+                          }`}
+                          style={{ width: `${Math.min(100, Math.max(0, progress.progressPercent))}%` }}
+                        />
+                      </div>
+                      <p className="m-0 mt-1.5 text-[11px] text-sumi-muted">
+                        {isReassessUnlocked
+                          ? 'Bài Đánh giá nâng trình lưu cột mốc tiến bộ chính thức mà không ghi đè mốc đầu vào hay hồ sơ thích ứng.'
+                          : `Hoàn thành thêm ${Math.max(0, progress.requiredStandardSessions - progress.standardSessionsSinceLastOfficial)} phiên hội thoại thường hoặc tự mở khóa sau ${progress.daysRemaining} ngày nữa.`}
+                      </p>
                     </div>
                   )}
 
                   {activeSessionId && (
                     <div className="rounded-jc-md border border-blue-200 bg-blue-50/70 px-3.5 py-2.5 text-xs text-blue-900">
-                      Bạn đang có một phiên đánh giá chưa hoàn thành (#{activeSessionId}). Bạn có thể <strong>tiếp tục ngay tại điểm đang dừng</strong> hoặc <strong>huỷ bài đang dở để làm lại từ đầu</strong> (bài dở sẽ không lưu vào lịch sử).
+                      Bạn đang có một phiên đánh giá chưa hoàn thành (#{activeSessionId}). Bạn có thể <strong>tiếp tục ngay tại điểm đang dừng</strong> hoặc chọn chế độ làm lại bài mới.
                     </div>
                   )}
 
                   <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
-                    {activeSessionId ? (
+                    {activeSessionId && (
+                      <Button variant="primary" size="sm" icon="play_arrow" onClick={() => navigate('/placement-test')}>
+                        Tiếp tục bài đang dở
+                      </Button>
+                    )}
+
+                    {ptState !== 'Completed' ? (
+                      <Button
+                        variant={activeSessionId ? 'secondary' : 'primary'}
+                        size="sm"
+                        icon={activeSessionId ? 'restart_alt' : 'play_arrow'}
+                        onClick={() => navigate(activeSessionId ? '/placement-test?reset=1' : '/placement-test')}
+                      >
+                        {activeSessionId ? 'Làm lại bài mới (Huỷ bài cũ)' : 'Bắt đầu đánh giá đầu vào (0 Credit)'}
+                      </Button>
+                    ) : (
                       <>
-                        <Button variant="primary" size="sm" icon="play_arrow" onClick={() => navigate('/placement-test')}>
-                          Tiếp tục bài đang dở
+                        <Button
+                          variant={isReassessUnlocked ? 'primary' : 'secondary'}
+                          size="sm"
+                          icon="workspace_premium"
+                          disabled={!isReassessUnlocked}
+                          title={
+                            isReassessUnlocked
+                              ? 'Thực hiện bài Đánh giá nâng trình chính thức'
+                              : `Cần hoàn thành ${progress?.requiredStandardSessions ?? 3} phiên hội thoại thường hoặc đợi ${progress?.daysRemaining ?? 14} ngày`
+                          }
+                          onClick={() => navigate('/placement-test?reset=1&mode=LevelUpReassessment')}
+                        >
+                          Đánh giá nâng trình
                         </Button>
-                        <Button variant="secondary" size="sm" icon="restart_alt" onClick={() => navigate('/placement-test?reset=1')}>
-                          Làm lại bài mới (Huỷ bài cũ)
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          icon="restart_alt"
+                          disabled={!canPractice}
+                          title={
+                            canPractice
+                              ? `Luyện tập lại không tính nâng trình (còn ${dailyRemaining}/${dailyLimit} lượt hôm nay)`
+                              : `Đã hết ${dailyLimit}/${dailyLimit} lượt luyện tập hôm nay`
+                          }
+                          onClick={() => navigate('/placement-test?reset=1&mode=PracticeRetake')}
+                        >
+                          {`Luyện lại (còn ${dailyRemaining}/${dailyLimit} hôm nay)`}
                         </Button>
                       </>
-                    ) : canStartOrRetake ? (
-                      <Button
-                        variant={ptState === 'Completed' ? 'secondary' : 'primary'}
-                        size="sm"
-                        icon={ptState === 'Completed' ? 'restart_alt' : 'play_arrow'}
-                        onClick={() => navigate(ptState === 'Completed' ? '/placement-test?reset=1' : '/placement-test')}
-                      >
-                        {ptState === 'Completed' ? 'Làm lại bài đánh giá' : 'Bắt đầu đánh giá đầu vào (0 Credit)'}
-                      </Button>
-                    ) : null}
+                    )}
 
                     <Button variant="ghost" size="sm" icon="history" onClick={() => navigate('/placement-test/history')}>
                       Xem lịch sử xếp lớp
                     </Button>
                   </div>
+
+                  {sandboxEnabled && (
+                    <div className="mt-1 rounded-jc-md border border-dashed border-amber-300 bg-amber-50/60 p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setSandboxOpen((prev) => !prev)}
+                          className="flex items-center gap-2 text-xs font-bold text-amber-900 cursor-pointer"
+                        >
+                          <Icon name="science" size={16} />
+                          <span>SANDBOX / QA — Placement Test Controls</span>
+                          <Icon name={sandboxOpen ? 'expand_less' : 'expand_more'} size={16} />
+                        </button>
+                        <Badge tone="warning">Sandbox</Badge>
+                      </div>
+
+                      {sandboxOpen && (
+                        <div className="mt-3 flex flex-col gap-2.5 border-t border-amber-200/80 pt-3">
+                          <div className="flex flex-wrap gap-2">
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              disabled={sandboxBusy}
+                              onClick={() => void runPlacementSandbox(() => placementTestService.sandboxUnlockReassessment())}
+                            >
+                              Mở khóa nâng trình (-15 ngày)
+                            </Button>
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              disabled={sandboxBusy}
+                              onClick={() => void runPlacementSandbox(() => placementTestService.sandboxLockReassessment())}
+                            >
+                              Đặt lại đang khóa (0/3)
+                            </Button>
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              disabled={sandboxBusy}
+                              onClick={() => void runPlacementSandbox(() => placementTestService.sandboxResetDailyPractice())}
+                            >
+                              Reset lượt luyện hôm nay (0/2)
+                            </Button>
+                            {!confirmSandboxResetAll ? (
+                              <Button
+                                variant="danger"
+                                size="sm"
+                                disabled={sandboxBusy}
+                                onClick={() => setConfirmSandboxResetAll(true)}
+                              >
+                                Reset về Chưa làm (NotStarted)
+                              </Button>
+                            ) : (
+                              <div className="flex items-center gap-1.5">
+                                <Button
+                                  variant="danger"
+                                  size="sm"
+                                  disabled={sandboxBusy}
+                                  onClick={() => {
+                                    setConfirmSandboxResetAll(false);
+                                    void runPlacementSandbox(() => placementTestService.sandboxResetToNotStarted(), true);
+                                  }}
+                                >
+                                  Xác nhận Reset toàn bộ
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  disabled={sandboxBusy}
+                                  onClick={() => setConfirmSandboxResetAll(false)}
+                                >
+                                  Huỷ
+                                </Button>
+                              </div>
+                            )}
+                          </div>
+                          {sandboxNotice && (
+                            <p
+                              className={`m-0 text-xs font-medium ${
+                                sandboxNotice.tone === 'error' ? 'text-danger' : 'text-emerald-800'
+                              }`}
+                            >
+                              {sandboxNotice.text}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   {parsedSnapshot?.disclaimer && (
                     <p className="m-0 text-[11px] italic text-sumi-faint">{parsedSnapshot.disclaimer}</p>

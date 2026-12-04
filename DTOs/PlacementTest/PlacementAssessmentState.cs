@@ -6,6 +6,7 @@ namespace JCAP.DTOs.PlacementTest
     public sealed class PlacementAssessmentState
     {
         // 1. Trạng thái Sự kiện & Bối cảnh Kịch bản (Do Backend C# kiểm soát - BR-PT-09)
+        public string AssessmentMode { get; set; } = "Initial"; // Initial | LevelUpReassessment | PracticeRetake
         public string CurrentEvent { get; set; } = "EVT-01"; // EVT-01 .. EVT-05
         public string CurrentDifficultyBand { get; set; } = "N4"; // Bậc độ khó câu thoại AI: "N5" | "N4" | "N3"
         public int CurrentEventScaffoldingStep { get; set; } = 0; // 0 = Bình thường, 1 = Diễn đạt lại đơn giản, 2 = Gợi mở ngắn
