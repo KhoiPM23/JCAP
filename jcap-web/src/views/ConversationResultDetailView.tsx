@@ -279,7 +279,7 @@ export const ConversationResultDetailView: React.FC = () => {
 
   // ---- khung trang
   const frame = (children: React.ReactNode) => (
-    <div ref={rootRef} className={`kd kq-theme${enter}`} data-theme={themeFor('learn')}>
+    <div ref={rootRef} className={`kqd kq-theme${enter}`} data-theme={themeFor('learn')}>
       <InkFilter />
       <div className="kb-wrap">{children}</div>
       {toast && (

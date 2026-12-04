@@ -1,11 +1,11 @@
 /* Trang Kết quả, danh sách hướng B (HANDOFF mục 9f vòng 4, prototype/KetQua.dc.html). Màu, bo góc lấy từ token. */
-.kq { color: var(--kq-text); font-family: var(--font-sans); }
-.kq *, .kq *::before, .kq *::after { box-sizing: border-box; }
-.kq h1, .kq h2, .kq h3, .kq p, .kq ol, .kq ul, .kq dl, .kq dd { margin: 0; padding: 0; }
-.kq ol, .kq ul { list-style: none; }
-.kq :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.kq .num { font-family: "Lora", var(--font-mincho), serif; font-variant-numeric: lining-nums proportional-nums; }
-.kq .tn { font-variant-numeric: tabular-nums; }
+.kql { color: var(--kq-text); font-family: var(--font-sans); }
+.kql *, .kql *::before, .kql *::after { box-sizing: border-box; }
+.kql h1, .kql h2, .kql h3, .kql p, .kql ol, .kql ul, .kql dl, .kql dd { margin: 0; padding: 0; }
+.kql ol, .kql ul { list-style: none; }
+.kql :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.kql .num { font-family: "Lora", var(--font-mincho), serif; font-variant-numeric: lining-nums proportional-nums; }
+.kql .tn { font-variant-numeric: tabular-nums; }
 .kb-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lb-in { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
 
@@ -177,9 +177,9 @@
 /* Chuyển cảnh danh sách ↔ chi tiết (HANDOFF 9m): rời đi 0,18s, vào 0,36s */
 @keyframes kqSlideInL { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
 @keyframes kqSlideOutL { to { opacity: 0; transform: translateX(-24px); } }
-.kq.kq-in-l .lb-in { animation: kqSlideInL .36s cubic-bezier(.2,.8,.2,1) backwards; }
-.kq.kq-out-l .lb-in { animation: kqSlideOutL .18s cubic-bezier(.4,0,1,1) forwards; }
-@media (prefers-reduced-motion: reduce) { .kq.kq-in-l .lb-in, .kq.kq-out-l .lb-in { animation: none; } }
+.kql.kq-in-l .lb-in { animation: kqSlideInL .36s cubic-bezier(.2,.8,.2,1) backwards; }
+.kql.kq-out-l .lb-in { animation: kqSlideOutL .18s cubic-bezier(.4,0,1,1) forwards; }
+@media (prefers-reduced-motion: reduce) { .kql.kq-in-l .lb-in, .kql.kq-out-l .lb-in { animation: none; } }
 
 /* Nền trang Kết quả: giấy trơn theo bảng màu Kết quả (không có lớp sóng). ResultsView gắn .kq-theme lên .jx-page của khung. */
 .jx-page.kq-theme { background-color: var(--kq-page); }

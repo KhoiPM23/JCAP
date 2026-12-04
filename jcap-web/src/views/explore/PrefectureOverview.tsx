@@ -8,7 +8,7 @@ import type { PanelSpot } from './panelSpot';
 import { ProvinceWordCard } from './ProvinceWordCard';
 import { speakJa, useCanSpeakJa } from './speak';
 import { shortName, STAMP_TEXT } from './spotAreas';
-import { rowMeta, stepHint } from './spotStepState';
+import { rowMeta } from './spotStepState';
 import { StationBadge } from './StationBadge';
 
 const OCTAGON = 'M30 3H70L97 30V70L70 97H30L3 70V30Z';
@@ -239,7 +239,6 @@ export const PrefectureOverview: React.FC<PrefectureOverviewProps> = ({
           <Button variant="primary" icon="play_arrow" block onClick={() => onOpen(target.index)}>
             {`Học tiếp: ${shortName(target.data.nameVi)}`}
           </Button>
-          {stepHint(target.step) && <p className="jm-pp-hint">{stepHint(target.step)}</p>}
         </div>
       ) : (
         allDone && (

@@ -151,7 +151,7 @@ const ResultRow: React.FC<{ result: RoleplayResultSummary }> = ({ result }) => {
         className="lb-row"
         aria-label={`${result.scenarioTitle}, ${result.overallScore} điểm, ${sub}`}
         onClick={(e) =>
-          slideOut((e.currentTarget as HTMLElement).closest('.kq'), 'kq-out-l', () =>
+          slideOut((e.currentTarget as HTMLElement).closest('.kql'), 'kq-out-l', () =>
             navigate(`/roleplay/results/${result.id}`, { state: { slide: 'in-r' } }),
           )
         }

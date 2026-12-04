@@ -53,7 +53,7 @@ export const ResultsView: React.FC = () => {
   };
 
   return (
-    <div ref={rootRef} className={`kq kq-theme jx-touch-page pb-6${enter}`} data-theme={themeFor('learn')}>
+    <div ref={rootRef} className={`kql kq-theme jx-touch-page pb-6${enter}`} data-theme={themeFor('learn')}>
       <InkFilter />
       <div className="lb-in">
         <header className="lb-head">

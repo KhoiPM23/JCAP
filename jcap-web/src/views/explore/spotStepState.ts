@@ -31,17 +31,3 @@ export function rowMeta({ stamp, resume }: SpotStepInput): string | null {
   if (isDone(stamp) || !resume) return null;
   return `Câu ${resume.index + 1}/${resume.total}`;
 }
-
-/** Tên bước hiện tại cho dòng gợi ý dưới nút "Học tiếp" (rỗng nếu không còn bước nào) */
-export function stepHint(input: SpotStepInput): string {
-  switch (currentStep(input)) {
-    case 'understand':
-      return 'Hiểu câu mẫu';
-    case 'shadowing':
-      return input.resume ? `Shadowing, câu ${input.resume.index + 1}/${input.resume.total}` : 'Shadowing';
-    case 'roleplay':
-      return 'Hội thoại AI';
-    default:
-      return '';
-  }
-}
