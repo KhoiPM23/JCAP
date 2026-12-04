@@ -7,6 +7,7 @@ using JCAP.Controllers;
 using JCAP.Data;
 using JCAP.DTOs.Common;
 using JCAP.DTOs.Notification;
+using JCAP.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -85,6 +86,64 @@ namespace JCAP.Tests.Controllers
             var activeRes3 = Assert.IsType<OkObjectResult>(await learnerCtrl.GetActiveForLearner(CancellationToken.None));
             var activePayload3 = Assert.IsType<ApiResponse<LearnerActiveNotificationsDto>>(activeRes3.Value);
             Assert.Empty(activePayload3.Data!.Items);
+        }
+
+        [Fact]
+        public async Task GetAllForAdminAndLearnerActive_PreserveUtcStartAndEnd_WhenDbReturnsUnspecifiedKind()
+        {
+            using var db = CreateDb(nameof(GetAllForAdminAndLearnerActive_PreserveUtcStartAndEnd_WhenDbReturnsUnspecifiedKind));
+            var adminCtrl = CreateController(db, "admin-1", "Admin");
+            var learnerCtrl = CreateController(db, "learner-1", "Learner");
+
+            var startUtc = DateTime.UtcNow.AddMinutes(-10);
+            var endUtc = DateTime.UtcNow.AddHours(2);
+            var createdUtc = DateTime.UtcNow.AddMinutes(-15);
+
+            var startUnspecified = DateTime.SpecifyKind(startUtc, DateTimeKind.Unspecified);
+            var endUnspecified = DateTime.SpecifyKind(endUtc, DateTimeKind.Unspecified);
+            var createdUnspecified = DateTime.SpecifyKind(createdUtc, DateTimeKind.Unspecified);
+
+            db.SystemNotifications.Add(new SystemNotification
+            {
+                Title = "Bảo trì đêm",
+                Content = "Kiểm tra mốc UTC",
+                StyleType = "MAINTENANCE",
+                PlacementsJson = "[\"HOME_DASHBOARD\"]",
+                StartAt = startUnspecified,
+                EndAt = endUnspecified,
+                IsEnabled = true,
+                CreatedAt = createdUnspecified,
+                UpdatedAt = createdUnspecified
+            });
+            await db.SaveChangesAsync();
+
+            var expectedStartIso = DateTime.SpecifyKind(startUnspecified, DateTimeKind.Utc).ToString("O");
+            var expectedEndIso = DateTime.SpecifyKind(endUnspecified, DateTimeKind.Utc).ToString("O");
+
+            var adminRes = Assert.IsType<OkObjectResult>(await adminCtrl.GetAllForAdmin(CancellationToken.None));
+            var adminPayload = Assert.IsType<ApiResponse<List<SystemNotificationDto>>>(adminRes.Value);
+            var adminItem = Assert.Single(adminPayload.Data!);
+            Assert.Equal(expectedStartIso, adminItem.StartAt);
+            Assert.Equal(expectedEndIso, adminItem.EndAt);
+
+            var learnerRes = Assert.IsType<OkObjectResult>(await learnerCtrl.GetActiveForLearner(CancellationToken.None));
+            var learnerPayload = Assert.IsType<ApiResponse<LearnerActiveNotificationsDto>>(learnerRes.Value);
+            var learnerItem = Assert.Single(learnerPayload.Data!.Items);
+            Assert.Equal(expectedStartIso, learnerItem.StartAt);
+            Assert.Equal(expectedEndIso, learnerItem.EndAt);
+
+            var explicitStart = new DateTime(2026, 12, 4, 16, 12, 0, DateTimeKind.Utc);
+            var createRes = Assert.IsType<OkObjectResult>(await adminCtrl.Create(new UpsertSystemNotificationDto
+            {
+                Title = "Thông báo giờ chính xác",
+                Content = "Test 23:12 VN",
+                StyleType = "ANNOUNCEMENT",
+                Placements = new List<string> { "HOME_DASHBOARD" },
+                StartAt = "2026-12-04T16:12:00.000Z",
+                IsEnabled = true
+            }, CancellationToken.None));
+            var createPayload = Assert.IsType<ApiResponse<SystemNotificationDto>>(createRes.Value);
+            Assert.Equal(explicitStart.ToString("O"), createPayload.Data!.StartAt);
         }
     }
 }

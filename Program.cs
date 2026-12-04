@@ -334,14 +334,21 @@ app.Run();
 
 public class UtcDateTimeJsonConverter : System.Text.Json.Serialization.JsonConverter<DateTime>
 {
+    internal static DateTime NormalizeUtc(DateTime value)
+    {
+        return value.Kind == DateTimeKind.Local
+            ? value.ToUniversalTime()
+            : DateTime.SpecifyKind(value, DateTimeKind.Utc);
+    }
+
     public override DateTime Read(ref System.Text.Json.Utf8JsonReader reader, Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
     {
-        return DateTime.SpecifyKind(reader.GetDateTime(), DateTimeKind.Utc);
+        return NormalizeUtc(reader.GetDateTime());
     }
 
     public override void Write(System.Text.Json.Utf8JsonWriter writer, DateTime value, System.Text.Json.JsonSerializerOptions options)
     {
-        writer.WriteStringValue(value.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ"));
+        writer.WriteStringValue(NormalizeUtc(value).ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ"));
     }
 }
 
@@ -350,14 +357,14 @@ public class NullableUtcDateTimeJsonConverter : System.Text.Json.Serialization.J
     public override DateTime? Read(ref System.Text.Json.Utf8JsonReader reader, Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
     {
         if (reader.TokenType == System.Text.Json.JsonTokenType.Null) return null;
-        return DateTime.SpecifyKind(reader.GetDateTime(), DateTimeKind.Utc);
+        return UtcDateTimeJsonConverter.NormalizeUtc(reader.GetDateTime());
     }
 
     public override void Write(System.Text.Json.Utf8JsonWriter writer, DateTime? value, System.Text.Json.JsonSerializerOptions options)
     {
         if (value.HasValue)
         {
-            writer.WriteStringValue(value.Value.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ"));
+            writer.WriteStringValue(UtcDateTimeJsonConverter.NormalizeUtc(value.Value).ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ"));
         }
         else
         {

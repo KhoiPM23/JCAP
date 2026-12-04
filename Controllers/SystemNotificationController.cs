@@ -347,6 +347,13 @@ namespace JCAP.Controllers
             return false;
         }
 
+        private static DateTime SpecifyUtc(DateTime value)
+        {
+            return value.Kind == DateTimeKind.Local
+                ? value.ToUniversalTime()
+                : DateTime.SpecifyKind(value, DateTimeKind.Utc);
+        }
+
         private static SystemNotificationDto ToDto(SystemNotification n)
         {
             List<string> placements;
@@ -366,11 +373,11 @@ namespace JCAP.Controllers
                 Content = n.Content,
                 StyleType = n.StyleType,
                 Placements = placements,
-                StartAt = n.StartAt?.ToUniversalTime().ToString("O"),
-                EndAt = n.EndAt?.ToUniversalTime().ToString("O"),
+                StartAt = n.StartAt.HasValue ? SpecifyUtc(n.StartAt.Value).ToString("O") : null,
+                EndAt = n.EndAt.HasValue ? SpecifyUtc(n.EndAt.Value).ToString("O") : null,
                 IsEnabled = n.IsEnabled,
-                CreatedAt = DateTime.SpecifyKind(n.CreatedAt, DateTimeKind.Utc).ToString("O"),
-                UpdatedAt = DateTime.SpecifyKind(n.UpdatedAt, DateTimeKind.Utc).ToString("O")
+                CreatedAt = SpecifyUtc(n.CreatedAt).ToString("O"),
+                UpdatedAt = SpecifyUtc(n.UpdatedAt).ToString("O")
             };
         }
     }

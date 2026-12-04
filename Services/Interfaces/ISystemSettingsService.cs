@@ -13,4 +13,6 @@ public interface ISystemSettingsService
         CancellationToken cancellationToken = default);
     Task<bool> IsPlacementSandboxEnabledAsync(CancellationToken cancellationToken = default);
     Task<bool> IsFlashcardSrsTestEnabledAsync(CancellationToken cancellationToken = default);
+    Task<bool> IsPayOsMockPaymentEnabledAsync(CancellationToken cancellationToken = default);
+    Task<bool> SetPayOsMockPaymentEnabledAsync(string adminUserId, bool enabled, CancellationToken cancellationToken = default);
 }

@@ -300,61 +300,9 @@ export const AdminCreditPackagesView: React.FC = () => {
     }
   }, [setErrorMessage]);
 
-  const [isMockMode, setIsMockMode] = useState<boolean>(false);
-  const [isTogglingMock, setIsTogglingMock] = useState<boolean>(false);
-
-  const fetchPaymentMode = useCallback(async () => {
-    try {
-      const response = await fetch(`${API_BASE_URL}/payment-mode`, {
-        method: 'GET',
-        headers: getAuthHeaders(),
-      });
-      if (response.ok) {
-        const result = await response.json();
-        const modeData = result?.data ?? result;
-        if (typeof modeData?.isMockMode === 'boolean') {
-          setIsMockMode(modeData.isMockMode);
-        }
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  const handleToggleMockMode = async (nextMockState: boolean) => {
-    setIsTogglingMock(true);
-    try {
-      const response = await fetch(`${API_BASE_URL}/payment-mode`, {
-        method: 'PUT',
-        headers: getAuthHeaders(),
-        body: JSON.stringify({ isMockMode: nextMockState }),
-      });
-
-      const result = await response.json().catch(() => null);
-      if (!response.ok) {
-        throw new Error(result?.message || 'Không thể chuyển đổi chế độ thanh toán.');
-      }
-
-      const modeData = result?.data ?? result;
-      const updated = typeof modeData?.isMockMode === 'boolean' ? modeData.isMockMode : nextMockState;
-      setIsMockMode(updated);
-      setSuccessMessage(
-        result?.message ||
-          (updated
-            ? 'Đã bật chế độ Thanh toán Thử nghiệm (Mock Mode) — Nạp thẳng không cần chuyển khoản!'
-            : 'Đã chuyển về chế độ Thanh toán PayOS Thật (VietQR).')
-      );
-    } catch (err: any) {
-      setErrorMessage(err.message || 'Lỗi khi cập nhật chế độ thanh toán.');
-    } finally {
-      setIsTogglingMock(false);
-    }
-  };
-
   useEffect(() => {
     fetchPackages();
-    fetchPaymentMode();
-  }, [fetchPackages, fetchPaymentMode]);
+  }, [fetchPackages]);
 
   const createPackageApi = async (payload: CreateCreditPackageDto): Promise<CreditPackage> => {
     const response = await fetch(API_BASE_URL, {
@@ -755,26 +703,6 @@ export const AdminCreditPackagesView: React.FC = () => {
                   />
                 </div>
               </div>
-
-              <div className="pt-2 border-t border-slate-100">
-                <label className="inline-flex items-start gap-2.5 cursor-pointer bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5 w-full">
-                  <input
-                    type="checkbox"
-                    checked={isMockMode}
-                    disabled={isTogglingMock}
-                    onChange={(e) => handleToggleMockMode(e.target.checked)}
-                    className="w-4 h-4 mt-0.5 text-amber-600 rounded border-amber-300 focus:ring-amber-500"
-                  />
-                  <div>
-                    <span className="text-xs font-bold text-amber-900 block">
-                      ⚡ Chế độ Thanh toán Thử nghiệm (Mock Mode — Nạp thẳng không cần chuyển khoản QR)
-                    </span>
-                    <span className="text-[11px] text-amber-700 mt-0.5 block">
-                      Khi tích chọn, người test bấm mua gói bất kỳ sẽ được cộng thẳng Credit/Gói tháng ngay lập tức mà không cần quét mã PayOS.
-                    </span>
-                  </div>
-                </label>
-              </div>
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-6 border-t border-slate-100">
@@ -925,26 +853,6 @@ export const AdminCreditPackagesView: React.FC = () => {
                   className="w-full px-4 py-3 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0878EE] focus:outline-none font-mono leading-relaxed transition"
                 />
               </div>
-
-              <div className="pt-2 border-t border-slate-100">
-                <label className="inline-flex items-start gap-2.5 cursor-pointer bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5 w-full">
-                  <input
-                    type="checkbox"
-                    checked={isMockMode}
-                    disabled={isTogglingMock}
-                    onChange={(e) => handleToggleMockMode(e.target.checked)}
-                    className="w-4 h-4 mt-0.5 text-amber-600 rounded border-amber-300 focus:ring-amber-500"
-                  />
-                  <div>
-                    <span className="text-xs font-bold text-amber-900 block">
-                      ⚡ Chế độ Thanh toán Thử nghiệm (Mock Mode — Kích hoạt thẳng không qua chuyển khoản)
-                    </span>
-                    <span className="text-[11px] text-amber-700 mt-0.5 block">
-                      Khi tích chọn, người test bấm đăng ký gói tháng sẽ được kích hoạt ngay lập tức mà không cần quét mã PayOS.
-                    </span>
-                  </div>
-                </label>
-              </div>
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-6 border-t border-slate-100">
@@ -1050,37 +958,8 @@ export const AdminCreditPackagesView: React.FC = () => {
           </p>
         </div>
 
-        {/* Công tắc Chế độ Thanh toán Toàn hệ thống + Nút hành động */}
+        {/* Nút hành động */}
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            role="switch"
-            aria-checked={isMockMode}
-            disabled={isTogglingMock}
-            onClick={() => handleToggleMockMode(!isMockMode)}
-            className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer disabled:opacity-60 ${
-              isMockMode
-                ? 'bg-amber-50 border-amber-300 text-amber-900 shadow-xs'
-                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-            }`}
-            title="Bật chế độ Mock Test để nạp thẳng Credit / Gói tháng không cần quét QR chuyển khoản"
-          >
-            <span
-              className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
-                isMockMode ? 'bg-amber-500' : 'bg-emerald-500'
-              }`}
-            >
-              <span
-                className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                  isMockMode ? 'translate-x-3.5' : 'translate-x-0.5'
-                }`}
-              />
-            </span>
-            <span>
-              {isMockMode ? 'Chế độ: Mock Test (Nạp thẳng)' : 'Chế độ: PayOS Thật (VietQR)'}
-            </span>
-          </button>
-
           {mainCategory === 'subscription' ? (
             <button
               type="button"

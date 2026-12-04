@@ -12,6 +12,7 @@ public class SystemSettingsService : ISystemSettingsService
 {
     public const string PlacementSandboxKey = "Sandbox:PlacementTestEnabled";
     public const string FlashcardSrsTestKey = "Sandbox:FlashcardSrsTestEnabled";
+    public const string PayOsMockPaymentKey = "Sandbox:PayOsMockPaymentEnabled";
 
     private readonly AppDbContext _dbContext;
     private readonly IConfiguration? _configuration;
@@ -27,6 +28,14 @@ public class SystemSettingsService : ISystemSettingsService
 
     private bool GetDefaultFlashcardSrsTestEnabled()
         => _configuration?.GetValue<bool?>("Flashcard:EnableSrsDebugTools") ?? false;
+
+    private bool GetDefaultPayOsMockPaymentEnabled()
+        => _configuration?.GetValue<bool?>("PayOS:AllowMock") ?? false;
+
+    private bool IsPayOsConfigured()
+        => !string.IsNullOrWhiteSpace(_configuration?["PayOS:ClientId"])
+           && !string.IsNullOrWhiteSpace(_configuration?["PayOS:ApiKey"])
+           && !string.IsNullOrWhiteSpace(_configuration?["PayOS:ChecksumKey"]);
 
     private static bool ParseBool(string? value, bool fallback)
     {
@@ -50,7 +59,7 @@ public class SystemSettingsService : ISystemSettingsService
 
     public async Task<AdminSystemSettingsDto> GetAdminSettingsAsync(CancellationToken cancellationToken = default)
     {
-        var keys = new[] { PlacementSandboxKey, FlashcardSrsTestKey };
+        var keys = new[] { PlacementSandboxKey, FlashcardSrsTestKey, PayOsMockPaymentKey };
         var rows = await _dbContext.SystemSettings
             .AsNoTracking()
             .Where(s => keys.Contains(s.Key))
@@ -58,11 +67,13 @@ public class SystemSettingsService : ISystemSettingsService
 
         rows.TryGetValue(PlacementSandboxKey, out var placementRow);
         rows.TryGetValue(FlashcardSrsTestKey, out var flashcardRow);
+        rows.TryGetValue(PayOsMockPaymentKey, out var payOsRow);
 
         return new AdminSystemSettingsDto
         {
             PlacementSandboxEnabled = ParseBool(placementRow?.Value, GetDefaultPlacementSandboxEnabled()),
             FlashcardSrsTestEnabled = ParseBool(flashcardRow?.Value, GetDefaultFlashcardSrsTestEnabled()),
+            PayOsMockPaymentEnabled = ParseBool(payOsRow?.Value, GetDefaultPayOsMockPaymentEnabled()),
             PlacementSandboxUpdatedAtUtc = placementRow != null
                 ? DateTime.SpecifyKind(placementRow.UpdatedAtUtc, DateTimeKind.Utc)
                 : null,
@@ -70,7 +81,12 @@ public class SystemSettingsService : ISystemSettingsService
             FlashcardSrsTestUpdatedAtUtc = flashcardRow != null
                 ? DateTime.SpecifyKind(flashcardRow.UpdatedAtUtc, DateTimeKind.Utc)
                 : null,
-            FlashcardSrsTestUpdatedByUserId = flashcardRow?.UpdatedByUserId
+            FlashcardSrsTestUpdatedByUserId = flashcardRow?.UpdatedByUserId,
+            PayOsMockPaymentUpdatedAtUtc = payOsRow != null
+                ? DateTime.SpecifyKind(payOsRow.UpdatedAtUtc, DateTimeKind.Utc)
+                : null,
+            PayOsMockPaymentUpdatedByUserId = payOsRow?.UpdatedByUserId,
+            IsPayOsConfigured = IsPayOsConfigured()
         };
     }
 
@@ -85,7 +101,7 @@ public class SystemSettingsService : ISystemSettingsService
         }
 
         var nowUtc = DateTime.UtcNow;
-        var keys = new[] { PlacementSandboxKey, FlashcardSrsTestKey };
+        var keys = new[] { PlacementSandboxKey, FlashcardSrsTestKey, PayOsMockPaymentKey };
         var existingRows = await _dbContext.SystemSettings
             .Where(s => keys.Contains(s.Key))
             .ToDictionaryAsync(s => s.Key, StringComparer.OrdinalIgnoreCase, cancellationToken);
@@ -103,6 +119,14 @@ public class SystemSettingsService : ISystemSettingsService
             FlashcardSrsTestKey,
             request.FlashcardSrsTestEnabled,
             "Bật/tắt bộ công cụ và API giả lập kiểm thử Flashcard SRS.",
+            nowUtc,
+            adminUserId);
+
+        UpsertBoolSetting(
+            existingRows,
+            PayOsMockPaymentKey,
+            request.PayOsMockPaymentEnabled,
+            "Bật/tắt chế độ thanh toán thử nghiệm (Mock PayOS — nạp thẳng không cần quét QR).",
             nowUtc,
             adminUserId);
 
@@ -157,5 +181,36 @@ public class SystemSettingsService : ISystemSettingsService
             .FirstOrDefaultAsync(s => s.Key == FlashcardSrsTestKey, cancellationToken);
 
         return ParseBool(row?.Value, GetDefaultFlashcardSrsTestEnabled());
+    }
+
+    public async Task<bool> IsPayOsMockPaymentEnabledAsync(CancellationToken cancellationToken = default)
+    {
+        var row = await _dbContext.SystemSettings
+            .AsNoTracking()
+            .FirstOrDefaultAsync(s => s.Key == PayOsMockPaymentKey, cancellationToken);
+
+        return ParseBool(row?.Value, GetDefaultPayOsMockPaymentEnabled());
+    }
+
+    public async Task<bool> SetPayOsMockPaymentEnabledAsync(
+        string adminUserId,
+        bool enabled,
+        CancellationToken cancellationToken = default)
+    {
+        var effectiveAdminId = string.IsNullOrWhiteSpace(adminUserId) ? "admin" : adminUserId;
+        var existingRows = await _dbContext.SystemSettings
+            .Where(s => s.Key == PayOsMockPaymentKey)
+            .ToDictionaryAsync(s => s.Key, StringComparer.OrdinalIgnoreCase, cancellationToken);
+
+        UpsertBoolSetting(
+            existingRows,
+            PayOsMockPaymentKey,
+            enabled,
+            "Bật/tắt chế độ thanh toán thử nghiệm (Mock PayOS — nạp thẳng không cần quét QR).",
+            DateTime.UtcNow,
+            effectiveAdminId);
+
+        await _dbContext.SaveChangesAsync(cancellationToken);
+        return enabled;
     }
 }
