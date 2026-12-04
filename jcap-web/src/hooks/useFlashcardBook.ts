@@ -121,12 +121,11 @@ export function useFlashcardBook() {
   );
 
   /** Sau khi ôn hoặc kiểm tra: số liệu đã đổi, tải lại ngầm và bỏ thẻ đã lưu tạm */
-  const refresh = useCallback(() => {
+  const refresh = useCallback(async () => {
     setDetails({});
     pending.current.clear();
     cached.current.clear();
-    void reload(true);
-    void reloadSaved();
+    await Promise.all([reload(true), reloadSaved()]);
   }, [reload, reloadSaved]);
 
   return { status, sets, quota, setQuota, tests, saved, setSaved, savedStatus, reloadSaved, details, loadDetail, toggleCardSaved, reload, refresh };

@@ -103,6 +103,11 @@ public class OpenAiCompatibleAiClient : IAiClient
             ["temperature"] = request.Temperature
         };
 
+        if (request.Seed.HasValue)
+        {
+            requestBody["seed"] = request.Seed.Value;
+        }
+
         if (request.ResponseFormat == AiResponseFormat.Json)
         {
             requestBody["response_format"] = new { type = "json_object" };

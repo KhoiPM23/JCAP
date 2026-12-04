@@ -232,32 +232,65 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             cancellationToken);
         bool hasVoiceData = voiceTurns > 0;
 
+        string? seededFrom = null;
+        List<string> unobservedAxes;
+        if (totalSessions == 0)
+        {
+            var (parsedSeededFrom, parsedUnobservedAxes) = ParsePlacementSeedInfo(profile.InferredTraitsJson);
+            seededFrom = parsedSeededFrom;
+            if (string.Equals(seededFrom, "PlacementTest", StringComparison.OrdinalIgnoreCase))
+            {
+                unobservedAxes = parsedUnobservedAxes.Count > 0
+                    ? parsedUnobservedAxes
+                    : new List<string> { "reflex", "mora", "autonomy" };
+            }
+            else
+            {
+                unobservedAxes = hasVoiceData ? new List<string>() : new List<string> { "mora" };
+            }
+        }
+        else
+        {
+            unobservedAxes = hasVoiceData ? new List<string>() : new List<string> { "mora" };
+        }
+
+        var unobservedSet = new HashSet<string>(unobservedAxes, StringComparer.OrdinalIgnoreCase);
+
         DateTime? lastPracticed = await _dbContext.RoleplaySessions
             .Where(s => s.UserId == userId && s.SessionType != "PlacementTest" && s.CompletedAt != null)
             .OrderByDescending(s => s.CompletedAt)
             .Select(s => s.CompletedAt)
             .FirstOrDefaultAsync(cancellationToken);
 
-        // Suy luận điểm mạnh & điểm cần tôi luyện từ chỉ số thực
+        // Suy luận điểm mạnh & điểm cần tôi luyện từ chỉ số thực (bỏ qua trục chưa đo)
         var strengths = new List<string>();
         var focusAreas = new List<string>();
 
-        if (profile.SpeakingReflexIndex >= 65)
-            strengths.Add("Phản xạ hội thoại nhạy bén");
-        else
-            focusAreas.Add("Cải thiện tốc độ phản xạ khởi đầu câu");
+        if (!unobservedSet.Contains("reflex"))
+        {
+            if (profile.SpeakingReflexIndex >= 65)
+                strengths.Add("Phản xạ hội thoại nhạy bén");
+            else
+                focusAreas.Add("Cải thiện tốc độ phản xạ khởi đầu câu");
+        }
 
-        if (profile.KeigoCommandScore >= 65)
-            strengths.Add("Dùng thể lịch sự tự nhiên đúng vai vế");
-        else
-            focusAreas.Add("Củng cố thể lịch sự trong giao tiếp");
+        if (!unobservedSet.Contains("style"))
+        {
+            if (profile.KeigoCommandScore >= 65)
+                strengths.Add("Dùng thể lịch sự tự nhiên đúng vai vế");
+            else
+                focusAreas.Add("Củng cố thể lịch sự trong giao tiếp");
+        }
 
-        if (profile.ParticleAccuracyRate >= 70)
-            strengths.Add("Làm chủ chính xác trợ từ は, が, に, で");
-        else
-            focusAreas.Add("Chú ý phân biệt cặp trợ từ に vs で, は vs が");
+        if (!unobservedSet.Contains("particle"))
+        {
+            if (profile.ParticleAccuracyRate >= 70)
+                strengths.Add("Làm chủ chính xác trợ từ は, が, に, で");
+            else
+                focusAreas.Add("Chú ý phân biệt cặp trợ từ に vs で, は vs が");
+        }
 
-        if (hasVoiceData)
+        if (hasVoiceData && !unobservedSet.Contains("mora"))
         {
             if (profile.AverageMoraRate >= 4.0)
                 strengths.Add("Nhịp điệu phát âm lưu loát (≥ 4.0 âm/giây)");
@@ -265,10 +298,13 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                 focusAreas.Add("Luyện tập nối âm và ngắt nghỉ tự nhiên hơn");
         }
 
-        if (profile.HintDependencyRate <= 25)
-            strengths.Add("Tự chủ giao tiếp cao (ít dựa gợi ý)");
-        else
-            focusAreas.Add("Thử thách tự diễn đạt trước khi mở thẻ gợi ý");
+        if (!unobservedSet.Contains("autonomy"))
+        {
+            if (profile.HintDependencyRate <= 25)
+                strengths.Add("Tự chủ giao tiếp cao (ít dựa gợi ý)");
+            else
+                focusAreas.Add("Thử thách tự diễn đạt trước khi mở thẻ gợi ý");
+        }
 
         string omikujiRank = profile.CommunicativeProficiencyIndex >= 85 ? "大吉 (Đại Cát)"
             : profile.CommunicativeProficiencyIndex >= 70 ? "中吉 (Trung Cát)" : "吉 (Cát)";
@@ -305,8 +341,12 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             })
             .ToList();
 
-        // Đồng bộ chỉ số tổng quát với các trục năng lực thực sự đã đo (5 trục nếu chưa thu âm, 6 trục nếu đã nói qua micro)
-        double alignedProficiency = TelemetryEvaluatorService.ComputeEffectiveAlignedProficiency(profile, totalSessions, hasVoiceData);
+        // Đồng bộ chỉ số tổng quát với các trục năng lực thực sự đã đo
+        double alignedProficiency = TelemetryEvaluatorService.ComputeEffectiveAlignedProficiency(
+            profile,
+            totalSessions,
+            hasVoiceData,
+            unobservedAxes);
 
         omikujiRank = alignedProficiency >= 85 ? "大吉 (Đại Cát)"
             : alignedProficiency >= 70 ? "中吉 (Trung Cát)" : "吉 (Cát)";
@@ -415,6 +455,8 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             TotalPracticeTurns = totalTurns,
             VoicePracticeTurns = voiceTurns,
             HasVoiceData = hasVoiceData,
+            SeededFrom = seededFrom,
+            UnobservedAxes = unobservedAxes,
             Strengths = strengths,
             TargetFocusAreas = focusAreas,
             OmikujiRank = omikujiRank,
@@ -504,5 +546,58 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         return normalized.Equals("quy tắc giao tiếp", StringComparison.OrdinalIgnoreCase)
             || normalized.Equals("quy tắc ngữ pháp", StringComparison.OrdinalIgnoreCase)
             || System.Text.RegularExpressions.Regex.IsMatch(normalized, @"^E\d+$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+    }
+
+    internal static (string? SeededFrom, List<string> UnobservedAxes) ParsePlacementSeedInfo(string? inferredTraitsJson)
+    {
+        var unobservedAxes = new List<string>();
+        if (string.IsNullOrWhiteSpace(inferredTraitsJson))
+        {
+            return (null, unobservedAxes);
+        }
+
+        try
+        {
+            using var doc = JsonDocument.Parse(inferredTraitsJson);
+            if (doc.RootElement.ValueKind != JsonValueKind.Object)
+            {
+                return (null, unobservedAxes);
+            }
+
+            var root = doc.RootElement;
+            string? seededFrom = null;
+            if (root.TryGetProperty("seededFrom", out var sfProp) && sfProp.ValueKind == JsonValueKind.String)
+            {
+                seededFrom = sfProp.GetString();
+            }
+            else if (root.TryGetProperty("profileOrigin", out var poProp)
+                     && poProp.ValueKind == JsonValueKind.String
+                     && string.Equals(poProp.GetString(), "placement_seed", StringComparison.OrdinalIgnoreCase))
+            {
+                seededFrom = "PlacementTest";
+            }
+
+            if (root.TryGetProperty("unobservedAxes", out var axesProp) && axesProp.ValueKind == JsonValueKind.Array)
+            {
+                var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var item in axesProp.EnumerateArray())
+                {
+                    if (item.ValueKind == JsonValueKind.String)
+                    {
+                        var axis = item.GetString()?.Trim().ToLowerInvariant();
+                        if (!string.IsNullOrWhiteSpace(axis) && seen.Add(axis))
+                        {
+                            unobservedAxes.Add(axis);
+                        }
+                    }
+                }
+            }
+
+            return (seededFrom, unobservedAxes);
+        }
+        catch
+        {
+            return (null, unobservedAxes);
+        }
     }
 }

@@ -15,10 +15,14 @@ namespace JCAP.Controllers
     public class LearnerFlashcardsController : ControllerBase
     {
         private readonly ILearnerFlashcardService _flashcardService;
+        private readonly ISystemSettingsService? _systemSettingsService;
 
-        public LearnerFlashcardsController(ILearnerFlashcardService flashcardService)
+        public LearnerFlashcardsController(
+            ILearnerFlashcardService flashcardService,
+            ISystemSettingsService? systemSettingsService = null)
         {
             _flashcardService = flashcardService;
+            _systemSettingsService = systemSettingsService;
         }
 
         /// <summary>
@@ -214,6 +218,11 @@ namespace JCAP.Controllers
                 return Unauthorized(ApiResponse<bool>.Fail("Chưa xác thực người dùng."));
             }
 
+            if (_systemSettingsService != null && !await _systemSettingsService.IsFlashcardSrsTestEnabledAsync(HttpContext.RequestAborted))
+            {
+                return StatusCode(403, ApiResponse<bool>.Fail("Bộ công cụ Test SRS Flashcard đang tắt trong Cài đặt hệ thống."));
+            }
+
             var result = await _flashcardService.SimulateTimeAdvanceAsync(userId, days);
             if (!result.Success)
             {
@@ -232,6 +241,11 @@ namespace JCAP.Controllers
             if (string.IsNullOrEmpty(userId))
             {
                 return Unauthorized(ApiResponse<bool>.Fail("Chưa xác thực người dùng."));
+            }
+
+            if (_systemSettingsService != null && !await _systemSettingsService.IsFlashcardSrsTestEnabledAsync(HttpContext.RequestAborted))
+            {
+                return StatusCode(403, ApiResponse<bool>.Fail("Bộ công cụ Test SRS Flashcard đang tắt trong Cài đặt hệ thống."));
             }
 
             var result = await _flashcardService.ResetUserProgressAsync(userId);

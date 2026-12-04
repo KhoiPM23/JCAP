@@ -235,8 +235,12 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
       typeof profile.hasVoiceData === 'boolean'
         ? profile.hasVoiceData
         : (profile.averageMoraRate ?? 0) > 0;
-    const rawMora = hasVoiceData ? Number((profile.averageMoraRate ?? 0).toFixed(1)) : 0;
-    const moraNorm = hasVoiceData ? Math.max(18, Math.min(100, Math.round((rawMora / 6.0) * 100))) : 0;
+    const unobservedSet = new Set((profile.unobservedAxes ?? []).map((x) => x.toLowerCase()));
+    const isReflexUnmeasured = unobservedSet.has('reflex');
+    const isMoraUnmeasured = !hasVoiceData || unobservedSet.has('mora');
+    const isAutonomyUnmeasured = unobservedSet.has('autonomy');
+    const rawMora = !isMoraUnmeasured ? Number((profile.averageMoraRate ?? 0).toFixed(1)) : 0;
+    const moraNorm = !isMoraUnmeasured ? Math.max(18, Math.min(100, Math.round((rawMora / 6.0) * 100))) : 0;
     const confidence = Math.round(profile.communicativeConfidenceScore ?? 75);
     const autonomy = Math.max(0, 100 - Math.round(profile.hintDependencyRate ?? 20));
 
@@ -270,13 +274,19 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
       };
     };
 
-    const reflexInsight = withAiInsight(
-      'reflex',
-      reflex >= 75
-        ? 'Bạn bắt nhịp câu hỏi rất nhanh, giữ luồng đối thoại tự nhiên.'
-        : 'Thời gian từ lúc AI dứt lời đến khi bạn mở lời còn trễ. Hãy tập bật ngay từ khóa hoặc lời đáp ngắn.',
-      'Luyện phản xạ nhanh tại quán ăn và cửa hàng.',
-    );
+    const reflexInsight = !isReflexUnmeasured
+      ? withAiInsight(
+          'reflex',
+          reflex >= 75
+            ? 'Bạn bắt nhịp câu hỏi rất nhanh, giữ luồng đối thoại tự nhiên.'
+            : 'Thời gian từ lúc AI dứt lời đến khi bạn mở lời còn trễ. Hãy tập bật ngay từ khóa hoặc lời đáp ngắn.',
+          'Luyện phản xạ nhanh tại quán ăn và cửa hàng.',
+        )
+      : {
+          diagnosticDetail:
+            'Bài kiểm tra đầu vào chưa đo phản xạ bật lời theo chuẩn hội thoại. Hãy hoàn thành 1 phiên hội thoại để mở khóa chỉ số này.',
+          drillMethod: 'Hoàn thành 1 phiên hội thoại nhập vai để hệ thống đo tốc độ bật lời thực tế.',
+        };
     const styleInsight = withAiInsight(
       'style',
       styleScore >= 80
@@ -291,7 +301,7 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
         : 'Cần phân biệt rõ trợ từ に và で khi nói về địa điểm, phương tiện.',
       'Luyện hỏi đường và mua vé với nhiều trợ từ chỉ nơi chốn.',
     );
-    const moraInsight = hasVoiceData
+    const moraInsight = !isMoraUnmeasured
       ? withAiInsight(
           'mora',
           rawMora >= 4.0
@@ -311,31 +321,38 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
         : 'Bạn còn ngập ngừng hoặc phụ thuộc trợ giúp khi trả lời. Hãy tự tin hoàn thiện trọn câu ngắn trước.',
       'Luyện trả lời trọn câu lịch sự không mở gợi ý sớm.',
     );
-    const autonomyInsight = withAiInsight(
-      'autonomy',
-      autonomy >= 80
-        ? 'Bạn tự diễn đạt tốt bằng vốn từ của mình, ít cần mở gợi ý.'
-        : 'Vẫn còn mở gợi ý hoặc xem dịch sớm. Hãy thử tự ghép câu ngắn trước.',
-      'Thử đối thoại không dùng gợi ý Cấp 2/3.',
-    );
+    const autonomyInsight = !isAutonomyUnmeasured
+      ? withAiInsight(
+          'autonomy',
+          autonomy >= 80
+            ? 'Bạn tự diễn đạt tốt bằng vốn từ của mình, ít cần mở gợi ý.'
+            : 'Vẫn còn mở gợi ý hoặc xem dịch sớm. Hãy thử tự ghép câu ngắn trước.',
+          'Thử đối thoại không dùng gợi ý Cấp 2/3.',
+        )
+      : {
+          diagnosticDetail:
+            'Bài kiểm tra đầu vào không sử dụng hệ thống gợi ý 3 cấp. Hãy hoàn thành 1 phiên hội thoại nhập vai để mở khóa chỉ số tự chủ.',
+          drillMethod: 'Hoàn thành 1 phiên hội thoại nhập vai để đo khả năng tự diễn đạt không lệ thuộc gợi ý.',
+        };
 
     return [
       {
         id: 'reflex',
         shortLabel: 'Phản xạ',
         fullTitle: 'Phản xạ khởi lời',
-        normalizedScore: reflex,
-        displayValue: `${reflex}`,
-        unitLabel: '/100',
-        statusLabel: reflexTheme.statusLabel,
-        statusText: getReflexAssessment(reflex),
-        scopeBadge: 'Tốc độ bật lời sau câu hỏi',
+        normalizedScore: isReflexUnmeasured ? 0 : reflex,
+        displayValue: isReflexUnmeasured ? 'Chưa đo' : `${reflex}`,
+        unitLabel: isReflexUnmeasured ? '' : '/100',
+        statusLabel: isReflexUnmeasured ? 'Chưa đo' : reflexTheme.statusLabel,
+        statusText: isReflexUnmeasured ? 'Chưa có phiên hội thoại nhập vai' : getReflexAssessment(reflex),
+        scopeBadge: isReflexUnmeasured ? 'Tự động đo ở phiên hội thoại đầu tiên' : 'Tốc độ bật lời sau câu hỏi',
         diagnosticDetail: reflexInsight.diagnosticDetail,
         drillMethod: reflexInsight.drillMethod,
         topicCode: 'DINING',
         topicName: 'Ẩm thực',
-        accentColor: reflexTheme.hex,
-        badgeClass: reflexTheme.badgeClass,
+        accentColor: isReflexUnmeasured ? '#64748b' : reflexTheme.hex,
+        badgeClass: isReflexUnmeasured ? 'bg-slate-100 text-slate-600 border-slate-200' : reflexTheme.badgeClass,
+        isUnmeasured: isReflexUnmeasured,
       },
       {
         id: 'style',
@@ -376,18 +393,18 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
         shortLabel: 'Nhịp nói',
         fullTitle: 'Nhịp điệu phát âm',
         normalizedScore: moraNorm,
-        displayValue: hasVoiceData ? `${rawMora.toFixed(1)}` : 'Chưa đo',
-        unitLabel: hasVoiceData ? ' âm/s' : '',
-        statusLabel: hasVoiceData ? moraTheme.statusLabel : 'Chưa thu âm',
-        statusText: hasVoiceData ? getMoraAssessment(rawMora) : 'Chưa có lượt nói qua micro',
-        scopeBadge: hasVoiceData ? 'Chuẩn giao tiếp: 4.0–6.0 âm/giây' : 'Chỉ đo khi nói qua micro',
+        displayValue: !isMoraUnmeasured ? `${rawMora.toFixed(1)}` : 'Chưa đo',
+        unitLabel: !isMoraUnmeasured ? ' âm/s' : '',
+        statusLabel: !isMoraUnmeasured ? moraTheme.statusLabel : 'Chưa thu âm',
+        statusText: !isMoraUnmeasured ? getMoraAssessment(rawMora) : 'Chưa có lượt nói qua micro',
+        scopeBadge: !isMoraUnmeasured ? 'Chuẩn giao tiếp: 4.0–6.0 âm/giây' : 'Chỉ đo khi nói qua micro',
         diagnosticDetail: moraInsight.diagnosticDetail,
         drillMethod: moraInsight.drillMethod,
         topicCode: 'DAILY_LIFE',
         topicName: 'Đời sống',
-        accentColor: hasVoiceData ? moraTheme.hex : '#64748b',
-        badgeClass: hasVoiceData ? moraTheme.badgeClass : 'bg-slate-100 text-slate-600 border-slate-200',
-        isUnmeasured: !hasVoiceData,
+        accentColor: !isMoraUnmeasured ? moraTheme.hex : '#64748b',
+        badgeClass: !isMoraUnmeasured ? moraTheme.badgeClass : 'bg-slate-100 text-slate-600 border-slate-200',
+        isUnmeasured: isMoraUnmeasured,
       },
       {
         id: 'confidence',
@@ -410,18 +427,23 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
         id: 'autonomy',
         shortLabel: 'Tự chủ',
         fullTitle: 'Tự chủ đối đáp',
-        normalizedScore: autonomy,
-        displayValue: `${autonomy}`,
-        unitLabel: '%',
-        statusLabel: autonomyTheme.statusLabel,
-        statusText: autonomy >= 80 ? 'Độc lập không cần gợi ý' : 'Cần giảm mở gợi ý',
-        scopeBadge: 'Tỷ lệ tự lập câu không trợ giúp',
+        normalizedScore: isAutonomyUnmeasured ? 0 : autonomy,
+        displayValue: isAutonomyUnmeasured ? 'Chưa đo' : `${autonomy}`,
+        unitLabel: isAutonomyUnmeasured ? '' : '%',
+        statusLabel: isAutonomyUnmeasured ? 'Chưa đo' : autonomyTheme.statusLabel,
+        statusText: isAutonomyUnmeasured
+          ? 'Chưa có dữ liệu dùng gợi ý'
+          : autonomy >= 80
+            ? 'Độc lập không cần gợi ý'
+            : 'Cần giảm mở gợi ý',
+        scopeBadge: isAutonomyUnmeasured ? 'Chỉ đo trong phòng luyện hội thoại' : 'Tỷ lệ tự lập câu không trợ giúp',
         diagnosticDetail: autonomyInsight.diagnosticDetail,
         drillMethod: autonomyInsight.drillMethod,
         topicCode: 'DINING',
         topicName: 'Tự chủ',
-        accentColor: autonomyTheme.hex,
-        badgeClass: autonomyTheme.badgeClass,
+        accentColor: isAutonomyUnmeasured ? '#64748b' : autonomyTheme.hex,
+        badgeClass: isAutonomyUnmeasured ? 'bg-slate-100 text-slate-600 border-slate-200' : autonomyTheme.badgeClass,
+        isUnmeasured: isAutonomyUnmeasured,
       },
     ];
   }, [profile, adaptiveContext?.aiCoaching]);
@@ -829,7 +851,7 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
     );
   }
 
-  if (!profile || (profile.totalSessionsCompleted === 0 && profile.totalPracticeTurns === 0)) {
+  if (!profile || (profile.totalSessionsCompleted === 0 && profile.totalPracticeTurns === 0 && !profile.seededFrom)) {
     return (
       <div className={`rounded-3xl border border-dashed border-[var(--line-strong)] bg-[var(--paper-50)] p-8 text-center ${className}`}>
         <div className="w-12 h-12 rounded-2xl bg-[var(--ai-soft)] text-[var(--ai)] flex items-center justify-center mx-auto mb-3">
@@ -850,6 +872,11 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
     );
   }
 
+  const isPlacementSeededOnly =
+    profile.seededFrom === 'PlacementTest' && profile.totalSessionsCompleted === 0;
+  const isAutonomyUnmeasured = (profile.unobservedAxes ?? []).some(
+    (axis) => axis.toLowerCase() === 'autonomy',
+  );
   const measuredRadarAxes = radarAxes.filter((a) => !a.isUnmeasured);
   const computedAxesAverage = measuredRadarAxes.length > 0
     ? Math.round(measuredRadarAxes.reduce((sum, a) => sum + a.normalizedScore, 0) / measuredRadarAxes.length)
@@ -963,6 +990,11 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
               <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${trendBadge.cls}`}>
                 {trendBadge.text}
               </span>
+              {isPlacementSeededOnly && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 px-2.5 py-0.5 text-[10px] font-bold text-amber-100">
+                  <span>Ước lượng từ Kiểm tra đầu vào — Luyện 1 phiên hội thoại để mở khóa đủ 6 trục</span>
+                </span>
+              )}
             </div>
 
             <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white leading-snug">
@@ -970,7 +1002,15 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
             </h3>
 
             <p className="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
-              Tổng hợp từ <strong className="text-white">{profile.totalPracticeTurns} lượt nói</strong> qua <strong className="text-white">{profile.totalSessionsCompleted} phiên hoàn thành</strong>.
+              {isPlacementSeededOnly ? (
+                <>
+                  Khởi tạo từ kết quả <strong className="text-white">Kiểm tra xếp lớp đầu vào</strong> — hoàn thành phiên hội thoại nhập vai đầu tiên để mở khóa đủ 6 kỹ năng thực chiến.
+                </>
+              ) : (
+                <>
+                  Tổng hợp từ <strong className="text-white">{profile.totalPracticeTurns} lượt nói</strong> qua <strong className="text-white">{profile.totalSessionsCompleted} phiên hoàn thành</strong>.
+                </>
+              )}
             </p>
           </div>
 
@@ -1536,7 +1576,9 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
                   Cách đối đáp
                 </span>
                 <p className="text-xs font-extrabold text-[var(--sumi)] mt-1 leading-snug">
-                  {profile.scaffoldTierPreference === 'Autonomous'
+                  {isAutonomyUnmeasured
+                    ? 'Chưa đo'
+                    : profile.scaffoldTierPreference === 'Autonomous'
                     ? 'Tự chủ hoàn toàn'
                     : profile.scaffoldTierPreference === 'Tier1_Keywords'
                     ? 'Từ khóa gợi mở'

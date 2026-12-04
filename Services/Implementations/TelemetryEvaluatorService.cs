@@ -729,30 +729,60 @@ namespace JCAP.Services.Implementations
         public static double ComputeEffectiveAlignedProficiency(
             LearnerIntelligenceProfile profile,
             int totalCompletedStandardSessions,
-            bool hasVoiceData = true)
+            bool hasVoiceData = true,
+            IReadOnlyCollection<string>? unobservedAxes = null)
         {
             return totalCompletedStandardSessions > 0
-                ? ComputeAlignedProficiency(profile, hasVoiceData)
+                ? ComputeAlignedProficiency(profile, hasVoiceData, unobservedAxes)
                 : profile.CommunicativeProficiencyIndex;
         }
 
-        public static double ComputeAlignedProficiency(LearnerIntelligenceProfile profile, bool hasVoiceData = true)
+        public static double ComputeAlignedProficiency(
+            LearnerIntelligenceProfile profile,
+            bool hasVoiceData = true,
+            IReadOnlyCollection<string>? unobservedAxes = null)
         {
-            double autonomyScore = Math.Clamp(100.0 - profile.HintDependencyRate, 0.0, 100.0);
-            double baseSum =
-                profile.SpeakingReflexIndex +
-                profile.KeigoCommandScore +
-                profile.ParticleAccuracyRate +
-                profile.CommunicativeConfidenceScore +
-                autonomyScore;
+            var unobserved = unobservedAxes != null && unobservedAxes.Count > 0
+                ? new System.Collections.Generic.HashSet<string>(unobservedAxes, StringComparer.OrdinalIgnoreCase)
+                : null;
 
-            if (!hasVoiceData || profile.AverageMoraRate <= 0)
+            double sum = 0.0;
+            int measuredCount = 0;
+
+            if (unobserved == null || !unobserved.Contains("reflex"))
             {
-                return Math.Round(baseSum / 5.0, 1);
+                sum += profile.SpeakingReflexIndex;
+                measuredCount++;
+            }
+            if (unobserved == null || !unobserved.Contains("style"))
+            {
+                sum += profile.KeigoCommandScore;
+                measuredCount++;
+            }
+            if (unobserved == null || !unobserved.Contains("particle"))
+            {
+                sum += profile.ParticleAccuracyRate;
+                measuredCount++;
+            }
+            if (unobserved == null || !unobserved.Contains("confidence"))
+            {
+                sum += profile.CommunicativeConfidenceScore;
+                measuredCount++;
+            }
+            if (unobserved == null || !unobserved.Contains("autonomy"))
+            {
+                sum += Math.Clamp(100.0 - profile.HintDependencyRate, 0.0, 100.0);
+                measuredCount++;
+            }
+            if (hasVoiceData && profile.AverageMoraRate > 0 && (unobserved == null || !unobserved.Contains("mora")))
+            {
+                sum += Math.Clamp((profile.AverageMoraRate / 6.0) * 100.0, 18.0, 100.0);
+                measuredCount++;
             }
 
-            double moraNorm = Math.Clamp((profile.AverageMoraRate / 6.0) * 100.0, 18.0, 100.0);
-            return Math.Round((baseSum + moraNorm) / 6.0, 1);
+            return measuredCount > 0
+                ? Math.Round(sum / measuredCount, 1)
+                : Math.Round(profile.CommunicativeProficiencyIndex, 1);
         }
 
         public static (string Level, string Label) DeriveDynamicJlptDetails(
