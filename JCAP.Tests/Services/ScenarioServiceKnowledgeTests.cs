@@ -45,8 +45,38 @@ public class ScenarioServiceKnowledgeTests
         db.SaveChanges();
     }
 
+    // [Cũ - Đã thay bằng CreateScenarioAsync_AcceptsExternalKnowledgeWithoutRepoIds do ScenarioService mới cho phép lưu từ vựng/ngữ pháp AI sinh hoặc nhập ngoài không cần VocabularyId/GrammarId]
+    // [Fact]
+    // public async Task CreateScenarioAsync_RejectsFreeTextWithoutValidRepoIds()
+    // {
+    //     using var db = CreateInMemoryDbContext();
+    //     SeedRepository(db);
+    //     var service = new ScenarioService(db);
+    //
+    //     var dto = new CreateScenarioDto
+    //     {
+    //         Title = "Test kịch bản",
+    //         Description = "Mô tả",
+    //         LevelConfigurations =
+    //         [
+    //             new CreateScenarioLevelConfigDto
+    //             {
+    //                 JLPTLevel = "N5",
+    //                 Title = "N5",
+    //                 TargetVocabularies = [new CreateVocabularyDto { Word = "BiaTuDo", Reading = "びあ", Meaning = "Tự bịa" }],
+    //                 TargetGrammars = [new CreateGrammarDto { GrammarId = 201 }]
+    //             }
+    //         ]
+    //     };
+    //
+    //     var res = await service.CreateScenarioAsync(dto);
+    //
+    //     Assert.False(res.Success);
+    //     Assert.Contains("Kho học liệu", res.Message);
+    // }
+
     [Fact]
-    public async Task CreateScenarioAsync_RejectsFreeTextWithoutValidRepoIds()
+    public async Task CreateScenarioAsync_AcceptsExternalKnowledgeWithoutRepoIds()
     {
         using var db = CreateInMemoryDbContext();
         SeedRepository(db);
@@ -70,8 +100,10 @@ public class ScenarioServiceKnowledgeTests
 
         var res = await service.CreateScenarioAsync(dto);
 
-        Assert.False(res.Success);
-        Assert.Contains("Kho học liệu", res.Message);
+        Assert.True(res.Success);
+        var savedVocab = db.TargetVocabularies.Single(v => v.Word == "BiaTuDo");
+        Assert.Null(savedVocab.VocabularyId);
+        Assert.Equal("びあ", savedVocab.Reading);
     }
 
     [Fact]

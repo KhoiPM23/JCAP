@@ -10,12 +10,14 @@ using Microsoft.Extensions.Options;
 using PayOS;
 using PayOS.Models.V2.PaymentRequests;
 using PayOS.Models.Webhooks;
+using System.Text.Json;
 
 namespace JCAP.Services.Implementations
 {
     public class CreditService : ICreditService
     {
         public const int PendingOrderTimeoutMinutes = 10;
+        public const int MinimumCreditRequired = 5;
 
         private readonly AppDbContext _dbContext;
         private readonly UserManager<ApplicationUser> _userManager;
@@ -227,13 +229,18 @@ namespace JCAP.Services.Implementations
                     _logger.LogInformation("Chạy chế độ Mock Payment khi mua gói tháng cho User: {UserId}, Plan: {PlanId}", userId, plan.Id);
 
                     var now = DateTime.UtcNow;
-                    var startFrom = user.SubscriptionExpiresAt.HasValue && user.SubscriptionExpiresAt.Value > now
-                        ? user.SubscriptionExpiresAt.Value
+                    bool hadActiveSub = user.SubscriptionExpiresAt.HasValue && user.SubscriptionExpiresAt.Value > now;
+                    var startFrom = hadActiveSub
+                        ? user.SubscriptionExpiresAt!.Value
                         : now;
 
                     user.SubscriptionPlanId = plan.Id;
                     user.SubscriptionStartedAt = now;
                     user.SubscriptionExpiresAt = startFrom.AddDays(plan.DurationDays);
+                    if (!hadActiveSub)
+                    {
+                        user.AllowAutoUseExtraCredits = false;
+                    }
 
                     var mockSubTx = new CreditTransaction
                     {
@@ -414,9 +421,19 @@ namespace JCAP.Services.Implementations
 
             // Issue #118: Chỉ hiển thị giao dịch nạp (TopUp, Subscription), không hiển thị các khoản tiêu dùng (Deduct)
             // để tránh nổ database và giữ lịch sử giao dịch sạch sẽ.
+            // Nếu đang ở chế độ Test (Sandbox), chỉ hiển thị các giao dịch phát sinh trong Sandbox để cô lập với lịch sử thật.
+            var sandboxBackup = ParseSandboxBackup(user.SandboxBackupJson);
             var query = _dbContext.CreditTransactions
                 .AsNoTracking()
                 .Where(t => t.UserId == userId && t.Type != "Deduct");
+
+            if (sandboxBackup != null)
+            {
+                var enteredAt = sandboxBackup.EnteredAtUtc;
+                query = query.Where(t =>
+                    (t.Description != null && t.Description.Contains("[Sandbox]"))
+                    || t.CreatedAt >= enteredAt);
+            }
 
             var totalCount = await query.CountAsync();
             var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
@@ -569,13 +586,18 @@ namespace JCAP.Services.Implementations
 
                     // Gia hạn nối tiếp: nếu gói hiện tại còn hiệu lực thì cộng dồn từ ngày hết hạn cũ,
                     // không cắt ngắn thời gian người dùng đã trả tiền.
-                    var startFrom = user.SubscriptionExpiresAt.HasValue && user.SubscriptionExpiresAt.Value > now
-                        ? user.SubscriptionExpiresAt.Value
+                    bool hadActiveSub = user.SubscriptionExpiresAt.HasValue && user.SubscriptionExpiresAt.Value > now;
+                    var startFrom = hadActiveSub
+                        ? user.SubscriptionExpiresAt!.Value
                         : now;
 
                     user.SubscriptionPlanId = plan.Id;
                     user.SubscriptionStartedAt = now;
                     user.SubscriptionExpiresAt = startFrom.AddDays(plan.DurationDays);
+                    if (!hadActiveSub)
+                    {
+                        user.AllowAutoUseExtraCredits = false;
+                    }
 
                     await _userManager.UpdateAsync(user);
 
@@ -954,11 +976,20 @@ namespace JCAP.Services.Implementations
             }
 
             var now = DateTime.UtcNow;
+            var sandboxBackup = ParseSandboxBackup(user.SandboxBackupJson);
+            bool isSandboxMode = sandboxBackup != null;
             bool hasActiveSub = user.SubscriptionExpiresAt.HasValue && user.SubscriptionExpiresAt.Value > now;
 
             // Nếu người dùng chưa đăng ký gói tháng hoặc gói đã hết hạn -> KHÔNG tự động gán gói Pro mặc định
+            // đồng thời tự động tắt công tắc tự dùng Credit dự phòng trong DB.
             if (!hasActiveSub)
             {
+                if (user.AllowAutoUseExtraCredits)
+                {
+                    user.AllowAutoUseExtraCredits = false;
+                    await _userManager.UpdateAsync(user);
+                }
+
                 var expiredPlan = SubscriptionPlanCatalog.Find(user.SubscriptionPlanId);
                 bool hadPlanBefore = user.SubscriptionExpiresAt.HasValue && expiredPlan != null;
 
@@ -977,12 +1008,14 @@ namespace JCAP.Services.Implementations
                     FiveHourResetsInText = "Chưa kích hoạt gói tháng",
 
                     ExtraCreditBalance = user.CreditBalance,
+                    AllowAutoUseExtraCredits = false,
                     PlanId = hadPlanBefore ? expiredPlan!.Id : string.Empty,
                     PlanName = hadPlanBefore ? $"{expiredPlan!.Name} (Đã hết hạn)" : "Chưa đăng ký gói hội viên",
                     PlanTier = hadPlanBefore ? expiredPlan!.Tier : "Free",
                     HasActiveSubscription = false,
                     SubscriptionExpiresAt = user.SubscriptionExpiresAt,
-                    SubscriptionDaysRemaining = 0
+                    SubscriptionDaysRemaining = 0,
+                    IsSandboxMode = isSandboxMode
                 };
 
                 return ApiResponse<UserQuotaDto>.Ok(inactiveDto, "Người dùng hiện chưa có gói hội viên tháng đang hoạt động.");
@@ -998,11 +1031,20 @@ namespace JCAP.Services.Implementations
 
             // Chỉ đếm các giao dịch Deduct được chi trả bởi gói tháng (CoveredBySubscription = true hoặc Description bắt đầu bằng "[Gói tháng]")
             // để không đếm lẫn các lượt trừ từ CreditBalance nạp lẻ (pay-as-you-go).
+            // Nếu đang trong chế độ Sandbox, chỉ tính các giao dịch phát sinh trong phiên Sandbox để cô lập với dữ liệu thật.
             var subDeductQuery = _dbContext.CreditTransactions
                 .AsNoTracking()
                 .Where(t => t.UserId == userId
                     && t.Type == "Deduct"
                     && (t.CoveredBySubscription || (t.Description != null && t.Description.StartsWith("[Gói tháng]"))));
+
+            if (sandboxBackup != null)
+            {
+                var enteredAt = sandboxBackup.EnteredAtUtc;
+                subDeductQuery = subDeductQuery.Where(t =>
+                    t.CreatedAt >= enteredAt
+                    || (t.Description != null && t.Description.Contains("[Sandbox]")));
+            }
 
             // 1. Tính tổng credit bị khấu trừ trong 5 giờ qua từ các giao dịch gói tháng
             var used5h = await subDeductQuery
@@ -1093,15 +1135,447 @@ namespace JCAP.Services.Implementations
                 FiveHourResetsInText = fiveHourResetsText,
 
                 ExtraCreditBalance = user.CreditBalance,
+                AllowAutoUseExtraCredits = user.AllowAutoUseExtraCredits,
                 PlanId = plan.Id,
                 PlanName = plan.Name,
                 PlanTier = plan.Tier,
                 HasActiveSubscription = true,
                 SubscriptionExpiresAt = user.SubscriptionExpiresAt,
-                SubscriptionDaysRemaining = daysRemaining
+                SubscriptionDaysRemaining = daysRemaining,
+                IsSandboxMode = isSandboxMode
             };
 
             return ApiResponse<UserQuotaDto>.Ok(dto, "Lấy thông tin hạn ngạch thành công.");
+        }
+
+        public async Task<ApiResponse<AutoUseExtraCreditsResponseDto>> UpdateAutoUseExtraCreditsAsync(string userId, bool enabled)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+            {
+                return ApiResponse<AutoUseExtraCreditsResponseDto>.Fail("Không tìm thấy người dùng.");
+            }
+
+            var now = DateTime.UtcNow;
+            bool hasActiveSub = user.SubscriptionExpiresAt.HasValue && user.SubscriptionExpiresAt.Value > now;
+
+            if (!hasActiveSub)
+            {
+                if (user.AllowAutoUseExtraCredits)
+                {
+                    user.AllowAutoUseExtraCredits = false;
+                    await _userManager.UpdateAsync(user);
+                }
+
+                if (enabled)
+                {
+                    return ApiResponse<AutoUseExtraCreditsResponseDto>.Fail(
+                        "Bạn cần có Gói hội viên tháng đang hoạt động để bật tính năng tự dùng Credit dự phòng.");
+                }
+
+                return ApiResponse<AutoUseExtraCreditsResponseDto>.Ok(new AutoUseExtraCreditsResponseDto
+                {
+                    AllowAutoUseExtraCredits = false,
+                    ExtraCreditBalance = user.CreditBalance,
+                    HasActiveSubscription = false
+                }, "Đã tắt tính năng tự dùng Credit nạp thêm.");
+            }
+
+            if (enabled)
+            {
+                if (user.CreditBalance < MinimumCreditRequired)
+                {
+                    if (user.AllowAutoUseExtraCredits)
+                    {
+                        user.AllowAutoUseExtraCredits = false;
+                        await _userManager.UpdateAsync(user);
+                    }
+
+                    return ApiResponse<AutoUseExtraCreditsResponseDto>.Fail(
+                        $"Bạn không đủ credit (hiện có {user.CreditBalance} credit, cần ít nhất {MinimumCreditRequired} credit). Hãy nạp thêm credit để được mở tính năng này.");
+                }
+
+                user.AllowAutoUseExtraCredits = true;
+                await _userManager.UpdateAsync(user);
+
+                return ApiResponse<AutoUseExtraCreditsResponseDto>.Ok(new AutoUseExtraCreditsResponseDto
+                {
+                    AllowAutoUseExtraCredits = true,
+                    ExtraCreditBalance = user.CreditBalance,
+                    HasActiveSubscription = true
+                }, "Đã bật: tự dùng Credit nạp thêm khi hết hạn mức gói tháng.");
+            }
+
+            user.AllowAutoUseExtraCredits = false;
+            await _userManager.UpdateAsync(user);
+
+            return ApiResponse<AutoUseExtraCreditsResponseDto>.Ok(new AutoUseExtraCreditsResponseDto
+            {
+                AllowAutoUseExtraCredits = false,
+                ExtraCreditBalance = user.CreditBalance,
+                HasActiveSubscription = true
+            }, "Đã tắt: khi hết hạn mức gói tháng, cuộc trò chuyện sẽ tạm dừng chờ hồi phục.");
+        }
+
+        public async Task<ApiResponse<UserQuotaDto>> SimulateTimeAdvanceAsync(string userId, double hours, int days)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+            {
+                return ApiResponse<UserQuotaDto>.Fail("Không tìm thấy người dùng.");
+            }
+
+            var totalShift = TimeSpan.FromDays(days) + TimeSpan.FromHours(hours);
+            if (totalShift <= TimeSpan.Zero)
+            {
+                return ApiResponse<UserQuotaDto>.Fail("Thời gian giả lập phải lớn hơn 0.");
+            }
+
+            // 1. Lùi mốc gói tháng (nếu có) về quá khứ -> giả lập thời gian trôi qua
+            if (user.SubscriptionStartedAt.HasValue)
+            {
+                user.SubscriptionStartedAt = user.SubscriptionStartedAt.Value.Subtract(totalShift);
+            }
+            if (user.SubscriptionExpiresAt.HasValue)
+            {
+                user.SubscriptionExpiresAt = user.SubscriptionExpiresAt.Value.Subtract(totalShift);
+            }
+
+            // Nếu sau khi tua mà gói đã hết hạn -> tự động tắt công tắc tự dùng Credit dự phòng
+            if (!user.SubscriptionExpiresAt.HasValue || user.SubscriptionExpiresAt.Value <= DateTime.UtcNow)
+            {
+                user.AllowAutoUseExtraCredits = false;
+            }
+
+            await _userManager.UpdateAsync(user);
+
+            // 2. Lùi mốc các giao dịch Deduct gói tháng để test hồi phục chu kỳ 5h / 7 ngày.
+            // Nếu đang ở chế độ Sandbox, chỉ dịch chuyển các giao dịch phát sinh trong Sandbox để không ảnh hưởng lịch sử thật.
+            var sandboxBackup = ParseSandboxBackup(user.SandboxBackupJson);
+            var subDeductQuery = _dbContext.CreditTransactions
+                .Where(t => t.UserId == userId
+                    && t.Type == "Deduct"
+                    && (t.CoveredBySubscription || (t.Description != null && t.Description.StartsWith("[Gói tháng]"))));
+
+            if (sandboxBackup != null)
+            {
+                var enteredAt = sandboxBackup.EnteredAtUtc;
+                subDeductQuery = subDeductQuery.Where(t =>
+                    t.CreatedAt >= enteredAt
+                    || (t.Description != null && t.Description.Contains("[Sandbox]")));
+            }
+
+            var subDeducts = await subDeductQuery.ToListAsync();
+
+            foreach (var tx in subDeducts)
+            {
+                tx.CreatedAt = tx.CreatedAt.Subtract(totalShift);
+                if (sandboxBackup != null && (tx.Description == null || !tx.Description.Contains("[Sandbox]")))
+                {
+                    tx.Description = string.IsNullOrWhiteSpace(tx.Description)
+                        ? "[Gói tháng] [Sandbox]"
+                        : $"{tx.Description} [Sandbox]";
+                }
+            }
+
+            if (subDeducts.Count > 0)
+            {
+                await _dbContext.SaveChangesAsync();
+            }
+
+            if (sandboxBackup != null)
+            {
+                var sandboxSubs = await _dbContext.CreditTransactions
+                    .Where(t => t.UserId == userId
+                        && t.Type == "Subscription"
+                        && t.Description != null
+                        && t.Description.Contains("[Sandbox]"))
+                    .ToListAsync();
+
+                if (sandboxSubs.Count > 0)
+                {
+                    foreach (var tx in sandboxSubs)
+                    {
+                        tx.CreatedAt = tx.CreatedAt.Subtract(totalShift);
+                    }
+                    await _dbContext.SaveChangesAsync();
+                }
+            }
+
+            var quotaRes = await GetUserQuotaAsync(userId);
+            var label = days > 0 ? $"{days} ngày" : $"{hours:0.#} giờ";
+            if (quotaRes.Success && quotaRes.Data != null)
+            {
+                quotaRes.Message = $"Đã giả lập tua nhanh +{label}.";
+            }
+            return quotaRes;
+        }
+
+        public async Task<ApiResponse<UserQuotaDto>> SimulateExhaustQuotaAsync(string userId, string scope)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+            {
+                return ApiResponse<UserQuotaDto>.Fail("Không tìm thấy người dùng.");
+            }
+
+            var now = DateTime.UtcNow;
+            var sandboxBackup = ParseSandboxBackup(user.SandboxBackupJson);
+            bool hasActiveSub = user.SubscriptionExpiresAt.HasValue && user.SubscriptionExpiresAt.Value > now;
+            if (!hasActiveSub)
+            {
+                return ApiResponse<UserQuotaDto>.Fail("Tài khoản chưa có gói tháng đang hoạt động để giả lập hết token.");
+            }
+
+            var plan = SubscriptionPlanCatalog.FindOrDefault(user.SubscriptionPlanId);
+            var subDeductQuery = _dbContext.CreditTransactions
+                .AsNoTracking()
+                .Where(t => t.UserId == userId
+                    && t.Type == "Deduct"
+                    && (t.CoveredBySubscription || (t.Description != null && t.Description.StartsWith("[Gói tháng]"))));
+
+            if (sandboxBackup != null)
+            {
+                var enteredAt = sandboxBackup.EnteredAtUtc;
+                subDeductQuery = subDeductQuery.Where(t =>
+                    t.CreatedAt >= enteredAt
+                    || (t.Description != null && t.Description.Contains("[Sandbox]")));
+            }
+
+            bool isWeek = string.Equals(scope, "week", StringComparison.OrdinalIgnoreCase);
+            int missingToExhaust;
+
+            if (isWeek)
+            {
+                var usedWeek = await subDeductQuery
+                    .Where(t => t.CreatedAt >= now.AddDays(-7))
+                    .SumAsync(t => -t.Amount);
+                missingToExhaust = Math.Max(0, plan.WeeklyQuota - usedWeek);
+            }
+            else
+            {
+                var used5h = await subDeductQuery
+                    .Where(t => t.CreatedAt >= now.AddHours(-5))
+                    .SumAsync(t => -t.Amount);
+                missingToExhaust = Math.Max(0, plan.FiveHourQuota - used5h);
+            }
+
+            if (missingToExhaust > 0)
+            {
+                string sandboxTag = sandboxBackup != null ? " [Sandbox]" : string.Empty;
+                _dbContext.CreditTransactions.Add(new CreditTransaction
+                {
+                    UserId = userId,
+                    Amount = -missingToExhaust,
+                    Type = "Deduct",
+                    Status = "Paid",
+                    CoveredBySubscription = true,
+                    SubscriptionPlanId = plan.Id,
+                    Description = $"[Gói tháng] Giả lập dùng hết hạn mức {(isWeek ? "tuần" : "5 giờ")} (Test){sandboxTag}",
+                    CreatedAt = now
+                });
+                await _dbContext.SaveChangesAsync();
+            }
+
+            var quotaRes = await GetUserQuotaAsync(userId);
+            if (quotaRes.Success && quotaRes.Data != null)
+            {
+                quotaRes.Message = $"Đã giả lập dùng hết hạn mức {(isWeek ? "tuần" : "5 giờ")} của {plan.Name}.";
+            }
+            return quotaRes;
+        }
+
+        public async Task<ApiResponse<UserQuotaDto>> SimulateSetCreditBalanceAsync(string userId, int amount)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+            {
+                return ApiResponse<UserQuotaDto>.Fail("Không tìm thấy người dùng.");
+            }
+
+            int clamped = Math.Clamp(amount, 0, 100000);
+            user.CreditBalance = clamped;
+            await _userManager.UpdateAsync(user);
+
+            var quotaRes = await GetUserQuotaAsync(userId);
+            if (quotaRes.Success && quotaRes.Data != null)
+            {
+                quotaRes.Message = $"Đã đặt số dư Credit về {clamped} credit (Chế độ Test).";
+            }
+            return quotaRes;
+        }
+
+        public async Task<ApiResponse<UserQuotaDto>> ToggleSandboxModeAsync(string userId, bool enabled)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+            {
+                return ApiResponse<UserQuotaDto>.Fail("Không tìm thấy người dùng.");
+            }
+
+            var existingBackup = ParseSandboxBackup(user.SandboxBackupJson);
+
+            if (enabled)
+            {
+                var now = DateTime.UtcNow;
+
+                // Nếu chưa ở chế độ Sandbox -> chụp nguyên trạng dữ liệu thật hiện tại vào SandboxBackupJson
+                // (KHÔNG hardcode bất kỳ con số nào; luôn lấy đúng CreditBalance & gói thật ngay tại thời điểm bật).
+                if (existingBackup == null)
+                {
+                    var snapshot = new SandboxBackupState
+                    {
+                        CreditBalance = user.CreditBalance,
+                        SubscriptionPlanId = user.SubscriptionPlanId,
+                        SubscriptionStartedAt = user.SubscriptionStartedAt,
+                        SubscriptionExpiresAt = user.SubscriptionExpiresAt,
+                        AllowAutoUseExtraCredits = user.AllowAutoUseExtraCredits,
+                        EnteredAtUtc = now
+                    };
+                    user.SandboxBackupJson = JsonSerializer.Serialize(snapshot);
+                }
+                else
+                {
+                    // Đã ở trong Sandbox và muốn reset lại về trạng thái trắng (0 xu, không gói) mà không ghi đè bản sao lưu thật
+                    await CleanupSandboxTransactionsAsync(userId, existingBackup.EnteredAtUtc);
+                    existingBackup.EnteredAtUtc = now;
+                    user.SandboxBackupJson = JsonSerializer.Serialize(existingBackup);
+                }
+
+                // Reset trạng thái kiểm thử về 0 xu, chưa có gói tháng, công tắc tắt
+                user.CreditBalance = 0;
+                user.SubscriptionPlanId = null;
+                user.SubscriptionStartedAt = null;
+                user.SubscriptionExpiresAt = null;
+                user.AllowAutoUseExtraCredits = false;
+
+                await _userManager.UpdateAsync(user);
+
+                var quotaOn = await GetUserQuotaAsync(userId);
+                if (quotaOn.Success && quotaOn.Data != null)
+                {
+                    quotaOn.Message = "Đã bật Chế độ Test (Sandbox): tài khoản tạm về 0 xu & không có gói. Dữ liệu thật đã được lưu an toàn.";
+                }
+                return quotaOn;
+            }
+
+            // Tắt chế độ Sandbox -> khôi phục đúng bản sao lưu thật & xóa các giao dịch phát sinh trong Sandbox
+            if (existingBackup == null)
+            {
+                var currentQuota = await GetUserQuotaAsync(userId);
+                if (currentQuota.Success && currentQuota.Data != null)
+                {
+                    currentQuota.Message = "Tài khoản hiện không ở Chế độ Test (Sandbox).";
+                }
+                return currentQuota;
+            }
+
+            await CleanupSandboxTransactionsAsync(userId, existingBackup.EnteredAtUtc);
+
+            user.CreditBalance = existingBackup.CreditBalance;
+            user.SubscriptionPlanId = existingBackup.SubscriptionPlanId;
+            user.SubscriptionStartedAt = existingBackup.SubscriptionStartedAt;
+            user.SubscriptionExpiresAt = existingBackup.SubscriptionExpiresAt;
+            user.AllowAutoUseExtraCredits = existingBackup.AllowAutoUseExtraCredits;
+            user.SandboxBackupJson = null;
+
+            await _userManager.UpdateAsync(user);
+
+            var quotaOff = await GetUserQuotaAsync(userId);
+            if (quotaOff.Success && quotaOff.Data != null)
+            {
+                quotaOff.Message = $"Đã tắt Chế độ Test: khôi phục nguyên trạng số dư thật ({user.CreditBalance} credit) và gói hội viên.";
+            }
+            return quotaOff;
+        }
+
+        public async Task<ApiResponse<UserQuotaDto>> SimulateGrantSubscriptionAsync(string userId, string planId)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+            {
+                return ApiResponse<UserQuotaDto>.Fail("Không tìm thấy người dùng.");
+            }
+
+            var plan = SubscriptionPlanCatalog.Find(planId);
+            if (plan == null)
+            {
+                return ApiResponse<UserQuotaDto>.Fail("Gói hội viên không hợp lệ (hỗ trợ plan-pro hoặc plan-promax).");
+            }
+
+            var now = DateTime.UtcNow;
+            bool hadActiveSub = user.SubscriptionExpiresAt.HasValue && user.SubscriptionExpiresAt.Value > now;
+            var startFrom = hadActiveSub ? user.SubscriptionExpiresAt!.Value : now;
+
+            user.SubscriptionPlanId = plan.Id;
+            user.SubscriptionStartedAt = now;
+            user.SubscriptionExpiresAt = startFrom.AddDays(plan.DurationDays);
+            user.AllowAutoUseExtraCredits = false;
+
+            string sandboxTag = ParseSandboxBackup(user.SandboxBackupJson) != null ? " [Sandbox]" : string.Empty;
+            _dbContext.CreditTransactions.Add(new CreditTransaction
+            {
+                UserId = userId,
+                Amount = plan.WeeklyQuota,
+                AmountVnd = plan.Price,
+                SubscriptionPlanId = plan.Id,
+                Type = "Subscription",
+                Description = $"Đăng ký {plan.Name} ({plan.Id}){sandboxTag}",
+                Status = "Paid",
+                CreatedAt = now
+            });
+
+            await _userManager.UpdateAsync(user);
+            await _dbContext.SaveChangesAsync();
+
+            var quotaRes = await GetUserQuotaAsync(userId);
+            if (quotaRes.Success && quotaRes.Data != null)
+            {
+                quotaRes.Message = $"Đã gán {plan.Name} ({plan.DurationDays} ngày) cho Chế độ Test.";
+            }
+            return quotaRes;
+        }
+
+        private async Task CleanupSandboxTransactionsAsync(string userId, DateTime enteredAtUtc)
+        {
+            var sandboxTxs = await _dbContext.CreditTransactions
+                .Where(t => t.UserId == userId
+                    && ((t.Description != null && t.Description.Contains("[Sandbox]"))
+                        || t.CreatedAt >= enteredAtUtc))
+                .ToListAsync();
+
+            if (sandboxTxs.Count > 0)
+            {
+                _dbContext.CreditTransactions.RemoveRange(sandboxTxs);
+                await _dbContext.SaveChangesAsync();
+            }
+        }
+
+        private static SandboxBackupState? ParseSandboxBackup(string? json)
+        {
+            if (string.IsNullOrWhiteSpace(json))
+            {
+                return null;
+            }
+
+            try
+            {
+                return JsonSerializer.Deserialize<SandboxBackupState>(json);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private sealed class SandboxBackupState
+        {
+            public int CreditBalance { get; set; }
+            public string? SubscriptionPlanId { get; set; }
+            public DateTime? SubscriptionStartedAt { get; set; }
+            public DateTime? SubscriptionExpiresAt { get; set; }
+            public bool AllowAutoUseExtraCredits { get; set; }
+            public DateTime EnteredAtUtc { get; set; }
         }
     }
 }

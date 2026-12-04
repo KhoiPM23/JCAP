@@ -19,6 +19,9 @@ namespace JCAP.DTOs.Credit
         // Số dư Credit nạp thêm (Extra Credit Balance)
         public int ExtraCreditBalance { get; set; }
 
+        // Công tắc cho phép tự động dùng Credit nạp thêm khi hết hạn mức gói tháng (lưu trong DB)
+        public bool AllowAutoUseExtraCredits { get; set; }
+
         // Thông tin gói
         public string PlanId { get; set; } = "plan-pro";
         public string PlanName { get; set; } = "Gói Tháng Pro (Cơ Bản)";
@@ -26,5 +29,20 @@ namespace JCAP.DTOs.Credit
         public bool HasActiveSubscription { get; set; }
         public DateTime? SubscriptionExpiresAt { get; set; }
         public int SubscriptionDaysRemaining { get; set; }
+
+        // Trạng thái chế độ Test (Sandbox) — chỉ dùng trong môi trường Development
+        public bool IsSandboxMode { get; set; }
+    }
+
+    public class UpdateAutoUseExtraCreditsRequestDto
+    {
+        public bool Enabled { get; set; }
+    }
+
+    public class AutoUseExtraCreditsResponseDto
+    {
+        public bool AllowAutoUseExtraCredits { get; set; }
+        public int ExtraCreditBalance { get; set; }
+        public bool HasActiveSubscription { get; set; }
     }
 }

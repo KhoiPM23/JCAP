@@ -175,6 +175,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
   const quotaGuardInput = {
     isAdmin,
     hasActiveSubscription: session?.hasActiveSubscription,
+    allowAutoUseExtraCredits: session?.allowAutoUseExtraCredits,
     isSubscriptionQuotaExhausted: session?.isSubscriptionQuotaExhausted,
     remainingSubscriptionQuota: session?.remainingSubscriptionQuota,
     creditBalance: effectiveCreditBalance,
@@ -1356,6 +1357,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
         const initialAllowed = canSendRoleplayTurn({
           isAdmin,
           hasActiveSubscription: res.data.hasActiveSubscription,
+          allowAutoUseExtraCredits: res.data.allowAutoUseExtraCredits,
           isSubscriptionQuotaExhausted: res.data.isSubscriptionQuotaExhausted,
           remainingSubscriptionQuota: res.data.remainingSubscriptionQuota,
           creditBalance: res.data.creditBalance ?? user?.creditBalance,
@@ -1364,7 +1366,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
         if (!initialAllowed && res.data.status !== 'Completed') {
           const msg =
             res.data.creditWarningMessage ||
-            'Bạn chưa có đủ Credit (0 xu). Mặc dù bước khởi tạo kịch bản là miễn phí, việc trò chuyện với AI có tính phí — vui lòng nạp thêm Credit hoặc đăng ký Gói tháng để bắt đầu hội thoại.';
+            'Bạn chưa có đủ Credit (cần tối thiểu 5 xu). Vui lòng nạp thêm Credit hoặc đăng ký Gói tháng để bắt đầu hội thoại.';
           setQuotaBlockedMessage(msg);
           setToastMessage(msg);
           setTimeout(() => setToastMessage(null), 5500);
@@ -1372,6 +1374,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
           const initWarn = resolveRoleplayCreditWarning({
             isAdmin,
             hasActiveSubscription: res.data.hasActiveSubscription,
+            allowAutoUseExtraCredits: res.data.allowAutoUseExtraCredits,
             isSubscriptionQuotaExhausted: res.data.isSubscriptionQuotaExhausted,
             remainingSubscriptionQuota: res.data.remainingSubscriptionQuota,
             creditBalance: res.data.creditBalance ?? user?.creditBalance,
@@ -1965,6 +1968,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
           const nextAllowed = canSendRoleplayTurn({
             isAdmin,
             hasActiveSubscription: turn.hasActiveSubscription ?? session?.hasActiveSubscription,
+            allowAutoUseExtraCredits: turn.allowAutoUseExtraCredits ?? session?.allowAutoUseExtraCredits,
             isSubscriptionQuotaExhausted: turn.isSubscriptionQuotaExhausted ?? session?.isSubscriptionQuotaExhausted,
             remainingSubscriptionQuota:
               turn.remainingSubscriptionQuota !== undefined
@@ -1979,6 +1983,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
             const postTurnWarn = resolveRoleplayCreditWarning({
               isAdmin,
               hasActiveSubscription: turn.hasActiveSubscription ?? session?.hasActiveSubscription,
+              allowAutoUseExtraCredits: turn.allowAutoUseExtraCredits ?? session?.allowAutoUseExtraCredits,
               isSubscriptionQuotaExhausted: turn.isSubscriptionQuotaExhausted ?? session?.isSubscriptionQuotaExhausted,
               remainingSubscriptionQuota:
                 turn.remainingSubscriptionQuota !== undefined
@@ -2021,6 +2026,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
             isNaturallyConcluded: turn.isNaturallyConcluded ?? prev.isNaturallyConcluded,
             creditBalance: turn.creditBalance ?? prev.creditBalance,
             hasActiveSubscription: turn.hasActiveSubscription ?? prev.hasActiveSubscription,
+            allowAutoUseExtraCredits: turn.allowAutoUseExtraCredits ?? prev.allowAutoUseExtraCredits,
             remainingSubscriptionQuota:
               turn.remainingSubscriptionQuota !== undefined
                 ? turn.remainingSubscriptionQuota
@@ -4260,8 +4266,10 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                     <div className="min-w-0">
                       <p className="font-bold text-rose-950 text-sm">
                         {session?.hasActiveSubscription && session?.isSubscriptionQuotaExhausted
-                          ? 'Đã hết hạn mức token Gói tháng và không còn xu dự phòng (0 xu)'
-                          : 'Bạn chưa đủ Credit để trò chuyện với AI (0 xu)'}
+                          ? (!session?.allowAutoUseExtraCredits
+                            ? 'Đã hết hạn mức token Gói tháng (tự dùng Credit dự phòng đang tắt)'
+                            : `Đã hết hạn mức token Gói tháng và không đủ Credit dự phòng (${effectiveCreditBalance ?? 0}/5 xu tối thiểu)`)
+                          : `Bạn chưa đủ Credit để trò chuyện với AI (${effectiveCreditBalance ?? 0}/5 xu tối thiểu)`}
                       </p>
                       <p className="text-[11px] text-rose-800 leading-relaxed mt-0.5">
                         {quotaBlockedMessage ||

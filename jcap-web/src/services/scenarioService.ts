@@ -302,15 +302,29 @@ export const scenarioService = {
     }
   },
 
-  async suggestKnowledge(payload: {
-    scenarioTitle: string;
-    scenarioDescription?: string;
-    jlptLevel: string;
-    type: 'vocab' | 'grammar';
-    query?: string;
-    limit?: number;
-    excludeIds?: number[];
-  }): Promise<ApiResponse<{ items: KnowledgeSearchItem[]; usedAi: boolean }>> {
+  async suggestKnowledge(
+    payload: {
+      scenarioTitle: string;
+      scenarioDescription?: string;
+      aiPersona?: string;
+      missions?: string[];
+      jlptLevel: string;
+      type: 'vocab' | 'grammar';
+      query?: string;
+      limit?: number;
+      excludeIds?: number[];
+      excludeTexts?: string[];
+    },
+    signal?: AbortSignal
+  ): Promise<
+    ApiResponse<{
+      items: KnowledgeSearchItem[];
+      usedAi: boolean;
+      fromRepositoryCount?: number;
+      fromAiExternalCount?: number;
+      cancelled?: boolean;
+    }>
+  > {
     const token = localStorage.getItem('jcap_token');
     try {
       const response = await fetch(resolveApiUrl('/api/admin/scenarios/suggest-knowledge'), {
@@ -320,11 +334,24 @@ export const scenarioService = {
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(payload),
+        signal,
       });
-      const result = (await response.json().catch(() => null)) as ApiResponse<{ items: KnowledgeSearchItem[]; usedAi: boolean }> | null;
-      return result || { success: false, message: 'Không thể gợi ý học liệu từ kho.' };
-    } catch {
-      return { success: false, message: 'Lỗi kết nối khi gợi ý học liệu từ kho.' };
+      const result = (await response.json().catch(() => null)) as ApiResponse<{
+        items: KnowledgeSearchItem[];
+        usedAi: boolean;
+        fromRepositoryCount?: number;
+        fromAiExternalCount?: number;
+      }> | null;
+      return result || { success: false, message: 'Không thể gợi ý học liệu từ kho và AI.' };
+    } catch (err: any) {
+      if (err?.name === 'AbortError') {
+        return {
+          success: false,
+          data: { items: [], usedAi: false, cancelled: true },
+          message: 'Đã hủy thao tác gợi ý thông minh.',
+        };
+      }
+      return { success: false, message: 'Lỗi kết nối khi gợi ý học liệu.' };
     }
   },
 

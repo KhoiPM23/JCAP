@@ -618,7 +618,7 @@ public class ScenarioService : IScenarioService
                     Title = string.IsNullOrWhiteSpace(levelDto.Title) ? $"{scenario.Title} ({normalizedLevel})" : levelDto.Title.Trim(),
                     Description = string.IsNullOrWhiteSpace(levelDto.Description) ? $"Cấu hình {normalizedLevel} cho {scenario.Title}" : levelDto.Description.Trim(),
                     AiPersona = string.IsNullOrWhiteSpace(levelDto.AiPersona) ? "Nhân viên hỗ trợ / Hướng dẫn viên" : levelDto.AiPersona.Trim(),
-                    CreditCost = levelDto.CreditCost > 0 ? levelDto.CreditCost : 5,
+                    CreditCost = 0,
                     Status = string.IsNullOrWhiteSpace(levelDto.Status) ? "Published" : levelDto.Status.Trim(),
                     CreatedAt = DateTime.UtcNow
                 };
@@ -646,14 +646,26 @@ public class ScenarioService : IScenarioService
 
                 foreach (var vDto in FilterDistinctKnowledgeVocabs(levelDto.TargetVocabularies))
                 {
-                    var master = vocabsById[vDto.VocabularyId!.Value];
-                    levelConfig.TargetVocabularies.Add(BuildTargetVocabulary(0, master));
+                    if (vDto.VocabularyId is > 0 && vocabsById.TryGetValue(vDto.VocabularyId.Value, out var master))
+                    {
+                        levelConfig.TargetVocabularies.Add(BuildTargetVocabulary(0, master));
+                    }
+                    else
+                    {
+                        levelConfig.TargetVocabularies.Add(BuildExternalTargetVocabulary(0, vDto));
+                    }
                 }
 
                 foreach (var gDto in FilterDistinctKnowledgeGrammars(levelDto.TargetGrammars))
                 {
-                    var master = grammarsById[gDto.GrammarId!.Value];
-                    levelConfig.TargetGrammars.Add(BuildTargetGrammar(0, master));
+                    if (gDto.GrammarId is > 0 && grammarsById.TryGetValue(gDto.GrammarId.Value, out var master))
+                    {
+                        levelConfig.TargetGrammars.Add(BuildTargetGrammar(0, master));
+                    }
+                    else
+                    {
+                        levelConfig.TargetGrammars.Add(BuildExternalTargetGrammar(0, gDto));
+                    }
                 }
 
                 scenario.LevelConfigurations.Add(levelConfig);
@@ -747,7 +759,7 @@ public class ScenarioService : IScenarioService
                     existingConfig.Title = string.IsNullOrWhiteSpace(levelDto.Title) ? $"{scenario.Title} ({normalizedLevel})" : levelDto.Title.Trim();
                     existingConfig.Description = string.IsNullOrWhiteSpace(levelDto.Description) ? $"Cấu hình {normalizedLevel} cho {scenario.Title}" : levelDto.Description.Trim();
                     existingConfig.AiPersona = string.IsNullOrWhiteSpace(levelDto.AiPersona) ? "Nhân viên hỗ trợ / Hướng dẫn viên" : levelDto.AiPersona.Trim();
-                    existingConfig.CreditCost = levelDto.CreditCost > 0 ? levelDto.CreditCost : 5;
+                    existingConfig.CreditCost = 0;
                     existingConfig.Status = "Published";
                     existingConfig.UpdatedAt = DateTime.UtcNow;
 
@@ -805,30 +817,44 @@ public class ScenarioService : IScenarioService
                         missionToDeactivate.IsActive = false;
                     }
 
-                    // Update TargetVocabularies in-place (strictly hydrated from central Vocabularies repository)
+                    // Update TargetVocabularies in-place (supports both central repository & AI-generated items)
                     var existingVocabs = existingConfig.TargetVocabularies.ToList();
                     var incomingVocabs = FilterDistinctKnowledgeVocabs(levelDto.TargetVocabularies);
 
                     var handledVocabIds = new HashSet<int>();
                     foreach (var vDto in incomingVocabs)
                     {
-                        var masterVocab = vocabsById[vDto.VocabularyId!.Value];
+                        Vocabulary? masterVocab = vDto.VocabularyId is > 0 && vocabsById.TryGetValue(vDto.VocabularyId.Value, out var mv) ? mv : null;
                         TargetVocabulary? vocab = null;
                         if (vDto.Id.HasValue && vDto.Id.Value > 0)
                         {
                             vocab = existingVocabs.FirstOrDefault(v => v.Id == vDto.Id.Value && !handledVocabIds.Contains(v.Id));
                         }
-                        vocab ??= existingVocabs.FirstOrDefault(v => v.VocabularyId == masterVocab.Id && !handledVocabIds.Contains(v.Id));
+                        if (masterVocab != null)
+                        {
+                            vocab ??= existingVocabs.FirstOrDefault(v => v.VocabularyId == masterVocab.Id && !handledVocabIds.Contains(v.Id));
+                        }
+                        else
+                        {
+                            vocab ??= existingVocabs.FirstOrDefault(v =>
+                                !v.VocabularyId.HasValue &&
+                                string.Equals(v.Word, vDto.Word.Trim(), StringComparison.OrdinalIgnoreCase) &&
+                                !handledVocabIds.Contains(v.Id));
+                        }
                         vocab ??= existingVocabs.FirstOrDefault(v => !handledVocabIds.Contains(v.Id));
 
                         if (vocab != null)
                         {
                             handledVocabIds.Add(vocab.Id);
-                            ApplyMasterVocabulary(vocab, masterVocab);
+                            if (masterVocab != null) ApplyMasterVocabulary(vocab, masterVocab);
+                            else ApplyExternalVocabulary(vocab, vDto);
                         }
                         else
                         {
-                            existingConfig.TargetVocabularies.Add(BuildTargetVocabulary(existingConfig.Id, masterVocab));
+                            existingConfig.TargetVocabularies.Add(
+                                masterVocab != null
+                                    ? BuildTargetVocabulary(existingConfig.Id, masterVocab)
+                                    : BuildExternalTargetVocabulary(existingConfig.Id, vDto));
                         }
                     }
 
@@ -839,30 +865,44 @@ public class ScenarioService : IScenarioService
                         existingConfig.TargetVocabularies.Remove(vocabToRemove);
                     }
 
-                    // Update TargetGrammars in-place (strictly hydrated from central Grammars repository)
+                    // Update TargetGrammars in-place (supports both central repository & AI-generated items)
                     var existingGrammars = existingConfig.TargetGrammars.ToList();
                     var incomingGrammars = FilterDistinctKnowledgeGrammars(levelDto.TargetGrammars);
 
                     var handledGrammarIds = new HashSet<int>();
                     foreach (var gDto in incomingGrammars)
                     {
-                        var masterGrammar = grammarsById[gDto.GrammarId!.Value];
+                        Grammar? masterGrammar = gDto.GrammarId is > 0 && grammarsById.TryGetValue(gDto.GrammarId.Value, out var mg) ? mg : null;
                         TargetGrammar? grammar = null;
                         if (gDto.Id.HasValue && gDto.Id.Value > 0)
                         {
                             grammar = existingGrammars.FirstOrDefault(g => g.Id == gDto.Id.Value && !handledGrammarIds.Contains(g.Id));
                         }
-                        grammar ??= existingGrammars.FirstOrDefault(g => g.GrammarId == masterGrammar.Id && !handledGrammarIds.Contains(g.Id));
+                        if (masterGrammar != null)
+                        {
+                            grammar ??= existingGrammars.FirstOrDefault(g => g.GrammarId == masterGrammar.Id && !handledGrammarIds.Contains(g.Id));
+                        }
+                        else
+                        {
+                            grammar ??= existingGrammars.FirstOrDefault(g =>
+                                !g.GrammarId.HasValue &&
+                                string.Equals(g.Pattern, gDto.Pattern.Trim(), StringComparison.OrdinalIgnoreCase) &&
+                                !handledGrammarIds.Contains(g.Id));
+                        }
                         grammar ??= existingGrammars.FirstOrDefault(g => !handledGrammarIds.Contains(g.Id));
 
                         if (grammar != null)
                         {
                             handledGrammarIds.Add(grammar.Id);
-                            ApplyMasterGrammar(grammar, masterGrammar);
+                            if (masterGrammar != null) ApplyMasterGrammar(grammar, masterGrammar);
+                            else ApplyExternalGrammar(grammar, gDto);
                         }
                         else
                         {
-                            existingConfig.TargetGrammars.Add(BuildTargetGrammar(existingConfig.Id, masterGrammar));
+                            existingConfig.TargetGrammars.Add(
+                                masterGrammar != null
+                                    ? BuildTargetGrammar(existingConfig.Id, masterGrammar)
+                                    : BuildExternalTargetGrammar(existingConfig.Id, gDto));
                         }
                     }
 
@@ -882,7 +922,7 @@ public class ScenarioService : IScenarioService
                         Title = string.IsNullOrWhiteSpace(levelDto.Title) ? $"{scenario.Title} ({normalizedLevel})" : levelDto.Title.Trim(),
                         Description = string.IsNullOrWhiteSpace(levelDto.Description) ? $"Cấu hình {normalizedLevel} cho {scenario.Title}" : levelDto.Description.Trim(),
                         AiPersona = string.IsNullOrWhiteSpace(levelDto.AiPersona) ? "Nhân viên hỗ trợ / Hướng dẫn viên" : levelDto.AiPersona.Trim(),
-                        CreditCost = levelDto.CreditCost > 0 ? levelDto.CreditCost : 5,
+                        CreditCost = 0,
                         Status = string.IsNullOrWhiteSpace(levelDto.Status) ? "Published" : levelDto.Status.Trim(),
                         CreatedAt = DateTime.UtcNow
                     };
@@ -910,14 +950,26 @@ public class ScenarioService : IScenarioService
 
                     foreach (var vDto in FilterDistinctKnowledgeVocabs(levelDto.TargetVocabularies))
                     {
-                        var master = vocabsById[vDto.VocabularyId!.Value];
-                        newConfig.TargetVocabularies.Add(BuildTargetVocabulary(0, master));
+                        if (vDto.VocabularyId is > 0 && vocabsById.TryGetValue(vDto.VocabularyId.Value, out var master))
+                        {
+                            newConfig.TargetVocabularies.Add(BuildTargetVocabulary(0, master));
+                        }
+                        else
+                        {
+                            newConfig.TargetVocabularies.Add(BuildExternalTargetVocabulary(0, vDto));
+                        }
                     }
 
                     foreach (var gDto in FilterDistinctKnowledgeGrammars(levelDto.TargetGrammars))
                     {
-                        var master = grammarsById[gDto.GrammarId!.Value];
-                        newConfig.TargetGrammars.Add(BuildTargetGrammar(0, master));
+                        if (gDto.GrammarId is > 0 && grammarsById.TryGetValue(gDto.GrammarId.Value, out var master))
+                        {
+                            newConfig.TargetGrammars.Add(BuildTargetGrammar(0, master));
+                        }
+                        else
+                        {
+                            newConfig.TargetGrammars.Add(BuildExternalTargetGrammar(0, gDto));
+                        }
                     }
 
                     scenario.LevelConfigurations.Add(newConfig);
@@ -937,17 +989,63 @@ public class ScenarioService : IScenarioService
             return ApiResponse<bool>.Fail("Scenario ID không hợp lệ.");
         }
 
-        var scenario = await _dbContext.Scenarios.FindAsync([id], cancellationToken);
+        var scenario = await _dbContext.Scenarios
+            .Include(s => s.LevelConfigurations)
+            .FirstOrDefaultAsync(s => s.Id == id, cancellationToken);
         if (scenario == null)
         {
             return ApiResponse<bool>.Fail($"Không tìm thấy kịch bản với ID = {id}.");
         }
 
-        // Soft Delete (UC-24)
-        scenario.IsActive = false;
+        var levelConfigIds = scenario.LevelConfigurations.Select(lc => lc.Id).ToList();
+
+        // Bảo vệ lịch sử luyện tập & phiên đang dở của học viên: không cho xóa cứng nếu đã có phiên luyện tập
+        var sessionCount = levelConfigIds.Count == 0
+            ? 0
+            : await _dbContext.RoleplaySessions
+                .AsNoTracking()
+                .CountAsync(
+                    rs => rs.ScenarioLevelConfigurationId != null && levelConfigIds.Contains(rs.ScenarioLevelConfigurationId.Value),
+                    cancellationToken);
+
+        if (sessionCount > 0)
+        {
+            return ApiResponse<bool>.Fail(
+                $"Không thể xóa vĩnh viễn kịch bản '{scenario.Title}' vì đã có {sessionCount} phiên luyện tập của học viên. Vui lòng dùng chức năng 'Ẩn' để ngừng hiển thị mà vẫn giữ nguyên lịch sử.");
+        }
+
+        // Bảo vệ dữ liệu hành trình Khám phá Nhật Bản (Explore) nếu kịch bản đang được gắn làm hoạt động Roleplay
+        if (levelConfigIds.Count > 0)
+        {
+            var isLinkedToExplore = await _dbContext.ExploreSpotActivities
+                .AsNoTracking()
+                .AnyAsync(
+                    a => a.ActivityType == ExploreActivityType.Roleplay
+                         && a.ReferenceId != null
+                         && levelConfigIds.Contains(a.ReferenceId.Value),
+                    cancellationToken);
+
+            if (isLinkedToExplore)
+            {
+                return ApiResponse<bool>.Fail(
+                    $"Không thể xóa vĩnh viễn kịch bản '{scenario.Title}' vì đang được gắn trong hành trình Khám phá Nhật Bản. Vui lòng dùng chức năng 'Ẩn' hoặc gỡ liên kết trước.");
+            }
+        }
+
+        // Gỡ liên kết ShadowingDialogues (FK Restrict) trước khi xóa vĩnh viễn kịch bản
+        var linkedShadowings = await _dbContext.ShadowingDialogues
+            .Where(d => d.ScenarioId == id)
+            .ToListAsync(cancellationToken);
+        foreach (var dialogue in linkedShadowings)
+        {
+            dialogue.ScenarioId = null;
+        }
+
+        // Hard Delete khi kịch bản chưa có lịch sử học viên và không gắn Explore
+        _dbContext.Scenarios.Remove(scenario);
         await _dbContext.SaveChangesAsync(cancellationToken);
 
-        return ApiResponse<bool>.Ok(true, $"Đã vô hiệu hóa (xóa mềm) kịch bản '{scenario.Title}' thành công.");
+        return ApiResponse<bool>.Ok(true, $"Đã xóa vĩnh viễn kịch bản '{scenario.Title}' thành công.");
     }
 
     public async Task<ApiResponse<GeneratedLevelContentDto>> GenerateLevelContentAsync(
@@ -1749,34 +1847,81 @@ Trả về JSON thuần túy theo cấu trúc:
             return ApiResponse<SuggestScenarioKnowledgeResponse>.Fail("Loại học liệu phải là 'vocab' hoặc 'grammar'.");
         }
 
-        int cappedLimit = Math.Clamp(request.Limit <= 0 ? 8 : request.Limit, 1, 20);
+        int cappedLimit = Math.Clamp(request.Limit <= 0 ? 4 : request.Limit, 1, 20);
         var excludeSet = (request.ExcludeIds ?? []).ToHashSet();
+        var excludeTextSet = (request.ExcludeTexts ?? [])
+            .Where(t => !string.IsNullOrWhiteSpace(t))
+            .Select(t => t.Trim().ToLowerInvariant())
+            .ToHashSet();
+
         var targetLevel = string.IsNullOrWhiteSpace(request.JlptLevel) ? "N5" : request.JlptLevel.Trim().ToUpperInvariant();
-        var contextText = $"{request.ScenarioTitle} {request.ScenarioDescription} {request.Query}".Trim();
+        var cleanMissions = (request.Missions ?? [])
+            .Where(m => !string.IsNullOrWhiteSpace(m))
+            .Select(m => m.Trim())
+            .Take(10)
+            .ToList();
+        var missionsBlock = cleanMissions.Count > 0
+            ? string.Join("\n", cleanMissions.Select((m, idx) => $"{idx + 1}. {m}"))
+            : "(Chưa có nhiệm vụ cụ thể)";
+
+        var contextText = $"{request.ScenarioTitle} {request.ScenarioDescription} {request.AiPersona} {string.Join(" ", cleanMissions)} {request.Query}".Trim();
+        var contextTokens = ExtractContextTokens(contextText);
 
         List<KnowledgeSearchItemDto> candidates;
+        Dictionary<string, Vocabulary> allActiveVocabByKey = new(StringComparer.OrdinalIgnoreCase);
+        Dictionary<string, Grammar> allActiveGrammarByKey = new(StringComparer.OrdinalIgnoreCase);
+
         if (normalizedType == "vocab")
         {
-            var pool = await LoadVocabularyCandidatesAsync(targetLevel, contextText, 50, excludeSet, cancellationToken);
-            candidates = pool
+            var allVocabs = await _dbContext.Vocabularies
+                .AsNoTracking()
+                .Where(v => v.IsActive)
+                .ToListAsync(cancellationToken);
+
+            foreach (var grp in allVocabs.GroupBy(v => NormalizeGenKey(v.Word)).Where(g => g.Key.Length > 0))
+            {
+                allActiveVocabByKey[grp.Key] = grp
+                    .OrderByDescending(v => string.Equals(v.JLPTLevel, targetLevel, StringComparison.OrdinalIgnoreCase))
+                    .ThenBy(v => v.Id)
+                    .First();
+            }
+
+            candidates = allVocabs
+                .Where(v => !excludeSet.Contains(v.Id) && !excludeTextSet.Contains(v.Word.Trim().ToLowerInvariant()))
+                .OrderByDescending(v => ScoreContextRelevance(v.Word, v.Reading, v.Meaning, v.JLPTLevel, targetLevel, contextTokens))
+                .ThenBy(v => v.Id)
+                .Take(80)
                 .Select(v => ToKnowledgeDto(v.Id, "vocab", v.Word, v.Reading, v.Meaning, null, v.JLPTLevel, v.PartOfSpeech))
                 .ToList();
         }
         else
         {
-            var pool = await LoadGrammarCandidatesAsync(targetLevel, contextText, 45, excludeSet, cancellationToken);
-            candidates = pool
+            var allGrammars = await _dbContext.Grammars
+                .AsNoTracking()
+                .Where(g => g.IsActive)
+                .ToListAsync(cancellationToken);
+
+            foreach (var grp in allGrammars.GroupBy(g => NormalizeGrammarKey(g.Pattern)).Where(g => g.Key.Length > 0))
+            {
+                allActiveGrammarByKey[grp.Key] = grp
+                    .OrderByDescending(g => string.Equals(g.JLPTLevel, targetLevel, StringComparison.OrdinalIgnoreCase))
+                    .ThenBy(g => g.Id)
+                    .First();
+            }
+
+            candidates = allGrammars
+                .Where(g => !excludeSet.Contains(g.Id) && !excludeTextSet.Contains(g.Pattern.Trim().ToLowerInvariant()))
+                .OrderByDescending(g => ScoreContextRelevance(g.Pattern, g.Reading, g.Meaning, g.JLPTLevel, targetLevel, contextTokens))
+                .ThenBy(g => g.Id)
+                .Take(70)
                 .Select(g => ToKnowledgeDto(g.Id, "grammar", g.Pattern, g.Reading, g.Meaning, g.ExampleSentence, g.JLPTLevel, null))
                 .ToList();
         }
 
-        if (candidates.Count == 0)
-        {
-            return ApiResponse<SuggestScenarioKnowledgeResponse>.Ok(new SuggestScenarioKnowledgeResponse(), "Không còn mục mới phù hợp trong kho.");
-        }
-
         bool usedAi = false;
         List<KnowledgeSearchItemDto> selected = [];
+        var selectedRepoIds = new HashSet<int>(excludeSet);
+        var selectedTextSet = new HashSet<string>(excludeTextSet);
 
         if (_aiClient != null)
         {
@@ -1794,35 +1939,143 @@ Trả về JSON thuần túy theo cấu trúc:
                     }),
                     CriteriaJsonOptions);
 
-                var prompt = $@"Chọn tối đa {cappedLimit} mục phù hợp nhất cho tình huống hội thoại tiếng Nhật sau.
-Kịch bản: ""{request.ScenarioTitle}""
-Mô tả: ""{request.ScenarioDescription}""
-Cấp độ mục tiêu: {targetLevel}
-Từ khóa tìm thêm: ""{request.Query}""
+                string externalSchema = normalizedType == "vocab"
+                    ? @"{ ""word"": ""Từ tiếng Nhật"", ""reading"": ""Cách đọc hiragana"", ""meaning"": ""Nghĩa tiếng Việt ngắn gọn"" }"
+                    : @"{ ""pattern"": ""Mẫu ngữ pháp (vd: 〜てもいいですか)"", ""meaning"": ""Ý nghĩa tiếng Việt"", ""exampleSentence"": ""Câu ví dụ tiếng Nhật ngắn phù hợp bối cảnh"" }";
 
-DANH SÁCH ỨNG VIÊN TỪ DATABASE (CHỈ ĐƯỢC CHỌN ID TRONG DANH SÁCH NÀY):
+                var prompt = $@"Bạn là chuyên gia sư phạm tiếng Nhật (JLPT {targetLevel}). Hãy chọn ĐÚNG {cappedLimit} {(normalizedType == "vocab" ? "từ vựng" : "mẫu ngữ pháp")} thực sự thiết yếu và khôn ngoan nhất cho tình huống hội thoại sau:
+
+- Tiêu đề kịch bản: ""{request.ScenarioTitle}""
+- Bối cảnh / Mô tả: ""{request.ScenarioDescription}""
+- Vai nhân vật AI: ""{request.AiPersona}""
+- Nhiệm vụ học viên cần hoàn thành:
+{missionsBlock}
+- Cấp độ mục tiêu: {targetLevel}
+- Từ khóa bổ sung: ""{request.Query}""
+
+DANH SÁCH ỨNG VIÊN TRONG KHO HỌC LIỆU:
 {compactPoolJson}
 
-Trả về JSON thuần túy:
-{{ ""selectedIds"": [1, 2, 3] }}";
+QUY TẮC ƯU TIÊN NGHIÊM NGẶT (PHẢI TUÂN THỦ TUYỆT ĐỐI):
+1. BƯỚC 1 — LỰA HẾT KIẾN THỨC LIÊN QUAN TRONG KHO TRƯỚC:
+   - Quét kỹ TOÀN BỘ danh sách ứng viên trong Kho học liệu ở trên và chọn hết các mục có liên quan đến tiêu đề, bối cảnh, vai nhân vật hoặc nhiệm vụ vào mảng ""selectedIds"" (tối đa {cappedLimit} mục).
+   - Nếu trong Kho vẫn còn đủ {cappedLimit} mục liên quan thì PHẢI lấy 100% từ ""selectedIds"" và để ""externalItems"": [].
+2. BƯỚC 2 — CHỈ DÙNG AI BỔ SUNG KHI KHO ĐÃ HẾT MỤC LIÊN QUAN:
+   - Chỉ khi đã vét hết toàn bộ mục liên quan trong Kho mà số lượng ""selectedIds"" vẫn ít hơn {cappedLimit}, mới sinh thêm đúng ({cappedLimit} - số lượng selectedIds) mục còn thiếu vào ""externalItems"".
+   - Các mục trong ""externalItems"" phải đúng trình độ {targetLevel}, tự nhiên cho tình huống, và không trùng với các mục đã chọn.
+
+Trả về JSON thuần túy theo cấu trúc:
+{{
+  ""selectedIds"": [1, 2],
+  ""externalItems"": [
+    {externalSchema}
+  ]
+}}";
 
                 var aiResponse = await _aiClient.GenerateAsync(AiRequest.CreateJson(null, prompt), cancellationToken);
                 if (aiResponse.IsSuccess && !string.IsNullOrWhiteSpace(aiResponse.Content))
                 {
                     using var doc = JsonDocument.Parse(aiResponse.Content);
+
+                    // 1. Ưu tiên tuyệt đối các mục được chọn từ Kho học liệu trước
                     if (doc.RootElement.TryGetProperty("selectedIds", out var idsEl) && idsEl.ValueKind == JsonValueKind.Array)
                     {
-                        var seen = new HashSet<int>();
                         foreach (var el in idsEl.EnumerateArray())
                         {
-                            if (el.TryGetInt32(out int cid) && candidateById.TryGetValue(cid, out var item) && seen.Add(cid))
+                            if (el.TryGetInt32(out int cid) && candidateById.TryGetValue(cid, out var item) && selectedRepoIds.Add(cid))
                             {
-                                selected.Add(item);
-                                if (selected.Count >= cappedLimit) break;
+                                var normText = item.PrimaryText.Trim().ToLowerInvariant();
+                                if (selectedTextSet.Add(normText))
+                                {
+                                    selected.Add(item);
+                                    if (selected.Count >= cappedLimit) break;
+                                }
                             }
                         }
-                        if (selected.Count > 0) usedAi = true;
                     }
+
+                    // 2. Chỉ khi Kho chưa đủ mới xét externalItems — và vẫn đối chiếu toàn bộ DB Kho để ưu tiên ghép vào Kho nếu trùng
+                    var externalPending = new List<KnowledgeSearchItemDto>();
+                    if (selected.Count < cappedLimit
+                        && doc.RootElement.TryGetProperty("externalItems", out var extEl)
+                        && extEl.ValueKind == JsonValueKind.Array)
+                    {
+                        foreach (var el in extEl.EnumerateArray())
+                        {
+                            if (el.ValueKind != JsonValueKind.Object) continue;
+                            if (normalizedType == "vocab")
+                            {
+                                var word = el.TryGetProperty("word", out var wEl) ? wEl.GetString()?.Trim() : null;
+                                var reading = el.TryGetProperty("reading", out var rEl) ? rEl.GetString()?.Trim() : null;
+                                var meaning = el.TryGetProperty("meaning", out var mEl) ? mEl.GetString()?.Trim() : null;
+                                if (string.IsNullOrWhiteSpace(word) || string.IsNullOrWhiteSpace(meaning)) continue;
+
+                                var normKey = NormalizeGenKey(word);
+                                if (normKey.Length > 0 && allActiveVocabByKey.TryGetValue(normKey, out var repoMatch))
+                                {
+                                    var repoTextNorm = repoMatch.Word.Trim().ToLowerInvariant();
+                                    if (selectedRepoIds.Add(repoMatch.Id) && selectedTextSet.Add(repoTextNorm))
+                                    {
+                                        selected.Add(ToKnowledgeDto(repoMatch.Id, "vocab", repoMatch.Word, repoMatch.Reading, repoMatch.Meaning, null, repoMatch.JLPTLevel, repoMatch.PartOfSpeech));
+                                    }
+                                }
+                                else if (selectedTextSet.Add(word.ToLowerInvariant()))
+                                {
+                                    externalPending.Add(new KnowledgeSearchItemDto
+                                    {
+                                        Id = 0,
+                                        Type = "vocab",
+                                        PrimaryText = ClampText(word, 100),
+                                        Reading = ClampNullableText(reading, 100),
+                                        Meaning = ClampText(meaning, 200),
+                                        JlptLevel = targetLevel,
+                                        IsAiGenerated = true
+                                    });
+                                }
+                            }
+                            else
+                            {
+                                var pattern = el.TryGetProperty("pattern", out var pEl) ? pEl.GetString()?.Trim() : null;
+                                var meaning = el.TryGetProperty("meaning", out var mEl) ? mEl.GetString()?.Trim() : null;
+                                var example = el.TryGetProperty("exampleSentence", out var eEl) ? eEl.GetString()?.Trim() : null;
+                                if (string.IsNullOrWhiteSpace(pattern) || string.IsNullOrWhiteSpace(meaning)) continue;
+
+                                var normKey = NormalizeGrammarKey(pattern);
+                                if (normKey.Length > 0 && allActiveGrammarByKey.TryGetValue(normKey, out var repoMatch))
+                                {
+                                    var repoTextNorm = repoMatch.Pattern.Trim().ToLowerInvariant();
+                                    if (selectedRepoIds.Add(repoMatch.Id) && selectedTextSet.Add(repoTextNorm))
+                                    {
+                                        selected.Add(ToKnowledgeDto(repoMatch.Id, "grammar", repoMatch.Pattern, repoMatch.Reading, repoMatch.Meaning, repoMatch.ExampleSentence, repoMatch.JLPTLevel, null));
+                                    }
+                                }
+                                else if (selectedTextSet.Add(pattern.ToLowerInvariant()))
+                                {
+                                    externalPending.Add(new KnowledgeSearchItemDto
+                                    {
+                                        Id = 0,
+                                        Type = "grammar",
+                                        PrimaryText = ClampText(pattern, 100),
+                                        Meaning = ClampText(meaning, 200),
+                                        ExampleSentence = ClampNullableText(example, 500),
+                                        JlptLevel = targetLevel,
+                                        IsAiGenerated = true
+                                    });
+                                }
+                            }
+
+                            if (selected.Count >= cappedLimit) break;
+                        }
+                    }
+
+                    // Đưa các mục AI ngoài kho vào sau cùng (chỉ bù phần còn thiếu sau khi đã vét Kho)
+                    foreach (var extItem in externalPending)
+                    {
+                        if (selected.Count >= cappedLimit) break;
+                        selected.Add(extItem);
+                    }
+
+                    if (selected.Count > 0) usedAi = true;
                 }
             }
             catch
@@ -1833,10 +2086,10 @@ Trả về JSON thuần túy:
 
         if (selected.Count < cappedLimit)
         {
-            var pickedIds = selected.Select(s => s.Id).ToHashSet();
             foreach (var fallbackItem in candidates)
             {
-                if (pickedIds.Add(fallbackItem.Id))
+                var normText = fallbackItem.PrimaryText.Trim().ToLowerInvariant();
+                if (selectedRepoIds.Add(fallbackItem.Id) && selectedTextSet.Add(normText))
                 {
                     selected.Add(fallbackItem);
                     if (selected.Count >= cappedLimit) break;
@@ -1844,9 +2097,22 @@ Trả về JSON thuần túy:
             }
         }
 
+        int fromRepo = selected.Count(s => !s.IsAiGenerated && s.Id > 0);
+        int fromAiExternal = selected.Count(s => s.IsAiGenerated || s.Id <= 0);
+
+        string message = fromAiExternal > 0
+            ? $"Đã gợi ý {selected.Count} mục ({fromRepo} từ Kho + {fromAiExternal} AI bổ sung ngoài kho)."
+            : (usedAi ? $"Đã gợi ý thông minh {selected.Count} mục từ Kho bằng AI." : $"Đã gợi ý {selected.Count} mục từ Kho học liệu.");
+
         return ApiResponse<SuggestScenarioKnowledgeResponse>.Ok(
-            new SuggestScenarioKnowledgeResponse { Items = selected, UsedAi = usedAi },
-            usedAi ? "Đã gợi ý thông minh từ Kho bằng AI." : "Đã gợi ý từ Kho học liệu.");
+            new SuggestScenarioKnowledgeResponse
+            {
+                Items = selected,
+                UsedAi = usedAi,
+                FromRepositoryCount = fromRepo,
+                FromAiExternalCount = fromAiExternal
+            },
+            message);
     }
 
     private async Task<(Dictionary<int, Vocabulary> Vocabs, Dictionary<int, Grammar> Grammars, string? Error)> ResolveRepositoryKnowledgeAsync(
@@ -1868,11 +2134,14 @@ Trả về JSON thuần túy:
                     || !string.IsNullOrWhiteSpace(v.Meaning);
                 if (!hasAnyContent) continue;
 
-                if (!v.VocabularyId.HasValue || v.VocabularyId.Value <= 0)
+                if (v.VocabularyId.HasValue && v.VocabularyId.Value > 0)
                 {
-                    return (new(), new(), $"Mọi từ vựng trọng tâm (cấp {lvl.JLPTLevel}) bắt buộc phải chọn từ Kho học liệu, không được nhập tự do.");
+                    requestedVocabIds.Add(v.VocabularyId.Value);
                 }
-                requestedVocabIds.Add(v.VocabularyId.Value);
+                else if (string.IsNullOrWhiteSpace(v.Word) || string.IsNullOrWhiteSpace(v.Meaning))
+                {
+                    return (new(), new(), $"Từ vựng bổ sung bởi AI (cấp {lvl.JLPTLevel}) cần có đủ Từ tiếng Nhật và Nghĩa tiếng Việt.");
+                }
             }
 
             foreach (var g in lvl.TargetGrammars ?? [])
@@ -1884,11 +2153,14 @@ Trả về JSON thuần túy:
                     || !string.IsNullOrWhiteSpace(g.ExampleSentence);
                 if (!hasAnyContent) continue;
 
-                if (!g.GrammarId.HasValue || g.GrammarId.Value <= 0)
+                if (g.GrammarId.HasValue && g.GrammarId.Value > 0)
                 {
-                    return (new(), new(), $"Mọi mẫu ngữ pháp trọng tâm (cấp {lvl.JLPTLevel}) bắt buộc phải chọn từ Kho học liệu, không được nhập tự do.");
+                    requestedGrammarIds.Add(g.GrammarId.Value);
                 }
-                requestedGrammarIds.Add(g.GrammarId.Value);
+                else if (string.IsNullOrWhiteSpace(g.Pattern) || string.IsNullOrWhiteSpace(g.Meaning))
+                {
+                    return (new(), new(), $"Mẫu ngữ pháp bổ sung bởi AI (cấp {lvl.JLPTLevel}) cần có đủ Mẫu ngữ pháp và Ý nghĩa.");
+                }
             }
         }
 
@@ -1924,13 +2196,26 @@ Trả về JSON thuần túy:
     private static List<CreateVocabularyDto> FilterDistinctKnowledgeVocabs(IEnumerable<CreateVocabularyDto>? items)
     {
         if (items == null) return [];
-        var seen = new HashSet<int>();
+        var seenIds = new HashSet<int>();
+        var seenWords = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var list = new List<CreateVocabularyDto>();
         foreach (var v in items)
         {
-            if (v?.VocabularyId is > 0 && seen.Add(v.VocabularyId.Value))
+            if (v == null) continue;
+            if (v.VocabularyId is > 0)
             {
-                list.Add(v);
+                if (seenIds.Add(v.VocabularyId.Value))
+                {
+                    if (!string.IsNullOrWhiteSpace(v.Word)) seenWords.Add(v.Word.Trim());
+                    list.Add(v);
+                }
+            }
+            else if (!string.IsNullOrWhiteSpace(v.Word) && !string.IsNullOrWhiteSpace(v.Meaning))
+            {
+                if (seenWords.Add(v.Word.Trim()))
+                {
+                    list.Add(v);
+                }
             }
         }
         return list;
@@ -1939,13 +2224,26 @@ Trả về JSON thuần túy:
     private static List<CreateGrammarDto> FilterDistinctKnowledgeGrammars(IEnumerable<CreateGrammarDto>? items)
     {
         if (items == null) return [];
-        var seen = new HashSet<int>();
+        var seenIds = new HashSet<int>();
+        var seenPatterns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var list = new List<CreateGrammarDto>();
         foreach (var g in items)
         {
-            if (g?.GrammarId is > 0 && seen.Add(g.GrammarId.Value))
+            if (g == null) continue;
+            if (g.GrammarId is > 0)
             {
-                list.Add(g);
+                if (seenIds.Add(g.GrammarId.Value))
+                {
+                    if (!string.IsNullOrWhiteSpace(g.Pattern)) seenPatterns.Add(g.Pattern.Trim());
+                    list.Add(g);
+                }
+            }
+            else if (!string.IsNullOrWhiteSpace(g.Pattern) && !string.IsNullOrWhiteSpace(g.Meaning))
+            {
+                if (seenPatterns.Add(g.Pattern.Trim()))
+                {
+                    list.Add(g);
+                }
             }
         }
         return list;
@@ -1960,12 +2258,29 @@ Trả về JSON thuần túy:
         Meaning = ClampText(string.IsNullOrWhiteSpace(master.Meaning) ? master.Word : master.Meaning, 200)
     };
 
+    private static TargetVocabulary BuildExternalTargetVocabulary(int levelConfigId, CreateVocabularyDto dto) => new()
+    {
+        ScenarioLevelConfigurationId = levelConfigId,
+        VocabularyId = null,
+        Word = ClampText(dto.Word.Trim(), 100),
+        Reading = ClampNullableText(dto.Reading?.Trim(), 100),
+        Meaning = ClampText(dto.Meaning.Trim(), 200)
+    };
+
     private static void ApplyMasterVocabulary(TargetVocabulary target, Vocabulary master)
     {
         target.VocabularyId = master.Id;
         target.Word = ClampText(master.Word, 100);
         target.Reading = ClampNullableText(master.Reading, 100);
         target.Meaning = ClampText(string.IsNullOrWhiteSpace(master.Meaning) ? master.Word : master.Meaning, 200);
+    }
+
+    private static void ApplyExternalVocabulary(TargetVocabulary target, CreateVocabularyDto dto)
+    {
+        target.VocabularyId = null;
+        target.Word = ClampText(dto.Word.Trim(), 100);
+        target.Reading = ClampNullableText(dto.Reading?.Trim(), 100);
+        target.Meaning = ClampText(dto.Meaning.Trim(), 200);
     }
 
     private static TargetGrammar BuildTargetGrammar(int levelConfigId, Grammar master) => new()
@@ -1977,12 +2292,29 @@ Trả về JSON thuần túy:
         ExampleSentence = ClampNullableText(master.ExampleSentence, 500)
     };
 
+    private static TargetGrammar BuildExternalTargetGrammar(int levelConfigId, CreateGrammarDto dto) => new()
+    {
+        ScenarioLevelConfigurationId = levelConfigId,
+        GrammarId = null,
+        Pattern = ClampText(dto.Pattern.Trim(), 100),
+        Meaning = ClampText(dto.Meaning.Trim(), 200),
+        ExampleSentence = ClampNullableText(dto.ExampleSentence?.Trim(), 500)
+    };
+
     private static void ApplyMasterGrammar(TargetGrammar target, Grammar master)
     {
         target.GrammarId = master.Id;
         target.Pattern = ClampText(master.Pattern, 100);
         target.Meaning = ClampText(string.IsNullOrWhiteSpace(master.Meaning) ? master.Pattern : master.Meaning, 200);
         target.ExampleSentence = ClampNullableText(master.ExampleSentence, 500);
+    }
+
+    private static void ApplyExternalGrammar(TargetGrammar target, CreateGrammarDto dto)
+    {
+        target.GrammarId = null;
+        target.Pattern = ClampText(dto.Pattern.Trim(), 100);
+        target.Meaning = ClampText(dto.Meaning.Trim(), 200);
+        target.ExampleSentence = ClampNullableText(dto.ExampleSentence?.Trim(), 500);
     }
 
     private async Task<(List<Vocabulary> Vocabs, List<Grammar> Grammars)> LoadLevelKnowledgePoolsAsync(

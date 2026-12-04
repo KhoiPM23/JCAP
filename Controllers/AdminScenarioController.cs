@@ -256,7 +256,7 @@ public class AdminScenarioController : ControllerBase
     }
 
     /// <summary>
-    /// DELETE /api/admin/scenarios/{id} - UC-24: Xóa mềm kịch bản đàm thoại (Admin).
+    /// DELETE /api/admin/scenarios/{id} - UC-24: Xóa vĩnh viễn kịch bản chưa có lịch sử luyện tập (Admin).
     /// </summary>
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
@@ -269,7 +269,11 @@ public class AdminScenarioController : ControllerBase
         var result = await _scenarioService.DeleteScenarioAsync(id, cancellationToken);
         if (!result.Success)
         {
-            return NotFound(result);
+            if (result.Message != null && result.Message.Contains("Không tìm thấy", StringComparison.OrdinalIgnoreCase))
+            {
+                return NotFound(result);
+            }
+            return Conflict(result);
         }
 
         return Ok(result);

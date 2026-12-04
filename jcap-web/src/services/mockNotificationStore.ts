@@ -192,12 +192,16 @@ const d2End = new Date(now.getTime() + 2 * 3600 * 1000); // 2 giờ tới
 const d3 = new Date(now.getTime() - 24 * 3600 * 1000); // 1 ngày trước
 const d3End = new Date(now.getTime() + 6 * 24 * 3600 * 1000); // 6 ngày tới
 
+const LEGACY_COMMUNITY_URL = 'https://jcap.edu.vn/support-community';
+const getCommunityUrl = () =>
+  typeof window !== 'undefined' ? `${window.location.origin}/community` : '/community';
+
 const DEFAULT_NOTIFICATIONS: NotificationItem[] = [
   {
     id: 'NOTIF-1001',
     title: 'Cập nhật Bản đồ Hành trình & Hội thoại AI',
     content:
-      'Hệ thống vừa cập nhật thêm dữ liệu địa danh mới trên Bản đồ Hành trình và tối ưu hóa độ trễ phản hồi hội thoại AI.\nTham gia cộng đồng học viên để chia sẻ kinh nghiệm học tập:\nhttps://jcap.edu.vn/support-community',
+      `Hệ thống vừa cập nhật thêm dữ liệu địa danh mới trên Bản đồ Hành trình và tối ưu hóa độ trễ phản hồi hội thoại AI.\nTham gia cộng đồng học viên để chia sẻ kinh nghiệm học tập:\n${getCommunityUrl()}`,
     styleType: 'ANNOUNCEMENT',
     placements: ['HOME_DASHBOARD'],
     startAt: toLocalISOString(d1),
@@ -248,7 +252,21 @@ export function getNotifications(): NotificationItem[] {
       return [...DEFAULT_NOTIFICATIONS];
     }
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) return parsed;
+    if (Array.isArray(parsed)) {
+      const communityUrl = getCommunityUrl();
+      let migrated = false;
+      const normalized = parsed.map((item) => {
+        if (item && typeof item.content === 'string' && item.content.includes(LEGACY_COMMUNITY_URL)) {
+          migrated = true;
+          return { ...item, content: item.content.replaceAll(LEGACY_COMMUNITY_URL, communityUrl) };
+        }
+        return item;
+      });
+      if (migrated) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+      }
+      return normalized;
+    }
   } catch (e) {
     console.error('Lỗi đọc mock notifications:', e);
   }
