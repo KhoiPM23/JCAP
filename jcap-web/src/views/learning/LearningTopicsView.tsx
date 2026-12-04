@@ -16,6 +16,7 @@ import {
   useLearningResource,
 } from './LearningShared';
 import { LearningContentList } from './LearningContentList';
+import { useLearningSearchInput } from './useLearningSearchInput';
 
 const catalogs = {
   vocabularies: {
@@ -54,7 +55,7 @@ export function LearningTopicsView() {
   const topics = useLearningResource<LearnerPage<LearnerTopic>>(searchContents ? null : `topics?${query}`, 200);
   const results = useLearningResource<LearnerPage<LearnerContentRow>>(searchContents ? `${kind}?${query}` : null, 200);
   const { data, loading, error, reload } = searchContents ? results : topics;
-  const searchInput = useRef<HTMLInputElement>(null);
+  const searchInput = useLearningSearchInput(keyword, search);
   const latestParams = useRef(params);
 
   useLayoutEffect(() => {
@@ -96,7 +97,7 @@ export function LearningTopicsView() {
   }
   function clearSearch() {
     search('');
-    searchInput.current?.focus();
+    searchInput.ref.current?.focus();
   }
   function clearFilters() {
     updateParams(next => {
@@ -105,7 +106,7 @@ export function LearningTopicsView() {
       next.delete('level');
       next.delete('page');
     });
-    searchInput.current?.focus();
+    searchInput.ref.current?.focus();
   }
   function onPage(value: number) {
     updateParams(next => next.set('page', String(value)), false);
@@ -166,12 +167,10 @@ export function LearningTopicsView() {
               </span>
               <input
                 type="text"
-                ref={searchInput}
+                {...searchInput}
                 aria-label={scope === 'keyword' ? 'Tìm chủ đề' : catalog.searchLabel}
                 placeholder={scope === 'keyword' ? 'Tìm tên hoặc mô tả chủ đề…' : catalog.placeholder}
                 maxLength={200}
-                value={keyword}
-                onChange={event => search(event.target.value)}
                 className="w-full rounded-xl border border-line bg-paper-100 py-2 pl-10 pr-9 text-sm text-sumi placeholder:text-sumi-faint outline-none transition focus:border-ai focus:bg-paper-50 focus:ring-2 focus:ring-ai/20"
               />
               {keyword && (

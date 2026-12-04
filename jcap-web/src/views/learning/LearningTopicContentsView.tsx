@@ -16,6 +16,7 @@ import {
   useLearningResource,
 } from './LearningShared';
 import { LearningContentList } from './LearningContentList';
+import { useLearningSearchInput } from './useLearningSearchInput';
 
 export function LearningTopicContentsView() {
   const { topicId } = useParams();
@@ -23,6 +24,7 @@ export function LearningTopicContentsView() {
   const kind = contentKind(params.get('tab'));
   const page = positivePage(params.get('page'));
   const keyword = (params.get('keyword') || '').slice(0, 200);
+  const searchInput = useLearningSearchInput(keyword, search);
   const isVocabulary = kind === 'vocabularies';
 
   const query = new URLSearchParams({ page: String(page), pageSize: '20' });
@@ -186,8 +188,7 @@ export function LearningTopicContentsView() {
                 isVocabulary ? 'Tìm từ, cách đọc hoặc nghĩa…' : 'Tìm mẫu, cách đọc hoặc nghĩa…'
               }
               maxLength={200}
-              value={keyword}
-              onChange={event => search(event.target.value)}
+              {...searchInput}
               className="w-full rounded-xl border border-line bg-paper-100 py-2 pl-10 pr-9 text-sm text-sumi placeholder:text-sumi-faint outline-none transition focus:border-ai focus:bg-paper-50 focus:ring-2 focus:ring-ai/20"
             />
             {keyword && (
