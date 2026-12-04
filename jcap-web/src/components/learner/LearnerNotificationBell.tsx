@@ -3,13 +3,15 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   type NotificationItem,
   STYLE_TYPE_META,
-  getActiveLearnerNotifications,
-  getReadNotificationIds,
-  markNotificationAsRead,
-  markAllNotificationsAsRead,
+  fetchActiveLearnerNotifications,
+  markNotificationAsReadApi,
+  markAllNotificationsAsReadApi,
+  matchesPlacementPath,
 } from '../../services/mockNotificationStore';
 import { communityService } from '../../services/communityService';
 import type { CommunityNotification } from '../../types/community';
+import { useAuth } from '../../contexts/AuthContext';
+import { AnnouncementPopupCard } from '../admin/AdminAnnouncementPopup';
 import { Icon } from '../jcap';
 
 /**
@@ -104,25 +106,30 @@ export const LearnerNotificationBell: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const { user } = useAuth();
+  const isAdmin = user?.role?.toUpperCase() === 'ADMIN';
   const [isOpen, setIsOpen] = useState(false);
   const [filterTab, setFilterTab] = useState<'ALL' | 'FORUM' | 'MAINTENANCE' | 'PROMOTION'>('ALL');
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [forumNotifications, setForumNotifications] = useState<CommunityNotification[]>([]);
   const [readIds, setReadIds] = useState<string[]>([]);
   const [activeDetailItem, setActiveDetailItem] = useState<NotificationItem | null>(null);
+  const [autoPopupItem, setAutoPopupItem] = useState<NotificationItem | null>(null);
+  const dismissedSessionIdsRef = useRef<Set<string>>(new Set());
 
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Hiển thị ở trang chủ / Hành trình và trang Diễn đàn
-  const isMapHome = location.pathname === '/' || location.pathname.startsWith('/explore');
+  // Hiển thị chuông ở Trang chủ / Hành trình và trang Diễn đàn
+  const isMapHome = location.pathname === '/' || location.pathname.startsWith('/explore') || location.pathname.startsWith('/dashboard');
   const isForumPage = location.pathname.startsWith('/community') || location.pathname.startsWith('/forum');
-  const isVisiblePage = isMapHome; void isForumPage;
+  const isVisiblePage = isMapHome || isForumPage;
   // Khi học viên tương tác mở tỉnh (có query param ?tinh=...) thì ẩn chuông đi
   const isInteractingWithPrefecture = isMapHome && Boolean(searchParams.get('tinh'));
 
-  const loadSystemData = useCallback(() => {
-    setNotifications(getActiveLearnerNotifications());
-    setReadIds(getReadNotificationIds());
+  const loadSystemData = useCallback(async () => {
+    const res = await fetchActiveLearnerNotifications();
+    setNotifications(res.items);
+    setReadIds(res.readIds);
   }, []);
 
   const loadForumData = useCallback(async () => {
@@ -131,36 +138,57 @@ export const LearnerNotificationBell: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    loadSystemData();
-    const handleUpdated = () => loadSystemData();
+    void loadSystemData();
+    const handleUpdated = () => {
+      void loadSystemData();
+    };
     const handleForumRefresh = () => {
       void loadForumData();
     };
     window.addEventListener('jcap_notifications_updated', handleUpdated);
     window.addEventListener('jcap_community_notifications_refresh', handleForumRefresh);
-    window.addEventListener('storage', handleUpdated);
     return () => {
       window.removeEventListener('jcap_notifications_updated', handleUpdated);
       window.removeEventListener('jcap_community_notifications_refresh', handleForumRefresh);
-      window.removeEventListener('storage', handleUpdated);
     };
   }, [loadSystemData, loadForumData]);
 
+  // Polling định kỳ 30s để nhận thông báo mới từ Admin trên máy/trình duyệt khác qua Internet
   useEffect(() => {
-    if (!isVisiblePage) return;
-    void loadForumData();
-    const timer = window.setInterval(() => {
-      void loadForumData();
-    }, 30000);
-    return () => window.clearInterval(timer);
-  }, [isVisiblePage, location.pathname, loadForumData]);
-
-  // Khi mở dropdown thì làm mới thông báo diễn đàn để luôn kịp thời
-  useEffect(() => {
-    if (isOpen) {
+    void loadSystemData();
+    if (isVisiblePage) {
       void loadForumData();
     }
-  }, [isOpen, loadForumData]);
+    const timer = window.setInterval(() => {
+      void loadSystemData();
+      if (isVisiblePage) {
+        void loadForumData();
+      }
+    }, 30000);
+    return () => window.clearInterval(timer);
+  }, [isVisiblePage, location.pathname, loadSystemData, loadForumData]);
+
+  // Tự động bật Popup thông báo cho Learner khi vào đúng khu vực (placement) có thông báo chưa đọc
+  useEffect(() => {
+    if (isAdmin || isInteractingWithPrefecture || activeDetailItem || autoPopupItem) return;
+    const candidate = notifications.find(
+      (item) =>
+        !readIds.includes(item.id) &&
+        !dismissedSessionIdsRef.current.has(item.id) &&
+        matchesPlacementPath(item, location.pathname),
+    );
+    if (candidate) {
+      setAutoPopupItem(candidate);
+    }
+  }, [notifications, readIds, location.pathname, isAdmin, isInteractingWithPrefecture, activeDetailItem, autoPopupItem]);
+
+  // Khi mở dropdown thì làm mới cả thông báo hệ thống lẫn diễn đàn để luôn kịp thời
+  useEffect(() => {
+    if (isOpen) {
+      void loadSystemData();
+      void loadForumData();
+    }
+  }, [isOpen, loadSystemData, loadForumData]);
 
   // Đóng dropdown khi click ra ngoài hoặc bấm Esc
   useEffect(() => {
@@ -220,12 +248,23 @@ export const LearnerNotificationBell: React.FC = () => {
     return sysUnread + forumUnreadCount;
   }, [notifications, readIds, forumUnreadCount]);
 
-  if (!isVisiblePage || isInteractingWithPrefecture) return null;
+  const showBell = isVisiblePage && !isInteractingWithPrefecture;
+
+  const handleCloseAutoPopup = () => {
+    if (!autoPopupItem) return;
+    const id = autoPopupItem.id;
+    dismissedSessionIdsRef.current.add(id);
+    setReadIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+    setAutoPopupItem(null);
+    void markNotificationAsReadApi(id);
+  };
+
+  if (!showBell && !autoPopupItem && !activeDetailItem) return null;
 
   const handleOpenSystemDetail = (item: NotificationItem) => {
-    markNotificationAsRead(item.id);
     setReadIds((prev) => (prev.includes(item.id) ? prev : [...prev, item.id]));
     setActiveDetailItem(item);
+    void markNotificationAsReadApi(item.id);
   };
 
   const handleOpenForumNotification = (item: CommunityNotification) => {
@@ -245,8 +284,8 @@ export const LearnerNotificationBell: React.FC = () => {
   };
 
   const handleMarkAllRead = () => {
-    markAllNotificationsAsRead();
     setReadIds(notifications.map((n) => n.id));
+    void markAllNotificationsAsReadApi();
     if (forumUnreadCount > 0) {
       setForumNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
       void communityService.markAllNotificationsRead();
@@ -278,6 +317,7 @@ export const LearnerNotificationBell: React.FC = () => {
 
   return (
     <>
+      {showBell && (
       <div ref={containerRef} className="jx-notification-anchor jx-ntf" style={{ position: 'fixed', top: 16, right: 16, zIndex: 40 }}>
         <button
           type="button"
@@ -351,6 +391,25 @@ export const LearnerNotificationBell: React.FC = () => {
           </div>
         )}
       </div>
+      )}
+
+      {autoPopupItem && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4"
+          onClick={handleCloseAutoPopup}
+        >
+          <div className="w-full max-w-[440px]" onClick={(e) => e.stopPropagation()}>
+            <AnnouncementPopupCard
+              title={autoPopupItem.title}
+              content={autoPopupItem.content}
+              styleType={autoPopupItem.styleType}
+              startAt={autoPopupItem.startAt}
+              endAt={autoPopupItem.endAt}
+              onClose={handleCloseAutoPopup}
+            />
+          </div>
+        </div>
+      )}
 
       {activeDetailItem && (
         <div className="jx-ntf-overlay" onClick={() => setActiveDetailItem(null)}>
