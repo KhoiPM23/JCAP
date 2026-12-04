@@ -27,5 +27,14 @@ public interface IAdminUserService
         ChangeUserAccountStatusDto dto,
         string? currentAdminUserId = null,
         CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Xóa vĩnh viễn tài khoản người dùng và toàn bộ dữ liệu liên quan, gửi email thông báo.
+    /// </summary>
+    Task<ApiResponse<bool>> DeleteUserAsync(
+        string targetUserId,
+        string? reason = null,
+        string? currentAdminUserId = null,
+        CancellationToken cancellationToken = default);
 }
 

@@ -315,7 +315,7 @@ public class ScenarioServiceTests
     }
 
     [Fact]
-    public async Task DeleteScenarioAsync_ValidId_SetsIsActiveToFalse()
+    public async Task DeleteScenarioAsync_UnusedScenario_HardDeletesScenario()
     {
         // Arrange
         using var dbContext = CreateInMemoryDbContext();
@@ -338,8 +338,52 @@ public class ScenarioServiceTests
         Assert.True(response.Success);
         Assert.True(response.Data);
         var dbItem = await dbContext.Scenarios.FindAsync(1);
+        Assert.Null(dbItem);
+    }
+
+    [Fact]
+    public async Task DeleteScenarioAsync_WithLearnerSessions_BlocksDeleteAndPreservesScenario()
+    {
+        // Arrange
+        using var dbContext = CreateInMemoryDbContext();
+        var scenario = new Scenario
+        {
+            Id = 2,
+            Title = "Kịch bản có lịch sử",
+            Description = "Mô tả",
+            IsActive = true,
+            LevelConfigurations =
+            [
+                new ScenarioLevelConfiguration
+                {
+                    Id = 20,
+                    JLPTLevel = "N5",
+                    Title = "N5",
+                    AiPersona = "Staff"
+                }
+            ]
+        };
+        dbContext.Scenarios.Add(scenario);
+        dbContext.RoleplaySessions.Add(new RoleplaySession
+        {
+            Id = 100,
+            UserId = "user-1",
+            ScenarioLevelConfigurationId = 20,
+            Status = "Completed"
+        });
+        await dbContext.SaveChangesAsync();
+
+        var service = new ScenarioService(dbContext);
+
+        // Act
+        var response = await service.DeleteScenarioAsync(2);
+
+        // Assert
+        Assert.False(response.Success);
+        Assert.Contains("phiên luyện tập", response.Message ?? string.Empty);
+        var dbItem = await dbContext.Scenarios.FindAsync(2);
         Assert.NotNull(dbItem);
-        Assert.False(dbItem!.IsActive);
+        Assert.True(dbItem!.IsActive);
     }
 
     [Fact]

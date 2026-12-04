@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { currentStep, rowMeta, stepHint, type SpotStepInput } from './spotStepState.ts';
+import { currentStep, rowMeta, type SpotStepInput } from './spotStepState.ts';
 
 const spot = (over: Partial<SpotStepInput> = {}): SpotStepInput => ({
   stamp: 'none',
@@ -31,10 +31,4 @@ test('rowMeta: chỉ ghi câu đang dở của mốc chưa có dấu', () => {
   assert.equal(rowMeta(spot({ stamp: 'understood' })), null);
   assert.equal(rowMeta(spot()), null);
   assert.equal(rowMeta(spot({ stamp: 'stamp', resume })), null);
-});
-
-test('stepHint: tên bước hiện tại, kèm câu đang dở', () => {
-  assert.equal(stepHint(spot()), 'Hiểu câu mẫu');
-  assert.equal(stepHint(spot({ stamp: 'understood', resume: { index: 1, total: 8 } })), 'Shadowing, câu 2/8');
-  assert.equal(stepHint(spot({ stamp: 'understood', hasShadowing: false })), '');
 });

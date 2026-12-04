@@ -1,10 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Button, EmptyState, Toast } from '../components/jcap';
+import { useSearchParams } from 'react-router-dom';
+import { Badge, Button, EmptyState, Icon, IconButton, JlptBadge, Toast } from '../components/jcap';
+import { LearnerNotificationBell } from '../components/learner/LearnerNotificationBell';
+import type { Jlpt } from '../components/jcap';
 import { ChannelRail } from '../components/community/ChannelRail';
 import { CHANNELS } from '../components/community/channels';
 import { matchPost, type ForumSort } from '../components/community/feed';
 import { timeAgo } from '../components/community/format';
+import { ForumAvatar } from '../components/community/ForumAvatar';
+import { FilePreviewModal, isPreviewableFile } from '../components/community/FilePreviewModal';
 import { ForumToolbar } from '../components/community/ForumToolbar';
 import { NewPostsPill } from '../components/community/NewPostsPill';
 import { PostCard } from '../components/community/PostCard';
@@ -14,8 +19,8 @@ import { useForumFeed } from '../components/community/useForumFeed';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { communityService } from '../services/communityService';
-import { feedbackService } from '../services/feedbackService';
-import type { ForumAttachment, ForumChannel, ForumPost } from '../types/community';
+import { feedbackService, formatFileSize } from '../services/feedbackService';
+import type { ForumAttachment, ForumChannel, ForumComment, ForumPost } from '../types/community';
 import '../components/community/community.css';
 
 export const CommunityForumView: React.FC = () => {
@@ -29,19 +34,42 @@ export const CommunityForumView: React.FC = () => {
   const [activeChannel, setActiveChannel] = useState<'ALL' | ForumChannel>('ALL');
   const [sortBy, setSortBy] = useState<ForumSort>('HOT');
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
   const feed = useForumFeed(sortBy, user?.id || user?.email);
   /** Thao tác lưu không thành công (thích, ghim, đánh dấu, xoá) */
   const [actionError, setActionError] = useState('');
+  const [highlightedTarget, setHighlightedTarget] = useState<{
+    postId?: string;
+    commentId?: string;
+  } | null>(null);
 
   // Bài đang mở khung bình luận
   const [expandedPostId, setExpandedPostId] = useState<string | null>(null);
 
-  // Trả lời bình luận cụ thể (nested comment)
+  // Trả lời bình luận cụ thể (ô trả lời hiện ngay dưới luồng bình luận đó giống Facebook)
   const [replyingToComment, setReplyingToComment] = useState<{
     postId: string;
     commentId: string;
+    rootCommentId: string;
     authorName: string;
+    includeMention: boolean;
   } | null>(null);
+  const [replyText, setReplyText] = useState('');
+  const [replyAnon, setReplyAnon] = useState(false);
+  const [replyAttachments, setReplyAttachments] = useState<ForumAttachment[]>([]);
+  const [isUploadingReplyFile, setIsUploadingReplyFile] = useState(false);
+  const [sendingReply, setSendingReply] = useState(false);
+  const [replyError, setReplyError] = useState('');
+  const replyFileInputRef = useRef<HTMLInputElement>(null);
+
+  // Các luồng bình luận đang mở danh sách câu trả lời ("Xem N câu trả lời")
+  const [expandedReplyIds, setExpandedReplyIds] = useState<Record<string, boolean>>({});
+
+  // Chỉnh sửa bình luận inline & modal xem lịch sử chỉnh sửa
+  const [editingCommentId, setEditingCommentId] = useState<string | null>(null);
+  const [editingContent, setEditingContent] = useState('');
+  const [savingEdit, setSavingEdit] = useState(false);
+  const [historyComment, setHistoryComment] = useState<ForumComment | null>(null);
 
   // Ô nhập bình luận
   const [commentText, setCommentText] = useState('');
@@ -60,10 +88,70 @@ export const CommunityForumView: React.FC = () => {
     return () => window.clearTimeout(t);
   }, [toast]);
 
-  // Xem ảnh lớn
+  // Xem ảnh lớn & xem trước tệp & lịch sử chỉnh sửa & xác nhận xoá bình luận
   const [lightboxImage, setLightboxImage] = useState<ForumAttachment | null>(null);
+  const [previewFile, setPreviewFile] = useState<ForumAttachment | null>(null);
+  const [confirmDeleteComment, setConfirmDeleteComment] = useState<{
+    comment: ForumComment;
+    replyCount: number;
+  } | null>(null);
+  const [deletingComment, setDeletingComment] = useState(false);
+  const [confirmDiscardReply, setConfirmDiscardReply] = useState(false);
+  useEffect(() => {
+    if (!lightboxImage && !historyComment && !confirmDeleteComment && !confirmDiscardReply) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxImage(null);
+        setHistoryComment(null);
+        setConfirmDiscardReply(false);
+        if (!deletingComment) setConfirmDeleteComment(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxImage, historyComment, confirmDeleteComment, deletingComment, confirmDiscardReply]);
 
   const commentFileInputRef = useRef<HTMLInputElement>(null);
+
+  // Khi bấm từ Chuông thông báo (?post=...&comment=...), tự động mở bài, mở câu trả lời và cuộn tới đúng chỗ
+  useEffect(() => {
+    const targetPostId = searchParams.get('post');
+    const targetCommentId = searchParams.get('comment');
+    if (!targetPostId || feed.status === 'loading') return;
+
+    const targetPost = feed.posts.find((p) => p.id === targetPostId);
+    if (!targetPost) return;
+
+    setActiveChannel('ALL');
+    setSearchQuery('');
+    setExpandedPostId(targetPostId);
+
+    if (targetCommentId) {
+      const targetCmt = targetPost.comments.find((c) => c.id === targetCommentId);
+      if (targetCmt?.parentCommentId) {
+        setExpandedReplyIds((prev) => ({ ...prev, [targetCmt.parentCommentId!]: true }));
+      }
+    }
+
+    setHighlightedTarget({ postId: targetPostId, commentId: targetCommentId || undefined });
+    setSearchParams({}, { replace: true });
+
+    const scrollTimer = window.setTimeout(() => {
+      const targetEl =
+        (targetCommentId ? document.getElementById(`comment-${targetCommentId}`) : null) ||
+        document.getElementById(`post-${targetPostId}`);
+      targetEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 160);
+
+    const clearTimer = window.setTimeout(() => {
+      setHighlightedTarget(null);
+    }, 3200);
+
+    return () => {
+      window.clearTimeout(scrollTimer);
+      window.clearTimeout(clearTimer);
+    };
+  }, [searchParams, feed.status, feed.posts, setSearchParams]);
 
   const filteredPosts = feed.posts.filter((p) => matchPost(p, activeChannel, searchQuery));
   const counts: Record<string, number> = { ALL: feed.posts.length };
@@ -76,22 +164,32 @@ export const CommunityForumView: React.FC = () => {
       setCommentText('');
       setCommentAttachments([]);
       setReplyingToComment(null);
+      setReplyText('');
+      setReplyAttachments([]);
+      setReplyError('');
       setCommentError('');
     }
     setExpandedPostId(expandedPostId === postId ? null : postId);
   };
 
-  // Tải ảnh/tệp đính kèm bình luận
-  const handleUploadFiles = async (files: FileList | null) => {
+  // Tải ảnh/tệp đính kèm cho bình luận chính hoặc ô trả lời inline
+  const handleUploadFiles = async (files: FileList | null, target: 'comment' | 'reply' = 'comment') => {
     if (!files || files.length === 0) return;
-    setIsUploadingCommentFile(true);
-    setCommentError('');
+    if (target === 'reply') {
+      setIsUploadingReplyFile(true);
+      setReplyError('');
+    } else {
+      setIsUploadingCommentFile(true);
+      setCommentError('');
+    }
 
     try {
       const added: ForumAttachment[] = [];
       for (const file of Array.from(files)) {
         if (file.size > 5 * 1024 * 1024) {
-          setCommentError(`Tệp "${file.name}" lớn hơn 5MB. Hãy chọn tệp nhỏ hơn.`);
+          const msg = `Tệp "${file.name}" lớn hơn 5MB. Hãy chọn tệp nhỏ hơn.`;
+          if (target === 'reply') setReplyError(msg);
+          else setCommentError(msg);
           continue;
         }
         const res = await feedbackService.uploadAttachment(file);
@@ -104,12 +202,19 @@ export const CommunityForumView: React.FC = () => {
             url: res.data.cloudinaryUrl,
           });
         } else {
-          setCommentError(res.message || `Chưa tải lên được "${file.name}". Hãy thử lại.`);
+          const msg = res.message || `Chưa tải lên được "${file.name}". Hãy thử lại.`;
+          if (target === 'reply') setReplyError(msg);
+          else setCommentError(msg);
         }
       }
-      setCommentAttachments((prev) => [...prev, ...added]);
+      if (target === 'reply') {
+        setReplyAttachments((prev) => [...prev, ...added]);
+      } else {
+        setCommentAttachments((prev) => [...prev, ...added]);
+      }
     } finally {
-      setIsUploadingCommentFile(false);
+      if (target === 'reply') setIsUploadingReplyFile(false);
+      else setIsUploadingCommentFile(false);
     }
   };
 
@@ -172,15 +277,16 @@ export const CommunityForumView: React.FC = () => {
     return true;
   };
 
-  // Gửi bình luận vào bài viết: gửi lỗi thì giữ nguyên nội dung đã gõ
+  // Gửi bình luận gốc vào bài viết: luôn là bình luận cho bài tổng
   const handleAddComment = async (e: React.FormEvent, postId: string) => {
     e.preventDefault();
     if (sendingComment || (!commentText.trim() && commentAttachments.length === 0)) return;
     setSendingComment(true);
     setCommentError('');
+    const finalContent = commentText.trim() || '(Đính kèm tệp/ảnh)';
     const updated = await communityService.addComment(postId, {
-      parentCommentId: replyingToComment?.postId === postId ? replyingToComment.commentId : null,
-      content: commentText.trim() || '(Đính kèm tệp/ảnh)',
+      parentCommentId: null,
+      content: finalContent,
       isAnonymous: commentAnon,
       attachments: commentAttachments,
       authorId: user?.id,
@@ -198,248 +304,657 @@ export const CommunityForumView: React.FC = () => {
     feed.putPost(updated);
     setCommentText('');
     setCommentAttachments([]);
+  };
+
+  // Gửi câu trả lời inline ngay dưới luồng bình luận đang trả lời (giống Facebook)
+  const handleAddReply = async (e: React.FormEvent, postId: string) => {
+    e.preventDefault();
+    if (!replyingToComment || replyingToComment.postId !== postId) return;
+    if (sendingReply || (!replyText.trim() && replyAttachments.length === 0)) return;
+    setSendingReply(true);
+    setReplyError('');
+
+    let finalContent = replyText.trim() || '(Đính kèm tệp/ảnh)';
+    if (replyingToComment.includeMention && finalContent !== '(Đính kèm tệp/ảnh)') {
+      const mention = `@${replyingToComment.authorName}`;
+      if (!finalContent.startsWith(mention)) {
+        finalContent = `${mention} ${finalContent}`;
+      }
+    }
+
+    const targetRootId = replyingToComment.rootCommentId;
+    const updated = await communityService.addComment(postId, {
+      parentCommentId: replyingToComment.commentId,
+      content: finalContent,
+      isAnonymous: replyAnon,
+      attachments: replyAttachments,
+      authorId: user?.id,
+      authorEmail: user?.email,
+      authorName: currentUserName,
+      authorLevel: currentLevel,
+      authorRole: isAdmin ? 'ADMIN' : 'LEARNER',
+      authorAvatar: user?.avatarUrl,
+    });
+    setSendingReply(false);
+    if (!updated) {
+      setReplyError('Chưa gửi được câu trả lời. Nội dung bạn viết vẫn còn ở đây.');
+      return;
+    }
+    feed.putPost(updated);
+    setExpandedReplyIds((prev) => ({ ...prev, [targetRootId]: true }));
+    setReplyText('');
+    setReplyAttachments([]);
     setReplyingToComment(null);
   };
 
-  /** Phần bình luận (giao diện cũ, thay ở lượt 14b) */
+  // Thích / bỏ thích bình luận (lưu server, lỗi thì hoàn tác)
+  const handleToggleUpvoteComment = async (post: ForumPost, comment: ForumComment) => {
+    setCommentError('');
+    const optimistic: ForumPost = {
+      ...post,
+      comments: post.comments.map((c) =>
+        c.id === comment.id
+          ? {
+              ...c,
+              upvotedByMe: !c.upvotedByMe,
+              upvotes: Math.max(0, c.upvotes + (c.upvotedByMe ? -1 : 1)),
+            }
+          : c,
+      ),
+    };
+    feed.putPost(optimistic);
+    const updated = await communityService.toggleCommentUpvote(comment.id);
+    if (updated) {
+      feed.putPost(updated);
+    } else {
+      feed.putPost(post);
+      setActionError('Chưa lưu được lượt thích bình luận. Hãy thử lại.');
+    }
+  };
+
+  // Lưu chỉnh sửa bình luận (ghi lại lịch sử chỉnh sửa trên server)
+  const handleSaveEditComment = async (commentId: string) => {
+    const trimmed = editingContent.trim();
+    if (!trimmed || savingEdit) return;
+    setSavingEdit(true);
+    setCommentError('');
+    const updated = await communityService.updateComment(commentId, trimmed);
+    setSavingEdit(false);
+    if (!updated) {
+      setCommentError('Chưa lưu được chỉnh sửa bình luận. Hãy thử lại.');
+      return;
+    }
+    feed.putPost(updated);
+    setEditingCommentId(null);
+    setEditingContent('');
+  };
+
+  const closeReplyBox = () => {
+    setReplyingToComment(null);
+    setReplyText('');
+    setReplyAttachments([]);
+    setReplyError('');
+    setConfirmDiscardReply(false);
+  };
+
+  const requestCancelReply = () => {
+    if (replyText.trim().length > 0 || replyAttachments.length > 0) {
+      setConfirmDiscardReply(true);
+      return;
+    }
+    closeReplyBox();
+  };
+
+  // Xoá bình luận (chính chủ hoặc Admin)
+  const handleConfirmDeleteComment = async () => {
+    if (!confirmDeleteComment || deletingComment) return;
+    const targetId = confirmDeleteComment.comment.id;
+    setDeletingComment(true);
+    setCommentError('');
+    const updated = await communityService.deleteComment(targetId);
+    setDeletingComment(false);
+    if (!updated) {
+      setActionError('Chưa xoá được bình luận. Hãy thử lại.');
+      setConfirmDeleteComment(null);
+      return;
+    }
+    feed.putPost(updated);
+    if (editingCommentId === targetId) {
+      setEditingCommentId(null);
+      setEditingContent('');
+    }
+    if (replyingToComment?.commentId === targetId || replyingToComment?.rootCommentId === targetId) {
+      setReplyingToComment(null);
+    }
+    setConfirmDeleteComment(null);
+    setToast('Đã xoá bình luận.');
+  };
+
+  const renderCommentAttachments = (attachments?: ForumAttachment[]) => {
+    if (!attachments || attachments.length === 0) return null;
+    const images = attachments.filter((att) => att.fileType === 'IMAGE');
+    const files = attachments.filter((att) => att.fileType !== 'IMAGE');
+    return (
+      <>
+        {images.length > 0 && (
+          <div className="fm-cmt-imgs">
+            {images.map((att) => (
+              <button
+                key={att.id}
+                type="button"
+                className="fm-img"
+                onClick={() => setLightboxImage(att)}
+                aria-label={`Xem ảnh ${att.fileName}`}
+              >
+                <img src={att.url} alt={att.fileName} loading="lazy" />
+                <span className="zoom" aria-hidden="true">
+                  <Icon name="zoom_in" size={16} />
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+        {files.length > 0 && (
+          <ul className="fm-files">
+            {files.map((att) => (
+              <li key={att.id} className="fm-file">
+                <span className="ft" aria-hidden="true">
+                  <Icon name="description" size={18} />
+                </span>
+                <span className="fx">
+                  <span className="fn">{att.fileName}</span>
+                  <span className="fs">{formatFileSize(att.fileSize)}</span>
+                </span>
+                {isPreviewableFile(att.fileName) && (
+                  <button
+                    type="button"
+                    className="jc-iconbtn jc-iconbtn--ghost jc-iconbtn--sm"
+                    onClick={() => setPreviewFile(att)}
+                    aria-label={`Xem trước ${att.fileName}`}
+                    title="Xem trước"
+                  >
+                    <Icon name="visibility" size={18} />
+                  </button>
+                )}
+                <a
+                  className="jc-iconbtn jc-iconbtn--ghost jc-iconbtn--sm"
+                  href={att.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Tải ${att.fileName}`}
+                  title="Tải về"
+                >
+                  <Icon name="download" size={18} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </>
+    );
+  };
+
+  const renderCommentItem = (post: ForumPost, item: ForumComment, rootCommentId: string, isReply: boolean) => {
+    const itemAdmin = item.authorRole === 'ADMIN';
+    const isEditing = editingCommentId === item.id;
+    const isHighlighted = highlightedTarget?.commentId === item.id;
+    return (
+      <div
+        key={item.id}
+        id={`comment-${item.id}`}
+        className={`${isReply ? 'fm-rep-card' : 'fm-cmt-card'}${isHighlighted ? ' fm-jump-highlight' : ''}`}
+      >
+        <div className="fm-cmt-h">
+          <div className="fm-cmt-who">
+            <ForumAvatar
+              name={item.authorName}
+              src={item.authorAvatar}
+              anonymous={item.isAnonymous}
+              admin={itemAdmin}
+              mine={!!item.isOwnComment}
+              size="sm"
+            />
+            <span className="fm-cmt-nm">{item.authorName}</span>
+            {itemAdmin ? (
+              <Badge tone="ai" icon="shield_person">
+                Admin
+              </Badge>
+            ) : (
+              !item.isAnonymous && <JlptBadge level={item.authorLevel as Jlpt} size="sm" />
+            )}
+            {item.isAcceptedAnswer && (
+              <Badge tone="success" icon="check_circle">
+                Câu trả lời hữu ích
+              </Badge>
+            )}
+          </div>
+          <div className="fm-cmt-meta">
+            {item.isEdited && (
+              <button
+                type="button"
+                className="fm-cmt-edited"
+                onClick={() => setHistoryComment(item)}
+                title="Xem lịch sử chỉnh sửa"
+              >
+                Đã chỉnh sửa
+              </button>
+            )}
+            <span className="fm-cmt-time">{timeAgo(item.createdAt)}</span>
+          </div>
+        </div>
+
+        {isEditing ? (
+          <div className="fm-cmt-editbox">
+            <textarea
+              rows={2}
+              value={editingContent}
+              onChange={(e) => setEditingContent(e.target.value)}
+              className="fm-cmt-textarea"
+              autoFocus
+            />
+            <div className="fm-cmt-edit-acts">
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setEditingCommentId(null);
+                  setEditingContent('');
+                }}
+              >
+                Huỷ
+              </Button>
+              <Button
+                type="button"
+                variant="primary"
+                size="sm"
+                disabled={savingEdit || !editingContent.trim()}
+                onClick={() => handleSaveEditComment(item.id)}
+              >
+                {savingEdit ? 'Đang lưu...' : 'Lưu chỉnh sửa'}
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <p className="fm-cmt-body">
+            {(() => {
+              if (!item.content.startsWith('@')) return item.content;
+              const knownNames = Array.from(
+                new Set([
+                  post.authorName,
+                  ...post.comments.map((c) => c.authorName),
+                ]),
+              ).sort((a, b) => b.length - a.length);
+              const matched = knownNames.find(
+                (nm) =>
+                  item.content.startsWith(`@${nm} `) ||
+                  item.content === `@${nm}`,
+              );
+              if (matched) {
+                const rest = item.content.slice(matched.length + 1);
+                return (
+                  <>
+                    <span className="fm-mention">{matched}</span>
+                    {rest}
+                  </>
+                );
+              }
+              return item.content;
+            })()}
+          </p>
+        )}
+
+        {renderCommentAttachments(item.attachments)}
+
+        {!isEditing && (
+          <div className="fm-cmt-acts">
+            <button
+              type="button"
+              onClick={() => handleToggleUpvoteComment(post, item)}
+              className={`fm-cmt-act ${item.upvotedByMe ? 'on' : ''}`}
+              aria-pressed={!!item.upvotedByMe}
+            >
+              <Icon name="thumb_up" size={15} fill={item.upvotedByMe} />
+              <span>{item.upvotes > 0 ? item.upvotes : 'Thích'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const isSameThread =
+                  replyingToComment?.postId === post.id &&
+                  replyingToComment.rootCommentId === rootCommentId;
+                if (!isSameThread) {
+                  setReplyText('');
+                  setReplyAttachments([]);
+                }
+                setReplyError('');
+                setReplyingToComment({
+                  postId: post.id,
+                  commentId: item.id,
+                  rootCommentId,
+                  authorName: item.authorName,
+                  includeMention: true,
+                });
+              }}
+              className="fm-cmt-act"
+            >
+              Trả lời
+            </button>
+            {item.isOwnComment && (
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingCommentId(item.id);
+                  setEditingContent(item.content);
+                }}
+                className="fm-cmt-act"
+              >
+                Sửa
+              </button>
+            )}
+            {(item.isOwnComment || isAdmin) && (
+              <button
+                type="button"
+                onClick={() => {
+                  const replyCount = isReply
+                    ? 0
+                    : post.comments.filter((r) => r.parentCommentId === item.id).length;
+                  setConfirmDeleteComment({ comment: item, replyCount });
+                }}
+                className="fm-cmt-act fm-cmt-act--danger"
+              >
+                Xoá
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  /** Phần bình luận (nền vàng kem nhạt hơn thẻ bài 1 tông, trả lời phẳng kiểu TikTok) */
   const renderComments = (post: ForumPost) => {
     const rootComments = post.comments.filter((c) => !c.parentCommentId);
     return (
-                  <div className="fm-legacy bg-slate-50/70 border-t border-slate-200/80 p-4 sm:p-5 space-y-4">
-                    {/* Danh sách bình luận */}
-                    {rootComments.length === 0 ? (
-                      <p className="text-xs text-slate-400 text-center py-2">
-                        Chưa có bình luận nào. Hãy là người đầu tiên chia sẻ ý kiến!
-                      </p>
-                    ) : (
-                      <div className="space-y-3">
-                        {rootComments.map((cmt) => {
-                          const replies = post.comments.filter(
-                            (r) => r.parentCommentId === cmt.id
-                          );
-                          return (
-                            <div key={cmt.id} className="space-y-2">
-                              <div className="bg-white rounded-xl border border-slate-200/80 p-3 space-y-1.5">
-                                <div className="flex items-center justify-between text-[11px]">
-                                  <div className="flex items-center gap-1.5">
-                                    <span className="font-bold text-slate-800">
-                                      {cmt.isAnonymous ? '🕵️ ' : ''}
-                                      {cmt.authorName}
-                                    </span>
-                                    <span
-                                      className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
-                                        cmt.authorRole === 'ADMIN'
-                                          ? 'bg-[#071A44] text-white'
-                                          : 'bg-slate-100 text-slate-600'
-                                      }`}
-                                    >
-                                      {cmt.authorRole === 'ADMIN'
-                                        ? '🛡️ Admin'
-                                        : cmt.authorLevel}
-                                    </span>
-                                    {cmt.isAcceptedAnswer && (
-                                      <span className="px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 font-bold text-[10px]">
-                                        ✓ Câu trả lời hữu ích
-                                      </span>
-                                    )}
-                                  </div>
-                                  <span className="text-slate-400">
-                                    {timeAgo(cmt.createdAt)}
-                                  </span>
-                                </div>
+      <div className="fm-cmt-box">
+        {rootComments.length === 0 ? (
+          <p className="fm-cmt-empty">
+            Chưa có bình luận nào. Hãy là người đầu tiên chia sẻ ý kiến!
+          </p>
+        ) : (
+          <div className="fm-cmt-list">
+            {rootComments.map((cmt) => {
+              const replies = post.comments.filter((r) => r.parentCommentId === cmt.id);
+              const repliesOpen = !!expandedReplyIds[cmt.id];
+              const isReplyingHere =
+                replyingToComment?.postId === post.id &&
+                replyingToComment.rootCommentId === cmt.id;
+              return (
+                <div key={cmt.id} className="fm-cmt-thread">
+                  {renderCommentItem(post, cmt, cmt.id, false)}
 
-                                <p className="text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed">
-                                  {cmt.content}
-                                </p>
+                  {(replies.length > 0 || isReplyingHere) && (
+                    <div className="fm-rep-section">
+                      {replies.length > 0 && (!repliesOpen ? (
+                        <button
+                          type="button"
+                          className="fm-rep-toggle"
+                          onClick={() =>
+                            setExpandedReplyIds((prev) => ({ ...prev, [cmt.id]: true }))
+                          }
+                        >
+                          <Icon name="expand_more" size={18} />
+                          <span>{`Xem ${replies.length} câu trả lời`}</span>
+                        </button>
+                      ) : (
+                        <>
+                          <div className="fm-rep-list">
+                            {replies.map((rep) => renderCommentItem(post, rep, cmt.id, true))}
+                          </div>
+                          <button
+                            type="button"
+                            className="fm-rep-toggle"
+                            onClick={() =>
+                              setExpandedReplyIds((prev) => ({ ...prev, [cmt.id]: false }))
+                            }
+                          >
+                            <Icon name="expand_less" size={18} />
+                            <span>Ẩn câu trả lời</span>
+                          </button>
+                        </>
+                      ))}
 
-                                {cmt.attachments && cmt.attachments.length > 0 && (
-                                  <div className="flex flex-wrap gap-2 pt-1">
-                                    {cmt.attachments.map((att) =>
-                                      att.fileType === 'IMAGE' ? (
-                                        <img
-                                          key={att.id}
-                                          src={att.url}
-                                          alt={att.fileName}
-                                          onClick={() => setLightboxImage(att)}
-                                          className="h-24 w-auto rounded-lg border border-slate-200 cursor-pointer"
-                                        />
-                                      ) : (
-                                        <a
-                                          key={att.id}
-                                          href={att.url}
-                                          target="_blank"
-                                          rel="noreferrer"
-                                          className="text-xs text-blue-600 underline"
-                                        >
-                                          📎 {att.fileName}
-                                        </a>
-                                      )
-                                    )}
-                                  </div>
-                                )}
+                      {isReplyingHere && replyingToComment && (
+                        <form
+                          onSubmit={(e) => handleAddReply(e, post.id)}
+                          className="fm-cmt-form fm-reply-inline"
+                        >
+                          {replyError && (
+                            <p role="alert" className="text-xs font-semibold text-red-600">
+                              {replyError}
+                            </p>
+                          )}
 
-                                <div className="flex items-center gap-3 pt-1 text-[11px] text-slate-500">
+                          <div className="fm-reply-input-wrap">
+                            {replyingToComment.includeMention && (
+                              <span className="fm-reply-mention-chip">
+                                <span>{replyingToComment.authorName}</span>
+                                <button
+                                  type="button"
+                                  aria-label={`Bỏ gắn thẻ ${replyingToComment.authorName}`}
+                                  title="Bỏ gắn thẻ tên (vẫn trả lời bình luận này)"
+                                  onClick={() =>
+                                    setReplyingToComment((prev) =>
+                                      prev ? { ...prev, includeMention: false } : null,
+                                    )
+                                  }
+                                >
+                                  ×
+                                </button>
+                              </span>
+                            )}
+                            <textarea
+                              rows={2}
+                              value={replyText}
+                              onChange={(e) => setReplyText(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (
+                                  e.key === 'Backspace' &&
+                                  !replyText &&
+                                  replyingToComment.includeMention
+                                ) {
+                                  e.preventDefault();
+                                  setReplyingToComment((prev) =>
+                                    prev ? { ...prev, includeMention: false } : null,
+                                  );
+                                } else if (e.key === 'Escape') {
+                                  e.stopPropagation();
+                                  requestCancelReply();
+                                }
+                              }}
+                              placeholder={
+                                replyingToComment.includeMention
+                                  ? 'Viết câu trả lời...'
+                                  : `Trả lời ${replyingToComment.authorName}...`
+                              }
+                              className="fm-cmt-textarea fm-reply-textarea"
+                              autoFocus
+                            />
+                          </div>
+
+                          {replyAttachments.length > 0 && (
+                            <div className="fm-cmt-chips">
+                              {replyAttachments.map((att) => (
+                                <span key={att.id} className="fm-cmt-chip">
+                                  <Icon name={att.fileType === 'IMAGE' ? 'image' : 'attach_file'} size={14} />
+                                  {att.fileName}
                                   <button
                                     type="button"
+                                    aria-label={`Bỏ ${att.fileName}`}
                                     onClick={() =>
-                                      setReplyingToComment({
-                                        postId: post.id,
-                                        commentId: cmt.id,
-                                        authorName: cmt.authorName,
-                                      })
+                                      setReplyAttachments((prev) => prev.filter((x) => x.id !== att.id))
                                     }
-                                    className="font-semibold hover:text-blue-600 cursor-pointer"
                                   >
-                                    ↩ Trả lời
+                                    ×
                                   </button>
-                                </div>
-                              </div>
-
-                              {/* Các phản hồi con (Replies) */}
-                              {replies.length > 0 && (
-                                <div className="pl-5 border-l-2 border-slate-200 space-y-2">
-                                  {replies.map((rep) => (
-                                    <div
-                                      key={rep.id}
-                                      className="bg-white rounded-xl border border-slate-200/70 p-2.5 space-y-1"
-                                    >
-                                      <div className="flex items-center justify-between text-[11px]">
-                                        <div className="flex items-center gap-1.5">
-                                          <span className="font-bold text-slate-800">
-                                            {rep.isAnonymous ? '🕵️ ' : ''}
-                                            {rep.authorName}
-                                          </span>
-                                          <span className="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">
-                                            {rep.authorRole === 'ADMIN'
-                                              ? '🛡️ Admin'
-                                              : rep.authorLevel}
-                                          </span>
-                                        </div>
-                                        <span className="text-slate-400">
-                                          {timeAgo(rep.createdAt)}
-                                        </span>
-                                      </div>
-                                      <p className="text-xs text-slate-700 whitespace-pre-line">
-                                        {rep.content}
-                                      </p>
-                                    </div>
-                                  ))}
-                                </div>
-                              )}
+                                </span>
+                              ))}
                             </div>
-                          );
-                        })}
-                      </div>
-                    )}
+                          )}
 
-                    {/* Form viết bình luận nhanh */}
-                    <form
-                      onSubmit={(e) => handleAddComment(e, post.id)}
-                      className="bg-white rounded-xl border border-slate-200 p-3 space-y-2"
-                    >
-                      {replyingToComment?.postId === post.id && (
-                        <div className="flex items-center justify-between text-[11px] bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg">
-                          <span>
-                            Đang trả lời <strong>@{replyingToComment.authorName}</strong>
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => setReplyingToComment(null)}
-                            className="font-bold cursor-pointer"
-                          >
-                            ✕
-                          </button>
-                        </div>
-                      )}
-
-
-                      {commentError && (
-                        <p role="alert" className="text-xs font-semibold text-red-600">
-                          {commentError}
-                        </p>
-                      )}
-
-                      <textarea
-                        rows={2}
-                        value={commentText}
-                        onChange={(e) => setCommentText(e.target.value)}
-                        placeholder="Viết bình luận chia sẻ hoặc giải đáp..."
-                        className="w-full text-xs sm:text-sm outline-none resize-none text-slate-800"
-                      />
-
-                      {commentAttachments.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5">
-                          {commentAttachments.map((att) => (
-                            <span
-                              key={att.id}
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px]"
-                            >
-                              {att.fileName}
+                          <div className="fm-cmt-foot">
+                            <div className="fm-cmt-tools">
+                              <input
+                                ref={replyFileInputRef}
+                                type="file"
+                                multiple
+                                accept="image/*,.pdf,.txt,.doc,.docx"
+                                className="hidden"
+                                onChange={(e) => {
+                                  handleUploadFiles(e.target.files, 'reply');
+                                  e.target.value = '';
+                                }}
+                              />
                               <button
                                 type="button"
-                                onClick={() =>
-                                  setCommentAttachments((prev) =>
-                                    prev.filter((x) => x.id !== att.id)
-                                  )
-                                }
-                                className="font-bold ml-1 cursor-pointer"
+                                disabled={isUploadingReplyFile}
+                                onClick={() => replyFileInputRef.current?.click()}
+                                className="fm-cmt-tool"
                               >
-                                ×
+                                <Icon name="attach_file" size={16} />
+                                {isUploadingReplyFile ? 'Đang tải...' : 'Đính kèm'}
                               </button>
-                            </span>
-                          ))}
-                        </div>
+
+                              {!isAdmin && (
+                                <label className="fm-cmt-anon">
+                                  <input
+                                    type="checkbox"
+                                    checked={replyAnon}
+                                    onChange={(e) => setReplyAnon(e.target.checked)}
+                                  />
+                                  <span>Ẩn danh</span>
+                                </label>
+                              )}
+                            </div>
+
+                            <div className="fm-cmt-edit-acts">
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                onClick={requestCancelReply}
+                              >
+                                Huỷ
+                              </Button>
+                              <Button
+                                type="submit"
+                                variant="primary"
+                                size="sm"
+                                disabled={
+                                  sendingReply ||
+                                  isUploadingReplyFile ||
+                                  (!replyText.trim() && replyAttachments.length === 0)
+                                }
+                              >
+                                {sendingReply ? 'Đang gửi...' : 'Trả lời'}
+                              </Button>
+                            </div>
+                          </div>
+                        </form>
                       )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                        <div className="flex items-center gap-3">
-                          <input
-                            ref={commentFileInputRef}
-                            type="file"
-                            multiple
-                            accept="image/*,.pdf,.txt,.doc,.docx"
-                            className="hidden"
-                            onChange={(e) => {
-                              handleUploadFiles(e.target.files);
-                              e.target.value = '';
-                            }}
-                          />
-                          <button
-                            type="button"
-                            disabled={isUploadingCommentFile}
-                            onClick={() => commentFileInputRef.current?.click()}
-                            className="text-xs text-slate-600 hover:text-blue-600 font-medium cursor-pointer"
-                          >
-                            {isUploadingCommentFile ? '⏳ Đang tải...' : '📎 Đính kèm ảnh/tệp'}
-                          </button>
+        <form onSubmit={(e) => handleAddComment(e, post.id)} className="fm-cmt-form">
+          {commentError && (
+            <p role="alert" className="text-xs font-semibold text-red-600">
+              {commentError}
+            </p>
+          )}
 
-                          {!isAdmin && (
-                            <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer select-none">
-                              <input
-                                type="checkbox"
-                                checked={commentAnon}
-                                onChange={(e) => setCommentAnon(e.target.checked)}
-                                className="rounded border-slate-300"
-                              />
-                              <span>🕵️ Bình luận ẩn danh</span>
-                            </label>
-                          )}
-                        </div>
+          <textarea
+            rows={2}
+            value={commentText}
+            onChange={(e) => setCommentText(e.target.value)}
+            placeholder="Viết bình luận chia sẻ hoặc giải đáp..."
+            className="fm-cmt-textarea"
+          />
 
-                        <button
-                          type="submit"
-                          disabled={
-                            sendingComment ||
-                            isUploadingCommentFile ||
-                            (!commentText.trim() && commentAttachments.length === 0)
-                          }
-                          className="px-3.5 py-1.5 rounded-lg bg-[#0878EE] hover:bg-blue-700 disabled:opacity-40 text-white text-xs font-bold cursor-pointer"
-                        >
-                          Gửi bình luận
-                        </button>
-                      </div>
-                    </form>
-                  </div>
+          {commentAttachments.length > 0 && (
+            <div className="fm-cmt-chips">
+              {commentAttachments.map((att) => (
+                <span key={att.id} className="fm-cmt-chip">
+                  <Icon name={att.fileType === 'IMAGE' ? 'image' : 'attach_file'} size={14} />
+                  {att.fileName}
+                  <button
+                    type="button"
+                    aria-label={`Bỏ ${att.fileName}`}
+                    onClick={() =>
+                      setCommentAttachments((prev) => prev.filter((x) => x.id !== att.id))
+                    }
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
+
+          <div className="fm-cmt-foot">
+            <div className="fm-cmt-tools">
+              <input
+                ref={commentFileInputRef}
+                type="file"
+                multiple
+                accept="image/*,.pdf,.txt,.doc,.docx"
+                className="hidden"
+                onChange={(e) => {
+                  handleUploadFiles(e.target.files);
+                  e.target.value = '';
+                }}
+              />
+              <button
+                type="button"
+                disabled={isUploadingCommentFile}
+                onClick={() => commentFileInputRef.current?.click()}
+                className="fm-cmt-tool"
+              >
+                <Icon name="attach_file" size={16} />
+                {isUploadingCommentFile ? 'Đang tải...' : 'Đính kèm ảnh/tệp'}
+              </button>
+
+              {!isAdmin && (
+                <label className="fm-cmt-anon">
+                  <input
+                    type="checkbox"
+                    checked={commentAnon}
+                    onChange={(e) => setCommentAnon(e.target.checked)}
+                  />
+                  <span>Bình luận ẩn danh</span>
+                </label>
+              )}
+            </div>
+
+            <Button
+              type="submit"
+              variant="primary"
+              size="sm"
+              disabled={
+                sendingComment ||
+                isUploadingCommentFile ||
+                (!commentText.trim() && commentAttachments.length === 0)
+              }
+            >
+              {sendingComment ? 'Đang gửi...' : 'Gửi bình luận'}
+            </Button>
+          </div>
+        </form>
+      </div>
     );
   };
 
@@ -544,7 +1059,15 @@ export const CommunityForumView: React.FC = () => {
             ) : (
               <ol className="fm-list">
                 {filteredPosts.map((post) => (
-                  <li key={post.id}>
+                  <li
+                    key={post.id}
+                    id={`post-${post.id}`}
+                    className={
+                      highlightedTarget?.postId === post.id && !highlightedTarget?.commentId
+                        ? 'fm-jump-highlight'
+                        : undefined
+                    }
+                  >
                     <PostCard
                       post={post}
                       open={expandedPostId === post.id}
@@ -555,6 +1078,7 @@ export const CommunityForumView: React.FC = () => {
                       onPin={() => handleTogglePin(post)}
                       onDelete={() => handleDeletePost(post)}
                       onImage={setLightboxImage}
+                      onPreviewFile={setPreviewFile}
                     >
                       {expandedPostId === post.id ? renderComments(post) : null}
                     </PostCard>
@@ -582,36 +1106,198 @@ export const CommunityForumView: React.FC = () => {
           document.body,
         )}
 
-      {/* Lightbox xem ảnh */}
-      {lightboxImage && (
-        <div
-          onClick={() => setLightboxImage(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl"
-          >
-            <div className="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between text-xs font-bold">
-              <span>{lightboxImage.fileName}</span>
-              <button
-                type="button"
-                onClick={() => setLightboxImage(null)}
-                className="w-7 h-7 rounded-lg hover:bg-slate-100 cursor-pointer"
-              >
-                ✕
-              </button>
+      {/* Lightbox xem ảnh (portal ra document.body để phủ đều toàn màn hình, không bị thanh bên che lệch) */}
+      {lightboxImage &&
+        createPortal(
+          <div className="fm" data-theme={theme}>
+            <div
+              onClick={() => setLightboxImage(null)}
+              className="jc-overlay fm-lightbox-overlay"
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Xem ảnh ${lightboxImage.fileName}`}
+            >
+              <div onClick={(e) => e.stopPropagation()} className="fm-lightbox">
+                <div className="fm-lightbox-head">
+                  <span>{lightboxImage.fileName}</span>
+                  <IconButton icon="close" label="Đóng ảnh" onClick={() => setLightboxImage(null)} />
+                </div>
+                <div className="fm-lightbox-body">
+                  <img src={lightboxImage.url} alt={lightboxImage.fileName} />
+                </div>
+              </div>
             </div>
-            <div className="p-4 bg-slate-950 flex justify-center">
-              <img
-                src={lightboxImage.url}
-                alt={lightboxImage.fileName}
-                className="max-h-[440px] w-auto rounded-lg"
-              />
+          </div>,
+          document.body,
+        )}
+      <FilePreviewModal file={previewFile} theme={theme} onClose={() => setPreviewFile(null)} />
+
+      {/* Modal xem lịch sử chỉnh sửa bình luận (công khai cho mọi người tránh bị nhét chữ) */}
+      {historyComment &&
+        createPortal(
+          <div className="fm" data-theme={theme}>
+            <div
+              onClick={() => setHistoryComment(null)}
+              className="jc-overlay fm-lightbox-overlay"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Lịch sử chỉnh sửa bình luận"
+            >
+              <div onClick={(e) => e.stopPropagation()} className="fm-lightbox fm-hist-modal">
+                <div className="fm-lightbox-head">
+                  <div className="fm-fprev-title">
+                    <Icon name="history" size={18} />
+                    <span>Lịch sử chỉnh sửa bình luận</span>
+                  </div>
+                  <IconButton
+                    icon="close"
+                    label="Đóng lịch sử chỉnh sửa"
+                    onClick={() => setHistoryComment(null)}
+                  />
+                </div>
+                <div className="fm-hist-body">
+                  <div className="fm-hist-item current">
+                    <div className="fm-hist-head">
+                      <span className="fm-hist-tag">Bản hiện tại</span>
+                      <span className="fm-cmt-time">
+                        {historyComment.editedAt
+                          ? timeAgo(historyComment.editedAt)
+                          : timeAgo(historyComment.createdAt)}
+                      </span>
+                    </div>
+                    <p className="fm-cmt-body">{historyComment.content}</p>
+                  </div>
+
+                  {(historyComment.editHistory || []).map((h, idx, arr) => (
+                    <div key={h.id} className="fm-hist-item">
+                      <div className="fm-hist-head">
+                        <span className="fm-hist-tag">
+                          {idx === arr.length - 1 ? 'Bản gốc ban đầu' : `Trước khi sửa #${arr.length - idx}`}
+                        </span>
+                        <span className="fm-cmt-time">{timeAgo(h.editedAt)}</span>
+                      </div>
+                      <p className="fm-cmt-body">{h.previousContent}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
+      {/* Modal xác nhận xoá bình luận */}
+      {confirmDeleteComment &&
+        createPortal(
+          <div className="fm" data-theme={theme}>
+            <div
+              onClick={() => {
+                if (!deletingComment) setConfirmDeleteComment(null);
+              }}
+              className="jc-overlay fm-lightbox-overlay"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Xác nhận xoá bình luận"
+            >
+              <div onClick={(e) => e.stopPropagation()} className="fm-lightbox fm-del-modal">
+                <div className="fm-lightbox-head">
+                  <div className="fm-fprev-title">
+                    <Icon name="delete" size={18} />
+                    <span>Xoá bình luận?</span>
+                  </div>
+                  <IconButton
+                    icon="close"
+                    label="Đóng"
+                    onClick={() => {
+                      if (!deletingComment) setConfirmDeleteComment(null);
+                    }}
+                  />
+                </div>
+                <div className="fm-del-body">
+                  <p>Bạn có chắc muốn xoá bình luận này không? Hành động này không thể hoàn tác.</p>
+                  {confirmDeleteComment.replyCount > 0 && (
+                    <p className="fm-del-note">
+                      Lưu ý: {confirmDeleteComment.replyCount} câu trả lời bên dưới bình luận này cũng sẽ bị xoá theo.
+                    </p>
+                  )}
+                  <div className="fm-del-acts">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      disabled={deletingComment}
+                      onClick={() => setConfirmDeleteComment(null)}
+                    >
+                      Huỷ
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="danger"
+                      size="sm"
+                      disabled={deletingComment}
+                      onClick={handleConfirmDeleteComment}
+                    >
+                      {deletingComment ? 'Đang xoá...' : 'Xoá bình luận'}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
+
+      {/* Modal xác nhận huỷ câu trả lời đang nhập */}
+      {confirmDiscardReply &&
+        createPortal(
+          <div className="fm" data-theme={theme}>
+            <div
+              onClick={() => setConfirmDiscardReply(false)}
+              className="jc-overlay fm-lightbox-overlay"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Xác nhận huỷ câu trả lời"
+            >
+              <div onClick={(e) => e.stopPropagation()} className="fm-lightbox fm-del-modal">
+                <div className="fm-lightbox-head">
+                  <div className="fm-fprev-title">
+                    <Icon name="warning" size={18} />
+                    <span>Huỷ câu trả lời?</span>
+                  </div>
+                  <IconButton
+                    icon="close"
+                    label="Đóng"
+                    onClick={() => setConfirmDiscardReply(false)}
+                  />
+                </div>
+                <div className="fm-del-body">
+                  <p>Bạn có chắc chắn muốn huỷ câu trả lời đang nhập không? Nội dung bạn đã viết sẽ không được lưu.</p>
+                  <div className="fm-del-acts">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setConfirmDiscardReply(false)}
+                    >
+                      Tiếp tục viết
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="danger"
+                      size="sm"
+                      onClick={closeReplyBox}
+                    >
+                      Huỷ trả lời
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
+
+      {/* Chuông thông báo cho Admin (Học viên đã có sẵn trong LearnerShell) */}
+      {isAdmin && <LearnerNotificationBell />}
     </div>
   );
 };

@@ -30,6 +30,9 @@ namespace JCAP.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
 
+                    b.Property<bool>("AllowAutoUseExtraCredits")
+                        .HasColumnType("bit");
+
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
@@ -114,6 +117,9 @@ namespace JCAP.Migrations
 
                     b.Property<string>("Role")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SandboxBackupJson")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("SecurityStamp")
@@ -1323,6 +1329,11 @@ namespace JCAP.Migrations
 
                     b.HasIndex("UserId", "StartedAt");
 
+                    b.HasIndex("UserId", "SourceType", "TopicId", "ContentType")
+                        .IsUnique()
+                        .HasDatabaseName("IX_FlashcardStudySessions_OneOpenPerSet")
+                        .HasFilter("[EndedAt] IS NULL AND [IsExtraPractice] = 0");
+
                     b.ToTable("FlashcardStudySessions");
                 });
 
@@ -2055,6 +2066,16 @@ namespace JCAP.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
+                    b.Property<string>("OmikujiClaimAction")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<DateTime?>("OmikujiClaimedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("OmikujiRewardCredits")
+                        .HasColumnType("int");
+
                     b.Property<int>("OverallScore")
                         .HasColumnType("int");
 
@@ -2738,6 +2759,85 @@ namespace JCAP.Migrations
                     b.ToTable("ShadowingSentenceEvaluations");
                 });
 
+            modelBuilder.Entity("JCAP.Models.SystemNotification", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("EndAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("PlacementsJson")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime?>("StartAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("StyleType")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IsEnabled", "StartAt", "EndAt");
+
+                    b.ToTable("SystemNotifications");
+                });
+
+            modelBuilder.Entity("JCAP.Models.SystemNotificationRead", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("NotificationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ReadAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NotificationId");
+
+                    b.HasIndex("UserId", "NotificationId")
+                        .IsUnique();
+
+                    b.ToTable("SystemNotificationReads");
+                });
+
             modelBuilder.Entity("JCAP.Models.TargetGrammar", b =>
                 {
                     b.Property<int>("Id")
@@ -2749,6 +2849,9 @@ namespace JCAP.Migrations
                     b.Property<string>("ExampleSentence")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
+
+                    b.Property<int?>("GrammarId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Meaning")
                         .IsRequired()
@@ -2764,6 +2867,8 @@ namespace JCAP.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("GrammarId");
 
                     b.HasIndex("ScenarioLevelConfigurationId");
 
@@ -2790,6 +2895,9 @@ namespace JCAP.Migrations
                     b.Property<int>("ScenarioLevelConfigurationId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("VocabularyId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Word")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -2798,6 +2906,8 @@ namespace JCAP.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("ScenarioLevelConfigurationId");
+
+                    b.HasIndex("VocabularyId");
 
                     b.ToTable("TargetVocabularies");
                 });
@@ -3864,13 +3974,39 @@ namespace JCAP.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("JCAP.Models.SystemNotificationRead", b =>
+                {
+                    b.HasOne("JCAP.Models.SystemNotification", "Notification")
+                        .WithMany()
+                        .HasForeignKey("NotificationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("JCAP.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Notification");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("JCAP.Models.TargetGrammar", b =>
                 {
+                    b.HasOne("JCAP.Models.Grammar", "Grammar")
+                        .WithMany()
+                        .HasForeignKey("GrammarId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("JCAP.Models.ScenarioLevelConfiguration", "ScenarioLevelConfiguration")
                         .WithMany("TargetGrammars")
                         .HasForeignKey("ScenarioLevelConfigurationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Grammar");
 
                     b.Navigation("ScenarioLevelConfiguration");
                 });
@@ -3883,7 +4019,14 @@ namespace JCAP.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("JCAP.Models.Vocabulary", "Vocabulary")
+                        .WithMany()
+                        .HasForeignKey("VocabularyId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("ScenarioLevelConfiguration");
+
+                    b.Navigation("Vocabulary");
                 });
 
             modelBuilder.Entity("JCAP.Models.TopicGrammar", b =>

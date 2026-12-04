@@ -1,12 +1,54 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { scenarioService } from '../../services/scenarioService';
-import type {
-  MissionItem,
-  VocabularyItem,
-  GrammarItem,
-  LevelConfigState,
-} from './AdminScenarioListView';
+import type { KnowledgeSearchItem } from '../../types/scenarioDetails';
+import {
+  ScenarioKnowledgePicker,
+  reorderKnowledgeList,
+  mergePickedVocabularies,
+  mergePickedGrammars,
+} from '../../components/admin/ScenarioKnowledgePicker';
+import { Button, Icon } from '../../components/jcap';
+
+export interface MissionItem {
+  id?: number;
+  content: string;
+  order: number;
+  intent?: string;
+  target?: string;
+  conditions?: string[];
+}
+
+export interface VocabularyItem {
+  id?: number;
+  vocabularyId?: number;
+  word: string;
+  reading?: string;
+  meaning: string;
+}
+
+export interface GrammarItem {
+  id?: number;
+  grammarId?: number;
+  pattern: string;
+  meaning: string;
+  exampleSentence?: string;
+}
+
+export interface LevelConfigState {
+  jlptLevel: 'N5' | 'N4' | 'N3';
+  enabled: boolean;
+  title: string;
+  description: string;
+  aiPersona: string;
+  creditCost: number;
+  status: string;
+  missions: MissionItem[];
+  targetVocabularies: VocabularyItem[];
+  targetGrammars: GrammarItem[];
+  isExpanded: boolean;
+  isAiGenerating?: boolean;
+}
 
 // Giới hạn độ dài Vai AI (khớp cột DB ScenarioLevelConfiguration.AiPersona = 100 ký tự)
 const AI_PERSONA_MAX_LENGTH = 100;
@@ -35,15 +77,8 @@ const createDefaultLevelsState = (): Record<'N5' | 'N4' | 'N3', LevelConfigState
       { order: 2, content: '', intent: 'CompleteMission', target: '' },
       { order: 3, content: '', intent: 'CompleteMission', target: '' },
     ],
-    targetVocabularies: [
-      { word: '', reading: '', meaning: '' },
-      { word: '', reading: '', meaning: '' },
-      { word: '', reading: '', meaning: '' },
-    ],
-    targetGrammars: [
-      { pattern: '', meaning: '', exampleSentence: '' },
-      { pattern: '', meaning: '', exampleSentence: '' },
-    ],
+    targetVocabularies: [],
+    targetGrammars: [],
     isExpanded: false,
   },
   N4: {
@@ -59,15 +94,8 @@ const createDefaultLevelsState = (): Record<'N5' | 'N4' | 'N3', LevelConfigState
       { order: 2, content: '', intent: 'CompleteMission', target: '' },
       { order: 3, content: '', intent: 'CompleteMission', target: '' },
     ],
-    targetVocabularies: [
-      { word: '', reading: '', meaning: '' },
-      { word: '', reading: '', meaning: '' },
-      { word: '', reading: '', meaning: '' },
-    ],
-    targetGrammars: [
-      { pattern: '', meaning: '', exampleSentence: '' },
-      { pattern: '', meaning: '', exampleSentence: '' },
-    ],
+    targetVocabularies: [],
+    targetGrammars: [],
     isExpanded: false,
   },
   N3: {
@@ -83,15 +111,8 @@ const createDefaultLevelsState = (): Record<'N5' | 'N4' | 'N3', LevelConfigState
       { order: 2, content: '', intent: 'CompleteMission', target: '' },
       { order: 3, content: '', intent: 'CompleteMission', target: '' },
     ],
-    targetVocabularies: [
-      { word: '', reading: '', meaning: '' },
-      { word: '', reading: '', meaning: '' },
-      { word: '', reading: '', meaning: '' },
-    ],
-    targetGrammars: [
-      { pattern: '', meaning: '', exampleSentence: '' },
-      { pattern: '', meaning: '', exampleSentence: '' },
-    ],
+    targetVocabularies: [],
+    targetGrammars: [],
     isExpanded: false,
   },
 });
@@ -112,6 +133,24 @@ export const AdminScenarioEditorView: React.FC = () => {
   const [isErrorFadingOut, setIsErrorFadingOut] = useState<boolean>(false);
   const fadeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const clearTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const errorBannerRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollToErrorTop = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    const scrollParent = editorContainerRef.current?.closest('.jx-page, main');
+    if (scrollParent instanceof HTMLElement) {
+      scrollParent.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    requestAnimationFrame(() => {
+      if (errorBannerRef.current) {
+        errorBannerRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        editorContainerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }, []);
 
   // Hiển thị thông báo lỗi, cuộn lên đầu và tính lại thời gian từ 0s (kể cả khi bấm liên tục/spam)
   const setError = useCallback((msg: string | null) => {
@@ -128,7 +167,7 @@ export const AdminScenarioEditorView: React.FC = () => {
     // Luôn reset ngay lập tức trạng thái làm mờ về false (hiển thị rõ ràng 100%)
     setIsErrorFadingOut(false);
     setErrorState(msg);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToErrorTop();
 
     // Tính lại từ 0s: sau 5s bắt đầu mờ dần, sau 5.5s xóa hoàn toàn
     fadeTimerRef.current = setTimeout(() => {
@@ -139,7 +178,7 @@ export const AdminScenarioEditorView: React.FC = () => {
       setErrorState(null);
       setIsErrorFadingOut(false);
     }, 5500);
-  }, []);
+  }, [scrollToErrorTop]);
 
   // Dọn dẹp timer khi component unmount
   useEffect(() => {
@@ -157,6 +196,7 @@ export const AdminScenarioEditorView: React.FC = () => {
   const editorContainerRef = useRef<HTMLDivElement>(null);
   const pendingNavRef = useRef<string | (() => void) | null>(null);
   const isSubmittingRef = useRef<boolean>(false);
+  const allowNavigationRef = useRef<boolean>(false);
   const isCancelModalOpenRef = useRef<boolean>(false);
   isSubmittingRef.current = isSubmitting;
   isCancelModalOpenRef.current = isCancelModalOpen;
@@ -164,7 +204,7 @@ export const AdminScenarioEditorView: React.FC = () => {
   // Chặn điều hướng ngoài ý muốn (Sidebar, Header, Logo, Browser Back, Reload...) khi đang ở trang soạn thảo
   useEffect(() => {
     const handleCaptureClick = (e: MouseEvent) => {
-      if (isSubmittingRef.current) return;
+      if (isSubmittingRef.current || allowNavigationRef.current) return;
       if (isCancelModalOpenRef.current) return;
 
       const target = e.target as HTMLElement | null;
@@ -204,7 +244,7 @@ export const AdminScenarioEditorView: React.FC = () => {
     };
 
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      if (isSubmittingRef.current) return;
+      if (isSubmittingRef.current || allowNavigationRef.current) return;
       e.preventDefault();
       e.returnValue = '';
     };
@@ -213,14 +253,21 @@ export const AdminScenarioEditorView: React.FC = () => {
     window.history.pushState({ editorActive: true }, '', window.location.href);
 
     const handlePopState = () => {
-      if (isSubmittingRef.current) return;
+      if (isSubmittingRef.current || allowNavigationRef.current) return;
 
       // Giữ lại URL hiện tại
       window.history.pushState({ editorActive: true }, '', window.location.href);
 
       pendingNavRef.current = () => {
+        allowNavigationRef.current = true;
         window.removeEventListener('popstate', handlePopState);
-        window.history.back();
+        window.removeEventListener('beforeunload', handleBeforeUnload);
+        // Lùi 2 bước: qua entry pushState vừa giữ lại và qua chính trang Editor để về trang trước ngay
+        if (window.history.length > 2) {
+          window.history.go(-2);
+        } else {
+          navigate('/admin/scenarios', { replace: true });
+        }
       };
       setIsCancelModalOpen(true);
     };
@@ -241,11 +288,9 @@ export const AdminScenarioEditorView: React.FC = () => {
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Drag & drop state for reordering - chỉ kích hoạt khi người dùng kéo từ biểu tượng handle ⋮⋮
+  // Drag & drop state for mission reordering - chỉ kích hoạt khi người dùng kéo từ biểu tượng handle ⋮⋮
   const [activeDragId, setActiveDragId] = useState<string | null>(null);
   const [draggedMissionIndex, setDraggedMissionIndex] = useState<{ lvl: 'N5' | 'N4' | 'N3'; index: number } | null>(null);
-  const [draggedVocabIndex, setDraggedVocabIndex] = useState<{ lvl: 'N5' | 'N4' | 'N3'; index: number } | null>(null);
-  const [draggedGrammarIndex, setDraggedGrammarIndex] = useState<{ lvl: 'N5' | 'N4' | 'N3'; index: number } | null>(null);
 
   // Lắng nghe mouseup toàn cục để reset trạng thái kéo nếu chuột được nhả ở ngoài vùng
   useEffect(() => {
@@ -331,12 +376,14 @@ export const AdminScenarioEditorView: React.FC = () => {
               }));
               const vocabsList = (lc.targetVocabularies || []).map((v) => ({
                 id: v.id,
+                vocabularyId: v.vocabularyId,
                 word: v.word || '',
                 reading: v.reading || '',
                 meaning: v.meaning || '',
               }));
               const grammarsList = (lc.targetGrammars || []).map((g) => ({
                 id: g.id,
+                grammarId: g.grammarId,
                 pattern: g.pattern || '',
                 meaning: g.meaning || '',
                 exampleSentence: g.exampleSentence || '',
@@ -450,14 +497,8 @@ export const AdminScenarioEditorView: React.FC = () => {
       if (willBeEnabled && nextMissions.length === 0) {
         nextMissions = [{ order: 1, content: '', intent: 'CompleteMission', target: '' }];
       }
-      let nextVocabs = currentLvl.targetVocabularies;
-      if (willBeEnabled && nextVocabs.length === 0) {
-        nextVocabs = [{ word: '', reading: '', meaning: '' }];
-      }
-      let nextGrammars = currentLvl.targetGrammars;
-      if (willBeEnabled && nextGrammars.length === 0) {
-        nextGrammars = [{ pattern: '', meaning: '', exampleSentence: '' }];
-      }
+      const nextVocabs = currentLvl.targetVocabularies;
+      const nextGrammars = currentLvl.targetGrammars;
 
       return {
         ...prev,
@@ -518,12 +559,13 @@ export const AdminScenarioEditorView: React.FC = () => {
         conditions: m.conditions,
       }));
     const existingVocabularies = currentLvl.targetVocabularies
-      .filter((v) => v.word.trim())
-      .map((v) => ({ id: v.id, word: v.word.trim(), reading: v.reading?.trim() || '', meaning: v.meaning.trim() }));
+      .filter((v) => v.word.trim() && v.vocabularyId && v.vocabularyId > 0)
+      .map((v) => ({ id: v.id, vocabularyId: v.vocabularyId, word: v.word.trim(), reading: v.reading?.trim() || '', meaning: v.meaning.trim() }));
     const existingGrammars = currentLvl.targetGrammars
-      .filter((g) => g.pattern.trim())
+      .filter((g) => g.pattern.trim() && g.grammarId && g.grammarId > 0)
       .map((g) => ({
         id: g.id,
+        grammarId: g.grammarId,
         pattern: g.pattern.trim(),
         meaning: g.meaning.trim(),
         exampleSentence: g.exampleSentence?.trim() || '',
@@ -556,29 +598,31 @@ export const AdminScenarioEditorView: React.FC = () => {
             conditions: m.conditions || [],
           }));
         const genVocabs: VocabularyItem[] = (gen.targetVocabularies || [])
-          .filter((v) => v.word?.trim() && v.meaning?.trim())
+          .filter((v) => v.vocabularyId && v.vocabularyId > 0 && v.word?.trim() && v.meaning?.trim())
           .slice(0, vocabCount)
           .map((v) => ({
             id: (v as WithId).id ?? undefined,
+            vocabularyId: v.vocabularyId,
             word: v.word.trim(),
             reading: v.reading?.trim() || '',
             meaning: v.meaning.trim(),
           }));
         const genGrammars: GrammarItem[] = (gen.targetGrammars || [])
-          .filter((g) => g.pattern?.trim() && g.meaning?.trim())
+          .filter((g) => g.grammarId && g.grammarId > 0 && g.pattern?.trim() && g.meaning?.trim())
           .slice(0, grammarCount)
           .map((g) => ({
             id: (g as WithId).id ?? undefined,
+            grammarId: g.grammarId,
             pattern: g.pattern.trim(),
             meaning: g.meaning.trim(),
             exampleSentence: g.exampleSentence?.trim() || '',
           }));
 
-        // Ràng buộc: phải đủ đúng số lượng, nếu thiếu thì không ghi đè dữ liệu admin
+        // Ràng buộc: phải đủ số lượng nhiệm vụ và có dữ liệu kho hợp lệ
         if (
           genMissions.length < missionCount ||
-          genVocabs.length < vocabCount ||
-          genGrammars.length < grammarCount
+          genVocabs.length === 0 ||
+          genGrammars.length === 0
         ) {
           setError(
             `AI chưa sinh đủ nội dung (cần ${missionCount} nhiệm vụ, ${vocabCount} từ vựng, ${grammarCount} ngữ pháp). Vui lòng thử lại.`
@@ -732,20 +776,23 @@ export const AdminScenarioEditorView: React.FC = () => {
   };
 
   // Add / remove / change vocabulary
-  const handleAddVocab = (lvl: 'N5' | 'N4' | 'N3') => {
-    setFormData((prev) => ({
-      ...prev,
-      levels: {
-        ...prev.levels,
-        [lvl]: {
-          ...prev.levels[lvl],
-          targetVocabularies: [
-            ...prev.levels[lvl].targetVocabularies,
-            { word: '', reading: '', meaning: '' },
-          ],
-        },
-      },
-    }));
+  // Repository-backed Vocabularies & Grammars handlers
+  const handlePickKnowledgeItems = (
+    lvl: 'N5' | 'N4' | 'N3',
+    type: 'vocab' | 'grammar',
+    picked: KnowledgeSearchItem[]
+  ) => {
+    setFormData((prev) => {
+      const lvlState = prev.levels[lvl];
+      if (type === 'vocab') {
+        const next = mergePickedVocabularies(lvlState.targetVocabularies, picked);
+        if (next === lvlState.targetVocabularies) return prev;
+        return { ...prev, levels: { ...prev.levels, [lvl]: { ...lvlState, targetVocabularies: next } } };
+      }
+      const next = mergePickedGrammars(lvlState.targetGrammars, picked);
+      if (next === lvlState.targetGrammars) return prev;
+      return { ...prev, levels: { ...prev.levels, [lvl]: { ...lvlState, targetGrammars: next } } };
+    });
   };
 
   const handleRemoveVocab = (lvl: 'N5' | 'N4' | 'N3', index: number) => {
@@ -756,89 +803,6 @@ export const AdminScenarioEditorView: React.FC = () => {
         [lvl]: {
           ...prev.levels[lvl],
           targetVocabularies: prev.levels[lvl].targetVocabularies.filter((_, idx) => idx !== index),
-        },
-      },
-    }));
-  };
-
-  const handleVocabChange = (
-    lvl: 'N5' | 'N4' | 'N3',
-    index: number,
-    field: keyof VocabularyItem,
-    value: string
-  ) => {
-    setFormData((prev) => {
-      const next = [...prev.levels[lvl].targetVocabularies];
-      next[index] = { ...next[index], [field]: value };
-      return {
-        ...prev,
-        levels: {
-          ...prev.levels,
-          [lvl]: { ...prev.levels[lvl], targetVocabularies: next },
-        },
-      };
-    });
-  };
-
-  // Di chuyển thứ tự Từ vựng (Up / Down)
-  const handleMoveVocab = (lvl: 'N5' | 'N4' | 'N3', index: number, direction: 'up' | 'down') => {
-    setFormData((prev) => {
-      const list = [...prev.levels[lvl].targetVocabularies];
-      const targetIndex = direction === 'up' ? index - 1 : index + 1;
-      if (targetIndex < 0 || targetIndex >= list.length) return prev;
-      const temp = list[index];
-      list[index] = list[targetIndex];
-      list[targetIndex] = temp;
-      return {
-        ...prev,
-        levels: {
-          ...prev.levels,
-          [lvl]: { ...prev.levels[lvl], targetVocabularies: list },
-        },
-      };
-    });
-  };
-
-  const handleVocabDragStart = (lvl: 'N5' | 'N4' | 'N3', index: number) => {
-    setDraggedVocabIndex({ lvl, index });
-  };
-
-  const handleVocabDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-  };
-
-  const handleVocabDrop = (lvl: 'N5' | 'N4' | 'N3', dropIndex: number) => {
-    if (!draggedVocabIndex || draggedVocabIndex.lvl !== lvl) return;
-    const fromIndex = draggedVocabIndex.index;
-    if (fromIndex === dropIndex) return;
-
-    setFormData((prev) => {
-      const list = [...prev.levels[lvl].targetVocabularies];
-      const [moved] = list.splice(fromIndex, 1);
-      list.splice(dropIndex, 0, moved);
-      return {
-        ...prev,
-        levels: {
-          ...prev.levels,
-          [lvl]: { ...prev.levels[lvl], targetVocabularies: list },
-        },
-      };
-    });
-    setDraggedVocabIndex(null);
-  };
-
-  // Add / remove / change grammar
-  const handleAddGrammar = (lvl: 'N5' | 'N4' | 'N3') => {
-    setFormData((prev) => ({
-      ...prev,
-      levels: {
-        ...prev.levels,
-        [lvl]: {
-          ...prev.levels[lvl],
-          targetGrammars: [
-            ...prev.levels[lvl].targetGrammars,
-            { pattern: '', meaning: '', exampleSentence: '' },
-          ],
         },
       },
     }));
@@ -857,70 +821,25 @@ export const AdminScenarioEditorView: React.FC = () => {
     }));
   };
 
-  const handleGrammarChange = (
+  const handleReorderKnowledge = (
     lvl: 'N5' | 'N4' | 'N3',
-    index: number,
-    field: keyof GrammarItem,
-    value: string
+    type: 'vocab' | 'grammar',
+    fromIndex: number,
+    toIndex: number
   ) => {
     setFormData((prev) => {
-      const next = [...prev.levels[lvl].targetGrammars];
-      next[index] = { ...next[index], [field]: value };
+      const lvlState = prev.levels[lvl];
       return {
         ...prev,
         levels: {
           ...prev.levels,
-          [lvl]: { ...prev.levels[lvl], targetGrammars: next },
+          [lvl]:
+            type === 'vocab'
+              ? { ...lvlState, targetVocabularies: reorderKnowledgeList(lvlState.targetVocabularies, fromIndex, toIndex) }
+              : { ...lvlState, targetGrammars: reorderKnowledgeList(lvlState.targetGrammars, fromIndex, toIndex) },
         },
       };
     });
-  };
-
-  // Di chuyển thứ tự Ngữ pháp (Up / Down)
-  const handleMoveGrammar = (lvl: 'N5' | 'N4' | 'N3', index: number, direction: 'up' | 'down') => {
-    setFormData((prev) => {
-      const list = [...prev.levels[lvl].targetGrammars];
-      const targetIndex = direction === 'up' ? index - 1 : index + 1;
-      if (targetIndex < 0 || targetIndex >= list.length) return prev;
-      const temp = list[index];
-      list[index] = list[targetIndex];
-      list[targetIndex] = temp;
-      return {
-        ...prev,
-        levels: {
-          ...prev.levels,
-          [lvl]: { ...prev.levels[lvl], targetGrammars: list },
-        },
-      };
-    });
-  };
-
-  const handleGrammarDragStart = (lvl: 'N5' | 'N4' | 'N3', index: number) => {
-    setDraggedGrammarIndex({ lvl, index });
-  };
-
-  const handleGrammarDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-  };
-
-  const handleGrammarDrop = (lvl: 'N5' | 'N4' | 'N3', dropIndex: number) => {
-    if (!draggedGrammarIndex || draggedGrammarIndex.lvl !== lvl) return;
-    const fromIndex = draggedGrammarIndex.index;
-    if (fromIndex === dropIndex) return;
-
-    setFormData((prev) => {
-      const list = [...prev.levels[lvl].targetGrammars];
-      const [moved] = list.splice(fromIndex, 1);
-      list.splice(dropIndex, 0, moved);
-      return {
-        ...prev,
-        levels: {
-          ...prev.levels,
-          [lvl]: { ...prev.levels[lvl], targetGrammars: list },
-        },
-      };
-    });
-    setDraggedGrammarIndex(null);
   };
 
   // Submit Handler
@@ -960,13 +879,6 @@ export const AdminScenarioEditorView: React.FC = () => {
         return;
       }
 
-      if (!lvl.creditCost || lvl.creditCost < 1) {
-        setError(`Vui lòng nhập số Credit hợp lệ (tối thiểu 1) cho trình độ JLPT ${lvl.jlptLevel}.`);
-        setActiveLevelTab(lvl.jlptLevel);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-
       const validMissions = lvl.missions.filter((m) => m.content.trim());
       if (validMissions.length === 0) {
         setError(
@@ -977,48 +889,24 @@ export const AdminScenarioEditorView: React.FC = () => {
         return;
       }
 
-      const validVocabs = lvl.targetVocabularies.filter((v) => v.word.trim() && v.meaning.trim());
+      const validVocabs = lvl.targetVocabularies.filter(
+        (v) => v.word.trim() && v.meaning.trim()
+      );
       if (validVocabs.length === 0) {
         setError(
-          `Trình độ JLPT ${lvl.jlptLevel} đang BẬT nhưng chưa có từ vựng trọng tâm. Vui lòng nhập từ vựng và ý nghĩa hoặc bấm "AI Gợi ý nội dung".`
+          `Trình độ JLPT ${lvl.jlptLevel} đang BẬT nhưng chưa có từ vựng trọng tâm nào. Vui lòng điền ít nhất 1 từ vựng từ Kho hoặc dùng "Gợi ý thông minh".`
         );
         setActiveLevelTab(lvl.jlptLevel);
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
 
-      // Kiểm tra hàng từ vựng dở dang (chỉ nhập từ mà quên nghĩa hoặc ngược lại)
-      const halfFilledVocabIdx = lvl.targetVocabularies.findIndex(
-        (v) => (v.word.trim() && !v.meaning.trim()) || (!v.word.trim() && v.meaning.trim())
+      const validGrammars = lvl.targetGrammars.filter(
+        (g) => g.pattern.trim() && g.meaning.trim()
       );
-      if (halfFilledVocabIdx !== -1) {
-        const v = lvl.targetVocabularies[halfFilledVocabIdx];
-        setError(
-          `Từ vựng #${halfFilledVocabIdx + 1} (${v.word.trim() || 'Chưa có từ'}) của trình độ JLPT ${lvl.jlptLevel} chưa điền đầy đủ cả từ và ý nghĩa.`
-        );
-        setActiveLevelTab(lvl.jlptLevel);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-
-      const validGrammars = lvl.targetGrammars.filter((g) => g.pattern.trim() && g.meaning.trim());
       if (validGrammars.length === 0) {
         setError(
-          `Trình độ JLPT ${lvl.jlptLevel} đang BẬT nhưng chưa có ngữ pháp trọng tâm. Vui lòng nhập mẫu ngữ pháp và ý nghĩa hoặc bấm "AI Gợi ý nội dung".`
-        );
-        setActiveLevelTab(lvl.jlptLevel);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-
-      // Kiểm tra hàng ngữ pháp dở dang (chỉ nhập mẫu mà quên nghĩa hoặc ngược lại)
-      const halfFilledGrammarIdx = lvl.targetGrammars.findIndex(
-        (g) => (g.pattern.trim() && !g.meaning.trim()) || (!g.pattern.trim() && g.meaning.trim())
-      );
-      if (halfFilledGrammarIdx !== -1) {
-        const g = lvl.targetGrammars[halfFilledGrammarIdx];
-        setError(
-          `Ngữ pháp #${halfFilledGrammarIdx + 1} (${g.pattern.trim() || 'Chưa có mẫu'}) của trình độ JLPT ${lvl.jlptLevel} chưa điền đầy đủ cả mẫu ngữ pháp và ý nghĩa.`
+          `Trình độ JLPT ${lvl.jlptLevel} đang BẬT nhưng chưa có mẫu ngữ pháp trọng tâm nào. Vui lòng điền ít nhất 1 ngữ pháp từ Kho hoặc dùng "Gợi ý thông minh".`
         );
         setActiveLevelTab(lvl.jlptLevel);
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1034,7 +922,7 @@ export const AdminScenarioEditorView: React.FC = () => {
       title: lvl.title.trim() || `${formData.title.trim()} (${lvl.jlptLevel})`,
       description: lvl.description.trim() || `Cấu hình ${lvl.jlptLevel} cho ${formData.title.trim()}`,
       aiPersona: lvl.aiPersona.trim() || 'Nhân viên hỗ trợ / Hướng dẫn viên',
-      creditCost: lvl.creditCost || 5,
+      creditCost: 0,
       status: 'Published',
       missions: lvl.missions
         .filter((m) => m.content.trim())
@@ -1047,17 +935,19 @@ export const AdminScenarioEditorView: React.FC = () => {
           conditions: m.conditions || [],
         })),
       targetVocabularies: lvl.targetVocabularies
-        .filter((v) => v.word.trim())
+        .filter((v) => v.word.trim() && v.meaning.trim())
         .map((v) => ({
           id: v.id,
+          vocabularyId: v.vocabularyId && v.vocabularyId > 0 ? v.vocabularyId : undefined,
           word: v.word.trim(),
           reading: v.reading?.trim() || '',
           meaning: v.meaning.trim(),
         })),
       targetGrammars: lvl.targetGrammars
-        .filter((g) => g.pattern.trim())
+        .filter((g) => g.pattern.trim() && g.meaning.trim())
         .map((g) => ({
           id: g.id,
+          grammarId: g.grammarId && g.grammarId > 0 ? g.grammarId : undefined,
           pattern: g.pattern.trim(),
           meaning: g.meaning.trim(),
           exampleSentence: g.exampleSentence?.trim() || '',
@@ -1113,6 +1003,7 @@ export const AdminScenarioEditorView: React.FC = () => {
   };
 
   const handleConfirmCancel = () => {
+    allowNavigationRef.current = true;
     setIsCancelModalOpen(false);
     const target = pendingNavRef.current;
     pendingNavRef.current = null;
@@ -1132,86 +1023,89 @@ export const AdminScenarioEditorView: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-[70vh] flex flex-col justify-center items-center py-20">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#0878EE]"></div>
-        <p className="mt-4 text-sm font-semibold text-slate-600">Đang tải thông tin chi tiết kịch bản...</p>
+      <div className="min-h-[70vh] flex flex-col justify-center items-center py-20 text-sumi-muted">
+        <div className="animate-spin rounded-full h-9 w-9 border-2 border-line-strong border-t-ai"></div>
+        <p className="mt-4 text-sm font-medium">Đang tải thông tin chi tiết kịch bản...</p>
       </div>
     );
   }
 
   return (
-    <div ref={editorContainerRef} className="max-w-6xl mx-auto px-4 sm:px-6 py-6 pb-20">
-      {/* Breadcrumb Navigation - Đã xóa nút "✕ Hủy bỏ" thừa ở góc phải theo yêu cầu Hình 3 */}
-      <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-200/80">
-        <div>
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium mb-1">
+    <div ref={editorContainerRef} className="max-w-[1230px] mx-auto pb-20 text-sumi font-sans space-y-5">
+      {/* Header */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="min-w-0">
+          <div className="flex items-center gap-1.5 text-xs text-sumi-muted font-medium mb-1">
             <span>Quản lý Nội dung</span>
-            <span>&gt;</span>
+            <span>/</span>
             <button
               type="button"
               onClick={handleOpenCancelConfirmation}
-              className="hover:text-blue-600 transition cursor-pointer"
+              className="hover:text-ai transition cursor-pointer"
             >
               Kịch bản Hội thoại
             </button>
-            <span>&gt;</span>
-            <span className="text-slate-800 font-semibold">
+            <span>/</span>
+            <span className="text-sumi font-semibold">
               {isEditMode ? `Chỉnh sửa #${scenarioId}` : 'Thêm mới'}
             </span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-[#071A44] tracking-tight">
-            {isEditMode ? `✏️ Chỉnh sửa Kịch bản #${scenarioId}` : '✨ Thêm Kịch bản Đàm thoại Mới'}
+          <h1 className="text-[26px] leading-[34px] font-bold text-sumi m-0">
+            {isEditMode ? `Chỉnh sửa Kịch bản #${scenarioId}` : 'Thêm Kịch bản Đàm thoại Mới'}
           </h1>
+          <p className="text-sm text-sumi-muted mt-1 m-0">
+            Thiết lập thông tin chung, cấu hình trình độ JLPT, nhiệm vụ và kho kiến thức cho phiên hội thoại AI.
+          </p>
         </div>
-        <button
-          type="button"
-          onClick={handleOpenCancelConfirmation}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition active:scale-95 cursor-pointer"
-        >
-          <span>←</span> Quay lại danh sách
-        </button>
+
+        <div className="shrink-0">
+          <Button variant="secondary" icon="arrow_back" onClick={handleOpenCancelConfirmation}>
+            Quay lại danh sách
+          </Button>
+        </div>
       </div>
 
       {error && (
         <div
-          className={`bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-2xl text-xs sm:text-sm mb-6 flex items-center gap-2 shadow-xs transition-opacity duration-500 ease-in-out ${
+          ref={errorBannerRef}
+          className={`bg-danger-soft border border-danger/30 text-danger px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2.5 shadow-xs transition-opacity duration-500 ease-in-out ${
             isErrorFadingOut ? 'opacity-0' : 'opacity-100'
           }`}
         >
-          <span>⚠️</span>
+          <Icon name="error" size={18} />
           <span>{error}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmitForm} className="space-y-6">
         {/* Card 1: Thông tin cơ bản */}
-        <section className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <h2 className="text-sm sm:text-base font-bold text-[#071A44] flex items-center gap-2">
+        <section className="bg-paper-50 rounded-2xl border border-line p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-line">
+            <h2 className="text-sm sm:text-base font-bold text-sumi flex items-center gap-2">
               <span>📋</span> Thông tin tổng quan kịch bản
             </h2>
-            <span className="text-xs text-slate-400">Các trường có dấu (*) là bắt buộc</span>
+            <span className="text-xs text-sumi-faint">Các trường có dấu (*) là bắt buộc</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">Mã kịch bản (ScenarioCode)</label>
+              <label className="block text-xs font-bold text-sumi mb-1.5">Mã kịch bản (ScenarioCode)</label>
               <div className="relative">
                 <input
                   type="text"
                   disabled
                   value={currentScenarioCode}
-                  className="w-full px-3.5 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-xs sm:text-sm font-mono font-bold text-[#0878EE] cursor-not-allowed select-none"
+                  className="w-full px-3.5 py-2.5 bg-paper-100 border border-line rounded-xl text-xs sm:text-sm font-mono font-bold text-ai cursor-not-allowed select-none"
                 />
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200 font-mono shadow-2xs">
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-sumi-muted bg-paper-50 px-2 py-0.5 rounded-md border border-line font-mono shadow-2xs">
                   #{currentScenarioId}
                 </span>
               </div>
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                Tiêu đề kịch bản <span className="text-red-500">*</span>
+              <label className="block text-xs font-bold text-sumi mb-1.5">
+                Tiêu đề kịch bản <span className="text-danger">*</span>
               </label>
               <input
                 type="text"
@@ -1219,14 +1113,14 @@ export const AdminScenarioEditorView: React.FC = () => {
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 placeholder="Nhập tiêu đề kịch bản giao tiếp..."
-                className="w-full px-3.5 py-2.5 bg-slate-50/50 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-[#071A44] focus:bg-white focus:ring-2 focus:ring-[#0878EE] outline-none transition"
+                className="w-full px-3.5 py-2.5 bg-paper-100 border border-line rounded-xl text-xs sm:text-sm font-semibold text-sumi focus:bg-paper-50 focus:ring-2 focus:ring-ai outline-none transition"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">
-              Mô tả chi tiết kịch bản <span className="text-red-500">*</span>
+            <label className="block text-xs font-bold text-sumi mb-1.5">
+              Mô tả chi tiết kịch bản <span className="text-danger">*</span>
             </label>
             <textarea
               required
@@ -1234,15 +1128,15 @@ export const AdminScenarioEditorView: React.FC = () => {
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               placeholder="Mô tả bối cảnh tình huống hội thoại..."
-              className="w-full px-3.5 py-2.5 bg-slate-50/50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#0878EE] outline-none transition"
+              className="w-full px-3.5 py-2.5 bg-paper-100 border border-line rounded-xl text-xs sm:text-sm focus:bg-paper-50 focus:ring-2 focus:ring-ai outline-none transition"
             />
           </div>
 
           {/* Hình ảnh kịch bản (Thumbnail - Không bắt buộc) */}
-          <div className="pt-3 border-t border-slate-100 space-y-2">
-            <label className="block text-xs font-bold text-slate-700">
+          <div className="pt-3 border-t border-line space-y-2">
+            <label className="block text-xs font-bold text-sumi">
               Hình ảnh kịch bản (Thumbnail)
-              <span className="text-slate-400 font-normal ml-1.5">(Không bắt buộc)</span>
+              <span className="text-sumi-faint font-normal ml-1.5">(Không bắt buộc)</span>
             </label>
 
             {/* Layout: Cột trái (3/4) chứa 2 khung bằng nhau, Cột phải (1/4) là khung ảnh như cũ được đẩy lên ngang hàng */}
@@ -1250,27 +1144,27 @@ export const AdminScenarioEditorView: React.FC = () => {
               {/* Cột 1 (sm:col-span-3): 2 khung bằng nhau (Khung Option & Khung Input) */}
               <div className="sm:col-span-3 space-y-2.5">
                 {/* Khung 1: Option chọn ảnh */}
-                <div className="flex flex-wrap items-center gap-4 sm:gap-6 p-2.5 bg-slate-50/80 rounded-xl border border-slate-200/80 text-xs">
-                  <label className="flex items-center gap-2 cursor-pointer font-medium text-slate-700 hover:text-slate-900 select-none">
+                <div className="flex flex-wrap items-center gap-4 sm:gap-6 p-2.5 bg-paper-100 rounded-xl border border-line text-xs">
+                  <label className="flex items-center gap-2 cursor-pointer font-medium text-sumi hover:text-sumi select-none">
                     <input
                       type="radio"
                       name="imageSourceMode"
                       value="local"
                       checked={imageSourceMode === 'local'}
                       onChange={() => setImageSourceMode('local')}
-                      className="text-[#0878EE] focus:ring-[#0878EE] h-3.5 w-3.5"
+                      className="text-ai focus:ring-ai h-3.5 w-3.5"
                     />
                     <span>📁 Tải từ thiết bị (Cloudinary)</span>
                   </label>
 
-                  <label className="flex items-center gap-2 cursor-pointer font-medium text-slate-700 hover:text-slate-900 select-none">
+                  <label className="flex items-center gap-2 cursor-pointer font-medium text-sumi hover:text-sumi select-none">
                     <input
                       type="radio"
                       name="imageSourceMode"
                       value="url"
                       checked={imageSourceMode === 'url'}
                       onChange={() => setImageSourceMode('url')}
-                      className="text-[#0878EE] focus:ring-[#0878EE] h-3.5 w-3.5"
+                      className="text-ai focus:ring-ai h-3.5 w-3.5"
                     />
                     <span>🔗 Điền link ảnh (URL)</span>
                   </label>
@@ -1284,15 +1178,15 @@ export const AdminScenarioEditorView: React.FC = () => {
                       type="file"
                       accept="image/*"
                       onChange={handleLocalImageChange}
-                      className="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#0878EE]/10 file:text-[#0878EE] hover:file:bg-[#0878EE]/20 file:cursor-pointer cursor-pointer border border-slate-200 rounded-xl p-1.5 bg-slate-50/50"
+                      className="block w-full text-xs text-sumi-muted file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-ai-soft file:text-ai hover:file:bg-ai/20 file:cursor-pointer cursor-pointer border border-line rounded-xl p-1.5 bg-paper-100"
                     />
-                    <p className="text-[11px] text-slate-400">
-                      Hỗ trợ tải lên ảnh PNG, JPG, JPEG, WebP, GIF tối đa 5MB. Ảnh được lưu trên <strong className="text-slate-600">Cloudinary</strong> (folder <code className="text-slate-600 font-mono bg-slate-100 px-1 py-0.5 rounded">scenarios/</code>) và lưu đường dẫn (URL) vào cột <code className="text-slate-600 font-mono bg-slate-100 px-1 py-0.5 rounded">Scenarios.Thumbnail</code> trong DB.
+                    <p className="text-[11px] text-sumi-faint">
+                      Hỗ trợ tải lên ảnh PNG, JPG, JPEG, WebP, GIF tối đa 5MB. Ảnh được lưu trên <strong className="text-sumi-muted">Cloudinary</strong> (folder <code className="text-sumi-muted font-mono bg-paper-100 px-1 py-0.5 rounded">scenarios/</code>) và lưu đường dẫn (URL) vào cột <code className="text-sumi-muted font-mono bg-paper-100 px-1 py-0.5 rounded">Scenarios.Thumbnail</code> trong DB.
                     </p>
                     {formData.thumbnail && (
-                      <div className="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/80 space-y-1.5 mt-2">
+                      <div className="p-2.5 rounded-xl bg-ai-soft border border-ai/30 space-y-1.5 mt-2">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#0878EE]">
+                          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-ai">
                             <span>☁️</span>
                             {formData.thumbnail.includes('res.cloudinary.com')
                               ? 'Đã tải lên Cloudinary • Đường dẫn lưu vào DB (Scenarios.Thumbnail):'
@@ -1303,14 +1197,14 @@ export const AdminScenarioEditorView: React.FC = () => {
                               href={formData.thumbnail}
                               target="_blank"
                               rel="noreferrer"
-                              className="px-2 py-0.5 rounded-md bg-white border border-blue-200 text-[10px] font-bold text-[#0878EE] hover:bg-blue-50 transition"
+                              className="px-2 py-0.5 rounded-md bg-paper-50 border border-ai/30 text-[10px] font-bold text-ai hover:bg-ai-soft transition"
                             >
                               Mở ảnh ↗
                             </a>
                             <button
                               type="button"
                               onClick={handleClearImage}
-                              className="px-2 py-0.5 rounded-md bg-white border border-red-200 text-[10px] font-bold text-red-600 hover:bg-red-50 transition cursor-pointer"
+                              className="px-2 py-0.5 rounded-md bg-paper-50 border border-danger/30 text-[10px] font-bold text-danger hover:bg-danger-soft transition cursor-pointer"
                             >
                               ✕ Xóa
                             </button>
@@ -1321,7 +1215,7 @@ export const AdminScenarioEditorView: React.FC = () => {
                           readOnly
                           value={formData.thumbnail}
                           onClick={(e) => (e.target as HTMLInputElement).select()}
-                          className="w-full px-2.5 py-1.5 bg-white border border-blue-200/80 rounded-lg text-[11px] font-mono text-slate-700 outline-none"
+                          className="w-full px-2.5 py-1.5 bg-paper-50 border border-ai/30 rounded-lg text-[11px] font-mono text-sumi outline-none"
                         />
                       </div>
                     )}
@@ -1337,9 +1231,9 @@ export const AdminScenarioEditorView: React.FC = () => {
                       value={formData.thumbnail}
                       onChange={(e) => setFormData({ ...formData, thumbnail: e.target.value })}
                       placeholder="https://example.com/hinh-anh-kich-ban.jpg"
-                      className="w-full px-3.5 py-2.5 bg-slate-50/50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#0878EE] outline-none transition"
+                      className="w-full px-3.5 py-2.5 bg-paper-100 border border-line rounded-xl text-xs sm:text-sm focus:bg-paper-50 focus:ring-2 focus:ring-ai outline-none transition"
                     />
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-sumi-faint">
                       Dán đường dẫn ảnh kịch bản (URL) từ internet (giống trong mục Chỉnh sửa hồ sơ).
                     </p>
                   </div>
@@ -1348,10 +1242,10 @@ export const AdminScenarioEditorView: React.FC = () => {
 
               {/* Cột 2 (sm:col-span-1): Khung ảnh vẫn giữ nguyên dạng ô vuông như cũ, đẩy lên ngang hàng trên cùng */}
               <div className="sm:col-span-1">
-                <div className="w-full aspect-square rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/70 flex flex-col items-center justify-center overflow-hidden relative group shadow-2xs">
+                <div className="w-full aspect-square rounded-2xl border-2 border-dashed border-line bg-paper-100 flex flex-col items-center justify-center overflow-hidden relative group shadow-2xs">
                   {isUploadingImage ? (
-                    <div className="text-center p-3 text-[#0878EE] animate-pulse">
-                      <div className="w-8 h-8 border-3 border-[#0878EE] border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+                    <div className="text-center p-3 text-ai animate-pulse">
+                      <div className="w-8 h-8 border-3 border-ai border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
                       <span className="text-xs font-semibold block">Đang tải lên Cloud...</span>
                     </div>
                   ) : formData.thumbnail ? (
@@ -1375,7 +1269,7 @@ export const AdminScenarioEditorView: React.FC = () => {
                       </div>
                     </>
                   ) : (
-                    <div className="text-center p-3 text-slate-400">
+                    <div className="text-center p-3 text-sumi-faint">
                       <span className="text-3xl block mb-1.5">🖼️</span>
                       <span className="text-[11px] font-medium block">Xem trước ảnh</span>
                     </div>
@@ -1385,29 +1279,52 @@ export const AdminScenarioEditorView: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 pt-1">
-            <input
-              type="checkbox"
-              id="isActivePageCheckbox"
-              checked={formData.isActive}
-              onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
-              className="h-4 w-4 rounded border-slate-300 text-[#0878EE] focus:ring-[#0878EE]"
-            />
-            <label htmlFor="isActivePageCheckbox" className="text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">
-              Kích hoạt kịch bản ngay (Hiển thị cho học viên luyện tập)
-            </label>
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                id="isActivePageToggle"
+                role="switch"
+                aria-checked={formData.isActive}
+                onClick={() => setFormData({ ...formData, isActive: !formData.isActive })}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
+                  formData.isActive ? 'bg-ai' : 'bg-paper-200'
+                }`}
+              >
+                <span
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-paper-50 shadow-md ring-0 transition duration-200 ease-in-out ${
+                    formData.isActive ? 'translate-x-5' : 'translate-x-0'
+                  }`}
+                />
+              </button>
+              <label
+                htmlFor="isActivePageToggle"
+                className="text-xs sm:text-sm font-bold text-sumi cursor-pointer select-none"
+              >
+                Kích hoạt kịch bản ngay (Hiển thị cho học viên luyện tập)
+              </label>
+            </div>
+            <span
+              className={`shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+                formData.isActive
+                  ? 'bg-success-soft text-success border-success/30'
+                  : 'bg-paper-200 text-sumi-muted border-line'
+              }`}
+            >
+              {formData.isActive ? 'Đang hiển thị' : 'Đang ẩn'}
+            </span>
           </div>
         </section>
 
         {/* Card 2: Cấu hình trình độ JLPT */}
-        <section className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-5">
+        <section className="bg-paper-50 rounded-2xl border border-line p-5 sm:p-6 shadow-xs space-y-5">
           <div>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-line">
               <div>
-                <h2 className="text-sm sm:text-base font-bold text-[#071A44] flex items-center gap-2">
+                <h2 className="text-sm sm:text-base font-bold text-sumi flex items-center gap-2">
                   <span>🎯</span> Cấu hình trình độ JLPT (N3 / N4 / N5)
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-sumi-muted mt-0.5">
                   Chọn các trình độ muốn hỗ trợ (1, 2 hoặc cả 3 cấp độ). Mỗi cấp độ sẽ có vai AI, nhiệm vụ và nội dung học riêng biệt.
                 </p>
               </div>
@@ -1424,13 +1341,13 @@ export const AdminScenarioEditorView: React.FC = () => {
                       onClick={() => setActiveLevelTab(lvl)}
                       className={`px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 cursor-pointer select-none ${
                         isEnabled
-                          ? 'bg-[#0878EE] text-white shadow-xs'
-                          : 'bg-slate-100 hover:bg-slate-200 text-slate-500'
+                          ? 'bg-ai text-white shadow-xs'
+                          : 'bg-paper-100 hover:bg-paper-200 text-sumi-muted'
                       } ${
                         isCurrentTab
                           ? isEnabled
-                            ? 'ring-2 ring-[#0878EE] ring-offset-2 scale-[1.02]'
-                            : 'ring-2 ring-slate-400 ring-offset-2 scale-[1.02]'
+                            ? 'ring-2 ring-ai ring-offset-2 scale-[1.02]'
+                            : 'ring-2 ring-line-strong ring-offset-2 scale-[1.02]'
                           : 'opacity-90 hover:opacity-100'
                       }`}
                     >
@@ -1450,26 +1367,26 @@ export const AdminScenarioEditorView: React.FC = () => {
             return (
               <div
                 key={lvl}
-                className="rounded-2xl border border-slate-200/90 bg-slate-50/40 p-4 sm:p-5 shadow-2xs space-y-5"
+                className="rounded-2xl border border-line bg-paper-100/60 p-4 sm:p-5 shadow-2xs space-y-5"
               >
                 {/* Level Header Bar with On/Off Switch and AI Generator */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-line">
                   <div className="flex flex-wrap items-center gap-3">
                     {/* On / Off Switch */}
-                    <div className="flex items-center gap-3 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
-                      <span className="text-xs font-bold text-slate-700">Trạng thái trình độ JLPT {lvl}:</span>
+                    <div className="flex items-center gap-3 bg-paper-50 px-3.5 py-2 rounded-xl border border-line shadow-2xs">
+                      <span className="text-xs font-bold text-sumi">Trạng thái trình độ JLPT {lvl}:</span>
                       <button
                         type="button"
                         role="switch"
                         aria-checked={lvlData.enabled}
                         onClick={() => handleToggleLevel(lvl)}
                         className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
-                          lvlData.enabled ? 'bg-[#0878EE]' : 'bg-slate-300'
+                          lvlData.enabled ? 'bg-ai' : 'bg-paper-200'
                         }`}
                         title={lvlData.enabled ? 'Nhấn để tắt trình độ này' : 'Nhấn để bật trình độ này'}
                       >
                         <span
-                          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-paper-50 shadow-md ring-0 transition duration-200 ease-in-out ${
                             lvlData.enabled ? 'translate-x-5' : 'translate-x-0'
                           }`}
                         />
@@ -1477,15 +1394,15 @@ export const AdminScenarioEditorView: React.FC = () => {
                       <span
                         className={`text-xs font-bold px-2 py-0.5 rounded-md ${
                           lvlData.enabled
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                            : 'bg-slate-100 text-slate-500 border border-slate-200'
+                            ? 'bg-success-soft text-success border border-success/30'
+                            : 'bg-paper-100 text-sumi-muted border border-line'
                         }`}
                       >
                         {lvlData.enabled ? 'BẬT' : 'TẮT'}
                       </span>
                     </div>
 
-                    <div className="text-xs text-slate-500 font-medium hidden md:flex items-center gap-2">
+                    <div className="text-xs text-sumi-muted font-medium hidden md:flex items-center gap-2">
                       <span>•</span>
                       <span>{lvlData.missions.length} nhiệm vụ</span>
                       <span>•</span>
@@ -1518,7 +1435,7 @@ export const AdminScenarioEditorView: React.FC = () => {
                 </div>
 
                 {!lvlData.enabled && (
-                  <div className="p-3 bg-amber-50 border border-amber-200/80 rounded-xl text-xs text-amber-800 flex items-center gap-2">
+                  <div className="p-3 bg-warning-soft border border-warning/30 rounded-xl text-xs text-warning flex items-center gap-2">
                     <span className="text-base">ℹ️</span>
                     <span>
                       Trình độ <strong>JLPT {lvl}</strong> hiện đang <strong>TẮT</strong> (học viên sẽ không thấy trình độ này khi luyện tập). Bạn có thể cấu hình trước nội dung bên dưới và gạt nút <strong>BẬT</strong> ở trên khi muốn phát hành.
@@ -1528,14 +1445,14 @@ export const AdminScenarioEditorView: React.FC = () => {
 
                 {/* Level Details Form */}
                 <div className="space-y-5">
-                  {/* Vai AI & Cost */}
-                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-white p-4 rounded-xl border border-slate-200/70">
-                    <div className="sm:col-span-3">
-                      <label className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+                  {/* Vai AI (miễn phí vào phiên thoại) */}
+                  <div className="bg-paper-50 p-4 rounded-xl border border-line">
+                    <div>
+                      <label className="flex items-center justify-between text-xs font-bold text-sumi mb-1">
                         <span>Vai nhân vật AI (AiPersona) cho cấp {lvl}</span>
                         <span
                           className={`font-medium ${
-                            lvlData.aiPersona.length >= AI_PERSONA_MAX_LENGTH ? 'text-red-500' : 'text-slate-400'
+                            lvlData.aiPersona.length >= AI_PERSONA_MAX_LENGTH ? 'text-danger' : 'text-sumi-faint'
                           }`}
                         >
                           {lvlData.aiPersona.length}/{AI_PERSONA_MAX_LENGTH}
@@ -1558,11 +1475,11 @@ export const AdminScenarioEditorView: React.FC = () => {
                           }))
                         }
                         placeholder="Ví dụ: Quản lý cửa hàng - 店長 (nói chậm)"
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs outline-none focus:ring-1 focus:ring-[#0878EE]"
+                        className="w-full px-3 py-2 border border-line rounded-lg text-xs outline-none focus:ring-1 focus:ring-ai"
                       />
                       {lvlData.aiPersona && (
-                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 font-bold border border-blue-200">
+                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-sumi-muted">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-ai-soft text-ai font-bold border border-ai/30">
                             <span>🎙️ Giọng gán:</span>
                             <span>
                               {(() => {
@@ -1583,7 +1500,7 @@ export const AdminScenarioEditorView: React.FC = () => {
                               })()}
                             </span>
                           </span>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 font-bold border border-amber-200">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-warning-soft text-warning font-bold border border-warning/30">
                             <span>🎭 Sân khấu:</span>
                             <span>
                               {(() => {
@@ -1600,44 +1517,23 @@ export const AdminScenarioEditorView: React.FC = () => {
                         </div>
                       )}
                     </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Credit / lượt ({lvl})
-                      </label>
-                      <input
-                        type="number"
-                        min={1}
-                        max={50}
-                        value={lvlData.creditCost}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            levels: {
-                              ...prev.levels,
-                              [lvl]: { ...prev.levels[lvl], creditCost: parseInt(e.target.value, 10) || 5 },
-                            },
-                          }))
-                        }
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs outline-none focus:ring-1 focus:ring-[#0878EE]"
-                      />
-                    </div>
                   </div>
 
                   {/* Nhiệm vụ (Missions) - Hỗ trợ kéo thả & đổi thứ tự */}
-                  <div className="bg-white p-4 rounded-xl border border-slate-200/70 space-y-3">
-                    <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                  <div className="bg-paper-50 p-4 rounded-xl border border-line space-y-3">
+                    <div className="flex items-center justify-between pb-2 border-b border-line">
                       <div className="flex items-center gap-2">
-                        <h3 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                        <h3 className="text-xs font-bold text-sumi flex items-center gap-1.5">
                           <span>🎯</span> Nhiệm vụ cần hoàn thành ({lvlData.missions.length})
                         </h3>
-                        <span className="text-[11px] text-slate-400 hidden sm:inline">
+                        <span className="text-[11px] text-sumi-faint hidden sm:inline">
                           (Kéo biểu tượng ⋮⋮ ở đầu hàng để đổi thứ tự)
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleAddMission(lvl)}
-                        className="text-xs font-bold text-[#0878EE] hover:underline"
+                        className="text-xs font-bold text-ai hover:underline"
                       >
                         + Thêm nhiệm vụ
                       </button>
@@ -1657,23 +1553,23 @@ export const AdminScenarioEditorView: React.FC = () => {
                             handleMissionDrop(lvl, mIdx);
                             setActiveDragId(null);
                           }}
-                          className={`flex items-center gap-2 bg-slate-50 p-2.5 rounded-xl border transition-all ${
+                          className={`flex items-center gap-2 bg-paper-100 p-2.5 rounded-xl border transition-all ${
                             draggedMissionIndex?.lvl === lvl && draggedMissionIndex?.index === mIdx
-                              ? 'opacity-40 border-dashed border-[#0878EE] bg-blue-50/40'
-                              : 'border-slate-200/80 hover:border-slate-300'
+                              ? 'opacity-40 border-dashed border-ai bg-ai-soft'
+                              : 'border-line hover:border-line-strong'
                           }`}
                         >
                           {/* Drag Handle Icon - chỉ kích hoạt kéo khi nhấn chuột tại đây */}
                           <div
                             onMouseDown={() => setActiveDragId(`mission-${lvl}-${mIdx}`)}
                             onMouseUp={() => setActiveDragId(null)}
-                            className="flex items-center justify-center text-slate-400 hover:text-slate-700 cursor-grab active:cursor-grabbing px-1 select-none flex-shrink-0"
+                            className="flex items-center justify-center text-sumi-faint hover:text-sumi cursor-grab active:cursor-grabbing px-1 select-none flex-shrink-0"
                             title="Kéo để sắp xếp lại"
                           >
                             <span className="text-sm font-mono tracking-tighter leading-none select-none">⋮⋮</span>
                           </div>
 
-                          <span className="text-xs font-bold text-slate-400 w-5 text-center flex-shrink-0">#{mIdx + 1}</span>
+                          <span className="text-xs font-bold text-sumi-faint w-5 text-center flex-shrink-0">#{mIdx + 1}</span>
 
                           <input
                             type="text"
@@ -1681,7 +1577,7 @@ export const AdminScenarioEditorView: React.FC = () => {
                             onChange={(e) => handleMissionChange(lvl, mIdx, 'content', e.target.value)}
                             onDragStart={(e) => e.stopPropagation()}
                             placeholder="Nội dung nhiệm vụ"
-                            className="flex-1 min-w-0 px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs outline-none focus:ring-1 focus:ring-[#0878EE]"
+                            className="flex-1 min-w-0 px-3 py-1.5 bg-paper-50 border border-line rounded-lg text-xs outline-none focus:ring-1 focus:ring-ai"
                           />
 
                           <input
@@ -1690,13 +1586,13 @@ export const AdminScenarioEditorView: React.FC = () => {
                             onChange={(e) => handleMissionChange(lvl, mIdx, 'target', e.target.value)}
                             onDragStart={(e) => e.stopPropagation()}
                             placeholder="Mục tiêu cốt lõi"
-                            className="w-32 sm:w-44 min-w-0 px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs outline-none focus:ring-1 focus:ring-[#0878EE] hidden md:block"
+                            className="w-32 sm:w-44 min-w-0 px-3 py-1.5 bg-paper-50 border border-line rounded-lg text-xs outline-none focus:ring-1 focus:ring-ai hidden md:block"
                           />
 
                           <button
                             type="button"
                             onClick={() => handleRemoveMission(lvl, mIdx)}
-                            className="w-6 h-6 flex items-center justify-center text-slate-400 hover:text-red-500 text-xs rounded hover:bg-red-50 transition cursor-pointer flex-shrink-0"
+                            className="w-6 h-6 flex items-center justify-center text-sumi-faint hover:text-danger text-xs rounded hover:bg-danger-soft transition cursor-pointer flex-shrink-0"
                             title="Xóa nhiệm vụ"
                           >
                             ✕
@@ -1706,159 +1602,45 @@ export const AdminScenarioEditorView: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Từ vựng & Ngữ pháp 2 cột */}
+                  {/* Từ vựng & Ngữ pháp 2 cột (Ưu tiên Kho học liệu + AI tự bổ sung) */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Từ vựng */}
-                    <div className="bg-white p-4 rounded-xl border border-slate-200/70 space-y-3">
-                      <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-                        <h3 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                          <span>📖</span> Từ vựng trọng tâm ({lvlData.targetVocabularies.length})
-                        </h3>
-                        <button
-                          type="button"
-                          onClick={() => handleAddVocab(lvl)}
-                          className="text-xs font-bold text-[#0878EE] hover:underline cursor-pointer"
-                        >
-                          + Thêm từ
-                        </button>
-                      </div>
-                      <div className="space-y-2 max-h-72 overflow-y-auto overflow-x-hidden pr-1.5">
-                        {lvlData.targetVocabularies.map((v, vIdx) => (
-                          <div
-                            key={vIdx}
-                            draggable={activeDragId === `vocab-${lvl}-${vIdx}`}
-                            onDragStart={() => handleVocabDragStart(lvl, vIdx)}
-                            onDragEnd={() => {
-                              setDraggedVocabIndex(null);
-                              setActiveDragId(null);
-                            }}
-                            onDragOver={handleVocabDragOver}
-                            onDrop={() => {
-                              handleVocabDrop(lvl, vIdx);
-                              setActiveDragId(null);
-                            }}
-                            className={`flex items-center gap-1.5 bg-slate-50 p-2 rounded-xl border transition-all ${
-                              draggedVocabIndex?.lvl === lvl && draggedVocabIndex?.index === vIdx
-                                ? 'opacity-40 border-dashed border-[#0878EE]'
-                                : 'border-slate-100 hover:border-slate-200'
-                            }`}
-                          >
-                            <span
-                              onMouseDown={() => setActiveDragId(`vocab-${lvl}-${vIdx}`)}
-                              onMouseUp={() => setActiveDragId(null)}
-                              className="text-slate-300 hover:text-slate-600 cursor-grab active:cursor-grabbing text-xs select-none px-0.5 flex-shrink-0"
-                              title="Kéo để sắp xếp lại"
-                            >
-                              ⋮⋮
-                            </span>
-                            <input
-                              type="text"
-                              value={v.word}
-                              onChange={(e) => handleVocabChange(lvl, vIdx, 'word', e.target.value)}
-                              onDragStart={(e) => e.stopPropagation()}
-                              placeholder="Từ vựng"
-                              className="w-20 sm:w-24 min-w-0 flex-shrink px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs outline-none focus:ring-1 focus:ring-[#0878EE]"
-                            />
-                            <input
-                              type="text"
-                              value={v.reading || ''}
-                              onChange={(e) => handleVocabChange(lvl, vIdx, 'reading', e.target.value)}
-                              onDragStart={(e) => e.stopPropagation()}
-                              placeholder="Cách đọc"
-                              className="w-16 sm:w-20 min-w-0 flex-shrink px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs outline-none focus:ring-1 focus:ring-[#0878EE]"
-                            />
-                            <input
-                              type="text"
-                              value={v.meaning}
-                              onChange={(e) => handleVocabChange(lvl, vIdx, 'meaning', e.target.value)}
-                              onDragStart={(e) => e.stopPropagation()}
-                              placeholder="Ý nghĩa"
-                              className="flex-1 min-w-0 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs outline-none focus:ring-1 focus:ring-[#0878EE]"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => handleRemoveVocab(lvl, vIdx)}
-                              className="w-5 h-5 flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 rounded text-xs transition flex-shrink-0 cursor-pointer"
-                              title="Xóa từ vựng"
-                            >
-                              ✕
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                    <ScenarioKnowledgePicker
+                      type="vocab"
+                      jlptLevel={lvl}
+                      scenarioTitle={formData.title}
+                      scenarioDescription={formData.description}
+                      aiPersona={lvlData.aiPersona}
+                      missions={lvlData.missions.map((m) => m.content.trim()).filter(Boolean)}
+                      items={lvlData.targetVocabularies.map((v) => ({
+                        id: v.id,
+                        repoId: v.vocabularyId,
+                        primaryText: v.word,
+                        reading: v.reading,
+                        meaning: v.meaning,
+                      }))}
+                      onAddItems={(picked) => handlePickKnowledgeItems(lvl, 'vocab', picked)}
+                      onRemoveItem={(idx) => handleRemoveVocab(lvl, idx)}
+                      onReorderItem={(fromIdx, toIdx) => handleReorderKnowledge(lvl, 'vocab', fromIdx, toIdx)}
+                    />
 
-                    {/* Ngữ pháp */}
-                    <div className="bg-white p-4 rounded-xl border border-slate-200/70 space-y-3">
-                      <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-                        <h3 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                          <span>📐</span> Ngữ pháp trọng tâm ({lvlData.targetGrammars.length})
-                        </h3>
-                        <button
-                          type="button"
-                          onClick={() => handleAddGrammar(lvl)}
-                          className="text-xs font-bold text-[#0878EE] hover:underline cursor-pointer"
-                        >
-                          + Thêm ngữ pháp
-                        </button>
-                      </div>
-                      <div className="space-y-2 max-h-72 overflow-y-auto overflow-x-hidden pr-1.5">
-                        {lvlData.targetGrammars.map((g, gIdx) => (
-                          <div
-                            key={gIdx}
-                            draggable={activeDragId === `grammar-${lvl}-${gIdx}`}
-                            onDragStart={() => handleGrammarDragStart(lvl, gIdx)}
-                            onDragEnd={() => {
-                              setDraggedGrammarIndex(null);
-                              setActiveDragId(null);
-                            }}
-                            onDragOver={handleGrammarDragOver}
-                            onDrop={() => {
-                              handleGrammarDrop(lvl, gIdx);
-                              setActiveDragId(null);
-                            }}
-                            className={`flex items-center gap-1.5 bg-slate-50 p-2 rounded-xl border transition-all ${
-                              draggedGrammarIndex?.lvl === lvl && draggedGrammarIndex?.index === gIdx
-                                ? 'opacity-40 border-dashed border-[#0878EE]'
-                                : 'border-slate-100 hover:border-slate-200'
-                            }`}
-                          >
-                            <span
-                              onMouseDown={() => setActiveDragId(`grammar-${lvl}-${gIdx}`)}
-                              onMouseUp={() => setActiveDragId(null)}
-                              className="text-slate-300 hover:text-slate-600 cursor-grab active:cursor-grabbing text-xs select-none px-0.5 flex-shrink-0"
-                              title="Kéo để sắp xếp lại"
-                            >
-                              ⋮⋮
-                            </span>
-                            <input
-                              type="text"
-                              value={g.pattern}
-                              onChange={(e) => handleGrammarChange(lvl, gIdx, 'pattern', e.target.value)}
-                              onDragStart={(e) => e.stopPropagation()}
-                              placeholder="Mẫu ngữ pháp"
-                              className="w-28 sm:w-32 min-w-0 flex-shrink px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs outline-none focus:ring-1 focus:ring-[#0878EE]"
-                            />
-                            <input
-                              type="text"
-                              value={g.meaning}
-                              onChange={(e) => handleGrammarChange(lvl, gIdx, 'meaning', e.target.value)}
-                              onDragStart={(e) => e.stopPropagation()}
-                              placeholder="Ý nghĩa"
-                              className="flex-1 min-w-0 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs outline-none focus:ring-1 focus:ring-[#0878EE]"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => handleRemoveGrammar(lvl, gIdx)}
-                              className="w-5 h-5 flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 rounded text-xs transition flex-shrink-0 cursor-pointer"
-                              title="Xóa ngữ pháp"
-                            >
-                              ✕
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                    <ScenarioKnowledgePicker
+                      type="grammar"
+                      jlptLevel={lvl}
+                      scenarioTitle={formData.title}
+                      scenarioDescription={formData.description}
+                      aiPersona={lvlData.aiPersona}
+                      missions={lvlData.missions.map((m) => m.content.trim()).filter(Boolean)}
+                      items={lvlData.targetGrammars.map((g) => ({
+                        id: g.id,
+                        repoId: g.grammarId,
+                        primaryText: g.pattern,
+                        meaning: g.meaning,
+                        exampleSentence: g.exampleSentence,
+                      }))}
+                      onAddItems={(picked) => handlePickKnowledgeItems(lvl, 'grammar', picked)}
+                      onRemoveItem={(idx) => handleRemoveGrammar(lvl, idx)}
+                      onReorderItem={(fromIdx, toIdx) => handleReorderKnowledge(lvl, 'grammar', fromIdx, toIdx)}
+                    />
                   </div>
                 </div>
               </div>
@@ -1867,76 +1649,62 @@ export const AdminScenarioEditorView: React.FC = () => {
         </section>
 
         {/* Footer Actions Sticky Bar */}
-        <div className="sticky bottom-4 z-20 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 p-4 shadow-lg flex items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={handleOpenCancelConfirmation}
-            className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-bold text-xs sm:text-sm transition cursor-pointer"
-          >
+        <div className="sticky bottom-4 z-20 bg-paper-50/95 backdrop-blur-md rounded-2xl border border-line p-4 shadow-lg flex items-center justify-between gap-4">
+          <Button variant="secondary" onClick={handleOpenCancelConfirmation}>
             Hủy bỏ
-          </button>
+          </Button>
 
-          <div className="flex items-center gap-3">
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="px-6 py-2.5 bg-[#0878EE] hover:bg-blue-700 text-white rounded-xl font-bold text-xs sm:text-sm shadow-sm transition active:scale-98 disabled:opacity-50 flex items-center gap-2 cursor-pointer"
-            >
-              {isSubmitting ? (
-                <>
-                  <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                  <span>Đang lưu kịch bản...</span>
-                </>
-              ) : isEditMode ? (
-                <span>💾 Cập nhật Kịch bản</span>
-              ) : (
-                <span>✨ Tạo Kịch bản Mới</span>
-              )}
-            </button>
-          </div>
+          <Button
+            type="submit"
+            variant="primary"
+            icon={isEditMode ? 'save' : 'add_circle'}
+            loading={isSubmitting}
+          >
+            {isSubmitting
+              ? 'Đang lưu kịch bản...'
+              : isEditMode
+              ? 'Cập nhật Kịch bản'
+              : 'Tạo Kịch bản Mới'}
+          </Button>
         </div>
       </form>
 
       {/* Confirmation Modal for Hủy bỏ */}
       {isCancelModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-center items-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in zoom-in duration-150">
+        <div className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-xs flex justify-center items-center p-4">
+          <div className="bg-paper-50 text-sumi rounded-3xl max-w-md w-full p-6 shadow-2xl border border-line">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-xl flex-shrink-0">
-                ⚠️
+              <div className="w-10 h-10 rounded-2xl bg-warning-soft text-warning border border-warning/30 flex items-center justify-center flex-shrink-0">
+                <Icon name="warning" size={20} />
               </div>
               <div>
-                <h3 className="text-base font-extrabold text-[#071A44]">
+                <h3 className="text-base font-extrabold text-sumi">
                   Xác nhận rời khỏi trang {isEditMode ? 'chỉnh sửa' : 'tạo mới'} kịch bản?
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-sumi-muted mt-0.5">
                   Thao tác này sẽ thoát khỏi trang soạn thảo kịch bản.
                 </p>
               </div>
             </div>
 
-            <div className="bg-amber-50/80 border border-amber-200/90 rounded-2xl p-3.5 mb-5 text-xs text-amber-900 leading-relaxed">
-              <p className="font-bold mb-1">📌 Lưu ý quan trọng:</p>
-              <p>
+            <div className="bg-warning-soft border border-warning/30 rounded-2xl p-3.5 mb-5 text-xs text-sumi leading-relaxed">
+              <p className="font-bold mb-1">Lưu ý quan trọng:</p>
+              <p className="text-sumi-muted">
                 Nếu bạn rời khỏi trang bây giờ, toàn bộ các thay đổi và nội dung vừa nhập hiện tại sẽ bị hủy bỏ và không được lưu lại.
               </p>
             </div>
 
-            <div className="flex items-center justify-end gap-3">
-              <button
-                type="button"
-                onClick={handleDismissCancel}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold text-xs transition cursor-pointer"
-              >
+            <div className="flex items-center justify-end gap-2.5">
+              <Button variant="secondary" size="sm" onClick={handleDismissCancel}>
                 Tiếp tục chỉnh sửa
-              </button>
-
+              </Button>
               <button
                 type="button"
                 onClick={handleConfirmCancel}
-                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-xs transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-danger hover:bg-red-700 text-white font-bold text-xs shadow-xs transition active:scale-95 cursor-pointer"
               >
-                Đồng ý rời khỏi
+                <Icon name="logout" size={14} />
+                <span>Đồng ý rời khỏi</span>
               </button>
             </div>
           </div>

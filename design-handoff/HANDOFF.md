@@ -245,44 +245,40 @@ Chỉ đổi giao diện. Giữ nguyên logic trong `LoginView`, `RegisterView`,
 - **Điện thoại (≤ 760px):** ẩn phần hình bên trái, form chiếm toàn màn (lề 20px).
 
 
-## 9f. Trang Kết quả (`/roleplay/results`, `?tab=shadowing`), vòng 3 (bản dùng)
+## 9f. Trang Kết quả (`/roleplay/results`, `?tab=shadowing`), vòng 4 hướng B (bản dùng)
 
-Theo `design-handoff/BRIEF-ket-qua.md`. Prototype: `prototype/KetQua.dc.html` (bấm Play: đổi tab, lọc, phân trang, xem lại từng câu) và trang "Kết quả" trong `prototype/AppPrototype.dc.html`. Canvas: hàng "Kết quả vòng 3" có bản sáng, tối, 390px và trạng thái. Vòng 1 và vòng 2 (A, B) vẫn trên canvas để tham khảo, **không làm theo**.
+Theo `design-handoff/BRIEF-ket-qua.md` và phần A của `BRIEF-ket-qua-v2.md`. Prototype: `prototype/KetQua.dc.html` (props `tab` = `ai` | `sh`, `theme`, `mode` = `ok` | `new` | `loading` | `error`, `f`, `q`, `lv`, `open`, `onOpen`; bấm Play để thử tab, lọc, tìm, "Xem thêm", mở xem lại từng câu). Bản tương tác nối danh sách với trang chi tiết: `prototype/KetQuaApp.dc.html`. Canvas **UI_results**: hàng "Danh sách hướng B" (hai tab, 1440 và 390, sáng và tối). Thiết kế vòng 3, trang "Kết quả" trong `AppPrototype.dc.html` và các bảng vòng 1, 2 **không làm theo nữa**.
 
-**Ý chính:** gọn và dễ hiểu. Trang trả lời ba câu hỏi theo thứ tự: mình đã luyện đến đâu và nên làm gì tiếp, kỹ năng nào ổn và kỹ năng nào cần luyện, từng buổi ra sao. Không biểu đồ, không khối tối, không nhãn "đề xuất".
+**Ý chính:** tinh gọn và đúng nội dung. Chỉ còn hai tờ trên trang (khối Hồ sơ và danh sách), phần còn lại tách bằng khoảng trắng và cỡ chữ. Màu có vai trò rõ: `--ai` chỉ cho thứ bấm được, `--shu` chỉ cho triện, màu `--score-*` chỉ cho con số và chấm mức. Không dùng nhãn tô nền cho mức đánh giá, không câu mô tả lặp lại mỗi lần vào trang.
 
-**Khung trang:** tiêu đề "Kết quả", mô tả, `SegmentedControl` hai tab (Hội thoại AI `forum`, Shadowing `record_voice_over`), giá trị lưu ở `?tab=`. Cột nội dung tối đa 1180px. Hai tab cùng nhịp: khối tóm tắt → tiêu đề "Các buổi đã luyện" + số buổi + bộ lọc → danh sách → phân trang.
+**Khung trang:** thanh bên như mục 2 (điện thoại: `AppHeader` + `BottomNav`). Cột nội dung tối đa 1040px. Đầu trang: "Kết quả" (30/38px đậm) bên trái, `SegmentedControl` sm hai tab (Hội thoại AI `forum`, Shadowing `record_voice_over`) bên phải, giá trị lưu ở `?tab=`. Không có câu phụ dưới tiêu đề.
 
 **Tab Hội thoại AI**
-1. **Khối tóm tắt** (nền `--ai-soft`, bo `--radius-xl`, đệm 22/24px): ô chữ Hán biểu trưng 56px nền `--paper-50`, câu "Bạn đã hoàn thành **12 buổi** Hội thoại AI. Buổi tiếp theo nên luyện: **{nextRecommendedScenarioTitle}**." (16/26px), dòng phụ "Gợi ý dựa trên các kỹ năng bên dưới." và nút primary "Luyện ngay". Không có `nextRecommendedScenarioTitle` thì chỉ giữ câu đầu, ẩn nút.
-2. **"Kỹ năng của bạn"** (tiêu đề 20px, bên phải "Cập nhật sau mỗi buổi Hội thoại AI"): ba thẻ ngang nhau.
-   - Phản xạ (`speakingReflexIndex`/100): "Bạn trả lời nhanh và tự nhiên đến đâu."
-   - Trợ từ (`particleAccuracyRate`%): "Dùng đúng は, が, を, に, で trong câu nói."
-   - Kính ngữ (`keigoCommandScore`%): "Nói lịch sự đúng mức với từng người."
-   - Mỗi thẻ: tên 16px đậm, nhãn mức bên phải (≥ 80 "Tốt" `--score-good`, ≥ 60 "Khá" `--score-mid`, < 60 "Cần luyện thêm" `--score-low`, nền `*-soft`, bo tròn), số 40px font Lora, `ProgressBar` sm, câu giải thích 14px `--sumi-muted`.
-   - Dưới ba thẻ, một dòng: "Bạn làm tốt:" + `Badge` success (`strengths`), "Nên chú ý:" + `Badge` warning (`targetFocusAreas`).
-   - Số buổi (`totalSessionsCompleted`) đã nằm trong khối tóm tắt. `totalPracticeTurns` không hiện để trang gọn.
-3. **"Các buổi đã luyện"** + `totalCount`, bên phải `SegmentedControl` sm Tất cả / Đạt chuẩn / Cần rèn luyện (có `count`). Danh sách là một tờ, mỗi dòng là một nút (→ `/roleplay/results/:id`):
-   - ô chữ Hán 44px · tên tình huống 16px đậm, dưới là thời điểm thân thiện ("Hôm nay, 21:40", "Hôm qua, 20:15", ngày cũ hơn ghi "18/11, 22:02") + `JlptBadge` · bên phải "86 điểm" (18px đậm) và tên hạng (極 Xuất sắc, 優 Ưu tú, 良 Khá tốt, 可 Đạt chuẩn, 研 Cần rèn luyện thêm) · triện 40px (đạt: mực son, chưa đạt: ô nét đứt) · `chevron_right`.
-   - 8 dòng mỗi trang, phân trang bằng `IconButton` + "Trang 1 trên 2".
+1. **Khối Hồ sơ** (một tờ `--paper-50`, viền `--line`, `--radius-xl`):
+   - Đầu khối: "Hồ sơ sau {totalSessionsCompleted} buổi Hội thoại AI" (16px đậm) và bên phải "Cập nhật {thời điểm buổi gần nhất}" (13px `--sumi-muted`).
+   - Ba chỉ số nằm ngang, ngăn bằng vạch mảnh: Phản xạ (`speakingReflexIndex`), Trợ từ (`particleAccuracyRate`), Kính ngữ (`keigoCommandScore`). **Cả ba hiện cùng thang "xx/100"** (không dùng %). Mỗi chỉ số: tên (14px `--sumi-muted`) + nút (i) 28px mở câu giải thích bên dưới (thu gọn có chuyển động, `aria-expanded`), số Lora 600 42px + "/100", thanh mảnh 4px (nền `--paper-200`, phần đầy `--ai`, chạy từ 0 khi trang mở), mức đánh giá dạng chấm 8px + chữ 13px (≥ 80 "Tốt" `--score-good`, ≥ 60 "Khá" `--score-mid`, < 60 "Cần luyện thêm" `--score-low`).
+   - Chỉ số thấp nhất: nền `--score-low-soft`, nhãn chữ "Thấp nhất" (12px đậm `--score-low`) ở góc phải, thanh màu `--score-low`.
+   - Câu giải thích: Phản xạ "Bạn trả lời nhanh và tự nhiên đến đâu, tính trên các buổi nói qua micro."; Trợ từ "Mức dùng đúng は, が, を, に, で trong câu bạn nói."; Kính ngữ "Mức nói lịch sự đúng với từng người trong tình huống."
+   - Hàng gợi ý ở chân khối (nền `--paper-100`, kẻ trên): ô chữ Hán 48px của tình huống gợi ý, "Nên luyện tiếp" (13px muted), tên `nextRecommendedScenarioTitle` (18px đậm), dòng "Kỹ năng thấp nhất lúc này: **Kính ngữ (49/100)**" (phần đậm `--score-low`), rồi một dòng 13px "**Làm tốt:** {strengths} · **Nên chú ý:** {targetFocusAreas}". Bên phải nút primary "Luyện ngay" (`play_arrow`), đây là nút chính duy nhất của trang. Không có `nextRecommendedScenarioTitle` thì ẩn cả hàng gợi ý. Câu "Kỹ năng thấp nhất" tính từ ba chỉ số ở client; **không viết rằng gợi ý được đưa ra vì kỹ năng đó** trừ khi API trả `nextRecommendedReason`.
+2. **"Các buổi đã luyện"** + tổng số (`totalCount`):
+   - Thanh lọc một hàng, kẻ dưới: bên trái tab gạch chân "Tất cả · Đạt · Chưa đạt" (`passStatus`, không có số đếm; gạch `--ai` 2px trượt khi đổi). Bên phải: `IconButton` ghost `search` bấm thì giãn thành `TextField` tìm theo tên tình huống (`search`), và ô chọn gọn "Mọi cấp / N5 / N4 / N3" (`jlptLevel`, `<select>` bo tròn 40px). Cả ba lọc ở server trên toàn bộ lịch sử.
+   - Danh sách **nhóm theo thời gian** từ `completedAt` (giờ máy người dùng): "Hôm nay", "Hôm qua", "Tuần này", "Trước đó". Tiêu đề nhóm 13px đậm `--sumi-muted`, mỗi nhóm một tờ.
+   - Mỗi dòng là một nút (→ `/roleplay/results/:id`), **không có ô chữ Hán ở đầu, không có mũi tên**: tên tình huống (15px đậm), dưới là giờ ("21:40" cho hôm nay và hôm qua, "18/11, 22:02" cho ngày cũ) + `JlptBadge` sm. Bên phải: điểm Lora 22px, dưới là tên hạng theo `kanjiRank` (極 Xuất sắc ≥ 95, 優 Rất tốt ≥ 90, 良 Tốt ≥ 80, 可 Khá ≥ 60, 研 Cần luyện thêm < 60); buổi chưa đạt ghi thêm "· Chưa đạt" màu `--warning`. Cuối dòng triện 36px ghi chữ hạng: đạt mực son, chưa đạt ô nét đứt (theo `passStatus`, không theo hạng). Rê chuột: nền dòng `--paper-100`.
+   - Thay phân trang bằng nút ghost "Xem thêm n buổi cũ hơn" (tải trang kế, nối vào dưới).
+3. **Trạng thái:** đang tải (`Skeleton` đúng hình khối Hồ sơ và danh sách), lỗi (`Alert` danger + "Thử lại"), học viên mới (`EmptyState` + "Chọn tình huống để luyện", không hiện số 0), lọc không ra ("Không tìm thấy buổi phù hợp" + "Xoá bộ lọc"), lọc Đạt/Chưa đạt rỗng ("Chưa có buổi nào ở mục này" + "Xem tất cả").
 
 **Tab Shadowing**
-1. **Khối tóm tắt** một tờ: `ScoreRing` 72px + "Điểm trung bình", "Tính trên N buổi đã luyện" | số phút (Lora 40px) + "phút luyện tổng cộng", "N câu đã được chấm". Chưa có buổi thì không hiện khối (xem trạng thái).
-2. **"Các buổi đã luyện"** + số buổi, bên phải ô tìm (`TextField` icon `search`) và `SegmentedControl` sm Tất cả / N5 / N4 / N3. Đã bỏ bộ lọc và hai cột "Giáo trình", "Bài học".
-3. Mỗi dòng: tên bài (`dialogueTitle`), dòng phụ "Hôm qua, 21:05" + `JlptBadge` + "Vai A, {scenarioTitle}" · bên phải "84 điểm" + "Hạng A, rất tốt" (bản ghi cũ: "Bản ghi cũ") · nút ghost sm "Xem lại từng câu"/"Thu gọn" (icon `expand_more` xoay khi mở, `aria-expanded`) và secondary sm "Luyện lại". Thời lượng, số câu, độ khớp **không hiện trên dòng** để dòng gọn; chúng nằm trong phần mở.
-4. Phần mở (nền dòng đổi `--paper-100`): một câu tóm tắt "6/6 câu đã chấm, khớp nội dung 92%, luyện 3 phút 20 giây" (bỏ phần nào không có dữ liệu), rồi mỗi câu một thẻ: `WordDiff` (chú thích chỉ ở câu đầu), "Bạn đã nói: …", nghĩa tiếng Việt, nhận xét (nền `--ai-soft`, icon `tips_and_updates`) khi có; bên phải nhãn điểm (Tốt/Khá/Cần sửa theo `--score-*`) và `AudioPlayer` chip "Nghe mẫu". Cuối là nút primary "Luyện lại cả bài".
+1. **Khối tổng quan** cùng kiểu: "Tổng quan {n} buổi Shadowing", bên phải "Điểm tính theo từng câu bạn nói theo mẫu"; ba chỉ số: Điểm trung bình (xx/100, "Trên n buổi đã luyện"), Thời gian luyện (phút, "Tính trên n buổi có lưu thời lượng"), Câu đã chấm (câu, "Mỗi câu có điểm và nhận xét"). Không có hàng gợi ý.
+2. **Danh sách:** tab gạch chân "Mọi cấp · N5 · N4 · N3", nút tìm giãn thành ô tìm theo tên bài hoặc tình huống; nhóm theo thời gian như tab AI. Mỗi dòng: tên bài (`dialogueTitle`), dưới là giờ + `JlptBadge` + "Vai A, {scenarioTitle}"; bên phải điểm Lora 22px và "Hạng A · Rất tốt" (thang S Rất xuất sắc, A Rất tốt, B Khá, C Cần luyện thêm; bản ghi cũ "Bản ghi cũ"); cuối dòng secondary sm "Luyện lại" và `IconButton` mũi tên xem lại từng câu (xoay 180° khi mở, `aria-expanded`).
+3. Phần mở (nền dòng `--paper-100`, mở/thu có chuyển động): câu tóm tắt "6/6 câu đã chấm, khớp nội dung 92%, luyện 3 phút 20 giây" (bỏ phần thiếu dữ liệu), rồi mỗi câu một thẻ: `WordDiff` (chú thích ở câu đầu), "Bạn đã nói: …", nghĩa, nhận xét (nền `--ai-soft`) khi có; bên phải nhãn điểm (Tốt/Khá/Cần sửa) và `IconButton` "Nghe câu mẫu".
 
-**Trạng thái:** đang tải (`Skeleton` đặt đúng bố cục: tờ có 4 cột và 4 dòng), lỗi (`Alert` danger + nút "Thử lại"), học viên mới (`EmptyState` + nút "Chọn tình huống để luyện" / "Mở thư viện Shadowing", không hiện số 0), rỗng theo bộ lọc (câu giải thích đổi theo bộ lọc, nút "Xem tất cả" và "Bắt đầu một buổi Hội thoại AI"), tìm không ra (nút "Xoá bộ lọc").
+**Điện thoại (≤ 760px):** ba chỉ số vẫn nằm ngang (số 30px), ẩn nút (i) và nhãn "Thấp nhất" (nền tô vẫn giữ). Hàng gợi ý xếp dọc, "Luyện ngay" giãn hết chiều ngang. Thanh lọc: hàng công cụ (tìm, cấp) lên trên, tab xuống dưới; ô tìm mở ra giãn hết chiều ngang. Dòng danh sách ẩn triện; cột điểm tối đa 92px, "Cần luyện thêm · Chưa đạt" được xuống dòng. Dòng Shadowing: tên và điểm trên, "Luyện lại" và nút mở bên dưới. Không cuộn ngang ở 390px.
 
-**Điện thoại (≤ 760px):** thanh bên ẩn, có `AppHeader` trên và `BottomNav` dưới. Khối tóm tắt xếp dọc, nút "Luyện ngay" giãn hết chiều ngang. Ba thẻ kỹ năng xếp dọc. Dòng Hội thoại AI giữ ô chữ Hán, tên, điểm; ẩn triện và mũi tên. Dòng Shadowing: tên và điểm trên, hai nút chia đôi bên dưới. Ô tìm và bộ lọc JLPT xếp dọc, giãn hết chiều ngang.
+**Màu và chế độ tối:** dùng `tokens/ket-qua-theme.css` (đủ giá trị sáng `hoc-tap` và tối `hoc-tap-dem`, token riêng `--kq-*` và màu gỗ hộp quẻ), bảng đối chiếu ở `tokens/ket-qua-theme.md`. Import sau `tokens.css`, đặt `class="kq-theme"` và `data-theme` ở phần tử gốc của cả hai trang Kết quả. **Lưu ý:** `hoc-tap-dem` trong `tokens/tokens.css` hiện là bản cũ (tông nâu ấm), bản thiết kế Kết quả dùng bản mới (tông xanh đêm) nên chỉ dùng `tokens.css` thì màn tối sẽ lệch. Tối có thêm khối màu bổ sung (đã gộp trong file): `--shu:#e2674f`, nhóm `--success/--warning/--danger/--info`, `--score-*`, `--n5/--n4/--n3`. Triện bỏ `mix-blend-mode: multiply` ở tối.
 
-**Chế độ tối:** `hoc-tap-dem` cộng các màu tối bổ sung: `--shu:#e2674f; --success:#6cc7a8; --success-soft:#173029; --warning:#e5ad55; --warning-soft:#3a2d16; --danger:#f2958a; --danger-soft:#3d1f1b; --info:#8cc3e8; --score-good:#6cc7bf; --score-good-soft:#163130; --score-mid:#e5ad55; --score-mid-soft:#3a2d16; --score-low:#f2958a; --score-low-soft:#3d1f1b; --n5:#9ccf8f; --n5-soft:#1f2e1c; --n4:#86c4dc; --n4-soft:#17303a; --n3:#c7a6ea; --n3-soft:#2c2338`. Triện bỏ `mix-blend-mode: multiply`.
+**Chuyển động:** đổi tab/lọc thì các nhóm hiện dần lần lượt (~0,3s, lệch 50ms); thanh chỉ số chạy từ 0 khi vào trang (~0,9s); mở/thu dùng chiều cao chạy mượt (xem 9m, "Chuyển động"). Tắt hết khi `prefers-reduced-motion`.
 
-**Font:** số lớn (điểm kỹ năng, số phút) dùng Lora 600 như landing; còn lại Be Vietnam Pro.
-
-**Không làm:** biểu đồ, điểm Phát âm/Ngữ điệu cho Shadowing, nút xoá kết quả, các phần "Đề xuất" của vòng 1 và 2.
-
-Cần kiểm tra: thứ tự đoán chữ Hán biểu trưng ("hỏi đường" xét trước "ga"); "Hôm nay/Hôm qua" tính theo giờ máy người dùng.
+**Không làm:** biểu đồ theo thời gian, điểm Phát âm/Ngữ điệu cho Shadowing, xoá kết quả, các phần "Đề xuất" của vòng 1 và 2.
 
 ## 9g. Shadowing tại mốc: khung chat cạnh ngăn thông tin trên bản đồ (bản chốt)
 
@@ -915,6 +911,306 @@ Bấm dòng, bấm ghim hoặc nút "Học tiếp" thì ngăn chuyển sang tầ
 - Đổi bản đồ toàn quốc.
 - Bước "Kiểm tra".
 
+## 9l. Flashcard: Sổ từ vựng lật trang (`/flashcards` và các view trong `views/self-study/`)
+
+Prototype (đã có đủ tương tác, bấm Play): `prototype/FlashcardSo.dc.html`. Cùng một file chạy được cả thư viện, ôn thẻ và kiểm tra. Các file còn lại chỉ khác trạng thái ban đầu để đối chiếu: `FlashcardSo-Toi` (tối), `-DienThoai` (390px, có khối Việc hôm nay rút gọn), `-ChonCheDoOn` (hộp chọn chế độ ôn thẻ đến hạn), `-ChuaHocThe` (chưa học thẻ nào), `-XemThe`, `-XemTheMoRong` (dòng thẻ mở rộng), `-DaLuu`, `-DaLuuLoc` (đã lọc), `-LichSu`, `-LichSuLoc` (bộ lọc kiểm tra), `-OnThe` (mặt trước), `-OnTheMatSau`, `-TamDung` (phiên tạm dừng), `-KhongCoThe` (hết hạn mức), `-KiemTra`, `-LamBai`, `-KetQua`. Mọi file có đuôi `.dc.html`. Dữ liệu trong prototype chỉ để minh hoạ: **khi làm thật bỏ dữ liệu mẫu của prototype (tiến độ, hạn mức, Credit, lịch sử, thẻ đã lưu), giữ hai bộ mẫu "Học thử bộ mẫu" đang có trong ứng dụng**. Brief gốc: `BRIEF-flashcard.md` (quy tắc nghiệp vụ mục 4 vẫn đúng). Mục này **thay toàn bộ giao diện Flashcard**: `FlashcardSetsView`, `FlashcardSetDetailView`, `FlashcardSessionView`, `FlashcardTestView`, `FlashcardReviewHistoryView`, `FlashcardQuizHistoryView`.
+
+### Ý tưởng
+
+Cả chức năng là **một cuốn sổ từ vựng** trên một trang `/flashcards`. Trang trái là việc hôm nay. Trang phải là một chủ đề: lật trang để sang chủ đề khác. Tab ở cạnh sổ đổi cấp N5 / N4 / N3, Đã lưu, Lịch sử. Bấm Ôn thẻ hoặc Kiểm tra thì **phòng học và phòng kiểm tra mở ngay trong cuốn sổ**, thanh bên của ứng dụng vẫn còn. Khác brief gốc (phòng học toàn màn hình không có thanh bên) và đây là ý định của thiết kế.
+
+### Nguyên tắc
+
+- **Không đổi API, service, type, quy tắc lặp lại, cách sinh đề và chấm điểm.** Mọi số trong prototype (tiến độ, hạn mức 12/20, 120 Credit, lịch sử, thẻ đã lưu) là dữ liệu mẫu. Nội dung thẻ và chủ đề trong prototype lấy từ file seed `learning-n5-n3.json` để thấy dữ liệu thật; trong ứng dụng thì lấy từ `flashcardService` và `flashcardQuizService` như hiện tại.
+- Logic nằm trong các view cũ (gọi API, hàng đợi phiên, đếm lượt Cần học lại tối đa 2 lần, sinh đề, chấm đáp án, so khớp Kanji/kana, lưu kết quả) **giữ nguyên**: tách ra hook (ví dụ `useFlashcardSession`, `useFlashcardTest`) rồi dựng UI mới lên trên. Không viết lại logic theo code mẫu trong prototype (code đó chỉ để mô phỏng).
+- Theme: thư viện, ôn thẻ, kiểm tra, lịch sử đều dùng `kham-pha` (tối `hoc-tap-dem`). Không dùng `phong-luyen` cho phòng học nữa vì phòng học nằm trong sổ.
+- Chữ Việt không IN HOA nhãn; dùng "Credit"; không dùng SRS, SM-2, Leech, Sandbox, Quizlet. Không emoji, không màu cứng.
+
+### Đường dẫn (giữ URL cũ để liên kết sâu còn chạy)
+
+Tất cả nằm trong `MainLayout`, cùng render một view mới `FlashcardBookView`; đường dẫn chỉ quyết định tab và chế độ.
+
+| Đường dẫn | Hiển thị trong sổ |
+|---|---|
+| `/flashcards` | Tab cấp đang chọn (mặc định N5), trang chủ đề đầu tiên có thẻ đến hạn |
+| `/flashcards/bookmarks` | Tab Đã lưu |
+| `/flashcards/history` | Tab Lịch sử, mục Ôn tập |
+| `/flashcards/test/history` | Tab Lịch sử, mục Kiểm tra |
+| `/flashcards/sets/:topicId/:contentType` | Trang chủ đề đó, mở sẵn "Xem cả thẻ" |
+| `/flashcards/study/:topicId/:contentType`, `/flashcards/study/:topicId` | Phòng ôn thẻ trong sổ (router hiện đặt ngoài `MainLayout`, chuyển vào trong) |
+| `/flashcards/test/:topicId/:contentType` | Kiểm tra trong sổ (cũng chuyển vào trong `MainLayout`) |
+
+Ôn tất cả đến hạn, ôn thẻ đã lưu, kiểm tra thẻ đã lưu: dùng đường dẫn và tham số hiện có của `startSession` / `FlashcardTestView`. Nếu chưa có route riêng thì thêm route bằng `?nguon=den-han|da-luu` mà không đổi API. Đổi trang chủ đề hoặc tab thì cập nhật URL (`replace`) để tải lại vẫn về đúng chỗ.
+
+### Khung cuốn sổ (1440px)
+
+```
+| Flashcard 単語カード                                       [ ô tìm chủ đề, chữ Nhật, nghĩa ] |
+| ┌───────────── trang trái ────────────┬──────────── trang phải ─────────────┐ ┌N5 │
+| │ Thứ Hai, 30 tháng 11                │ N5 · Từ vựng · 60 thẻ  Trang 1 / 24 │ │N4 │
+| │ 今日の復習                          │ Giới thiệu bản thân                  │ │N3 │
+| │ Việc hôm nay                        │ mô tả                                │ │Đã lưu 8
+| │ ☐ Ôn 17 thẻ đến hạn hôm nay   ›     │ 5 từ đầu: chữ Nhật | nghĩa          │ │Lịch sử
+| │   (nền hồng nhạt, chữ đỏ)           │ Xem cả 60 thẻ                        │ │    │
+| │ ☐ Ôn 12 thẻ Giới thiệu bản thân     │ ▬▬▬▬▬▬▬▬ thanh mảnh 4px              │ │    │
+| │ ☐ Ôn 3 thẻ Học tập                  │ ● 12 đến hạn ● 26 đã nhớ ○ 22 chưa   │ │    │
+| │ ☐ …                                 │ [Ôn 12 thẻ đến hạn] [Học tiếp 22]    │ │    │
+| │ [Thẻ mới hôm nay 12/20 ▬▬▬]         │ ──────────────────────────────────── │ │    │
+| │                                     │ [Xem cả thẻ]       [Làm bài kiểm tra]│ │    │
+| └─────────────────────────────────────┴─────────────────────────────────────┘ └────┘
+| [Mục lục] [Tất cả|Từ vựng|Ngữ pháp]  ● ● ● ○ …  1 / 24                  ← → lật trang |
+```
+
+- Trang cao đúng bằng màn hình: `.main` là cột flex, cuốn sổ `flex:1` giãn tới cách mép dưới 16px (trên đầu cách 20px). Không cuộn trang. Nội dung dài trong trang (danh sách thẻ đã lưu, lịch sử) cuộn **bên trong trang** với chiều cao tối đa `max(430px, 100vh − 330px)` và `max(380px, 100vh − 380px)`.
+- Tiêu đề chỉ có "Flashcard" và "単語カード" (Mincho 15px); bên phải là ô tìm. Không có dòng mô tả và không có nút Lịch sử riêng (đã có tab).
+- Cuốn sổ: hai trang `--paper-50` chia 1 : 1.25, sống sách giữa (gradient mờ), góc phải bo 24px, một vài lớp mép giấy ở cạnh phải. Phải là các thẻ CSS thuần, không ảnh nền.
+- Chuyển trang chủ đề: chuyển động lật trang 0.45s (`pgN*`/`pgP*`), tắt khi `prefers-reduced-motion`.
+
+### Trang trái "Việc hôm nay" (`pg-today`)
+
+- Ngày (thứ, ngày tháng) 12px, tiêu đề `今日の復習` (Mincho), dòng phụ "Việc hôm nay".
+- **Danh sách việc** (mỗi dòng một `button`, có ô tick):
+  - Một dòng "Ôn n thẻ <tên chủ đề>" cho mỗi chủ đề đang có thẻ đến hạn (từ `getSets`, sắp theo số thẻ đến hạn giảm dần, tối đa 3 dòng). Bấm: sổ lật tới chủ đề đó.
+  - "Học n thẻ mới, hạn mức còn x/y" (từ `getDailyQuota`). Hết hạn mức thì dòng thành "Đã học hết thẻ mới hôm nay" và có tick. Bấm: lật tới chủ đề đang học dở hoặc chủ đề đầu còn thẻ mới.
+  - "Kiểm tra <tên bộ>, điểm %" nếu hôm nay đã có bài kiểm tra (từ `flashcardQuizService.getHistory`), có tick.
+  - Dòng xong thì gạch ngang, chữ `--sumi-faint`.
+- **Khung "Thẻ mới hôm nay"** (`--paper-100`, bo 14px): "x/y", thanh 6px, dòng "Còn z thẻ mới. Làm mới lúc 00:00." Hết hạn mức: thanh đỏ `--shu`, dòng "Đã hết thẻ mới hôm nay." kèm nút chữ "Mở thêm +10 thẻ (5 Credit)" mở hộp hạn mức (mục dưới). Số 20, 10, 5 lấy từ `getDailyQuota`.
+- **"Thẻ đến hạn" là một dòng việc, dòng đầu tiên của danh sách "Việc hôm nay"**, cùng khuôn với các dòng khác (ô tick 20px + chữ 15px, phần đầu in đậm) nhưng **nổi hơn**: nền `--shu-soft`, bo 10px, cao 44px (các dòng khác 40px), ô tick viền `--shu`, phần đậm "Ôn n thẻ" màu `--shu`, mũi tên `chevron_right` màu `--shu` ở cuối dòng, rê chuột có viền `--shu` 1.5px. Không còn dải riêng bên dưới khung "Thẻ mới hôm nay", không tô nền đặc, không dùng vòng tròn icon. Có **ba trạng thái**, phân biệt bằng chữ và ô tick chứ không chỉ màu:
+  1. Có thẻ đến hạn (dòng nổi như trên): "**Ôn n thẻ** đến hạn hôm nay". Bấm mở **hộp "Ôn thẻ đến hạn"** (mục Hộp thoại) để chọn Hỗn hợp / Chỉ từ vựng / Chỉ ngữ pháp, rồi vào phiên. Miễn phí.
+  2. Đã học ít nhất một thẻ nhưng hôm nay hết thẻ đến hạn: dòng thường đã tick, gạch ngang, chữ `--sumi-faint` như mọi việc đã xong: "**Thẻ đến hạn** đã ôn xong hôm nay". Không bấm được (`aria-disabled`), không có mũi tên.
+  3. Chưa học thẻ nào: dòng thường chưa tick: "**Thẻ đến hạn** chọn một bộ để bắt đầu", mũi tên `--sumi-faint`, **bấm được** và mở Mục lục để chọn bộ.
+  Khi chưa có tiến độ: không có các dòng "Ôn n thẻ <chủ đề>" (chưa có thẻ đến hạn), chỉ còn dòng "Thẻ đến hạn" và "Học n thẻ mới"; không có dòng Kiểm tra nếu chưa có bài.
+- **Không có** nút "Bắt đầu ôn n thẻ" nằm riêng hay dải "Thẻ đã lưu". Việc chọn Hỗn hợp / Từ vựng / Ngữ pháp **nằm trong hộp chọn chế độ** mở từ dòng "Thẻ đến hạn" (như màn hình đang chạy). Tab Đã lưu ở cạnh sổ thay cho dải thẻ đã lưu.
+- Điện thoại (≤760px): ẩn ngày, tiêu đề `今日の復習` và các dòng việc khác, **nhưng giữ dòng "Thẻ đến hạn" (dòng nổi duy nhất, đứng trên cùng) và khung "Thẻ mới hôm nay" (x/y, "Mở thêm +10 thẻ (5 Credit)" khi hết hạn mức)** ở trên đầu trang chủ đề để người học vẫn thấy hạn mức và vào được phiên ôn đến hạn.
+
+### Trang phải: chủ đề (`topic`)
+
+- Dòng đầu: `JlptBadge`, nhãn loại (Từ vựng / Ngữ pháp), "n thẻ"; bên phải "Trang x / n" (n = số chủ đề của cấp và loại đang lọc).
+- Tên chủ đề 34/42 700; mô tả (tối đa 2 dòng). **Chủ đề không có mô tả thì bỏ hẳn dòng mô tả**, không thay bằng câu giải thích nào khác và không để chỗ trống (chủ đề N4, N3 và ngữ pháp chưa có mô tả trong dữ liệu).
+- 5 thẻ đầu của bộ: chữ Nhật (font JP, co chữ khi dài) + nghĩa tiếng Việt, kẻ dòng; thẻ chưa có nghĩa Việt thì hiện nghĩa Anh. Bên dưới dòng "Xem cả n thẻ" (liên kết).
+- **Khối tiến độ và nút nằm trong một cột, cùng chiều rộng với bảng từ ở trên** (thanh tiến độ, chú giải, hai hàng nút đều chạy từ mép trái tới mép phải nội dung; **không chừa lề riêng cho nút**, nên mép thanh và mép nút thẳng hàng). Thanh 3 đoạn **mảnh 4px** bo tròn, từ trái sang phải: đến hạn `--shu`, đã nhớ `--ai`, chưa học `--paper-200`. Ngay dưới là chú giải một hàng, **căn trái**, mỗi mục gồm chấm tròn 8px đúng màu đoạn (chưa học: vòng viền `--paper-300`), số (15px 600, `tabular-nums`) và nhãn 12.5px `--sumi-muted`; mục có số 0 thì số mờ `--sumi-faint`. Nhãn trạng thái chủ đề (Hoàn thành hôm nay, Đang học n%) nằm cùng hàng, đẩy sang phải. Chữ luôn đi cùng số, không chỉ có màu.
+- Nút (đều `Button`, cùng cỡ, hai hàng, hai hàng đều chia cột đều nhau và **chạy hết bề ngang**; chỉ khi cửa sổ thấp hơn 800px mới chừa 96px bên phải cho góc giấy cuộn, và khi đó cả thanh, chú giải lẫn nút cùng thu lại): hàng 1 là các nút chính tuỳ tình huống, hàng 2 luôn là "Xem cả thẻ" và "Làm bài kiểm tra" (**`ghost`**, icon `visibility`, `quiz`; ngăn với hàng 1 bằng một đường kẻ 1px `--line` để hàng 2 nhẹ hơn, không có viền riêng từng nút). **Không dùng nút chỉ có icon ở khu vực này.**
+
+| Tình huống | Hàng 1 |
+|---|---|
+| Có thẻ đến hạn | "Ôn n thẻ đến hạn" (`primary`, icon `event_repeat`) và, nếu còn thẻ mới, "Học tiếp n thẻ mới" (`secondary`, `school`) |
+| Đến hạn 0, còn thẻ mới | "Học tiếp n thẻ mới" hoặc "Bắt đầu học bộ này" (`primary`) và, nếu đã học ít nhất một thẻ, "Ôn thêm tự do" (`ghost`) |
+| Hết thẻ mới, đến hạn 0 | "Ôn thêm tự do" (`primary`, `all_inclusive`) |
+
+  Học thẻ mới khi hạn mức không đủ: mở hộp "Hạn mức không đủ cho cả bộ" (mục Hộp thoại). Hết hạn mức: hộp "Hết hạn mức".
+- Chủ đề đã nhớ hết hôm nay: nhãn "Hoàn thành hôm nay" và dòng "Đến hạn kế tiếp: <ngày>" (ngày lặp lại sớm nhất của các thẻ trong bộ, lấy từ lịch ôn hiện có). Ở góc dưới vẫn có liên kết tên chủ đề liền sau ("Học tập ›") để lật trang như mọi chủ đề, không dùng nó làm nội dung dòng này.
+- Góc phải-dưới có một góc giấy cuộn, bấm để lật tới (nút `aria-label` "Lật sang trang sau: <tên>"). Phím ← → lật trang khi không đang gõ.
+
+### Trang phải: các chế độ khác
+
+- **Mục lục** (nút "Mục lục" ở thanh dưới): danh sách chủ đề của cấp, 12 dòng một trang, mỗi dòng số trang, tên, dấu chấm tiến độ, tổng thẻ, huy hiệu số thẻ đến hạn (đỏ) hoặc "Xong" (xanh); phân trang Trang trước / Trang sau. Bấm dòng: về chủ đề đó.
+- **Xem cả thẻ**: nút "Trang chủ đề" quay lại, tên, bộ lọc kèm số (Tất cả, Đến hạn, Đã nhớ, Chưa học, Đã lưu), **ô tìm thẻ trong bộ** (chữ Nhật, cách đọc, nghĩa; không khớp: "Không có thẻ nào khớp “…”" + "Xem tất cả thẻ"), 7 thẻ một trang. Mỗi dòng: số thứ tự, chữ Nhật, cách đọc, nghĩa, trạng thái (**chữ + icon**: "Đến hạn" `event_repeat`, "Ôn 03/12" `check_circle`, "Chưa học" `radio_button_unchecked`), `IconButton` nghe, `IconButton` lưu và **nút mở rộng** (`aria-expanded`). Dòng mở rộng hiện **Từ loại, Cách kết hợp (ngữ pháp), Giải thích, Câu ví dụ + bản dịch**; trường nào trống thì bỏ cả dòng. Cùng lúc chỉ mở các dòng người dùng bấm, không tự mở. Lọc không ra: "Không có thẻ nào trong mục này" + "Xem tất cả thẻ".
+- **Tìm kiếm** (ô tìm ở tiêu đề): **chỉ tìm chủ đề**, khớp theo tên và theo mô tả (nếu có); placeholder "Tìm chủ đề theo tên hoặc mô tả"; kết quả hiện tên chủ đề, cấp, loại, số thẻ và đoạn mô tả; bấm để mở chủ đề. Không có: "Không tìm thấy chủ đề nào". **Tìm thẻ nằm ở "Xem cả thẻ" và tab Đã lưu**, không ở ô tìm này.
+- **Tab Đã lưu**: "Kho thẻ cá nhân đã lưu", "n thẻ"; hai nút "Luyện tập ngay (n thẻ)" (`primary`) và "Kiểm tra (n thẻ)" (`secondary`). **Bộ lọc**: `SegmentedControl` loại (Tất cả / Từ vựng / Ngữ pháp), `SegmentedControl` cấp (Tất cả / N5 / N4 / N3) và ô tìm theo chữ Nhật, cách đọc hoặc nghĩa; dòng "x trên n thẻ". **Mỗi dòng thẻ** có: chữ Nhật, cách đọc, nghĩa, huy hiệu cấp (viên nhỏ theo màu `--n5` / `--n4` / `--n3`, kèm chữ N5/N4/N3), nhãn loại, **trạng thái học bằng chữ + icon** ("Đến hạn" `event_repeat`, "Lặp lại (n ngày)" `check_circle`, "Mới" `fiber_new`), câu ví dụ một dòng nếu có, nghe, bỏ lưu. **Không hiện tên bộ** (dòng đã đủ thông tin, tên bộ làm dòng cao hơn). Bỏ lưu có Toast "Hoàn tác" 5 giây. Lọc không ra: "Không có thẻ nào khớp bộ lọc" + "Xoá bộ lọc". Trống: "Bạn chưa lưu thẻ nào" + cách lưu + nút "Xem bộ thẻ theo chủ đề". **Không có dải hay khối "thẻ đến hạn" riêng trong tab này** (nhãn trạng thái từng thẻ vẫn như mọi danh sách thẻ).
+- **Tab Lịch sử**: hai mục "Ôn tập / Kiểm tra" (`SegmentedControl`).
+  - **Bộ lọc nội dung cho cả hai mục**: Tất cả / Từ vựng / Ngữ pháp / Hỗn hợp (theo loại thẻ của phiên hoặc bài).
+  - **Bộ lọc thời gian 7 ngày / 30 ngày / Tất cả chỉ có ở mục Kiểm tra** (đúng như màn đang chạy). **Mục Ôn tập không có bộ lọc thời gian.**
+  - Bốn số tổng tính từ danh sách đang lọc (ôn: thẻ đã ôn, phiên hoàn thành x/y, nhớ tốt %, ngày có ôn; kiểm tra: số bài, điểm TB, đúng %, cao nhất).
+  - **Dòng phiên ôn**: tên, nguồn, trạng thái "Hoàn thành" / "Chưa hoàn thành", thời điểm, thời lượng, số thẻ, **thanh tỷ lệ ba đoạn Cần học lại / Tốt / Dễ kèm số** (chữ + số, không chỉ màu), dòng "Ôn thêm tự do, không tính lịch ôn" cho phiên ôn thêm, nút "Tiếp tục ôn" nếu dở, "Xem chi tiết".
+  - **Dòng bài kiểm tra**: điểm %, tên, **nguồn thẻ, số câu**, thời điểm, **thanh Đúng / Sai / Bỏ qua kèm số**, nút "Làm lại" (mở lại thiết lập đúng nguồn đó) và **"Xem chi tiết" cho mọi bài** (mở `Modal` chi tiết từng câu).
+  - Lọc không ra: "Không có phiên ôn nào khớp bộ lọc" / "Không có bài kiểm tra nào khớp bộ lọc" + "Xoá bộ lọc". Chưa có gì: "Chưa có lịch sử ôn tập" (cách có phiên đầu tiên) hoặc "Chưa có bài kiểm tra nào" + nút "Về sổ từ vựng". Tối đa 100 phiên gần nhất.
+
+### Cạnh sổ: tab và thanh dưới
+
+- **Tab cạnh sổ** (dọc, thò ra ngoài mép phải 58px): N5, N4, N3, Đã lưu (kèm số), Lịch sử; khi đang kiểm tra thêm tab đỏ "Kiểm tra", khi đang ôn thêm tab "Ôn thẻ". **Tab đang chọn phải nổi bật rõ**: tô đặc màu cấp (`--n5` / `--n4` / `--n3`; Đã lưu và Lịch sử `--sumi`; Kiểm tra `--shu`; Ôn thẻ `--ai`), chữ `--paper-50` 14px đậm, rộng hơn tab khác 16px và chấm tròn nhỏ đầu tab. Tab không chọn: nền `*-soft`, `opacity .82`, rê chuột thì rộng ra. Điện thoại: hàng chip cuộn ngang trên đầu trang, chip đang chọn tô đặc.
+- **Thanh dưới** (chỉ ở tab cấp): nút "Mục lục"; `SegmentedControl` Tất cả / Từ vựng / Ngữ pháp; **dãy chấm chọn trang**; "x / n"; gợi ý phím "← → lật trang".
+  - Dãy chấm: **mọi chấm cùng một hình tròn 12px, không kéo dài, không thanh trượt.** Trang đang mở có vòng viền đậm bao ngoài (double box-shadow `--paper-100` + `--sumi`). Màu theo trạng thái chủ đề: đỏ có thẻ đến hạn, xanh lá đã nhớ hết, viền xanh đang học, be chưa học. Mỗi chấm là `button` có `aria-label` ghi chữ ("Giới thiệu bản thân, 12 thẻ đến hạn"), rê chuột phóng to nhẹ.
+  - Cấp có nhiều hơn 24 chủ đề (N4 49, N3 51): hiện cửa sổ 24 chấm quanh trang đang mở, có "…" ở đầu/cuối khi còn trang bên ngoài; lật trang thì cửa sổ trượt theo.
+  - Điện thoại: chấm 9px, xuống dòng.
+
+### Ôn thẻ trong sổ (thay `FlashcardSessionView`)
+
+Tab "Ôn thẻ" mở. Trang trái đổi thành **tóm tắt phiên**, trang phải là **thẻ lật**. Logic phiên (`startSession`, `rateCard`, `getSessionSummary`, hàng đợi, tiếp tục phiên dở, thoát sớm) **giữ nguyên**.
+
+- **Trang trái:** nhãn cấp, loại, "n thẻ"; `復習` + tên kiểu phiên (Ôn thẻ đến hạn, Học thẻ mới, Ôn thêm tự do, Ôn nhanh thẻ khó…); tên bộ; khung "x / n thẻ đã học" + thanh + bảng đếm Cần học lại / Tốt / Dễ (chữ + icon `replay`, `thumb_up`, `bolt`) và "Cần chú ý n thẻ" nếu có; danh sách "Sắp tới" 4 thẻ kế (chỉ mặt trước); hai dòng quy tắc ngắn ("Cần học lại: thẻ quay lại cuối phiên, tối đa 2 lần." và "Lần thứ 3 thẻ vào danh sách Cần chú ý."). Ôn tự do chỉ có chữ giải thích không đổi lịch ôn.
+- **Trang phải:** dòng đầu là trạng thái thẻ (chữ + icon: Đến hạn / Đang học / Thẻ mới); nhãn "Lặp lại lần 1/2" nếu thẻ đang quay lại; **"n chờ ôn"** (icon `hourglass_top`) khi còn n thẻ Cần học lại đang xếp chờ ở cuối hàng đợi (nhãn dựng thành một chuỗi `n chờ ôn`, không nối số với chữ trong thẻ khác); **"Tiếp tục phiên dở"** khi phiên được mở lại từ Lịch sử; "Thẻ x / n" bên phải. Bảng đếm bên trái có thêm dòng "Thẻ chờ ôn lại" (`hourglass_top`).
+- **Thẻ lật:**
+  - Thẻ `--paper-50` bo 22px, lỗ đóng sổ ở góc trái trên; nhãn nhỏ "Mặt trước" / "Mặt sau" (12.5px, không IN HOA).
+  - Mặt trước: chỉ chữ Nhật (76px, co dần theo độ dài: 54, 38, 28), dòng gợi ý "Bấm vào thẻ hoặc phím Space để lật".
+  - Mặt sau từ vựng: cách đọc, chữ Nhật, nghĩa (22px 700, nhỏ hơn khi dài), từ loại (viên nhỏ), câu ví dụ có furigana (`ruby`) kèm bản dịch, giải thích tối đa 2 dòng. Thẻ chưa có nghĩa Việt thì hiện nghĩa Anh và dòng "Nghĩa tiếng Anh, chưa có bản tiếng Việt."
+  - Mặt sau ngữ pháp: mẫu câu, khung "Cách kết hợp", nghĩa, ví dụ + dịch, giải thích. Mọi trường có thể trống phải gọn.
+  - **Hiệu ứng lật kiểu Quizlet: quay quanh trục ngang (trục X)**, như lật tờ lịch lên. `perspective: 2000px` đặt **trên chính phần tử thẻ** (không đặt ở cha), `transform-style: preserve-3d`, mặt sau `rotateX(180deg)` + `backface-visibility: hidden`. Dùng `@keyframes` (không dùng `transition`): `kfA*` mặt trước → sau, `kfB*` sau → trước, 0.4s `cubic-bezier(.2,.8,.2,1)` (tốc độ như phòng ôn cũ; prototype còn để 0.55s), hai bản tên xen kẽ `f0`/`f1` để chạy lại mỗi lần bấm. Chỉ chạy khi người dùng lật; đổi sang thẻ khác thì không lật mà thẻ mới trượt vào nhẹ (`ksIn*`). `prefers-reduced-motion`: đổi mặt ngay.
+  - **Nghe mẫu, Nghe câu ví dụ và Lưu thẻ là các nút icon nhỏ** ở góc trên bên phải của thẻ (`IconButton` 34px, nằm ngoài `<button>` của thẻ để không lồng nút; `aria-label` "Nghe mẫu", "Nghe câu ví dụ" (icon `record_voice_over`, phím E), "Lưu thẻ" / "Bỏ lưu thẻ", `title` kèm phím A, E, B). **Nút "Nghe câu ví dụ" chỉ có ở mặt sau và chỉ khi thẻ có câu ví dụ**; mặt trước không có nút này. Đã lưu: icon tô đặc màu `--shu`. Ngữ pháp mặt trước: nút nghe mờ `aria-disabled`. **Không có nút Lật thẻ**; không có hàng nút chữ dưới thẻ.
+- **Ba mức đánh giá** dưới thẻ (Cần học lại / Tốt / Dễ, phím 1/2/3), mỗi nút có tên, dòng phụ số ngày thật ("Ôn lại sau 3 ngày", "Lặp lại lần 1/2", "Ghim vào Cần chú ý") và phím. **Khoá cho tới khi lật thẻ** (`aria-disabled`, dòng "Lật thẻ để xem nghĩa trước khi đánh giá."), **cả trên máy tính**. Quyết định giữ: **không có đồng hồ bấm giờ và không có nút Lật thẻ riêng**; lật bằng bấm thẻ hoặc Space. Ôn tự do: thay bằng "Thẻ trước" và "Thẻ tiếp theo" (thẻ cuối là "Hoàn thành"), phím ← →.
+- **Thanh dưới:** nút "Thoát phiên", dãy chấm thẻ trong phiên (cùng quy tắc chấm đồng nhất), "x / n", gợi ý phím (Space lật, 1 2 3 đánh giá, A nghe, E ví dụ, B lưu).
+- **Thoát giữa chừng**:
+  - Máy tính: sau khi đã đánh giá ít nhất một thẻ (hoặc ôn tự do đã chuyển thẻ) hỏi bằng `Modal` "Thoát phiên ôn tập?"; chuyển tab khi đang ôn cũng hỏi như vậy. Chưa đánh giá thẻ nào thì thoát luôn.
+  - **Điện thoại: luôn hỏi xác nhận**, kể cả khi chưa đánh giá thẻ nào (tránh chạm nhầm nút Thoát). Hộp có nút "Ở lại" và "Thoát phiên"; tiêu đề "Thoát khỏi phiên ôn?" và nội dung "Bạn chưa đánh giá thẻ nào nên chưa có gì để ghi lại…" khi chưa đánh giá thẻ nào; đã đánh giá thì "Thoát phiên ôn?" kèm "Thẻ bạn đã đánh giá được giữ lại. Phiên sẽ nằm trong Lịch sử để bạn tiếp tục sau."
+  - Phiên thật (không phải ôn tự do) đã có đánh giá: bấm "Thoát phiên" dẫn tới màn **Tạm dừng** (mục Màn kết thúc) chứ không bỏ phiên. Các thẻ đã đánh giá **được ghi nhận**, phiên vào Lịch sử là "Chưa hoàn thành" và tiếp tục được (hành vi `FlashcardSessionView` hiện tại, giữ nguyên).
+- **Thẻ vào Cần chú ý:** Toast ngắn, đóng được.
+- **Màn kết thúc** (trang trái: số thẻ + ba số đánh giá; trang phải: tiêu đề, tóm tắt, danh sách Cần chú ý nếu có với nút "Ôn nhanh n thẻ cần chú ý", nút "Về sổ từ vựng"): bốn biến thể.
+  - **Hoàn thành** ("Xong phiên ôn rồi"): thêm dòng **"Tổng số lượt đánh giá: n"** (gồm cả lượt Cần học lại lặp lại, nên có thể lớn hơn số thẻ); nút "Ôn tập tự do bộ này" và "Làm bài kiểm tra".
+  - **Tạm dừng** ("Phiên ôn đã tạm dừng"): ba số **"Thẻ đã ghi nhận" / "Thẻ chưa ôn"** (thêm "Thẻ chờ ôn lại" nếu có); nút chính **"Tiếp tục ôn tập phiên này"** và "Về sổ từ vựng". **Không có "Ôn tập tự do", "Ôn thêm" hay "Làm bài kiểm tra"** ở biến thể này. Bấm "Tiếp tục" bỏ bản ghi dở trong Lịch sử và quay lại đúng thẻ đang ôn.
+  - **Ôn tự do** ("Đã xem hết thẻ", ghi chú lịch ôn không đổi) và **Ôn nhanh thẻ khó**.
+- **Không có thẻ để học (bốn màn)**, hiển thị ở trang phải bằng khung `EmptyState`-kiểu (icon, tiêu đề, một dòng giải thích; nút vẽ riêng bên dưới vì `EmptyState` không nhận nút lồng):
+  1. **Hết hạn mức** (`hourglass_empty`): "Đã hết hạn mức thẻ mới hôm nay", ba ô "Hạn mức đã dùng" (x/y), "Thẻ chưa học", "Số dư Credit"; nút "Mở thêm +10 thẻ (5 Credit)" (`primary`), "Ôn thêm tự do" nếu bộ đã có thẻ học, "Quay lại".
+  2. **Chưa có thẻ đến hạn** (`event_available`): "Hiện chưa có thẻ nào đến hạn ôn tập", kèm dòng **"Đến hạn kế tiếp: <ngày>"** khi có; nút "Ôn thêm tự do", "Quay lại".
+  3. **Đã học hết bộ** (`task_alt`): "Bạn đã học hết toàn bộ thẻ trong bộ này"; "Ôn thêm tự do", "Quay lại".
+  4. **Phiên không có thẻ** (`inbox`): "Không có thẻ nào trong phiên học"; chỉ có "Quay lại" (`primary`).
+  Đang chuẩn bị phiên: khung chờ `jc-skel` ở trang phải.
+
+### Kiểm tra trong sổ (thay `FlashcardTestView`)
+
+Tab đỏ "Kiểm tra" mở khi bấm "Làm bài kiểm tra" (trang chủ đề) hoặc "Kiểm tra (n thẻ)" (tab Đã lưu). Phong cách bài thi giấy: trang trái là **đề** (tóm tắt), **phiếu trả lời 解答用紙** hoặc **bảng điểm**; trang phải là cấu hình, từng câu hỏi hoặc bài chấm bút đỏ. Ba bước ở thanh dưới: "Thiết lập — Làm bài — Kết quả". Việc sinh đề (đáp án nhiễu lấy từ thẻ khác), chấm, so khớp Kanji/kana, `submitAttempt` **giữ nguyên logic của `FlashcardTestView`**; chỉ đổi giao diện. Giải thích và câu ví dụ trong đề lấy từ chính dữ liệu thẻ, không sinh thêm.
+
+1. **Thiết lập** (trang trái tóm tắt "小テスト", "n câu từ m thẻ", đếm theo dạng câu): trang phải gồm
+   - Phạm vi thẻ (radio, kèm số): Tất cả, Đã học, Đến hạn hôm nay, Đã lưu. **Bốn phạm vi này có cả khi nguồn là bộ thẻ lẫn khi nguồn là Thẻ đã lưu** (với Đã lưu: tính trong số thẻ đã lưu). Phạm vi 0 thẻ: khoá + cảnh báo.
+   - Số câu: thanh kéo native `input[type=range]` + hàng nút nhanh 5 / 10 / 15 / 20 / Tất cả **cùng một hàng**. **Mặc định tối đa 20 câu** (nếu nguồn ít hơn 20 thẻ thì bằng số thẻ có).
+   - Chiều hỏi: ba chip Nhật → Việt (khuyên dùng), Việt → Nhật, Kết hợp.
+   - Dạng câu: 4 ô bật tắt gọn Đúng/Sai, Trắc nghiệm, Ghép thẻ, Tự gõ (mô tả ngắn trong tooltip); ít nhất một dạng, nếu không có thì cảnh báo.
+   - Hai `Switch` cạnh nhau: "Chấm ngay" (mặc định tắt), "Chế độ nghe" (mặc định tắt).
+   - **Đã bỏ tuỳ chọn Bấm giờ** (và không có đếm ngược/hết giờ tự nộp). Đồng hồ chỉ là bộ đếm lên để lưu thời lượng nếu API cần. Toàn bộ màn nằm gọn trong một trang không cuộn.
+   - Nút "Bắt đầu làm bài" (`primary`); sau đó trạng thái "Đang chuẩn bị đề" (khung chờ).
+2. **Làm bài:** trang trái là phiếu trả lời (mỗi câu một dòng: số, các bong bóng A B C D / Đúng Sai đã tô, dấu chấm; bấm để nhảy tới câu), đếm "Đã làm x/n", nút "Nộp bài", liên kết "Tuỳ chỉnh". Trang phải là **một câu một trang**; lật trang bằng nút góc, phím ← →, hoặc bấm phiếu. Có bốn dạng: Đúng/Sai, Trắc nghiệm (4 đáp án, phím 1–4), Ghép thẻ (chọn một mảnh từ ngân hàng 語群 dùng chung có nhãn ア イ ウ…, mảnh đã dùng bị gạch mờ, không kéo thả), Tự gõ (ô nhập, "Xác nhận", "Không nhớ"; bỏ qua dấu câu và hoa thường; chấp nhận Kanji hoặc kana). Chế độ nghe: thay chữ bằng "Nghe câu hỏi" + "Hiện gợi ý mặt chữ". **Chấm ngay**: ngay sau khi chọn đáp án hiện ○/✕ bút đỏ, "Chính xác"/"Chưa chính xác", đáp án đúng **và đoạn giải thích của thẻ** (nếu thẻ có; không có thì bỏ dòng); câu đã chấm thì khoá không đổi đáp án. Phím tắt: T/F, 1–4, **R nghe lại câu hỏi** (gợi ý phím ở thanh dưới ghi "← → đổi câu, 1–4 chọn, T / F đúng sai, R nghe lại"), ← →.
+3. **Nộp:** `Modal` "Nộp bài?" hoặc "Còn n câu chưa trả lời" (Làm tiếp / Vẫn nộp bài; câu trống tính là bỏ qua). "Tuỳ chỉnh" và thoát giữa chừng: `Modal` cảnh báo câu trả lời không được lưu.
+4. **Kết quả:** trang trái "70/100" (vòng điểm `ScoreRing`), nhận xét theo mức (100, từ 80, từ 50, dưới 50), thời gian, ba số Đúng / Sai / Bỏ qua, trạng thái lưu kết quả (đang lưu, đã lưu #mã + liên kết lịch sử, lưu lỗi + "Thử lại") và các nút: "Kiểm tra lại n câu chưa đúng", "Học lại bằng thẻ lật", "Lưu tất cả câu sai vào kho", "Làm đề mới", "Đổi cấu hình", "Lịch sử kiểm tra" (nút chính `primary`, còn lại `secondary` / liên kết). Trang phải: **bài chấm bút đỏ**, **mỗi trang 3 câu**, bộ lọc Tất cả / Sai / Bỏ qua / Đúng; mỗi câu ○ hoặc ✕, dạng câu, thẻ gốc, câu trả lời của bạn và đáp án, **câu ví dụ + bản dịch của thẻ (nếu có)**, nút nghe, nút lưu thẻ. "Học lại bằng thẻ lật" mở **phiên học cả bộ thẻ nguồn** (hoặc cả kho Đã lưu khi nguồn là Đã lưu), không chỉ các thẻ sai; "Kiểm tra lại n câu chưa đúng" mới là bài chỉ gồm câu sai. Trong prototype "Học lại bằng thẻ lật" mở phiên ôn thêm tự do để minh hoạ; ứng dụng giữ đường dẫn học hiện có.
+
+### Hộp thoại (`Modal`, `Toast`)
+
+| Hộp | Nội dung |
+|---|---|
+| Ôn thẻ đến hạn (từ dòng "Thẻ đến hạn") | "Bạn có n thẻ đến hạn. Chọn loại thẻ muốn ôn trong phiên này." Ba dòng chọn: **Hỗn hợp** (nhãn "Khuyên dùng"), **Chỉ từ vựng**, **Chỉ ngữ pháp**, mỗi dòng có mô tả một câu và số thẻ; dòng có 0 thẻ bị khoá (`aria-disabled`). Chọn là vào phiên ôn miễn phí. Nút "Đóng", phím Esc và bấm ra ngoài đều đóng. Điện thoại: cùng hộp, rộng hết bề ngang. |
+| Hết hạn mức | "Hạn mức hôm nay x/y", bộ còn n thẻ mới, số dư Credit; "Mở thêm +10 thẻ (5 Credit)", "Ôn thêm tự do" (nếu bộ đã có thẻ học), "Đóng". Thành công: "Đã mở thêm 10 thẻ mới. Đã trừ 5 Credit." Không đủ: "Không đủ Credit. Cần 5 Credit, bạn đang có n." |
+| Không đủ cho cả bộ | Ba số: học lượt này, tổng thẻ mới, còn lại sau; "Tiếp tục học n thẻ", "Mở thêm +10 thẻ", "Huỷ" |
+| Chi tiết phiên ôn | Tóm tắt, mỗi thẻ một dòng (chữ, nghĩa, số lượt học lại, khoảng cách ôn "trước → sau", đánh giá cuối); phiên dở có "Tiếp tục ôn"; Esc đóng |
+| Chi tiết bài kiểm tra | Điểm, mỗi câu: chữ, nghĩa, dạng, đúng/sai/bỏ qua, bạn trả lời, đáp án; "Làm lại bài" |
+| Thoát phiên / thoát kiểm tra / nộp bài | Như các mục trên (điện thoại luôn hỏi khi thoát phiên ôn) |
+
+Toast (`Toast` của design system, tự tắt 3.2 giây, 5 giây nếu có "Hoàn tác"): đã lưu / bỏ lưu thẻ (có Hoàn tác), thẻ vào Cần chú ý, kết quả mua thẻ.
+
+### Trạng thái cần có
+
+Đang tải (cả cuốn sổ: khung chờ `jc-skel` ở hai trang), lỗi tải ("Chưa mở được sổ từ vựng" + "Thử lại"), chưa có bộ thẻ nào (có "Học thử bộ mẫu": **giữ hai bộ mẫu đang có trong ứng dụng**, đừng bỏ cùng dữ liệu mẫu của prototype), cấp không có bộ thuộc loại đã lọc ("Cấp N3 chưa có bộ ngữ pháp" + "Xem tất cả loại"), không tìm thấy chủ đề, chưa học thẻ nào (dòng Thẻ đến hạn mời chọn bộ), đã ôn xong hôm nay, lọc Đã lưu / Xem cả thẻ / Lịch sử không ra, chưa lưu thẻ nào, chưa có lịch sử ôn tập, chưa có bài kiểm tra, bốn màn không có thẻ để học, phiên tạm dừng, mua thẻ (đang xử lý / thành công / không đủ Credit), chủ đề đã nhớ hết, thẻ thiếu cách đọc / ví dụ / giải thích, thẻ nội dung rất dài. Sáng và tối.
+
+### Điện thoại (≤760px)
+
+- Một trang: trang trái chỉ còn dòng "Thẻ đến hạn" và khung "Thẻ mới hôm nay" (mục Trang trái); tab cạnh sổ thành hàng chip cuộn ngang; thanh dưới dưới trang gồm Mục lục, lọc loại, dãy chấm 9px.
+- Chủ đề: các nút xếp cột, nút chính rộng hết bề ngang, "Xem cả thẻ" và "Làm bài kiểm tra" chia đôi.
+- Ôn thẻ: tóm tắt phiên thu thành một khối gọn trên thẻ, ba nút đánh giá xếp cột; **thoát luôn hỏi xác nhận**; hộp chọn chế độ ôn đến hạn và màn tạm dừng cũng có bản điện thoại.
+- Kiểm tra: ba bước xếp dọc, có nút "Câu tiếp theo"; kết quả cuộn trong trang.
+- Không dùng phím tắt, không hiện gợi ý phím.
+
+### Dữ liệu cần báo (không sửa trong bước này)
+
+- Thẻ N4 và N3 trong dữ liệu seed **chưa có nghĩa tiếng Việt** (chỉ nghĩa Anh) nên giao diện hiện nghĩa Anh kèm dòng ghi chú. Một số thẻ N5 cũng thiếu. Báo để bổ sung dữ liệu, không giả nghĩa.
+- Chủ đề N4, N3 và bộ ngữ pháp **chưa có mô tả**. Giao diện bỏ dòng mô tả khi thiếu.
+- "Việc hôm nay" tự dựng từ `getSets`, `getDailyQuota` và lịch sử kiểm tra phía client; không cần API mới. Nếu `getDailyQuota` chưa có tổng thẻ đến hạn tách từ vựng / ngữ pháp thì cộng từ `getSets`.
+- Trang chủ đề cần 5 thẻ đầu của bộ: gọi `getSetDetail` khi lật tới chủ đề (có khung chờ, lưu tạm, nạp trước trang kế và trang trước). Danh sách 124 bộ lấy một lần bằng `getSets`.
+- **Bộ lọc thời gian 7 / 30 ngày / Tất cả của lịch sử kiểm tra vẫn có** và dùng như màn đang chạy; lịch sử ôn tập không có bộ lọc thời gian. Bộ lọc nội dung (Tất cả / Từ vựng / Ngữ pháp / Hỗn hợp) lọc phía client trên danh sách đã tải; nếu `getHistory` chưa trả loại thẻ thì suy ra từ nguồn phiên.
+- Prototype có thêm hai bài kiểm tra cũ (12 và 35 ngày trước) để thấy bộ lọc thời gian; đó là dữ liệu mẫu, không phải dữ liệu thật.
+- Phiên tạm dừng: dùng cơ chế phiên dở sẵn có (ghi nhận các thẻ đã đánh giá, `Tiếp tục ôn` từ Lịch sử); không thêm trường mới.
+- "Đến hạn kế tiếp: <ngày>" lấy từ lịch ôn của các thẻ trong bộ (`getSetDetail`); nếu thiếu thì bỏ dòng này.
+- Công cụ lập trình viên `simulateDays`, `resetProgress` **không** đưa lên giao diện học viên.
+
+### Component (`jcap-web/src/components/flashcards/`)
+
+`FlashcardBook` (khung sổ + giãn chiều cao), `BookEdgeTabs`, `BookPager` (Mục lục, lọc loại, `PageDots`, gợi ý phím), `TodayPage` (`TodoList`, `QuotaCard`, `DueStrip`, `DueModeModal`), `TopicPage`, `TopicToc`, `TopicCards` (`CardRow` mở rộng được, ô tìm thẻ), `BookSearchResults`, `SavedTab` (`SavedFilters`, `SavedRow`), `HistoryTab` (hai mục, `HistoryFilters`, `SessionRow`, `TestRow`) với `SessionDetailModal` và `TestDetailModal`, `QuotaModal`, `StudyLeft` + `StudyCard` (`CardFlip`, `CardIconActions`) + `RatingButtons` + `StudyEnd` (bốn biến thể) + `StudyEmpty` (bốn màn), `TestLeft` (`TestSetup`, `AnswerSheet`, `TestSummary`) + `TestQuestion` (bốn dạng) + `TestResult` (`RedPenItem`) + `SubmitModal`. Hook: `useFlashcardBook` (tab, cấp, trang, URL), `useFlashcardSession`, `useFlashcardTest`. Dùng `Button`, `IconButton`, `JlptBadge`, `SegmentedControl`, `Switch`, `ScoreRing`, `EmptyState`, `Modal`, `Alert`, `Toast`, khung chờ `jc-skel`.
+
+**Không làm:**
+- Thêm API, trường dữ liệu, hoặc đổi quy tắc lặp lại, hạn mức, cách chấm.
+- Kéo thả khi ghép thẻ; hẹn giờ làm bài; nút Lật thẻ riêng; hoàn tác lượt đánh giá; tạo bộ thẻ riêng; tìm thẻ ở ô tìm trên tiêu đề (chỉ tìm chủ đề).
+- Dùng nút chỉ có icon cho "Xem cả thẻ" và "Làm bài kiểm tra" (phải là nút chữ).
+
+## 9m. Trang chi tiết một buổi Hội thoại AI (`/roleplay/results/:id`), vòng 4 hướng B (bản dùng)
+
+Theo `design-handoff/BRIEF-ket-qua-v2.md` phần B (mục B.3 "Đã chốt" là luật, không đổi). Prototype: `prototype/KetQuaChiTiet.dc.html` (props `variant` = `cao` | `fail` | `keyboard` | `map` | `admin`, `theme`, `mode` = `page` | `flow`, `step` 1–4, `open` = `all` để mở hết tầng 3, `omikuji` để ép trạng thái quẻ, `from` = `list` | `map` | `admin`, `just`, `onBack`). Bản tương tác toàn màn hình (vừa xong buổi → luồng từng bước → trang đầy đủ → danh sách → mở buổi khác): `prototype/KetQuaApp.dc.html`. Canvas **UI_results**, các hàng "Hướng B". Thiết kế hướng A trước đó **không làm theo nữa**; `prototype/KetQuaOmikuji.dc.html` là bản cũ, bỏ qua.
+
+**Theme:** `data-theme="hoc-tap"` (tối: `hoc-tap-dem`), màu lấy từ `tokens/ket-qua-theme.css` với `class="kq-theme"` ở gốc trang, như 9f. Không banner tối, gradient trang trí, màu Tailwind rời, nhãn IN HOA, ký tự ▲▼✓⚠ trong nút. Bo góc hai cỡ: `--radius-xl` cho tờ lớn, `--radius-lg` cho khối con. Trang không có thanh bên ứng dụng.
+
+**Ý chính:** đọc theo ba tầng. Màn đầu trả lời trong vài giây: đạt chưa, vì sao, làm gì tiếp. Chỗ sai và cách sửa gom về một nơi. Phần tra cứu đóng sẵn. Điểm tổng chỉ xuất hiện ở khối kết quả (và nhắc lại nhỏ ở cột bên). Hai cách xem cùng một nội dung:
+- **Luồng từng bước** (`mode=flow`): mặc định khi vào từ cuối buổi (`justCompleted`). 4 bước: Kết quả → Điều nên sửa → Phần thưởng → Bước tiếp theo.
+- **Trang đầy đủ** (`mode=page`): mặc định khi mở từ lịch sử, bản đồ hoặc admin.
+- Chuyển qua lại: trong luồng có nút "Xem toàn bộ kết quả"; trên trang có nút "Xem gọn từng bước" (trong nhóm nút thanh trên). Bước 4 bấm "Xem toàn bộ kết quả" cũng sang trang đầy đủ.
+
+### Thanh trên
+- Trái: `Button` ghost `arrow_back`, nhãn theo nơi đến: "Quay lại lịch sử" / "Quay lại Bản đồ Khám phá" (có `returnUrl` bản đồ) / "Quay lại Quản lý kịch bản" (admin, đây là khác biệt duy nhất của góc nhìn admin).
+- Phải: **một nhóm nút** bo tròn (nền `--paper-50`, viền `--line`, đệm 4px), các nút ghost sm cùng kiểu, ngăn nhóm bằng vạch mảnh: ["Xem gọn từng bước" `view_carousel`, chỉ ở trang đầy đủ] | ["Sao chép tóm tắt" `content_copy`, "In hoặc lưu PDF" `print`] | ["Năng lực cá nhân" `query_stats` → `/profile/competency`]. Bấm "Sao chép tóm tắt" thì nút đổi thành `check` "Đã sao chép" trong 2 giây (không dùng Toast). Điện thoại: chỉ icon (`IconButton` sm 36px, có `label`).
+- Không hiện logo và "Kết quả #id · Giờ Việt Nam" trên thanh; mã buổi và múi giờ nằm trong khối kết quả.
+
+### Trang đầy đủ: bố cục
+- Máy tính ≥ 1100px: cột chính co giãn + **cột bên dính** 280px (`position: sticky; top: 20px`): điểm Lora 40px + "{kanjiRank} {tên hạng}" + `Badge` Đạt/Chưa đạt; mục lục (`<a href="#...">`, cuộn mượt): "Kết quả", "{tiêu đề tầng 2}" + số mục, "Bước tiếp theo", "Chi tiết buổi luyện", "Phần thưởng" + "Chưa rút/Đã nhận"; hai nút chính giãn hết cột.
+- < 1100px: ẩn cột bên; **thanh nút dính đáy** (nền `--paper-50`, kẻ trên, `--shadow-md`) gồm nút chính giãn và `IconButton` secondary cho nút phụ.
+- Các tầng cách nhau 28px. Mỗi tầng có tiêu đề h2 22px, **không có câu phụ dưới tiêu đề**.
+
+### Tầng 1: khối kết quả (`#kb-res`)
+Tờ `--paper-50`, đệm 28/32px, lưới trái (nội dung) / phải 248px (vòng điểm).
+- **Chúc mừng** (chỉ khi `justCompleted` và đạt và (kỷ lục hoặc ≥ 80)): dải `--sora` / `--on-sora` ở mép trên, `celebration` + "Kỷ lục cá nhân mới!" + "Cao hơn lần trước n điểm." (hoặc "Hoàn thành xuất sắc!"); triện đóng xuống một lần, 14 chấm màu token bung quanh vòng điểm (~1,2s).
+- Chip: `JlptBadge`, `Badge` "Đạt" (success `check_circle`) / "Chưa đạt" (warning `flag`), `Badge` ai `bolt` cho `competencyBadges`. Tên tình huống h1 28/38px.
+- **Dòng kết luận** (16px đậm, icon cùng màu): đạt "Đạt · hoàn thành 3/3 nhiệm vụ" (`--success`); chưa đạt theo luật B.1 "Chưa đạt: còn n nhiệm vụ chưa xong[ và điểm dưới 60]" hoặc "Chưa đạt: điểm x/100, cần từ 60" (`--warning`). Nhiệm vụ còn thiếu liệt kê ngay dưới: "Chưa xong: **{tên nhiệm vụ}**" trên nền `--warning-soft`.
+- Một câu nhận xét (câu tóm tắt của `generalFeedbackText`, 16/26px).
+- Dòng thông tin: nhãn tròn so với lần trước ("+14 so với lần trước, kỷ lục mới" `--score-good-soft`; "Bằng lần trước"; "−9 so với lần trước" `--score-mid-soft`; "Lần đầu luyện tình huống này" `--ai-soft`), "Lần #n", "Hoàn thành lúc {dd/MM/yyyy, HH:mm} (giờ Việt Nam)", "Mã buổi #{id}".
+- Bản đồ Khám phá (khi có `awardedEkiStampName`): một dòng nền `--nami-soft`: `train` + "Bạn nhận được con dấu ga **{tên}** trên Bản đồ Khám phá" + ghost sm "Mở Bản đồ".
+- Phải: `ScoreRing` 136px, triện chồng góc trên phải (theo `hankoStampType`: Master khung đôi "大変 よくできました", Pass "合格", Improve ô nét đứt "精進"), dưới là "{kanjiRank} {tên hạng}" (chữ Hán Noto Serif JP `--ai`). Điện thoại: vòng điểm, triện (đứng cạnh, không chồng) và hạng nằm một hàng.
+- Nút (chỉ ở trang đầy đủ): đạt → primary "Thử thách phản xạ 10s" (`timer`) + secondary "Luyện lại kịch bản này" (`replay`); chưa đạt → primary "Luyện lại kịch bản này" + secondary "Ôn n thẻ trước" (`style`, cuộn tới khối "Từ và mẫu câu nên ôn") + ghost "Xem Năng lực cá nhân".
+
+### Tầng 2: điều nên sửa (`#kb-fix`)
+- Tiêu đề theo số mục: "Ba/Hai điều nên sửa"; đạt mà chỉ có 1 mục: "Một điều có thể hay hơn"; không có: `EmptyState` "Không phát hiện lỗi cần sửa" (không có lời thoại: "Buổi này không có lời thoại để xem lại").
+- Tối đa 3 thẻ, lấy từ các lượt cần lưu ý, xếp lượt "Cần sửa" trước "Cần chú ý" (API chưa cho biết mức ảnh hưởng tới điểm). Mỗi thẻ (`--paper-50`, `--radius-xl`, đệm 22/24px):
+  - Số thứ tự tròn `--ai` 32px + tiêu đề = tên khía cạnh lỗi đầu tiên trong `linguisticFeedback` (vd "Sai dạng của tính từ い"); dòng dưới "Lượt n" + nhãn mức chữ trên nền mềm, **không icon** ("Cần sửa" `--score-low`, "Cần chú ý" `--score-mid`) + "72đ · Cấp 2" khi có dùng gợi ý.
+  - "Nhân vật hỏi: {câu Nhật} ({nghĩa})".
+  - Hai ô cạnh nhau: "Bạn đã nói" (nền `--paper-100`, `JpText` có furigana) và "Nên nói" (nền `--success-soft`, `JpText` + nghĩa). Điện thoại xếp dọc.
+  - Dòng lý do: icon `lightbulb` `--ai` + tóm tắt đánh giá của lượt.
+  - Hàng thao tác thẳng mép trái với dòng lý do: `IconButton` ghost sm `volume_up` "Nghe câu mẫu", `IconButton` ghost sm `content_copy` "Chép câu", ghost sm "Xem đánh giá đầy đủ"/"Thu gọn" (`expand_more` xoay 180°). Phần mở: `FeedbackItem` từng khía cạnh, "Mẹo văn hoá" khi có, dòng số liệu "Nói qua micro · Độ rõ 82% · Phản xạ 3,4 giây · Nhịp vừa phải" (gõ phím: "Nhập bàn phím · Không có số liệu giọng nói"), hai `AudioPlayer` bar "Bản thu của bạn" / "Mẫu bản xứ Tokyo" (ẩn khi gõ phím).
+- Còn lượt cần lưu ý ngoài 3 thẻ: "Còn n lượt cần lưu ý khác." + ghost sm "Xem trong toàn bộ hội thoại" (mở mục Toàn bộ hội thoại ở tầng 3 với lọc "Cần lưu ý" và cuộn tới).
+- **"Từ và mẫu câu nên ôn n"** (tờ riêng): bên phải secondary sm "Lưu tất cả (n)" (`bookmark_add`, xong đổi "Đã lưu tất cả") và ghost "Kho thẻ"; một câu hướng dẫn; các từ là nút chip 44px (`aria-pressed`): chữ Nhật + nghĩa nhỏ, icon `bookmark_add` → `check_circle` khi đã lưu (nền `--success-soft`). Lưu xong `Toast` "Đã lưu thẻ vào Flashcard" (code thật giữ nút "Xem trực tiếp trong Flashcard"). Dữ liệu `weakVocabularies` + `weakGrammars`.
+
+### Bước tiếp theo (`#kb-next`)
+- Một thẻ gợi ý chính (nền `--ai-soft`): ô chữ Hán 56px, `Badge` nhãn ("Củng cố · N4", "Đề xuất · N4"…) + `JlptBadge`, tên tình huống 19px, mô tả + "Trọng tâm: **…**", primary "Vào kịch bản này"; đạt thì thêm secondary "Thử thách phản xạ 10s". Thẻ chính là tình huống được đánh dấu hàng đầu trong ba tình huống thích ứng (giữ cách tính ở client).
+- Ghost sm "Xem thêm n lựa chọn khác" mở danh sách: các bài Shadowing gợi ý ("Shadowing · N5 · 6 câu · tương thích 90%", lý do, "Luyện Shadowing ngay"), hai tình huống còn lại ("Củng cố · N5 · phù hợp 88%", "Vào kịch bản này"), kho học liệu chủ đề ("Mở kho học liệu" → `/learning/topics?topic=…`).
+
+### Tầng 3: chi tiết buổi luyện (`#kb-more`), đóng sẵn
+Ba mục mở/thu, mỗi mục là một nút cả hàng (`aria-expanded`) có dòng tóm tắt khi đóng:
+1. **"Điểm của bạn đến từ đâu"**: khi đóng hiện 4 số "Nhiệm vụ 67 · Ngôn ngữ 52 · Trôi chảy 44 · Tự chủ 46" (gõ phím: "Trôi chảy Không tính"). Mở ra: câu luật ("Bốn phần cộng lại…" / bản gõ phím), 4 ô điểm có trọng số (40/30/20/10; gõ phím 50/37,5/không tính/12,5), nhãn mức chữ không icon, `ProgressBar`; danh sách nhiệm vụ; bảng "Cách tính điểm tổng" từ `scoreBreakdown.adjustments` (dòng cuối "Điểm tổng" = `overallScore`; không có adjustments thì ẩn bảng).
+2. **"Nhận xét chi tiết"**: khi đóng "2 điểm làm tốt, 3 điểm cần cải thiện, 5 điểm nhấn theo lượt". Mở ra: đoạn nhận xét, "Điểm làm tốt" / "Cần cải thiện", "Độ trôi chảy và phát âm" (ẩn khi gõ phím), "Điểm nhấn theo lượt", ghi chú "Nhận xét chỉ hỗ trợ việc học, không thay cho kết quả thi JLPT."
+3. **"Toàn bộ hội thoại"**: khi đóng "6 lượt · 4 lượt cần lưu ý". Mở ra: `SegmentedControl` sm Tất cả / Đạt chuẩn / Cần lưu ý (có số đếm), "Mở tất cả đánh giá" / "Thu gọn tất cả", từng lượt (dòng "Nhân vật hỏi", thẻ "Lượt n · Bạn nói" với nhãn mức chữ, `JpText`, công cụ Nghe (khi nói) · Dịch · Furi/Ẩn Furi · Chép · Xem đánh giá, phần đánh giá như mục 9m cũ).
+
+### Phần thưởng của buổi này (`#kb-rew`)
+- **Thẻ "Tiến độ kịch bản"** (cả bề ngang): bên trái "Lần #n" (Lora) + `Badge` "Kỷ lục mới", câu tóm tắt `attemptComparison`, bảng nhỏ "Phản xạ trung bình 2,1 giây (lần trước 3,0 giây)", "Nhịp nói Vừa phải (lần trước: Chậm)" (ẩn khi gõ phím). **Bên phải, trong cùng thẻ: hộp quẻ Omikuji** (điện thoại: xuống dưới, ngăn bằng vạch mảnh).
+- **Thẻ "Quan hệ với nhân vật"** (cả bề ngang, dưới): ô chữ Hán nhân vật, `aiPersona`, `Badge` info `handshake` `npcRelationshipTitle`, `ProgressBar` "Mức thân thiết" `npcAffinityScore`/100, "Mỗi buổi đạt với nhân vật này tăng thêm 10 điểm thân thiết."
+
+**Hộp quẻ Omikuji** (không có khung, không chữ khi chưa rút):
+- Hình: hộp gỗ lục giác vẽ SVG. Gỗ dùng token Credit: thân `--credit-coin`, mặt bên phủ `--credit` (đục 26–42%), ánh sáng giữa mặt trước bằng gradient `--credit`/`--credit-soft`, vân gỗ nét `--credit` mảnh, nắp gradient `--credit-soft` → `--credit-coin`, đế `--credit`. Son `--shu` chỉ ở dây buộc cổ hộp, con dấu tròn trên nhãn và đầu que. Nhãn giấy `--paper-50`, chữ おみくじ Noto Serif JP `--sumi`. SVG đặt `data-theme="hoc-tap"` để giữ chất gỗ cả ở chế độ tối. Que quẻ `--credit-soft`, đầu `--shu`; que được cắt bằng `clipPath` (vùng trên miệng lỗ + lòng lỗ) nên luôn trông như trồi ra từ trong hộp.
+- **Kích thước cố định** để thẻ không phình: vùng hộp 280×196px + một dòng chữ cao 36px. Lá quẻ đặt tuyệt đối trong vùng này.
+- Trạng thái (dữ liệu `omikujiRank`, `omikujiRewardCredits`, `omikujiClaimedAt`, `omikujiClaimAction`):
+  1. **Chưa rút:** hộp đứng giữa vùng; cứ 2,6s lắc một nhịp (−10° → 9° → −7° → 5° → −2,5° → 1°, hơi nảy lên), đầu que ló lên khỏi lỗ theo nhịp, một vòng tròn `--credit-coin` lan ra. Rê chuột / focus: ngừng lắc, nhấc lên 4px. Không hiện chữ; nút có `aria-label` "Lắc hộp để rút quẻ Omikuji, thưởng 3 đến 15 Credit".
+  2. **Đang xóc** (~1,4s): hộp lắc liên tục nhịp 0,7s, que lọc xọc trong lỗ. `aria-live` "Đang xóc quẻ".
+  3. **Ra quẻ:** hộp trượt sang trái (0,55s) nhường chỗ; que trượt hẳn ra khỏi lỗ (0,6s, hơi bật); 0,45s sau lá quẻ (92px, giấy `--paper-50`, viền son mảnh bên trong, "御神籤", chữ quẻ lớn viết dọc `--shu`, tên Việt) bay ra từ hộp, nảy nhẹ rồi đứng nghiêng 4°, kèm 10 chấm `--shu`/`--credit-coin` bung ra. Dòng chữ: "Quẻ Đại cát".
+  4. **Tự nhận Credit:** khoảng 0,9s sau khi ra quẻ gọi `POST /api/roleplay/results/{id}/omikuji` với `saved` (không còn nút chọn "Giữ quẻ / Buộc quẻ"). `aria-live` "Đang cộng Credit". Xong: `Toast` "Đã cộng {omikujiRewardCredits} Credit vào số dư".
+  5. **Đã nhận** (mở lại sau): hộp bên trái, que nhô, lá quẻ bên phải, dòng "Quẻ {tên}". Buổi cũ đã "buộc ở chùa" (`tied`) có dải dây vắt ngang lá quẻ.
+  6. **Lỗi:** dòng chữ đổi thành "Chưa cộng được Credit." (`--danger`) + ghost sm "Thử lại", cùng chiều cao dòng.
+- Số Credit do server trả (大吉 15, 中吉 10, 小吉 5, 吉 5, 末吉 3, 凶 3); giao diện không tự tính. `prefers-reduced-motion`: không lắc, không bay, lá quẻ hiện ngay.
+
+### Cuối trang
+Hàng ghost: "Kho Flashcards", "Thư viện kịch bản", "Quay lại Bản đồ" (khi có), "Xem toàn bộ lịch sử". Điện thoại chia hai cột.
+
+### Luồng từng bước (`mode=flow`)
+- Cột 720px giữa màn. Đầu: "Bước n/4" + ghost sm "Xem toàn bộ kết quả"; thanh tiến độ 4 đoạn 4px (`--ai` cho bước đã qua); tiêu đề bước (22px): "Kết quả của bạn", "{tiêu đề tầng 2}", "Phần thưởng của buổi này", "Bước tiếp theo".
+- Nội dung từng bước dùng lại đúng các khối ở trên (bước 1 là khối kết quả không có hàng nút; bước 2 tầng 2; bước 3 phần thưởng; bước 4 bước tiếp theo).
+- Thanh dưới dính đáy: trái `IconButton` secondary 40px `arrow_back` "Quay lại bước trước" (ẩn ở bước 1); phải dòng chữ nhạt "Tiếp theo: {tên bước sau}" + primary "Tiếp" (`arrow_forward`, **rộng theo chữ trên máy tính**); bước 4: "Bạn đã xem hết 4 bước" + "Xem toàn bộ kết quả". Điện thoại: dòng chữ lên trên, "Tiếp" giãn phần còn lại cạnh nút lùi, hai nút thẳng tâm.
+
+### Chuyển động (bắt buộc, không đổi nội dung đột ngột)
+- **Đổi bước:** nội dung cũ trượt ra và mờ (0,17s, hướng theo chiều đi), rồi nội dung mới trượt vào (0,34s, `cubic-bezier(.2,.8,.2,1)`): tới thì vào từ phải, lùi thì vào từ trái. Đầu bước và thanh dưới đứng yên, chỉ tiêu đề bước hiện dần. Trong lúc chuyển, bấm thêm bị bỏ qua. Trang cuộn mượt lên đầu.
+- **Đổi giữa luồng và trang đầy đủ:** nội dung cũ mờ đi (0,17s), các khối mới nổi lên từ dưới 16px, lệch nhau 50ms.
+- **Mở/thu mọi phần** (đánh giá đầy đủ, Dịch, lựa chọn khác, ba mục tầng 3, câu giải thích chỉ số ở 9f): chiều cao chạy mượt bằng lưới `grid-template-rows: 0fr ↔ 1fr` (mở 0,34s, thu 0,28s), nội dung hiện dần sau 60ms, khi đóng `visibility: hidden` để không đọc được bằng trình đọc màn hình; mũi tên xoay 180°.
+- **Đổi bộ lọc lượt thoại:** các lượt hiện dần lệch 30ms. **Chip lưu thẻ:** đổi màu mượt 0,2s.
+- **Danh sách ↔ chi tiết:** trang cũ trượt ra (0,18s), trang mới trượt vào (0,36s); vào chi tiết từ phải, về danh sách từ trái.
+- Tất cả tắt khi `prefers-reduced-motion`. (Prototype dùng mẹo đổi tên keyframe vì giới hạn công cụ; code thật dùng CSS transition/animation bình thường hoặc thư viện chuyển động sẵn có của dự án.)
+
+### Trạng thái
+- **Đang tải:** giữ thanh trên; `Skeleton` đúng hình khối kết quả (ô tròn chỗ vòng điểm), tầng 2 (hai thẻ) và dòng "Đang tải chi tiết kết quả hội thoại…".
+- **Lỗi:** `Alert` danger "Không thể mở kết quả" + lý do, secondary nút quay lại (cùng nhãn theo nơi đến) và primary "Thử lại".
+- **Không có lời thoại:** khối kết quả và tầng 3 "Điểm" vẫn hiện; tầng 2 là `EmptyState` "Buổi này không có lời thoại để xem lại"; ẩn khối từ cần ôn và mục Toàn bộ hội thoại.
+- (Ba trạng thái này chưa có bảng hướng B trên canvas; dùng mô tả này.)
+
+**Không đổi:** API, `RoleplayResultDetail`, công thức điểm, cách chọn ba tình huống thích ứng ở client, luật đạt/chưa, luật nhận quẻ (chỉ bỏ bước chọn cách nhận).
+
+**Cần kiểm tra khi làm:** nhận xét, điểm nhấn, lời khuyên quẻ, `coachingAlerts`, "% phù hợp", "% tương thích", tên tình huống và bài Shadowing trong prototype là dữ liệu mẫu; thiếu trường nào thì ẩn dòng đó, không bịa. Bỏ lựa chọn "Buộc quẻ ở chùa" là quyết định thiết kế, cần báo nhóm backend (API vẫn nhận `tied`, giao diện luôn gửi `saved`).
+
 ## 10. Thứ tự làm và cách nghiệm thu
 
 | Bước | Nội dung | Xong khi |
@@ -930,12 +1226,14 @@ Bấm dòng, bấm ghim hoặc nút "Học tiếp" thì ngăn chuyển sang tầ
 | 9 | Sổ con dấu (9c) | Tab vùng, lật trang, Mục lục tìm/lọc, Tổng quan, đúng dữ liệu thật, không lộ tên mốc chưa đóng |
 | 10 | Landing page (9d) | Khách vào `/` thấy landing, đã đăng nhập vào bản đồ; giá đọc từ dữ liệu thật; ổn ở 390px |
 | 11 | Đăng nhập / Đăng ký (9e) | Đủ 4 màn, giữ logic auth cũ, ô mật khẩu hiện/ẩn, ổn ở 390px |
-| 12 | Trang Kết quả (9f) | Hai tab, lọc JLPT, xem lại một buổi, đủ trạng thái tải/lỗi/rỗng |
+| 12 | Trang Kết quả (9f, hướng B) | Khối Hồ sơ một tờ với ba chỉ số cùng thang /100, kỹ năng thấp nhất được làm nổi, hàng gợi ý "Nên luyện tiếp" là nút chính duy nhất; danh sách nhóm Hôm nay/Hôm qua/Tuần này/Trước đó, không ô chữ Hán đầu dòng, tab gạch chân Tất cả/Đạt/Chưa đạt, tìm và lọc cấp ở server, "Xem thêm n buổi cũ hơn"; tab Shadowing cùng kiểu, mở xem lại từng câu có chuyển động; thang hạng mới, "· Chưa đạt" và triện nét đứt theo `passStatus`; đủ trạng thái tải/lỗi/mới/lọc không ra; ổn ở sáng, tối, 1440 và 390 |
 | 13 | Shadowing tại mốc (9g) | Khung chat mở cạnh ngăn thông tin, bản đồ trượt; 5 tab ghi chú bên trái; đủ trạng thái khung thu âm; tổng kết đúng số liệu backend; ổn ở 1280 và 390px |
 | 14 | Diễn đàn (9h) | Đã trao đổi với AkaiZed; lọc kênh, tìm, sắp xếp, thích, mở bài, bình luận và trả lời, đăng bài kèm tệp, xoá (cả tác giả), ghim (admin); đủ trạng thái tải/lỗi/rỗng/tìm không ra/gửi lỗi; không còn emoji, màu cứng, dữ liệu mẫu trong trình duyệt; ổn ở sáng, tối và 390px |
 | 15 | Hỗ trợ & Góp ý (9i) | Đã trao đổi với AkaiZed; học viên gửi phiếu kèm tệp, trao đổi, gửi góp ý; admin tìm, tự đánh dấu đã xem, trả lời, đóng và mở lại; không lộ danh tính ở màn admin; tin mới không làm mất chữ đang gõ; đủ trạng thái tải/lỗi/rỗng/lọc không ra/gửi lỗi/tệp lỗi; không còn emoji, màu cứng, `alert()`; ổn ở sáng, tối và 390px |
 | 16 | Thư viện Shadowing (9j) | Ba cột: mục / bài / kịch bản xem trước; dải Đang học dở; chọn vai trong cột xem trước, đổi vai khi đang dở có cảnh báo; nút chính đúng 4 trạng thái và đúng tham số `role`, `resume`, `restart`; kịch bản tải từ `getDetail`, nghe được giọng mẫu, bật tắt furigana và nghĩa; tìm thu thành icon; ổn ở sáng, tối và 390px |
 | 17 | Bản đồ tỉnh + ngăn 2 tầng (9k) | Ghim là ô số 5 trạng thái, thẻ tên chỉ hiện ở mốc tiếp theo / đang mở / đang rê chuột, tên khu vực, nhóm ghim mới; ngăn tầng 1 danh sách cố định 1–9 + nút Học tiếp; tầng 2 trong cùng ngăn (câu mẫu luôn hiện, các bước accordion, nút chính đổi theo tình trạng), không còn SpotCard / SpotFocusCard / modal SpotLesson; Tôi đã hiểu gọi markUnderstood + applySync; Shadowing mở khung chat 9g; giữ luật nextSpotIndex, ZoneCircles và ranh giới quận; đủ trạng thái tải/lỗi/đủ dấu; ổn ở 1280 và 390px |
+| 18 | Flashcard: sổ từ vựng lật trang (9l) | Một trang `/flashcards` dạng cuốn sổ, giữ nguyên URL cũ; trang trái Việc hôm nay + khung thẻ mới + dòng Thẻ đến hạn (dòng đầu của Việc hôm nay, nổi hơn các dòng khác, ba trạng thái: có thẻ đến hạn mở hộp chọn chế độ, đã ôn xong, chưa học thẻ nào mở Mục lục), điện thoại vẫn thấy dòng Thẻ đến hạn và khung thẻ mới; trang phải chủ đề với 4 nút chữ đồng cỡ, mục lục 12 dòng, dãy chấm 12px đồng nhất, tab cạnh sổ nổi rõ; chủ đề nhớ hết hiện "Đến hạn kế tiếp: <ngày>", không có mô tả thì bỏ dòng; ô tìm trên tiêu đề chỉ tìm chủ đề, Xem cả thẻ có tìm thẻ và dòng mở rộng; Đã lưu có lọc loại, cấp, tìm chữ, mỗi dòng có cấp, loại, trạng thái, ví dụ; Lịch sử có lọc nội dung cả hai mục, lọc 7/30 ngày/tất cả cho kiểm tra, dòng phiên có thanh Cần học lại/Tốt/Dễ, dòng kiểm tra có nguồn, số câu, thanh và Xem chi tiết; ôn thẻ trong sổ: nghe, nghe câu ví dụ và lưu là icon nhỏ, không có nút lật và không bấm giờ, lật quanh trục ngang 0.55s, đánh giá khoá tới khi lật cả trên máy tính, nhãn "n chờ ôn", "Tiếp tục phiên dở", thoát có xác nhận (điện thoại luôn hỏi), tạm dừng ghi nhận thẻ đã đánh giá và Tiếp tục được, hoàn thành có tổng lượt đánh giá, bốn màn không có thẻ; kiểm tra trong sổ: mặc định tối đa 20 câu, bốn phạm vi cho cả bộ và Đã lưu, chấm ngay có giải thích, phím R nghe lại, xem lại có câu ví dụ (3 câu/trang), Học lại bằng thẻ lật mở cả bộ; giữ nguyên logic phiên, hạn mức, sinh đề, chấm; bỏ dữ liệu mẫu của prototype nhưng giữ hai bộ mẫu Học thử; không còn emoji, màu cứng; ổn ở sáng, tối và 390px |
+| 19 | Trang chi tiết một buổi Hội thoại AI (9m, hướng B) | Hai cách xem: luồng 4 bước khi vừa xong buổi và trang ba tầng khi mở lại, chuyển qua lại được; thanh trên một nhóm nút; khối kết quả có dòng kết luận và nhiệm vụ còn thiếu; tối đa 3 thẻ "điều nên sửa" + khối từ cần ôn; một gợi ý tiếp theo + lựa chọn khác; tầng 3 đóng sẵn; cột bên dính (≥ 1100px) / thanh nút dính đáy; hộp quẻ gỗ trong thẻ Tiến độ, kích thước cố định, tự nhận Credit (`saved`); mọi mở/thu, đổi bước, đổi trang có chuyển động và tắt khi giảm chuyển động; ổn ở sáng, tối, 1440 và 390 |
 
 Mỗi bước: chạy `npm run build` (typecheck) và `npm test`, chụp màn hình so với prototype, commit riêng.
 

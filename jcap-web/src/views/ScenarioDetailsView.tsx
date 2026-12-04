@@ -5,6 +5,9 @@ import { scenarioService } from '../services/scenarioService';
 import { roleplayService } from '../services/roleplayService';
 import { roleplayResultService } from '../services/roleplayResultService';
 import { scenarioVoiceService } from '../services/scenarioVoiceService';
+import { creditService } from '../services/creditService';
+import { MIN_CREDITS_REQUIRED } from '../utils/roleplayTurnGuards';
+import type { UserQuota } from '../types/credit';
 import { ukiyoSound } from '../utils/ukiyoSoundEngine';
 import { cleanPedagogicMeaning } from '../utils/japaneseSanitizer';
 import { resolveMediaUrl } from '../utils/apiBase';
@@ -91,6 +94,7 @@ export const ScenarioDetailsView: React.FC = () => {
 
   const [searchParams] = useSearchParams();
   const rawReturnUrl = searchParams.get('return');
+  const requestedLevelParam = searchParams.get('level')?.trim().toUpperCase() || null;
   const returnUrl = rawReturnUrl && rawReturnUrl.startsWith('/') && !rawReturnUrl.startsWith('//')
     ? rawReturnUrl
     : ((location.state as any)?.returnUrl ?? null);
@@ -130,8 +134,11 @@ export const ScenarioDetailsView: React.FC = () => {
       if (scenarioRes.success && scenarioRes.data) {
         setScenario(scenarioRes.data);
         const sorted = sortLevelsByRank(scenarioRes.data.levelConfigurations);
-        const lowestLevel = sorted[0]?.jlptLevel;
-        if (lowestLevel) setActiveLevel(lowestLevel);
+        const matchedRequestedLevel = requestedLevelParam
+          ? sorted.find((l) => l.jlptLevel.toUpperCase() === requestedLevelParam)?.jlptLevel
+          : undefined;
+        const defaultLevel = matchedRequestedLevel || sorted[0]?.jlptLevel;
+        if (defaultLevel) setActiveLevel(defaultLevel);
       } else {
         setError(scenarioRes.message || 'Không thể tải dữ liệu kịch bản.');
       }
@@ -140,8 +147,8 @@ export const ScenarioDetailsView: React.FC = () => {
         setActiveSession(sessionRes.data);
         const hasActive = checkHasActiveSession(sessionRes.data);
         const sessionLevel = sessionRes.data.level || sessionRes.data.jlptLevel;
-        // Nếu đang có session dở dang, tự động chọn tab level đó cho tiện
-        if (hasActive && sessionLevel) {
+        // Nếu đang có session dở dang và URL không chỉ định cấp độ riêng, tự động chọn tab level đang dở
+        if (hasActive && sessionLevel && !requestedLevelParam) {
           const matchLevel = sessionLevel as ScenarioLevelConfiguration['jlptLevel'];
           if (['N5', 'N4', 'N3'].includes(matchLevel)) {
             setActiveLevel(matchLevel);
@@ -157,7 +164,7 @@ export const ScenarioDetailsView: React.FC = () => {
     return () => {
       isMounted = false;
     };
-  }, [scenarioId]);
+  }, [scenarioId, requestedLevelParam]);
 
   const hasActiveSession = checkHasActiveSession(activeSession);
   const activeSessionId = activeSession?.activeSessionId || activeSession?.sessionId;
@@ -187,9 +194,19 @@ export const ScenarioDetailsView: React.FC = () => {
     );
   }, [confirmModal?.targetLevel, scenario?.levelConfigurations]);
 
+  const [preEntryWarning, setPreEntryWarning] = useState<{
+    severity: 'blocked' | 'warning';
+    title: string;
+    message: string;
+    targetLevel: string;
+    forceRestart: boolean;
+    quota: UserQuota;
+  } | null>(null);
+
   const executeStartSession = async (levelToStart: string, forceRestart: boolean) => {
     setIsStarting(true);
     setStartError(null);
+    setPreEntryWarning(null);
 
     const result = await roleplayService.startSession(scenarioId, levelToStart, forceRestart);
 
@@ -206,9 +223,106 @@ export const ScenarioDetailsView: React.FC = () => {
     }
   };
 
+  const evaluatePreEntryWarning = (
+    quota: UserQuota,
+    targetLevel: string,
+    forceRestart: boolean
+  ): {
+    severity: 'blocked' | 'warning';
+    title: string;
+    message: string;
+    targetLevel: string;
+    forceRestart: boolean;
+    quota: UserQuota;
+  } | null => {
+    const hasSub = Boolean(quota.hasActiveSubscription);
+    const extra = typeof quota.extraCreditBalance === 'number' ? quota.extraCreditBalance : 0;
+    const autoUse = Boolean(quota.allowAutoUseExtraCredits);
+
+    if (hasSub) {
+      const remSub = Math.min(quota.fiveHourRemainingCredits ?? 0, quota.weeklyRemainingCredits ?? 0);
+      if (remSub <= 0) {
+        if (!autoUse) {
+          return {
+            severity: 'blocked',
+            title: 'Đã hết hạn mức token Gói tháng',
+            message: `Bạn đã dùng hết hạn mức token của ${quota.planName} trong chu kỳ này và công tắc tự dùng Credit dự phòng đang TẮT. Bạn cần bật công tắc (yêu cầu ≥ ${MIN_CREDITS_REQUIRED} credit) hoặc chờ hạn mức hồi phục mới có thể gửi lượt thoại AI.`,
+            targetLevel,
+            forceRestart,
+            quota,
+          };
+        }
+        if (extra < MIN_CREDITS_REQUIRED) {
+          return {
+            severity: 'blocked',
+            title: 'Hết token Gói tháng & không đủ Credit dự phòng',
+            message: `Token gói tháng đã hết và ví Credit dự phòng chỉ còn ${extra} xu (cần tối thiểu ${MIN_CREDITS_REQUIRED} xu để trò chuyện). Hãy nạp thêm Credit hoặc chờ hạn mức hồi phục.`,
+            targetLevel,
+            forceRestart,
+            quota,
+          };
+        }
+        return null;
+      }
+
+      if (remSub <= 5) {
+        return {
+          severity: 'warning',
+          title: 'Gói tháng sắp hết hạn mức token',
+          message: `Hạn mức gói tháng của bạn chỉ còn ${remSub} token trong chu kỳ này (mỗi lượt thoại tốn 1–4 token). Cuộc trò chuyện có thể bị tạm dừng khi chạm trần nếu bạn chưa bật tự dùng Credit dự phòng.`,
+          targetLevel,
+          forceRestart,
+          quota,
+        };
+      }
+      return null;
+    }
+
+    // Không có gói tháng (Free / hết hạn) -> cần tối thiểu 5 credits
+    if (extra < MIN_CREDITS_REQUIRED) {
+      return {
+        severity: 'blocked',
+        title: 'Chưa đủ Credit để trò chuyện với AI',
+        message: `Số dư ví hiện tại của bạn là ${extra} xu (cần tối thiểu ${MIN_CREDITS_REQUIRED} xu khi không có gói tháng). Hãy nạp thêm Credit hoặc đăng ký Gói hội viên trước khi bắt đầu luyện nói.`,
+        targetLevel,
+        forceRestart,
+        quota,
+      };
+    }
+
+    if (extra === MIN_CREDITS_REQUIRED) {
+      return {
+        severity: 'warning',
+        title: 'Số dư Credit sắp chạm mức tối thiểu',
+        message: `Bạn hiện chỉ còn đúng ${extra} xu (mỗi lượt thoại AI tốn 1–4 xu; dưới ${MIN_CREDITS_REQUIRED} xu sẽ không thể gửi thêm lượt mới). Bạn nên nạp thêm Credit hoặc đăng ký Gói tháng để tránh gián đoạn.`,
+        targetLevel,
+        forceRestart,
+        quota,
+      };
+    }
+
+    return null;
+  };
+
   const handleStartPractice = async (forceRestart: boolean = false, targetLevel?: string) => {
     const levelToStart = targetLevel || selectedLevel?.jlptLevel;
     if (!levelToStart) return;
+
+    // Kiểm tra hạn mức & Credit trước khi vào phòng (chỉ áp dụng cho học viên, Admin miễn phí)
+    if (!isAdmin) {
+      try {
+        const quotaRes = await creditService.getQuota();
+        if (quotaRes.success && quotaRes.data) {
+          const warn = evaluatePreEntryWarning(quotaRes.data, levelToStart, forceRestart);
+          if (warn) {
+            setPreEntryWarning(warn);
+            return;
+          }
+        }
+      } catch {
+        // Không chặn nếu lỗi mạng kiểm tra trước; backend vẫn kiểm tra khi gửi lượt thoại
+      }
+    }
 
     if (forceRestart) {
       setConfirmModal({
@@ -406,7 +520,7 @@ export const ScenarioDetailsView: React.FC = () => {
 
         <div className="flex items-center gap-2">
           <span className="rounded-lg border border-[var(--line)] bg-white/90 px-2.5 py-1 font-mono text-[11px] font-bold text-[var(--ai)]">
-            {scenario.scenarioCode || `SCN-${String(scenario.id).padStart(3, '0')}`}
+            {scenario.scenarioCode || `SCN_${scenario.id}`}
           </span>
 
           {isAdmin && (
@@ -956,6 +1070,122 @@ export const ScenarioDetailsView: React.FC = () => {
                   ) : (
                     'Xác nhận làm lại'
                   )}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Modal Cảnh báo Credit / Hạn mức Gói tháng trước khi vào phòng luyện tập */}
+        {preEntryWarning && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 font-sans">
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pre-entry-warning-title"
+              className="w-full max-w-md rounded-2xl bg-[var(--paper-50)] border border-[var(--line)] p-6 shadow-xl space-y-4"
+            >
+              <div className="flex items-start gap-3">
+                <div
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
+                    preEntryWarning.severity === 'blocked'
+                      ? 'bg-rose-50 border-rose-200 text-rose-600'
+                      : 'bg-amber-50 border-amber-200 text-amber-600'
+                  }`}
+                >
+                  <AlertCircleIcon className="w-6 h-6" />
+                </div>
+                <div className="min-w-0">
+                  <h3 id="pre-entry-warning-title" className="text-base font-bold text-[var(--sumi)]">
+                    {preEntryWarning.title}
+                  </h3>
+                  <p className="text-xs text-[var(--sumi-muted)] mt-0.5">
+                    Cảnh báo trước khi vào phòng hội thoại (JLPT {preEntryWarning.targetLevel})
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper-100)] p-3.5 text-xs space-y-1.5">
+                <div className="flex justify-between items-center">
+                  <span className="text-[var(--sumi-faint)]">Gói hội viên:</span>
+                  <span className="font-bold text-[var(--sumi)]">
+                    {preEntryWarning.quota.hasActiveSubscription
+                      ? preEntryWarning.quota.planName
+                      : 'Chưa kích hoạt gói tháng'}
+                  </span>
+                </div>
+                {preEntryWarning.quota.hasActiveSubscription && (
+                  <div className="flex justify-between items-center">
+                    <span className="text-[var(--sumi-faint)]">Token gói còn lại (5h / tuần):</span>
+                    <span className="font-bold text-amber-700">
+                      {preEntryWarning.quota.fiveHourRemainingCredits} / {preEntryWarning.quota.weeklyRemainingCredits} token
+                    </span>
+                  </div>
+                )}
+                <div className="flex justify-between items-center">
+                  <span className="text-[var(--sumi-faint)]">Số dư Credit ví:</span>
+                  <span className="font-bold text-[var(--sumi)]">
+                    {preEntryWarning.quota.extraCreditBalance} xu (tối thiểu {MIN_CREDITS_REQUIRED} xu)
+                  </span>
+                </div>
+                {preEntryWarning.quota.hasActiveSubscription && (
+                  <div className="flex justify-between items-center">
+                    <span className="text-[var(--sumi-faint)]">Tự dùng Credit dự phòng:</span>
+                    <span
+                      className={`font-bold ${
+                        preEntryWarning.quota.allowAutoUseExtraCredits ? 'text-emerald-700' : 'text-rose-600'
+                      }`}
+                    >
+                      {preEntryWarning.quota.allowAutoUseExtraCredits ? 'Đang BẬT' : 'Đang TẮT'}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <p className="text-xs text-[var(--sumi-muted)] leading-relaxed">
+                {preEntryWarning.message}
+              </p>
+
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setPreEntryWarning(null)}
+                  className="rounded-xl border border-[var(--line)] bg-[var(--paper-50)] px-3.5 py-2 text-xs font-semibold text-[var(--sumi-muted)] hover:bg-[var(--paper-100)] transition cursor-pointer"
+                >
+                  Đóng
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const { targetLevel, forceRestart } = preEntryWarning;
+                    setPreEntryWarning(null);
+                    if (forceRestart) {
+                      setConfirmModal({
+                        targetLevel,
+                        isSwitchingLevel: Boolean(activeSessionLevel && activeSessionLevel !== targetLevel),
+                      });
+                    } else {
+                      void executeStartSession(targetLevel, false);
+                    }
+                  }}
+                  disabled={isStarting}
+                  className="rounded-xl border border-[var(--line)] bg-[var(--paper-100)] px-3.5 py-2 text-xs font-semibold text-[var(--sumi)] hover:bg-[var(--paper-200)] transition cursor-pointer disabled:opacity-50"
+                >
+                  {preEntryWarning.severity === 'blocked' ? 'Vẫn vào xem phòng' : 'Tiếp tục vào phòng'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/subscription')}
+                  className="rounded-xl border border-[var(--ai)]/30 bg-[var(--ai-soft)] px-3.5 py-2 text-xs font-bold text-[var(--ai)] hover:opacity-90 transition cursor-pointer"
+                >
+                  Gói &amp; Công tắc
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/credits')}
+                  className="rounded-xl bg-[var(--ai)] hover:bg-[var(--ai-hover)] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition cursor-pointer"
+                >
+                  Nạp Credit
                 </button>
               </div>
             </div>

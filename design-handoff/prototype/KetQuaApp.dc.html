@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kết quả hướng B · Bản tương tác toàn màn hình</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/jcap/tokens.css">
+<link rel="stylesheet" href="ds/jcap/components/bundle.css">
+<script src="ds/jcap/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}
+@keyframes kqInF{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes kqInB{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.kq-in-f{animation:kqInF .36s cubic-bezier(.2,.8,.2,1) backwards}
+.kq-in-b{animation:kqInB .36s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes kqOutF{to{opacity:0;transform:translateX(-24px)}}
+@keyframes kqOutB{to{opacity:0;transform:translateX(24px)}}
+.kq-out-f{animation:kqOutF .18s cubic-bezier(.4,0,1,1) forwards}
+.kq-out-b{animation:kqOutB .18s cubic-bezier(.4,0,1,1) forwards}
+@media (prefers-reduced-motion:reduce){.kq-in-f,.kq-in-b,.kq-out-f,.kq-out-b{animation:none}}</style></helmet>
+<div data-theme="{{theme}}" style="min-height: 100vh; background: var(--paper-100); color: var(--sumi); font-family: var(--font-sans);">
+  <sc-if value="{{isList}}" hint-placeholder-val="{{true}}">
+    <div class="{{enterCls}}"><dc-import name="KetQua" theme="{{theme}}" tab="{{tab}}" open="none" on-open="{{openDetail}}" hint-size="100%,1500px"></dc-import></div>
+  </sc-if>
+  <sc-if value="{{isDetail}}" hint-placeholder-val="{{false}}">
+    <div class="{{enterCls}}"><dc-import name="KetQuaChiTiet" variant="{{variant}}" theme="{{theme}}" mode="{{mode}}" step="1" from="{{from}}" just="{{just}}" on-back="{{goBack}}" hint-size="100%,2600px"></dc-import></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"hoc-tap","options":["hoc-tap","hoc-tap-dem"]},"start":{"editor":"enum","default":"justDone","options":["justDone","list","map","admin"]},"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var s = (props && props.start) || 'justDone';
+    var first = { list: { screen: 'list', variant: 'cao', from: 'list', just: '0', mode: 'page' },
+      justDone: { screen: 'detail', variant: 'cao', from: 'list', just: '1', mode: 'flow' },
+      map: { screen: 'detail', variant: 'map', from: 'map', just: '1', mode: 'flow' },
+      admin: { screen: 'detail', variant: 'admin', from: 'admin', just: '0', mode: 'page' } }[s] || null;
+    this.state = Object.assign({ tab: 'ai' }, first || { screen: 'list', variant: 'cao', from: 'list', just: '0', mode: 'page' });
+  }
+  calm() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  top() { try { window.scrollTo({ top: 0, behavior: this.calm() ? 'auto' : 'smooth' }); } catch (e) {} }
+  go(dir, next) { var self = this; if (this.state.leaving) return; this.top(); this.setState({ leaving: dir }); clearTimeout(this._t); this._t = setTimeout(function () { self.setState(Object.assign({ leaving: null, nav: dir }, next)); }, this.calm() ? 0 : 180); }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this, st = this.state;
+    return {
+      theme: this.props.theme || 'hoc-tap',
+      isList: st.screen === 'list', isDetail: st.screen === 'detail', enterCls: st.leaving ? 'kq-out-' + st.leaving : (st.nav === 'b' ? 'kq-in-b' : 'kq-in-f'),
+      tab: st.tab, variant: st.variant, from: st.from, just: st.just, mode: st.mode,
+      openDetail: function (v) { self.go('f', { screen: 'detail', variant: v || 'cao', from: 'list', just: '0', mode: 'page' }); },
+      goBack: function (to) { if (to === 'list') self.go('b', { screen: 'list' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

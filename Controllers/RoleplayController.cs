@@ -49,7 +49,9 @@ namespace JCAP.Controllers
         public async Task<IActionResult> GetHistory(
             [FromQuery] int page = 1,
             [FromQuery] int pageSize = 10,
-            [FromQuery] bool? passStatus = null)
+            [FromQuery] bool? passStatus = null,
+            [FromQuery] string? jlptLevel = null,
+            [FromQuery] string? search = null)
         {
             var userId = GetCurrentUserId();
             if (string.IsNullOrWhiteSpace(userId))
@@ -58,7 +60,7 @@ namespace JCAP.Controllers
                     "Chưa đăng nhập hoặc phiên đăng nhập không hợp lệ."));
             }
 
-            var result = await _roleplayResultService.GetHistoryAsync(userId, page, pageSize, passStatus);
+            var result = await _roleplayResultService.GetHistoryAsync(userId, page, pageSize, passStatus, jlptLevel, search);
             return Ok(result);
         }
 
@@ -79,6 +81,29 @@ namespace JCAP.Controllers
             if (!result.Success)
             {
                 return NotFound(result);
+            }
+
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// Nhận thưởng Credit từ quẻ Omikuji của một buổi. Số Credit do server tính theo điểm buổi luyện,
+        /// mỗi buổi chỉ nhận một lần.
+        /// </summary>
+        [HttpPost("results/{resultId:int}/omikuji")]
+        public async Task<IActionResult> ClaimOmikuji(int resultId, [FromBody] ClaimOmikujiRequestDto? request, CancellationToken cancellationToken)
+        {
+            var userId = GetCurrentUserId();
+            if (string.IsNullOrWhiteSpace(userId))
+            {
+                return Unauthorized(ApiResponse<ClaimOmikujiResponseDto>.Fail(
+                    "Chưa đăng nhập hoặc phiên đăng nhập không hợp lệ."));
+            }
+
+            var result = await _roleplayResultService.ClaimOmikujiAsync(userId, resultId, request?.Action, cancellationToken);
+            if (!result.Success)
+            {
+                return result.Message == "Không tìm thấy kết quả buổi luyện." ? NotFound(result) : BadRequest(result);
             }
 
             return Ok(result);

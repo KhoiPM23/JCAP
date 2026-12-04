@@ -1,6 +1,13 @@
 import type { ApiResponse } from '../types/auth';
 import { resolveApiUrl } from '../utils/apiBase';
-import type { ForumAttachment, ForumChannel, ForumComment, ForumPost } from '../types/community';
+import type {
+  CommunityNotification,
+  CommunityNotificationType,
+  ForumAttachment,
+  ForumChannel,
+  ForumComment,
+  ForumPost,
+} from '../types/community';
 
 export interface BackendCommunityAttachmentDto {
   id: string;
@@ -8,6 +15,12 @@ export interface BackendCommunityAttachmentDto {
   size: number;
   type: 'IMAGE' | 'FILE';
   url: string;
+}
+
+export interface BackendCommunityCommentEditHistoryDto {
+  id: string;
+  previousContent: string;
+  editedAt: string;
 }
 
 export interface BackendCommunityCommentDto {
@@ -23,6 +36,9 @@ export interface BackendCommunityCommentDto {
   isOwnComment: boolean;
   content: string;
   createdAt: string;
+  isEdited?: boolean;
+  editedAt?: string | null;
+  editHistory?: BackendCommunityCommentEditHistoryDto[];
   upvotes: number;
   upvotedByMe: boolean;
   isAcceptedAnswer: boolean;
@@ -133,6 +149,13 @@ function mapDtoToForumPost(dto: BackendCommunityPostDto): ForumPost {
             isOwnComment: Boolean(c.isOwnComment),
             content: c.content,
             createdAt: c.createdAt,
+            isEdited: Boolean(c.isEdited),
+            editedAt: c.editedAt || null,
+            editHistory: (c.editHistory || []).map((h) => ({
+              id: String(h.id),
+              previousContent: h.previousContent,
+              editedAt: h.editedAt,
+            })),
             upvotes: c.upvotes ?? 0,
             upvotedByMe: Boolean(c.upvotedByMe),
             isAcceptedAnswer: Boolean(c.isAcceptedAnswer),
@@ -252,6 +275,43 @@ export const communityService = {
     return null;
   },
 
+  async toggleCommentUpvote(commentId: string): Promise<ForumPost | null> {
+    try {
+      const res = await fetch(resolveApiUrl(`/api/community/comments/${encodeURIComponent(commentId)}/upvote`), {
+        method: 'POST',
+        headers: getAuthHeaders(),
+      });
+      if (res.ok) {
+        const json = (await res.json()) as ApiResponse<BackendCommunityPostDto>;
+        if (json?.success && json.data) {
+          return mapDtoToForumPost(json.data);
+        }
+      }
+    } catch {
+      // Ignore
+    }
+    return null;
+  },
+
+  async updateComment(commentId: string, content: string): Promise<ForumPost | null> {
+    try {
+      const res = await fetch(resolveApiUrl(`/api/community/comments/${encodeURIComponent(commentId)}`), {
+        method: 'PUT',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ content }),
+      });
+      if (res.ok) {
+        const json = (await res.json()) as ApiResponse<BackendCommunityPostDto>;
+        if (json?.success && json.data) {
+          return mapDtoToForumPost(json.data);
+        }
+      }
+    } catch {
+      // Ignore
+    }
+    return null;
+  },
+
   async toggleSolved(postId: string): Promise<ForumPost | null> {
     try {
       const res = await fetch(resolveApiUrl(`/api/community/posts/${encodeURIComponent(postId)}/toggle-solved`), {
@@ -292,6 +352,97 @@ export const communityService = {
     try {
       const res = await fetch(resolveApiUrl(`/api/community/posts/${encodeURIComponent(postId)}`), {
         method: 'DELETE',
+        headers: getAuthHeaders(),
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  },
+
+  async deleteComment(commentId: string): Promise<ForumPost | null> {
+    try {
+      const res = await fetch(resolveApiUrl(`/api/community/comments/${encodeURIComponent(commentId)}`), {
+        method: 'DELETE',
+        headers: getAuthHeaders(),
+      });
+      if (res.ok) {
+        const json = (await res.json()) as ApiResponse<BackendCommunityPostDto>;
+        if (json?.success && json.data) {
+          return mapDtoToForumPost(json.data);
+        }
+      }
+    } catch {
+      // Ignore
+    }
+    return null;
+  },
+
+  async getNotifications(limit = 30): Promise<{ items: CommunityNotification[]; unreadCount: number }> {
+    try {
+      const res = await fetch(resolveApiUrl(`/api/community/notifications?limit=${limit}`), {
+        headers: getAuthHeaders(),
+      });
+      if (res.ok) {
+        const json = (await res.json()) as ApiResponse<{
+          items?: Array<{
+            id: string;
+            type: string;
+            actorName: string;
+            message: string;
+            excerpt: string;
+            postId: string;
+            commentId?: string | null;
+            isRead: boolean;
+            createdAt: string;
+          }>;
+          unreadCount?: number;
+        }>;
+        if (json?.success && json.data) {
+          const items: CommunityNotification[] = (json.data.items || []).map((n) => ({
+            id: String(n.id),
+            type: (n.type || 'POST_COMMENT') as CommunityNotificationType,
+            actorName: n.actorName || 'Thành viên JCAP',
+            message: n.message || '',
+            excerpt: n.excerpt || '',
+            postId: String(n.postId),
+            commentId: n.commentId ? String(n.commentId) : null,
+            isRead: !!n.isRead,
+            createdAt: n.createdAt,
+          }));
+          return {
+            items,
+            unreadCount: typeof json.data.unreadCount === 'number'
+              ? json.data.unreadCount
+              : items.filter((i) => !i.isRead).length,
+          };
+        }
+      }
+    } catch {
+      // Ignore
+    }
+    return { items: [], unreadCount: 0 };
+  },
+
+  async markNotificationRead(notificationId: string): Promise<boolean> {
+    try {
+      const res = await fetch(
+        resolveApiUrl(`/api/community/notifications/${encodeURIComponent(notificationId)}/read`),
+        {
+          method: 'POST',
+          headers: getAuthHeaders(),
+        },
+      );
+      return res.ok;
+    } catch {
+      return false;
+    }
+  },
+
+  async markAllNotificationsRead(): Promise<boolean> {
+    try {
+      const res = await fetch(resolveApiUrl('/api/community/notifications/read-all'), {
+        method: 'POST',
         headers: getAuthHeaders(),
       });
       return res.ok;

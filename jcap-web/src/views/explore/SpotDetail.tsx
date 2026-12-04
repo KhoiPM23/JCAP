@@ -181,7 +181,7 @@ export const SpotDetail: React.FC<SpotDetailProps> = ({
         ) : current === 'roleplay' && roleplay?.scenarioId ? (
           <div className="jm-pp-two">
             <Button variant="secondary" icon="forum" block onClick={() => onRoleplay(index, roleplay.scenarioId!)}>
-              {`Hội thoại AI · ${roleplay.creditCost ?? 0} Credit`}
+              Hội thoại AI
             </Button>
             <Button variant="primary" block onClick={goNext}>
               {nextLabel}

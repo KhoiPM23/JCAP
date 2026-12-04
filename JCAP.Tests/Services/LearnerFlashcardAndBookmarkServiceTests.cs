@@ -629,4 +629,100 @@ public class LearnerFlashcardAndBookmarkServiceTests
         Assert.Empty(allCompleted.Data!.Cards);
         Assert.Equal("AllCompleted", allCompleted.Data.EmptyReason);
     }
+
+    private static FlashcardStudySession OpenSession(string userId, DateTime startedAt, int totalCards = 2) => new()
+    {
+        UserId = userId,
+        SourceType = FlashcardSessionSource.TopicSet,
+        TopicId = 1,
+        SetTitleSnapshot = "Từ vựng",
+        ContentType = FlashcardContentType.Vocabulary,
+        StartedAt = startedAt,
+        TotalCards = totalCards
+    };
+
+    [Fact]
+    public async Task StartSession_PrefersSessionWithReviews_OverNewerEmptyDuplicate_AndRemovesTheEmptyOne()
+    {
+        // Hai yêu cầu mở phiên chạy song song từng để lại một phiên rỗng mới hơn phiên đang ôn
+        using var db = CreateInMemoryContext();
+        var (vocab1, _, _) = await SeedTestEntitiesAsync(db);
+        var service = CreateFlashcardService(db);
+        var request = new StartFlashcardSessionRequestDto
+        {
+            SourceType = FlashcardSessionSource.TopicSet,
+            TopicId = 1,
+            ContentType = FlashcardContentType.Vocabulary
+        };
+
+        var first = await service.StartSessionAsync("learner-1", request);
+        var studied = first.Data!.SessionId;
+        await service.SubmitCardReviewAsync("learner-1", studied, new SubmitFlashcardReviewRequestDto { VocabularyId = vocab1.Id, Rating = FlashcardRating.Good });
+
+        var empty = OpenSession("learner-1", DateTime.UtcNow.AddMinutes(5));
+        db.FlashcardStudySessions.Add(empty);
+        await db.SaveChangesAsync();
+
+        var again = await service.StartSessionAsync("learner-1", request);
+
+        Assert.Equal(studied, again.Data!.SessionId);
+        Assert.Equal(1, again.Data.PreviouslyReviewedCount);
+        Assert.False(await db.FlashcardStudySessions.AnyAsync(s => s.Id == empty.Id));
+        Assert.Equal(1, await db.FlashcardStudySessions.CountAsync(s => s.EndedAt == null && !s.IsExtraPractice));
+    }
+
+    [Fact]
+    public async Task StartSession_KeepsOnlyOneOpenSession_ClosingOlderDuplicateThatHasReviews()
+    {
+        using var db = CreateInMemoryContext();
+        var (vocab1, vocab2, _) = await SeedTestEntitiesAsync(db);
+        var service = CreateFlashcardService(db);
+
+        // Hai phiên dở cùng bộ thẻ, mỗi phiên đã ôn một thẻ; phiên b có lần đánh giá gần hơn
+        var a = OpenSession("learner-1", DateTime.UtcNow.AddMinutes(-30));
+        var b = OpenSession("learner-1", DateTime.UtcNow.AddMinutes(-40));
+        db.FlashcardStudySessions.AddRange(a, b);
+        await db.SaveChangesAsync();
+        db.FlashcardReviewLogs.AddRange(
+            new FlashcardReviewLog { SessionId = a.Id, UserId = "learner-1", VocabularyId = vocab1.Id, FrontTextSnapshot = "注文", MeaningSnapshot = "x", Rating = FlashcardRating.Good, ReviewedAt = DateTime.UtcNow.AddMinutes(-29) },
+            new FlashcardReviewLog { SessionId = b.Id, UserId = "learner-1", VocabularyId = vocab2.Id, FrontTextSnapshot = "会計", MeaningSnapshot = "x", Rating = FlashcardRating.Good, ReviewedAt = DateTime.UtcNow.AddMinutes(-5) });
+        await db.SaveChangesAsync();
+
+        var res = await service.StartSessionAsync("learner-1", new StartFlashcardSessionRequestDto
+        {
+            SourceType = FlashcardSessionSource.TopicSet,
+            TopicId = 1,
+            ContentType = FlashcardContentType.Vocabulary
+        });
+
+        Assert.Equal(b.Id, res.Data!.SessionId);
+        var closed = await db.FlashcardStudySessions.SingleAsync(s => s.Id == a.Id);
+        Assert.NotNull(closed.EndedAt);
+        Assert.Equal(1, closed.TotalCards);
+        Assert.Equal(1, await db.FlashcardStudySessions.CountAsync(s => s.EndedAt == null && !s.IsExtraPractice));
+    }
+
+    [Fact]
+    public async Task CompleteSession_EarlyExitOnClosedSession_DoesNotReopenIt()
+    {
+        using var db = CreateInMemoryContext();
+        var (vocab1, _, _) = await SeedTestEntitiesAsync(db);
+        var service = CreateFlashcardService(db);
+        var start = await service.StartSessionAsync("learner-1", new StartFlashcardSessionRequestDto
+        {
+            SourceType = FlashcardSessionSource.TopicSet,
+            TopicId = 1,
+            ContentType = FlashcardContentType.Vocabulary
+        });
+        var id = start.Data!.SessionId;
+        await service.SubmitCardReviewAsync("learner-1", id, new SubmitFlashcardReviewRequestDto { VocabularyId = vocab1.Id, Rating = FlashcardRating.Good });
+        var session = await db.FlashcardStudySessions.SingleAsync(s => s.Id == id);
+        session.EndedAt = DateTime.UtcNow;
+        session.TotalCards = 5;
+        await db.SaveChangesAsync();
+
+        await service.CompleteSessionAsync("learner-1", id, isEarlyExit: true);
+
+        Assert.NotNull((await db.FlashcardStudySessions.SingleAsync(s => s.Id == id)).EndedAt);
+    }
 }

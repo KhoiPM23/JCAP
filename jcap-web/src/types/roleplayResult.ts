@@ -19,8 +19,12 @@ export interface RoleplayResultSummary {
   jlptLevel: string;
   overallScore: number;
   passStatus: boolean;
+  /** Hạng theo điểm từ server: 極 ≥ 95, 優 ≥ 90, 良 ≥ 80, 可 ≥ 60, 研 < 60 */
+  kanjiRank?: KanjiRank | string;
   completedAt: string;
 }
+
+export type KanjiRank = '極' | '優' | '良' | '可' | '研';
 
 export interface TargetVocabulary {
   id: number;
@@ -113,6 +117,8 @@ export interface ScoreBreakdown {
   averageLatencySeconds: number;
   averagePace: number;
   isCappedDueToIncomplete: boolean;
+  /** Buổi gõ phím: không chấm Trôi chảy, ba phần còn lại tính lại 50 / 37,5 / 12,5 */
+  isVoiceExempt?: boolean;
   finalOverallScore: number;
   adjustments: ScoreAdjustmentItem[];
 }
@@ -146,12 +152,30 @@ export interface RoleplayResultDetail extends RoleplayResultSummary {
   nextRecommendedReason?: string;
   predictedSuccessRateNextScenario?: number;
   hankoStampType?: 'Master' | 'Pass' | 'Improve' | string;
-  kanjiRank?: '極' | '優' | '良' | '可' | '研' | string;
   hankoStampText?: string;
+  /** Quẻ Omikuji của buổi này và số Credit thưởng (server tính) */
+  omikujiRank?: string;
+  omikujiRewardCredits?: number;
+  /** Khác null: buổi này đã nhận thưởng quẻ */
+  omikujiClaimedAt?: string | null;
+  omikujiClaimAction?: 'tied' | 'saved' | string | null;
   competencyBadges?: string[];
+  /** Chủ đề của tình huống (kho học liệu) */
+  topicCode?: string;
+  topicName?: string;
+  topicId?: number;
   weakVocabularies?: WeakVocabulary[];
   weakGrammars?: WeakGrammar[];
   recommendedShadowingDialogues?: RecommendedShadowingDialogue[];
+}
+
+export interface ClaimOmikujiResponse {
+  rank: string;
+  credits: number;
+  claimedAt: string;
+  action: 'tied' | 'saved' | string;
+  alreadyClaimed: boolean;
+  creditBalance: number;
 }
 
 export interface RoleplayResultHistoryResponse {

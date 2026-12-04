@@ -2,7 +2,9 @@ using JCAP.DTOs.Common;
 using JCAP.DTOs.Credit;
 using JCAP.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Hosting;
 using PayOS.Models.Webhooks;
 using System.Security.Claims;
 
@@ -13,10 +15,12 @@ namespace JCAP.Controllers
     public class CreditController : ControllerBase
     {
         private readonly ICreditService _creditService;
+        private readonly IWebHostEnvironment _env;
 
-        public CreditController(ICreditService creditService)
+        public CreditController(ICreditService creditService, IWebHostEnvironment env)
         {
             _creditService = creditService;
+            _env = env;
         }
 
         /// <summary>
@@ -193,6 +197,166 @@ namespace JCAP.Controllers
             }
 
             var result = await _creditService.GetUserQuotaAsync(userId);
+            if (!result.Success)
+            {
+                return BadRequest(result);
+            }
+
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// Bật/tắt tùy chọn tự động dùng Credit nạp thêm khi hết hạn mức token gói tháng.
+        /// Lưu trực tiếp vào DB (không lưu localStorage). Để bật cần có gói tháng đang hoạt động và CreditBalance &gt;= 5.
+        /// </summary>
+        [HttpPut("auto-use-credit")]
+        [Authorize]
+        public async Task<IActionResult> UpdateAutoUseExtraCredits([FromBody] UpdateAutoUseExtraCreditsRequestDto request)
+        {
+            var userId = GetCurrentUserId();
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized(ApiResponse<AutoUseExtraCreditsResponseDto>.Fail("Chưa đăng nhập hoặc phiên đăng nhập không hợp lệ."));
+            }
+
+            var result = await _creditService.UpdateAutoUseExtraCreditsAsync(userId, request?.Enabled ?? false);
+            if (!result.Success)
+            {
+                return BadRequest(result);
+            }
+
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// DEBUG / TEST (chỉ Development): Bật/tắt chế độ Test (Sandbox).
+        /// Khi bật: chụp lại toàn bộ trạng thái thật hiện tại rồi reset về 0 xu &amp; không có gói.
+        /// Khi tắt: khôi phục nguyên trạng số dư thật, gói tháng thật và dọn các giao dịch Sandbox.
+        /// </summary>
+        [HttpPost("debug/sandbox")]
+        [Authorize]
+        public async Task<IActionResult> ToggleSandboxMode([FromQuery] bool enabled = true)
+        {
+            if (!_env.IsDevelopment())
+            {
+                return NotFound();
+            }
+
+            var userId = GetCurrentUserId();
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized(ApiResponse<UserQuotaDto>.Fail("Chưa đăng nhập hoặc phiên đăng nhập không hợp lệ."));
+            }
+
+            var result = await _creditService.ToggleSandboxModeAsync(userId, enabled);
+            if (!result.Success)
+            {
+                return BadRequest(result);
+            }
+
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// DEBUG / TEST (chỉ Development): Gán nhanh gói tháng (plan-pro / plan-promax) trong chế độ Test.
+        /// </summary>
+        [HttpPost("debug/grant-subscription")]
+        [Authorize]
+        public async Task<IActionResult> SimulateGrantSubscription([FromQuery] string planId = "plan-pro")
+        {
+            if (!_env.IsDevelopment())
+            {
+                return NotFound();
+            }
+
+            var userId = GetCurrentUserId();
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized(ApiResponse<UserQuotaDto>.Fail("Chưa đăng nhập hoặc phiên đăng nhập không hợp lệ."));
+            }
+
+            var result = await _creditService.SimulateGrantSubscriptionAsync(userId, planId);
+            if (!result.Success)
+            {
+                return BadRequest(result);
+            }
+
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// DEBUG / TEST (chỉ Development): Giả lập thời gian trôi qua (giờ/ngày) để kiểm thử hồi phục hạn mức 5h, tuần và hết hạn gói tháng (30 ngày).
+        /// </summary>
+        [HttpPost("debug/simulate-time")]
+        [Authorize]
+        public async Task<IActionResult> SimulateTime([FromQuery] double hours = 0, [FromQuery] int days = 0)
+        {
+            if (!_env.IsDevelopment())
+            {
+                return NotFound();
+            }
+
+            var userId = GetCurrentUserId();
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized(ApiResponse<UserQuotaDto>.Fail("Chưa đăng nhập hoặc phiên đăng nhập không hợp lệ."));
+            }
+
+            var result = await _creditService.SimulateTimeAdvanceAsync(userId, hours, days);
+            if (!result.Success)
+            {
+                return BadRequest(result);
+            }
+
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// DEBUG / TEST (chỉ Development): Giả lập dùng hết hạn mức 5h hoặc tuần của gói tháng để kiểm thử chặn cuộc trò chuyện &amp; công tắc tự dùng Credit.
+        /// </summary>
+        [HttpPost("debug/exhaust-quota")]
+        [Authorize]
+        public async Task<IActionResult> SimulateExhaustQuota([FromQuery] string scope = "5h")
+        {
+            if (!_env.IsDevelopment())
+            {
+                return NotFound();
+            }
+
+            var userId = GetCurrentUserId();
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized(ApiResponse<UserQuotaDto>.Fail("Chưa đăng nhập hoặc phiên đăng nhập không hợp lệ."));
+            }
+
+            var result = await _creditService.SimulateExhaustQuotaAsync(userId, scope);
+            if (!result.Success)
+            {
+                return BadRequest(result);
+            }
+
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// DEBUG / TEST (chỉ Development): Đặt nhanh số dư CreditBalance của người dùng hiện tại để kiểm thử ngưỡng tối thiểu 5 credit.
+        /// </summary>
+        [HttpPost("debug/set-credits")]
+        [Authorize]
+        public async Task<IActionResult> SimulateSetCredits([FromQuery] int amount = 0)
+        {
+            if (!_env.IsDevelopment())
+            {
+                return NotFound();
+            }
+
+            var userId = GetCurrentUserId();
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized(ApiResponse<UserQuotaDto>.Fail("Chưa đăng nhập hoặc phiên đăng nhập không hợp lệ."));
+            }
+
+            var result = await _creditService.SimulateSetCreditBalanceAsync(userId, amount);
             if (!result.Success)
             {
                 return BadRequest(result);

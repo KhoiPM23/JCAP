@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kết quả · Chi tiết một buổi (hướng B, ba tầng)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/jcap/tokens.css">
+<link rel="stylesheet" href="ds/jcap/components/bundle.css">
+<script src="ds/jcap/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@600;700&amp;family=Lora:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+[data-theme="hoc-tap-dem"]{--shu:#e2674f;--success:#6cc7a8;--success-soft:#173029;--warning:#e5ad55;--warning-soft:#3a2d16;--danger:#f2958a;--danger-soft:#3d1f1b;--info:#8cc3e8;--score-good:#6cc7bf;--score-good-soft:#163130;--score-mid:#e5ad55;--score-mid-soft:#3a2d16;--score-low:#f2958a;--score-low-soft:#3d1f1b;--n5:#9ccf8f;--n5-soft:#1f2e1c;--n4:#86c4dc;--n4-soft:#17303a;--n3:#c7a6ea;--n3-soft:#2c2338}
+.kd{color:var(--sumi);font-family:var(--font-sans);background:var(--paper-100);min-height:100vh}
+.kd *{box-sizing:border-box}
+.kd h1,.kd h2,.kd h3,.kd h4,.kd p,.kd ol,.kd ul,.kd dl,.kd dd{margin:0;padding:0}
+.kd ol,.kd ul{list-style:none}
+.kd :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.kd .tn{font-variant-numeric:tabular-nums}
+.kd .num{font-family:"Lora",var(--font-mincho),serif;font-variant-numeric:lining-nums proportional-nums}
+.kd .mincho{font-family:var(--font-mincho)}
+.kd [lang=ja]{font-family:var(--font-jp)}
+.kd-wrap{max-width:1200px;margin:0 auto;padding:0 24px 56px;display:flex;flex-direction:column;gap:24px}
+/* thanh trên */
+.kd-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:64px;padding-top:8px}
+.kd-top .id{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;font-size:13px;line-height:20px;color:var(--sumi-muted)}
+.kd-top .acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kd-top .m-only{display:none}
+/* panel dùng chung */
+.kd-card{background:var(--paper-50);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)}
+.kd-sec{display:flex;flex-direction:column;gap:16px;padding:24px}
+.kd-sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.kd-sh h2{font-size:20px;line-height:28px;font-weight:700}
+.kd-sh h2 .n{margin-left:8px;font-size:15px;font-weight:600;color:var(--sumi-muted)}
+.kd-sh p{font-size:14px;line-height:22px;color:var(--sumi-muted)}
+.kd-h3{font-size:15px;line-height:24px;font-weight:700}
+.kd-mut{font-size:14px;line-height:22px;color:var(--sumi-muted)}
+.kd-hr{border:0;border-top:1px solid var(--line);margin:0}
+/* hero */
+.kd-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 248px;grid-template-areas:"cele cele" "hd side" "bd side" "ft side";column-gap:32px;row-gap:14px;padding:28px 32px 28px}
+.kd-hero .cele{grid-area:cele;display:flex;align-items:center;gap:10px;margin:-28px -32px 6px;padding:12px 32px;background:var(--sora);color:var(--on-sora);font-size:15px;line-height:24px;font-weight:700}
+.kd-hero .cele span{font-weight:500}
+.kd-hero .hd{grid-area:hd;display:flex;flex-direction:column;gap:12px}
+.kd-hero .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kd-hero h1{font-size:28px;line-height:38px;font-weight:700;overflow-wrap:anywhere}
+.kd-hero .bd{grid-area:bd;display:flex;flex-direction:column;gap:12px}
+.kd-hero .bd .sum{font-size:16px;line-height:26px;max-width:62ch}
+.kd-hero .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:14px;line-height:22px;color:var(--sumi-muted)}
+.kd-hero .meta b{color:var(--sumi);font-weight:600}
+.kd-hero .ft{grid-area:ft;display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.kd-hero .side{grid-area:side;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:8px 0}
+.kd-rank{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.kd-rank .k{font-family:var(--font-mincho);font-weight:700;font-size:28px;line-height:1;color:var(--ai)}
+.kd-rank .t{font-size:16px;line-height:24px;font-weight:700}
+.kd-ringwrap{position:relative;display:flex;flex-direction:column;align-items:center}
+/* con dấu */
+.kd-seal{position:absolute;right:-26px;top:-14px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;color:var(--shu);border:3px double currentColor;border-radius:10px;font-family:var(--font-mincho);font-weight:700;line-height:1.05;text-align:center;transform:rotate(-7deg);filter:url(#inkfx);mix-blend-mode:multiply;background:transparent}
+.kd-seal b{font-size:26px;font-weight:700}
+.kd-seal.m{width:96px;height:96px;right:-34px}
+.kd-seal.m b{font-size:13px;letter-spacing:.02em;white-space:pre-line}
+.kd-seal.off{color:var(--sumi-muted);border:2px dashed var(--line-strong);filter:none;mix-blend-mode:normal;font-size:12px}
+.kd-seal.off b{font-size:24px}
+[data-theme$="-dem"] .kd-seal{mix-blend-mode:normal}
+@keyframes kd-stamp{0%{transform:scale(1.7) rotate(-7deg);opacity:0}55%{transform:scale(.94) rotate(-7deg);opacity:1}100%{transform:scale(1) rotate(-7deg);opacity:1}}
+.kd-seal.fx{animation:kd-stamp .42s cubic-bezier(.2,.8,.2,1) .3s both}
+@keyframes kd-burst{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+.kd-burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.kd-burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;opacity:0;animation:kd-burst 2.8s cubic-bezier(.2,.7,.2,1) .35s 1 both}
+@media (prefers-reduced-motion:reduce){.kd-seal.fx{animation:none}.kd-burst{display:none}}
+/* nhắc nhở + khám phá */
+.kd-rem{align-items:center}
+.kd-rem .jc-alert__action{margin-top:10px}
+.kd-exp{display:flex;align-items:center;gap:20px;padding:20px 24px;background:var(--nami-soft);border:1px solid var(--line);border-radius:var(--radius-xl)}
+.kd-exp .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kd-exp .tx .ey{font-size:13px;line-height:20px;font-weight:600;color:var(--sumi-muted)}
+.kd-exp .tx .ti{font-size:17px;line-height:26px;font-weight:700}
+.kd-stp{--ink:var(--shu);position:relative;flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:84px;height:84px;color:var(--ink);border:3px solid var(--ink);border-radius:50%;transform:rotate(-5deg);filter:url(#inkfx);mix-blend-mode:multiply;font-family:var(--font-mincho);font-weight:700;font-size:11px;line-height:1.1;text-align:center}
+.kd-stp::before{content:"";position:absolute;inset:4px;border:1px solid var(--ink);border-radius:50%}
+[data-theme$="-dem"] .kd-stp{mix-blend-mode:normal}
+/* điểm theo từng phần */
+.kd-cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.kd-cell{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-left:1px solid var(--line);min-width:0}
+.kd-cell:first-child{border-left:0}
+.kd-cell .l{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;font-size:14px;line-height:20px;font-weight:600}
+.kd-cell .w{font-size:12px;line-height:16px;font-weight:600;color:var(--sumi-muted);white-space:nowrap}
+.kd-cell .v{display:flex;align-items:baseline;gap:3px}
+.kd-cell .v .num{font-size:36px;line-height:40px;font-weight:600}
+.kd-cell .v small{font-size:14px;font-weight:600;color:var(--sumi-muted)}
+.kd-cell .s{font-size:13px;line-height:20px;color:var(--sumi-muted)}
+.kd-cell.off{background:var(--paper-100)}
+.kd-cell.off .v .num{font-size:20px;line-height:40px;font-family:var(--font-sans);color:var(--sumi-muted);font-weight:600}
+.kd-lv{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.kd-lv.good{background:var(--score-good-soft);color:var(--score-good)}
+.kd-lv.mid{background:var(--score-mid-soft);color:var(--score-mid)}
+.kd-lv.low{background:var(--score-low-soft);color:var(--score-low)}
+.kd-2c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px}
+.kd-ms{display:flex;flex-direction:column;gap:2px}
+.kd-ms li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:14px;line-height:22px;border-top:1px solid var(--line)}
+.kd-ms li:first-child{border-top:0}
+.kd-ms .jc-icon{margin-top:1px;flex:none}
+.kd-ms .ok .jc-icon{color:var(--success)}
+.kd-ms .no .jc-icon{color:var(--warning)}
+.kd-ms .st{margin-left:auto;flex:none;font-size:13px;font-weight:600;color:var(--sumi-muted)}
+.kd-calc{display:flex;flex-direction:column;gap:10px}
+.kd-calc table{width:100%;border-collapse:collapse;font-size:14px;line-height:22px}
+.kd-calc th{text-align:left;font-weight:600;color:var(--sumi-muted);font-size:13px;padding:6px 0}
+.kd-calc td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+.kd-calc td.p{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;padding-left:12px}
+.kd-calc td small{display:block;font-size:13px;color:var(--sumi-muted)}
+.kd-calc tfoot td{font-weight:700;border-top:2px solid var(--line-strong)}
+.kd-rem .kd-ri{flex:none;display:inline-flex}
+.kd-rem .kd-ri{color:var(--warning)}
+.kd-ctr{display:flex;justify-content:center;gap:10px}
+.kd-small{font-size:13px;line-height:20px;color:var(--sumi-muted)}
+.kd-emb{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--ai-soft);color:var(--ai);font-family:var(--font-mincho);font-weight:700;font-size:18px;line-height:1}
+/* khung 2 cột */
+.kd-cols{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:24px;align-items:start}
+.kd-rail{display:flex;flex-direction:column;gap:16px}
+.kd-rc{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:var(--radius-xl)}
+.kd-attn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.kd-attn .num{font-size:28px;line-height:34px;font-weight:600}
+.kd-d{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:700}
+.kd-d.up{background:var(--score-good-soft);color:var(--score-good)}
+.kd-d.eq{background:var(--paper-200);color:var(--sumi-muted)}
+.kd-d.dn{background:var(--score-mid-soft);color:var(--score-mid)}
+.kd-d.first{background:var(--ai-soft);color:var(--ai)}
+.kd-dl{display:flex;flex-direction:column;gap:2px;margin-top:2px;border-top:1px solid var(--line)}
+.kd-dl>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:14px;line-height:22px}
+.kd-dl dt{color:var(--sumi-muted)}
+.kd-dl dd{font-weight:600;text-align:right}
+.kd-who{display:flex;align-items:center;gap:12px}
+.kd-who .nm{font-size:15px;line-height:24px;font-weight:700;margin-bottom:2px}
+/* omikuji */
+.kd-omi .stage{display:flex;gap:16px;align-items:center}
+.kd-omi .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.kd-omi .ti{font-size:16px;line-height:24px;font-weight:700}
+.kd-omi .rw{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kd-omi .acts{display:flex;flex-wrap:wrap;gap:8px}
+.kd-paper{flex:none;display:inline-flex;align-items:center;justify-content:center;width:64px;height:112px;border-radius:8px;border:1.5px solid var(--line-strong);background:var(--paper-100);box-shadow:var(--shadow-sm);font-family:var(--font-mincho);font-weight:700;writing-mode:vertical-rl;letter-spacing:.2em;font-size:15px;color:var(--sumi-muted);position:relative}
+.kd-paper::before{content:"";position:absolute;top:8px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--ai-soft);border:1px solid var(--ai)}
+.kd-paper.on{border:3px double var(--ai);color:var(--ai);font-size:34px;letter-spacing:.06em;background:var(--paper-50)}
+@keyframes kd-shk-a{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes kd-shk-b{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-8deg)}}
+.kd-paper.shake{animation:kd-shk-a .36s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.kd-paper.shake{animation:none;border-style:dashed}}
+/* nhận xét + lượt thoại */
+.kd-fbk{display:flex;flex-direction:column;gap:18px}
+.kd-fbk .gen{font-size:15px;line-height:26px;max-width:72ch}
+.kd-gi{gap:20px 32px}
+.kd-gi h3{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.kd-gi h3.g .jc-icon{color:var(--success)}
+.kd-gi h3.w .jc-icon{color:var(--warning)}
+.kd-gi ul,.kd-hl ul{display:flex;flex-direction:column;gap:8px}
+.kd-gi li{position:relative;padding-left:16px;font-size:14px;line-height:22px}
+.kd-gi li::before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--sumi-faint)}
+.kd-flu p{margin-top:4px}
+.kd-hl{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:var(--radius-lg);background:var(--paper-100)}
+.kd-hl li{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:22px}
+.kd-hl li span{color:var(--sumi-muted)}
+.kd-hl .jc-btn{align-self:flex-start}
+.kd-note{font-size:13px;line-height:20px;color:var(--sumi-muted)}
+.kd-th{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.kd-big{font-size:17px}
+.kd-tb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.kd-tbb{display:flex;gap:4px;flex-wrap:wrap}
+.kd-turns{display:flex;flex-direction:column;gap:16px}
+.kd-ctx{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 4px 8px;font-size:14px;line-height:22px;color:var(--sumi-muted)}
+.kd-ctx .who{font-size:13px;font-weight:600}
+.kd-ctx [lang]{color:var(--sumi)}
+.kd-me{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:var(--radius-lg);background:var(--paper-50);border:1px solid var(--line)}
+.kd-turns .bad>.kd-me{border-color:var(--score-low)}
+.kd-turns .warn>.kd-me{border-color:var(--score-mid)}
+.kd-mh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.kd-mh .nm{font-size:13px;line-height:20px;font-weight:600;color:var(--sumi-muted)}
+.kd-hint{font-size:13px;color:var(--sumi-muted)}
+.kd-vi{font-size:14px;line-height:22px;color:var(--sumi-muted)}
+.kd-tools{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin-left:-8px}
+.kd-ev{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:var(--radius-md);background:var(--paper-100)}
+.kd-ev .sum{font-size:14px;line-height:22px}
+.kd-ev .jc-fb{padding:8px 0}
+.kd-natok{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--success)}
+.kd-vm{font-size:13px;line-height:20px;color:var(--sumi-muted)}
+.kd-pl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* luyện gì tiếp */
+.kd-nx{display:flex;flex-direction:column}
+.kd-st{border-top:1px solid var(--line);padding:18px 0 4px}
+.kd-st:first-child{border-top:0;padding-top:4px}
+.kd-sth{display:flex;align-items:center;gap:12px;width:100%;padding:0 0 12px;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:default}
+.kd-sth .no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--ai);color:var(--on-ai);font-size:15px;font-weight:700}
+.kd-sth .ti{font-size:17px;line-height:26px;font-weight:700}
+.kd-sth .ct{font-size:14px;color:var(--sumi-muted);font-weight:600}
+.kd-sth .cv{display:none;margin-left:auto;color:var(--sumi-muted)}
+.kd-stb{display:flex;flex-direction:column;gap:12px;padding:0 0 18px 44px}
+.kd-row{display:flex;flex-wrap:wrap;gap:8px}
+.kd-wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kd-wk li,.kd-sh2 li{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:var(--radius-lg);border:1px solid var(--line);background:var(--paper-50)}
+.kd-wk .top,.kd-sh2 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.kd-wk .act,.kd-sh2 .act,.kd-scs .act{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px}
+.kd-wk .act .jc-btn:last-child{margin-left:auto}
+.kd-ex{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:var(--radius-md);background:var(--paper-100)}
+.kd-okmsg{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:var(--radius-lg);background:var(--success-soft);color:var(--success);font-size:14px;line-height:22px;font-weight:600}
+.kd-sh2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kd-sh2 .ti{font-size:15px;line-height:24px;font-weight:600}
+.kd-nxl{display:flex}
+.kd-scs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kd-scs li{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:var(--radius-lg);border:1px solid var(--line);background:var(--paper-50)}
+.kd-scs li.top1{background:var(--ai-soft);border-color:var(--ai)}
+.kd-scs .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kd-scs .pct{margin-left:auto;font-size:13px;font-weight:600;color:var(--sumi-muted)}
+.kd-scs .ti{font-size:16px;line-height:24px;font-weight:700}
+.kd-scs .mt{display:flex;align-items:center;gap:8px}
+.kd-scs .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kd-scs .act{margin-top:auto;padding-top:4px}
+.kd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 24px}
+.kd-bar .lk{display:flex;flex-wrap:wrap;gap:4px}
+.kd-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;width:min(420px,calc(100vw - 32px))}
+/* trạng thái */
+.kd-load{display:flex;flex-direction:column;gap:24px}
+.kd-skring{width:144px;height:144px;border-radius:50%;background:var(--paper-200)}
+.kd-skh{grid-template-areas:"hd side" "bd side" "ft side"}
+.kd-skc .kd-cell{min-height:150px}
+.kd-err{display:flex;flex-direction:column;gap:14px;max-width:720px}
+.kd-err .row{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:1100px){.kd-cols{grid-template-columns:minmax(0,1fr)}.kd-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.kd-cells{grid-template-columns:repeat(2,minmax(0,1fr))}.kd-cell:nth-child(3){border-left:0}.kd-cell:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:760px){
+  .kd-wrap{padding:0 16px 40px;gap:16px}
+  .kd-top{min-height:56px;padding-top:4px}
+  .kd-top .d-only{display:none}.kd-top .m-only{display:flex;margin-left:auto}
+  .kd-top .id{order:3;flex:1 1 100%;padding-left:12px}
+  .kd-sec{padding:18px 16px;gap:14px}
+  .kd-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"cele" "hd" "side" "bd" "ft";padding:20px 16px;row-gap:12px}
+  .kd-skh{grid-template-areas:"hd" "side" "bd" "ft"}
+  .kd-hero .cele{margin:-20px -16px 4px;padding:10px 16px;font-size:14px;flex-wrap:wrap}
+  .kd-hero h1{font-size:24px;line-height:32px}
+  .kd-hero .side{flex-direction:row;justify-content:flex-start;gap:20px;padding:4px 0}
+  .kd-hero .ft .jc-btn{flex:1 1 100%}
+  .kd-seal{right:-34px;top:-10px;width:68px;height:68px}.kd-seal b{font-size:21px}.kd-seal.m b{font-size:11px}
+  .kd-hero .side .kd-rank{flex-direction:column;align-items:flex-start;gap:2px;margin-left:24px}
+  .kd-exp{flex-wrap:wrap;padding:16px;gap:14px}.kd-exp .jc-btn{width:100%}
+  .kd-cell{padding:14px}.kd-cell .v .num{font-size:30px;line-height:34px}
+  .kd-2c{grid-template-columns:1fr;gap:20px}
+  .kd-rail{grid-template-columns:1fr}
+  .kd-rc{padding:16px}
+  .kd-pl{grid-template-columns:1fr}
+  .kd-me{padding:14px}
+  .kd-stb{padding-left:0}
+  .kd-sth{cursor:pointer;min-height:44px;padding-bottom:8px}.kd-sth .cv{display:inline-flex}
+  .kd-stb.is-col{display:none}
+  .kd-wk,.kd-sh2,.kd-scs{grid-template-columns:1fr}
+  .kd-bar{padding:16px;flex-direction:column;align-items:stretch;min-width:0}.kd-bar>.jc-btn{width:100%}.kd-bar .lk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0}.kd-bar .lk .jc-btn{min-width:0;white-space:normal;justify-content:flex-start;text-align:left;height:auto;min-height:44px}
+}
+/* ===== Hướng B: đọc theo ba tầng ===== */
+.kb-wrap{max-width:1200px;margin:0 auto;padding:0 24px 56px}
+.kb-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:start}
+.kb-main{display:flex;flex-direction:column;gap:28px;min-width:0}
+.kb-side{position:sticky;top:20px;display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:var(--radius-xl);background:var(--paper-50);border:1px solid var(--line)}
+.kb-side .sc{display:flex;align-items:center;gap:12px}
+.kb-side .sc .num{font-size:40px;line-height:44px;font-weight:600}
+.kb-side .sc .r{display:flex;flex-direction:column;gap:4px}
+.kb-side .sc .r b{font-size:15px;line-height:22px}
+.kb-toc{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:8px}
+.kb-toc a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:0 10px;margin:0 -10px;border-radius:var(--radius-md);font-size:14px;line-height:20px;font-weight:600;color:var(--sumi-muted);text-decoration:none}
+.kb-toc a:hover{background:var(--paper-100);color:var(--sumi)}
+.kb-toc a span{font-weight:500;font-variant-numeric:tabular-nums}
+.kb-side .cta{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.kb-side .cta .jc-btn{width:100%;justify-content:center}
+/* tiêu đề tầng */
+.kb-sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:14px}
+.kb-sh h2{font-size:22px;line-height:30px;font-weight:700}
+.kb-sh p{font-size:14px;line-height:22px;color:var(--sumi-muted)}
+.kb-sec{scroll-margin-top:16px}
+/* tầng 1 */
+.kb-res .verdict{display:flex;align-items:flex-start;gap:8px;font-size:16px;line-height:24px;font-weight:700}
+.kb-res .verdict .jc-icon{flex:none;margin-top:2px}
+.kb-res .verdict.ok{color:var(--success)}
+.kb-res .verdict.no{color:var(--warning)}
+.kb-miss{display:flex;flex-direction:column;gap:6px;margin-top:-4px}
+.kb-miss li{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--warning-soft);font-size:14px;line-height:22px}
+.kb-miss .jc-icon{flex:none;margin-top:1px;color:var(--warning)}
+.kb-delta{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:700}
+.kb-delta.up{background:var(--score-good-soft);color:var(--score-good)}
+.kb-delta.eq{background:var(--paper-100);color:var(--sumi-muted)}
+.kb-delta.dn{background:var(--score-mid-soft);color:var(--score-mid)}
+.kb-delta.first{background:var(--ai-soft);color:var(--ai)}
+.kb-stamp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border-radius:var(--radius-md);background:var(--nami-soft);font-size:14px;line-height:22px}
+.kb-stamp .jc-icon{color:var(--shu)}
+.kb-stamp b{font-family:var(--font-mincho)}
+/* tầng 2 */
+.kb-keep{display:flex;align-items:flex-start;gap:8px;margin-bottom:14px;font-size:14px;line-height:22px;color:var(--sumi-muted)}
+.kb-keep .jc-icon{flex:none;color:var(--success);margin-top:1px}
+.kb-keep b{color:var(--sumi);font-weight:600}
+.kb-issues{display:flex;flex-direction:column;gap:16px}
+.kb-is{display:flex;flex-direction:column;gap:14px;padding:22px 24px;border-radius:var(--radius-xl);background:var(--paper-50);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.kb-is .ih{display:flex;align-items:flex-start;gap:14px}
+.kb-is .no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--ai);color:var(--on-ai);font-size:15px;font-weight:700}
+.kb-is .it{font-size:17px;line-height:26px;font-weight:700}
+.kb-is .im{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;line-height:20px;color:var(--sumi-muted)}
+.kb-is .ctx{font-size:14px;line-height:22px;color:var(--sumi-muted);padding-left:46px}
+.kb-is .ctx [lang]{color:var(--sumi)}
+.kb-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-left:46px}
+.kb-cmp>div{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:var(--radius-lg);min-width:0}
+.kb-cmp .said{background:var(--paper-100)}
+.kb-cmp .better{background:var(--success-soft)}
+.kb-cmp .lb{display:flex;align-items:center;gap:6px;font-size:13px;line-height:20px;font-weight:700;color:var(--sumi-muted)}
+.kb-cmp .better .lb{color:var(--success)}
+.kb-cmp .vi{font-size:14px;line-height:22px;color:var(--sumi-muted)}
+.kb-why{display:flex;align-items:flex-start;gap:8px;margin-left:46px;font-size:15px;line-height:24px}
+.kb-why .jc-icon{flex:none;color:var(--ai);margin-top:2px}
+.kb-is .acts{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-left:-8px}
+.kb-is .acts .jc-btn{margin-left:6px}
+.kb-is .kd-ev{margin-left:46px}
+.kb-more-n{margin-top:12px;font-size:14px;line-height:22px;color:var(--sumi-muted)}
+.kb-wk{display:flex;flex-direction:column;gap:12px;margin-top:20px;padding:20px 24px;border-radius:var(--radius-xl);border:1px solid var(--line);background:var(--paper-50)}
+.kb-wk .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.kb-wk h3{font-size:16px;line-height:24px;font-weight:700}
+.kb-wk h3 span{margin-left:6px;font-weight:600;color:var(--sumi-muted)}
+.kb-wk .btns{display:flex;flex-wrap:wrap;gap:6px}
+.kb-chips{display:flex;flex-wrap:wrap;gap:8px}
+.kb-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border-radius:var(--radius-lg);border:1px solid var(--line-strong);background:var(--paper-50);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.kb-chip:hover{background:var(--paper-100)}
+.kb-chip .jc-icon{flex:none;color:var(--sumi-muted)}
+.kb-chip.on{border-color:var(--success);background:var(--success-soft)}
+.kb-chip.on .jc-icon{color:var(--success)}
+.kb-chip .t{display:flex;flex-direction:column}
+.kb-chip .t span:first-child{font-family:var(--font-jp);font-size:15px;line-height:22px;font-weight:600}
+.kb-chip .t span:last-child{font-size:12px;line-height:16px;color:var(--sumi-muted)}
+/* bước tiếp theo */
+.kb-next{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:8px 20px;padding:22px 24px;border-radius:var(--radius-xl);background:var(--ai-soft)}
+.kb-next .emb{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--paper-50);color:var(--ai);font-family:var(--font-mincho);font-weight:700;font-size:24px}
+.kb-next .w{display:flex;flex-direction:column;gap:4px;min-width:0}
+.kb-next .ey{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kb-next .ti{font-size:19px;line-height:28px;font-weight:700}
+.kb-next .ds{font-size:14px;line-height:22px;color:var(--sumi-muted)}
+.kb-next .b{display:flex;flex-direction:column;gap:8px}
+.kb-alt{margin-top:12px}
+.kb-alt ul{display:flex;flex-direction:column;margin-top:8px;border-radius:var(--radius-xl);border:1px solid var(--line);background:var(--paper-50);overflow:hidden}
+.kb-alt li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 20px}
+.kb-alt li+li{border-top:1px solid var(--line)}
+.kb-alt .w{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kb-alt .w b{font-size:15px;line-height:22px}
+.kb-alt .w span{font-size:13px;line-height:20px;color:var(--sumi-muted)}
+.kb-alt .k{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:18px;font-weight:700;color:var(--sumi-muted)}
+/* tầng 3 */
+.kb-acc{border-radius:var(--radius-xl);border:1px solid var(--line);background:var(--paper-50);overflow:hidden}
+.kb-acc+.kb-acc{margin-top:12px}
+.kb-ah{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;width:100%;min-height:64px;padding:16px 24px;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.kb-ah:hover{background:var(--paper-100)}
+.kb-ah .t{font-size:16px;line-height:24px;font-weight:700}
+.kb-ah .s{grid-column:1;font-size:14px;line-height:22px;color:var(--sumi-muted)}
+.kb-ah .cv{grid-row:1 / span 2;grid-column:2;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ai)}
+.kb-mini{grid-column:1;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:4px}
+.kb-mini span{display:inline-flex;align-items:baseline;gap:6px;font-size:13px;line-height:20px;color:var(--sumi-muted)}
+.kb-mini b{font-size:16px;color:var(--sumi);font-variant-numeric:tabular-nums}
+.kb-ab{display:flex;flex-direction:column;gap:18px;padding:4px 24px 24px;border-top:1px solid var(--line);padding-top:20px}
+/* phần thưởng */
+.kb-rew{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.kb-att-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,auto);gap:16px 32px;align-items:center}
+.kb-att-in .info{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kb-rew>section{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:var(--radius-xl);background:var(--paper-50);border:1px solid var(--line);min-width:0}
+.kb-links{display:flex;flex-wrap:wrap;gap:4px;padding-top:8px;border-top:1px solid var(--line)}
+/* luồng từng bước */
+.kb-flow{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+
+/* chuyển động khi đổi nội dung */
+@keyframes kbF0{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes kbF1{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes kbB0{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+@keyframes kbB1{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+@keyframes kbM0{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes kbM1{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes kbT0{from{opacity:0}to{opacity:1}}
+@keyframes kbT1{from{opacity:0}to{opacity:1}}
+@keyframes kbReveal{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.kb-main>*{animation-duration:.34s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:backwards}
+.kb-dir-f.kb-a0>*{animation-name:kbF0}.kb-dir-f.kb-a1>*{animation-name:kbF1}
+.kb-dir-b.kb-a0>*{animation-name:kbB0}.kb-dir-b.kb-a1>*{animation-name:kbB1}
+.kb-dir-m.kb-a0>*{animation-name:kbM0}.kb-dir-m.kb-a1>*{animation-name:kbM1}
+.kb-dir-m>*:nth-child(2){animation-delay:.05s}.kb-dir-m>*:nth-child(3){animation-delay:.1s}.kb-dir-m>*:nth-child(4){animation-delay:.15s}.kb-dir-m>*:nth-child(n+5){animation-delay:.2s}
+.kb-main>.kb-fh,.kb-main>.kb-ff{animation:none}
+.kb-a0 .kb-fh h2{animation:kbT0 .3s ease-out backwards}.kb-a1 .kb-fh h2{animation:kbT1 .3s ease-out backwards}
+/* mở và thu gọn: chiều cao chạy mượt, nội dung hiện dần */
+.kb-col{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .28s cubic-bezier(.4,0,.2,1),opacity .16s ease,margin-top .28s cubic-bezier(.4,0,.2,1),visibility 0s linear .28s}
+.kb-col.open{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .34s cubic-bezier(.2,.8,.2,1),opacity .26s ease .06s,margin-top .34s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.kb-col{overflow:hidden}
+.kb-colin{min-height:0;overflow:hidden;contain:paint}
+.kb-ah .cv .jc-icon,.kd .jc-btn[aria-expanded] .jc-icon{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.kb-ah[aria-expanded="true"] .cv .jc-icon,.kd .jc-btn[aria-expanded="true"] .jc-icon{transform:rotate(180deg)}
+.kb-col-is{margin-top:-14px}.kb-col-is.open{margin-top:0}
+.kb-col-me{margin-top:-10px}.kb-col-me.open{margin-top:0}
+.kb-alt .kb-colin>ul{margin-top:8px}
+/* rời đi trước khi nội dung mới vào */
+@keyframes kbOutF{to{opacity:0;transform:translateX(-24px)}}
+@keyframes kbOutB{to{opacity:0;transform:translateX(24px)}}
+@keyframes kbOutM{to{opacity:0;transform:translateY(8px)}}
+.kb-main.kb-leave-f>*:not(.kb-fh):not(.kb-ff){animation:kbOutF .17s cubic-bezier(.4,0,1,1) forwards!important}
+.kb-main.kb-leave-b>*:not(.kb-fh):not(.kb-ff){animation:kbOutB .17s cubic-bezier(.4,0,1,1) forwards!important}
+.kb-main.kb-leave-m>*:not(.kb-fh):not(.kb-ff){animation:kbOutM .17s cubic-bezier(.4,0,1,1) forwards!important}
+/* đổi bộ lọc lượt thoại */
+@keyframes kbL0{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes kbL1{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kb-t0>li{animation:kbL0 .26s ease-out backwards}.kb-t1>li{animation:kbL1 .26s ease-out backwards}
+.kb-t0>li:nth-child(2),.kb-t1>li:nth-child(2){animation-delay:.03s}.kb-t0>li:nth-child(3),.kb-t1>li:nth-child(3){animation-delay:.06s}.kb-t0>li:nth-child(n+4),.kb-t1>li:nth-child(n+4){animation-delay:.09s}
+/* lưu thẻ, lá quẻ */
+.kb-chip{transition:background-color .2s ease,border-color .2s ease}
+.kb-chip .jc-icon{transition:color .2s ease}
+@keyframes kbFlip{0%{transform:rotateY(90deg);opacity:.3}100%{transform:none;opacity:1}}
+.kd-paper.on{animation:kbFlip .42s cubic-bezier(.2,.8,.2,1)}
+.kd-omi .txt{transition:opacity .2s ease}
+.kb-bars i{transition:background-color .3s ease}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){.kb-main>*,.kb-fh h2,.kb-t0>li,.kb-t1>li,.kd-paper.on{animation:none!important}.kb-bars i,.kb-col,.kb-col.open,.kb-chip,.kb-chip .jc-icon,.kb-ah .cv .jc-icon,.kd .jc-btn[aria-expanded] .jc-icon{transition:none!important}html{scroll-behavior:auto}}
+
+/* thanh trên: một nhóm thao tác gọn */
+.kb-top{justify-content:space-between;gap:8px 16px}
+.kb-tools{display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:var(--paper-50);border:1px solid var(--line)}
+.kb-tools .jc-btn{border-radius:999px}
+.kb-tools .sep{width:1px;height:20px;margin:0 4px;background:var(--line)}
+.kd-top .kb-tools.m-only{display:none}
+@media (max-width:760px){.kd-top .kb-tools.d-only{display:none}.kd-top .kb-tools.m-only{display:flex;margin-left:auto}.kb-tools{gap:0;padding:2px}.kb-tools .jc-iconbtn{width:36px;height:36px;border-radius:999px}.kb-tools .sep{margin:0 2px}.kb-top>.jc-btn{padding-left:8px;padding-right:8px}}
+/* Omikuji: một hộp quẻ đứng riêng, không khung */
+.kb-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kb-omk{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;width:280px;max-width:100%;justify-self:center}
+.kb-stage{position:relative;height:196px;width:280px;max-width:100%}
+.kb-box{position:absolute;left:30px;bottom:0;display:block;padding:0;border:0;background:transparent;cursor:pointer;border-radius:24px;transform:translateX(50px);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.is-revealed .kb-box,.is-claiming .kb-box,.is-claimed .kb-box,.is-error .kb-box{transform:none}
+.kb-box:disabled{cursor:default}
+.kb-box:not(:disabled):hover{transform:translate(50px,-4px)}
+.kb-box:focus-visible{outline:2px solid var(--focus);outline-offset:6px}
+.kb-box svg{display:block;overflow:visible;background:transparent!important;color:inherit}
+/* hộp gỗ: màu lấy từ token Credit (gỗ), son cho dây và dấu; hộp luôn dùng bảng màu sáng để giữ chất gỗ ở cả chế độ tối */
+.kb-box .sh{fill:var(--sumi);opacity:.18}
+.kb-box .wd{fill:var(--credit-coin)}
+.kb-box .shd-l{fill:var(--credit);opacity:.42}
+.kb-box .shd-r{fill:var(--credit);opacity:.26}
+.kb-box .shd-f{fill:url(#kbWoodF)}
+.kb-box .gs-a{stop-color:var(--credit);stop-opacity:.22}
+.kb-box .gs-b{stop-color:var(--credit-soft);stop-opacity:.28}
+.kb-box .gs-c{stop-color:var(--credit);stop-opacity:.14}
+.kb-box .gv-a{stop-color:var(--credit-soft);stop-opacity:.9}
+.kb-box .gv-b{stop-color:var(--credit-coin);stop-opacity:1}
+.kb-box .grain{fill:none;stroke:var(--credit);stroke-width:.9;stroke-linecap:round;opacity:.28}
+.kb-box .grain.lt{opacity:.2}
+.kb-box .edge{fill:none;stroke:var(--credit-soft);stroke-width:1.2;opacity:.55}
+.kb-box .base{fill:var(--credit);opacity:.82}
+.kb-box .top{fill:url(#kbWoodV);stroke:var(--credit);stroke-opacity:.35;stroke-width:.8}
+.kb-box .top-hl{fill:none;stroke:var(--credit-soft);stroke-width:1.2;stroke-linecap:round;opacity:.8}
+.kb-box .hole{fill:var(--credit);opacity:.9}
+.kb-box .cord{fill:none;stroke:var(--shu);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.kb-box .lbl{fill:var(--paper-50);stroke:var(--credit);stroke-opacity:.25;stroke-width:.8}
+.kb-box .lbt{fill:var(--sumi);font-family:var(--font-mincho);font-weight:700;font-size:12.5px;letter-spacing:1.5px}
+.kb-box .seal{fill:var(--shu)}
+.kb-box .wood{fill:var(--credit-soft);stroke:var(--credit);stroke-opacity:.45;stroke-width:.8}
+.kb-box .tip{fill:var(--shu)}
+.kb-box .bx{transform-box:view-box;transform-origin:60px 158px}
+.kb-box .stk{transform:translateY(17px);transition:transform .6s cubic-bezier(.18,.9,.25,1.15)}
+.kb-box .hole-in{fill:var(--sumi);opacity:.35}
+.kb-box .wood-ln{stroke:var(--credit);stroke-opacity:.25;stroke-width:.7}
+/* mời bấm: lắc nhẹ theo nhịp */
+@keyframes kbIdle{0%,58%,100%{transform:rotate(0)}63%{transform:rotate(-10deg) translateY(-3px)}69%{transform:rotate(9deg) translateY(-4px)}75%{transform:rotate(-7deg) translateY(-2px)}81%{transform:rotate(5deg) translateY(-2px)}87%{transform:rotate(-2.5deg)}93%{transform:rotate(1deg)}}
+@keyframes kbStick{0%,58%,100%{transform:translateY(17px)}64%{transform:translateY(5px)}70%{transform:translateY(15px)}76%{transform:translateY(8px)}83%{transform:translateY(16px)}90%{transform:translateY(17px)}}
+.is-unclaimed .kb-box .bx{animation:kbIdle 2.6s cubic-bezier(.45,.05,.55,.95) .5s infinite}
+.is-unclaimed .kb-box .stk{animation:kbStick 2.6s cubic-bezier(.45,.05,.55,.95) .5s infinite}
+.is-unclaimed .kb-box:hover .bx,.is-unclaimed .kb-box:hover .stk,.is-unclaimed .kb-box:focus-visible .bx,.is-unclaimed .kb-box:focus-visible .stk{animation-play-state:paused}
+@keyframes kbRing{0%,56%{transform:scale(.85);opacity:0}62%{transform:scale(.9);opacity:.5}100%{transform:scale(1.4);opacity:0}}
+.is-unclaimed .kb-box::before{content:"";position:absolute;left:50%;top:54%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:2px solid var(--credit-coin);opacity:0;animation:kbRing 2.6s ease-out .5s infinite;pointer-events:none}
+/* xóc quẻ */
+@keyframes kbShake{0%{transform:rotate(0)}12%{transform:rotate(-13deg) translateY(-2px)}30%{transform:rotate(11deg) translateY(-3px)}48%{transform:rotate(-10deg) translateY(-2px)}66%{transform:rotate(9deg) translateY(-3px)}84%{transform:rotate(-6deg) translateY(-1px)}100%{transform:rotate(0)}}
+.is-shaking .kb-box .bx{animation:kbShake .7s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes kbRattle{0%,100%{transform:translateY(15px)}35%{transform:translateY(3px)}70%{transform:translateY(11px)}}
+.is-shaking .kb-box .stk{transform:translateY(8px);animation:kbRattle .35s ease-in-out infinite}
+/* que quẻ trồi lên */
+.is-revealed .kb-box .stk,.is-claiming .kb-box .stk,.is-claimed .kb-box .stk,.is-error .kb-box .stk{transform:translateY(-36px)}
+/* lá quẻ */
+@keyframes kbSlip{0%{opacity:0;transform:translate(-70px,40px) rotate(-18deg) scale(.35)}60%{opacity:1;transform:translate(4px,-6px) rotate(3deg) scale(1.04)}100%{opacity:1;transform:none}}
+.kb-slip{position:absolute;right:14px;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;padding:12px 8px 14px;background:var(--paper-50);border:1px solid var(--line-strong);border-radius:6px;box-shadow:var(--shadow-md);transform:rotate(4deg);animation:kbSlip .62s cubic-bezier(.2,.8,.2,1) .45s backwards}
+.kb-slip::before{content:"";position:absolute;inset:4px;border:1px solid var(--shu);border-radius:3px;opacity:.5;pointer-events:none}
+.kb-slip .hd{font-family:var(--font-mincho);font-size:11px;letter-spacing:3px;color:var(--shu)}
+.kb-slip b{font-family:var(--font-mincho);font-weight:700;font-size:40px;line-height:1.05;color:var(--shu);writing-mode:vertical-rl;letter-spacing:4px}
+.kb-slip .vi{font-size:12px;line-height:16px;font-weight:700;color:var(--sumi-muted)}
+.kb-slip .knot{position:absolute;left:-6px;right:-6px;top:46%;height:10px;background:var(--paper-200);border:1px solid var(--line-strong);border-radius:2px;transform:rotate(-6deg)}
+@keyframes kbSpark{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+.kb-sparks{position:absolute;left:50%;top:45%;width:0;height:0;pointer-events:none}
+.kb-sparks i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;opacity:0;animation:kbSpark 1.6s cubic-bezier(.2,.7,.2,1) .35s 1 both}
+.kb-cap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:36px}
+.kb-cap .ti.is-empty{visibility:hidden}
+.kb-err{display:flex;align-items:center;justify-content:center;gap:4px;font-size:14px;line-height:20px;font-weight:600;color:var(--danger)}
+.kb-cap .ti{font-size:17px;line-height:26px;font-weight:700}
+.kb-cap .rw{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.kb-cap .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}
+.kb-cap .jc-alert{text-align:left}
+@media (prefers-reduced-motion:reduce){.kb-box .bx,.kb-box .stk,.kb-box::before,.kb-slip,.kb-sparks i{animation:none!important}.kb-box,.kb-box .stk{transition:none}.is-unclaimed .kb-box::before{display:none}}
+.kb-fh{display:flex;flex-direction:column;gap:10px}
+.kb-ph{display:flex;justify-content:flex-end;margin-bottom:-12px}
+@media (max-width:760px){.kb-ph{justify-content:flex-start;margin-bottom:-8px}}
+.kb-fh .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kb-fh .st{font-size:13px;line-height:20px;font-weight:700;color:var(--sumi-muted)}
+.kb-fh h2{font-size:22px;line-height:30px;font-weight:700}
+.kb-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.kb-bars i{height:4px;border-radius:2px;background:var(--line)}
+.kb-bars i.on{background:var(--ai)}
+.kb-ff{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 18px;background:var(--paper-100);border-top:1px solid var(--line)}
+.kb-ff .l{flex:none;display:flex;align-items:center}
+.kb-ff .l .jc-iconbtn{width:40px;height:40px}
+.kb-ff .r{display:flex;align-items:center;gap:16px;min-width:0}
+.kb-ff .hint{font-size:14px;line-height:20px;color:var(--sumi-muted);text-align:right}
+@media (max-width:760px){.kb-ff{flex-wrap:nowrap;align-items:flex-end;padding:10px 0 14px;gap:10px}.kb-ff .r{flex:1 1 auto;flex-direction:column;align-items:stretch;gap:6px}.kb-ff .r .jc-btn{justify-content:center}.kb-ff .hint{text-align:left;font-size:13px}.kb-ff .l:empty{display:none}}
+.kb-res .kd-seal{right:-46px;top:-22px}.kb-res .kd-seal.m{right:-56px;top:-26px}
+.kb-flow .kb-hero-ft{display:none}
+/* điện thoại: thanh nút dính đáy */
+.kb-mbar{display:none}
+@media (max-width:1100px){
+  .kb-grid{grid-template-columns:minmax(0,1fr)}
+  .kb-side{display:none}
+  .kb-mbar{position:sticky;bottom:0;z-index:20;display:flex;gap:8px;margin:20px -24px 0;padding:12px 24px 16px;background:var(--paper-50);border-top:1px solid var(--line);box-shadow:var(--shadow-md)}
+  .kb-mbar .jc-btn:first-child{flex:1 1 auto;justify-content:center}
+}
+@media (max-width:760px){
+  .kb-wrap{padding:0 16px 0}
+  .kb-main{gap:24px}
+  .kb-sh h2,.kb-fh h2{font-size:20px;line-height:28px}
+  .kb-is{padding:16px;gap:12px}
+  .kb-is .ih{gap:10px}
+  .kb-is .ctx,.kb-cmp,.kb-why,.kb-is .kd-ev{margin-left:0;padding-left:0}
+  .kb-is .acts{margin-left:-8px}
+  .kb-cmp{grid-template-columns:minmax(0,1fr)}
+  .kb-res .side{gap:12px}
+  .kb-res .kd-ringwrap{flex-direction:row;align-items:center;gap:12px}
+  .kb-res .kd-seal,.kb-res .kd-seal.m{position:static;flex:none;width:76px;height:76px}
+  .kb-res .kd-seal.m b{font-size:10px}
+  .kb-res .side .kd-rank{margin-left:0;min-width:0;white-space:normal}
+  .kb-wk{padding:16px}
+  .kb-next{grid-template-columns:44px minmax(0,1fr);padding:16px}
+  .kb-next .emb{width:44px;height:44px;font-size:19px}
+  .kb-next .b{grid-column:1 / -1}
+  .kb-next .b .jc-btn{width:100%;justify-content:center}
+  .kb-ah{padding:14px 16px}
+  .kb-ab{padding:16px}
+  .kb-rew{grid-template-columns:minmax(0,1fr)}
+  .kb-att-in{grid-template-columns:minmax(0,1fr)}
+  .kb-att-in .kb-omk{width:100%;padding-top:12px;border-top:1px solid var(--line)}
+  .kb-att-in .kb-stage{margin:0 auto}
+  .kb-alt li{padding:14px 16px}
+  .kb-mbar{margin:16px -16px 0;padding:12px 16px 16px}
+  .kb-links{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .kb-links .jc-btn{min-width:0;white-space:normal;justify-content:flex-start;text-align:left;height:auto;min-height:44px}
+}
+
+</style>
+</helmet>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="inkfx" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n1"/>
+  <feDisplacementMap in="SourceGraphic" in2="n1" scale="1.7" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="11" result="n2"/>
+  <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.6 2.75" result="m"/>
+  <feComposite in="d" in2="m" operator="in"/>
+</filter></defs></svg>
+<div class="kd" data-theme="{{v.theme}}">
+<div class="kb-wrap">
+<header class="kd-top kb-top">
+  <x-import component-from-global-scope="JCAP.Button" variant="ghost" icon="arrow_back" on-click="{{v.back}}">{{v.backLabel}}</x-import>
+  <div class="kb-tools d-only" role="group" aria-label="Thao tác với kết quả">
+    <sc-if value="{{v.isPage}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="view_carousel" on-click="{{v.toFlow}}">Xem gọn từng bước</x-import><span class="sep" aria-hidden="true"></span></sc-if>
+    <x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="{{v.copyIcon}}" on-click="{{v.copy}}">{{v.copyLabel}}</x-import>
+    <x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="print" on-click="{{v.noop}}">In hoặc lưu PDF</x-import>
+    <span class="sep" aria-hidden="true"></span>
+    <x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="query_stats" on-click="{{v.noop}}">Năng lực cá nhân</x-import>
+  </div>
+  <div class="kb-tools m-only" role="group" aria-label="Thao tác với kết quả">
+    <sc-if value="{{v.isPage}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="JCAP.IconButton" icon="view_carousel" label="Xem gọn từng bước" variant="ghost" size="sm" on-click="{{v.toFlow}}"></x-import><span class="sep" aria-hidden="true"></span></sc-if>
+    <x-import component-from-global-scope="JCAP.IconButton" icon="{{v.copyIcon}}" label="{{v.copyLabel}}" variant="ghost" size="sm" on-click="{{v.copy}}"></x-import>
+    <x-import component-from-global-scope="JCAP.IconButton" icon="print" label="In hoặc lưu PDF" variant="ghost" size="sm" on-click="{{v.noop}}"></x-import>
+    <span class="sep" aria-hidden="true"></span>
+    <x-import component-from-global-scope="JCAP.IconButton" icon="query_stats" label="Năng lực cá nhân" variant="ghost" size="sm" on-click="{{v.noop}}"></x-import>
+  </div>
+</header>
+
+<div class="{{v.layoutCls}}">
+<div class="{{v.mainCls}}">
+
+
+<sc-if value="{{v.isFlow}}" hint-placeholder-val="{{false}}">
+<div class="kb-fh">
+  <div class="row"><span class="st">Bước {{v.step}}/4</span><x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="article" on-click="{{v.toPage}}">Xem toàn bộ kết quả</x-import></div>
+  <div class="kb-bars" aria-hidden="true"><sc-for list="{{v.bars}}" as="b" hint-placeholder-count="4"><i class="{{b.cls}}"></i></sc-for></div>
+  <h2 id="kb-fh">{{v.stepTitle}}</h2>
+</div>
+</sc-if>
+
+<sc-if value="{{v.showRes}}" hint-placeholder-val="{{true}}">
+<section class="kd-card kd-hero kb-res kb-sec" id="kb-res" aria-labelledby="kb-h1">
+  <sc-if value="{{v.cele}}" hint-placeholder-val="{{false}}"><p class="cele"><x-import component-from-global-scope="JCAP.Icon" name="celebration" size="{{v.i24}}" fill="{{v.yes}}"></x-import>{{v.celeText}}<span>{{v.celeSub}}</span></p></sc-if>
+  <div class="hd">
+    <div class="chips">
+      <x-import component-from-global-scope="JCAP.JlptBadge" level="{{v.lvl}}"></x-import>
+      <x-import component-from-global-scope="JCAP.Badge" tone="{{v.passTone}}" icon="{{v.passIcon}}">{{v.passLabel}}</x-import>
+      <sc-for list="{{v.badges}}" as="b" hint-placeholder-count="1"><x-import component-from-global-scope="JCAP.Badge" tone="ai" icon="bolt">{{b}}</x-import></sc-for>
+    </div>
+    <h1 id="kb-h1">{{v.title}}</h1>
+  </div>
+  <div class="bd">
+    <p class="{{v.verdictCls}}"><x-import component-from-global-scope="JCAP.Icon" name="{{v.passIcon}}" size="{{v.i20}}" fill="{{v.yes}}"></x-import><span>{{v.verdict}}</span></p>
+    <sc-if value="{{v.hasMiss}}" hint-placeholder-val="{{false}}">
+      <ul class="kb-miss"><sc-for list="{{v.miss}}" as="m" hint-placeholder-count="1"><li><x-import component-from-global-scope="JCAP.Icon" name="radio_button_unchecked" size="{{v.i18}}"></x-import><span>Chưa xong: <b>{{m}}</b></span></li></sc-for></ul>
+    </sc-if>
+    <p class="sum">{{v.sumLine}}</p>
+    <p class="meta"><span class="{{v.dCls}}"><x-import component-from-global-scope="JCAP.Icon" name="{{v.dIcon}}" size="{{v.i16}}"></x-import>{{v.dTxt}}</span><span>Lần #{{v.attN}}</span><span>Hoàn thành lúc <b class="tn">{{v.when}}</b> (giờ Việt Nam)</span><span class="tn">Mã buổi #{{v.id}}</span></p>
+    <sc-if value="{{v.explore}}" hint-placeholder-val="{{false}}"><p class="kb-stamp"><x-import component-from-global-scope="JCAP.Icon" name="train" size="{{v.i20}}"></x-import><span>Bạn nhận được con dấu ga <b lang="ja">{{v.stampName}}</b> trên Bản đồ Khám phá</span><x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="map" on-click="{{v.noop}}">Mở Bản đồ</x-import></p></sc-if>
+  </div>
+  <div class="side">
+    <div class="kd-ringwrap">
+      <sc-if value="{{v.fx}}" hint-placeholder-val="{{false}}"><div class="kd-burst" aria-hidden="true"><sc-for list="{{v.burst}}" as="d" hint-placeholder-count="14"><i style="{{d.style}}"></i></sc-for></div></sc-if>
+      <x-import component-from-global-scope="JCAP.ScoreRing" value="{{v.score}}" size="{{v.i136}}"></x-import>
+      <span class="{{v.sealCls}}" role="img" aria-label="{{v.sealAria}}" lang="ja"><b>{{v.sealText}}</b></span>
+    </div>
+    <p class="kd-rank"><span class="k" lang="ja">{{v.rankK}}</span><span class="t">{{v.rankT}}</span></p>
+  </div>
+  <sc-if value="{{v.isPage}}" hint-placeholder-val="{{true}}">
+  <div class="ft">
+    <x-import component-from-global-scope="JCAP.Button" variant="primary" icon="{{v.cta1Icon}}" on-click="{{v.cta1}}">{{v.cta1Label}}</x-import>
+    <x-import component-from-global-scope="JCAP.Button" variant="secondary" icon="{{v.cta2Icon}}" on-click="{{v.cta2}}">{{v.cta2Label}}</x-import>
+    <sc-if value="{{v.notPass}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="JCAP.Button" variant="ghost" icon="query_stats" on-click="{{v.noop}}">Xem Năng lực cá nhân</x-import></sc-if>
+  </div>
+  </sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{v.showFix}}" hint-placeholder-val="{{true}}">
+<section class="kb-sec" id="kb-fix" aria-labelledby="kb-fix-h">
+  <sc-if value="{{v.isPage}}" hint-placeholder-val="{{true}}"><div class="kb-sh"><h2 id="kb-fix-h">{{v.fixTitle}}</h2></div></sc-if>
+  <sc-if value="{{v.noIssue}}" hint-placeholder-val="{{false}}"><div class="kd-card kd-sec"><x-import component-from-global-scope="JCAP.EmptyState" icon="task_alt" title="{{v.noIssueTitle}}" compact="{{v.yes}}">{{v.noIssueText}}</x-import></div></sc-if>
+  <ol class="kb-issues">
+    <sc-for list="{{v.issues}}" as="i" hint-placeholder-count="3">
+    <li class="kb-is">
+      <div class="ih"><span class="no">{{i.n}}</span><div><p class="it">{{i.title}}</p><p class="im"><span>Lượt {{i.turn}}</span><span class="{{i.lvCls}}">{{i.lvWord}}</span><sc-if value="{{i.hint}}" hint-placeholder-val="{{false}}"><span class="tn">{{i.hint}}</span></sc-if></p></div></div>
+      <p class="ctx">Nhân vật hỏi: <span lang="ja">{{i.aiJp}}</span> <span>({{i.aiVi}})</span></p>
+      <div class="kb-cmp">
+        <div class="said"><p class="lb"><x-import component-from-global-scope="JCAP.Icon" name="record_voice_over" size="{{v.i16}}"></x-import>Bạn đã nói</p><x-import component-from-global-scope="JCAP.JpText" text="{{i.jp}}" furigana="{{v.yes}}" size="md"></x-import></div>
+        <div class="better"><p class="lb"><x-import component-from-global-scope="JCAP.Icon" name="check_circle" size="{{v.i16}}" fill="{{v.yes}}"></x-import>Nên nói</p><x-import component-from-global-scope="JCAP.JpText" text="{{i.natJp}}" furigana="{{v.yes}}" size="md"></x-import><p class="vi">{{i.natVi}}</p></div>
+      </div>
+      <p class="kb-why"><x-import component-from-global-scope="JCAP.Icon" name="lightbulb" size="{{v.i20}}"></x-import><span>{{i.why}}</span></p>
+      <div class="acts">
+        <x-import component-from-global-scope="JCAP.IconButton" icon="volume_up" label="Nghe câu mẫu" variant="ghost" size="sm" on-click="{{v.noop}}"></x-import>
+        <x-import component-from-global-scope="JCAP.IconButton" icon="content_copy" label="Chép câu" variant="ghost" size="sm" on-click="{{v.copyLine}}"></x-import>
+        <x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="{{i.evIcon}}" aria-expanded="{{i.open}}" on-click="{{i.tog}}">{{i.evLabel}}</x-import>
+      </div>
+      <div class="{{i.colCls}}"><div class="kb-colin">
+      <div class="kd-ev">
+        <sc-for list="{{i.items}}" as="it" hint-placeholder-count="1"><x-import component-from-global-scope="JCAP.FeedbackItem" tone="{{it.tone}}" title="{{it.title}}">{{it.text}}</x-import></sc-for>
+        <sc-if value="{{i.tip}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="JCAP.FeedbackItem" tone="tip" title="Mẹo văn hoá">{{i.tip}}</x-import></sc-if>
+        <p class="kd-vm tn">{{i.metrics}}</p>
+        <sc-if value="{{i.voice}}" hint-placeholder-val="{{true}}"><div class="kd-pl"><x-import component-from-global-scope="JCAP.AudioPlayer" variant="bar" label="Bản thu của bạn" duration="{{i.dur}}"></x-import><x-import component-from-global-scope="JCAP.AudioPlayer" variant="bar" label="Mẫu bản xứ Tokyo" duration="{{i.dur}}"></x-import></div></sc-if>
+      </div>
+      </div></div>
+    </li>
+    </sc-for>
+  </ol>
+  <sc-if value="{{v.moreFlag}}" hint-placeholder-val="{{false}}"><p class="kb-more-n">{{v.moreFlagTxt}} <x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="forum" on-click="{{v.openConvo}}">Xem trong toàn bộ hội thoại</x-import></p></sc-if>
+  <sc-if value="{{v.weakN}}" hint-placeholder-val="{{true}}">
+  <div class="kb-wk">
+    <div class="hd"><h3>Từ và mẫu câu nên ôn<span class="tn">{{v.weakCount}}</span></h3><div class="btns"><x-import component-from-global-scope="JCAP.Button" variant="secondary" size="sm" icon="bookmark_add" on-click="{{v.saveAll}}">{{v.saveAllLabel}}</x-import><x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="style" on-click="{{v.noop}}">Kho thẻ</x-import></div></div>
+    <p class="kd-mut">{{v.advice}}</p>
+    <div class="kb-chips">
+      <sc-for list="{{v.weak}}" as="w" hint-placeholder-count="5">
+      <button type="button" class="{{w.cls}}" aria-pressed="{{w.on}}" aria-label="{{w.aria}}" onClick="{{w.save}}"><x-import component-from-global-scope="JCAP.Icon" name="{{w.icon}}" size="{{v.i20}}" fill="{{w.on}}"></x-import><span class="t"><span>{{w.jp}}</span><span>{{w.vi}}</span></span></button>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{v.showNext}}" hint-placeholder-val="{{true}}">
+<section class="kb-sec" id="kb-next" aria-labelledby="kb-next-h">
+  <sc-if value="{{v.isPage}}" hint-placeholder-val="{{true}}"><div class="kb-sh"><h2 id="kb-next-h">Bước tiếp theo</h2></div></sc-if>
+  <div class="kb-next">
+    <span class="emb" aria-hidden="true" lang="ja">{{v.nx.emb}}</span>
+    <div class="w">
+      <p class="ey"><x-import component-from-global-scope="JCAP.Badge" tone="{{v.nx.tone}}" icon="{{v.nx.icon}}">{{v.nx.label}}</x-import><x-import component-from-global-scope="JCAP.JlptBadge" level="{{v.nx.lv}}" size="sm"></x-import></p>
+      <p class="ti">{{v.nx.title}}</p>
+      <p class="ds">{{v.nx.desc}} Trọng tâm: <b>{{v.nx.focus}}</b>.</p>
+    </div>
+    <div class="b"><x-import component-from-global-scope="JCAP.Button" variant="primary" icon="play_arrow" on-click="{{v.noop}}">Vào kịch bản này</x-import><sc-if value="{{v.pass}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="JCAP.Button" variant="secondary" icon="timer" on-click="{{v.noop}}">Thử thách phản xạ 10s</x-import></sc-if></div>
+  </div>
+  <div class="kb-alt">
+    <x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="{{v.altIcon}}" aria-expanded="{{v.altOpen}}" on-click="{{v.togAlt}}">{{v.altLabel}}</x-import>
+    <div class="{{v.altCol}}"><div class="kb-colin">
+    <ul>
+      <sc-for list="{{v.alts}}" as="a" hint-placeholder-count="4">
+      <li><div class="w"><span class="k"><x-import component-from-global-scope="JCAP.Icon" name="{{a.icon}}" size="{{v.i16}}"></x-import>{{a.kind}}</span><b>{{a.title}}</b><span>{{a.why}}</span></div><x-import component-from-global-scope="JCAP.Button" variant="secondary" size="sm" icon="{{a.btnIcon}}" on-click="{{v.noop}}">{{a.btn}}</x-import></li>
+      </sc-for>
+    </ul>
+    </div></div>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{v.isPage}}" hint-placeholder-val="{{true}}">
+<section class="kb-sec" id="kb-more" aria-labelledby="kb-more-h">
+  <div class="kb-sh"><h2 id="kb-more-h">Chi tiết buổi luyện</h2></div>
+  <div class="kb-acc" id="kb-score">
+    <button type="button" class="kb-ah" aria-expanded="{{v.oScore}}" onClick="{{v.togScore}}"><span class="t">Điểm của bạn đến từ đâu</span><span class="kb-mini"><sc-for list="{{v.cells}}" as="c" hint-placeholder-count="4"><span>{{c.short}} <b>{{c.valTxt}}</b></span></sc-for></span><span class="cv">{{v.scoreBtn}}<x-import component-from-global-scope="JCAP.Icon" name="{{v.scoreIcon}}" size="{{v.i20}}"></x-import></span></button>
+    <div class="{{v.scoreCol}}"><div class="kb-colin">
+    <div class="kb-ab">
+      <p class="kd-mut">{{v.howSub}}</p>
+      <div class="kd-cells">
+        <sc-for list="{{v.cells}}" as="c" hint-placeholder-count="4">
+        <div class="{{c.cls}}">
+          <p class="l"><span>{{c.name}}</span><span class="w">{{c.wTxt}}</span></p>
+          <sc-if value="{{c.on}}" hint-placeholder-val="{{true}}">
+            <p class="v"><span class="num">{{c.val}}</span><small>/100</small></p>
+            <x-import component-from-global-scope="JCAP.ProgressBar" value="{{c.val}}" size="sm"></x-import>
+            <span class="{{c.lvCls}}">{{c.lv}}</span>
+          </sc-if>
+          <sc-if value="{{c.off}}" hint-placeholder-val="{{false}}"><p class="v"><span class="num">Không tính</span></p></sc-if>
+          <p class="s">{{c.sub}}</p>
+        </div>
+        </sc-for>
+      </div>
+      <div class="kd-2c">
+        <div class="kd-mis">
+          <h3 class="kd-h3">Nhiệm vụ kịch bản <span class="kd-mut tn">{{v.mDone}}/{{v.mTotal}} đạt</span></h3>
+          <x-import component-from-global-scope="JCAP.ProgressBar" value="{{v.mDone}}" max="{{v.mTotal}}" size="sm" tone="{{v.mTone}}"></x-import>
+          <ol class="kd-ms"><sc-for list="{{v.missions}}" as="m" hint-placeholder-count="3"><li class="{{m.cls}}"><x-import component-from-global-scope="JCAP.Icon" name="{{m.icon}}" size="{{v.i20}}" fill="{{v.yes}}"></x-import><span>{{m.text}}</span><span class="st">{{m.state}}</span></li></sc-for></ol>
+        </div>
+        <div class="kd-calc">
+          <h3 class="kd-h3">Cách tính điểm tổng</h3>
+          <p class="kd-mut">{{v.rule}}</p>
+          <table><thead><tr><th>Hạng mục</th><th style="text-align:right">Điểm</th></tr></thead>
+            <tbody><sc-for list="{{v.adj}}" as="a" hint-placeholder-count="4"><tr><td>{{a.name}}<small>{{a.desc}}</small></td><td class="p">{{a.pts}}</td></tr></sc-for></tbody>
+            <tfoot><tr><td>Điểm tổng</td><td class="p">{{v.score}}</td></tr></tfoot></table>
+        </div>
+      </div>
+    </div>
+    </div></div>
+  </div>
+  <div class="kb-acc" id="kb-fb">
+    <button type="button" class="kb-ah" aria-expanded="{{v.oFb}}" onClick="{{v.togFb}}"><span class="t">Nhận xét chi tiết</span><span class="s">{{v.fbSum}}</span><span class="cv">{{v.fbBtn}}<x-import component-from-global-scope="JCAP.Icon" name="{{v.fbIcon}}" size="{{v.i20}}"></x-import></span></button>
+    <div class="{{v.fbCol}}"><div class="kb-colin">
+    <div class="kb-ab kd-fbk">
+      <p class="gen">{{v.genText}}</p>
+      <div class="kd-2c kd-gi">
+        <div><h3 class="kd-h3 g"><x-import component-from-global-scope="JCAP.Icon" name="check_circle" size="{{v.i20}}" fill="{{v.yes}}"></x-import>Điểm làm tốt</h3><ul><sc-for list="{{v.good}}" as="g" hint-placeholder-count="2"><li>{{g}}</li></sc-for></ul></div>
+        <div><h3 class="kd-h3 w"><x-import component-from-global-scope="JCAP.Icon" name="flag" size="{{v.i20}}" fill="{{v.yes}}"></x-import>Cần cải thiện</h3><ul><sc-for list="{{v.improve}}" as="g" hint-placeholder-count="2"><li>{{g}}</li></sc-for></ul></div>
+      </div>
+      <sc-if value="{{v.fluTxt}}" hint-placeholder-val="{{true}}"><div class="kd-flu"><h3 class="kd-h3">Độ trôi chảy và phát âm</h3><p class="kd-mut">{{v.fluTxt}}</p></div></sc-if>
+      <div class="kd-hl"><h3 class="kd-h3">Điểm nhấn theo lượt <span class="kd-mut tn">({{v.hlN}})</span></h3><ul><sc-for list="{{v.hl}}" as="h" hint-placeholder-count="3"><li><b>{{h.t}}</b><span>{{h.x}}</span></li></sc-for></ul></div>
+      <p class="kd-note">Nhận xét chỉ hỗ trợ việc học, không thay cho kết quả thi JLPT.</p>
+    </div>
+    </div></div>
+  </div>
+  <div class="kb-acc" id="kb-convo">
+    <button type="button" class="kb-ah" aria-expanded="{{v.oConvo}}" onClick="{{v.togConvo}}"><span class="t">Toàn bộ hội thoại</span><span class="s">{{v.convoSum}}</span><span class="cv">{{v.convoBtn}}<x-import component-from-global-scope="JCAP.Icon" name="{{v.convoIcon}}" size="{{v.i20}}"></x-import></span></button>
+    <div class="{{v.convoCol}}"><div class="kb-colin">
+    <div class="kb-ab">
+      <div class="kd-tb">
+        <x-import component-from-global-scope="JCAP.SegmentedControl" aria-label="Lọc lượt thoại" size="sm" options="{{v.fOpts}}" value="{{v.filter}}" on-change="{{v.setFilter}}"></x-import>
+        <span class="kd-tbb"><x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="unfold_more" on-click="{{v.openAll}}">Mở tất cả đánh giá</x-import><x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="unfold_less" on-click="{{v.closeAll}}">Thu gọn tất cả</x-import></span>
+      </div>
+      <ol class="{{v.turnsCls}}" aria-label="Các lượt thoại">
+        <sc-for list="{{v.turns}}" as="t" hint-placeholder-count="3">
+        <li class="{{t.cls}}">
+          <p class="kd-ctx"><span class="who">Nhân vật hỏi</span><span lang="ja">{{t.aiJp}}</span><span class="vi">{{t.aiVi}}</span></p>
+          <article class="kd-me" aria-label="Lượt {{t.n}}, câu của bạn">
+            <div class="kd-mh"><span class="nm">Lượt {{t.n}} · Bạn nói</span><span class="{{t.lvCls}}">{{t.lvWord}}</span><sc-if value="{{t.hint}}" hint-placeholder-val="{{false}}"><span class="kd-hint tn">{{t.hint}}</span></sc-if></div>
+            <x-import component-from-global-scope="JCAP.JpText" text="{{t.jp}}" furigana="{{t.furi}}" size="md"></x-import>
+            <div class="{{t.trCol}}"><div class="kb-colin"><p class="kd-vi">{{t.vi}}</p></div></div>
+            <div class="kd-tools">
+              <sc-if value="{{t.voice}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="JCAP.AudioPlayer" variant="chip" label="Nghe"></x-import></sc-if>
+              <x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="translate" on-click="{{t.togTr}}">{{t.trLabel}}</x-import>
+              <x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="match_case" on-click="{{t.togFuri}}">{{t.furiLabel}}</x-import>
+              <x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="content_copy" on-click="{{v.copyLine}}">Chép</x-import>
+              <x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="{{t.evIcon}}" aria-expanded="{{t.open}}" on-click="{{t.togOpen}}">{{t.evLabel}}</x-import>
+            </div>
+            <div class="{{t.colCls}}"><div class="kb-colin">
+            <div class="kd-ev">
+              <p class="sum">{{t.sum}}</p>
+              <sc-for list="{{t.items}}" as="it" hint-placeholder-count="1"><x-import component-from-global-scope="JCAP.FeedbackItem" tone="{{it.tone}}" title="{{it.title}}">{{it.text}}</x-import></sc-for>
+              <sc-if value="{{t.nat}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="JCAP.FeedbackItem" tone="tip" title="Cách nói tự nhiên hơn" suggestion="{{t.nat}}" on-play="{{v.noop}}" on-copy="{{v.copyLine}}"></x-import></sc-if>
+              <sc-if value="{{t.natOk}}" hint-placeholder-val="{{false}}"><p class="kd-natok"><x-import component-from-global-scope="JCAP.Icon" name="check_circle" size="{{v.i18}}" fill="{{v.yes}}"></x-import>Đã chuẩn tự nhiên</p></sc-if>
+              <sc-if value="{{t.tip}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="JCAP.FeedbackItem" tone="tip" title="Mẹo văn hoá">{{t.tip}}</x-import></sc-if>
+              <p class="kd-vm tn">{{t.metrics}}</p>
+            </div>
+            </div></div>
+          </article>
+        </li>
+        </sc-for>
+      </ol>
+    </div>
+    </div></div>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{v.showRew}}" hint-placeholder-val="{{true}}">
+<section class="kb-sec" id="kb-rew" aria-labelledby="kb-rew-h">
+  <sc-if value="{{v.isPage}}" hint-placeholder-val="{{true}}"><div class="kb-sh"><h2 id="kb-rew-h">Phần thưởng của buổi này</h2></div></sc-if>
+  <div class="kb-rew">
+    <section class="att" aria-labelledby="kb-att">
+      <div class="kb-att-in">
+      <div class="info">
+      <h3 class="kd-h3" id="kb-att">Tiến độ kịch bản</h3>
+      <p class="kd-attn"><span class="num">Lần #{{v.attN}}</span><sc-if value="{{v.record}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="JCAP.Badge" tone="success" icon="emoji_events">Kỷ lục mới</x-import></sc-if></p>
+      <p class="kd-mut">{{v.attSum}}</p>
+      <sc-if value="{{v.voice}}" hint-placeholder-val="{{true}}"><dl class="kd-dl"><div><dt>Phản xạ trung bình</dt><dd class="tn">{{v.reflex}}</dd></div><div><dt>Nhịp nói</dt><dd>{{v.pace}}</dd></div></dl></sc-if>
+      </div>
+        <div class="kb-omk" role="group" aria-labelledby="kb-om">
+          <h3 class="kb-vh" id="kb-om">Quẻ Omikuji</h3>
+          <div class="{{v.om.stageCls}}">
+            <button type="button" class="kb-box" aria-label="{{v.om.boxAria}}" disabled="{{v.om.boxOff}}" onClick="{{v.om.draw}}">
+              <svg viewBox="0 0 120 176" width="120" height="176" aria-hidden="true" focusable="false" data-theme="hoc-tap">
+                <defs>
+                  <linearGradient id="kbWoodF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="gs-a"></stop><stop offset=".45" class="gs-b"></stop><stop offset="1" class="gs-c"></stop></linearGradient>
+                  <linearGradient id="kbWoodV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="gv-a"></stop><stop offset="1" class="gv-b"></stop></linearGradient>
+                  <clipPath id="kbHoleClip" clipPathUnits="userSpaceOnUse"><rect x="0" y="-80" width="120" height="111.6"></rect><ellipse cx="60" cy="31.6" rx="7.5" ry="3.4"></ellipse></clipPath>
+                  <filter id="kbBlur" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+                </defs>
+                <ellipse class="sh" cx="60" cy="164" rx="44" ry="6" filter="url(#kbBlur)"></ellipse>
+                <g class="bx">
+                  <path class="wd" d="M18 33 Q18 31 20 31.4 L40 39 L40 152 L20 145 Q18 144.4 18 142.5 Z"></path>
+                  <path class="shd-l" d="M18 33 Q18 31 20 31.4 L40 39 L40 152 L20 145 Q18 144.4 18 142.5 Z"></path>
+                  <path class="wd" d="M102 33 Q102 31 100 31.4 L80 39 L80 152 L100 145 Q102 144.4 102 142.5 Z"></path>
+                  <path class="shd-r" d="M102 33 Q102 31 100 31.4 L80 39 L80 152 L100 145 Q102 144.4 102 142.5 Z"></path>
+                  <rect class="wd" x="40" y="39" width="40" height="113"></rect>
+                  <rect class="shd-f" x="40" y="39" width="40" height="113"></rect>
+                  <path class="grain" d="M44 46 C46 70 43 96 45 120 S44 140 45 150"></path>
+                  <path class="grain" d="M76 44 C74 66 77 92 75 118 S76 138 75 150"></path>
+                  <path class="grain lt" d="M25 40 C27 70 24 100 26 140"></path>
+                  <path class="grain lt" d="M95 40 C93 72 96 104 94 140"></path>
+                  <path class="edge" d="M40 39.5 L40 151.5"></path>
+                  <path class="edge" d="M80 39.5 L80 151.5"></path>
+                  <path class="base" d="M15 143 L40 152 L80 152 L105 143 L105 149 Q105 150.5 103.5 151 L80 159.5 L40 159.5 L16.5 151 Q15 150.5 15 149 Z"></path>
+                  <path class="top" d="M17 32.2 Q16.6 31 18 30.4 L39 23.6 Q40 23.2 41 23.2 L79 23.2 Q80 23.2 81 23.6 L102 30.4 Q103.4 31 103 32.2 L81 39.6 Q80 40 79 40 L41 40 Q40 40 39 39.6 Z"></path>
+                  <path class="top-hl" d="M22 31.4 L40.5 25.4 L79.5 25.4 L98 31.4"></path>
+                  <ellipse class="hole" cx="60" cy="31.6" rx="7.5" ry="3.4"></ellipse>
+                  <ellipse class="hole-in" cx="60" cy="32.2" rx="5.6" ry="2.2"></ellipse>
+                  <g clip-path="url(#kbHoleClip)"><g class="stk"><rect class="wood" x="56.5" y="18" width="7" height="64" rx="3.5"></rect><path class="wood-ln" d="M60 24 L60 80"></path><rect class="tip" x="56.5" y="18" width="7" height="11" rx="3.5"></rect></g></g>
+                  <path class="cord" d="M18.5 44 L40 51.5 L80 51.5 L101.5 44"></path>
+                  <rect class="lbl" x="47.5" y="62" width="25" height="76" rx="3"></rect>
+                  <text class="lbt" x="60" y="68" writing-mode="tb" lang="ja">おみくじ</text>
+                  <circle class="seal" cx="60" cy="131.5" r="3.4"></circle>
+                </g>
+              </svg>
+            </button>
+            <sc-if value="{{v.om.slip}}" hint-placeholder-val="{{false}}">
+            <div class="kb-slip" aria-hidden="true">
+              <span class="hd" lang="ja">御神籤</span>
+              <b lang="ja">{{v.om.rk}}</b>
+              <span class="vi">{{v.om.rkVi}}</span>
+              <sc-if value="{{v.om.tied}}" hint-placeholder-val="{{false}}"><span class="knot"></span></sc-if>
+            </div>
+            </sc-if>
+            <sc-if value="{{v.om.sparks}}" hint-placeholder-val="{{false}}"><div class="kb-sparks" aria-hidden="true"><sc-for list="{{v.om.dots}}" as="d" hint-placeholder-count="10"><i style="{{d.style}}"></i></sc-for></div></sc-if>
+          </div>
+          <p class="kb-vh" aria-live="polite">{{v.om.live}}</p>
+          <div class="kb-cap">
+            <sc-if value="{{v.om.noErr}}" hint-placeholder-val="{{true}}"><p class="{{v.om.tiCls}}">{{v.om.title}}</p></sc-if>
+            <sc-if value="{{v.om.err}}" hint-placeholder-val="{{false}}"><p class="kb-err" role="alert"><span>Chưa cộng được Credit.</span><x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="refresh" on-click="{{v.om.keep}}">Thử lại</x-import></p></sc-if>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="rel" aria-labelledby="kb-rel">
+      <h3 class="kd-h3" id="kb-rel">Quan hệ với nhân vật</h3>
+      <div class="kd-who"><span class="kd-emb" aria-hidden="true">{{v.pEmb}}</span><div><p class="nm">{{v.persona}}</p><x-import component-from-global-scope="JCAP.Badge" tone="info" icon="handshake">{{v.relTitle}}</x-import></div></div>
+      <x-import component-from-global-scope="JCAP.ProgressBar" value="{{v.affinity}}" max="{{v.i100}}" label="Mức thân thiết" show-value="{{v.yes}}"></x-import>
+      <p class="kd-mut">Mỗi buổi đạt với nhân vật này tăng thêm 10 điểm thân thiết.</p>
+    </section>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{v.isPage}}" hint-placeholder-val="{{true}}">
+<nav class="kb-links" aria-label="Đi tiếp">
+  <x-import component-from-global-scope="JCAP.Button" variant="ghost" icon="style" on-click="{{v.noop}}">Kho Flashcards</x-import>
+  <x-import component-from-global-scope="JCAP.Button" variant="ghost" icon="menu_book" on-click="{{v.noop}}">Thư viện kịch bản</x-import>
+  <sc-if value="{{v.explore}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="JCAP.Button" variant="ghost" icon="map" on-click="{{v.noop}}">Quay lại Bản đồ</x-import></sc-if>
+  <x-import component-from-global-scope="JCAP.Button" variant="ghost" icon="history" on-click="{{v.history}}">Xem toàn bộ lịch sử</x-import>
+</nav>
+<div class="kb-mbar">
+  <x-import component-from-global-scope="JCAP.Button" variant="primary" icon="{{v.cta1Icon}}" on-click="{{v.cta1}}">{{v.cta1Label}}</x-import>
+  <x-import component-from-global-scope="JCAP.IconButton" icon="{{v.cta2Icon}}" label="{{v.cta2Label}}" variant="secondary" on-click="{{v.cta2}}"></x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{v.isFlow}}" hint-placeholder-val="{{false}}">
+<div class="kb-ff">
+  <div class="l"><sc-if value="{{v.canPrev}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="JCAP.IconButton" icon="arrow_back" label="Quay lại bước trước" variant="secondary" on-click="{{v.prev}}"></x-import></sc-if></div>
+    <div class="r"><p class="hint">{{v.nextHint}}</p><x-import component-from-global-scope="JCAP.Button" variant="primary" icon="{{v.nextIcon}}" on-click="{{v.nextStep}}">{{v.nextLabel}}</x-import></div>
+</div>
+</sc-if>
+
+</div>
+
+<sc-if value="{{v.isPage}}" hint-placeholder-val="{{true}}">
+<aside class="kb-side" aria-label="Tóm tắt và mục lục">
+  <div class="sc"><span class="num">{{v.score}}</span><span class="r"><b><span lang="ja" class="mincho">{{v.rankK}}</span> {{v.rankT}}</b><x-import component-from-global-scope="JCAP.Badge" tone="{{v.passTone}}" icon="{{v.passIcon}}">{{v.passLabel}}</x-import></span></div>
+  <nav class="kb-toc" aria-label="Trên trang này">
+    <a href="#kb-res">Kết quả</a>
+    <a href="#kb-fix">{{v.fixTitle}}<span>{{v.issueN}}</span></a>
+    <a href="#kb-next">Bước tiếp theo</a>
+    <a href="#kb-more">Chi tiết buổi luyện</a>
+    <a href="#kb-rew">Phần thưởng<span>{{v.omkTag}}</span></a>
+  </nav>
+  <div class="cta">
+    <x-import component-from-global-scope="JCAP.Button" variant="primary" icon="{{v.cta1Icon}}" on-click="{{v.cta1}}">{{v.cta1Label}}</x-import>
+    <x-import component-from-global-scope="JCAP.Button" variant="secondary" icon="{{v.cta2Icon}}" on-click="{{v.cta2}}">{{v.cta2Label}}</x-import>
+  </div>
+</aside>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{v.toast}}" hint-placeholder-val="{{false}}"><div class="kd-toast"><x-import component-from-global-scope="JCAP.Toast" tone="success" title="{{v.toast}}" on-close="{{v.closeToast}}"></x-import></div></sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","default":"cao","options":["cao","fail","keyboard","map","admin"]},"theme":{"editor":"enum","default":"hoc-tap","options":["hoc-tap","hoc-tap-dem"]},"mode":{"editor":"enum","default":"page","options":["page","flow"]},"step":{"editor":"enum","default":"1","options":["1","2","3","4"]},"open":{"editor":"enum","default":"","options":["","all"]},"omikuji":{"editor":"text","default":""},"from":{"editor":"enum","default":"","options":["","list","map","admin"]},"just":{"editor":"text","default":""},"onBack":{"editor":null},"$preview":{"width":1440,"height":2400}}'>
+function J(a) { return { aiJp: a[0], aiVi: a[1], jp: a[2], vi: a[3], lv: a[4], sum: a[5], items: a[6] || [], nat: a[7] || null, tip: a[8] || '', hint: a[9] || '' }; }
+var SH = {
+  ramen: { lv: 'N5', n: 6, pct: 90, title: 'Hội thoại 03: ラーメン屋で (Ở quán mì Ramen)', why: 'Luyện câu gọi món và nhịp nói ngắn, gần với tình huống vừa làm.' },
+  tutor: { lv: 'N5', n: 4, pct: 85, title: 'Hội thoại 02: 自己紹介 (Tự giới thiệu)', why: 'Luyện nhịp nói đều khi trả lời câu ngắn.' },
+  byoin: { lv: 'N4', n: 7, pct: 92, title: 'Hội thoại 12: 病院の受付 (Quầy tiếp đón bệnh viện)', why: 'Luyện âm つ và ん, hai âm bạn còn yếu ở buổi này.' },
+  hotel: { lv: 'N4', n: 6, pct: 88, title: 'Hội thoại 05: ホテルのチェックイン (Nhận phòng khách sạn)', why: 'Luyện cách nói lịch sự với lễ tân.' },
+  eki: { lv: 'N4', n: 6, pct: 86, title: 'Hội thoại 04: 駅で道を聞く (Hỏi đường ở nhà ga)', why: 'Luyện câu hỏi về giờ tàu và sân ga.' }
+};
+var SC = {
+  ramen: { emb: '食', title: 'Gọi món tại quán mì Ramen', lv: 'N5', topic: 'Ăn uống', desc: 'Gọi món, hỏi nguyên liệu và thanh toán tại quầy.', focus: 'Trợ từ を và は' },
+  eki: { emb: '駅', title: 'Mua vé tàu ở ga', lv: 'N4', topic: 'Di chuyển', desc: 'Hỏi giá vé, sân ga và giờ tàu rồi mua vé tại quầy.', focus: 'Số đếm và giờ giấc' },
+  hotel: { emb: '宿', title: 'Nhận phòng khách sạn', lv: 'N4', topic: 'Khách sạn', desc: 'Nói tên đặt phòng, xác nhận phòng và hỏi giờ ăn sáng.', focus: 'Cách nói lịch sự' },
+  clinic: { emb: '医', title: 'Đặt lịch hẹn ở phòng khám', lv: 'N4', topic: 'Sức khỏe', desc: 'Mô tả triệu chứng ngắn gọn và hẹn giờ khám lần sau.', focus: 'Chia động từ thể ます' },
+  conv: { emb: '店', title: 'Mua đồ ở cửa hàng tiện lợi', lv: 'N5', topic: 'Mua sắm', desc: 'Chọn đồ, trả lời về túi, hâm nóng và thanh toán.', focus: 'Trợ từ を, は' },
+  road: { emb: '道', title: 'Hỏi đường đến bảo tàng Ueno', lv: 'N5', topic: 'Di chuyển', desc: 'Hỏi đường, nghe chỉ dẫn và nhắc lại để xác nhận.', focus: 'Từ chỉ phương hướng' },
+  interview: { emb: '職', title: 'Phỏng vấn xin việc làm thêm', lv: 'N3', topic: 'Công việc', desc: 'Giới thiệu bản thân và trả lời về thời gian làm việc.', focus: 'Kính ngữ khi nhờ vả' }
+};
+var VAR = {
+  cao: { id: 1284, title: 'Mua đồ ở cửa hàng tiện lợi', lvl: 'N5', when: '20/11/2026, 21:40', persona: 'Sato, nhân viên cửa hàng', pEmb: '店', rel: 'Khách quen', aff: 60, badges: ['Phản xạ tức thì', 'Tự lực hoàn toàn'], just: true, kb: false, stamp: '', stampType: 'master',
+    att: { n: 3, prev: 82, rec: true, sum: 'Bạn nói nhanh hơn và dùng trợ từ chính xác hơn lần trước.', reflex: '2,1 giây (lần trước 3,0 giây)', pace: 'Vừa phải (lần trước: Chậm)' },
+    sc: { m: 100, g: 94, vo: 92, st: 92, lang: 93, flu: 91, f1: 90, f2: 93, aut: 96 },
+    adj: [['Nhiệm vụ bối cảnh', '3/3 nhiệm vụ đạt, tính 40%', '+40'], ['Ngôn ngữ & Văn phong', 'Điểm 93, tính 30%', '+28'], ['Phát âm & Trôi chảy', 'Điểm 91, tính 20%', '+18'], ['Tự chủ đàm thoại', 'Điểm 96, tính 10%', '+10']],
+    missions: [['Chọn một món và nói với nhân viên', 1], ['Trả lời câu hỏi về túi và hâm nóng', 1], ['Thanh toán và nói cảm ơn', 1]],
+    sum: 'Bạn trả lời nhanh và đúng ngữ cảnh. Chỉ cần chú ý trợ từ は ở một câu.',
+    gen: 'Bạn giữ được nhịp hội thoại tự nhiên và trả lời đúng ngữ cảnh ở cả năm lượt. Chỉ còn một chỗ nhỏ về trợ từ.',
+    good: ['Trả lời nhanh, ngắn gọn và đúng ngữ cảnh', 'Dùng lời lịch sự đúng mức với nhân viên cửa hàng', 'Phát âm rõ ở các câu cố định như これをください'],
+    improve: ['Thêm trợ từ は khi nói điều không có: ポイントカードはありません'],
+    hl: [['Lượt 2', 'Từ chối túi nhựa rất tự nhiên.'], ['Lượt 3', 'Đáp lại lời hỏi hâm nóng đúng lúc và lịch sự.'], ['Lượt 5', 'Kết thúc cuộc trò chuyện gọn gàng.']],
+    flu: 'Bạn nói đều và rõ. Phản xạ trung bình 2,1 giây, nhanh hơn lần trước.',
+    turns: [J(['いらっしゃいませ。', 'Xin chào quý khách.', 'これをください。', 'Cho tôi cái này.', 'ok', 'Câu ngắn, đúng và tự nhiên.']),
+      J(['{袋|ふくろ}はいりますか。', 'Bạn có cần túi không?', 'いいえ、いりません。', 'Không, tôi không cần.', 'ok', 'Từ chối túi rất tự nhiên.']),
+      J(['{温|あたた}めますか。', 'Bạn có muốn hâm nóng không?', 'はい、お{願|ねが}いします。', 'Vâng, nhờ bạn.', 'ok', 'Đáp lại lịch sự, đúng lúc.']),
+      J(['ポイントカードはお{持|も}ちですか。', 'Bạn có thẻ tích điểm không?', 'ポイントカード、ありません。', 'Tôi không có thẻ tích điểm.', 'warn', 'Câu hiểu được, nhưng thiếu trợ từ khi nói về điều không có.', [['warning', 'Thiếu trợ từ は', 'Khi nói "không có", dùng は để nhấn chủ đề: ポイントカードはありません。']], { jp: 'ポイントカードはありません。', vi: 'Tôi không có thẻ tích điểm.' }, 'Nhân viên cửa hàng ở Nhật hỏi nhanh và quen nghe câu ngắn, nên bạn không cần nói dài.']),
+      J(['ありがとうございました。', 'Cảm ơn quý khách.', 'ありがとうございます。', 'Cảm ơn.', 'ok', 'Kết thúc gọn và lịch sự.'])],
+    wk: { v: [], g: [] }, sh: ['ramen'], scs: [['conv', 'Củng cố · N5', 'neutral', 88], ['eki', 'Đề xuất · N4', 'ai', 94, 1], ['hotel', 'Nâng cao · N4', 'info', 79]], topic: 'Mua sắm', omk: { r: '大吉', c: 15, st: 'unclaimed', act: 'saved', at: '' } },
+  fail: { id: 1271, title: 'Khám bệnh ở phòng khám', lvl: 'N4', when: '17/11/2026, 19:30', persona: 'Bác sĩ Yamada', pEmb: '医', rel: 'Mới quen', aff: 20, badges: [], just: false, kb: false, stamp: '', stampType: 'improve',
+    att: { n: 2, prev: 63, rec: false, sum: 'Lần này bạn dùng gợi ý nhiều hơn và bỏ sót nhiệm vụ cuối.', reflex: '5,8 giây (lần trước 4,2 giây)', pace: 'Chậm (lần trước: Vừa phải)' },
+    sc: { m: 67, g: 50, vo: 55, st: 51, lang: 52, flu: 44, f1: 40, f2: 49, aut: 46 },
+    adj: [['Nhiệm vụ bối cảnh', '2/3 nhiệm vụ đạt, tính 40%', '+27'], ['Ngôn ngữ & Văn phong', 'Điểm 52, tính 30%', '+16'], ['Phát âm & Trôi chảy', 'Điểm 44, tính 20%', '+9'], ['Tự chủ đàm thoại', 'Điểm 46, tính 10%', '+5'], ['Khoá trần do chưa xong nhiệm vụ', 'Điểm tổng bị giới hạn khi còn nhiệm vụ chưa đạt', '−3']],
+    missions: [['Nói với lễ tân rằng bạn bị đau đầu', 1], ['Trả lời câu hỏi về triệu chứng', 1], ['Hẹn lịch khám lần sau', 0]],
+    sum: 'Bạn hiểu câu hỏi của bác sĩ nhưng còn nhầm cách chia động từ và chưa hẹn được lịch khám lần sau.',
+    gen: 'Bạn mở đầu rất tốt. Từ lượt 2 trở đi, cách chia tính từ và động từ làm câu khó hiểu hơn, và nhiệm vụ cuối chưa hoàn thành.',
+    good: ['Mở đầu 頭が痛いです rõ ràng và tự nhiên', 'Trả lời kịp ở lượt đầu, không ngập ngừng lâu'],
+    improve: ['Phân biệt tính từ い (痛いです) với động từ', 'Chia thể ます phủ định: 飲みません', 'Hỏi giờ hẹn khi bác sĩ bảo đến lại tuần sau'],
+    hl: [['Lượt 1', 'Mô tả triệu chứng đầu tiên rõ ràng.'], ['Lượt 2', 'Dùng 痛い như động từ, cần sửa.'], ['Lượt 3', 'Thiếu động từ sau 熱が.'], ['Lượt 4', 'Sai thể phủ định của 飲む.'], ['Lượt 5', 'Chưa hỏi giờ hẹn.']],
+    flu: 'Bạn nói chậm ở lượt 3 và 4, phản xạ trung bình 5,8 giây. Âm つ và ん còn yếu.',
+    turns: [J(['{今日|きょう}はどうしましたか。', 'Hôm nay bạn bị sao vậy?', '{頭|あたま}が{痛|いた}いです。', 'Tôi bị đau đầu.', 'ok', 'Mở đầu rõ ràng và đúng.']),
+      J(['いつから{痛|いた}いですか。', 'Bạn đau từ khi nào?', '{昨日|きのう}から{痛|いた}います。', 'Tôi đau từ hôm qua.', 'bad', 'Bạn dùng 痛い như động từ, trong khi đây là tính từ い nên không thêm ます.', [['error', 'Sai dạng của tính từ い', '痛い chia là 痛いです, không phải 痛います.']], { jp: '昨日から痛いです。', vi: 'Tôi đau từ hôm qua.' }, '', '72đ · Cấp 2']),
+      J(['{熱|ねつ}はありますか。', 'Bạn có sốt không?', 'はい、{少|すこ}し{熱|ねつ}がです。', 'Vâng, tôi hơi sốt.', 'bad', 'Câu thiếu động từ sau が nên nghe chưa hoàn chỉnh.', [['error', 'Thiếu động từ', 'Sau 熱が cần có động từ ある: 熱があります.'], ['success', 'Từ 少し dùng đúng chỗ', 'Giúp câu nhẹ nhàng và lịch sự hơn.']], { jp: 'はい、少し熱があります。', vi: 'Vâng, tôi hơi sốt.' }, 'Ở phòng khám Nhật, bác sĩ hỏi từng triệu chứng một. Trả lời ngắn nhưng đủ động từ là tự nhiên nhất.', '60đ · Cấp 3']),
+      J(['{薬|くすり}を{飲|の}みましたか。', 'Bạn đã uống thuốc chưa?', 'いいえ、くすり{飲|の}むません。', 'Chưa, tôi chưa uống thuốc.', 'bad', 'Thể phủ định của 飲む là 飲みません.', [['error', 'Sai thể phủ định', '飲む → 飲みません. Không thêm む trước ません.'], ['warning', 'Thiếu trợ từ を', 'Nói 薬を飲みません cho đủ ý.']], { jp: 'いいえ、まだ飲んでいません。', vi: 'Chưa, tôi vẫn chưa uống.' }, '', '60đ · Cấp 3']),
+      J(['では、{来週|らいしゅう}もう{一度|いちど}{来|き}てください。', 'Vậy tuần sau bạn đến lại nhé.', '{来週|らいしゅう}にまた{来|き}ます。', 'Tuần sau tôi sẽ đến lại.', 'warn', 'Đúng ngữ pháp nhưng chưa hỏi giờ hẹn, nên nhiệm vụ "Hẹn lịch khám lần sau" chưa xong.', [['warning', 'Trợ từ に sau 来週', 'Với 来週 (tuần sau) thường bỏ に: 来週また来ます.'], ['warning', 'Chưa hỏi giờ hẹn', 'Thêm câu hỏi như 何時がいいですか để hoàn thành nhiệm vụ.']], { jp: '来週、また来ます。何時がいいですか。', vi: 'Tuần sau tôi sẽ đến lại. Mấy giờ thì được ạ?' }]),
+      J(['お{大事|だいじ}に。', 'Chúc bạn mau khỏe.', 'ありがとうございます。', 'Cảm ơn bác sĩ.', 'ok', 'Kết thúc lịch sự.'])],
+    wk: { v: [['{痛|いた}い', 'đau (tính từ い)', 40], ['{熱|ねつ}', 'sốt, nhiệt độ cao', 40], ['{薬|くすり}', 'thuốc', 0], ['{来週|らいしゅう}', 'tuần sau', 0], ['{予約|よやく}', 'đặt lịch hẹn', 0]], g: [['〜ません', 'thể phủ định lịch sự của động từ', 30, '{薬|くすり}を{飲|の}みません。', 'Tôi không uống thuốc.'], ['〜があります', 'có (vật, triệu chứng)', 40, '{熱|ねつ}があります。', 'Tôi bị sốt.']] },
+    sh: ['byoin', 'tutor'], scs: [['clinic', 'Củng cố · N4', 'neutral', 90, 1], ['conv', 'Củng cố · N5', 'neutral', 84], ['hotel', 'Đề xuất · N4', 'ai', 76]], topic: 'Sức khỏe', omk: { r: '凶', c: 3, st: 'claimed', act: 'tied', at: '17/11/2026, 19:32' } },
+  keyboard: { id: 1266, title: 'Nhận phòng khách sạn', lvl: 'N4', when: '16/11/2026, 08:45', persona: 'Tanaka, lễ tân', pEmb: '宿', rel: 'Khách quen', aff: 40, badges: [], just: false, kb: true, stamp: '', stampType: 'pass',
+    att: { n: 2, prev: 77, rec: false, sum: 'Bạn giữ được điểm và hoàn thành đủ nhiệm vụ. Cố gắng dùng lời lịch sự hơn với lễ tân.', reflex: '', pace: '' },
+    sc: { m: 100, g: 74, vo: 70, st: 71, lang: 62, flu: 0, f1: 0, f2: 0, aut: 80 },
+    adj: [['Nhiệm vụ bối cảnh', '3/3 nhiệm vụ đạt, tính 50%', '+50'], ['Ngôn ngữ & Văn phong', 'Điểm 62, tính 37,5%', '+23'], ['Tự chủ đàm thoại', 'Điểm 80, tính 12,5%', '+10']],
+    missions: [['Nói tên đặt phòng', 1], ['Xác nhận loại phòng', 1], ['Hỏi giờ ăn sáng', 1]],
+    sum: 'Bạn hoàn thành đủ nhiệm vụ. Cần chú ý lời lịch sự khi nói với lễ tân.',
+    gen: 'Bạn nắm được trình tự nhận phòng và trả lời đúng ý. Một vài câu còn dùng cách nói suồng sã so với tình huống.',
+    good: ['Hoàn thành cả ba nhiệm vụ', 'Câu ngắn, rõ ý và đúng thứ tự'], improve: ['Dùng 大丈夫です / けっこうです thay cho いいです', 'Thêm ございます khi cảm ơn'],
+    hl: [['Lượt 1', 'Nói tên đặt phòng đúng mẫu.'], ['Lượt 4', 'Hỏi giờ ăn sáng tự nhiên.']], flu: '',
+    turns: [J(['いらっしゃいませ。ご{予約|よやく}のお{名前|なまえ}をお{願|ねが}いします。', 'Xin chào. Cho tôi xin tên đặt phòng.', '{予約|よやく}したグエンです。', 'Tôi là Nguyen, đã đặt phòng.', 'ok', 'Đúng mẫu và lịch sự.']),
+      J(['パスポートを{見|み}せていただけますか。', 'Cho tôi xem hộ chiếu được không?', 'はい、これです。', 'Vâng, đây ạ.', 'ok', 'Ngắn gọn và đủ ý.']),
+      J(['お{部屋|へや}は{禁煙|きんえん}でよろしいですか。', 'Phòng không hút thuốc được chứ ạ?', 'はい、きんえんでいいです。', 'Vâng, phòng cấm hút thuốc là được.', 'warn', 'Đúng ý nhưng いいです hơi suồng sã với lễ tân.', [['warning', 'Văn phong chưa lịch sự', 'Với lễ tân, dùng けっこうです hoặc 大丈夫です.']], { jp: 'はい、{禁煙|きんえん}で{大丈夫|だいじょうぶ}です。', vi: 'Vâng, phòng cấm hút thuốc là được ạ.' }, 'Ở khách sạn Nhật, lời đáp ngắn nhưng lịch sự được đánh giá cao hơn câu dài suồng sã.', '75đ · Cấp 1']),
+      J(['チェックアウトは{十一時|じゅういちじ}です。', 'Giờ trả phòng là 11 giờ.', '{朝|あさ}ごはんは{何時|なんじ}ですか。', 'Bữa sáng lúc mấy giờ ạ?', 'ok', 'Hỏi tự nhiên, đúng trợ từ.']),
+      J(['{朝食|ちょうしょく}は{七時|しちじ}からです。', 'Bữa sáng từ 7 giờ.', '{分|わ}かりました。ありがとう。', 'Tôi hiểu rồi. Cảm ơn.', 'warn', 'ありがとう là cách nói thân mật.', [['warning', 'Thiếu ございます', 'Với người lạ, nói ありがとうございます.']], { jp: '{分|わ}かりました。ありがとうございます。', vi: 'Tôi hiểu rồi. Xin cảm ơn.' }])],
+    wk: { v: [['{朝食|ちょうしょく}', 'bữa sáng', 40], ['{禁煙|きんえん}', 'cấm hút thuốc', 0]], g: [['〜ていただけますか', 'nhờ ai làm gì một cách lịch sự', 40, 'パスポートを{見|み}せていただけますか。', 'Cho tôi xem hộ chiếu được không ạ?']] },
+    sh: ['hotel', 'tutor'], scs: [['eki', 'Đề xuất · N4', 'ai', 92, 1], ['clinic', 'Củng cố · N4', 'neutral', 82], ['interview', 'Nâng cao · N3', 'info', 70]], topic: 'Khách sạn', omk: { r: '中吉', c: 10, st: 'claimed', act: 'saved', at: '16/11/2026, 08:47' } },
+  map: { id: 1279, title: 'Mua vé tàu ở ga', lvl: 'N4', when: '20/11/2026, 18:05', persona: 'Suzuki, nhân viên bán vé', pEmb: '駅', rel: 'Người lạ', aff: 10, badges: ['Phản xạ tức thì'], just: true, kb: false, stamp: 'Makuhari Messe', stampType: 'pass',
+    att: { n: 1, prev: null, rec: false, sum: 'Đây là lần đầu bạn luyện tình huống này.', reflex: '3,4 giây', pace: 'Vừa phải' },
+    sc: { m: 100, g: 88, vo: 84, st: 86, lang: 86, flu: 70, f1: 68, f2: 72, aut: 78 },
+    adj: [['Nhiệm vụ bối cảnh', '3/3 nhiệm vụ đạt, tính 40%', '+40'], ['Ngôn ngữ & Văn phong', 'Điểm 86, tính 30%', '+26'], ['Phát âm & Trôi chảy', 'Điểm 70, tính 20%', '+14'], ['Tự chủ đàm thoại', 'Điểm 78, tính 10%', '+8']],
+    missions: [['Mua vé đến Chiba', 1], ['Hỏi sân ga và giờ tàu', 1], ['Hỏi cách thanh toán', 1]],
+    sum: 'Bạn mua được vé và hỏi đủ thông tin. Nhịp nói còn hơi chậm ở các câu hỏi.',
+    gen: 'Bạn hoàn thành tình huống trong lần đầu tiên với cách nói rõ ràng. Nhịp nói chậm lại ở những câu hỏi dài.',
+    good: ['Gọi đúng số vé và điểm đến', 'Hỏi sân ga và giờ tàu đủ ý'], improve: ['Thêm ございます khi cảm ơn', 'Rút ngắn khoảng nghỉ trước câu hỏi dài'],
+    hl: [['Lượt 1', 'Nói điểm đến và số vé trong một câu.'], ['Lượt 4', 'Hỏi thanh toán bằng thẻ rất tự nhiên.']], flu: 'Phản xạ trung bình 3,4 giây. Nhịp vừa phải nhưng chậm lại ở lượt 3.',
+    turns: [J(['いらっしゃいませ。どちらまで{行|い}きますか。', 'Xin chào. Bạn đi đến đâu?', '{千葉|ちば}まで{大人|おとな}二{枚|まい}お{願|ねが}いします。', 'Cho tôi hai vé người lớn đến Chiba.', 'ok', 'Nói đủ điểm đến và số vé.']),
+      J(['{片道|かたみち}ですか、{往復|おうふく}ですか。', 'Một chiều hay khứ hồi?', '{片道|かたみち}です。', 'Một chiều.', 'ok', 'Đúng và gọn.']),
+      J(['{三番線|さんばんせん}から{九時十分|くじじゅっぷん}の{電車|でんしゃ}です。', 'Tàu 9 giờ 10 ở sân ga số 3.', '{三番線|さんばんせん}ですか。{何分|なんぷん}かかりますか。', 'Sân ga số 3 à? Mất bao nhiêu phút?', 'warn', 'Đúng ngữ pháp, nhưng 何分 nghe hơi cứng khi hỏi thời gian di chuyển.', [['warning', 'Cách hỏi thời gian', 'Người Nhật thường hỏi どのくらいかかりますか.']], { jp: 'どのくらいかかりますか。', vi: 'Mất khoảng bao lâu ạ?' }, '', '78đ · Cấp 1']),
+      J(['{全部|ぜんぶ}で千二百円です。', 'Tổng cộng 1.200 yên.', 'カードでも{払|はら}えますか。', 'Tôi trả bằng thẻ được không?', 'ok', 'Hỏi tự nhiên.']),
+      J(['はい、{使|つか}えます。', 'Vâng, được ạ.', 'ありがとう。', 'Cảm ơn.', 'warn', 'ありがとう hơi thân mật với nhân viên bán vé.', [['warning', 'Thiếu ございます', 'Dùng ありがとうございます.']], { jp: 'ありがとうございます。', vi: 'Xin cảm ơn.' }])],
+    wk: { v: [['{払|はら}う', 'trả tiền', 40]], g: [['〜ませんか', 'rủ hoặc hỏi lịch sự', 0, 'カードで{払|はら}えませんか。', 'Tôi trả bằng thẻ có được không?']] },
+    sh: ['eki', 'hotel'], scs: [['road', 'Củng cố · N5', 'neutral', 80], ['hotel', 'Đề xuất · N4', 'ai', 93, 1], ['interview', 'Nâng cao · N3', 'info', 72]], topic: 'Di chuyển bằng tàu', omk: { r: '中吉', c: 10, st: 'unclaimed', act: 'saved', at: '' } }
+};
+var OMK = { '大吉': ['Đại cát', 'Phong độ rất tốt. Giữ nhịp này cho buổi tiếp theo.'], '中吉': ['Trung cát', 'Bạn đang tiến bộ đều. Thử một tình huống mới để giữ đà.'], '小吉': ['Tiểu cát', 'Có tiến bộ nhỏ. Ôn vài câu hay sai rồi luyện tiếp.'], '吉': ['Cát', 'Ổn định. Luyện thêm một buổi để quen tay hơn.'], '末吉': ['Mạt cát', 'Còn vài chỗ chưa chắc. Xem lại các lượt cần lưu ý rồi thử lại.'], '凶': ['Hung', 'Hôm nay chưa thuận. Quẻ chỉ là trò vui, hãy luyện lại khi bạn sẵn sàng.'] };
+function rankOf(s) { return s >= 95 ? ['極', 'Xuất sắc'] : s >= 90 ? ['優', 'Rất tốt'] : s >= 80 ? ['良', 'Tốt'] : s >= 60 ? ['可', 'Khá'] : ['研', 'Cần luyện thêm']; }
+function lvOf(v) { return v >= 80 ? ['Tốt', 'good', 'check_circle'] : v >= 60 ? ['Khá', 'mid', 'change_history'] : ['Cần luyện thêm', 'low', 'cancel']; }
+function num(s) { return parseInt(String(s).replace('−', '-').replace('+', ''), 10); }
+function splitPrev(s) { var m = String(s || '').match(/^(.*?)\s*\((?:lần trước:?\s*)(.*)\)\s*$/i); return m ? [m[1], 'Lần trước: ' + m[2]] : [s, '']; }
+function plain(s) { return String(s).replace(/\{([^|}]+)\|[^}]+\}/g, '$1'); }
+var NUMW = ['Không', 'Một', 'Hai', 'Ba'];
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    var P = p || {}, all = P.open === 'all';
+    this.state = { mode: P.mode || 'page', step: parseInt(P.step || '1', 10) || 1, oScore: all, oFb: all, oConvo: all, alt: all, isOpen: {}, saved: {}, filter: 'all', anim: 0, dir: 'm', leave: null, fAnim: 0, openMap: {}, openAll: null, trMap: {}, furiMap: {}, toast: '', omk: null, act: null };
+  }
+  componentWillUnmount() { clearTimeout(this._t1); clearTimeout(this._t2); clearTimeout(this._t3); clearTimeout(this._t4); clearTimeout(this._t5); }
+  flash(msg) { var self = this; clearTimeout(this._t3); this.setState({ toast: msg }); this._t3 = setTimeout(function () { self.setState({ toast: '' }); }, 4000); }
+  calm() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  top() { try { window.scrollTo({ top: 0, behavior: this.calm() ? 'auto' : 'smooth' }); } catch (e) {} }
+  renderVals() {
+    var self = this, st = this.state, P = this.props;
+    var set = function (p) { self.setState(p); };
+    var variant = P.variant || 'cao';
+    var from = P.from || (variant === 'admin' ? 'admin' : variant === 'map' ? 'map' : 'list');
+    var D = VAR[variant === 'admin' ? 'fail' : variant], S = D.sc, kb = D.kb;
+    var mDone = D.missions.filter(function (m) { return m[1]; }).length, mTotal = D.missions.length;
+    var score = D.adj.reduce(function (a, r) { return a + num(r[2]); }, 0);
+    var pass = mDone === mTotal && score >= 60, rk = rankOf(score);
+    var delta = D.att.prev == null ? null : score - D.att.prev, rec = !!D.att.rec;
+    var just = (P.just === undefined || P.just === null || P.just === '') ? D.just : (P.just === true || P.just === '1' || P.just === 'true');
+    var isFlow = st.mode === 'flow', isPage = !isFlow, step = Math.min(4, Math.max(1, st.step));
+    var fx = just && pass && (rec || score >= 80) && (isPage || step === 1);
+    var undone = D.missions.filter(function (m) { return !m[1]; }).map(function (m) { return m[0]; });
+    var verdict = pass ? 'Đạt · hoàn thành ' + mDone + '/' + mTotal + ' nhiệm vụ' : (undone.length ? 'Chưa đạt: còn ' + undone.length + ' nhiệm vụ chưa xong' + (score < 60 ? ' và điểm dưới 60' : '') : 'Chưa đạt: điểm ' + score + '/100, cần từ 60');
+    var dTxt, dCls, dIcon;
+    if (delta == null) { dTxt = 'Lần đầu luyện tình huống này'; dCls = 'kb-delta first'; dIcon = 'flag'; }
+    else if (delta > 0) { dTxt = '+' + delta + ' so với lần trước' + (rec ? ', kỷ lục mới' : ''); dCls = 'kb-delta up'; dIcon = 'trending_up'; }
+    else if (delta === 0) { dTxt = 'Bằng lần trước'; dCls = 'kb-delta eq'; dIcon = 'trending_flat'; }
+    else { dTxt = '−' + Math.abs(delta) + ' so với lần trước'; dCls = 'kb-delta dn'; dIcon = 'trending_down'; }
+    var burst = [], cols = ['var(--shu)', 'var(--ai)', 'var(--credit-coin)', 'var(--nami)'];
+    for (var i = 0; i < 14; i++) { var a = i * Math.PI * 2 / 14, r = 74 + (i % 3) * 22; burst.push({ style: '--dx:' + Math.round(Math.cos(a) * r) + 'px;--dy:' + Math.round(Math.sin(a) * r) + 'px;background:' + cols[i % 4] }); }
+    var sealM = pass && D.stampType === 'master';
+    /* lượt thoại */
+    var all = D.turns.map(function (t, i) { return Object.assign({ n: i + 1 }, t); });
+    var flagged = all.filter(function (t) { return t.lv !== 'ok'; });
+    var ranked = flagged.filter(function (t) { return t.lv === 'bad'; }).concat(flagged.filter(function (t) { return t.lv === 'warn'; }));
+    function lvw(lv) { return lv === 'ok' ? ['Rất tốt', 'good', 'check_circle'] : lv === 'warn' ? ['Cần chú ý', 'mid', 'change_history'] : ['Cần sửa', 'low', 'cancel']; }
+    function metricsOf(t) { var base = variant === 'fail' || variant === 'admin' ? 4.4 : 1.6; return kb ? 'Nhập bàn phím · Không có số liệu giọng nói' : 'Nói qua micro · Độ rõ ' + (80 + (t.n * 3) % 14) + '% · Phản xạ ' + (base + (t.n % 4) * 0.7).toFixed(1).replace('.', ',') + ' giây · Nhịp vừa phải'; }
+    var issues = ranked.slice(0, 3).map(function (t, k) {
+      var w = lvw(t.lv), lead = t.items.filter(function (x) { return x[0] === 'error'; })[0] || t.items.filter(function (x) { return x[0] === 'warning'; })[0];
+      var open = !!st.isOpen[t.n];
+      return { n: k + 1, turn: t.n, title: lead ? lead[1] : 'Lượt ' + t.n + ' cần chú ý', lvWord: w[0], lvCls: 'kd-lv ' + w[1], lvIcon: w[2], hint: t.hint,
+        aiJp: plain(t.aiJp), aiVi: t.aiVi, jp: t.jp, natJp: t.nat ? t.nat.jp : t.jp, natVi: t.nat ? t.nat.vi : t.vi, why: t.sum,
+        items: t.items.map(function (x) { return { tone: x[0], title: x[1], text: x[2] }; }), tip: t.tip, metrics: metricsOf(t), voice: !kb, dur: 4 + t.n,
+        open: open, colCls: 'kb-col kb-col-is' + (open ? ' open' : ''), evLabel: open ? 'Thu gọn' : 'Xem đánh giá đầy đủ', evIcon: 'expand_more',
+        tog: function () { var o = Object.assign({}, st.isOpen); o[t.n] = !open; set({ isOpen: o }); } };
+    });
+    var issueN = issues.length;
+    var fixTitle = issueN === 0 ? 'Không có lỗi cần sửa' : (pass && issueN === 1 ? 'Một điều có thể hay hơn' : NUMW[issueN] + ' điều nên sửa');
+    var fixSub = issueN ? 'Xếp theo mức cần sửa. Mỗi mục có câu bạn nói, câu nên nói và lý do.' : '';
+    /* toàn bộ hội thoại */
+    var filter = st.filter;
+    var list = all.filter(function (t) { return filter === 'all' || (filter === 'ok' ? t.lv === 'ok' : t.lv !== 'ok'); });
+    var turns = list.map(function (t) {
+      var m = st.openMap[t.n], open = m !== undefined ? m : (st.openAll !== null ? st.openAll : false);
+      var furi = st.furiMap[t.n] !== false, tr = !!st.trMap[t.n], w = lvw(t.lv);
+      return { n: t.n, cls: t.lv, aiJp: plain(t.aiJp), aiVi: t.aiVi, jp: t.jp, vi: t.vi, furi: furi, tr: tr, open: open, voice: !kb, colCls: 'kb-col kb-col-me' + (open ? ' open' : ''), trCol: 'kb-col kb-col-me' + (tr ? ' open' : ''),
+        lvWord: w[0], lvCls: 'kd-lv ' + w[1], lvIcon: w[2], hint: t.hint, sum: t.sum, items: t.items.map(function (x) { return { tone: x[0], title: x[1], text: x[2] }; }),
+        nat: t.nat, natOk: t.lv === 'ok' && !t.nat, tip: t.tip, metrics: metricsOf(t),
+        trLabel: tr ? 'Ẩn nghĩa' : 'Dịch', furiLabel: furi ? 'Ẩn Furi' : 'Furi', evLabel: open ? 'Thu gọn đánh giá' : 'Xem đánh giá', evIcon: 'expand_more',
+        togTr: function () { var o = Object.assign({}, st.trMap); o[t.n] = !tr; set({ trMap: o }); },
+        togFuri: function () { var o = Object.assign({}, st.furiMap); o[t.n] = !furi; set({ furiMap: o }); },
+        togOpen: function () { var o = Object.assign({}, st.openMap); o[t.n] = !open; set({ openMap: o }); } };
+    });
+    /* từ cần ôn */
+    var wk = D.wk.v.map(function (x, i) { return { k: 'v' + i, jp: plain(x[0]), vi: x[1] }; }).concat(D.wk.g.map(function (x, i) { return { k: 'g' + i, jp: x[0], vi: x[1] }; }));
+    var weak = wk.map(function (x) { var on = !!st.saved[x.k]; return { jp: x.jp, vi: x.vi, on: on, cls: 'kb-chip' + (on ? ' on' : ''), icon: on ? 'check_circle' : 'bookmark_add', aria: (on ? 'Đã lưu ' : 'Lưu thẻ ') + x.jp + ', ' + x.vi,
+      save: function () { var o = Object.assign({}, st.saved); o[x.k] = !on; set({ saved: o }); if (!on) self.flash('Đã lưu thẻ vào Flashcard'); } }; });
+    var savedN = wk.filter(function (x) { return st.saved[x.k]; }).length;
+    /* điểm */
+    function cell(name, short, w, val, sub, off) { var l = lvOf(val); return { cls: 'kd-cell' + (off ? ' off' : ''), name: name, short: short, valTxt: off ? 'Không tính' : String(val), wTxt: off ? '' : 'Trọng số ' + w, val: val, on: !off, off: !!off, lv: l[0], lvCls: 'kd-lv ' + l[1], lvIcon: l[2], sub: sub }; }
+    var cells = [cell('Nhiệm vụ bối cảnh', 'Nhiệm vụ', kb ? '50%' : '40%', S.m, mDone + '/' + mTotal + ' nhiệm vụ đạt'),
+      cell('Ngôn ngữ & Văn phong', 'Ngôn ngữ', kb ? '37,5%' : '30%', S.lang, 'Ngữ pháp ' + S.g + ' · Từ vựng ' + S.vo + ' · Văn phong ' + S.st),
+      kb ? cell('Phát âm & Trôi chảy', 'Trôi chảy', '', 0, 'Buổi gõ phím, không chấm phần này', true) : cell('Phát âm & Trôi chảy', 'Trôi chảy', '20%', S.flu, 'Trôi chảy ' + S.f1 + ' · Rõ âm ' + S.f2),
+      cell('Tự chủ đàm thoại', 'Tự chủ', kb ? '12,5%' : '10%', S.aut, S.aut >= 95 ? 'Tự lực hoàn toàn' : S.aut >= 75 ? 'Có hỗ trợ nhẹ' : 'Dựa gợi ý nhiều')];
+    /* bước tiếp theo */
+    var topC = D.scs.filter(function (c) { return c[4]; })[0] || D.scs[0], sc0 = SC[topC[0]];
+    var nx = { emb: sc0.emb, title: sc0.title, lv: sc0.lv, desc: sc0.desc, focus: sc0.focus, label: topC[1], tone: topC[2] === 'neutral' ? 'ai' : topC[2], icon: pass ? 'trending_up' : 'build' };
+    var alts = [];
+    D.sh.forEach(function (k) { var s = SH[k]; alts.push({ kind: 'Shadowing · ' + s.lv + ' · ' + s.n + ' câu · tương thích ' + s.pct + '%', icon: 'record_voice_over', title: s.title, why: s.why, btn: 'Luyện Shadowing ngay', btnIcon: 'record_voice_over' }); });
+    D.scs.forEach(function (c) { if (c === topC) return; var s = SC[c[0]]; alts.push({ kind: c[1] + ' · phù hợp ' + c[3] + '%', icon: 'forum', title: s.title, why: s.desc, btn: 'Vào kịch bản này', btnIcon: 'play_arrow' }); });
+    alts.push({ kind: 'Kho học liệu', icon: 'library_books', title: 'Củng cố theo chủ đề: ' + D.topic, why: 'Từ vựng và mẫu câu cùng chủ đề với tình huống này.', btn: 'Mở kho học liệu', btnIcon: 'open_in_new' });
+    /* omikuji */
+    var O = D.omk, nm = OMK[O.r], os = st.omk || P.omikuji || O.st, act = st.act || O.act, at = st.act ? 'vừa xong' : O.at;
+    var om = { tiCls: 'ti' + (os === 'unclaimed' || os === 'shaking' ? ' is-empty' : ''), noErr: os !== 'error', hasCap: os !== 'unclaimed' && os !== 'shaking', live: os === 'shaking' ? 'Đang xóc quẻ' : '', stageCls: 'kb-stage is-' + os, boxOff: os !== 'unclaimed', boxAria: os === 'unclaimed' ? 'Lắc hộp để rút quẻ Omikuji, thưởng 3 đến 15 Credit' : 'Hộp quẻ Omikuji', slip: os !== 'unclaimed' && os !== 'shaking', rk: O.r, rkVi: nm[0], tied: os === 'claimed' && act === 'tied', sparks: (os === 'revealed' || os === 'claiming' || os === 'claimed') && !!st.omk, dots: [0,1,2,3,4,5,6,7,8,9].map(function (k) { var a = k * Math.PI * 2 / 10 - Math.PI / 2, r = 70 + (k % 2) * 26; return { style: '--dx:' + Math.round(Math.cos(a) * r) + 'px;--dy:' + Math.round(Math.sin(a) * r) + 'px;background:' + ['var(--shu)', 'var(--credit-coin)'][k % 2] }; }), paperCls: 'kd-paper', paperTxt: 'おみくじ', title: '', text: '', reward: false, credits: O.c, rewardTxt: 'thưởng cho quẻ này', err: false, showDraw: false, showShake: false, showChoose: false, busy: false, foot: '' };
+    if (os === 'unclaimed') { om.title = 'Rút quẻ của buổi này'; om.text = 'Chạm vào hộp để xóc quẻ. Quẻ tính theo điểm của buổi, thưởng từ 3 đến 15 Credit.'; om.showDraw = true; }
+    else if (os === 'shaking') { om.paperCls = 'kd-paper shake'; om.title = 'Đang xóc quẻ…'; om.text = 'Quẻ của bạn sắp ra.'; om.showShake = true; }
+    else if (os === 'claimed') { om.paperCls = 'kd-paper on'; om.paperTxt = O.r; om.title = 'Quẻ ' + nm[0]; om.text = nm[1]; om.reward = true; om.rewardTxt = 'đã cộng vào số dư'; om.foot = (act === 'tied' ? 'Bạn đã buộc quẻ ở chùa' : 'Bạn đã giữ quẻ bên mình') + (at ? ', ' + at : '') + '.'; }
+    else { om.paperCls = 'kd-paper on'; om.paperTxt = O.r; om.title = 'Quẻ ' + nm[0]; om.live = os === 'claiming' ? 'Đang cộng Credit' : ''; om.text = os === 'claiming' ? 'Đang cộng Credit vào số dư…' : nm[1]; om.reward = true; om.showChoose = true; om.busy = os === 'claiming'; om.err = os === 'error'; om.foot = 'Chọn một cách để nhận Credit. Mỗi buổi chỉ nhận một lần.'; }
+    function claim(a) { return function () { clearTimeout(self._t2); set({ omk: 'claiming', act: a }); self._t2 = setTimeout(function () { set({ omk: 'claimed' }); self.flash('Đã cộng ' + O.c + ' Credit vào số dư'); }, 900); }; }
+    om.draw = function () { if (os !== 'unclaimed') return; clearTimeout(self._t1); set({ omk: 'shaking' }); self._t1 = setTimeout(function () { set({ omk: 'revealed' }); self._t1 = setTimeout(function () { om.keep(); }, 900); }, 1400); };
+    om.keep = claim('saved'); om.tie = claim('tied');
+    /* nút chính */
+    var retry = function () { self.flash('Bản thử: mở lại kịch bản này'); };
+    var cta1Label = pass ? 'Thử thách phản xạ 10s' : 'Luyện lại kịch bản này', cta1Icon = pass ? 'timer' : 'replay';
+    var cta2Label = pass ? 'Luyện lại kịch bản này' : 'Ôn ' + wk.length + ' thẻ trước', cta2Icon = pass ? 'replay' : 'style';
+    if (!pass && !wk.length) { cta2Label = 'Thử thách phản xạ 10s'; cta2Icon = 'timer'; }
+    /* luồng */
+    var titles = ['Kết quả của bạn', fixTitle, 'Phần thưởng của buổi này', 'Bước tiếp theo'];
+    var nextLabels = ['Tiếp', 'Tiếp', 'Tiếp', 'Xem toàn bộ kết quả'];
+    var nextHints = ['Tiếp theo: ' + fixTitle, 'Tiếp theo: nhận quẻ', 'Tiếp theo: bước tiếp theo', 'Bạn đã xem hết 4 bước'];
+    var swap = function (out, next) { if (st.leave) return; self.top(); set({ leave: out }); clearTimeout(self._t4); self._t4 = setTimeout(function () { set(Object.assign({ leave: null, anim: self.state.anim + 1 }, next)); }, self.calm() ? 0 : 170); };
+    var goStep = function (n) { swap(n > step ? 'f' : 'b', { step: n, dir: n > step ? 'f' : 'b' }); };
+    var hasDlg = all.length > 0;
+    var oS = st.oScore, oF = st.oFb, oC = st.oConvo;
+    var v = {
+      theme: P.theme || 'hoc-tap', isFlow: isFlow, isPage: isPage, layoutCls: isFlow ? 'kb-flow' : 'kb-grid', step: step,
+      bars: [1, 2, 3, 4].map(function (n) { return { cls: n <= step ? 'on' : '' }; }), stepTitle: titles[step - 1],
+      showRes: isPage || step === 1, showFix: isPage || step === 2, showRew: isPage || step === 3, showNext: isPage || step === 4,
+      canPrev: step > 1, showPrev: isFlow && step > 1, prev: function () { goStep(step - 1); }, nextLabel: nextLabels[step - 1], nextHint: nextHints[step - 1], nextIcon: step === 4 ? 'article' : 'arrow_forward',
+      nextStep: function () { if (step < 4) goStep(step + 1); else swap('m', { mode: 'page', dir: 'm' }); },
+      toPage: function () { swap('m', { mode: 'page', dir: 'm' }); },
+      toFlow: function () { swap('m', { mode: 'flow', step: 1, dir: 'm' }); },
+      mainCls: 'kb-main kb-a' + (st.anim % 2) + ' kb-dir-' + st.dir + (st.leave ? ' kb-leave-' + st.leave : ''),
+      i16: 16, i18: 18, i20: 20, i24: 24, i100: 100, i136: 136, yes: true, no: false, noop: function () {},
+      backLabel: from === 'admin' ? 'Quay lại Quản lý kịch bản' : from === 'map' ? 'Quay lại Bản đồ Khám phá' : 'Quay lại lịch sử',
+      back: function () { if (P.onBack) P.onBack(from); }, history: function () { if (P.onBack) P.onBack('list'); },
+      copy: function () { clearTimeout(self._t5); set({ copied: true }); self._t5 = setTimeout(function () { set({ copied: false }); }, 2000); },
+      copyIcon: st.copied ? 'check' : 'content_copy', copyLabel: st.copied ? 'Đã sao chép' : 'Sao chép tóm tắt', copyLine: function () { self.flash('Đã chép câu'); },
+      id: D.id, title: D.title, lvl: D.lvl, when: D.when, persona: D.persona, pEmb: D.pEmb, relTitle: D.rel, affinity: D.aff, badges: D.badges,
+      score: score, rankK: rk[0], rankT: rk[1], pass: pass, notPass: !pass,
+      passTone: pass ? 'success' : 'warning', passIcon: pass ? 'check_circle' : 'flag', passLabel: pass ? 'Đạt' : 'Chưa đạt',
+      verdict: verdict, verdictCls: 'verdict ' + (pass ? 'ok' : 'no'), hasMiss: undone.length > 0, miss: undone, sumLine: D.sum,
+      dTxt: dTxt, dCls: dCls, dIcon: dIcon, attN: D.att.n,
+      sealCls: 'kd-seal' + (pass ? (sealM ? ' m' : '') : ' off') + (fx ? ' fx' : ''), sealText: pass ? (sealM ? '大変\nよくできました' : '合格') : '精進', sealAria: pass ? 'Con dấu: Đạt' : 'Con dấu: Chưa đạt',
+      fx: fx, cele: fx, celeText: rec ? 'Kỷ lục cá nhân mới!' : 'Hoàn thành xuất sắc!', celeSub: rec ? 'Cao hơn lần trước ' + delta + ' điểm.' : 'Bạn hoàn thành đủ nhiệm vụ với kết quả rất tốt.', burst: burst,
+      explore: !!D.stamp, stampName: D.stamp,
+      cta1Label: cta1Label, cta1Icon: cta1Icon, cta1: pass ? function () { self.flash('Bản thử: mở thử thách phản xạ 10 giây'); } : retry,
+      cta2Label: cta2Label, cta2Icon: cta2Icon, cta2: function () { if (pass) retry(); else { var el = null; try { el = document.getElementById('kb-fix'); } catch (e) {} if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' }); } },
+      fixTitle: fixTitle, fixSub: fixSub, issues: issues, issueN: issueN || '', noIssue: issueN === 0, noIssueTitle: hasDlg ? 'Không phát hiện lỗi cần sửa' : 'Buổi này không có lời thoại để xem lại',
+      noIssueText: hasDlg ? 'Mọi lượt bạn nói đều đạt chuẩn. Thử một tình huống khó hơn ở bước tiếp theo.' : 'Điểm của buổi vẫn được lưu. Hãy luyện lại tình huống này.',
+      keep: D.good.length > 0, keepTxt: D.good.slice(0, 2).join('; ') + '.',
+      moreFlag: ranked.length > 3, moreFlagTxt: 'Còn ' + (ranked.length - 3) + ' lượt cần lưu ý khác.',
+      openConvo: function () { set({ oConvo: true, filter: 'flag' }); setTimeout(function () { try { var el = document.getElementById('kb-convo'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } catch (e) {} }, 50); },
+      weakN: wk.length > 0, weakCount: wk.length, weak: weak, advice: 'Bấm từng thẻ để lưu vào Flashcard, bạn sẽ gặp lại đúng lúc sắp quên.',
+      saveAllLabel: savedN === wk.length && wk.length ? 'Đã lưu tất cả' : 'Lưu tất cả (' + wk.length + ')',
+      saveAll: function () { var o = {}; wk.forEach(function (x) { o[x.k] = true; }); set({ saved: o }); self.flash('Đã lưu ' + wk.length + ' thẻ vào Flashcard'); },
+      nextSub: pass ? 'Bạn đã sẵn sàng thử sức ở tình huống mới.' : 'Một tình huống ngắn để luyện đúng chỗ còn thiếu.', nx: nx,
+      altOpen: st.alt, altCol: 'kb-col' + (st.alt ? ' open' : ''), altLabel: st.alt ? 'Thu gọn lựa chọn khác' : 'Xem thêm ' + alts.length + ' lựa chọn khác', altIcon: 'expand_more', togAlt: function () { set({ alt: !st.alt }); }, alts: alts,
+      cells: cells, howSub: kb ? 'Buổi gõ phím không chấm Trôi chảy, ba phần còn lại được tính lại theo tỉ lệ.' : 'Bốn phần cộng lại thành điểm tổng của buổi này.',
+      oScore: oS, scoreCol: 'kb-col' + (oS ? ' open' : ''), scoreBtn: oS ? 'Thu gọn' : 'Xem', scoreIcon: 'expand_more', togScore: function () { set({ oScore: !oS }); },
+      mDone: mDone, mTotal: mTotal, mTone: pass ? 'success' : 'warning',
+      missions: D.missions.map(function (m) { return { text: m[0], cls: m[1] ? 'ok' : 'no', icon: m[1] ? 'check_circle' : 'radio_button_unchecked', state: m[1] ? 'Đã đạt' : 'Chưa đạt' }; }),
+      rule: kb ? '50% Nhiệm vụ + 37,5% Ngôn ngữ & Văn phong + 12,5% Tự chủ. Buổi gõ phím không chấm Trôi chảy.' : '40% Nhiệm vụ + 30% Ngôn ngữ & Văn phong + 20% Trôi chảy & Phản xạ + 10% Tự chủ.',
+      adj: D.adj.map(function (r) { return { name: r[0], desc: r[1], pts: r[2] }; }),
+      oFb: oF, fbCol: 'kb-col' + (oF ? ' open' : ''), fbBtn: oF ? 'Thu gọn' : 'Xem', fbIcon: 'expand_more', togFb: function () { set({ oFb: !oF }); },
+      fbSum: D.good.length + ' điểm làm tốt, ' + D.improve.length + ' điểm cần cải thiện, ' + D.hl.length + ' điểm nhấn theo lượt',
+      genText: D.gen, good: D.good, improve: D.improve, fluTxt: kb ? '' : D.flu, hlN: D.hl.length, hl: D.hl.map(function (h) { return { t: h[0], x: h[1] }; }),
+      oConvo: oC, convoCol: 'kb-col' + (oC ? ' open' : ''), turnsCls: 'kd-turns kb-t' + (st.fAnim % 2), convoBtn: oC ? 'Thu gọn' : 'Xem', convoIcon: 'expand_more', togConvo: function () { set({ oConvo: !oC }); },
+      convoSum: all.length + ' lượt · ' + flagged.length + ' lượt cần lưu ý' + (kb ? ' · nhập bàn phím' : ''),
+      fOpts: [{ value: 'all', label: 'Tất cả', count: all.length }, { value: 'ok', label: 'Đạt chuẩn', count: all.length - flagged.length }, { value: 'flag', label: 'Cần lưu ý', count: flagged.length }],
+      filter: filter, setFilter: function (x) { set({ filter: x, fAnim: st.fAnim + 1 }); }, turns: turns,
+      openAll: function () { set({ openAll: true, openMap: {} }); }, closeAll: function () { set({ openAll: false, openMap: {} }); },
+      om: om, omkTag: os === 'claimed' ? 'Đã nhận' : 'Chưa rút',
+      record: rec, attSum: D.att.sum, voice: !kb, reflex: D.att.reflex, pace: D.att.pace, reflexNow: splitPrev(D.att.reflex)[0], reflexPrev: splitPrev(D.att.reflex)[1], paceNow: splitPrev(D.att.pace)[0], pacePrev: splitPrev(D.att.pace)[1],
+      toast: st.toast, closeToast: function () { set({ toast: '' }); }
+    };
+    return { v: v };
+  }
+}
+</script>
+</body>
+</html>

@@ -36,7 +36,7 @@ export interface SpotLessonProps {
 }
 
 /**
- * Học ở một mốc: ① Hiểu câu mẫu → ② Shadowing (đạt ngưỡng) = con dấu; ④ Hội thoại AI (tốn Credit) = dấu son.
+ * Học ở một mốc: ① Hiểu câu mẫu → ② Shadowing (đạt ngưỡng) = con dấu; ④ Hội thoại AI (tuỳ chọn) = dấu son.
  * Shadowing và Hội thoại AI mở ở trang sẵn có của hai module đó; quay lại bản đồ thì tỉnh được đồng bộ và server tự
  * cấp con dấu nếu phiên đạt (không cần trang kia báo về). Không bắt học theo thứ tự.
  */
@@ -206,7 +206,7 @@ export const SpotLesson: React.FC<SpotLessonProps> = ({ spot, spotIndex, pref, f
             <p className="text-sm text-[var(--muted)]">Sắp có. Chưa tính vào con dấu.</p>
           </Step>
 
-          {/* ④ Hội thoại AI: tuỳ chọn, tốn Credit, cho dấu son */}
+          {/* ④ Hội thoại AI: tuỳ chọn, cho dấu son */}
           {roleplay && (
             <RoleplayStep
               roleplay={roleplay}
@@ -304,7 +304,7 @@ const RoleplayStep: React.FC<{ roleplay: ExploreActivity; stamped: boolean; red:
       <ActivityLaunch
         icon={<ChatIcon className="h-4 w-4" />}
         title={roleplay.title}
-        note={`${roleplay.creditCost ?? 0} Credit · ${roleplay.jlptLevel ?? ''}. Hoàn thành hội thoại (đủ nhiệm vụ) để có dấu son${
+        note={`${roleplay.jlptLevel ? `${roleplay.jlptLevel}. ` : ''}Hoàn thành hội thoại (đủ nhiệm vụ) để có dấu son${
           stamped ? '' : ', sau khi đã có con dấu'
         }.`}
         action={red ? 'Hội thoại lại' : 'Mở kịch bản'}

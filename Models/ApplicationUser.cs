@@ -33,6 +33,20 @@ namespace JCAP.Models
         public DateTime? SubscriptionStartedAt { get; set; }
 
         /// <summary>
+        /// Cho phép tự động dùng Credit nạp thêm (CreditBalance) khi hạn ngạch gói tháng đã hết trong chu kỳ.
+        /// Mặc định false khi tạo tài khoản mới, khi mới mua gói, hoặc khi gói tháng hết hạn.
+        /// Chỉ cho phép bật khi người dùng có gói tháng đang hoạt động và CreditBalance &gt;= 5.
+        /// </summary>
+        public bool AllowAutoUseExtraCredits { get; set; } = false;
+
+        /// <summary>
+        /// JSON chụp nhanh trạng thái thật (CreditBalance, Subscription, AllowAutoUseExtraCredits)
+        /// khi người dùng bật Chế độ Test (Sandbox) ở môi trường Development.
+        /// Null = không ở chế độ Test. Khi tắt Chế độ Test sẽ khôi phục lại trạng thái thật và đặt về null.
+        /// </summary>
+        public string? SandboxBackupJson { get; set; }
+
+        /// <summary>
         /// Trạng thái bài kiểm tra xếp lớp đầu vào:
         /// "NotStarted" | "Skipped" | "InProgress" | "InsufficientEvidence" | "Completed"
         /// </summary>

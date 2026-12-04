@@ -1,6 +1,7 @@
-import type { FeedbackMessage, FeedbackStatus, FeedbackTicket } from '../../services/feedbackService';
+import type { FeedbackCategory, FeedbackMessage, FeedbackStatus, FeedbackTicket } from '../../services/feedbackService';
 
 export type TicketFilter = 'ALL' | FeedbackStatus;
+export type CategoryFilter = 'ALL' | FeedbackCategory;
 export type Viewer = 'learner' | 'admin';
 
 const time = (iso: string) => new Date(iso).getTime();
@@ -19,12 +20,18 @@ export function countByStatus(tickets: FeedbackTicket[]): Record<TicketFilter, n
   return counts;
 }
 
-/** Lọc theo trạng thái; query (admin) tìm trong mã phiếu và tiêu đề */
-export function filterTickets(tickets: FeedbackTicket[], filter: TicketFilter, query = ''): FeedbackTicket[] {
+/** Lọc theo trạng thái và dạng hỗ trợ; query (admin) tìm trong mã phiếu và tiêu đề */
+export function filterTickets(
+  tickets: FeedbackTicket[],
+  filter: TicketFilter,
+  query = '',
+  category: CategoryFilter = 'ALL',
+): FeedbackTicket[] {
   const q = query.trim().toLowerCase();
   return tickets.filter(
     (t) =>
       (filter === 'ALL' || t.status === filter) &&
+      (category === 'ALL' || t.category === category) &&
       (!q || t.title.toLowerCase().includes(q) || t.anonymousCode.toLowerCase().includes(q)),
   );
 }

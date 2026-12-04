@@ -414,7 +414,7 @@ export const ScenarioListView: React.FC<ScenarioListViewProps> = ({ onSelectScen
                             <span>{s.topicName}</span>
                           </span>
                         )}
-                        {s.scenarioCode && <span className="text-[12px] font-mono leading-5 text-sumi-faint">{s.scenarioCode}</span>}
+                        <span className="text-[12px] font-mono leading-5 text-sumi-faint">{s.scenarioCode || `SCN_${s.id}`}</span>
                       </span>
                     </span>
                   </button>
