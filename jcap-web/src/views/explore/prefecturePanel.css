@@ -128,7 +128,6 @@ button.jm-word-more { cursor: pointer; }
 .jm-pp-foot { position: relative; display: flex; flex: none; flex-direction: column; gap: 6px; padding: 12px 16px 14px; background: var(--card); }
 .jm-pp-foot .jc-btn { height: 48px; border-radius: 999px; font-size: 15px; }
 .jm-pp-foot .jc-btn__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.jm-pp .jm-pp-hint { font-size: 12px; text-align: center; color: var(--sumi-muted); }
 .jm-pp .jm-pp-done { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; font-weight: 700; color: var(--ai); text-align: center; }
 .jm-pp .jm-pp-practicing {
   display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border: 1.5px dashed var(--ai); border-radius: 999px;
