@@ -7,13 +7,13 @@ import {
   STYLE_TYPE_META,
   PLACEMENT_OPTIONS,
   PLACEMENT_MAP,
-  getNotifications,
-  createNotification,
-  updateNotification,
-  deleteNotification,
+  fetchAdminNotifications,
+  createNotificationApi,
+  updateNotificationApi,
+  deleteNotificationApi,
   computeNotificationStatus,
-  clearAllReadStatus,
-  resetDefaultNotifications,
+  resetAllReadStatusApi,
+  toDatetimeLocalInput,
 } from '../../services/mockNotificationStore';
 import { AnnouncementPopupCard } from '../../components/admin/AdminAnnouncementPopup';
 import { ConfirmModal } from '../../components/common/ConfirmModal';
@@ -94,15 +94,23 @@ export const AdminNotificationView: React.FC = () => {
   } | null>(null);
 
   const [deleteTarget, setDeleteTarget] = useState<NotificationItem | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
 
-  const loadData = () => {
-    setNotifications(getNotifications());
-    setNowMs(Date.now());
+  const loadData = async () => {
+    try {
+      const items = await fetchAdminNotifications();
+      setNotifications(items);
+      setNowMs(Date.now());
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Không thể tải danh sách thông báo.');
+    }
   };
 
   useEffect(() => {
-    loadData();
-    const handleUpdated = () => loadData();
+    void loadData();
+    const handleUpdated = () => {
+      void loadData();
+    };
     window.addEventListener('jcap_notifications_updated', handleUpdated);
 
     const timer = setInterval(() => setNowMs(Date.now()), 15000);
@@ -137,8 +145,8 @@ export const AdminNotificationView: React.FC = () => {
     setContent(item.content);
     setStyleType(item.styleType);
     setPlacements([...item.placements]);
-    setStartAt(item.startAt || '');
-    setEndAt(item.endAt || '');
+    setStartAt(toDatetimeLocalInput(item.startAt));
+    setEndAt(toDatetimeLocalInput(item.endAt));
     setIsEnabled(item.isEnabled);
     setFormError(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -168,8 +176,9 @@ export const AdminNotificationView: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSaving) return;
     setFormError(null);
 
     if (!title.trim()) {
@@ -193,53 +202,76 @@ export const AdminNotificationView: React.FC = () => {
       }
     }
 
-    if (editingId) {
-      updateNotification(editingId, {
-        title: title.trim(),
-        content: content.trim(),
-        styleType,
-        placements,
-        startAt: startAt.trim(),
-        endAt: endAt.trim(),
-        isEnabled,
-      });
-      showToast('Đã cập nhật thông báo! Thay đổi đã có hiệu lực bên giao diện Học viên.');
-      resetFormToCreate();
-    } else {
-      createNotification({
-        title: title.trim(),
-        content: content.trim(),
-        styleType,
-        placements,
-        startAt: startAt.trim(),
-        endAt: endAt.trim(),
-        isEnabled,
-      });
-      showToast('Đã tạo thông báo mới! Học viên khi vào các mục đã chọn sẽ thấy thông báo.');
-      resetFormToCreate();
+    setIsSaving(true);
+    try {
+      if (editingId) {
+        await updateNotificationApi(editingId, {
+          title: title.trim(),
+          content: content.trim(),
+          styleType,
+          placements,
+          startAt: startAt.trim(),
+          endAt: endAt.trim(),
+          isEnabled,
+        });
+        showToast('Đã cập nhật thông báo lên máy chủ! Mọi Học viên sẽ thấy thay đổi ngay.');
+        resetFormToCreate();
+      } else {
+        await createNotificationApi({
+          title: title.trim(),
+          content: content.trim(),
+          styleType,
+          placements,
+          startAt: startAt.trim(),
+          endAt: endAt.trim(),
+          isEnabled,
+        });
+        showToast('Đã tạo thông báo mới! Học viên khi vào các mục đã chọn sẽ thấy thông báo.');
+        resetFormToCreate();
+      }
+      await loadData();
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Không thể lưu thông báo.');
+    } finally {
+      setIsSaving(false);
     }
   };
 
-  const handleToggleEnable = (item: NotificationItem) => {
-    updateNotification(item.id, { isEnabled: !item.isEnabled });
-    showToast(
-      !item.isEnabled
-        ? `Đã bật hiển thị thông báo "${item.title}" bên Learner`
-        : `Đã tạm tắt thông báo "${item.title}"`
-    );
+  const handleToggleEnable = async (item: NotificationItem) => {
+    try {
+      const nextEnabled = !item.isEnabled;
+      await updateNotificationApi(item.id, { isEnabled: nextEnabled });
+      await loadData();
+      showToast(
+        nextEnabled
+          ? `Đã bật hiển thị thông báo "${item.title}" bên Learner`
+          : `Đã tạm tắt thông báo "${item.title}"`
+      );
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Không thể đổi trạng thái thông báo.');
+    }
   };
 
-  const handleConfirmDelete = () => {
+  const handleConfirmDelete = async () => {
     if (!deleteTarget) return;
-    deleteNotification(deleteTarget.id);
-    if (editingId === deleteTarget.id) resetFormToCreate();
-    setDeleteTarget(null);
-    showToast('Đã xoá thông báo.');
+    try {
+      await deleteNotificationApi(deleteTarget.id);
+      if (editingId === deleteTarget.id) resetFormToCreate();
+      setDeleteTarget(null);
+      await loadData();
+      showToast('Đã xoá thông báo.');
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Không thể xoá thông báo.');
+    }
   };
 
-  const handleResetSnooze = () => {
-    clearAllReadStatus();
-    showToast('Đã đặt lại trạng thái đã đọc. Học viên sẽ thấy lại chấm đỏ thông báo mới!');
+  const handleResetSnooze = async () => {
+    try {
+      await resetAllReadStatusApi();
+      showToast('Đã đặt lại trạng thái đã đọc trên máy chủ. Học viên sẽ thấy lại thông báo mới!');
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Không thể đặt lại trạng thái đã đọc.');
+    }
   };
 
   const stats = useMemo(() => {
@@ -758,12 +790,12 @@ export const AdminNotificationView: React.FC = () => {
             <button
               type="button"
               onClick={() => {
-                resetDefaultNotifications();
-                showToast('Đã khôi phục dữ liệu mẫu ban đầu.');
+                void loadData();
+                showToast('Đã làm mới danh sách thông báo từ máy chủ.');
               }}
               className="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer"
             >
-              Khôi phục mẫu
+              Làm mới
             </button>
           </div>
         </div>
