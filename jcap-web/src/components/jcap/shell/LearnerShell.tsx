@@ -29,13 +29,22 @@ function readCollapsed(): boolean {
 export const isMapPath = (p: string) => p === '/' || p.startsWith('/explore');
 
 /**
- * Các trang đã làm lại theo design system nên có chế độ tối. Trang còn lại (Credit, Flashcard, Kết quả, chi tiết kịch bản…)
+ * Các trang đã làm lại theo design system nên có chế độ tối. Trang còn lại (Credit, chi tiết kịch bản…)
  * vẫn dùng màu cứng của giao diện cũ, nên ở chế độ tối được đặt trong một tấm sáng để chữ không bị chìm.
  */
 const THEMED_PATHS = ['/stamps', '/scenarios', '/shadowing', '/shadowing/catalog', '/profile', '/subscription', '/credits/subscription', '/settings', '/flashcards', '/placement-test/history'];
-/** Diễn đàn, Hỗ trợ, Thư viện Shadowing và Flashcard: sáng dùng giấy ấm của Khám phá (HANDOFF 9h–9l), tối dùng hoc-tap-dem */
+/**
+ * Diễn đàn, Hỗ trợ, Thư viện Shadowing, Flashcard và Kết quả: sáng dùng giấy ấm của Khám phá (HANDOFF 9h–9l), tối dùng hoc-tap-dem.
+ * Nội dung Kết quả còn đè bảng màu riêng (ket-qua-theme.css); ở đây chỉ để thanh bên cùng tông giấy ấm.
+ */
 const isPaperPath = (p: string) =>
-  p.startsWith('/community') || p.startsWith('/forum') || p.startsWith('/feedback') || p.startsWith('/flashcards') || p === '/shadowing' || p === '/shadowing/catalog';
+  p.startsWith('/community') ||
+  p.startsWith('/forum') ||
+  p.startsWith('/feedback') ||
+  p.startsWith('/flashcards') ||
+  p.startsWith('/roleplay/results') ||
+  p === '/shadowing' ||
+  p === '/shadowing/catalog';
 
 const isThemedPath = (p: string) =>
   p === '/learning' ||
@@ -168,7 +177,6 @@ export const LearnerShell: React.FC = () => {
   const isWavyPage =
     stampsPage ||
     cleanPath.startsWith('/scenarios') ||
-    cleanPath.startsWith('/roleplay/results') ||
     cleanPath.startsWith('/placement-test') ||
     cleanPath.startsWith('/profile');
 

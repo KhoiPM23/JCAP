@@ -26,3 +26,17 @@ test('mức kỹ năng', () => {
   assert.deepEqual(skillLevel(60), { label: 'Khá', tone: 'mid' });
   assert.deepEqual(skillLevel(59), { label: 'Cần luyện thêm', tone: 'low' });
 });
+
+test('nhóm theo thời gian và giờ trên dòng', async () => {
+  const { timeGroup, rowTime, groupByTime, shadowingRank } = await import('./resultsDisplay.ts');
+  const now = new Date(2026, 11, 4, 15, 0); // thứ Sáu
+  assert.equal(timeGroup(new Date(2026, 11, 4, 8, 0), now), 'Hôm nay');
+  assert.equal(timeGroup(new Date(2026, 11, 3, 23, 0), now), 'Hôm qua');
+  assert.equal(timeGroup(new Date(2026, 10, 30, 9, 0), now), 'Tuần này'); // thứ Hai
+  assert.equal(timeGroup(new Date(2026, 10, 29, 9, 0), now), 'Trước đó'); // Chủ nhật tuần trước
+  assert.equal(rowTime(new Date(2026, 11, 3, 21, 40), now), '21:40');
+  assert.equal(rowTime(new Date(2026, 10, 18, 22, 2), now), '18/11, 22:02');
+  const g = groupByTime([{ d: '2026-11-20T10:00:00' }, { d: new Date(2026, 11, 4, 9).toISOString() }], (x) => x.d, now);
+  assert.deepEqual(g.map((x) => x.name), ['Hôm nay', 'Trước đó']);
+  assert.equal(shadowingRank(70), 'Hạng B · Khá');
+});

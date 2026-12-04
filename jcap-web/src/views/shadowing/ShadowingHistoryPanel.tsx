@@ -1,21 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Button, EmptyState, IconButton, JlptBadge, ScoreRing, SegmentedControl, TextField } from '../../components/jcap';
-import { friendlyDateTime } from '../../utils/resultsDisplay';
+import { Button, EmptyState, Icon, IconButton, JlptBadge, TextField } from '../../components/jcap';
+import { Collapse } from '../../components/results/Collapse';
+import { groupByTime, rowTime, shadowingRank } from '../../utils/resultsDisplay';
 import { useNavigate } from 'react-router-dom';
 import { shadowingService } from '../../services/shadowingService';
 import { shadowingStorageService } from '../../services/shadowingStorageService';
 import type { ShadowingSentenceItem } from '../../types/shadowing';
 import { voicevoxService } from '../../services/voicevoxService';
 import { fromServerSession, isLegacyHistorySession, measuredScore, mergeHistory } from '../../utils/shadowingHistory';
-import { sessionRankTitle } from '../../utils/shadowingSessionScores';
 import { JapaneseSentenceDiffView } from '../../components/shadowing/JapaneseSentenceDiffView';
 import type { ShadowingPracticeSession } from '../../types/shadowingProgress';
 import { useAuth } from '../../contexts/AuthContext';
 
 /**
- * Tab Shadowing của trang Kết quả (HANDOFF mục 9f, vòng 3): tóm tắt (điểm trung bình, số phút),
- * các buổi đã luyện có tìm kiếm và lọc JLPT, mở từng buổi để xem lại từng câu.
- * Không còn bộ lọc và hai cột "Giáo trình", "Bài học" vì server không gửi dữ liệu này.
+ * Tab Shadowing của trang Kết quả (HANDOFF mục 9f, vòng 4 hướng B): khối tổng quan ba chỉ số,
+ * các buổi đã luyện nhóm theo thời gian, lọc cấp JLPT và tìm, mở từng buổi để xem lại từng câu.
  */
 
 const HISTORY_PAGE_SIZE = 8;
@@ -55,7 +54,8 @@ export const ShadowingHistoryPanel: React.FC = () => {
   const [historySearch, setHistorySearch] = useState<string>('');
   const [jlptFilter, setJlptFilter] = useState<JlptFilter>('all');
   const [expandedHistoryId, setExpandedHistoryId] = useState<string | null>(null);
-  const [historyPage, setHistoryPage] = useState<number>(1);
+  const [limit, setLimit] = useState<number>(HISTORY_PAGE_SIZE);
+  const [searchOpen, setSearchOpen] = useState(false);
   // Cache câu thoại (bản dịch tiếng Việt, audio mẫu) theo dialogueId, tải khi mở chi tiết
   const [dialogueSentences, setDialogueSentences] = useState<Record<number, ShadowingSentenceItem[]>>({});
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -107,12 +107,8 @@ export const ShadowingHistoryPanel: React.FC = () => {
     return matchesSearch && matchesLevel;
   });
 
-  const totalHistoryPages = Math.max(1, Math.ceil(filteredHistory.length / HISTORY_PAGE_SIZE));
-  const currentHistoryPage = Math.min(Math.max(1, historyPage), totalHistoryPages);
-  const pagedHistory = filteredHistory.slice(
-    (currentHistoryPage - 1) * HISTORY_PAGE_SIZE,
-    currentHistoryPage * HISTORY_PAGE_SIZE
-  );
+  const shownHistory = filteredHistory.slice(0, limit);
+  const remaining = Math.max(0, filteredHistory.length - shownHistory.length);
 
   const handleToggleHistoryDetail = async (session: ShadowingPracticeSession) => {
     if (expandedHistoryId === session.id) {
@@ -154,17 +150,23 @@ export const ShadowingHistoryPanel: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="kq-skel" role="status" aria-label="Đang tải lịch sử Shadowing">
-        <div className="kq-sum" aria-hidden="true">
-          <span className="kq-sk0" style={{ width: 72, height: 72, borderRadius: '50%' }} />
-          <span className="kq-sk0" style={{ width: 180, height: 16 }} />
+      <div className="lb-skel" role="status" aria-label="Đang tải lịch sử Shadowing">
+        <div className="lb-prof">
+          <div className="lb-met">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="lb-m">
+                <span className="kq-sk0" style={{ width: '40%', height: 14 }} />
+                <span className="kq-sk0" style={{ width: '50%', height: 40 }} />
+              </div>
+            ))}
+          </div>
         </div>
-        <ol className="kq-list" aria-hidden="true">
-          {[0, 1, 2, 3].map((i) => (
+        <ol className="lb-list" aria-hidden="true">
+          {[0, 1, 2].map((i) => (
             <li key={i} className="kq-skrow">
-              <span className="kq-sk0" style={{ width: 44, height: 44, borderRadius: '50%' }} />
               <span className="kq-sk0" style={{ width: '60%', height: 16 }} />
-              <span className="kq-sk0" style={{ width: 40, height: 40 }} />
+              <span className="kq-sk0" style={{ width: 40, height: 28 }} />
+              <span className="kq-sk0" style={{ width: 90, height: 32 }} />
             </li>
           ))}
         </ol>
@@ -174,226 +176,231 @@ export const ShadowingHistoryPanel: React.FC = () => {
 
   if (historyList.length === 0) {
     return (
-      <div className="kq-empty">
-        <EmptyState
-          icon="record_voice_over"
-          title="Bạn chưa có buổi Shadowing nào"
-          action={<Button variant="primary" icon="library_books" onClick={() => navigate('/shadowing')}>Mở thư viện Shadowing</Button>}
-        >
-          Luyện xong một bài, điểm từng câu sẽ được lưu ở đây.
+      <div className="lb-empty">
+        <EmptyState icon="record_voice_over" title="Bạn chưa có buổi Shadowing nào">
+          Chọn một bài trong thư viện, nghe câu mẫu rồi nói theo. Điểm từng câu sẽ được lưu ở đây.
         </EmptyState>
+        <div className="acts">
+          <Button variant="primary" icon="library_music" onClick={() => navigate('/shadowing')}>
+            Mở thư viện Shadowing
+          </Button>
+        </div>
       </div>
     );
   }
 
+  const withDuration = historyList.filter((h) => typeof h.durationSeconds === 'number').length;
+  const groups = groupByTime(shownHistory, (h) => h.completedAt || h.startedAt);
+
   return (
-    <div className="kq-tab">
-      {/* Tóm tắt */}
-      <section className="kq-sum" aria-label="Tóm tắt Shadowing">
-        <div className="it">
-          <ScoreRing value={Math.round(avgHistoryScore)} size={72} />
-          <div>
-            <b>Điểm trung bình</b>
-            <p>Tính trên {historyList.length} buổi đã luyện</p>
-          </div>
+    <>
+      <section className="lb-prof" aria-labelledby="lb-sph">
+        <div className="lb-ph">
+          <h2 id="lb-sph">Tổng quan {historyList.length} buổi Shadowing</h2>
+          <p>Điểm tính theo từng câu bạn nói theo mẫu</p>
         </div>
-        <span className="sep" aria-hidden="true" />
-        <div className="it">
-          <span className="kq-num big">{totalHistoryMinutes}</span>
-          <div>
-            <b>phút luyện tổng cộng</b>
-            <p>{totalScoredSentences} câu đã được chấm</p>
+        <div className="lb-met">
+          <div className="lb-m">
+            <p className="hd"><span className="nm">Điểm trung bình</span></p>
+            <p className="v"><span className="num">{Math.round(avgHistoryScore)}</span><small>/100</small></p>
+            <p className="ds">Trên {historyList.length} buổi đã luyện</p>
+          </div>
+          <div className="lb-m">
+            <p className="hd"><span className="nm">Thời gian luyện</span></p>
+            <p className="v"><span className="num">{totalHistoryMinutes}</span><small>phút</small></p>
+            <p className="ds">Tính trên {withDuration} buổi có lưu thời lượng</p>
+          </div>
+          <div className="lb-m">
+            <p className="hd"><span className="nm">Câu đã chấm</span></p>
+            <p className="v"><span className="num">{totalScoredSentences}</span><small>câu</small></p>
+            <p className="ds">Mỗi câu có điểm và nhận xét</p>
           </div>
         </div>
       </section>
 
-      <section className="kq-sec" aria-labelledby="kq-sh-h">
-        <div className="kq-sh">
-          <h2 id="kq-sh-h">
-            Các buổi đã luyện
-            <span className="n">{filteredHistory.length}</span>
+      <section className="lb-lh" aria-labelledby="lb-slh">
+        <div className="lb-lt">
+          <h2 id="lb-slh">
+            Các buổi đã luyện<span className="n tn">{filteredHistory.length}</span>
           </h2>
-          <div className="kq-flt">
-            <TextField
-              type="search"
-              icon="search"
-              value={historySearch}
-              onChange={(e) => {
-                setHistorySearch(e.target.value);
-                setHistoryPage(1);
-              }}
-              placeholder="Tìm tên bài"
-              aria-label="Tìm theo tên bài hoặc tình huống"
-            />
-            <SegmentedControl
-              size="sm"
-              ariaLabel="Lọc theo cấp JLPT"
-              value={jlptFilter}
-              onChange={(v) => {
-                setJlptFilter(v as JlptFilter);
-                setHistoryPage(1);
-              }}
-              options={[
-                { value: 'all', label: 'Mọi cấp' },
-                { value: 'N5', label: 'N5' },
-                { value: 'N4', label: 'N4' },
-                { value: 'N3', label: 'N3' },
-              ]}
-            />
+        </div>
+        <div className="lb-bar2">
+          <div className="lb-tabs" role="group" aria-label="Lọc theo cấp JLPT">
+            {(['all', 'N5', 'N4', 'N3'] as const).map((lv) => (
+              <button
+                key={lv}
+                type="button"
+                className={`lb-tab${jlptFilter === lv ? ' on' : ''}`}
+                aria-pressed={jlptFilter === lv}
+                onClick={() => {
+                  setJlptFilter(lv);
+                  setLimit(HISTORY_PAGE_SIZE);
+                }}
+              >
+                {lv === 'all' ? 'Mọi cấp' : lv}
+              </button>
+            ))}
+          </div>
+          <div className="lb-tools">
+            <div className={`lb-search${searchOpen ? ' open' : ''}`}>
+              {searchOpen ? (
+                <TextField
+                  type="search"
+                  icon="search"
+                  autoFocus
+                  value={historySearch}
+                  onChange={(e) => {
+                    setHistorySearch(e.target.value);
+                    setLimit(HISTORY_PAGE_SIZE);
+                  }}
+                  onBlur={() => {
+                    if (!historySearch.trim()) setSearchOpen(false);
+                  }}
+                  placeholder="Tìm theo tên bài hoặc tình huống"
+                  aria-label="Tìm buổi Shadowing"
+                />
+              ) : (
+                <IconButton icon="search" label="Tìm theo tên bài hoặc tình huống" variant="ghost" onClick={() => setSearchOpen(true)} />
+              )}
+            </div>
           </div>
         </div>
 
         {filteredHistory.length === 0 ? (
-          <div className="kq-empty">
-            <EmptyState
-              icon="search_off"
-              compact
-              title="Không có buổi nào khớp bộ lọc"
-              action={
-                <Button
-                  onClick={() => {
-                    setHistorySearch('');
-                    setJlptFilter('all');
-                    setHistoryPage(1);
-                  }}
-                >
-                  Xoá bộ lọc
-                </Button>
-              }
-            >
-              Thử đổi cấp JLPT hoặc từ khoá.
+          <div className="lb-empty">
+            <EmptyState icon="search_off" compact title="Không tìm thấy buổi luyện phù hợp">
+              Thử từ khoá ngắn hơn hoặc chọn "Mọi cấp".
             </EmptyState>
+            <div className="acts">
+              <Button
+                onClick={() => {
+                  setHistorySearch('');
+                  setJlptFilter('all');
+                  setSearchOpen(false);
+                  setLimit(HISTORY_PAGE_SIZE);
+                }}
+              >
+                Xoá bộ lọc
+              </Button>
+            </div>
           </div>
         ) : (
-          <ol className="kq-list kq-shl">
-            {pagedHistory.map((session) => {
-              const isExpanded = expandedHistoryId === session.id;
-              const isLegacy = isLegacyHistorySession(session);
-              const contentScore = measuredScore(session.contentMatchScore ?? session.accuracyScore);
-              const detailSentences = dialogueSentences[session.dialogueId];
-              const detailId = `kq-sdet-${session.id}`;
-
-              return (
-                <li key={session.id} className={isExpanded ? 'open' : undefined}>
-                  <div className="kq-srow">
-                    <span className="tt">
-                      <span className="t">{session.dialogueTitle}</span>
-                      <span className="m">
-                        {friendlyDateTime(session.completedAt || session.startedAt)}
-                        {session.jlptLevel && <JlptBadge level={session.jlptLevel} size="sm" />}
-                        <span>
-                          Vai {session.role}
-                          {session.scenarioTitle ? `, ${session.scenarioTitle}` : ''}
-                        </span>
-                      </span>
-                    </span>
-                    <span className="kq-res">
-                      <span className="s">
-                        <b>{session.averageScore} điểm</b>
-                        <span>{isLegacy ? 'Bản ghi cũ' : sessionRankTitle(session.averageScore)}</span>
-                      </span>
-                    </span>
-                    <span className="kq-acts-row">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="kq-xp"
-                        iconRight="expand_more"
-                        aria-expanded={isExpanded}
-                        aria-controls={detailId}
-                        onClick={() => void handleToggleHistoryDetail(session)}
-                      >
-                        {isExpanded ? 'Thu gọn' : 'Xem lại từng câu'}
-                      </Button>
-                      <Button size="sm" icon="replay" onClick={() => handleRestartFromHistory(session)}>
-                        Luyện lại
-                      </Button>
-                    </span>
-                  </div>
-
-                  {isExpanded && (
-                    <div className="kq-det" id={detailId}>
-                      <p className="sumline">{sessionSummaryLine(session, contentScore)}</p>
-                      {session.sentenceScores.map((score, sIdx) => {
-                        const result = session.sentenceResults?.[sIdx];
-                        const detail =
-                          detailSentences?.find((s) => s.id === result?.sentenceId) ??
-                          detailSentences?.[sIdx];
-                        const japaneseText = result?.targetText || detail?.japaneseText;
-                        const translation = detail?.vietnameseTranslation;
-                        const recognizedText: string | undefined = result?.recognizedText;
-                        const tier = TIER_VIEW[result?.evaluationTier ?? scoreTier(score)];
-                        const sampleUrl = result?.targetAudioUrl || detail?.nativeAudioUrl;
-                        const userUrl = result?.audioBlobUrl;
-
-                        return (
-                          <div key={sIdx} className="kq-sent">
-                            <div className="body">
-                              {japaneseText ? (
-                                <JapaneseSentenceDiffView
-                                  diffTokens={result?.diffTokens}
-                                  targetText={japaneseText}
-                                  spokenText={recognizedText}
-                                  size="sm"
-                                />
-                              ) : (
-                                <p className="vi">Câu {sIdx + 1}</p>
-                              )}
-                              {translation && <p className="vi">{translation}</p>}
-                            </div>
-                            <div className="side">
-                              <span className={`kq-pt ${tier.cls}`}>
-                                {tier.label} <b>{score}</b>
+          <>
+            <div className="lb-groups">
+              {groups.map((g) => (
+                <div key={g.name} className="lb-g">
+                  <h3>{g.name}</h3>
+                  <ol className="lb-list lb-shl">
+                    {g.items.map((session) => {
+                      const isExpanded = expandedHistoryId === session.id;
+                      const isLegacy = isLegacyHistorySession(session);
+                      const contentScore = measuredScore(session.contentMatchScore ?? session.accuracyScore);
+                      const detailSentences = dialogueSentences[session.dialogueId];
+                      const detailId = `kq-sdet-${session.id}`;
+                      return (
+                        <li key={session.id} className={isExpanded ? 'open' : undefined}>
+                          <div className="lb-srow">
+                            <span className="lb-tt">
+                              <span className="lb-t">{session.dialogueTitle}</span>
+                              <span className="lb-meta">
+                                <span className="tn">{rowTime(session.completedAt || session.startedAt)}</span>
+                                {session.jlptLevel && <JlptBadge level={session.jlptLevel} size="sm" />}
+                                <span>
+                                  Vai {session.role}
+                                  {session.scenarioTitle ? `, ${session.scenarioTitle}` : ''}
+                                </span>
                               </span>
-                              <span className="kq-acts-row">
-                                <IconButton
-                                  icon="volume_up"
-                                  label="Nghe mẫu"
-                                  size="sm"
-                                  disabled={!japaneseText && !sampleUrl}
-                                  onClick={() => void handlePlaySample(japaneseText, sampleUrl)}
-                                />
-                                {userUrl && (
-                                  <IconButton icon="mic" label="Nghe bạn" size="sm" onClick={() => playAudio(userUrl)} />
-                                )}
-                              </span>
-                            </div>
+                            </span>
+                            <span className="lb-sc">
+                              <b className="num tn">{session.averageScore}</b>
+                              <span>{isLegacy ? 'Bản ghi cũ' : shadowingRank(session.averageScore)}</span>
+                            </span>
+                            <span className="lb-sact">
+                              <Button variant="secondary" size="sm" icon="replay" onClick={() => handleRestartFromHistory(session)}>
+                                Luyện lại
+                              </Button>
+                              <IconButton
+                                icon="expand_more"
+                                label={isExpanded ? 'Thu gọn từng câu' : 'Xem lại từng câu'}
+                                variant="ghost"
+                                aria-expanded={isExpanded}
+                                aria-controls={detailId}
+                                onClick={() => void handleToggleHistoryDetail(session)}
+                              />
+                            </span>
                           </div>
-                        );
-                      })}
-                      <div>
-                        <Button variant="primary" icon="replay" onClick={() => handleRestartFromHistory(session)}>
-                          Luyện lại cả bài
-                        </Button>
-                      </div>
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        )}
-
-        {totalHistoryPages > 1 && filteredHistory.length > 0 && (
-          <nav className="kq-pager" aria-label="Phân trang">
-            <IconButton
-              icon="chevron_left"
-              label="Trang trước"
-              disabled={currentHistoryPage <= 1}
-              onClick={() => setHistoryPage(currentHistoryPage - 1)}
-            />
-            <span>
-              Trang {currentHistoryPage} trên {totalHistoryPages}
-            </span>
-            <IconButton
-              icon="chevron_right"
-              label="Trang sau"
-              disabled={currentHistoryPage >= totalHistoryPages}
-              onClick={() => setHistoryPage(currentHistoryPage + 1)}
-            />
-          </nav>
+                          <Collapse open={isExpanded} id={detailId}>
+                            <div className="f-det">
+                              <p className="sumline">{sessionSummaryLine(session, contentScore)}</p>
+                              <ol className="f-sents" aria-label="Từng câu bạn đã nói">
+                                {session.sentenceScores.map((score, sIdx) => {
+                                  const result = session.sentenceResults?.[sIdx];
+                                  const detail =
+                                    detailSentences?.find((s) => s.id === result?.sentenceId) ?? detailSentences?.[sIdx];
+                                  const japaneseText = result?.targetText || detail?.japaneseText;
+                                  const translation = detail?.vietnameseTranslation;
+                                  const recognizedText: string | undefined = result?.recognizedText;
+                                  const tier = TIER_VIEW[result?.evaluationTier ?? scoreTier(score)];
+                                  const sampleUrl = result?.targetAudioUrl || detail?.nativeAudioUrl;
+                                  const feedback = result?.feedback;
+                                  return (
+                                    <li key={sIdx} className="f-sent">
+                                      <div className="body">
+                                        {japaneseText ? (
+                                          <JapaneseSentenceDiffView
+                                            diffTokens={result?.diffTokens}
+                                            targetText={japaneseText}
+                                            spokenText={recognizedText}
+                                            size="sm"
+                                          />
+                                        ) : (
+                                          <p className="vi">Câu {sIdx + 1}</p>
+                                        )}
+                                        {translation && <p className="vi">{translation}</p>}
+                                        {feedback && (
+                                          <p className="fb">
+                                            <Icon name="tips_and_updates" size={20} />
+                                            <span>{feedback}</span>
+                                          </p>
+                                        )}
+                                      </div>
+                                      <div className="side">
+                                        <span className={`kq-pt ${tier.cls}`} aria-label={`${score} điểm, ${tier.label}`}>
+                                          <b>{score}</b>
+                                          {tier.label}
+                                        </span>
+                                        <IconButton
+                                          icon="volume_up"
+                                          label="Nghe câu mẫu"
+                                          variant="ghost"
+                                          size="sm"
+                                          disabled={!japaneseText && !sampleUrl}
+                                          onClick={() => void handlePlaySample(japaneseText, sampleUrl)}
+                                        />
+                                      </div>
+                                    </li>
+                                  );
+                                })}
+                              </ol>
+                            </div>
+                          </Collapse>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              ))}
+            </div>
+            {remaining > 0 && (
+              <div className="lb-more">
+                <Button variant="ghost" icon="expand_more" onClick={() => setLimit((l) => l + HISTORY_PAGE_SIZE)}>
+                  Xem thêm {Math.min(HISTORY_PAGE_SIZE, remaining)} buổi cũ hơn
+                </Button>
+              </div>
+            )}
+          </>
         )}
       </section>
-    </div>
+    </>
   );
 };

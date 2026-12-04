@@ -1,0 +1,241 @@
+/* Bản sao của design-handoff/tokens/ket-qua-theme.css (nguồn chuẩn ở đó; sửa thì chép lại). 
+   =====================================================================
+   JCAP · Theme màu khu vực Kết quả (vòng 4 hướng B)
+   Trang danh sách /roleplay/results và trang chi tiết /roleplay/results/:id
+
+   Nguồn: design system JCAP bản 1794365243 (bản dùng trên canvas UI_results).
+   Bản sáng (hoc-tap) là bảng giấy ấm như trên canvas: nền, giấy, viền, chữ và màu
+   chàm (--ai) khác tokens/tokens.css; màu điểm, trạng thái, cấp JLPT giữ như tokens.css.
+   Giá trị đo từ ảnh canvas UI_results (12/2026). Bản tối (hoc-tap-dem) dùng đúng
+   khối hoc-tap-dem của tokens.css (theme tối của hệ thống) để Kết quả cùng tông với các
+   trang học viên khác (quyết định 12/2026, thay bản xanh đêm của canvas).
+
+   Cách dùng: import file này SAU tokens.css, rồi đặt ở phần tử gốc của hai
+   trang Kết quả:
+     <div className="kq-theme" data-theme={isDark ? 'hoc-tap-dem' : 'hoc-tap'}>
+   Mọi giá trị chỉ có hiệu lực bên trong .kq-theme nên không ảnh hưởng màn khác.
+   Khi nhóm cập nhật tokens.css toàn app lên bản mới thì có thể bỏ khối 1–3,
+   giữ khối 4–5 (token riêng của Kết quả).
+   ===================================================================== */
+
+/* 1. Kích thước, bo góc, font (dùng chung hai chế độ) */
+.kq-theme {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  --touch-target: 44px;
+  --control-h: 40px;
+  --control-h-lg: 48px;
+  --header-h: 60px;
+  --sidebar-w: 240px;
+  --bottomnav-h: 64px;
+  --mic-size: 72px;
+  --content-max: 1200px;
+  --reading-max: 720px;
+  --bp-sm: 360px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --font-sans: "Be Vietnam Pro", "Noto Sans JP", system-ui, sans-serif;
+  --font-jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Be Vietnam Pro", sans-serif;
+  --font-mincho: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* 2. Chế độ sáng: hoc-tap (đầy đủ) */
+.kq-theme,
+.kq-theme[data-theme="hoc-tap"],
+[data-theme="hoc-tap"] .kq-theme {
+  --paper-50: #fffdf9;
+  --paper-100: #faf6ee;
+  --paper-200: #f3ecdf;
+  --paper-300: #e9dfcd;
+  --sumi: #1e2c48;
+  --sumi-muted: #5a6476;
+  --sumi-faint: #8b93a2;
+  --line: #e3dacb;
+  --line-strong: #8e8779;
+  --ai: #26497b;
+  --ai-hover: #1c3961;
+  --ai-soft: #e3eaf5;
+  --on-ai: #ffffff;
+  --shu: #c63a24;
+  --shu-soft: #fde6df;
+  --on-shu: #ffffff;
+  --sora: #ffd3a1;
+  --sora-soft: #fff1e0;
+  --on-sora: #1e2c48;
+  --nami: #1b6f80;
+  --nami-soft: #dcf2f4;
+  --focus: #2f5bd6;
+  --success: #17705f;
+  --success-soft: #dff1ec;
+  --warning: #8a5300;
+  --warning-soft: #fbefd6;
+  --danger: #b42318;
+  --danger-soft: #fde8e6;
+  --info: #1d5f8c;
+  --info-soft: #e2eff7;
+  --score-good: #11706b;
+  --score-good-soft: #dcf0ee;
+  --score-mid: #8a5300;
+  --score-mid-soft: #fbefd6;
+  --score-low: #b42318;
+  --score-low-soft: #fde8e6;
+  --n5: #2f6a2c;
+  --n5-soft: #e5f1df;
+  --n4: #1b627c;
+  --n4-soft: #dfeef3;
+  --n3: #673f8f;
+  --n3-soft: #eee6f6;
+  --credit: #7f4f00;
+  --credit-soft: #fbefd2;
+  --credit-coin: #e0a526;
+  --quota-5h: #26497b;
+  --quota-week: #4f8ba3;
+  --logo-plate: #fffdf900;
+  --scrim: #1e2c4880;
+  --shadow-sm: 0 1px 2px rgba(30,44,72,0.06);
+  --shadow-md: 0 6px 20px rgba(30,44,72,0.10);
+  --shadow-lg: 0 18px 48px rgba(30,44,72,0.16);
+}
+
+/* 3. Chế độ tối: hoc-tap-dem (đầy đủ, giống khối hoc-tap-dem của tokens.css) */
+.kq-theme[data-theme="hoc-tap-dem"],
+[data-theme="hoc-tap-dem"] .kq-theme {
+  --paper-50: #232220;
+  --paper-100: #1a1917;
+  --paper-200: #2c2a27;
+  --paper-300: #37342f;
+  --sumi: #efe9dc;
+  --sumi-muted: #aaa395;
+  --sumi-faint: #6a6459;
+  --line: #38352f;
+  --line-strong: #7a7468;
+  --ai: #a9b8f0;
+  --ai-hover: #c3cdf5;
+  --ai-soft: #2a2f46;
+  --on-ai: #15171f;
+  --shu: #f08a6e;
+  --shu-soft: #3d211b;
+  --on-shu: #2a0e0a;
+  --sora: #e5c7a4;
+  --sora-soft: #2f2b26;
+  --on-sora: #162145;
+  --nami: #8fc0c8;
+  --nami-soft: #1f3234;
+  --focus: #ffd27a;
+  --success: #5fd0b6;
+  --success-soft: #123a33;
+  --warning: #f1b45a;
+  --warning-soft: #3b2a0e;
+  --danger: #ff8f84;
+  --danger-soft: #43191a;
+  --info: #86c4ee;
+  --info-soft: #1d2e38;
+  --score-good: #5cd0c6;
+  --score-good-soft: #113937;
+  --score-mid: #f1b45a;
+  --score-mid-soft: #3b2a0e;
+  --score-low: #ff8f84;
+  --score-low-soft: #43191a;
+  --n5: #8fd18a;
+  --n5-soft: #1c3319;
+  --n4: #7ccbe6;
+  --n4-soft: #15313b;
+  --n3: #c9a9ef;
+  --n3-soft: #2e2140;
+  --credit: #f5c25b;
+  --credit-soft: #3a2b0c;
+  --credit-coin: #e0a526;
+  --quota-5h: #9fb3ee;
+  --quota-week: #5b7aa8;
+  --logo-plate: #eeeadf;
+  --scrim: #000000b3;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.6);
+}
+
+/* 4. Token riêng của Kết quả: tên theo vai trò, trỏ về token gốc nên tự đổi theo sáng/tối */
+.kq-theme {
+  --kq-text: var(--sumi); /* Chữ chính */
+  --kq-text-muted: var(--sumi-muted); /* Chữ phụ */
+  --kq-surface: var(--paper-50); /* Nền tờ */
+  --kq-page: var(--paper-100); /* Nền trang */
+  --kq-border: var(--line); /* Viền, vạch ngăn */
+  --kq-interactive: var(--ai); /* Thứ bấm được, tab đang chọn */
+  --kq-pass: var(--success); /* Dòng kết luận Đạt */
+  --kq-fail: var(--warning); /* Dòng kết luận Chưa đạt, "· Chưa đạt" */
+  --kq-missing-bg: var(--warning-soft); /* Nền dòng nhiệm vụ còn thiếu */
+  --kq-celebrate-bg: var(--sora); /* Dải chúc mừng */
+  --kq-celebrate-fg: var(--on-sora); /* Chữ dải chúc mừng */
+  --kq-seal-ink: var(--shu); /* Triện đạt (mực son) */
+  --kq-seal-off-border: var(--line-strong); /* Viền nét đứt triện chưa đạt */
+  --kq-seal-off-text: var(--sumi-faint); /* Chữ triện chưa đạt */
+  --kq-delta-up: var(--score-good); /* Chữ nhãn tăng điểm */
+  --kq-delta-up-bg: var(--score-good-soft); /* Nền nhãn tăng điểm */
+  --kq-delta-down: var(--score-mid); /* Chữ nhãn giảm điểm */
+  --kq-delta-down-bg: var(--score-mid-soft); /* Nền nhãn giảm điểm */
+  --kq-delta-eq-bg: var(--paper-100); /* Nền nhãn bằng lần trước */
+  --kq-delta-first: var(--ai); /* Chữ nhãn lần đầu */
+  --kq-delta-first-bg: var(--ai-soft); /* Nền nhãn lần đầu */
+  --kq-level-good: var(--score-good); /* Mức Tốt / Rất tốt */
+  --kq-level-mid: var(--score-mid); /* Mức Khá / Cần chú ý */
+  --kq-level-low: var(--score-low); /* Mức Cần luyện thêm / Cần sửa */
+  --kq-level-good-bg: var(--score-good-soft);
+  --kq-level-mid-bg: var(--score-mid-soft);
+  --kq-level-low-bg: var(--score-low-soft);
+  --kq-said-bg: var(--paper-100); /* Ô "Bạn đã nói" */
+  --kq-better-bg: var(--success-soft); /* Ô "Nên nói" */
+  --kq-better-label: var(--success); /* Nhãn "Nên nói" */
+  --kq-why-icon: var(--ai); /* Icon bóng đèn dòng lý do */
+  --kq-saved-bg: var(--success-soft); /* Chip từ đã lưu */
+  --kq-saved-border: var(--success); /* Viền chip đã lưu */
+  --kq-next-bg: var(--ai-soft); /* Thẻ Bước tiếp theo */
+  --kq-stamp-row-bg: var(--nami-soft); /* Dòng con dấu Bản đồ Khám phá */
+  --kq-metric-track: var(--paper-200); /* Rãnh thanh chỉ số */
+  --kq-metric-fill: var(--ai); /* Phần đầy thanh chỉ số */
+  --kq-metric-weak-bg: var(--score-low-soft); /* Nền ô chỉ số thấp nhất */
+  --kq-metric-weak: var(--score-low); /* Thanh và nhãn "Thấp nhất" */
+  --kq-recommend-bg: var(--paper-100); /* Hàng "Nên luyện tiếp" trong khối Hồ sơ */
+  --kq-row-hover: var(--paper-100); /* Nền dòng khi rê chuột */
+  --kq-toolbar-bg: var(--paper-50); /* Nhóm nút bo tròn ở thanh trên */
+  --kq-sticky-bar-bg: var(--paper-50); /* Thanh nút dính đáy (trang đầy đủ, điện thoại) */
+  --kq-flow-bar-bg: var(--paper-100); /* Thanh dưới của luồng từng bước */
+  --kq-progress-on: var(--ai); /* Đoạn tiến độ đã qua (luồng) */
+  --kq-progress-off: var(--line); /* Đoạn tiến độ chưa tới */
+  --kq-error: var(--danger); /* Dòng lỗi nhận Credit */
+}
+
+/* 5. Hộp quẻ Omikuji và lá quẻ. Màu gỗ CỐ ĐỊNH theo bản sáng để giữ chất gỗ ở cả chế độ tối
+   (prototype đặt data-theme="hoc-tap" trên SVG hộp quẻ; code thật dùng các biến dưới đây). */
+.kq-theme {
+  --kq-wood: #e0a526; /* Thân hộp quẻ (= --credit-coin của hoc-tap) */
+  --kq-wood-dark: #7f4f00; /* Mặt bên (phủ đục 42% trái, 26% phải), vân gỗ (28%), đế (82%), lỗ (90%) (= --credit của hoc-tap) */
+  --kq-wood-light: #fbefd2; /* Ánh sáng mặt trước, nắp, viền cạnh (55%), que quẻ (= --credit-soft của hoc-tap) */
+  --kq-omikuji-label: #ffffff; /* Nhãn giấy trên hộp */
+  --kq-omikuji-ink: #13204a; /* Chữ おみくじ; bóng đổ dưới hộp (18%) */
+  --kq-omikuji-accent: #c63a24; /* Dây buộc, dấu tròn, đầu que */
+  --kq-omikuji-ring: var(--credit-coin); /* Vòng lan mời bấm */
+  --kq-slip-paper: var(--paper-50); /* Nền lá quẻ */
+  --kq-slip-border: var(--line-strong); /* Viền lá quẻ */
+  --kq-slip-ink: var(--shu); /* Chữ quẻ và viền trong (50%) */
+  --kq-spark-1: var(--shu); /* Chấm bung */
+  --kq-spark-2: var(--credit-coin); /* Chấm bung */
+}
+
+/* 6. Chi tiết không phải màu nhưng ảnh hưởng màu */
+.kq-theme[data-theme="hoc-tap-dem"] .kq-seal,
+[data-theme="hoc-tap-dem"] .kq-theme .kq-seal { mix-blend-mode: normal; } /* triện: sáng dùng multiply + filter mực, tối bỏ multiply */

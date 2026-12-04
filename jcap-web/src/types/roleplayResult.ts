@@ -160,6 +160,10 @@ export interface RoleplayResultDetail extends RoleplayResultSummary {
   omikujiClaimedAt?: string | null;
   omikujiClaimAction?: 'tied' | 'saved' | string | null;
   competencyBadges?: string[];
+  /** Chủ đề của tình huống (kho học liệu) */
+  topicCode?: string;
+  topicName?: string;
+  topicId?: number;
   weakVocabularies?: WeakVocabulary[];
   weakGrammars?: WeakGrammar[];
   recommendedShadowingDialogues?: RecommendedShadowingDialogue[];

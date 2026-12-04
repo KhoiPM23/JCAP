@@ -1,9 +1,12 @@
-import React from 'react';
-import { useSearchParams } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import { slideInClass } from '../../utils/pageSlide';
 import { SegmentedControl } from '../../components/jcap';
 import { ConversationHistoryView } from '../ConversationHistoryView';
 import { ShadowingHistoryPanel } from '../shadowing/ShadowingHistoryPanel';
+import '../../styles/ket-qua-theme.css';
 import './results.css';
+import { useTheme } from '../../contexts/ThemeContext';
 
 type ResultsTab = 'roleplay' | 'shadowing';
 
@@ -23,11 +26,23 @@ const InkFilter: React.FC = () => (
 );
 
 /**
- * Trang Kết quả (/roleplay/results), HANDOFF mục 9f vòng 3: hai tab Hội thoại AI và Shadowing.
+ * Trang Kết quả (/roleplay/results), HANDOFF mục 9f vòng 4 hướng B: hai tab Hội thoại AI và Shadowing.
  * Tab đang xem nằm trên URL (?tab=shadowing) để link từ trang Shadowing mở đúng tab và nút Back hoạt động.
  */
 export const ResultsView: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
+  const { themeFor } = useTheme();
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  // Nền trang do khung ứng dụng (.jx-page) vẽ: cho khung dùng bảng màu Kết quả khi đang ở trang này, rời trang thì gỡ
+  useEffect(() => {
+    const page = rootRef.current?.closest('.jx-page');
+    if (!page) return;
+    page.classList.add('kq-theme');
+    return () => page.classList.remove('kq-theme');
+  }, []);
+  // Về từ trang chi tiết: trượt vào từ trái (chỉ lần vào đầu, không chạy lại khi đổi tab)
+  const [enter] = useState(() => slideInClass(location.state, 'kq'));
   const tab: ResultsTab = searchParams.get('tab') === 'shadowing' ? 'shadowing' : 'roleplay';
 
   const changeTab = (next: string) => {
@@ -38,25 +53,25 @@ export const ResultsView: React.FC = () => {
   };
 
   return (
-    <div className="kq jx-touch-page pb-6">
+    <div ref={rootRef} className={`kq kq-theme jx-touch-page pb-6${enter}`} data-theme={themeFor('learn')}>
       <InkFilter />
-      <div className="kq-head">
-        <div>
+      <div className="lb-in">
+        <header className="lb-head">
           <h1>Kết quả</h1>
-          <p>Xem lại các buổi đã luyện và điểm của từng buổi.</p>
-        </div>
-        <SegmentedControl
-          ariaLabel="Chọn loại kết quả"
-          value={tab}
-          onChange={changeTab}
-          options={[
-            { value: 'roleplay', label: 'Hội thoại AI', icon: 'forum' },
-            { value: 'shadowing', label: 'Shadowing', icon: 'record_voice_over' },
-          ]}
-        />
-      </div>
+          <SegmentedControl
+            size="sm"
+            ariaLabel="Loại kết quả"
+            value={tab}
+            onChange={changeTab}
+            options={[
+              { value: 'roleplay', label: 'Hội thoại AI', icon: 'forum' },
+              { value: 'shadowing', label: 'Shadowing', icon: 'record_voice_over' },
+            ]}
+          />
+        </header>
 
-      {tab === 'shadowing' ? <ShadowingHistoryPanel /> : <ConversationHistoryView />}
+        {tab === 'shadowing' ? <ShadowingHistoryPanel /> : <ConversationHistoryView />}
+      </div>
     </div>
   );
 };

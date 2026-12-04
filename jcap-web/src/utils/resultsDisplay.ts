@@ -41,3 +41,50 @@ export function skillLevel(value: number): { label: string; tone: 'good' | 'mid'
   if (value >= 60) return { label: 'Khá', tone: 'mid' };
   return { label: 'Cần luyện thêm', tone: 'low' };
 }
+
+export type TimeGroup = 'Hôm nay' | 'Hôm qua' | 'Tuần này' | 'Trước đó';
+export const TIME_GROUPS: TimeGroup[] = ['Hôm nay', 'Hôm qua', 'Tuần này', 'Trước đó'];
+
+const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+
+/** Nhóm theo thời gian (giờ máy người dùng). "Tuần này" tính từ thứ Hai của tuần hiện tại. */
+export function timeGroup(value: string | Date, now: Date = new Date()): TimeGroup {
+  const d = value instanceof Date ? value : new Date(value);
+  const today = startOfDay(now);
+  const day = startOfDay(d);
+  const diff = Math.round((today.getTime() - day.getTime()) / 86400000);
+  if (diff <= 0) return 'Hôm nay';
+  if (diff === 1) return 'Hôm qua';
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  return day >= monday ? 'Tuần này' : 'Trước đó';
+}
+
+/** Giờ trên dòng danh sách: "21:40" cho hôm nay và hôm qua, "18/11, 22:02" cho ngày cũ hơn (khác năm thì thêm năm) */
+export function rowTime(value: string | Date, now: Date = new Date()): string {
+  const d = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(d.getTime())) return '';
+  const time = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const g = timeGroup(d, now);
+  if (g === 'Hôm nay' || g === 'Hôm qua') return time;
+  const day = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+  return d.getFullYear() === now.getFullYear() ? `${day}, ${time}` : `${day}/${d.getFullYear()}, ${time}`;
+}
+
+/** Gom các dòng theo nhóm thời gian, giữ thứ tự nhóm và thứ tự dòng */
+export function groupByTime<T>(items: T[], dateOf: (item: T) => string, now: Date = new Date()): Array<{ name: TimeGroup; items: T[] }> {
+  const map = new Map<TimeGroup, T[]>();
+  for (const it of items) {
+    const g = timeGroup(dateOf(it), now);
+    map.set(g, [...(map.get(g) ?? []), it]);
+  }
+  return TIME_GROUPS.filter((g) => map.has(g)).map((name) => ({ name, items: map.get(name)! }));
+}
+
+/** Hạng Shadowing: S ≥ 90 Rất xuất sắc, A ≥ 80 Rất tốt, B ≥ 65 Khá, C Cần luyện thêm */
+export function shadowingRank(score: number): string {
+  if (score >= 90) return 'Hạng S · Rất xuất sắc';
+  if (score >= 80) return 'Hạng A · Rất tốt';
+  if (score >= 65) return 'Hạng B · Khá';
+  return 'Hạng C · Cần luyện thêm';
+}

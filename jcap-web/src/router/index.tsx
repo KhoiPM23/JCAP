@@ -444,6 +444,16 @@ export const AppRouter: React.FC = () => {
         }
       />
 
+      {/* Chi tiết một buổi Hội thoại AI: trang riêng không có thanh bên (HANDOFF 9m), học viên và admin cùng dùng */}
+      <Route
+        path="/roleplay/results/:resultId"
+        element={
+          <PrivateRoute>
+            <ConversationResultDetailView />
+          </PrivateRoute>
+        }
+      />
+
       {/* Protected routes wrapped in MainLayout */}
       <Route
         element={
@@ -471,7 +481,6 @@ export const AppRouter: React.FC = () => {
         {/* UC20 & UC21: Lịch sử và chi tiết kết quả hội thoại */}
         {/* Kết quả: Hội thoại AI và Shadowing, chuyển bằng nút nhỏ trong trang */}
         <Route path="/roleplay/results" element={<ResultsView />} />
-        <Route path="/roleplay/results/:resultId" element={<ConversationResultDetailView />} />
         {/* Lịch sử hoàn thành Placement Test (tách riêng, giữ thanh bên điều hướng) */}
         <Route path="/placement-test/history" element={<PlacementTestHistoryView />} />
 
