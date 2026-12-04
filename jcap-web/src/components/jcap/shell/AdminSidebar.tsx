@@ -15,8 +15,6 @@ interface AdminNav {
   match: (path: string, search: string) => boolean;
 }
 
-const isAudio = (p: string, s: string) => p.startsWith('/admin/audio') || (p === '/admin/shadowing' && s.includes('tab=audio'));
-
 const GROUPS: { cap: string; items: AdminNav[] }[] = [
   {
     cap: 'Tổng quan',
@@ -26,8 +24,7 @@ const GROUPS: { cap: string; items: AdminNav[] }[] = [
     cap: 'Nội dung',
     items: [
       { id: 'scn', label: 'Kịch bản Hội thoại', icon: 'forum', to: '/admin/scenarios', match: (p) => p.startsWith('/admin/scenarios') },
-      { id: 'shd', label: 'Quản lý Shadowing', icon: 'record_voice_over', to: '/admin/shadowing', match: (p, s) => p.startsWith('/admin/shadowing') && !isAudio(p, s) },
-      { id: 'aud', label: 'Kho Âm thanh', icon: 'graphic_eq', to: '/admin/shadowing?tab=audio', match: isAudio },
+      { id: 'shd', label: 'Quản lý Shadowing', icon: 'record_voice_over', to: '/admin/shadowing', match: (p) => p.startsWith('/admin/shadowing') },
       {
         id: 'lib',
         label: 'Kho học liệu',

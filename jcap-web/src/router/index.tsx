@@ -387,7 +387,7 @@ export const AppRouter: React.FC = () => {
         <Route path="/admin/scenarios/new scenario" element={<AdminScenarioEditorView />} />
         <Route path="/admin/scenarios/edit/:id" element={<AdminScenarioEditorView />} />
         <Route path="/admin/shadowing" element={<AdminShadowingListView />} />
-        <Route path="/admin/audio" element={<AdminShadowingListView />} />
+        <Route path="/admin/audio" element={<Navigate to="/admin/shadowing" replace />} />
         <Route path="/admin/explore" element={<AdminExploreView />} />
         <Route path="/admin/explore/prefectures/:id" element={<AdminExplorePrefectureView />} />
         <Route path="/admin/explore/prefectures/:id/spots/new" element={<AdminExploreSpotEditorView key="new" />} />

@@ -95,6 +95,10 @@ namespace JCAP.Data
         // System Settings (Admin toggles / QA sandbox flags)
         public DbSet<SystemSetting> SystemSettings { get; set; } = null!;
 
+        // System Notifications (Admin -> Learner real-time announcements)
+        public DbSet<SystemNotification> SystemNotifications { get; set; } = null!;
+        public DbSet<SystemNotificationRead> SystemNotificationReads { get; set; } = null!;
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -783,6 +787,28 @@ namespace JCAP.Data
                 entity.Property(e => e.Value).IsRequired().HasMaxLength(500);
                 entity.Property(e => e.Description).HasMaxLength(300);
                 entity.Property(e => e.UpdatedByUserId).HasMaxLength(450);
+            });
+
+            modelBuilder.Entity<SystemNotification>(entity =>
+            {
+                entity.HasIndex(e => new { e.IsEnabled, e.StartAt, e.EndAt });
+                entity.Property(e => e.Title).IsRequired().HasMaxLength(200);
+                entity.Property(e => e.Content).IsRequired().HasMaxLength(4000);
+                entity.Property(e => e.StyleType).IsRequired().HasMaxLength(30);
+                entity.Property(e => e.PlacementsJson).IsRequired().HasMaxLength(500);
+            });
+
+            modelBuilder.Entity<SystemNotificationRead>(entity =>
+            {
+                entity.HasIndex(e => new { e.UserId, e.NotificationId }).IsUnique();
+                entity.HasOne(e => e.Notification)
+                    .WithMany()
+                    .HasForeignKey(e => e.NotificationId)
+                    .OnDelete(DeleteBehavior.Cascade);
+                entity.HasOne(e => e.User)
+                    .WithMany()
+                    .HasForeignKey(e => e.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }

@@ -20,9 +20,10 @@ import { usePhoneViewport } from '../hooks/usePhoneViewport';
  */
 export const LearnerProfileView: React.FC = () => {
   const navigate = useNavigate();
-  const { logout, refreshUser } = useAuth();
+  const { user, logout, refreshUser } = useAuth();
   const mobile = usePhoneViewport();
   const [confirmLogout, setConfirmLogout] = useState(false);
+  const isAuthAdmin = user?.role?.toUpperCase() === 'ADMIN';
   const journey = useExploreJourney();
   const [profile, setProfile] = useState<LearnerProfile | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -56,19 +57,21 @@ export const LearnerProfileView: React.FC = () => {
 
   useEffect(() => {
     fetchProfile();
-    // Số liệu học: số phiên Hội thoại AI và buổi Shadowing đã lưu (chỉ đọc)
-    roleplayResultService
-      .getHistory(1, 1)
-      .then((r) => r.success && r.data && setRoleplayCount(r.data.totalCount))
-      .catch(() => {});
-    shadowingService
-      .getHistory()
-      .then((r) => r.success && r.data && setShadowingCount(r.data.length))
-      .catch(() => {});
-    placementTestService
-      .getStatus()
-      .then((r) => r.success && r.data && setPlacementStatus(r.data))
-      .catch(() => {});
+    if (!isAuthAdmin) {
+      // Số liệu học: số phiên Hội thoại AI và buổi Shadowing đã lưu (chỉ đọc)
+      roleplayResultService
+        .getHistory(1, 1)
+        .then((r) => r.success && r.data && setRoleplayCount(r.data.totalCount))
+        .catch(() => {});
+      shadowingService
+        .getHistory()
+        .then((r) => r.success && r.data && setShadowingCount(r.data.length))
+        .catch(() => {});
+      placementTestService
+        .getStatus()
+        .then((r) => r.success && r.data && setPlacementStatus(r.data))
+        .catch(() => {});
+    }
 
     const handleProfileUpdated = (e: Event) => {
       const customEvent = e as CustomEvent<LearnerProfile>;
@@ -76,7 +79,7 @@ export const LearnerProfileView: React.FC = () => {
     };
     window.addEventListener('jcap_profile_updated', handleProfileUpdated);
     return () => window.removeEventListener('jcap_profile_updated', handleProfileUpdated);
-  }, []);
+  }, [isAuthAdmin]);
 
   // Giữ tương thích ngược nếu người dùng mở liên kết cũ /profile#radar-map
   useEffect(() => {
@@ -147,6 +150,7 @@ export const LearnerProfileView: React.FC = () => {
     );
   }
 
+  const isAdmin = isAuthAdmin || profile.role?.toUpperCase() === 'ADMIN';
   const avatarInitial = profile.fullName ? profile.fullName.charAt(0).toUpperCase() : 'U';
   const stamps = journey.data?.chapters.reduce((sum, c) => sum + c.stampCount, 0);
   const credit = typeof profile.creditBalance === 'number' ? profile.creditBalance : 0;
@@ -200,8 +204,8 @@ export const LearnerProfileView: React.FC = () => {
               <h2 className="m-0 text-[22px] font-bold leading-[30px]">{profile.fullName}</h2>
               <span className="text-sm text-sumi-muted">{profile.email}</span>
               <span className="flex gap-1.5">
-                <JlptBadge level={profile.jlptLevel} />
-                <Badge tone="neutral">{profile.role === 'Learner' ? 'Học viên' : profile.role}</Badge>
+                {!isAdmin && <JlptBadge level={profile.jlptLevel} />}
+                <Badge tone="neutral">{isAdmin ? 'Quản trị viên' : profile.role === 'Learner' ? 'Học viên' : profile.role}</Badge>
               </span>
             </div>
             <p className="m-0 text-[13px] leading-5 text-sumi-muted">{`Tham gia từ ${formatDateFull(profile.createdAt)}`}</p>
@@ -211,7 +215,8 @@ export const LearnerProfileView: React.FC = () => {
           </section>
 
           <div className="flex min-w-0 flex-[999_1_460px] flex-col gap-4">
-            {/* Mục tiêu JLPT + số liệu */}
+            {/* Mục tiêu JLPT + số liệu (chỉ dành cho Học viên) */}
+            {!isAdmin && (
             <section aria-labelledby="goal-h" className="flex flex-col gap-3.5 rounded-jc-lg border border-line bg-paper-50 px-6 py-[22px]">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-col gap-0.5">
@@ -238,9 +243,10 @@ export const LearnerProfileView: React.FC = () => {
                 </Button>
               </div>
             </section>
+            )}
 
-            {/* Đánh giá đầu vào (Placement Test) & Lịch sử xếp lớp riêng */}
-            {(() => {
+            {/* Đánh giá đầu vào (Placement Test) & Lịch sử xếp lớp riêng (chỉ dành cho Học viên) */}
+            {!isAdmin && (() => {
               const ptState = placementStatus?.placementTestStatus ?? profile.placementTestStatus ?? 'NotStarted';
               const activeSessionId = placementStatus?.activeSessionId ?? null;
               const estLevel = placementStatus?.initialEstimatedLevel ?? profile.initialEstimatedLevel;
@@ -540,7 +546,7 @@ export const LearnerProfileView: React.FC = () => {
               ))}
             </section>
 
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className={`grid gap-4 ${isAdmin ? '' : 'md:grid-cols-2'}`}>
               {/* Bảo mật */}
               <section aria-labelledby="sec-h" className="flex flex-col gap-3 rounded-jc-lg border border-line bg-paper-50 px-6 py-[22px]">
                 <h2 id="sec-h" className="m-0 text-[17px] font-semibold leading-6">
@@ -557,7 +563,8 @@ export const LearnerProfileView: React.FC = () => {
                 </div>
               </section>
 
-              {/* Gói và Credit */}
+              {/* Gói và Credit (chỉ dành cho Học viên) */}
+              {!isAdmin && (
               <section aria-labelledby="cr-h" className="flex flex-col gap-3 rounded-jc-lg bg-credit-soft px-6 py-[22px]">
                 <h2 id="cr-h" className="m-0 text-[17px] font-semibold leading-6">
                   Gói và Credit
@@ -568,12 +575,14 @@ export const LearnerProfileView: React.FC = () => {
                   Xem Gói &amp; Credit
                 </button>
               </section>
+              )}
             </div>
 
           </div>
         </div>
 
-        {/* Thẻ liên kết gọn sang trang Năng lực cá nhân chuyên biệt */}
+        {/* Thẻ liên kết gọn sang trang Năng lực cá nhân chuyên biệt (chỉ dành cho Học viên) */}
+        {!isAdmin && (
         <section
           aria-label="Năng lực cá nhân"
           className="flex flex-wrap items-center justify-between gap-4 rounded-jc-lg border border-line bg-paper-50 px-6 py-4 shadow-2xs"
@@ -598,6 +607,7 @@ export const LearnerProfileView: React.FC = () => {
             Mở Năng lực cá nhân
           </Button>
         </section>
+        )}
 
         {/* Chân trang tài khoản & Đăng xuất */}
         <div className="jx-mobile-wrap flex items-center justify-between border-t border-[var(--line)] pt-6 mt-4">
