@@ -73,10 +73,11 @@ export interface TodayPageProps {
   onBuy: () => void;
   /** Không truyền (chưa có bộ thẻ nào): không có dòng thẻ đến hạn */
   onDue?: () => void;
+  footer?: React.ReactNode;
 }
 
 /** Trang trái "Việc hôm nay" */
-export const TodayPage: React.FC<TodayPageProps> = ({ date, tasks, quota, due, phoneVisible, onOpenTopic, onBuy, onDue }) => (
+export const TodayPage: React.FC<TodayPageProps> = ({ date, tasks, quota, due, phoneVisible, onOpenTopic, onBuy, onDue, footer }) => (
   <div className={`pg-l pg-today${phoneVisible ? '' : ' no-m'}`}>
     <p className="pg-date">{date}</p>
     <h2 className="pg-h jp" lang="ja">
@@ -85,5 +86,6 @@ export const TodayPage: React.FC<TodayPageProps> = ({ date, tasks, quota, due, p
     <p className="pg-hs">Việc hôm nay</p>
     <TodoList tasks={tasks} onOpen={onOpenTopic} first={onDue && <DueRow state={due.state} total={due.total} onSelect={onDue} />} />
     {quota && <QuotaCard quota={quota} onBuy={onBuy} />}
+    {footer}
   </div>
 );
