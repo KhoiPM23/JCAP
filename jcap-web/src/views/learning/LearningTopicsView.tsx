@@ -1,12 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Badge, Button, EmptyState, Icon } from '../../components/jcap';
 import type {
+  LearnerContentRow,
   LearnerPage,
   LearnerTopic,
-  LearningContentKind,
 } from '../../types/learnerLearning';
-import { contentKind, LEARNING_LEVELS, positivePage, topicHref } from './learningNavigation';
+import { contentKind, LEARNING_LEVELS, libraryHref, positivePage, topicHref } from './learningNavigation';
 import {
   LearningFailure,
   LearningLoading,
@@ -15,18 +15,24 @@ import {
   Pagination,
   useLearningResource,
 } from './LearningShared';
+import { LearningContentList } from './LearningContentList';
+import { useLearningSearchInput } from './useLearningSearchInput';
 
 const catalogs = {
   vocabularies: {
     title: 'Chủ đề từ vựng',
     unit: 'từ vựng',
     icon: 'translate',
+    searchLabel: 'Tìm từ vựng',
+    placeholder: 'Tìm từ, cách đọc hoặc nghĩa…',
     subtitle: 'Khám phá kho từ vựng theo tình huống giao tiếp thực tế và trình độ JLPT.',
   },
   grammars: {
     title: 'Chủ đề ngữ pháp',
     unit: 'mẫu ngữ pháp',
     icon: 'menu_book',
+    searchLabel: 'Tìm ngữ pháp',
+    placeholder: 'Tìm mẫu, cách đọc hoặc nghĩa…',
     subtitle: 'Hệ thống mẫu câu và cấu trúc ngữ pháp phân theo mục đích diễn đạt chuẩn JLPT.',
   },
 } as const;
@@ -36,53 +42,74 @@ export function LearningTopicsView() {
   const kind = contentKind(params.get('kind'));
   const catalog = catalogs[kind];
   const page = positivePage(params.get('page'));
-  const keyword = (params.get('keyword') || '').slice(0, 200);
+  const scope = !params.has('q') && params.has('keyword') ? 'keyword' : 'q';
+  const keyword = (params.get(scope) || '').slice(0, 200);
+  const searching = !!keyword.trim();
+  const searchContents = scope === 'q' && searching;
   const selectedLevel = params.get('level') || '';
   const level = LEARNING_LEVELS.includes(selectedLevel) ? selectedLevel : '';
-
-  const query = new URLSearchParams({ kind, page: String(page), pageSize: '12' });
-  if (keyword) query.set('keyword', keyword);
+  const query = new URLSearchParams({ page: String(page), pageSize: searchContents ? '20' : '12' });
+  if (!searchContents) query.set('kind', kind);
+  if (searching) query.set('keyword', keyword.trim());
   if (level) query.set('jlptLevel', level);
+  const topics = useLearningResource<LearnerPage<LearnerTopic>>(searchContents ? null : `topics?${query}`, 200);
+  const results = useLearningResource<LearnerPage<LearnerContentRow>>(searchContents ? `${kind}?${query}` : null, 200);
+  const { data, loading, error, reload } = searchContents ? results : topics;
+  const searchInput = useLearningSearchInput(keyword, search);
+  const latestParams = useRef(params);
 
-  const { data, loading, error, reload } = useLearningResource<LearnerPage<LearnerTopic>>(
-    `topics?${query}`,
-    200,
-  );
+  useLayoutEffect(() => {
+    latestParams.current = params;
+  }, [params]);
 
   useEffect(() => {
-    if (data && data.page !== page) {
+    if (latestParams.current === params && data && data.page !== page) {
       const next = new URLSearchParams(params);
       next.set('page', String(data.page));
+      latestParams.current = next;
       setParams(next, { replace: true });
     }
   }, [data, page, params, setParams]);
 
-  function catalogLink(value: LearningContentKind) {
-    const next = new URLSearchParams({ kind: value });
-    if (level) next.set('level', level);
-    return `?${next}`;
+  function updateParams(update: (next: URLSearchParams) => void, replace = true) {
+    // A second input event can arrive before the router renders the first URL change.
+    const next = new URLSearchParams(latestParams.current);
+    update(next);
+    latestParams.current = next;
+    setParams(next, { replace });
   }
 
-  function filter(name: string, value: string) {
-    const next = new URLSearchParams(params);
-    if (value) next.set(name, value);
-    else next.delete(name);
-    next.delete('page');
-    setParams(next, { replace: true });
+  function filterLevel(value: string) {
+    updateParams(next => {
+      if (value) next.set('level', value);
+      else next.delete('level');
+      next.delete('page');
+    });
   }
-
-  function resetFilters() {
-    const next = new URLSearchParams(params);
-    next.delete('keyword');
-    next.delete('level');
-    next.delete('page');
-    setParams(next, { replace: true });
+  function search(value: string, nextScope?: 'q' | 'keyword') {
+    updateParams(next => {
+      const target = nextScope ?? (!next.has('q') && next.has('keyword') ? 'keyword' : 'q');
+      next.delete('q');
+      next.delete('keyword');
+      next.delete('page');
+      if (value) next.set(target, value);
+    });
   }
-
+  function clearSearch() {
+    search('');
+    searchInput.ref.current?.focus();
+  }
+  function clearFilters() {
+    updateParams(next => {
+      next.delete('q');
+      next.delete('keyword');
+      next.delete('level');
+      next.delete('page');
+    });
+    searchInput.ref.current?.focus();
+  }
   function onPage(value: number) {
-    const next = new URLSearchParams(params);
-    next.set('page', String(value));
-    setParams(next);
+    updateParams(next => next.set('page', String(value)), false);
   }
 
   const hasFilters = Boolean(keyword || level);
@@ -98,7 +125,7 @@ export function LearningTopicsView() {
               Kho học liệu JLPT
             </span>
             <h1 className="m-0 text-[28px] font-bold leading-[36px] text-sumi">
-              {catalog.title}
+              {searchContents ? catalog.searchLabel : catalog.title}
             </h1>
             <p className="m-0 mt-1 text-sm text-sumi-muted">{catalog.subtitle}</p>
           </div>
@@ -112,7 +139,7 @@ export function LearningTopicsView() {
               return (
                 <Link
                   key={value}
-                  to={catalogLink(value)}
+                  to={libraryHref(value, params, 1)}
                   aria-current={active ? 'page' : undefined}
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
                     active
@@ -131,27 +158,26 @@ export function LearningTopicsView() {
         {/* ==================== 2. SEARCH & FILTER TOOLBAR ==================== */}
         <section
           className="flex flex-col gap-3.5 rounded-2xl border border-line bg-paper-50 p-4 shadow-jc-sm"
-          aria-label="Tìm kiếm và lọc chủ đề"
+          aria-label="Tìm kiếm và lọc học liệu"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="relative min-w-[240px] flex-1 max-w-lg">
+            <div className="relative min-w-0 flex-1 max-w-lg">
               <span className="pointer-events-none absolute left-3.5 top-1/2 flex -translate-y-1/2 text-sumi-faint">
                 <Icon name="search" size={18} />
               </span>
               <input
                 type="text"
-                aria-label="Tìm chủ đề"
-                placeholder="Tìm tên hoặc mô tả chủ đề…"
+                {...searchInput}
+                aria-label={scope === 'keyword' ? 'Tìm chủ đề' : catalog.searchLabel}
+                placeholder={scope === 'keyword' ? 'Tìm tên hoặc mô tả chủ đề…' : catalog.placeholder}
                 maxLength={200}
-                value={keyword}
-                onChange={e => filter('keyword', e.target.value)}
                 className="w-full rounded-xl border border-line bg-paper-100 py-2 pl-10 pr-9 text-sm text-sumi placeholder:text-sumi-faint outline-none transition focus:border-ai focus:bg-paper-50 focus:ring-2 focus:ring-ai/20"
               />
               {keyword && (
                 <button
                   type="button"
                   aria-label="Xóa tìm kiếm"
-                  onClick={() => filter('keyword', '')}
+                  onClick={clearSearch}
                   className="absolute right-2.5 top-1/2 flex -translate-y-1/2 cursor-pointer rounded-md p-1 text-sumi-faint transition hover:bg-paper-200 hover:text-sumi"
                 >
                   <Icon name="close" size={16} />
@@ -163,10 +189,26 @@ export function LearningTopicsView() {
               <Badge tone={loading ? 'neutral' : 'ai'}>
                 {loading
                   ? 'Đang tải…'
-                  : `${(data?.total ?? 0).toLocaleString('vi-VN')} chủ đề${level ? ` · ${level}` : ''}`}
+                  : `${(data?.total ?? 0).toLocaleString('vi-VN')} ${searchContents ? catalog.unit : 'chủ đề'}${level ? ` · ${level}` : ''}`}
               </Badge>
             </div>
           </div>
+
+          {searching && (
+            <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold" role="group" aria-label="Phạm vi tìm kiếm">
+              {(['q', 'keyword'] as const).map(value => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={scope === value}
+                  onClick={() => search(keyword, value)}
+                  className="cursor-pointer rounded-lg border border-line bg-paper-100 px-3 py-2 min-h-11 text-sumi-muted transition hover:text-sumi sm:min-h-0 aria-pressed:border-ai aria-pressed:bg-ai-soft aria-pressed:text-ai"
+                >
+                  {value === 'q' ? 'Học liệu' : 'Chủ đề'}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-sumi-muted">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -176,7 +218,7 @@ export function LearningTopicsView() {
                   <button
                     key={lv || 'ALL'}
                     type="button"
-                    onClick={() => filter('level', lv)}
+                    onClick={() => filterLevel(lv)}
                     className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                       level === lv
                         ? 'bg-ai text-on-ai shadow-jc-sm'
@@ -190,7 +232,7 @@ export function LearningTopicsView() {
             </div>
 
             {hasFilters && (
-              <Button variant="ghost" size="sm" icon="filter_alt_off" onClick={resetFilters}>
+              <Button variant="ghost" size="sm" icon="filter_alt_off" onClick={clearFilters}>
                 Xóa bộ lọc
               </Button>
             )}
@@ -199,20 +241,53 @@ export function LearningTopicsView() {
 
         {/* ==================== 3. CONTENT ==================== */}
         {error ? (
-          <LearningFailure error={error} reload={reload} back={catalogLink(kind)} />
+          <LearningFailure error={error} reload={reload} back={`?kind=${kind}`} />
         ) : loading ? (
           <div className="rounded-2xl border border-line bg-paper-50 p-10 shadow-jc-sm">
             <LearningLoading />
           </div>
+        ) : searchContents ? (
+          results.data && (
+            results.data.items.length ? (
+              <section aria-label={`Kết quả tìm ${catalog.unit}`}>
+                <LearningContentList
+                  kind={kind}
+                  items={results.data.items}
+                  showLevel
+                  href={id => `/learning/${kind}/${id}?${params}`}
+                />
+                <Pagination
+                  page={results.data.page}
+                  pageSize={results.data.pageSize}
+                  total={results.data.total}
+                  label={catalog.unit}
+                  busy={loading}
+                  onPage={onPage}
+                />
+              </section>
+            ) : (
+              <div className="rounded-2xl border border-line bg-paper-50 px-5 py-12 shadow-jc-sm">
+                <EmptyState
+                  icon="search_off"
+                  title={`Không tìm thấy ${catalog.unit} phù hợp`}
+                  action={(
+                    <Button variant="secondary" size="sm" onClick={clearFilters}>Xóa bộ lọc</Button>
+                  )}
+                >
+                  Thử thay đổi từ khóa hoặc trình độ.
+                </EmptyState>
+              </div>
+            )
+          )
         ) : (
-          data && (
+          topics.data && (
             <>
-              {data.items.length ? (
+              {topics.data.items.length ? (
                 <ul
                   className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:grid-cols-3"
                   aria-label={catalog.title}
                 >
-                  {data.items.map(topic => {
+                  {topics.data.items.map(topic => {
                     const count =
                       kind === 'vocabularies' ? topic.vocabularyCount : topic.grammarCount;
                     return (
@@ -262,7 +337,7 @@ export function LearningTopicsView() {
                     title="Chưa có chủ đề phù hợp"
                     action={
                       hasFilters ? (
-                        <Button variant="secondary" size="sm" onClick={resetFilters}>
+                        <Button variant="secondary" size="sm" onClick={clearFilters}>
                           Xóa bộ lọc
                         </Button>
                       ) : undefined
@@ -274,9 +349,9 @@ export function LearningTopicsView() {
               )}
 
               <Pagination
-                page={data.page}
-                pageSize={data.pageSize}
-                total={data.total}
+                page={topics.data.page}
+                pageSize={topics.data.pageSize}
+                total={topics.data.total}
                 label="chủ đề"
                 busy={loading}
                 onPage={onPage}

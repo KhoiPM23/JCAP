@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { Badge, Button, EmptyState, Icon, JpText } from '../../components/jcap';
+import { Badge, Button, EmptyState, Icon } from '../../components/jcap';
 import type {
   LearnerContentPage,
   LearnerTopic,
@@ -15,6 +15,8 @@ import {
   Pagination,
   useLearningResource,
 } from './LearningShared';
+import { LearningContentList } from './LearningContentList';
+import { useLearningSearchInput } from './useLearningSearchInput';
 
 export function LearningTopicContentsView() {
   const { topicId } = useParams();
@@ -22,6 +24,7 @@ export function LearningTopicContentsView() {
   const kind = contentKind(params.get('tab'));
   const page = positivePage(params.get('page'));
   const keyword = (params.get('keyword') || '').slice(0, 200);
+  const searchInput = useLearningSearchInput(keyword, search);
   const isVocabulary = kind === 'vocabularies';
 
   const query = new URLSearchParams({ page: String(page), pageSize: '20' });
@@ -185,8 +188,7 @@ export function LearningTopicContentsView() {
                 isVocabulary ? 'Tìm từ, cách đọc hoặc nghĩa…' : 'Tìm mẫu, cách đọc hoặc nghĩa…'
               }
               maxLength={200}
-              value={keyword}
-              onChange={event => search(event.target.value)}
+              {...searchInput}
               className="w-full rounded-xl border border-line bg-paper-100 py-2 pl-10 pr-9 text-sm text-sumi placeholder:text-sumi-faint outline-none transition focus:border-ai focus:bg-paper-50 focus:ring-2 focus:ring-ai/20"
             />
             {keyword && (
@@ -239,55 +241,11 @@ export function LearningTopicContentsView() {
                 </div>
 
                 {data.contents.items.length ? (
-                  <div className="overflow-hidden rounded-2xl border border-line bg-paper-50 shadow-jc-sm">
-                    <div
-                      className="hidden grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_auto] gap-6 border-b border-line bg-paper-100 px-6 py-3 text-[11px] font-bold uppercase tracking-wider text-sumi-muted sm:grid"
-                      aria-hidden="true"
-                    >
-                      <span>{isVocabulary ? 'Từ và cách đọc' : 'Mẫu và cách đọc'}</span>
-                      <span>Nghĩa tiếng Việt</span>
-                      <span className="w-20 text-right">Chi tiết</span>
-                    </div>
-
-                    <ul className="m-0 divide-y divide-line p-0 list-none">
-                      {data.contents.items.map(item => (
-                        <li key={item.id}>
-                          <Link
-                            className="group grid grid-cols-1 items-center gap-3 px-6 py-4 text-sumi no-underline transition-colors hover:bg-paper-100/80 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_auto] sm:gap-6"
-                            to={`/learning/topics/${topicId}/${kind}/${item.id}?${params}`}
-                          >
-                            <div className="min-w-0">
-                              <JpText
-                                text={item.text}
-                                className="block text-xl font-semibold leading-relaxed text-sumi transition-colors group-hover:text-ai"
-                              />
-                              {item.reading && (
-                                <p className="m-0 mt-0.5 font-jp text-xs text-sumi-muted" lang="ja">
-                                  {item.reading}
-                                </p>
-                              )}
-                            </div>
-
-                            <div className="min-w-0">
-                              <p className="m-0 text-sm font-medium leading-relaxed text-sumi">
-                                {item.meaning}
-                              </p>
-                              {item.partOfSpeech && (
-                                <span className="mt-1.5 inline-flex rounded-md bg-paper-200 px-2 py-0.5 text-[11px] font-medium text-sumi-muted">
-                                  {item.partOfSpeech}
-                                </span>
-                              )}
-                            </div>
-
-                            <span className="inline-flex items-center justify-end gap-1 text-xs font-semibold text-ai opacity-80 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100">
-                              <span className="hidden sm:inline">Chi tiết</span>
-                              <Icon name="chevron_right" size={18} />
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <LearningContentList
+                    kind={kind}
+                    items={data.contents.items}
+                    href={id => `/learning/topics/${topicId}/${kind}/${id}?${params}`}
+                  />
                 ) : (
                   <div className="rounded-2xl border border-line bg-paper-50 px-5 py-12 shadow-jc-sm">
                     <EmptyState

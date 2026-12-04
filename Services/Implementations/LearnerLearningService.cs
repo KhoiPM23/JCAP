@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace JCAP.Services.Implementations;
 
-/// <summary>Read-only catalog. Active same-level links are checked on every path, including direct detail URLs.</summary>
+/// <summary>Read-only topic catalog and library search with the same visibility rules on lists and details.</summary>
 public class LearnerLearningService(AppDbContext db)
 {
     private IQueryable<LearningTopic> Topics() => db.LearningTopics.AsNoTracking().Where(t => t.IsActive);
@@ -20,10 +20,16 @@ public class LearnerLearningService(AppDbContext db)
         if (page is < 1 or > 1000000 || size is < 1 or > 100 || keyword?.Length > 200)
             throw new LearningRequestException("Tham số tìm kiếm hoặc phân trang không hợp lệ.");
     }
+    private static void ValidateLevel(string? level)
+    {
+        if (level is not null && !AdminLearningService.Levels.Contains(level))
+            throw new LearningRequestException("Level không hợp lệ.");
+    }
+
     public async Task<LearningPage<LearnerTopic>> TopicsAsync(LearnerTopicQuery q, CancellationToken ct = default)
     {
         Validate(q.Page, q.PageSize, q.Keyword);
-        if (q.JLPTLevel is not null && !AdminLearningService.Levels.Contains(q.JLPTLevel)) throw new LearningRequestException("Level không hợp lệ.");
+        ValidateLevel(q.JLPTLevel);
         var topics = Topics();
         if (Keyword(q.Keyword) is { } keyword) topics = topics.Where(t => t.Name.Contains(keyword) || (t.Description != null && t.Description.Contains(keyword)));
         if (q.JLPTLevel is { } level) topics = topics.Where(t => t.JLPTLevel == level);
@@ -62,23 +68,50 @@ public class LearnerLearningService(AppDbContext db)
         public string? Formation { get; set; }
         public int ExampleCount { get; set; }
     }
-    private IQueryable<Entry> Entries(int topicId, string kind, string? search)
+    private IQueryable<Entry> Entries(int? topicId, string kind, string? search, string? level = null, bool matchKeyword = true)
     {
+        var keyword = Keyword(search);
+        // Unassigned active entries are searchable. An assigned entry needs a visible same-level topic.
         IQueryable<Entry> entries = kind switch
         {
-            "vocabularies" => db.TopicVocabularies.AsNoTracking()
-                .Where(l => l.TopicId == topicId && l.Topic.IsActive && l.Vocabulary.IsActive && (l.Vocabulary.JLPTLevel ?? "N5") == l.Topic.JLPTLevel)
-                .Select(l => new Entry { Id = l.VocabularyId, Order = l.OrderIndex, Text = l.Vocabulary.Word, Reading = l.Vocabulary.Reading,
-                    Meaning = l.Vocabulary.Meaning, JLPTLevel = l.Vocabulary.JLPTLevel ?? "N5", PartOfSpeech = l.Vocabulary.PartOfSpeech,
-                    ExampleCount = l.Vocabulary.Examples.Count }),
-            "grammars" => db.TopicGrammars.AsNoTracking()
-                .Where(l => l.TopicId == topicId && l.Topic.IsActive && l.Grammar.IsActive && (l.Grammar.JLPTLevel ?? "N5") == l.Topic.JLPTLevel)
-                .Select(l => new Entry { Id = l.GrammarId, Order = l.OrderIndex, Text = l.Grammar.Pattern, Reading = l.Grammar.Reading,
-                    Meaning = l.Grammar.Meaning, JLPTLevel = l.Grammar.JLPTLevel ?? "N5", Formation = l.Grammar.Formation,
-                    ExampleCount = l.Grammar.Examples.Count + (!l.Grammar.Examples.Any() && l.Grammar.ExampleSentence != null && l.Grammar.ExampleSentence != "" ? 1 : 0) }),
+            "vocabularies" => db.Vocabularies.AsNoTracking()
+                .Where(v => v.IsActive && ((topicId == null && !v.TopicVocabularies.Any()) ||
+                    v.TopicVocabularies.Any(l => (topicId == null || l.TopicId == topicId) &&
+                        l.Topic.IsActive && (v.JLPTLevel ?? "N5") == l.Topic.JLPTLevel)))
+                .Select(v => new Entry
+                {
+                    Id = v.Id,
+                    Order = topicId == null
+                        ? (keyword != null && (v.Word == keyword || v.Reading == keyword) ? 0 : 1)
+                        : v.TopicVocabularies.Where(l => l.TopicId == topicId).Select(l => l.OrderIndex).FirstOrDefault(),
+                    Text = v.Word,
+                    Reading = v.Reading,
+                    Meaning = v.Meaning,
+                    JLPTLevel = v.JLPTLevel ?? "N5",
+                    PartOfSpeech = v.PartOfSpeech,
+                    ExampleCount = v.Examples.Count
+                }),
+            "grammars" => db.Grammars.AsNoTracking()
+                .Where(g => g.IsActive && ((topicId == null && !g.TopicGrammars.Any()) ||
+                    g.TopicGrammars.Any(l => (topicId == null || l.TopicId == topicId) &&
+                        l.Topic.IsActive && (g.JLPTLevel ?? "N5") == l.Topic.JLPTLevel)))
+                .Select(g => new Entry
+                {
+                    Id = g.Id,
+                    Order = topicId == null
+                        ? (keyword != null && (g.Pattern == keyword || g.Reading == keyword) ? 0 : 1)
+                        : g.TopicGrammars.Where(l => l.TopicId == topicId).Select(l => l.OrderIndex).FirstOrDefault(),
+                    Text = g.Pattern,
+                    Reading = g.Reading,
+                    Meaning = g.Meaning,
+                    JLPTLevel = g.JLPTLevel ?? "N5",
+                    Formation = g.Formation,
+                    ExampleCount = g.Examples.Count + (!g.Examples.Any() && g.ExampleSentence != null && g.ExampleSentence != "" ? 1 : 0)
+                }),
             _ => throw new LearningRequestException("Loại học liệu không hợp lệ.")
         };
-        if (Keyword(search) is { } keyword)
+        if (level is not null) entries = entries.Where(e => e.JLPTLevel == level);
+        if (matchKeyword && keyword is not null)
         {
             // Vocabulary has no Formation column; keep that predicate out of its SQL projection.
             entries = kind == "grammars"
@@ -89,24 +122,44 @@ public class LearnerLearningService(AppDbContext db)
     }
     private static LearnerContentRow Row(Entry e) => new(e.Id, e.Text, e.Reading, e.Meaning, e.JLPTLevel, e.PartOfSpeech, e.Formation, e.ExampleCount);
 
+    public async Task<LearningPage<LearnerContentRow>> SearchAsync(string kind, LearnerLibraryQuery q, CancellationToken ct = default)
+    {
+        Validate(q.Page, q.PageSize, q.Keyword);
+        ValidateLevel(q.JLPTLevel);
+        return await PageAsync(Entries(null, kind, q.Keyword, q.JLPTLevel), q, ct);
+    }
+
     public async Task<LearnerContentPage> ContentsAsync(int topicId, string kind, LearnerContentQuery q, CancellationToken ct = default)
     {
         Validate(q.Page, q.PageSize, q.Keyword);
         var topic = await TopicAsync(topicId, ct);
-        var entries = Entries(topicId, kind, q.Keyword);
+        return new(topic, await PageAsync(Entries(topicId, kind, q.Keyword), q, ct));
+    }
+
+    private static async Task<LearningPage<LearnerContentRow>> PageAsync(IQueryable<Entry> entries, LearnerContentQuery q, CancellationToken ct)
+    {
         var total = await entries.CountAsync(ct);
         var page = Math.Min(q.Page, Math.Max(1, (int)Math.Ceiling(total / (double)q.PageSize)));
         var items = await entries.OrderBy(e => e.Order).ThenBy(e => e.Id).Skip((page - 1) * q.PageSize).Take(q.PageSize).ToListAsync(ct);
-        return new(topic, new(items.Select(Row).ToList(), total, page, q.PageSize));
+        return new(items.Select(Row).ToList(), total, page, q.PageSize);
     }
     private static LearnerSource Source(LearningContentSource s, string? externalId) => new(s.Name, s.Version, s.SourceUrl, s.License, s.LicenseUrl, s.Attribution, externalId);
 
-    public async Task<LearnerContentDetail> DetailAsync(int topicId, string kind, int id, LearnerContentQuery q, CancellationToken ct = default)
+    public Task<LearnerContentDetail> DetailAsync(int topicId, string kind, int id, LearnerContentQuery q, CancellationToken ct = default)
+        => ReadDetailAsync(topicId, kind, id, q, null, ct);
+
+    public Task<LearnerContentDetail> LibraryDetailAsync(string kind, int id, LearnerLibraryQuery q, CancellationToken ct = default)
+    {
+        ValidateLevel(q.JLPTLevel);
+        return ReadDetailAsync(null, kind, id, q, q.JLPTLevel, ct);
+    }
+
+    private async Task<LearnerContentDetail> ReadDetailAsync(int? topicId, string kind, int id, LearnerContentQuery q, string? level, CancellationToken ct)
     {
         Validate(q.Page, q.PageSize, q.Keyword);
-        var topic = await TopicAsync(topicId, ct);
-        var item = await Entries(topicId, kind, null).SingleOrDefaultAsync(e => e.Id == id, ct)
-            ?? throw new LearningRequestException("Học liệu không còn hiển thị hoặc không thuộc chủ đề này.", 404);
+        var topic = topicId is int currentTopicId ? await TopicAsync(currentTopicId, ct) : null;
+        var item = await Entries(topicId, kind, q.Keyword, matchKeyword: false).SingleOrDefaultAsync(e => e.Id == id, ct)
+            ?? throw new LearningRequestException("Học liệu không còn hiển thị hoặc không tồn tại trong danh sách này.", 404);
         string? explanation, notes;
         List<LearnerExample> examples;
         List<LearnerSource> sources;
@@ -133,7 +186,7 @@ public class LearnerLearningService(AppDbContext db)
             otherTopics = GrammarCatalogTopics(Topics(), topicId)
                 .Where(t => t.JLPTLevel == item.JLPTLevel && t.TopicGrammars.Any(l => l.GrammarId == id));
         }
-        var filtered = Entries(topicId, kind, q.Keyword);
+        var filtered = Entries(topicId, kind, q.Keyword, level);
         var previous = await filtered.Where(e => e.Order < item.Order || (e.Order == item.Order && e.Id < id))
             .OrderByDescending(e => e.Order).ThenByDescending(e => e.Id).FirstOrDefaultAsync(ct);
         var next = await filtered.Where(e => e.Order > item.Order || (e.Order == item.Order && e.Id > id))
