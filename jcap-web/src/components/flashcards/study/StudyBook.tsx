@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useFlashcardSession } from '../../../hooks/useFlashcardSession';
+import { useLeaveGuard } from '../../../hooks/useLeaveGuard';
 import { usePhoneViewport } from '../../../hooks/usePhoneViewport';
 import { Button, Modal, Toast } from '../../jcap';
 import { typeLabel } from '../bookLogic';
@@ -65,6 +66,10 @@ export const StudyBook: React.FC<{ topicId: string; contentType?: string; savedC
     else if (studying) void leaveNow(dest);
     else navigate(dest ?? back);
   };
+
+  // Đang ôn thì mọi cách rời trang trong app (thanh bên, thanh dưới, liên kết khác) cũng qua askLeave;
+  // đóng hoặc tải lại tab thì trình duyệt hỏi lại khi đã đánh giá thẻ
+  useLeaveGuard(studying, (dest) => askLeave(dest), studying && s.hasProgress);
 
   // Thông báo "Cần chú ý" tự tắt sau vài giây
   const { notice, clearNotice } = s;

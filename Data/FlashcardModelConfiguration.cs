@@ -89,6 +89,12 @@ namespace JCAP.Data
 
                 entity.HasIndex(e => new { e.UserId, e.StartedAt });
 
+                // Mỗi bộ thẻ chỉ có một phiên đang dở: chặn hai yêu cầu mở phiên chạy song song tạo phiên đúp
+                entity.HasIndex(e => new { e.UserId, e.SourceType, e.TopicId, e.ContentType })
+                    .IsUnique()
+                    .HasDatabaseName("IX_FlashcardStudySessions_OneOpenPerSet")
+                    .HasFilter("[EndedAt] IS NULL AND [IsExtraPractice] = 0");
+
                 entity.HasOne(e => e.User)
                     .WithMany()
                     .HasForeignKey(e => e.UserId)

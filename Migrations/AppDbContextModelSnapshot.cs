@@ -1329,6 +1329,11 @@ namespace JCAP.Migrations
 
                     b.HasIndex("UserId", "StartedAt");
 
+                    b.HasIndex("UserId", "SourceType", "TopicId", "ContentType")
+                        .IsUnique()
+                        .HasDatabaseName("IX_FlashcardStudySessions_OneOpenPerSet")
+                        .HasFilter("[EndedAt] IS NULL AND [IsExtraPractice] = 0");
+
                     b.ToTable("FlashcardStudySessions");
                 });
 

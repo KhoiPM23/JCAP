@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { readTestSource, useFlashcardTest } from '../../../hooks/useFlashcardTest';
+import { useLeaveGuard } from '../../../hooks/useLeaveGuard';
 import { usePhoneViewport } from '../../../hooks/usePhoneViewport';
 import { Button, Modal } from '../../jcap';
 import { typeLabel } from '../bookLogic';
@@ -53,6 +54,8 @@ export const TestBook: React.FC<{ topicId: string; contentType: string; savedCou
   const next = () => (index < total - 1 ? goTo(index + 1) : setAsk({ kind: 'submit' }));
   /** Đang làm bài mà rời đi thì hỏi: câu trả lời không được lưu */
   const leave = (dest: string) => (doing ? setAsk({ kind: 'leave', dest }) : navigate(dest));
+  // Đang làm bài thì rời qua thanh bên, thanh dưới hay đóng tab cũng phải hỏi (bài chỉ lưu khi nộp)
+  useLeaveGuard(doing, leave);
 
   const reviewPages = Math.max(1, Math.ceil(test.questions.filter((q) => filter === 'all' || outcomeOf(test.answers[q.id]) === filter).length / PER_PAGE));
 

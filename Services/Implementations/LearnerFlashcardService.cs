@@ -607,44 +607,7 @@ namespace JCAP.Services.Implementations
 
                 if (!request.IsExtraPractice)
                 {
-                    // Kiểm tra xem có phiên đang dở (chưa hoàn thành hết thẻ) của cùng chế độ/chủ đề hay không
-                    var openSessions = await _db.FlashcardStudySessions
-                        .Include(s => s.ReviewLogs)
-                        .Where(s =>
-                            s.UserId == userId &&
-                            !s.IsExtraPractice &&
-                            !s.EndedAt.HasValue &&
-                            s.SourceType == sourceType &&
-                            s.TopicId == topicId &&
-                            s.ContentType == contentType)
-                        .OrderByDescending(s => s.StartedAt)
-                        .ToListAsync();
-
-                    foreach (var candidateSession in openSessions)
-                    {
-                        var reviewedKeys = candidateSession.ReviewLogs
-                            .Select(l => l.VocabularyId.HasValue ? $"v_{l.VocabularyId}" : $"g_{l.GrammarId}")
-                            .Distinct()
-                            .ToHashSet();
-
-                        // Nếu phiên cũ đã đánh giá đủ toàn bộ số thẻ mục tiêu của nó -> chốt đóng phiên cũ
-                        if (reviewedKeys.Count > 0 && candidateSession.TotalCards > 0 && reviewedKeys.Count >= candidateSession.TotalCards)
-                        {
-                            candidateSession.EndedAt = candidateSession.ReviewLogs.Max(l => l.ReviewedAt);
-                            candidateSession.TotalCards = reviewedKeys.Count;
-                            continue;
-                        }
-
-                        if (sessionToUse == null)
-                        {
-                            sessionToUse = candidateSession;
-                        }
-                        else if (reviewedKeys.Count == 0)
-                        {
-                            // Dọn dẹp phiên rỗng dư thừa (nếu có do double-mount)
-                            _db.FlashcardStudySessions.Remove(candidateSession);
-                        }
-                    }
+                    sessionToUse = await PickOpenSessionAsync(userId, sourceType, topicId, contentType);
                 }
 
                 if (sessionToUse != null)
@@ -683,8 +646,22 @@ namespace JCAP.Services.Implementations
                         TotalCards = selectedCards.Count
                     };
                     _db.FlashcardStudySessions.Add(session);
-                    await _db.SaveChangesAsync();
-                    sessionId = session.Id;
+                    try
+                    {
+                        await _db.SaveChangesAsync();
+                        sessionId = session.Id;
+                    }
+                    catch (DbUpdateException) when (!request.IsExtraPractice)
+                    {
+                        // Hai yêu cầu mở cùng lúc (hai tab, bấm đúp): DB chỉ cho một phiên đang mở mỗi bộ thẻ
+                        // (index IX_FlashcardStudySessions_OneOpenPerSet). Bên đến sau dùng lại phiên bên kia vừa tạo.
+                        _db.Entry(session).State = EntityState.Detached;
+                        var existing = await PickOpenSessionAsync(userId, sourceType, topicId, contentType);
+                        if (existing == null) throw;
+                        existing.SetTitleSnapshot = setTitle;
+                        await _db.SaveChangesAsync();
+                        sessionId = existing.Id;
+                    }
                 }
             }
 
@@ -916,6 +893,73 @@ namespace JCAP.Services.Implementations
             });
         }
 
+        /// <summary>
+        /// Phiên đang dở của một bộ thẻ (không tính ôn thêm). Luôn để lại tối đa một phiên mở:
+        /// - phiên đã ôn đủ số thẻ thì đóng;
+        /// - ưu tiên phiên đã có thẻ được đánh giá, rồi phiên có hoạt động gần nhất (lần đánh giá cuối hoặc lúc mở);
+        /// - phiên mở thừa: rỗng thì xoá, đã có log thì đóng tại lần đánh giá cuối.
+        /// Trước đây chỉ sắp theo StartedAt nên một phiên rỗng (sinh ra khi hai yêu cầu mở chạy song song)
+        /// có thể được chọn thay cho phiên học viên đang ôn, làm lịch sử hiện hai phiên dở.
+        /// </summary>
+        private async Task<FlashcardStudySession?> PickOpenSessionAsync(string userId, string sourceType, int? topicId, string contentType)
+        {
+            var openSessions = await _db.FlashcardStudySessions
+                .Include(s => s.ReviewLogs)
+                .Where(s =>
+                    s.UserId == userId &&
+                    !s.IsExtraPractice &&
+                    !s.EndedAt.HasValue &&
+                    s.SourceType == sourceType &&
+                    s.TopicId == topicId &&
+                    s.ContentType == contentType)
+                .ToListAsync();
+
+            static HashSet<string> ReviewedKeys(FlashcardStudySession s) => s.ReviewLogs
+                .Select(l => l.VocabularyId.HasValue ? $"v_{l.VocabularyId}" : $"g_{l.GrammarId}")
+                .ToHashSet();
+            static DateTime LastActivity(FlashcardStudySession s) =>
+                s.ReviewLogs.Count > 0 ? s.ReviewLogs.Max(l => l.ReviewedAt) : s.StartedAt;
+
+            FlashcardStudySession? keep = null;
+            var changed = false;
+            foreach (var candidate in openSessions
+                .OrderByDescending(s => s.ReviewLogs.Count > 0)
+                .ThenByDescending(LastActivity)
+                .ThenByDescending(s => s.Id))
+            {
+                var reviewed = ReviewedKeys(candidate);
+
+                // Phiên đã đánh giá đủ toàn bộ số thẻ mục tiêu của nó: chốt đóng
+                if (reviewed.Count > 0 && candidate.TotalCards > 0 && reviewed.Count >= candidate.TotalCards)
+                {
+                    candidate.EndedAt = LastActivity(candidate);
+                    candidate.TotalCards = reviewed.Count;
+                    changed = true;
+                    continue;
+                }
+
+                if (keep == null)
+                {
+                    keep = candidate;
+                }
+                else if (reviewed.Count == 0)
+                {
+                    _db.FlashcardStudySessions.Remove(candidate);
+                    changed = true;
+                }
+                else
+                {
+                    candidate.EndedAt = LastActivity(candidate);
+                    candidate.TotalCards = reviewed.Count;
+                    changed = true;
+                }
+            }
+
+            // Đóng/xoá phiên thừa trước, để index "một phiên mở mỗi bộ thẻ" không chặn các bước sau
+            if (changed) await _db.SaveChangesAsync();
+            return keep;
+        }
+
         public async Task<ApiResponse<CompleteFlashcardSessionResponseDto>> CompleteSessionAsync(
             string userId,
             int sessionId,
@@ -971,7 +1015,8 @@ namespace JCAP.Services.Implementations
             }
 
             int totalCardsInSession = Math.Max(uniqueCount, session.TotalCards);
-            bool remainIncomplete = isEarlyExit && !session.IsExtraPractice && uniqueCount < totalCardsInSession;
+            // Phiên đã đóng thì không mở lại (mỗi bộ thẻ chỉ được một phiên đang dở)
+            bool remainIncomplete = isEarlyExit && !session.IsExtraPractice && !session.EndedAt.HasValue && uniqueCount < totalCardsInSession;
 
             if (remainIncomplete)
             {

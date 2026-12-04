@@ -3,11 +3,30 @@ import { flashcardService } from '../services/flashcardService';
 import { DEMO_GRAMMAR_SET, DEMO_VOCAB_SET } from '../views/self-study/demoFlashcardData';
 import { MAX_RETRIES, cardKey, extractJapaneseSentence, speakable, type StudyParams } from '../components/flashcards/study/sessionLogic';
 import { speakJa } from '../components/flashcards/speech';
+import { resolveApiUrl } from '../utils/apiBase';
+import { shareInFlight } from '../utils/shareInFlight';
 import type { FlashcardCardItem, FlashcardRating, FlashcardSession, FlashcardSessionSummary } from '../types/flashcard';
 
 const stopSpeech = () => {
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 };
+
+/**
+ * Chốt phiên dở khi rời trang mà không qua nút Thoát (Back trình duyệt, đăng xuất, đóng tab):
+ * cùng API như nút Thoát (complete?isEarlyExit=true), gửi kèm keepalive để vẫn tới máy chủ khi trang đang đóng.
+ * Phiên chưa đánh giá thẻ nào thì máy chủ xoá phiên rỗng; phiên đã ôn thì giữ dở và cập nhật mốc lần ôn gần nhất.
+ */
+function pauseSessionInBackground(sessionId: number, token: string | null) {
+  try {
+    void fetch(resolveApiUrl(`/api/flashcards/sessions/${sessionId}/complete?isEarlyExit=true`), {
+      method: 'POST',
+      keepalive: true,
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+    }).catch(() => undefined);
+  } catch {
+    /* trình duyệt không gửi được: phiên vẫn dở ở máy chủ, lần mở sau dùng lại */
+  }
+}
 
 /**
  * Phiên ôn thẻ: bắt đầu phiên, hàng đợi, đánh giá, Cần học lại tối đa 2 lần, Cần chú ý, ôn nhanh thẻ khó,
@@ -40,10 +59,18 @@ export function useFlashcardSession(params: StudyParams) {
   const [reloadKey, setReloadKey] = useState(0);
   const [unlocking, setUnlocking] = useState(false);
   const [unlockError, setUnlockError] = useState<string | null>(null);
+  /** Token lúc mở phiên (đăng xuất xoá token trước khi trang bị gỡ) */
+  const tokenRef = useRef<string | null>(null);
+  /** Đã chốt phiên qua nút Thoát hoặc khi rời trang */
+  const exitedRef = useRef(false);
+  /** Phiên đang dở cần chốt nếu người học rời trang */
+  const openRef = useRef<number | null>(null);
 
   const demoSet = contentType === 'Grammar' ? DEMO_GRAMMAR_SET : DEMO_VOCAB_SET;
 
   useEffect(() => {
+    // StrictMode (bản dev) chạy effect này hai lần: lần đầu bị huỷ thì bỏ kết quả của nó
+    let alive = true;
     const init = async () => {
       setLoading(true);
       setLoadError(null);
@@ -79,14 +106,22 @@ export function useFlashcardSession(params: StudyParams) {
         return;
       }
 
-      const res = await flashcardService.startSession({
+      const request = {
         sourceType: params.sourceType,
         topicId: isDueReview ? null : isBookmarkSource ? undefined : topicId,
         contentType,
         isExtraPractice,
         studyMode,
-      });
+      };
+      // Hai lần mở cùng lúc (StrictMode, bấm đúp) dùng chung một yêu cầu, không tạo hai phiên
+      const token = localStorage.getItem('jcap_token');
+      const res = await shareInFlight(`fc-start:${token}:${JSON.stringify(request)}:${reloadKey}`, () =>
+        flashcardService.startSession(request),
+      );
+      if (!alive) return;
       if (res.success && res.data) {
+        tokenRef.current = token;
+        exitedRef.current = false;
         const cards = Array.isArray(res.data.cards) ? res.data.cards : [];
         const before = res.data.previouslyReviewedCount || 0;
         setSession(res.data);
@@ -106,6 +141,9 @@ export function useFlashcardSession(params: StudyParams) {
       setLoading(false);
     };
     void init();
+    return () => {
+      alive = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reloadKey]);
 
@@ -273,6 +311,30 @@ export function useFlashcardSession(params: StudyParams) {
   }, [card, isDemo]);
 
   const rated = counts.again + counts.good + counts.easy;
+
+  useEffect(() => {
+    openRef.current = session?.sessionId && !isDemo && !completed && !miniRound ? session.sessionId : null;
+  }, [session, isDemo, completed, miniRound]);
+
+  // Rời phiên không qua nút Thoát: trang bị gỡ (Back, đăng xuất) hoặc tab đóng
+  useEffect(() => {
+    const flush = () => {
+      if (openRef.current && !exitedRef.current) {
+        exitedRef.current = true;
+        pauseSessionInBackground(openRef.current, tokenRef.current);
+      }
+    };
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) exitedRef.current = false; // quay lại từ bộ nhớ đệm trang: phiên vẫn mở ở máy chủ
+    };
+    window.addEventListener('pagehide', flush);
+    window.addEventListener('pageshow', onPageShow);
+    return () => {
+      window.removeEventListener('pagehide', flush);
+      window.removeEventListener('pageshow', onPageShow);
+      flush();
+    };
+  }, []);
   /** Đã có gì để mất khi rời phiên chưa */
   const hasProgress = !completed && (isExtraPractice ? index > 0 : rated > 0);
 
@@ -286,6 +348,7 @@ export function useFlashcardSession(params: StudyParams) {
       setCompleted(true);
       return 'end';
     }
+    exitedRef.current = true;
     if (rated === 0) {
       // Chưa đánh giá thẻ nào: dọn phiên rỗng
       if (session?.sessionId) await flashcardService.getSessionSummary(session.sessionId, true);
@@ -301,6 +364,7 @@ export function useFlashcardSession(params: StudyParams) {
   }, [completed, isDemo, miniRound, rated, session]);
 
   const resume = useCallback(() => {
+    exitedRef.current = false;
     setCompleted(false);
     setEarlyExit(false);
   }, []);
