@@ -42,7 +42,6 @@ export const SpotSteps: React.FC<SpotStepsProps> = ({ spot, open, onToggle, prac
   const red = stamp === 'red';
   const resume = stamped ? null : step.resume;
   const pass = shadowing?.passThreshold ?? DEFAULT_PASS;
-  const credit = roleplay?.creditCost ?? 0;
 
   // Bài không đặt ngưỡng điểm thì không ghi chú gì về điều kiện đạt
   const passNote = pass > 0 ? `Nói hết cả bài, đạt từ ${pass} điểm.` : '';
@@ -115,7 +114,7 @@ export const SpotSteps: React.FC<SpotStepsProps> = ({ spot, open, onToggle, prac
           {
             key: 'roleplay' as const,
             title: 'Hội thoại AI',
-            meta: red ? 'Có dấu son' : 'Tuỳ chọn',
+            meta: red ? 'Có dấu son' : '',
             tone: red ? ('red' as const) : undefined,
             done: red,
             body: roleplay.scenarioId ? (
@@ -130,12 +129,12 @@ export const SpotSteps: React.FC<SpotStepsProps> = ({ spot, open, onToggle, prac
                   {red
                     ? 'Bạn đã có dấu son ở mốc này.'
                     : stamped
-                      ? `Tốn ${credit} Credit. Hoàn thành hội thoại để có dấu son.`
+                      ? 'Hoàn thành hội thoại để có dấu son.'
                       : 'Dấu son chỉ được cấp khi mốc đã có con dấu.'}
                 </p>
                 {current !== 'roleplay' && !practicing && (
                   <Button size="sm" icon="forum" className="jm-step-btn" onClick={() => onRoleplay(roleplay.scenarioId!)}>
-                    {`Hội thoại AI · ${credit} Credit`}
+                    Hội thoại AI
                   </Button>
                 )}
               </>
