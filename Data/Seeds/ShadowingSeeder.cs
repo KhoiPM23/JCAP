@@ -14,9 +14,9 @@ namespace JCAP.Data.Seeds
             var dbContext = serviceProvider.GetRequiredService<AppDbContext>();
 
             var ramenScenario = await dbContext.Scenarios
-                .FirstOrDefaultAsync(s => s.ScenarioCode == "SCN_RAMEN_01");
+                .FirstOrDefaultAsync(s => s.ScenarioCode == "SCN_1" || s.ScenarioCode == "SCN_RAMEN_01" || s.Title.Contains("Ramen"));
             var baitoScenario = await dbContext.Scenarios
-                .FirstOrDefaultAsync(s => s.ScenarioCode == "SCN_BAITO_01");
+                .FirstOrDefaultAsync(s => s.ScenarioCode == "SCN_2" || s.ScenarioCode == "SCN_BAITO_01" || s.Title.Contains("Baito"));
 
             int ramenId = ramenScenario?.Id ?? 1;
             int? baitoId = baitoScenario?.Id ?? ramenId;

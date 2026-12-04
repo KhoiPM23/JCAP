@@ -2,9 +2,12 @@
  * Pure domain guards & resolution helpers for RoleplayPracticeView (#194, #153, #195, #172, #173, #155).
  */
 
+export const MIN_CREDITS_REQUIRED = 5;
+
 export interface RoleplayTurnQuotaInput {
   isAdmin: boolean;
   hasActiveSubscription?: boolean | null;
+  allowAutoUseExtraCredits?: boolean | null;
   isSubscriptionQuotaExhausted?: boolean | null;
   remainingSubscriptionQuota?: number | null;
   creditBalance?: number | null;
@@ -17,7 +20,8 @@ export interface RoleplayTurnQuotaInput {
  * - Admins are always allowed.
  * - If backend has explicitly blocked quota (HTTP 400 insufficient credit/quota), block until resolved.
  * - Active subscription learners with remaining token quota (> 0) are allowed even when creditBalance is 0.
- * - Wallet-only learners (or subscription learners whose token quota is exhausted) with creditBalance <= 0 are blocked pre-flight.
+ * - Active subscription learners whose token quota is exhausted MUST have allowAutoUseExtraCredits === true AND creditBalance >= 5.
+ * - Non-subscription learners MUST have creditBalance >= 5.
  */
 export function canSendRoleplayTurn(input: RoleplayTurnQuotaInput): boolean {
   if (input.isAdmin) return true;
@@ -27,11 +31,20 @@ export function canSendRoleplayTurn(input: RoleplayTurnQuotaInput): boolean {
     Boolean(input.isSubscriptionQuotaExhausted) ||
     (typeof input.remainingSubscriptionQuota === 'number' && input.remainingSubscriptionQuota <= 0);
 
-  if (input.hasActiveSubscription && !subQuotaExhausted) {
+  if (input.hasActiveSubscription) {
+    if (!subQuotaExhausted) {
+      return true;
+    }
+    if (!input.allowAutoUseExtraCredits) {
+      return false;
+    }
+    if (typeof input.creditBalance === 'number' && input.creditBalance < MIN_CREDITS_REQUIRED) {
+      return false;
+    }
     return true;
   }
 
-  if (typeof input.creditBalance === 'number' && input.creditBalance <= 0) {
+  if (typeof input.creditBalance === 'number' && input.creditBalance < MIN_CREDITS_REQUIRED) {
     return false;
   }
   return true;
@@ -63,11 +76,11 @@ export function resolveRoleplayCreditWarning(input: RoleplayTurnQuotaInput): str
     return null;
   }
 
-  if (typeof input.creditBalance === 'number' && input.creditBalance > 0 && input.creditBalance <= 5) {
+  if (typeof input.creditBalance === 'number' && input.creditBalance >= MIN_CREDITS_REQUIRED && input.creditBalance <= 5) {
     if (input.serverWarningMessage) return input.serverWarningMessage;
     return input.hasActiveSubscription
       ? `Token gói tháng đã hết, hệ thống đang dùng xu dự phòng và bạn sắp hết xu (chỉ còn ${input.creditBalance} xu). Vui lòng nạp thêm Credit.`
-      : `Số dư Credit của bạn sắp hết (chỉ còn ${input.creditBalance} xu). Vui lòng nạp thêm Credit hoặc đăng ký Gói tháng để cuộc trò chuyện không bị gián đoạn.`;
+      : `Số dư Credit của bạn sắp chạm mức tối thiểu (chỉ còn ${input.creditBalance} xu). Vui lòng nạp thêm Credit hoặc đăng ký Gói tháng để cuộc trò chuyện không bị gián đoạn.`;
   }
 
   return null;

@@ -74,6 +74,7 @@ export interface KnowledgeSearchItem {
   exampleSentence?: string;
   jlptLevel?: string;
   partOfSpeech?: string;
+  isAiGenerated?: boolean;
 }
 
 export interface ScenarioLevelConfiguration {

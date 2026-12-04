@@ -20,6 +20,7 @@ public class RoleplayTurnResponseDto
     public int CreditsSpentThisTurn { get; set; }
 
     public bool HasActiveSubscription { get; set; }
+    public bool AllowAutoUseExtraCredits { get; set; }
     public int? RemainingSubscriptionQuota { get; set; }
     public bool IsSubscriptionQuotaExhausted { get; set; }
     public string? CreditWarningMessage { get; set; }

@@ -80,5 +80,31 @@ public class AdminUserController : ControllerBase
 
         return Ok(result);
     }
+
+    /// <summary>
+    /// DELETE /api/admin/users/{userId} - Xóa vĩnh viễn tài khoản người dùng và gửi email thông báo.
+    /// </summary>
+    [HttpDelete("{userId}")]
+    public async Task<IActionResult> DeleteUser(
+        string userId,
+        [FromBody] DeleteUserRequestDto? dto,
+        CancellationToken cancellationToken)
+    {
+        var currentAdminId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+            ?? User.FindFirstValue("sub");
+
+        var result = await _adminUserService.DeleteUserAsync(
+            userId,
+            dto?.Reason,
+            currentAdminId,
+            cancellationToken);
+
+        if (!result.Success)
+        {
+            return BadRequest(result);
+        }
+
+        return Ok(result);
+    }
 }
 

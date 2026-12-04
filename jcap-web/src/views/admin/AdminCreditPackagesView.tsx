@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import {
@@ -6,6 +6,7 @@ import {
   type SubscriptionPlanItem,
 } from '../../services/subscriptionPlanService';
 import { AdminRevenueReportSection } from './AdminRevenueReportSection';
+import { ConfirmModal } from '../../components/common/ConfirmModal';
 import { resolveApiUrl } from '../../utils/apiBase';
 
 // ============================================================================
@@ -118,6 +119,14 @@ export const AdminCreditPackagesView: React.FC = () => {
   // Modal xác nhận hủy bỏ / rời khỏi trang khi chưa lưu (Hình 5 demo)
   const [isCancelModalOpen, setIsCancelModalOpen] = useState<boolean>(false);
 
+  // Modal xác nhận xóa gói (hiển thị giữa màn hình thay cho window.confirm)
+  const [deleteTarget, setDeleteTarget] = useState<
+    | { kind: 'credit'; item: CreditPackage }
+    | { kind: 'monthly'; item: SubscriptionPlanItem }
+    | null
+  >(null);
+  const [isDeletingPackage, setIsDeletingPackage] = useState<boolean>(false);
+
   // ============================================================================
   // 3. Notification with Auto Fade-out (5s start fade, 5.5s clear - Chuẩn Add Scenario)
   // ============================================================================
@@ -186,7 +195,6 @@ export const AdminCreditPackagesView: React.FC = () => {
   // State: Gói Nạp Credit (Một lần - API)
   // ============================================================================
   const [packages, setPackages] = useState<CreditPackage[]>([]);
-  const [creditActiveTab, setCreditActiveTab] = useState<'active' | 'inactive'>('active');
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
@@ -195,18 +203,12 @@ export const AdminCreditPackagesView: React.FC = () => {
   const [formData, setFormData] = useState<PackageFormData>(initialFormData);
   const [formValidationErrors, setFormValidationErrors] = useState<string[]>([]);
 
-  // Computed tab package lists
-  const activePackages = useMemo(() => packages.filter((p) => p.isActive), [packages]);
-  const inactivePackages = useMemo(() => packages.filter((p) => !p.isActive), [packages]);
-  const currentDisplayPackages = creditActiveTab === 'active' ? activePackages : inactivePackages;
-
   // ============================================================================
   // State: Gói Hội Viên Tháng (Subscription - Đồng bộ Service)
   // ============================================================================
   const [monthlyPlans, setMonthlyPlans] = useState<SubscriptionPlanItem[]>(() =>
     subscriptionPlanService.getPlans()
   );
-  const [monthlyActiveTab, setMonthlyActiveTab] = useState<'active' | 'inactive'>('active');
 
   // Form State: Gói Tháng
   const [editingMonthlyPlan, setEditingMonthlyPlan] = useState<SubscriptionPlanItem | null>(null);
@@ -241,17 +243,6 @@ export const AdminCreditPackagesView: React.FC = () => {
       };
     });
   }, [monthlyPlans]);
-
-  const activeMonthlyPlans = useMemo(
-    () => processedMonthlyPlans.filter((p) => p.isActive),
-    [processedMonthlyPlans]
-  );
-  const inactiveMonthlyPlans = useMemo(
-    () => processedMonthlyPlans.filter((p) => !p.isActive),
-    [processedMonthlyPlans]
-  );
-  const currentDisplayMonthlyPlans =
-    monthlyActiveTab === 'active' ? activeMonthlyPlans : inactiveMonthlyPlans;
 
   const reloadMonthlyPlans = useCallback(() => {
     setMonthlyPlans(subscriptionPlanService.getPlans());
@@ -420,7 +411,7 @@ export const AdminCreditPackagesView: React.FC = () => {
       const errMsg =
         result?.errors?.join(', ') ||
         result?.message ||
-        `Ẩn gói credit thất bại (HTTP ${response.status})`;
+        `Xóa gói credit thất bại (HTTP ${response.status})`;
       throw new Error(errMsg);
     }
   };
@@ -521,7 +512,7 @@ export const AdminCreditPackagesView: React.FC = () => {
           name: formData.name.trim(),
           credits: Number(formData.credits),
           price: Number(formData.price),
-          isActive: formData.isActive,
+          isActive: true,
         });
         setSuccessMessage(`Cập nhật gói "${formData.name.trim()}" thành công!`);
       } else {
@@ -541,31 +532,36 @@ export const AdminCreditPackagesView: React.FC = () => {
     }
   };
 
-  const handleHideOneTimePackage = async (pkg: CreditPackage) => {
-    if (!window.confirm(`Bạn có chắc chắn muốn ẩn gói "${pkg.name}" khỏi học viên không?`)) {
-      return;
-    }
-    try {
-      await deletePackageApi(pkg.id);
-      setSuccessMessage(`Đã ẩn gói "${pkg.name}" thành công.`);
-      await fetchPackages();
-    } catch (err: any) {
-      setErrorMessage(err.message || 'Không thể ẩn gói credit.');
-    }
+  const handleDeleteOneTimePackage = (pkg: CreditPackage) => {
+    setDeleteTarget({ kind: 'credit', item: pkg });
   };
 
-  const handleRestoreOneTimePackage = async (pkg: CreditPackage) => {
+  const handleDeleteMonthlyPlan = (plan: SubscriptionPlanItem) => {
+    setDeleteTarget({ kind: 'monthly', item: plan });
+  };
+
+  const handleConfirmDeleteTarget = async () => {
+    if (!deleteTarget) return;
+    setIsDeletingPackage(true);
     try {
-      await updatePackageApi(pkg.id, {
-        name: pkg.name,
-        credits: pkg.credits,
-        price: pkg.price,
-        isActive: true,
-      });
-      setSuccessMessage(`Đã khôi phục gói "${pkg.name}" hoạt động trở lại thành công.`);
-      await fetchPackages();
+      if (deleteTarget.kind === 'credit') {
+        await deletePackageApi(deleteTarget.item.id);
+        setSuccessMessage(`Đã xóa gói "${deleteTarget.item.name}" thành công.`);
+        await fetchPackages();
+      } else {
+        subscriptionPlanService.deletePlan(deleteTarget.item.id);
+        setSuccessMessage(`Đã xóa gói "${deleteTarget.item.name}" thành công.`);
+        reloadMonthlyPlans();
+      }
+      setDeleteTarget(null);
     } catch (err: any) {
-      setErrorMessage(err.message || 'Không thể khôi phục gói credit.');
+      setErrorMessage(
+        err.message ||
+          (deleteTarget.kind === 'credit' ? 'Không thể xóa gói credit.' : 'Không thể xóa gói tháng.')
+      );
+      setDeleteTarget(null);
+    } finally {
+      setIsDeletingPackage(false);
     }
   };
 
@@ -604,7 +600,7 @@ export const AdminCreditPackagesView: React.FC = () => {
           price: Number(monthlyFormData.price),
           billingCycle: monthlyFormData.billingCycle.trim(),
           features,
-          isActive: monthlyFormData.isActive,
+          isActive: true,
         });
         setSuccessMessage(`Đã cập nhật cấu hình "${monthlyFormData.name.trim()}" thành công!`);
       } else {
@@ -617,7 +613,7 @@ export const AdminCreditPackagesView: React.FC = () => {
           price: Number(monthlyFormData.price),
           billingCycle: monthlyFormData.billingCycle.trim() || '30 ngày (Gia hạn hàng tháng)',
           features,
-          isActive: monthlyFormData.isActive,
+          isActive: true,
         });
         setSuccessMessage(`Đã tạo mới gói hội viên "${monthlyFormData.name.trim()}" thành công!`);
       }
@@ -625,33 +621,6 @@ export const AdminCreditPackagesView: React.FC = () => {
       reloadMonthlyPlans();
     } catch (err: any) {
       setErrorMessage(err.message || 'Lỗi khi lưu cấu hình gói tháng.');
-    }
-  };
-
-  const handleToggleMonthlyStatus = (plan: SubscriptionPlanItem) => {
-    try {
-      const updated = subscriptionPlanService.togglePlanStatus(plan.id);
-      setSuccessMessage(
-        updated.isActive
-          ? `Đã kích hoạt hiển thị gói "${plan.name}" cho học viên!`
-          : `Đã tạm ẩn gói "${plan.name}" khỏi học viên!`
-      );
-      reloadMonthlyPlans();
-    } catch (err: any) {
-      setErrorMessage(err.message || 'Không thể thay đổi trạng thái gói tháng.');
-    }
-  };
-
-  const handleDeleteMonthlyPlan = (plan: SubscriptionPlanItem) => {
-    if (!window.confirm(`Bạn có chắc muốn xóa vĩnh viễn gói tháng "${plan.name}" không?`)) {
-      return;
-    }
-    try {
-      subscriptionPlanService.deletePlan(plan.id);
-      setSuccessMessage(`Đã xóa gói "${plan.name}" thành công.`);
-      reloadMonthlyPlans();
-    } catch (err: any) {
-      setErrorMessage(err.message || 'Không thể xóa gói tháng.');
     }
   };
 
@@ -786,22 +755,6 @@ export const AdminCreditPackagesView: React.FC = () => {
                   />
                 </div>
               </div>
-
-              {isEditingCredit && (
-                <div className="pt-2">
-                  <label className="inline-flex items-center gap-2.5 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={formData.isActive}
-                      onChange={(e) => setFormData((prev) => ({ ...prev, isActive: e.target.checked }))}
-                      className="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500"
-                    />
-                    <span className="text-xs font-semibold text-slate-700">
-                      Kích hoạt gói này cho học viên nhìn thấy và mua
-                    </span>
-                  </label>
-                </div>
-              )}
 
               <div className="pt-2 border-t border-slate-100">
                 <label className="inline-flex items-start gap-2.5 cursor-pointer bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5 w-full">
@@ -973,22 +926,6 @@ export const AdminCreditPackagesView: React.FC = () => {
                 />
               </div>
 
-              <div className="pt-1">
-                <label className="inline-flex items-center gap-2.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={monthlyFormData.isActive}
-                    onChange={(e) =>
-                      setMonthlyFormData((prev) => ({ ...prev, isActive: e.target.checked }))
-                    }
-                    className="w-4 h-4 text-[#0878EE] rounded border-slate-300 focus:ring-[#0878EE]"
-                  />
-                  <span className="text-xs font-semibold text-slate-700">
-                    Kích hoạt gói này cho Học viên nhìn thấy và đăng ký
-                  </span>
-                </label>
-              </div>
-
               <div className="pt-2 border-t border-slate-100">
                 <label className="inline-flex items-start gap-2.5 cursor-pointer bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5 w-full">
                   <input
@@ -1115,56 +1052,69 @@ export const AdminCreditPackagesView: React.FC = () => {
 
         {/* Công tắc Chế độ Thanh toán Toàn hệ thống + Nút hành động */}
         <div className="flex flex-wrap items-center gap-3">
-          <div
-            className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${
+          <button
+            type="button"
+            role="switch"
+            aria-checked={isMockMode}
+            disabled={isTogglingMock}
+            onClick={() => handleToggleMockMode(!isMockMode)}
+            className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer disabled:opacity-60 ${
               isMockMode
                 ? 'bg-amber-50 border-amber-300 text-amber-900 shadow-xs'
-                : 'bg-slate-50 border-slate-200 text-slate-700'
+                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
             }`}
             title="Bật chế độ Mock Test để nạp thẳng Credit / Gói tháng không cần quét QR chuyển khoản"
           >
-            <label className="inline-flex items-center gap-2 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={isMockMode}
-                disabled={isTogglingMock}
-                onChange={(e) => handleToggleMockMode(e.target.checked)}
-                className="w-4 h-4 text-amber-600 rounded border-slate-300 focus:ring-amber-500 cursor-pointer"
+            <span
+              className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
+                isMockMode ? 'bg-amber-500' : 'bg-emerald-500'
+              }`}
+            >
+              <span
+                className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                  isMockMode ? 'translate-x-3.5' : 'translate-x-0.5'
+                }`}
               />
-              <span>
-                {isMockMode ? '⚡ Chế độ: Mock Test (Nạp thẳng)' : '💳 Chế độ: PayOS Thật (VietQR)'}
-              </span>
-            </label>
-          </div>
+            </span>
+            <span>
+              {isMockMode ? 'Chế độ: Mock Test (Nạp thẳng)' : 'Chế độ: PayOS Thật (VietQR)'}
+            </span>
+          </button>
 
           {mainCategory === 'subscription' ? (
-          <button
-            type="button"
-            onClick={handleOpenCreateMonthlyEditor}
-            className="inline-flex items-center px-4 py-2.5 bg-[#0878EE] hover:bg-[#0662C4] text-white text-sm font-semibold rounded-xl shadow-xs transition duration-150 cursor-pointer"
-          >
-            + Thêm Gói Tháng Mới
-          </button>
-        ) : mainCategory === 'one-time' ? (
-          <button
-            type="button"
-            onClick={handleOpenCreateCreditEditor}
-            className="inline-flex items-center px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-xl shadow-xs transition duration-150 cursor-pointer"
-          >
-            + Thêm Gói Nạp Lẻ
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() => {
-              window.dispatchEvent(new CustomEvent('jcap_export_revenue_csv'));
-              setSuccessMessage('Đã tạo và tải xuống bản báo cáo doanh thu Excel (CSV) thành công!');
-            }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-xs transition duration-150 cursor-pointer"
-          >
-            <span>📥</span>
-            <span>Xuất Báo Cáo Excel (CSV)</span>
-          </button>
+            <button
+              type="button"
+              onClick={handleOpenCreateMonthlyEditor}
+              className="inline-flex items-center px-4 py-2.5 bg-[#0878EE] hover:bg-[#0662C4] text-white text-sm font-semibold rounded-xl shadow-xs transition duration-150 cursor-pointer"
+            >
+              + Thêm Gói Tháng Mới
+            </button>
+          ) : mainCategory === 'one-time' ? (
+            <button
+              type="button"
+              onClick={handleOpenCreateCreditEditor}
+              className="inline-flex items-center px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-xl shadow-xs transition duration-150 cursor-pointer"
+            >
+              + Thêm Gói Nạp Lẻ
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                window.dispatchEvent(new CustomEvent('jcap_export_revenue_csv'));
+                setSuccessMessage('Đã tạo và tải xuống bản báo cáo doanh thu Excel (CSV) thành công!');
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-xs transition duration-150 cursor-pointer"
+            >
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                />
+              </svg>
+              <span>Xuất Báo Cáo (CSV)</span>
+            </button>
           )}
         </div>
       </div>
@@ -1192,20 +1142,26 @@ export const AdminCreditPackagesView: React.FC = () => {
         </div>
       )}
 
-      {/* 3. Main Navigation Switcher (Báo Cáo Doanh Thu ĐỨNG ĐẦU, Gói Hội Viên Tháng, Gói Nạp Lẻ) */}
-      <div className="flex flex-wrap items-center gap-3 p-1.5 bg-slate-100 rounded-2xl mb-8 w-fit border border-slate-200">
+      {/* 3. Main Navigation Switcher */}
+      <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-100 rounded-2xl mb-6 w-fit border border-slate-200/80">
         <button
           type="button"
           onClick={() => setMainCategory('revenue')}
-          className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
             mainCategory === 'revenue'
-              ? 'bg-white text-emerald-700 shadow-sm border border-slate-200'
+              ? 'bg-white text-emerald-700 shadow-xs border border-slate-200/80'
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
           }`}
         >
-          <span>📊</span>
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+            />
+          </svg>
           <span>Báo Cáo Doanh Thu</span>
-          <span className="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-800 font-bold">
+          <span className="px-2 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-800 font-bold">
             Tổng quan
           </span>
         </button>
@@ -1213,15 +1169,21 @@ export const AdminCreditPackagesView: React.FC = () => {
         <button
           type="button"
           onClick={() => setMainCategory('subscription')}
-          className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
             mainCategory === 'subscription'
-              ? 'bg-white text-[#0878EE] shadow-sm border border-slate-200'
+              ? 'bg-white text-[#0878EE] shadow-xs border border-slate-200/80'
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
           }`}
         >
-          <span>⭐</span>
-          <span>Gói Hội Viên Tháng &amp; Hạn Mức Quota</span>
-          <span className="px-2 py-0.5 rounded-full text-xs bg-blue-100 text-[#0878EE] font-bold">
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
+            />
+          </svg>
+          <span>Gói Hội Viên Tháng &amp; Quota</span>
+          <span className="px-2 py-0.5 rounded-full text-[11px] bg-blue-100 text-[#0878EE] font-bold">
             {monthlyPlans.length}
           </span>
         </button>
@@ -1229,79 +1191,39 @@ export const AdminCreditPackagesView: React.FC = () => {
         <button
           type="button"
           onClick={() => setMainCategory('one-time')}
-          className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
             mainCategory === 'one-time'
-              ? 'bg-white text-slate-900 shadow-sm border border-slate-200'
+              ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80'
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
           }`}
         >
-          <span>🪙</span>
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+            />
+          </svg>
           <span>Gói Nạp Credit (Một Lần)</span>
-          <span className="px-2 py-0.5 rounded-full text-xs bg-slate-200 text-slate-700 font-bold">
+          <span className="px-2 py-0.5 rounded-full text-[11px] bg-slate-200 text-slate-700 font-bold">
             {packages.length}
           </span>
         </button>
       </div>
 
       {/* ==================================================================== */}
-      {/* SECTION 1: GÓI HỘI VIÊN THÁNG (DẠNG BẢNG TABLE GIỐNG HỆT HÌNH 1)      */}
+      {/* SECTION 1: GÓI HỘI VIÊN THÁNG (ĐỒNG NHẤT SỬA / XÓA)                  */}
       {/* ==================================================================== */}
       {mainCategory === 'subscription' && (
         <div>
-          {/* Sub-tabs Gói Tháng giống hệt Hình 1 */}
-          <div className="flex border-b border-slate-200 mb-6 gap-2">
-            <button
-              type="button"
-              onClick={() => setMonthlyActiveTab('active')}
-              className={`flex items-center gap-2 px-5 py-3 font-semibold text-sm border-b-2 transition-all cursor-pointer ${
-                monthlyActiveTab === 'active'
-                  ? 'border-red-600 text-red-600 bg-red-50/50 rounded-t-lg'
-                  : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'
-              }`}
-            >
-              <span>Gói Đang Hoạt Động</span>
-              <span
-                className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
-                  monthlyActiveTab === 'active' ? 'bg-red-600 text-white' : 'bg-slate-200 text-slate-700'
-                }`}
-              >
-                {activeMonthlyPlans.length}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMonthlyActiveTab('inactive')}
-              className={`flex items-center gap-2 px-5 py-3 font-semibold text-sm border-b-2 transition-all cursor-pointer ${
-                monthlyActiveTab === 'inactive'
-                  ? 'border-amber-600 text-amber-700 bg-amber-50/50 rounded-t-lg'
-                  : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'
-              }`}
-            >
-              <span>Gói Đã Ẩn</span>
-              <span
-                className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
-                  monthlyActiveTab === 'inactive' ? 'bg-amber-600 text-white' : 'bg-slate-200 text-slate-700'
-                }`}
-              >
-                {inactiveMonthlyPlans.length}
-              </span>
-            </button>
-          </div>
-
-          {/* Table Gói Tháng (Đồng bộ cấu trúc giao diện giống hệt Bảng Credit Hình 1) */}
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-            {currentDisplayMonthlyPlans.length === 0 ? (
+            {processedMonthlyPlans.length === 0 ? (
               <div className="py-16 text-center text-slate-500">
                 <div className="text-4xl mb-3">⭐</div>
                 <p className="text-base font-medium text-slate-600">
-                  {monthlyActiveTab === 'active'
-                    ? 'Không có gói hội viên nào đang hoạt động.'
-                    : 'Không có gói hội viên nào đã bị ẩn.'}
+                  Chưa có gói hội viên tháng nào.
                 </p>
-                {monthlyActiveTab === 'active' && (
-                  <p className="text-sm mt-1">Bấm "+ Thêm Gói Tháng Mới" để tạo gói đầu tiên.</p>
-                )}
+                <p className="text-sm mt-1">Bấm "+ Thêm Gói Tháng Mới" để tạo gói đầu tiên.</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
@@ -1314,11 +1236,11 @@ export const AdminCreditPackagesView: React.FC = () => {
                       <th className="py-3.5 px-4 text-center">HẠN MỨC 5 GIỜ</th>
                       <th className="py-3.5 px-4 text-right">GIÁ GÓI / THÁNG</th>
                       <th className="py-3.5 px-4 text-center w-36">TRẠNG THÁI</th>
-                      <th className="py-3.5 px-4 text-center w-48">THAO TÁC</th>
+                      <th className="py-3.5 px-4 text-center w-40">THAO TÁC</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {currentDisplayMonthlyPlans.map((plan, index) => (
+                    {processedMonthlyPlans.map((plan, index) => (
                       <tr key={plan.id} className="hover:bg-slate-50 transition-colors">
                         <td className="py-3.5 px-4 text-center font-mono text-slate-500 text-xs">
                           #{index + 1}
@@ -1346,15 +1268,9 @@ export const AdminCreditPackagesView: React.FC = () => {
                           {formatCurrency(plan.price)}
                         </td>
                         <td className="py-3.5 px-4 text-center">
-                          {plan.isActive ? (
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                              Đang bán
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-                              Đã ẩn
-                            </span>
-                          )}
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Đang bán
+                          </span>
                         </td>
                         <td className="py-3.5 px-4 text-center space-x-2">
                           <button
@@ -1363,17 +1279,6 @@ export const AdminCreditPackagesView: React.FC = () => {
                             className="text-xs font-semibold px-2.5 py-1 text-slate-700 border border-slate-200 rounded-md hover:bg-slate-100 transition cursor-pointer"
                           >
                             Sửa
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleToggleMonthlyStatus(plan)}
-                            className={`text-xs font-semibold px-2.5 py-1 rounded-md border transition cursor-pointer ${
-                              plan.isActive
-                                ? 'text-amber-700 border-amber-200 hover:bg-amber-50'
-                                : 'text-emerald-700 border-emerald-200 hover:bg-emerald-50'
-                            }`}
-                          >
-                            {plan.isActive ? 'Ẩn gói' : 'Khôi phục'}
                           </button>
                           <button
                             type="button"
@@ -1395,69 +1300,23 @@ export const AdminCreditPackagesView: React.FC = () => {
       )}
 
       {/* ==================================================================== */}
-      {/* SECTION 2: GÓI NẠP CREDIT (MỘT LẦN - API DATABASE - KHỚP HÌNH 1)      */}
+      {/* SECTION 2: GÓI NẠP CREDIT (MỘT LẦN - ĐỒNG NHẤT SỬA / XÓA)            */}
       {/* ==================================================================== */}
       {mainCategory === 'one-time' && (
         <div>
-          {/* Sub-tabs for one-time packages (Khớp chuẩn Hình 1) */}
-          <div className="flex border-b border-slate-200 mb-6 gap-2">
-            <button
-              type="button"
-              onClick={() => setCreditActiveTab('active')}
-              className={`flex items-center gap-2 px-5 py-3 font-semibold text-sm border-b-2 transition-all cursor-pointer ${
-                creditActiveTab === 'active'
-                  ? 'border-red-600 text-red-600 bg-red-50/50 rounded-t-lg'
-                  : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'
-              }`}
-            >
-              <span>Gói Đang Hoạt Động</span>
-              <span
-                className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
-                  creditActiveTab === 'active' ? 'bg-red-600 text-white' : 'bg-slate-200 text-slate-700'
-                }`}
-              >
-                {activePackages.length}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCreditActiveTab('inactive')}
-              className={`flex items-center gap-2 px-5 py-3 font-semibold text-sm border-b-2 transition-all cursor-pointer ${
-                creditActiveTab === 'inactive'
-                  ? 'border-amber-600 text-amber-700 bg-amber-50/50 rounded-t-lg'
-                  : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'
-              }`}
-            >
-              <span>Gói Đã Ẩn</span>
-              <span
-                className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
-                  creditActiveTab === 'inactive' ? 'bg-amber-600 text-white' : 'bg-slate-200 text-slate-700'
-                }`}
-              >
-                {inactivePackages.length}
-              </span>
-            </button>
-          </div>
-
-          {/* Table (Khớp chuẩn Hình 1) */}
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
             {isLoading ? (
               <div className="py-16 text-center text-slate-500">
                 <div className="inline-block w-8 h-8 border-4 border-slate-200 border-t-red-600 rounded-full animate-spin mb-3" />
                 <p className="text-sm">Đang tải danh sách gói credit...</p>
               </div>
-            ) : currentDisplayPackages.length === 0 ? (
+            ) : packages.length === 0 ? (
               <div className="py-16 text-center text-slate-500">
                 <div className="text-4xl mb-3">🪙</div>
                 <p className="text-base font-medium text-slate-600">
-                  {creditActiveTab === 'active'
-                    ? 'Không có gói credit nào đang hoạt động.'
-                    : 'Không có gói credit nào đã bị ẩn.'}
+                  Chưa có gói nạp credit nào.
                 </p>
-                {creditActiveTab === 'active' && (
-                  <p className="text-sm mt-1">Bấm "+ Thêm Gói Nạp Lẻ" để tạo gói đầu tiên.</p>
-                )}
+                <p className="text-sm mt-1">Bấm "+ Thêm Gói Nạp Lẻ" để tạo gói đầu tiên.</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
@@ -1469,11 +1328,11 @@ export const AdminCreditPackagesView: React.FC = () => {
                       <th className="py-3.5 px-4 text-center">SỐ CREDITS</th>
                       <th className="py-3.5 px-4 text-right">GIÁ TIỀN (VND)</th>
                       <th className="py-3.5 px-4 text-center w-36">TRẠNG THÁI</th>
-                      <th className="py-3.5 px-4 text-center w-44">THAO TÁC</th>
+                      <th className="py-3.5 px-4 text-center w-40">THAO TÁC</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {currentDisplayPackages.map((pkg) => (
+                    {packages.map((pkg) => (
                       <tr key={pkg.id} className="hover:bg-slate-50 transition-colors">
                         <td className="py-3.5 px-4 text-center font-mono text-slate-500 text-xs">
                           #{pkg.id}
@@ -1486,43 +1345,26 @@ export const AdminCreditPackagesView: React.FC = () => {
                           {formatCurrency(pkg.price)}
                         </td>
                         <td className="py-3.5 px-4 text-center">
-                          {pkg.isActive ? (
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                              Đang bán
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-                              Đã ẩn
-                            </span>
-                          )}
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Đang bán
+                          </span>
                         </td>
                         <td className="py-3.5 px-4 text-center space-x-2">
-                          {pkg.isActive ? (
-                            <>
-                              <button
-                                type="button"
-                                onClick={() => handleOpenEditCreditEditor(pkg)}
-                                className="text-xs font-semibold px-2.5 py-1 text-slate-700 border border-slate-200 rounded-md hover:bg-slate-100 transition cursor-pointer"
-                              >
-                                Sửa
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleHideOneTimePackage(pkg)}
-                                className="text-xs font-semibold px-2.5 py-1 text-red-600 border border-red-200 rounded-md hover:bg-red-50 transition cursor-pointer"
-                              >
-                                Ẩn gói
-                              </button>
-                            </>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => handleRestoreOneTimePackage(pkg)}
-                              className="text-xs font-semibold px-3 py-1 text-emerald-700 border border-emerald-300 rounded-md hover:bg-emerald-50 transition cursor-pointer"
-                            >
-                              Khôi phục
-                            </button>
-                          )}
+                          <button
+                            type="button"
+                            onClick={() => handleOpenEditCreditEditor(pkg)}
+                            className="text-xs font-semibold px-2.5 py-1 text-slate-700 border border-slate-200 rounded-md hover:bg-slate-100 transition cursor-pointer"
+                          >
+                            Sửa
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteOneTimePackage(pkg)}
+                            className="text-xs font-semibold px-2.5 py-1 text-red-600 border border-red-200 rounded-md hover:bg-red-50 transition cursor-pointer"
+                            title="Xóa vĩnh viễn"
+                          >
+                            Xóa
+                          </button>
                         </td>
                       </tr>
                     ))}
@@ -1544,6 +1386,26 @@ export const AdminCreditPackagesView: React.FC = () => {
           }}
         />
       )}
+
+      <ConfirmModal
+        isOpen={deleteTarget !== null}
+        title={deleteTarget?.kind === 'monthly' ? 'Xác nhận xóa gói tháng' : 'Xác nhận xóa gói credit'}
+        message={
+          deleteTarget
+            ? `Bạn có chắc muốn xóa vĩnh viễn ${
+                deleteTarget.kind === 'monthly' ? 'gói tháng' : 'gói credit'
+              } "${deleteTarget.item.name}" không? Lịch sử giao dịch và báo cáo doanh thu cũ vẫn được giữ nguyên.`
+            : ''
+        }
+        confirmLabel="Xóa vĩnh viễn"
+        cancelLabel="Hủy"
+        variant="danger"
+        isProcessing={isDeletingPackage}
+        onConfirm={() => void handleConfirmDeleteTarget()}
+        onCancel={() => {
+          if (!isDeletingPackage) setDeleteTarget(null);
+        }}
+      />
     </div>
   );
 };

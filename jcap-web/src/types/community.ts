@@ -10,10 +10,16 @@ export interface ForumAttachment {
   url: string;
 }
 
+export interface ForumCommentEditHistory {
+  id: string;
+  previousContent: string;
+  editedAt: string;
+}
+
 export interface ForumComment {
   id: string;
   postId: string;
-  /** Trả lời một bình luận gốc (một cấp) */
+  /** Trả lời một bình luận gốc (một cấp kiểu TikTok) */
   parentCommentId?: string | null;
   authorId?: string;
   isOwnComment?: boolean;
@@ -28,6 +34,9 @@ export interface ForumComment {
   upvotes: number;
   upvotedByMe?: boolean;
   isAcceptedAnswer?: boolean;
+  isEdited?: boolean;
+  editedAt?: string | null;
+  editHistory?: ForumCommentEditHistory[];
   createdAt: string;
 }
 
@@ -50,5 +59,23 @@ export interface ForumPost {
   views: number;
   attachments: ForumAttachment[];
   comments: ForumComment[];
+  createdAt: string;
+}
+
+export type CommunityNotificationType =
+  | 'POST_COMMENT'
+  | 'COMMENT_REPLY'
+  | 'POST_UPVOTE'
+  | 'COMMENT_UPVOTE';
+
+export interface CommunityNotification {
+  id: string;
+  type: CommunityNotificationType;
+  actorName: string;
+  message: string;
+  excerpt: string;
+  postId: string;
+  commentId?: string | null;
+  isRead: boolean;
   createdAt: string;
 }

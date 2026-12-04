@@ -382,4 +382,146 @@ public class CommunityAndFeedbackSecurityTests
         Assert.Equal(DateTimeKind.Utc, okRes.Data.CreatedAt.Kind);
         Assert.True(okRes.Data.Messages[0].Attachments[0].FileName.Length <= 260);
     }
+
+    [Fact]
+    public async Task CommentUpvote_TogglesCountAndTracksPerUser()
+    {
+        await using var db = CreateDb(nameof(CommentUpvote_TogglesCountAndTracksPerUser));
+        db.Users.AddRange(
+            new ApplicationUser { Id = "u1", Email = "u1@jcap.com", UserName = "u1@jcap.com", FullName = "User 1", Role = "Learner", IsActive = true },
+            new ApplicationUser { Id = "u2", Email = "u2@jcap.com", UserName = "u2@jcap.com", FullName = "User 2", Role = "Learner", IsActive = true }
+        );
+        await db.SaveChangesAsync();
+
+        var c1 = CreateCommunityController(db, CreatePrincipal("u1", "u1@jcap.com"));
+        var c2 = CreateCommunityController(db, CreatePrincipal("u2", "u2@jcap.com"));
+
+        var postRes = Assert.IsType<OkObjectResult>(await c1.CreatePost(new CreateCommunityPostRequest
+        {
+            Channel = "LOUNGE",
+            Title = "Upvote comment test",
+            Content = "Body"
+        }, CancellationToken.None));
+        var postId = Assert.IsType<ApiResponse<CommunityPostDto>>(postRes.Value).Data!.Id;
+
+        var cmtRes = Assert.IsType<OkObjectResult>(await c1.AddComment(postId, new CreateCommunityCommentRequest
+        {
+            Content = "Hello comment"
+        }, CancellationToken.None));
+        var commentId = int.Parse(Assert.IsType<ApiResponse<CommunityPostDto>>(cmtRes.Value).Data!.Comments[0].Id);
+
+        var likeRes = Assert.IsType<OkObjectResult>(await c2.ToggleCommentUpvote(commentId, CancellationToken.None));
+        var likedDto = Assert.IsType<ApiResponse<CommunityPostDto>>(likeRes.Value).Data!.Comments[0];
+        Assert.Equal(1, likedDto.Upvotes);
+        Assert.True(likedDto.UpvotedByMe);
+
+        var unlikeRes = Assert.IsType<OkObjectResult>(await c2.ToggleCommentUpvote(commentId, CancellationToken.None));
+        var unlikedDto = Assert.IsType<ApiResponse<CommunityPostDto>>(unlikeRes.Value).Data!.Comments[0];
+        Assert.Equal(0, unlikedDto.Upvotes);
+        Assert.False(unlikedDto.UpvotedByMe);
+    }
+
+    [Fact]
+    public async Task CommentEdit_AuthorOnly_And_EditHistoryVisibleToOtherUsers()
+    {
+        await using var db = CreateDb(nameof(CommentEdit_AuthorOnly_And_EditHistoryVisibleToOtherUsers));
+        db.Users.AddRange(
+            new ApplicationUser { Id = "u1", Email = "u1@jcap.com", UserName = "u1@jcap.com", FullName = "User 1", Role = "Learner", IsActive = true },
+            new ApplicationUser { Id = "u2", Email = "u2@jcap.com", UserName = "u2@jcap.com", FullName = "User 2", Role = "Learner", IsActive = true }
+        );
+        await db.SaveChangesAsync();
+
+        var c1 = CreateCommunityController(db, CreatePrincipal("u1", "u1@jcap.com"));
+        var c2 = CreateCommunityController(db, CreatePrincipal("u2", "u2@jcap.com"));
+
+        var postRes = Assert.IsType<OkObjectResult>(await c1.CreatePost(new CreateCommunityPostRequest
+        {
+            Channel = "QA_JAPANESE",
+            Title = "Edit history test",
+            Content = "Body"
+        }, CancellationToken.None));
+        var postId = Assert.IsType<ApiResponse<CommunityPostDto>>(postRes.Value).Data!.Id;
+
+        var cmtRes = Assert.IsType<OkObjectResult>(await c1.AddComment(postId, new CreateCommunityCommentRequest
+        {
+            Content = "Original text"
+        }, CancellationToken.None));
+        var commentId = int.Parse(Assert.IsType<ApiResponse<CommunityPostDto>>(cmtRes.Value).Data!.Comments[0].Id);
+
+        // Another user cannot edit u1's comment
+        var forbidden = Assert.IsType<ObjectResult>(await c2.UpdateComment(commentId, new UpdateCommunityCommentRequest
+        {
+            Content = "Tampered text"
+        }, CancellationToken.None));
+        Assert.Equal(403, forbidden.StatusCode);
+
+        // Author edits comment
+        var editRes = Assert.IsType<OkObjectResult>(await c1.UpdateComment(commentId, new UpdateCommunityCommentRequest
+        {
+            Content = "Updated text"
+        }, CancellationToken.None));
+        var editedCmt = Assert.IsType<ApiResponse<CommunityPostDto>>(editRes.Value).Data!.Comments[0];
+        Assert.Equal("Updated text", editedCmt.Content);
+        Assert.True(editedCmt.IsEdited);
+        Assert.NotNull(editedCmt.EditedAt);
+        Assert.Single(editedCmt.EditHistory);
+        Assert.Equal("Original text", editedCmt.EditHistory[0].PreviousContent);
+
+        // Another user viewing the post can also see full edit history
+        var otherView = Assert.IsType<OkObjectResult>(await c2.GetPostById(postId, CancellationToken.None));
+        var otherCmt = Assert.IsType<ApiResponse<CommunityPostDto>>(otherView.Value).Data!.Comments[0];
+        Assert.True(otherCmt.IsEdited);
+        Assert.Single(otherCmt.EditHistory);
+        Assert.Equal("Original text", otherCmt.EditHistory[0].PreviousContent);
+    }
+
+    [Fact]
+    public async Task ForumNotifications_CreatedOnCommentAndLike_AndMarkedAsRead()
+    {
+        await using var db = CreateDb(nameof(ForumNotifications_CreatedOnCommentAndLike_AndMarkedAsRead));
+        db.Users.AddRange(
+            new ApplicationUser { Id = "notif-u1", Email = "nu1@jcap.com", UserName = "nu1@jcap.com", FullName = "Author One", Role = "Learner", IsActive = true },
+            new ApplicationUser { Id = "notif-u2", Email = "nu2@jcap.com", UserName = "nu2@jcap.com", FullName = "Commenter Two", Role = "Learner", IsActive = true }
+        );
+        await db.SaveChangesAsync();
+
+        var c1 = CreateCommunityController(db, CreatePrincipal("notif-u1", "nu1@jcap.com"));
+        var c2 = CreateCommunityController(db, CreatePrincipal("notif-u2", "nu2@jcap.com"));
+
+        var postRes = Assert.IsType<OkObjectResult>(await c1.CreatePost(new CreateCommunityPostRequest
+        {
+            Channel = "QA_JAPANESE",
+            Title = "Notification post",
+            Content = "Need help"
+        }, CancellationToken.None));
+        var postId = Assert.IsType<ApiResponse<CommunityPostDto>>(postRes.Value).Data!.Id;
+
+        // u2 likes and comments on u1's post -> u1 should receive 2 unread notifications
+        Assert.IsType<OkObjectResult>(await c2.ToggleUpvote(postId, CancellationToken.None));
+        Assert.IsType<OkObjectResult>(await c2.AddComment(postId, new CreateCommunityCommentRequest
+        {
+            Content = "Here is an answer"
+        }, CancellationToken.None));
+
+        var listRes = Assert.IsType<OkObjectResult>(await c1.GetNotifications(20, CancellationToken.None));
+        var data = Assert.IsType<ApiResponse<CommunityNotificationsResponseDto>>(listRes.Value).Data!;
+        Assert.Equal(2, data.UnreadCount);
+        Assert.Equal(2, data.Items.Count);
+        Assert.Equal("POST_COMMENT", data.Items[0].Type);
+        Assert.Equal(postId, data.Items[0].PostId);
+        Assert.NotNull(data.Items[0].CommentId);
+
+        // Mark one notification read -> unreadCount becomes 1
+        var firstNotifId = int.Parse(data.Items[0].Id);
+        Assert.IsType<OkObjectResult>(await c1.MarkNotificationRead(firstNotifId, CancellationToken.None));
+        var afterOne = Assert.IsType<ApiResponse<CommunityNotificationsResponseDto>>(
+            Assert.IsType<OkObjectResult>(await c1.GetNotifications(20, CancellationToken.None)).Value).Data!;
+        Assert.Equal(1, afterOne.UnreadCount);
+
+        // Mark all read -> unreadCount becomes 0
+        Assert.IsType<OkObjectResult>(await c1.MarkAllNotificationsRead(CancellationToken.None));
+        var afterAll = Assert.IsType<ApiResponse<CommunityNotificationsResponseDto>>(
+            Assert.IsType<OkObjectResult>(await c1.GetNotifications(20, CancellationToken.None)).Value).Data!;
+        Assert.Equal(0, afterAll.UnreadCount);
+    }
 }

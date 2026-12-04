@@ -1,111 +1,15 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { scenarioService } from '../../services/scenarioService';
-import type { KnowledgeSearchItem, ScenarioListItem } from '../../types/scenarioDetails';
-import {
-  ScenarioKnowledgePicker,
-  reorderKnowledgeList,
-  mergePickedVocabularies,
-  mergePickedGrammars,
-} from '../../components/admin/ScenarioKnowledgePicker';
-
-export interface MissionItem {
-  id?: number;
-  content: string;
-  order: number;
-  intent?: string;
-  target?: string;
-  conditions?: string[];
-}
-
-export interface VocabularyItem {
-  id?: number;
-  vocabularyId?: number;
-  word: string;
-  reading?: string;
-  meaning: string;
-}
-
-export interface GrammarItem {
-  id?: number;
-  grammarId?: number;
-  pattern: string;
-  meaning: string;
-  exampleSentence?: string;
-}
-
-export interface LevelConfigState {
-  jlptLevel: 'N5' | 'N4' | 'N3';
-  enabled: boolean;
-  title: string;
-  description: string;
-  aiPersona: string;
-  creditCost: number;
-  status: string;
-  missions: MissionItem[];
-  targetVocabularies: VocabularyItem[];
-  targetGrammars: GrammarItem[];
-  isExpanded: boolean;
-  isAiGenerating?: boolean;
-}
-
-interface ScenarioFormData {
-  title: string;
-  description: string;
-  scenarioCode: string;
-  thumbnail: string;
-  isActive: boolean;
-  levels: Record<'N5' | 'N4' | 'N3', LevelConfigState>;
-}
-
-const createDefaultLevelsState = (_scenarioTitle: string = ''): Record<'N5' | 'N4' | 'N3', LevelConfigState> => ({
-  N5: {
-    jlptLevel: 'N5',
-    enabled: false,
-    title: '',
-    description: '',
-    aiPersona: '',
-    creditCost: 5,
-    status: 'Published',
-    missions: [],
-    targetVocabularies: [],
-    targetGrammars: [],
-    isExpanded: false,
-    isAiGenerating: false,
-  },
-  N4: {
-    jlptLevel: 'N4',
-    enabled: false,
-    title: '',
-    description: '',
-    aiPersona: '',
-    creditCost: 5,
-    status: 'Published',
-    missions: [],
-    targetVocabularies: [],
-    targetGrammars: [],
-    isExpanded: false,
-    isAiGenerating: false,
-  },
-  N3: {
-    jlptLevel: 'N3',
-    enabled: false,
-    title: '',
-    description: '',
-    aiPersona: '',
-    creditCost: 5,
-    status: 'Published',
-    missions: [],
-    targetVocabularies: [],
-    targetGrammars: [],
-    isExpanded: false,
-    isAiGenerating: false,
-  },
-});
+import type { ScenarioListItem } from '../../types/scenarioDetails';
+import { ConfirmModal } from '../../components/common/ConfirmModal';
+import { Button, EmptyState, Icon } from '../../components/jcap';
+import { resolveMediaUrl } from '../../utils/apiBase';
 
 export const AdminScenarioListView: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+
   const [scenarios, setScenarios] = useState<ScenarioListItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setErrorState] = useState<string | null>(null);
@@ -117,6 +21,14 @@ export const AdminScenarioListView: React.FC = () => {
   const [isSuccessFadingOut, setIsSuccessFadingOut] = useState<boolean>(false);
   const successFadeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const successClearTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const [searchTerm, setSearchTerm] = useState<string>('');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive'>('all');
+  const [levelFilter, setLevelFilter] = useState<'ALL' | 'N5' | 'N4' | 'N3'>('ALL');
+
+  const [deleteScenarioTarget, setDeleteScenarioTarget] = useState<{ id: number; title: string } | null>(null);
+  const [isDeletingScenario, setIsDeletingScenario] = useState(false);
+  const [togglingId, setTogglingId] = useState<number | null>(null);
 
   const setError = useCallback((msg: string | null) => {
     if (errorFadeTimerRef.current) clearTimeout(errorFadeTimerRef.current);
@@ -132,10 +44,7 @@ export const AdminScenarioListView: React.FC = () => {
     setErrorState(msg);
     setIsErrorFadingOut(false);
 
-    errorFadeTimerRef.current = setTimeout(() => {
-      setIsErrorFadingOut(true);
-    }, 5000);
-
+    errorFadeTimerRef.current = setTimeout(() => setIsErrorFadingOut(true), 5000);
     errorClearTimerRef.current = setTimeout(() => {
       setErrorState(null);
       setIsErrorFadingOut(false);
@@ -156,10 +65,7 @@ export const AdminScenarioListView: React.FC = () => {
     setSuccessMsgState(msg);
     setIsSuccessFadingOut(false);
 
-    successFadeTimerRef.current = setTimeout(() => {
-      setIsSuccessFadingOut(true);
-    }, 5000);
-
+    successFadeTimerRef.current = setTimeout(() => setIsSuccessFadingOut(true), 5000);
     successClearTimerRef.current = setTimeout(() => {
       setSuccessMsgState(null);
       setIsSuccessFadingOut(false);
@@ -175,34 +81,7 @@ export const AdminScenarioListView: React.FC = () => {
     };
   }, []);
 
-  // Search & Filter
-  const [searchTerm, setSearchTerm] = useState<string>('');
-
-  // Modal State
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const [editingScenario, setEditingScenario] = useState<ScenarioListItem | null>(null);
-  const [isLoadingDetails, setIsLoadingDetails] = useState<boolean>(false);
-  const [formData, setFormData] = useState<ScenarioFormData>({
-    title: '',
-    description: '',
-    scenarioCode: '',
-    thumbnail: '',
-    isActive: true,
-    levels: createDefaultLevelsState(''),
-  });
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
-
-  // Drag states for reordering mission rows with ⋮⋮
-  const [activeDragId, setActiveDragId] = useState<string | null>(null);
-  const [draggedMissionIndex, setDraggedMissionIndex] = useState<{ lvl: 'N5' | 'N4' | 'N3'; index: number } | null>(null);
-
-  useEffect(() => {
-    const handleGlobalMouseUp = () => setActiveDragId(null);
-    window.addEventListener('mouseup', handleGlobalMouseUp);
-    return () => window.removeEventListener('mouseup', handleGlobalMouseUp);
-  }, []);
-
-  const fetchScenarios = async () => {
+  const fetchScenarios = useCallback(async () => {
     setLoading(true);
     setError(null);
     const res = await scenarioService.getAdminScenarios();
@@ -212,1213 +91,456 @@ export const AdminScenarioListView: React.FC = () => {
       setError(res.message || 'Không thể nạp danh sách kịch bản quản trị.');
     }
     setLoading(false);
-  };
+  }, [setError]);
 
   useEffect(() => {
-    fetchScenarios();
+    void fetchScenarios();
     const state = location.state as { successMessage?: string } | null;
     if (state?.successMessage) {
       setSuccessMsg(state.successMessage);
       window.history.replaceState({}, document.title);
-      
     }
-  }, [location.state]);
+  }, [fetchScenarios, location.state, setSuccessMsg]);
 
-  const handleOpenAddModal = () => {
-    setEditingScenario(null);
-    setError(null);
-    setFormData({
-      title: '',
-      description: '',
-      scenarioCode: '',
-      thumbnail: '',
-      isActive: true,
-      levels: createDefaultLevelsState(''),
-    });
-    setIsModalOpen(true);
-  };
-
-  const handleOpenEditModal = async (item: ScenarioListItem) => {
-    setEditingScenario(item);
-    setError(null);
-    setIsModalOpen(true);
-    setIsLoadingDetails(true);
-
-    const baseLevels = createDefaultLevelsState(item.title);
-    setFormData({
-      title: item.title,
-      description: item.description,
-      scenarioCode: item.scenarioCode || '',
-      thumbnail: item.thumbnail || '',
-      isActive: item.isActive,
-      levels: baseLevels,
-    });
-
-    try {
-      const detailsRes = await scenarioService.getAdminScenarioDetails(item.id);
-      if (detailsRes.success && detailsRes.data) {
-        const full = detailsRes.data;
-        const loadedLevels = createDefaultLevelsState(full.title);
-
-        full.levelConfigurations.forEach((lc) => {
-          const lvl = lc.jlptLevel as 'N5' | 'N4' | 'N3';
-          if (loadedLevels[lvl]) {
-            loadedLevels[lvl] = {
-              jlptLevel: lvl,
-              enabled: (lc.status || 'Published').toLowerCase() === 'published',
-              title: lc.title || `${full.title} (${lvl})`,
-              description: lc.description || `Cấu hình ${lvl} cho ${full.title}`,
-              aiPersona: lc.aiPersona || '',
-              creditCost: lc.creditCost || 5,
-              status: lc.status || 'Published',
-              missions: (lc.missions || []).map((m, idx) => ({
-                id: m.id,
-                order: m.order || idx + 1,
-                content: m.content || '',
-                target: m.completionCriteria?.target || m.content || '',
-                intent: m.completionCriteria?.intent || 'CompleteMission',
-                conditions: m.completionCriteria?.conditions || [],
-              })),
-              targetVocabularies: (lc.targetVocabularies || []).map((v) => ({
-                id: v.id,
-                vocabularyId: v.vocabularyId,
-                word: v.word || '',
-                reading: v.reading || '',
-                meaning: v.meaning || '',
-              })),
-              targetGrammars: (lc.targetGrammars || []).map((g) => ({
-                id: g.id,
-                grammarId: g.grammarId,
-                pattern: g.pattern || '',
-                meaning: g.meaning || '',
-                exampleSentence: g.exampleSentence || '',
-              })),
-              isExpanded: false,
-              isAiGenerating: false,
-            };
-          }
-        });
-
-        setFormData({
-          title: full.title,
-          description: full.description,
-          scenarioCode: full.scenarioCode || '',
-          thumbnail: full.thumbnail || '',
-          isActive: full.isActive,
-          levels: loadedLevels,
-        });
-      }
-    } catch (err) {
-      console.error('Lỗi khi tải chi tiết kịch bản:', err);
-    } finally {
-      setIsLoadingDetails(false);
-    }
-  };
-
-  const handleToggleLevel = (lvl: 'N5' | 'N4' | 'N3') => {
-    setFormData((prev) => {
-      const current = prev.levels[lvl].enabled;
-      return {
-        ...prev,
-        levels: {
-          ...prev.levels,
-          [lvl]: {
-            ...prev.levels[lvl],
-            enabled: !current,
-            isExpanded: !current,
-          },
-        },
-      };
-    });
-  };
-
-  const handleToggleExpand = (lvl: 'N5' | 'N4' | 'N3') => {
-    setFormData((prev) => ({
-      ...prev,
-      levels: {
-        ...prev.levels,
-        [lvl]: { ...prev.levels[lvl], isExpanded: !prev.levels[lvl].isExpanded },
-      },
-    }));
-  };
-
-  const handleAiGenerateLevel = async (lvl: 'N5' | 'N4' | 'N3') => {
-    if (!formData.title.trim()) {
-      alert('Vui lòng nhập Tiêu đề kịch bản trước khi tạo gợi ý AI.');
-      return;
-    }
-
-    const currentLevel = formData.levels[lvl];
-    const targetMissionCount = Math.max(3, currentLevel.missions.length);
-    const targetVocabCount = Math.max(3, currentLevel.targetVocabularies.length);
-    const targetGrammarCount = Math.max(3, currentLevel.targetGrammars.length);
-
-    setFormData((prev) => ({
-      ...prev,
-      levels: {
-        ...prev.levels,
-        [lvl]: { ...prev.levels[lvl], isAiGenerating: true },
-      },
-    }));
-
-    try {
-      const res = await scenarioService.generateLevelContent(
-        formData.title,
-        formData.description,
-        lvl,
-        targetMissionCount,
-        targetVocabCount,
-        targetGrammarCount
-      );
-
-      if (res.success && res.data) {
-        const gen = res.data;
-        setFormData((prev) => {
-          const prevLvl = prev.levels[lvl];
-
-          // Merge Missions: minimum 3, or fill empty slots if Admin added extra slots
-          const desiredMissionsLen = Math.max(3, prevLvl.missions.length);
-          const hasEmptyMissions = prevLvl.missions.some((m) => !m.content.trim()) || prevLvl.missions.length < desiredMissionsLen;
-          const genMissions: MissionItem[] = (gen.missions || []).map((m, idx) => ({
-            order: m.order || idx + 1,
-            content: m.content,
-            target: m.target || m.content,
-            intent: m.intent || 'CompleteMission',
-            conditions: m.conditions || [],
-          }));
-
-          let mergedMissions: MissionItem[];
-          if (prevLvl.missions.length > 0 && hasEmptyMissions) {
-            const existingContents = new Set(
-              prevLvl.missions.map((m) => m.content.trim().toLowerCase()).filter(Boolean)
-            );
-            const unusedGenMissions = genMissions.filter(
-              (gm) => !existingContents.has(gm.content.trim().toLowerCase())
-            );
-            let genIdx = 0;
-            mergedMissions = [];
-            for (let i = 0; i < desiredMissionsLen; i++) {
-              const existing = prevLvl.missions[i];
-              if (existing && existing.content.trim()) {
-                mergedMissions.push({ ...existing, order: i + 1 });
-              } else {
-                const pick = unusedGenMissions[genIdx++] || genMissions[i] || {
-                  order: i + 1,
-                  content: `Nhiệm vụ giao tiếp bước ${i + 1} cho "${formData.title}"`,
-                  target: `Mục tiêu số ${i + 1}`,
-                };
-                mergedMissions.push({ ...pick, order: i + 1 });
-              }
-            }
-          } else {
-            mergedMissions = genMissions.slice(0, desiredMissionsLen).map((m, idx) => ({
-              ...m,
-              order: idx + 1,
-            }));
-          }
-
-          const genVocabs: VocabularyItem[] = (gen.targetVocabularies || [])
-            .filter((v) => v.vocabularyId && v.vocabularyId > 0)
-            .map((v) => ({
-              vocabularyId: v.vocabularyId,
-              word: v.word,
-              reading: v.reading || '',
-              meaning: v.meaning,
-            }));
-
-          const existingRepoVocabIds = new Set(
-            prevLvl.targetVocabularies.map((v) => v.vocabularyId).filter((id): id is number => Boolean(id && id > 0))
-          );
-          const mergedVocabs: VocabularyItem[] = [
-            ...prevLvl.targetVocabularies.filter((v) => v.vocabularyId && v.vocabularyId > 0),
-          ];
-          for (const gv of genVocabs) {
-            if (gv.vocabularyId && !existingRepoVocabIds.has(gv.vocabularyId)) {
-              existingRepoVocabIds.add(gv.vocabularyId);
-              mergedVocabs.push(gv);
-            }
-          }
-
-          const genGrammars: GrammarItem[] = (gen.targetGrammars || [])
-            .filter((g) => g.grammarId && g.grammarId > 0)
-            .map((g) => ({
-              grammarId: g.grammarId,
-              pattern: g.pattern,
-              meaning: g.meaning,
-              exampleSentence: g.exampleSentence || '',
-            }));
-
-          const existingRepoGrammarIds = new Set(
-            prevLvl.targetGrammars.map((g) => g.grammarId).filter((id): id is number => Boolean(id && id > 0))
-          );
-          const mergedGrammars: GrammarItem[] = [
-            ...prevLvl.targetGrammars.filter((g) => g.grammarId && g.grammarId > 0),
-          ];
-          for (const gg of genGrammars) {
-            if (gg.grammarId && !existingRepoGrammarIds.has(gg.grammarId)) {
-              existingRepoGrammarIds.add(gg.grammarId);
-              mergedGrammars.push(gg);
-            }
-          }
-
-          return {
-            ...prev,
-            levels: {
-              ...prev.levels,
-              [lvl]: {
-                ...prevLvl,
-                aiPersona: (prevLvl.aiPersona.trim() || gen.aiPersona || prevLvl.aiPersona || 'Nhân viên / Người đối thoại')
-                  .trim()
-                  .slice(0, 100),
-                title: prevLvl.title.trim() || gen.title || prevLvl.title,
-                description: prevLvl.description.trim() || gen.description || prevLvl.description,
-                missions: mergedMissions,
-                targetVocabularies: mergedVocabs,
-                targetGrammars: mergedGrammars,
-                isExpanded: true,
-                isAiGenerating: false,
-              },
-            },
-          };
-        });
-      } else {
-        alert(res.message || 'Không thể tạo gợi ý AI lúc này.');
-        setFormData((prev) => ({
-          ...prev,
-          levels: {
-            ...prev.levels,
-            [lvl]: { ...prev.levels[lvl], isAiGenerating: false },
-          },
-        }));
-      }
-    } catch {
-      alert('Lỗi kết nối khi gọi AI gợi ý.');
-      setFormData((prev) => ({
-        ...prev,
-        levels: {
-          ...prev.levels,
-          [lvl]: { ...prev.levels[lvl], isAiGenerating: false },
-        },
-      }));
-    }
-  };
-
-  // Add / remove / change mission
-  const handleAddMission = (lvl: 'N5' | 'N4' | 'N3') => {
-    setFormData((prev) => {
-      const current = prev.levels[lvl].missions;
-      return {
-        ...prev,
-        levels: {
-          ...prev.levels,
-          [lvl]: {
-            ...prev.levels[lvl],
-            missions: [
-              ...current,
-              { order: current.length + 1, content: '', target: '' },
-            ],
-          },
-        },
-      };
-    });
-  };
-
-  const handleRemoveMission = (lvl: 'N5' | 'N4' | 'N3', index: number) => {
-    setFormData((prev) => ({
-      ...prev,
-      levels: {
-        ...prev.levels,
-        [lvl]: {
-          ...prev.levels[lvl],
-          missions: prev.levels[lvl].missions
-            .filter((_, idx) => idx !== index)
-            .map((m, idx) => ({ ...m, order: idx + 1 })),
-        },
-      },
-    }));
-  };
-
-  const handleMissionChange = (lvl: 'N5' | 'N4' | 'N3', index: number, content: string) => {
-    setFormData((prev) => {
-      const next = [...prev.levels[lvl].missions];
-      next[index] = { ...next[index], content, target: content };
-      return {
-        ...prev,
-        levels: {
-          ...prev.levels,
-          [lvl]: { ...prev.levels[lvl], missions: next },
-        },
-      };
-    });
-  };
-
-  // Repository-backed Vocabularies & Grammars handlers
-  const handlePickKnowledgeItems = (
-    lvl: 'N5' | 'N4' | 'N3',
-    type: 'vocab' | 'grammar',
-    picked: KnowledgeSearchItem[]
-  ) => {
-    setFormData((prev) => {
-      const lvlState = prev.levels[lvl];
-      if (type === 'vocab') {
-        const next = mergePickedVocabularies(lvlState.targetVocabularies, picked);
-        if (next === lvlState.targetVocabularies) return prev;
-        return { ...prev, levels: { ...prev.levels, [lvl]: { ...lvlState, targetVocabularies: next } } };
-      }
-      const next = mergePickedGrammars(lvlState.targetGrammars, picked);
-      if (next === lvlState.targetGrammars) return prev;
-      return { ...prev, levels: { ...prev.levels, [lvl]: { ...lvlState, targetGrammars: next } } };
-    });
-  };
-
-  const handleRemoveVocab = (lvl: 'N5' | 'N4' | 'N3', index: number) => {
-    setFormData((prev) => ({
-      ...prev,
-      levels: {
-        ...prev.levels,
-        [lvl]: {
-          ...prev.levels[lvl],
-          targetVocabularies: prev.levels[lvl].targetVocabularies.filter((_, idx) => idx !== index),
-        },
-      },
-    }));
-  };
-
-  const handleRemoveGrammar = (lvl: 'N5' | 'N4' | 'N3', index: number) => {
-    setFormData((prev) => ({
-      ...prev,
-      levels: {
-        ...prev.levels,
-        [lvl]: {
-          ...prev.levels[lvl],
-          targetGrammars: prev.levels[lvl].targetGrammars.filter((_, idx) => idx !== index),
-        },
-      },
-    }));
-  };
-
-  const handleReorderKnowledge = (
-    lvl: 'N5' | 'N4' | 'N3',
-    type: 'vocab' | 'grammar',
-    fromIndex: number,
-    toIndex: number
-  ) => {
-    setFormData((prev) => {
-      const lvlState = prev.levels[lvl];
-      return {
-        ...prev,
-        levels: {
-          ...prev.levels,
-          [lvl]:
-            type === 'vocab'
-              ? { ...lvlState, targetVocabularies: reorderKnowledgeList(lvlState.targetVocabularies, fromIndex, toIndex) }
-              : { ...lvlState, targetGrammars: reorderKnowledgeList(lvlState.targetGrammars, fromIndex, toIndex) },
-        },
-      };
-    });
-  };
-
-  // Drag & drop handlers for Missions
-  const handleMissionDragStart = (lvl: 'N5' | 'N4' | 'N3', index: number) => {
-    setDraggedMissionIndex({ lvl, index });
-  };
-
-  const handleMissionDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-  };
-
-  const handleMissionDrop = (lvl: 'N5' | 'N4' | 'N3', dropIndex: number) => {
-    if (!draggedMissionIndex || draggedMissionIndex.lvl !== lvl) return;
-    const fromIndex = draggedMissionIndex.index;
-    if (fromIndex === dropIndex) return;
-
-    setFormData((prev) => {
-      const list = [...prev.levels[lvl].missions];
-      const [moved] = list.splice(fromIndex, 1);
-      list.splice(dropIndex, 0, moved);
-      const updated = list.map((m, idx) => ({ ...m, order: idx + 1 }));
-      return {
-        ...prev,
-        levels: {
-          ...prev.levels,
-          [lvl]: { ...prev.levels[lvl], missions: updated },
-        },
-      };
-    });
-    setDraggedMissionIndex(null);
-  };
-
-  const handleDeleteScenario = async (id: number, title: string) => {
-    if (!window.confirm(`Bạn có chắc chắn muốn vô hiệu hóa (xóa mềm) kịch bản "${title}"?`)) {
-      return;
-    }
-
+  const handleConfirmDeleteScenario = async () => {
+    if (!deleteScenarioTarget) return;
+    setIsDeletingScenario(true);
+    const { id, title } = deleteScenarioTarget;
     const res = await scenarioService.deleteScenario(id);
+    setIsDeletingScenario(false);
+    setDeleteScenarioTarget(null);
     if (res.success) {
-      setSuccessMsg(`Đã vô hiệu hóa kịch bản "${title}" thành công.`);
-      fetchScenarios();
-      
+      setSuccessMsg(res.message || `Đã xóa vĩnh viễn kịch bản "${title}" thành công.`);
+      void fetchScenarios();
     } else {
       setError(res.message || 'Lỗi khi xóa kịch bản.');
     }
   };
 
-  const handleSubmitForm = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.title.trim() || !formData.description.trim()) {
-      setError('Vui lòng điền đầy đủ Tiêu đề và Mô tả kịch bản.');
-      return;
-    }
+  const handleToggleActive = async (item: ScenarioListItem) => {
+    setTogglingId(item.id);
+    const nextActive = !item.isActive;
+    const res = await scenarioService.updateScenario(item.id, {
+      title: item.title,
+      description: item.description,
+      thumbnail: item.thumbnail ?? null,
+      scenarioCode: item.scenarioCode ?? `SCN_${item.id}`,
+      isActive: nextActive,
+      levelConfigurations: null,
+    });
+    setTogglingId(null);
 
-    const enabledLevels = (['N5', 'N4', 'N3'] as const)
-      .map((lvl) => formData.levels[lvl])
-      .filter((lvl) => lvl.enabled);
-
-    if (enabledLevels.length === 0) {
-      setError('Vui lòng chọn cấu hình ít nhất 1 trình độ JLPT (N5, N4 hoặc N3).');
-      return;
-    }
-
-    for (const lvl of enabledLevels) {
-      const hasValidVocab = lvl.targetVocabularies.some((v) => v.vocabularyId && v.vocabularyId > 0);
-      if (!hasValidVocab) {
-        setError(`Trình độ ${lvl.jlptLevel} cần chọn ít nhất 1 từ vựng trọng tâm từ Kho học liệu.`);
-        return;
-      }
-      const hasValidGrammar = lvl.targetGrammars.some((g) => g.grammarId && g.grammarId > 0);
-      if (!hasValidGrammar) {
-        setError(`Trình độ ${lvl.jlptLevel} cần chọn ít nhất 1 mẫu ngữ pháp trọng tâm từ Kho học liệu.`);
-        return;
-      }
-    }
-
-    setIsSubmitting(true);
-    setError(null);
-
-    const levelConfigurations = enabledLevels.map((lvl) => ({
-      jlptLevel: lvl.jlptLevel,
-      title: lvl.title.trim() || `${formData.title.trim()} (${lvl.jlptLevel})`,
-      description: lvl.description.trim() || `Cấu hình ${lvl.jlptLevel} cho ${formData.title.trim()}`,
-      aiPersona: lvl.aiPersona.trim() || 'Nhân viên hỗ trợ / Hướng dẫn viên',
-      creditCost: lvl.creditCost || 5,
-      status: 'Published',
-      missions: lvl.missions
-        .filter((m) => m.content.trim())
-        .map((m, idx) => ({
-          id: m.id,
-          content: m.content.trim(),
-          order: idx + 1,
-          intent: m.intent || 'CompleteMission',
-          target: m.target || m.content.trim(),
-          conditions: m.conditions || [],
-        })),
-      targetVocabularies: lvl.targetVocabularies
-        .filter((v) => v.vocabularyId && v.vocabularyId > 0)
-        .map((v) => ({
-          id: v.id,
-          vocabularyId: v.vocabularyId,
-          word: v.word.trim(),
-          reading: v.reading?.trim() || '',
-          meaning: v.meaning.trim(),
-        })),
-      targetGrammars: lvl.targetGrammars
-        .filter((g) => g.grammarId && g.grammarId > 0)
-        .map((g) => ({
-          id: g.id,
-          grammarId: g.grammarId,
-          pattern: g.pattern.trim(),
-          meaning: g.meaning.trim(),
-          exampleSentence: g.exampleSentence?.trim() || '',
-        })),
-    }));
-
-    if (editingScenario) {
-      // UC-23 Update
-      const res = await scenarioService.updateScenario(editingScenario.id, {
-        title: formData.title.trim(),
-        description: formData.description.trim(),
-        scenarioCode: formData.scenarioCode.trim(),
-        thumbnail: formData.thumbnail.trim(),
-        isActive: formData.isActive,
-        levelConfigurations,
-      });
-
-      if (res.success) {
-        setSuccessMsg(`Cập nhật kịch bản "${formData.title}" thành công!`);
-        setIsModalOpen(false);
-        fetchScenarios();
-        
-      } else {
-        setError(res.message || 'Lỗi cập nhật kịch bản.');
-      }
+    if (res.success) {
+      setScenarios((prev) =>
+        prev.map((s) => (s.id === item.id ? { ...s, isActive: nextActive } : s))
+      );
+      setSuccessMsg(
+        nextActive
+          ? `Đã hiển thị kịch bản "${item.title}" cho học viên.`
+          : `Đã ẩn kịch bản "${item.title}" khỏi danh sách học viên.`
+      );
     } else {
-      // UC-22 Add
-      const res = await scenarioService.createScenario({
-        title: formData.title.trim(),
-        description: formData.description.trim(),
-        scenarioCode: formData.scenarioCode.trim(),
-        thumbnail: formData.thumbnail.trim(),
-        isActive: formData.isActive,
-        levelConfigurations,
-      });
-
-      if (res.success) {
-        setSuccessMsg(`Thêm kịch bản mới "${formData.title}" thành công!`);
-        setIsModalOpen(false);
-        fetchScenarios();
-        
-      } else {
-        setError(res.message || 'Lỗi khi tạo mới kịch bản.');
-      }
+      setError(res.message || 'Không thể cập nhật trạng thái hiển thị kịch bản.');
     }
-
-    setIsSubmitting(false);
   };
 
-  const hasSelectedLevel = (['N5', 'N4', 'N3'] as const).some((lvl) => formData.levels[lvl].enabled);
+  const stats = useMemo(() => {
+    const total = scenarios.length;
+    const active = scenarios.filter((s) => s.isActive).length;
+    const inactive = total - active;
+    return { total, active, inactive };
+  }, [scenarios]);
 
-  const filteredScenarios = scenarios.filter((item) => {
-    const term = searchTerm.trim();
-    if (!term) return true;
-    if (term.length < 2) return false;
-    const q = term.toLowerCase();
-    const standardCode = `scn_${item.id}`;
-    return (
-      item.title.toLowerCase().includes(q) ||
-      item.description.toLowerCase().includes(q) ||
-      standardCode.includes(q) ||
-      `#${item.id}`.includes(q) ||
-      (item.scenarioCode && item.scenarioCode.toLowerCase().includes(q))
-    );
-  });
+  const filteredScenarios = useMemo(() => {
+    return scenarios.filter((item) => {
+      if (statusFilter === 'active' && !item.isActive) return false;
+      if (statusFilter === 'inactive' && item.isActive) return false;
+      if (levelFilter !== 'ALL' && !item.supportedJLPTLevels?.includes(levelFilter)) return false;
+
+      const term = searchTerm.trim();
+      if (!term) return true;
+      const q = term.toLowerCase();
+      const standardCode = `scn_${item.id}`;
+      return (
+        item.title.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        standardCode.includes(q) ||
+        `#${item.id}`.includes(q) ||
+        (item.scenarioCode && item.scenarioCode.toLowerCase().includes(q))
+      );
+    });
+  }, [scenarios, statusFilter, levelFilter, searchTerm]);
+
+  const hasFilters =
+    searchTerm.trim().length > 0 || statusFilter !== 'all' || levelFilter !== 'ALL';
+
+  const resetFilters = () => {
+    setSearchTerm('');
+    setStatusFilter('all');
+    setLevelFilter('ALL');
+  };
+
+  const getLevelBadgeClass = (lvl: string) => {
+    switch (lvl.toUpperCase()) {
+      case 'N5':
+        return 'bg-n5-soft text-n5 border-n5/30';
+      case 'N4':
+        return 'bg-n4-soft text-n4 border-n4/30';
+      case 'N3':
+        return 'bg-n3-soft text-n3 border-n3/30';
+      default:
+        return 'bg-ai-soft text-ai border-ai/30';
+    }
+  };
 
   return (
-    <div className="w-full max-w-7xl mx-auto p-6">
-      {/* Header section */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
-        <div>
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium mb-1.5">
+    <div className="mx-auto flex max-w-[1230px] flex-col gap-5 text-sumi font-sans pb-10">
+      {/* ==================== 1. HEADER ==================== */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="min-w-0">
+          <div className="flex items-center gap-1.5 text-xs text-sumi-muted font-medium mb-1">
             <span>Quản lý Nội dung</span>
-            <span>&gt;</span>
-            <span className="text-slate-800 font-semibold">Kịch bản Hội thoại</span>
+            <span>/</span>
+            <span className="text-sumi font-semibold">Kịch bản Hội thoại</span>
           </div>
-          <h1 className="text-2xl font-bold text-[#071A44]">🎭 Quản lý Kịch bản Đàm thoại</h1>
-          <p className="text-slate-500 text-sm mt-1">
-            Quản trị danh mục kịch bản roleplay, cấu hình trình độ JLPT.
+          <h1 className="text-[26px] leading-[34px] font-bold text-sumi m-0">
+            Quản lý Kịch bản Đàm thoại
+          </h1>
+          <p className="text-sm text-sumi-muted mt-1 m-0">
+            Quản trị danh mục kịch bản roleplay, cấu hình trình độ JLPT N5 – N3 và kho kiến thức trọng tâm.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => navigate('/scenarios')}
-            className="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-sm transition shadow-2xs active:scale-98 border border-slate-200 cursor-pointer"
-          >
-            <span>👁️</span> Xem kịch bản
-          </button>
-
-          <button
-            type="button"
-            onClick={() => navigate('/admin/scenarios/new')}
-            className="flex items-center gap-2 bg-[#0878EE] hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition shadow-sm active:scale-98 cursor-pointer"
-          >
-            <span>✨</span> Thêm Kịch bản Mới
-          </button>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <Button variant="secondary" icon="visibility" onClick={() => navigate('/scenarios')}>
+            Xem giao diện học viên
+          </Button>
+          <Button variant="primary" icon="add" onClick={() => navigate('/admin/scenarios/new')}>
+            Thêm kịch bản mới
+          </Button>
         </div>
       </div>
 
-      {/* Messages (Chuẩn phong cách tự làm mờ sau 5s, không in đậm) */}
+      {/* ==================== 2. ALERTS ==================== */}
       {successMsg && (
         <div
-          className={`bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-2xl text-xs sm:text-sm mb-6 flex items-center gap-2.5 shadow-xs transition-opacity duration-500 ease-in-out ${
+          className={`bg-success-soft border border-success/30 text-success px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2.5 shadow-xs transition-opacity duration-500 ease-in-out ${
             isSuccessFadingOut ? 'opacity-0' : 'opacity-100'
           }`}
         >
-          <span className="text-base">✅</span>
+          <Icon name="check_circle" size={18} />
           <span>{successMsg}</span>
         </div>
       )}
 
       {error && (
         <div
-          className={`bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-2xl text-xs sm:text-sm mb-6 flex items-center gap-2.5 shadow-xs transition-opacity duration-500 ease-in-out ${
+          className={`bg-danger-soft border border-danger/30 text-danger px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2.5 shadow-xs transition-opacity duration-500 ease-in-out ${
             isErrorFadingOut ? 'opacity-0' : 'opacity-100'
           }`}
         >
-          <span className="text-base">⚠️</span>
+          <Icon name="error" size={18} />
           <span>{error}</span>
         </div>
       )}
 
-      {/* Search Bar */}
-      <div className="mb-6">
-        <input
-          type="text"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="🔍 Tìm kiếm kịch bản theo mã, tiêu đề hoặc nội dung..."
-          className="w-full max-w-md px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0878EE] transition"
-        />
+      {/* ==================== 3. STAT CARDS (QUICK FILTERS) ==================== */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <button
+          type="button"
+          onClick={() => setStatusFilter('all')}
+          className={`flex items-center justify-between gap-3 p-4 rounded-2xl border bg-paper-50 text-left cursor-pointer shadow-xs transition-all ${
+            statusFilter === 'all'
+              ? 'border-ai ring-3 ring-ai/15'
+              : 'border-line hover:border-line-strong'
+          }`}
+        >
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-sumi-muted">
+              Tổng kịch bản
+            </div>
+            <div className="text-2xl font-extrabold text-sumi mt-1">{stats.total}</div>
+          </div>
+          <span className="w-11 h-11 rounded-2xl bg-ai-soft text-ai flex items-center justify-center border border-ai/20">
+            <Icon name="forum" size={20} />
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setStatusFilter('active')}
+          className={`flex items-center justify-between gap-3 p-4 rounded-2xl border bg-paper-50 text-left cursor-pointer shadow-xs transition-all ${
+            statusFilter === 'active'
+              ? 'border-success ring-3 ring-success/15'
+              : 'border-line hover:border-line-strong'
+          }`}
+        >
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-sumi-muted">
+              Đang hoạt động
+            </div>
+            <div className="text-2xl font-extrabold text-success mt-1">{stats.active}</div>
+          </div>
+          <span className="w-11 h-11 rounded-2xl bg-success-soft text-success flex items-center justify-center border border-success/20">
+            <Icon name="check_circle" size={20} />
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setStatusFilter('inactive')}
+          className={`flex items-center justify-between gap-3 p-4 rounded-2xl border bg-paper-50 text-left cursor-pointer shadow-xs transition-all ${
+            statusFilter === 'inactive'
+              ? 'border-danger ring-3 ring-danger/15'
+              : 'border-line hover:border-line-strong'
+          }`}
+        >
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-sumi-muted">
+              Vô hiệu hóa
+            </div>
+            <div className="text-2xl font-extrabold text-sumi-muted mt-1">{stats.inactive}</div>
+          </div>
+          <span className="w-11 h-11 rounded-2xl bg-paper-200 text-sumi-muted flex items-center justify-center border border-line">
+            <Icon name="visibility_off" size={20} />
+          </span>
+        </button>
       </div>
 
-      {searchTerm.trim().length > 0 && (
-        <div className="flex items-center justify-between bg-blue-50 border border-blue-200 text-blue-800 px-4 py-2.5 rounded-xl text-xs font-medium mb-6">
-          <span>🔍 Kết quả tìm kiếm cho: <strong>"{searchTerm.trim()}"</strong></span>
-          <button
-            onClick={() => setSearchTerm('')}
-            className="text-blue-600 hover:text-blue-900 font-bold underline transition cursor-pointer"
-          >
-            Xóa tìm kiếm
-          </button>
+      {/* ==================== 4. SEARCH & FILTER TOOLBAR ==================== */}
+      <div className="bg-paper-50 rounded-2xl border border-line p-3.5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="relative flex-1 max-w-md">
+          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sumi-faint pointer-events-none flex">
+            <Icon name="search" size={16} />
+          </span>
+          <input
+            type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Tìm theo mã SCN, tiêu đề hoặc mô tả kịch bản..."
+            className="w-full pl-9 pr-8 py-2 bg-paper-100 border border-line rounded-xl text-sm text-sumi placeholder:text-sumi-faint outline-none focus:bg-paper-50 focus:border-ai focus:ring-2 focus:ring-ai/20 transition"
+          />
+          {searchTerm && (
+            <button
+              type="button"
+              onClick={() => setSearchTerm('')}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-sumi-faint hover:text-sumi text-xs cursor-pointer"
+              title="Xóa từ khóa"
+            >
+              ✕
+            </button>
+          )}
         </div>
-      )}
 
-      {/* Content Table */}
-      {loading ? (
-        <div className="flex justify-center items-center py-20 bg-white rounded-2xl border border-slate-200">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0878EE]"></div>
-          <span className="ml-3 text-sm text-slate-600 font-medium">Đang tải danh sách kịch bản...</span>
+        <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-sumi-muted">
+          <div className="flex items-center gap-1.5">
+            <span>TRÌNH ĐỘ:</span>
+            <div className="inline-flex rounded-xl border border-line p-0.5 bg-paper-100">
+              {(['ALL', 'N5', 'N4', 'N3'] as const).map((lv) => (
+                <button
+                  key={lv}
+                  type="button"
+                  onClick={() => setLevelFilter(lv)}
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    levelFilter === lv
+                      ? 'bg-ai text-on-ai shadow-xs'
+                      : 'text-sumi-muted hover:text-sumi'
+                  }`}
+                >
+                  {lv === 'ALL' ? 'Tất cả' : lv}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <span>TRẠNG THÁI:</span>
+            <div className="inline-flex rounded-xl border border-line p-0.5 bg-paper-100">
+              {([
+                { id: 'all', label: 'Tất cả' },
+                { id: 'active', label: 'Hoạt động' },
+                { id: 'inactive', label: 'Vô hiệu hóa' },
+              ] as const).map((st) => (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => setStatusFilter(st.id)}
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    statusFilter === st.id
+                      ? 'bg-ai text-on-ai shadow-xs'
+                      : 'text-sumi-muted hover:text-sumi'
+                  }`}
+                >
+                  {st.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-      ) : (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      </div>
+
+      {/* ==================== 5. TABLE CONTAINER ==================== */}
+      <div className="bg-paper-50 rounded-2xl border border-line shadow-xs overflow-hidden">
+        {loading ? (
+          <div className="flex items-center justify-center gap-3 py-16 text-sumi-muted">
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-line-strong border-t-ai" />
+            <span className="text-sm font-medium">Đang tải danh sách kịch bản...</span>
+          </div>
+        ) : filteredScenarios.length === 0 ? (
+          <div className="py-12 px-5">
+            <EmptyState
+              icon="search_off"
+              title="Không tìm thấy kịch bản phù hợp"
+              action={
+                hasFilters ? (
+                  <Button variant="secondary" size="sm" onClick={resetFilters}>
+                    Xóa bộ lọc
+                  </Button>
+                ) : (
+                  <Button variant="primary" size="sm" onClick={() => navigate('/admin/scenarios/new')}>
+                    Thêm kịch bản đầu tiên
+                  </Button>
+                )
+              }
+            >
+              {hasFilters
+                ? 'Thử đổi từ khóa tìm kiếm hoặc chọn lại bộ lọc phía trên.'
+                : 'Chưa có kịch bản nào trong hệ thống.'}
+            </EmptyState>
+          </div>
+        ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
-                  <th className="py-4 px-6">ID & Mã</th>
-                  <th className="py-4 px-6">Tiêu đề & Mô tả</th>
-                  <th className="py-4 px-6">Trình độ JLPT</th>
-                  <th className="py-4 px-6">Trạng thái</th>
-                  <th className="py-4 px-6 text-right">Thao tác</th>
+                <tr className="bg-paper-100 border-b border-line text-[11px] font-bold text-sumi-muted uppercase tracking-wider">
+                  <th className="py-3.5 px-5">Mã kịch bản</th>
+                  <th className="py-3.5 px-5">Kịch bản</th>
+                  <th className="py-3.5 px-5">Trình độ JLPT</th>
+                  <th className="py-3.5 px-5">Trạng thái</th>
+                  <th className="py-3.5 px-5 text-right">Thao tác</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
-                {filteredScenarios.length === 0 ? (
-                  <tr>
-                    <td colSpan={5} className="py-12 text-center text-slate-400">
-                      {searchTerm.trim().length > 0
-                        ? `Không tìm thấy kịch bản nào phù hợp với từ khóa "${searchTerm.trim()}".`
-                        : 'Không tìm thấy kịch bản nào phù hợp.'}
+              <tbody className="divide-y divide-line text-sm">
+                {filteredScenarios.map((item) => (
+                  <tr key={item.id} className="hover:bg-paper-100/70 transition-colors">
+                    <td className="py-3.5 px-5 font-mono text-xs whitespace-nowrap">
+                      <span className="font-bold text-sumi">#{item.id}</span>
+                      <span className="block text-sumi-faint mt-0.5">
+                        {item.scenarioCode || `SCN_${item.id}`}
+                      </span>
                     </td>
-                  </tr>
-                ) : (
-                  filteredScenarios.map((item) => (
-                    <tr key={item.id} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="py-4 px-6 font-mono text-xs text-slate-500">
-                        <span className="font-bold text-[#071A44]">#{item.id}</span>
-                        <span className="block text-slate-400 mt-0.5">{`SCN_${item.id}`}</span>
-                      </td>
-                      <td className="py-4 px-6 max-w-md">
-                        <div className="font-bold text-[#071A44]">{item.title}</div>
-                        <div className="text-xs text-slate-500 line-clamp-2 mt-1">{item.description}</div>
-                      </td>
-                      <td className="py-4 px-6">
-                        <div className="flex gap-1 flex-wrap">
-                          {item.supportedJLPTLevels?.map((lvl) => (
+
+                    <td className="py-3.5 px-5 max-w-md">
+                      <div className="flex items-center gap-3">
+                        {item.thumbnail ? (
+                          <img
+                            src={resolveMediaUrl(item.thumbnail)}
+                            alt={item.title}
+                            className="w-11 h-11 rounded-xl object-cover border border-line shrink-0 bg-paper-100"
+                          />
+                        ) : (
+                          <div className="w-11 h-11 rounded-xl bg-ai-soft text-ai border border-ai/20 flex items-center justify-center shrink-0">
+                            <Icon name="theater_comedy" size={20} />
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <div className="font-bold text-sumi truncate">{item.title}</div>
+                          <div className="text-xs text-sumi-muted line-clamp-2 mt-0.5">
+                            {item.description}
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+
+                    <td className="py-3.5 px-5">
+                      <div className="flex gap-1.5 flex-wrap">
+                        {item.supportedJLPTLevels?.length ? (
+                          item.supportedJLPTLevels.map((lvl) => (
                             <span
                               key={lvl}
-                              className="px-2 py-0.5 bg-blue-50 text-[#0878EE] border border-blue-200 rounded-full text-[11px] font-bold"
+                              className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getLevelBadgeClass(
+                                lvl
+                              )}`}
                             >
                               {lvl}
                             </span>
-                          ))}
-                        </div>
-                      </td>
-                      <td className="py-4 px-6">
-                        {item.isActive ? (
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Hoạt động
-                          </span>
+                          ))
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">
-                            <span className="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Vô hiệu hóa
-                          </span>
+                          <span className="text-xs text-sumi-faint">Chưa bật cấp độ</span>
                         )}
-                      </td>
-                      <td className="py-4 px-6 text-right space-x-2">
+                      </div>
+                    </td>
+
+                    <td className="py-3.5 px-5 whitespace-nowrap">
+                      {item.isActive ? (
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-success bg-success-soft px-2.5 py-1 rounded-full border border-success/30">
+                          <span className="w-1.5 h-1.5 rounded-full bg-success" />
+                          Hoạt động
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sumi-muted bg-paper-200 px-2.5 py-1 rounded-full border border-line">
+                          <span className="w-1.5 h-1.5 rounded-full bg-sumi-faint" />
+                          Vô hiệu hóa
+                        </span>
+                      )}
+                    </td>
+
+                    <td className="py-3.5 px-5 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center gap-2">
                         <button
+                          type="button"
                           onClick={() => navigate(`/admin/scenarios/edit/${item.id}`)}
-                          className="px-3 py-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-sumi bg-paper-100 hover:bg-paper-200 border border-line rounded-xl transition cursor-pointer"
                         >
-                          ✏️ Sửa
+                          <Icon name="edit" size={14} />
+                          <span>Sửa</span>
                         </button>
-                        {item.isActive && (
-                          <button
-                            onClick={() => handleDeleteScenario(item.id, item.title)}
-                            className="px-3 py-1.5 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition cursor-pointer"
-                          >
-                            🗑️ Xóa
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                  ))
-                )}
+                        <button
+                          type="button"
+                          disabled={togglingId === item.id}
+                          onClick={() => handleToggleActive(item)}
+                          title={item.isActive ? 'Ẩn kịch bản khỏi học viên' : 'Hiện kịch bản cho học viên'}
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                            item.isActive
+                              ? 'text-warning bg-warning-soft hover:bg-warning/20 border-warning/30'
+                              : 'text-success bg-success-soft hover:bg-success/20 border-success/30'
+                          }`}
+                        >
+                          <Icon name={item.isActive ? 'visibility_off' : 'visibility'} size={14} />
+                          <span>{item.isActive ? 'Ẩn' : 'Hiện'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeleteScenarioTarget({ id: item.id, title: item.title })}
+                          title="Xóa vĩnh viễn kịch bản (chỉ cho phép khi chưa có lịch sử luyện tập)"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-danger bg-danger-soft hover:bg-danger/20 border border-danger/30 rounded-xl transition cursor-pointer"
+                        >
+                          <Icon name="delete" size={14} />
+                          <span>Xóa</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
-      {/* Modal Add/Edit */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex justify-center items-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl border border-slate-200 my-auto max-h-[92vh] flex flex-col animate-in fade-in zoom-in duration-200">
-            {/* Modal Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-              <div className="flex items-center gap-2.5">
-                <h2 className="text-xl font-bold text-[#071A44]">
-                  {editingScenario ? `✏️ Chỉnh sửa Kịch bản #${editingScenario.id}` : '✨ Thêm Kịch bản Mới'}
-                </h2>
-                {isLoadingDetails && (
-                  <span className="text-xs text-[#0878EE] font-medium bg-blue-50 px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <span className="inline-block w-2.5 h-2.5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></span>
-                    Đang nạp chi tiết các level...
-                  </span>
-                )}
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg hover:bg-slate-100 transition"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Modal Form */}
-            <form onSubmit={handleSubmitForm} className="flex flex-col flex-1 min-h-0 pt-4">
-              <div className="overflow-y-auto pr-2 space-y-5 flex-1">
-                {error && (
-                  <div
-                    className={`bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-2xl text-xs flex items-center gap-2.5 shadow-xs transition-opacity duration-500 ease-in-out ${
-                      isErrorFadingOut ? 'opacity-0' : 'opacity-100'
-                    }`}
-                  >
-                    <span className="text-base">⚠️</span>
-                    <span>{error}</span>
-                  </div>
-                )}
-
-                {/* 1. Thông tin cơ bản */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Mã kịch bản (ScenarioCode)</label>
-                    <input
-                      type="text"
-                      value={formData.scenarioCode}
-                      onChange={(e) => setFormData({ ...formData, scenarioCode: e.target.value })}
-                      placeholder="Ví dụ: SCN_01"
-                      className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs font-mono focus:ring-2 focus:ring-[#0878EE] outline-none"
-                    />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
-                      Tiêu đề kịch bản <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.title}
-                      onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                      placeholder="Nhập tiêu đề kịch bản giao tiếp..."
-                      className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-[#0878EE] outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Mô tả chi tiết kịch bản <span className="text-red-500">*</span>
-                  </label>
-                  <textarea
-                    required
-                    rows={2}
-                    value={formData.description}
-                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    placeholder="Mô tả bối cảnh và mục tiêu giao tiếp tổng thể..."
-                    className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-[#0878EE] outline-none resize-none"
-                  />
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    id="isActiveToggle"
-                    checked={formData.isActive}
-                    onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
-                    className="w-4 h-4 text-[#0878EE] rounded border-slate-300 cursor-pointer"
-                  />
-                  <label htmlFor="isActiveToggle" className="text-xs font-bold text-slate-700 cursor-pointer">
-                    Kích hoạt kịch bản (IsActive = true)
-                  </label>
-                </div>
-
-                {/* 2. Thiết lập Trình độ JLPT & Nội dung luyện tập */}
-                <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/60 space-y-4">
-                  {/* Selector các Level hỗ trợ */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
-                    <div>
-                      <div className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                        <span>🎯</span> Cấu hình Trình độ JLPT (N3 / N4 / N5)
-                      </div>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
-                        Chọn trình độ muốn mở (hỗ trợ 1, 2 hoặc cả 3 cấp độ). Mỗi cấp độ có nhiệm vụ, từ vựng và vai AI riêng biệt.
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      {(['N5', 'N4', 'N3'] as const).map((lvl) => {
-                        const isChecked = formData.levels[lvl].enabled;
-                        return (
-                          <button
-                            type="button"
-                            key={lvl}
-                            onClick={() => handleToggleLevel(lvl)}
-                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition select-none cursor-pointer ${
-                              isChecked
-                                ? lvl === 'N5'
-                                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-                                  : lvl === 'N4'
-                                  ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-                                  : 'bg-purple-600 text-white border-purple-600 shadow-xs'
-                                : 'bg-white border-slate-200 text-slate-400 hover:border-slate-300'
-                            }`}
-                          >
-                            <span>{isChecked ? '✓' : '+'}</span>
-                            <span>JLPT {lvl}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Thông báo chữ đỏ khi chưa chọn trình độ JLPT nào */}
-                  {!hasSelectedLevel && (
-                    <p className="text-xs font-semibold text-red-600">
-                      Vui lòng chọn ít nhất 1 trình độ JLPT (N5, N4 hoặc N3) để cấu hình cho kịch bản.
-                    </p>
-                  )}
-
-                  {/* Danh sách các Cards cấu hình cho từng Level */}
-                  <div className="space-y-3">
-                    {(['N5', 'N4', 'N3'] as const).map((lvl) => {
-                      const levelData = formData.levels[lvl];
-                      if (!levelData.enabled) return null;
-
-                      const themeColors = {
-                        N5: {
-                          badge: 'bg-emerald-600 text-white',
-                          border: 'border-emerald-200 bg-emerald-50/30',
-                          btnAi: 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border-emerald-200',
-                          accent: 'text-emerald-700',
-                        },
-                        N4: {
-                          badge: 'bg-blue-600 text-white',
-                          border: 'border-blue-200 bg-blue-50/30',
-                          btnAi: 'bg-blue-50 text-blue-700 hover:bg-blue-100 border-blue-200',
-                          accent: 'text-blue-700',
-                        },
-                        N3: {
-                          badge: 'bg-purple-600 text-white',
-                          border: 'border-purple-200 bg-purple-50/30',
-                          btnAi: 'bg-purple-50 text-purple-700 hover:bg-purple-100 border-purple-200',
-                          accent: 'text-purple-700',
-                        },
-                      }[lvl];
-
-                      return (
-                        <div
-                          key={lvl}
-                          className={`border rounded-2xl bg-white shadow-2xs overflow-hidden transition-all ${themeColors.border}`}
-                        >
-                          {/* Header thanh Level */}
-                          <div className="p-3.5 flex flex-wrap items-center justify-between gap-3 bg-white border-b border-slate-100">
-                            <div className="flex items-center gap-2.5">
-                              <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${themeColors.badge}`}>
-                                JLPT {lvl}
-                              </span>
-                              <div className="text-xs text-slate-600">
-                                <span className="font-semibold text-slate-800">Vai AI: </span>
-                                <span>{levelData.aiPersona || 'Chưa thiết lập'}</span>
-                              </div>
-                              <div className="hidden md:flex items-center gap-2 text-[11px] text-slate-400">
-                                <span>•</span>
-                                <span>{levelData.missions.length} nhiệm vụ</span>
-                                <span>•</span>
-                                <span>{levelData.targetVocabularies.length} từ vựng</span>
-                                <span>•</span>
-                                <span>{levelData.targetGrammars.length} ngữ pháp</span>
-                              </div>
-                            </div>
-
-                            <div className="flex items-center gap-2">
-                              {/* Nút Gen AI hỗ trợ */}
-                              <button
-                                type="button"
-                                disabled={levelData.isAiGenerating}
-                                onClick={() => handleAiGenerateLevel(lvl)}
-                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition cursor-pointer shadow-2xs active:scale-95 ${themeColors.btnAi}`}
-                                title="Bấm để AI tự động đề xuất Vai trò, Nhiệm vụ, Từ vựng và Ngữ pháp theo trình độ này"
-                              >
-                                {levelData.isAiGenerating ? (
-                                  <>
-                                    <span className="inline-block w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin"></span>
-                                    <span>AI đang tạo...</span>
-                                  </>
-                                ) : (
-                                  <>
-                                    <span>✨</span>
-                                    <span>AI Gợi ý nội dung</span>
-                                  </>
-                                )}
-                              </button>
-
-                              {/* Nút Ẩn / Hiện chi tiết để làm gọn form */}
-                              <button
-                                type="button"
-                                onClick={() => handleToggleExpand(lvl)}
-                                className="flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition cursor-pointer"
-                              >
-                                <span>{levelData.isExpanded ? '▲ Ẩn chi tiết' : '▼ Sửa chi tiết'}</span>
-                              </button>
-                            </div>
-                          </div>
-
-                          {/* Body chi tiết khi Mở rộng (isExpanded = true) */}
-                          {levelData.isExpanded && (
-                            <div className="p-4 space-y-4 bg-white/70">
-                              {/* Vai AI Persona & Tiêu đề Level */}
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                  <div className="flex items-center justify-between mb-1">
-                                    <label className="text-[11px] font-bold text-slate-700">
-                                      Nhân vật AI đối thoại (Persona) <span className="text-red-500">*</span>
-                                    </label>
-                                    <span className={`text-[10px] ${levelData.aiPersona.length >= 100 ? 'text-red-500 font-bold' : 'text-slate-400'}`}>
-                                      {levelData.aiPersona.length}/100
-                                    </span>
-                                  </div>
-                                  <input
-                                    type="text"
-                                    maxLength={100}
-                                    value={levelData.aiPersona}
-                                    onChange={(e) => {
-                                      const val = e.target.value.slice(0, 100);
-                                      setFormData((prev) => ({
-                                        ...prev,
-                                        levels: {
-                                          ...prev.levels,
-                                          [lvl]: { ...prev.levels[lvl], aiPersona: val },
-                                        },
-                                      }));
-                                    }}
-                                    placeholder="Nhập vai trò của nhân vật AI (tối đa 100 ký tự)..."
-                                    className="w-full px-3 py-1.5 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-[#0878EE] outline-none"
-                                  />
-                                </div>
-                                <div>
-                                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                                    Tiêu đề cấu hình ({lvl})
-                                  </label>
-                                  <input
-                                    type="text"
-                                    value={levelData.title}
-                                    onChange={(e) => {
-                                      const val = e.target.value;
-                                      setFormData((prev) => ({
-                                        ...prev,
-                                        levels: {
-                                          ...prev.levels,
-                                          [lvl]: { ...prev.levels[lvl], title: val },
-                                        },
-                                      }));
-                                    }}
-                                    placeholder={`Nhập tiêu đề cấu hình trình độ ${lvl}...`}
-                                    className="w-full px-3 py-1.5 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-[#0878EE] outline-none"
-                                  />
-                                </div>
-                              </div>
-
-                              {/* Bối cảnh trình độ */}
-                              <div>
-                                <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                                  Bối cảnh kịch bản ({lvl})
-                                </label>
-                                <textarea
-                                  rows={2}
-                                  value={levelData.description}
-                                  onChange={(e) => {
-                                    const val = e.target.value;
-                                    setFormData((prev) => ({
-                                      ...prev,
-                                      levels: {
-                                        ...prev.levels,
-                                        [lvl]: { ...prev.levels[lvl], description: val },
-                                      },
-                                    }));
-                                  }}
-                                  placeholder={`Mô tả bối cảnh và yêu cầu giao tiếp cụ thể cho trình độ ${lvl}...`}
-                                  className="w-full px-3 py-1.5 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-[#0878EE] outline-none resize-none"
-                                />
-                              </div>
-
-                              {/* 1. Nhiệm vụ cần hoàn thành (Missions) */}
-                              <div className="border border-slate-200 rounded-xl p-3 bg-slate-50/50 space-y-2">
-                                <div className="flex items-center justify-between pb-1 border-b border-slate-200/50">
-                                  <div className="flex items-center gap-2">
-                                    <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                                      <span>📋</span> Nhiệm vụ cần hoàn thành ({levelData.missions.length})
-                                    </span>
-                                    <span className="text-[10px] text-slate-400 hidden sm:inline">
-                                      (Kéo biểu tượng ⋮⋮ ở đầu hàng để đổi thứ tự)
-                                    </span>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleAddMission(lvl)}
-                                    className="text-xs font-bold text-[#0878EE] hover:underline cursor-pointer"
-                                  >
-                                    + Thêm nhiệm vụ
-                                  </button>
-                                </div>
-
-                                <div className="space-y-2">
-                                  {levelData.missions.map((mission, mIdx) => (
-                                    <div
-                                      key={mIdx}
-                                      draggable={activeDragId === `mission-${lvl}-${mIdx}`}
-                                      onDragStart={() => handleMissionDragStart(lvl, mIdx)}
-                                      onDragEnd={() => {
-                                        setDraggedMissionIndex(null);
-                                        setActiveDragId(null);
-                                      }}
-                                      onDragOver={handleMissionDragOver}
-                                      onDrop={() => {
-                                        handleMissionDrop(lvl, mIdx);
-                                        setActiveDragId(null);
-                                      }}
-                                      className={`flex items-center gap-2 p-1.5 rounded-lg border transition-all ${
-                                        draggedMissionIndex?.lvl === lvl && draggedMissionIndex?.index === mIdx
-                                          ? 'opacity-40 border-dashed border-[#0878EE] bg-blue-50/40'
-                                          : 'border-transparent bg-transparent hover:bg-slate-100/60'
-                                      }`}
-                                    >
-                                      {/* Drag Handle Icon ⋮⋮ */}
-                                      <div
-                                        onMouseDown={() => setActiveDragId(`mission-${lvl}-${mIdx}`)}
-                                        onMouseUp={() => setActiveDragId(null)}
-                                        className="flex items-center justify-center text-slate-400 hover:text-slate-700 cursor-grab active:cursor-grabbing px-1 select-none flex-shrink-0"
-                                        title="Kéo để đổi thứ tự"
-                                      >
-                                        <span className="text-sm font-mono tracking-tighter leading-none select-none">⋮⋮</span>
-                                      </div>
-
-                                      <span className="w-5 h-5 flex items-center justify-center rounded-full bg-blue-100 text-[#0878EE] font-bold text-[10px] shrink-0">
-                                        {mIdx + 1}
-                                      </span>
-                                      <input
-                                        type="text"
-                                        value={mission.content}
-                                        onChange={(e) => handleMissionChange(lvl, mIdx, e.target.value)}
-                                        onDragStart={(e) => e.stopPropagation()}
-                                        placeholder="Nhập nội dung nhiệm vụ cần hoàn thành..."
-                                        className="flex-1 px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white focus:ring-2 focus:ring-[#0878EE] outline-none"
-                                      />
-                                      <button
-                                        type="button"
-                                        onClick={() => handleRemoveMission(lvl, mIdx)}
-                                        className="text-red-500 hover:text-red-700 p-1 rounded hover:bg-red-50 text-xs cursor-pointer"
-                                        title="Xóa nhiệm vụ này"
-                                      >
-                                        ✕
-                                      </button>
-                                    </div>
-                                  ))}
-                                  {levelData.missions.length === 0 && (
-                                    <p className="text-[11px] text-slate-400 italic">Chưa có nhiệm vụ nào. Nhấn "+ Thêm nhiệm vụ" hoặc dùng "AI Gợi ý nội dung".</p>
-                                  )}
-                                </div>
-                              </div>
-
-                              {/* 2. Từ vựng trọng tâm (Repository Picker) */}
-                              <ScenarioKnowledgePicker
-                                type="vocab"
-                                jlptLevel={lvl}
-                                scenarioTitle={formData.title}
-                                scenarioDescription={formData.description}
-                                items={levelData.targetVocabularies.map((v) => ({
-                                  id: v.id,
-                                  repoId: v.vocabularyId,
-                                  primaryText: v.word,
-                                  reading: v.reading,
-                                  meaning: v.meaning,
-                                }))}
-                                onAddItems={(picked) => handlePickKnowledgeItems(lvl, 'vocab', picked)}
-                                onRemoveItem={(idx) => handleRemoveVocab(lvl, idx)}
-                                onReorderItem={(fromIdx, toIdx) => handleReorderKnowledge(lvl, 'vocab', fromIdx, toIdx)}
-                              />
-
-                              {/* 3. Ngữ pháp trọng tâm (Repository Picker) */}
-                              <ScenarioKnowledgePicker
-                                type="grammar"
-                                jlptLevel={lvl}
-                                scenarioTitle={formData.title}
-                                scenarioDescription={formData.description}
-                                items={levelData.targetGrammars.map((g) => ({
-                                  id: g.id,
-                                  repoId: g.grammarId,
-                                  primaryText: g.pattern,
-                                  meaning: g.meaning,
-                                  exampleSentence: g.exampleSentence,
-                                }))}
-                                onAddItems={(picked) => handlePickKnowledgeItems(lvl, 'grammar', picked)}
-                                onRemoveItem={(idx) => handleRemoveGrammar(lvl, idx)}
-                                onReorderItem={(fromIdx, toIdx) => handleReorderKnowledge(lvl, 'grammar', fromIdx, toIdx)}
-                              />
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-
-              {/* Modal Footer Buttons */}
-              <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 bg-white">
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer"
-                >
-                  Hủy bỏ
-                </button>
-                <button
-                  type="submit"
-                  disabled={isSubmitting || !hasSelectedLevel}
-                  className={`px-5 py-2 text-xs font-bold text-white bg-[#0878EE] rounded-xl transition shadow flex items-center gap-1.5 ${
-                    isSubmitting || !hasSelectedLevel
-                      ? 'opacity-50 cursor-not-allowed'
-                      : 'hover:bg-blue-700 cursor-pointer'
-                  }`}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <span className="inline-block w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                      <span>Đang lưu...</span>
-                    </>
-                  ) : editingScenario ? (
-                    'Cập nhật Kịch bản'
-                  ) : (
-                    'Tạo Kịch bản Mới'
-                  )}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      {/* Confirm Delete Modal */}
+      <ConfirmModal
+        isOpen={Boolean(deleteScenarioTarget)}
+        title="Xóa vĩnh viễn kịch bản"
+        message={`Bạn có chắc chắn muốn xóa vĩnh viễn kịch bản "${deleteScenarioTarget?.title ?? ''}"?\nNếu kịch bản đã có lịch sử luyện tập của học viên hoặc đang gắn trong Khám phá Nhật Bản, hệ thống sẽ tự động chặn xóa để bảo toàn dữ liệu (hãy dùng nút Ẩn thay thế).`}
+        confirmLabel="Xóa vĩnh viễn"
+        variant="danger"
+        isProcessing={isDeletingScenario}
+        onConfirm={handleConfirmDeleteScenario}
+        onCancel={() => {
+          if (!isDeletingScenario) setDeleteScenarioTarget(null);
+        }}
+      />
     </div>
   );
 };
