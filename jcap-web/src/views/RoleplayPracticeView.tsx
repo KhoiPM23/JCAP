@@ -3174,6 +3174,13 @@ const RoleplayPracticeViewInternal: React.FC = () => {
   }
 
 
+  const replyPlaceholder = mobile
+    ? 'Nhập câu trả lời bằng tiếng Nhật'
+    : 'Nhập câu trả lời bằng tiếng Nhật hoặc bấm nút [Nói]...';
+  const recordingPlaceholder = mobile
+    ? 'Đang nghe giọng nói…'
+    : 'Đang lắng nghe giọng nói tiếng Nhật của bạn...';
+
   return (
     <div ref={room} data-theme="phong-luyen" className={`flex h-screen flex-col overflow-hidden bg-[var(--paper-100)] text-[var(--sumi)] font-sans${mobile ? ' jx-mobile-practice' : ''}`}>
       {/* Toast Notification */}
@@ -4545,7 +4552,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                   </Link>
                 </div>
               )}
-              <form onSubmit={handleSendMessage} className="flex items-center gap-2">
+              <form onSubmit={handleSendMessage} className="jx-roleplay-input-row flex items-center gap-2">
                 {/* Button xin Hint (Tức thì < 5ms) */}
                 <button
                   type="button"
@@ -4630,7 +4637,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
 
 
                 {/* Text input riêng biệt với viền tròn bao quanh (khóa sửa tay nếu đang giữ bản ghi âm voice) */}
-                <div className={`flex-1 flex items-center min-w-0 rounded-full border border-[var(--line-strong)] bg-white px-3.5 py-1.5 shadow-2xs transition ${
+                <div className={`jx-roleplay-message-field flex-1 flex items-center min-w-0 rounded-full border border-[var(--line-strong)] bg-white px-3.5 py-1.5 shadow-2xs transition ${
                   isRecordingMic
                     ? 'bg-rose-50/60 ring-1 ring-rose-300 border-rose-300'
                     : isVoiceDraftLocked
@@ -4645,6 +4652,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                   <input
                     ref={inputRef}
                     type="text"
+                    aria-label="Nhập câu trả lời bằng tiếng Nhật"
                     value={inputText}
                     readOnly={isVoiceDraftLocked}
                     onChange={(e) => {
@@ -4676,11 +4684,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                         }
                       }
                     }}
-                    placeholder={
-                      isRecordingMic
-                        ? 'Đang lắng nghe giọng nói tiếng Nhật của bạn...'
-                        : 'Nhập câu trả lời bằng tiếng Nhật hoặc bấm nút [Nói]...'
-                    }
+                    placeholder={isRecordingMic ? recordingPlaceholder : replyPlaceholder}
                     disabled={isSending || isOutOfCredits}
                     className={`flex-1 min-w-0 border-0 bg-transparent px-1 py-1 text-sm font-jp text-[var(--sumi)] outline-none ring-0 focus:outline-none focus:ring-0 transition ${
                       isVoiceDraftLocked ? 'cursor-default select-none text-slate-700' : ''
