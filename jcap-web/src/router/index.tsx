@@ -35,6 +35,7 @@ const PaymentReturnView = React.lazy(() => import('../views/PaymentReturnView').
 const DevShowcaseView = React.lazy(() => import('../views/DevShowcaseView').then((m) => ({ default: m.DevShowcaseView })));
 const VoiceVoxTestView = React.lazy(() => import('../views/VoiceVoxTestView').then((m) => ({ default: m.VoiceVoxTestView })));
 const AdminDashboardView = React.lazy(() => import('../views/admin/AdminDashboardView').then((m) => ({ default: m.AdminDashboardView })));
+const AdminSystemSettingsView = React.lazy(() => import('../views/admin/AdminSystemSettingsView').then((m) => ({ default: m.AdminSystemSettingsView })));
 const AdminCreditPackagesView = React.lazy(() => import('../views/admin/AdminCreditPackagesView').then((m) => ({ default: m.AdminCreditPackagesView })));
 const LearnerDashboardView = React.lazy(() => import('../views/LearnerDashboardView').then((m) => ({ default: m.LearnerDashboardView })));
 const LearnerShadowingListView = React.lazy(() => import('../views/shadowing/LearnerShadowingListView').then((m) => ({ default: m.LearnerShadowingListView })));
@@ -397,7 +398,7 @@ export const AppRouter: React.FC = () => {
         <Route path="/admin/feedback" element={<AdminFeedbackView />} />
         <Route path="/admin/community" element={<CommunityForumView />} />
         <Route path="/admin/notifications" element={<AdminNotificationView />} />
-        <Route path="/admin/settings" element={<div className="p-8 text-center bg-white m-6 rounded-2xl border border-slate-200 shadow-sm"><h2 className="text-xl font-bold text-slate-800">Cài đặt hệ thống</h2><p className="text-slate-500 mt-2">Tính năng đang được phát triển.</p></div>} />
+        <Route path="/admin/settings" element={<AdminSystemSettingsView />} />
         
         {/* Catch-all cho các route admin không tồn tại */}
         <Route path="/admin/*" element={<div className="p-8 text-center bg-white m-6 rounded-2xl border border-slate-200 shadow-sm"><h2 className="text-xl font-bold text-slate-800">404 - Không tìm thấy trang</h2><p className="text-slate-500 mt-2">Trang quản trị này không tồn tại hoặc đã bị di dời.</p></div>} />
