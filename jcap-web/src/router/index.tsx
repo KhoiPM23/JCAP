@@ -52,12 +52,7 @@ const AdminExploreSpotEditorView = React.lazy(() => import('../views/admin/Admin
 const ChangePasswordView = React.lazy(() => import('../views/ChangePasswordView').then((m) => ({ default: m.ChangePasswordView })));
 const ResultsView = React.lazy(() => import('../views/results/ResultsView').then((m) => ({ default: m.ResultsView })));
 const SettingsView = React.lazy(() => import('../views/SettingsView').then((m) => ({ default: m.SettingsView })));
-const FlashcardSetsView = React.lazy(() => import('../views/self-study/FlashcardSetsView').then((m) => ({ default: m.FlashcardSetsView })));
-const FlashcardSetDetailView = React.lazy(() => import('../views/self-study/FlashcardSetDetailView').then((m) => ({ default: m.FlashcardSetDetailView })));
-const FlashcardSessionView = React.lazy(() => import('../views/self-study/FlashcardSessionView').then((m) => ({ default: m.FlashcardSessionView })));
-const FlashcardTestView = React.lazy(() => import('../views/self-study/FlashcardTestView').then((m) => ({ default: m.FlashcardTestView })));
-const FlashcardQuizHistoryView = React.lazy(() => import('../views/self-study/FlashcardQuizHistoryView').then((m) => ({ default: m.FlashcardQuizHistoryView })));
-const FlashcardReviewHistoryView = React.lazy(() => import('../views/self-study/FlashcardReviewHistoryView').then((m) => ({ default: m.FlashcardReviewHistoryView })));
+const FlashcardBookView = React.lazy(() => import('../views/self-study/FlashcardBookView').then((m) => ({ default: m.FlashcardBookView })));
 const LearnerFeedbackView = React.lazy(() => import('../views/LearnerFeedbackView').then((m) => ({ default: m.LearnerFeedbackView })));
 const AdminFeedbackView = React.lazy(() => import('../views/admin/AdminFeedbackView').then((m) => ({ default: m.AdminFeedbackView })));
 const AdminNotificationView = React.lazy(() => import('../views/admin/AdminNotificationView').then((m) => ({ default: m.AdminNotificationView })));
@@ -450,30 +445,12 @@ export const AppRouter: React.FC = () => {
         }
       />
 
-      {/* Fullscreen Flashcard Quizlet-style Test Mode */}
+      {/* Chi tiết một buổi Hội thoại AI: trang riêng không có thanh bên (HANDOFF 9m), học viên và admin cùng dùng */}
       <Route
-        path="/flashcards/test/:topicId/:contentType"
+        path="/roleplay/results/:resultId"
         element={
           <PrivateRoute>
-            <FlashcardTestView />
-          </PrivateRoute>
-        }
-      />
-
-      {/* Fullscreen Flashcard SRS Study Session (Zen Mode, outside MainLayout) */}
-      <Route
-        path="/flashcards/study/:topicId/:contentType"
-        element={
-          <PrivateRoute>
-            <FlashcardSessionView />
-          </PrivateRoute>
-        }
-      />
-      <Route
-        path="/flashcards/study/:topicId"
-        element={
-          <PrivateRoute>
-            <FlashcardSessionView />
+            <ConversationResultDetailView />
           </PrivateRoute>
         }
       />
@@ -505,16 +482,18 @@ export const AppRouter: React.FC = () => {
         {/* UC20 & UC21: Lịch sử và chi tiết kết quả hội thoại */}
         {/* Kết quả: Hội thoại AI và Shadowing, chuyển bằng nút nhỏ trong trang */}
         <Route path="/roleplay/results" element={<ResultsView />} />
-        <Route path="/roleplay/results/:resultId" element={<ConversationResultDetailView />} />
         {/* Lịch sử hoàn thành Placement Test (tách riêng, giữ thanh bên điều hướng) */}
         <Route path="/placement-test/history" element={<PlacementTestHistoryView />} />
 
         {/* FE-05: Học thẻ ghi nhớ (Flashcard & SRS Review) */}
-        <Route path="/flashcards" element={<FlashcardSetsView />} />
-        <Route path="/flashcards/bookmarks" element={<FlashcardSetsView />} />
-        <Route path="/flashcards/sets/:topicId/:contentType" element={<FlashcardSetDetailView />} />
-        <Route path="/flashcards/history" element={<FlashcardReviewHistoryView />} />
-        <Route path="/flashcards/test/history" element={<FlashcardQuizHistoryView />} />
+        <Route path="/flashcards" element={<FlashcardBookView />} />
+        <Route path="/flashcards/bookmarks" element={<FlashcardBookView />} />
+        <Route path="/flashcards/sets/:topicId/:contentType" element={<FlashcardBookView />} />
+        <Route path="/flashcards/history" element={<FlashcardBookView />} />
+        <Route path="/flashcards/test/history" element={<FlashcardBookView />} />
+        <Route path="/flashcards/study/:topicId/:contentType" element={<FlashcardBookView />} />
+        <Route path="/flashcards/study/:topicId" element={<FlashcardBookView />} />
+        <Route path="/flashcards/test/:topicId/:contentType" element={<FlashcardBookView />} />
 
         {/* Kho học liệu (Learning Topics & Content) */}
         <Route path="/learning" element={<React.Suspense fallback={<div className="p-8 text-sumi-muted" role="status">Đang tải kho học liệu…</div>}><Outlet /></React.Suspense>}>

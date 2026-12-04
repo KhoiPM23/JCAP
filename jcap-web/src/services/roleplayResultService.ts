@@ -1,5 +1,6 @@
 import type { ApiResponse } from '../types/auth';
 import type {
+  ClaimOmikujiResponse,
   CompleteRoleplaySessionResponse,
   RoleplayResultDetail,
   RoleplayResultHistoryResponse,
@@ -30,6 +31,7 @@ class RoleplayResultService {
     page = 1,
     pageSize = 10,
     passStatus?: boolean,
+    filters: { jlptLevel?: string; search?: string } = {},
   ): Promise<ApiResponse<RoleplayResultHistoryResponse>> {
     const params = new URLSearchParams({
       page: String(page),
@@ -38,6 +40,14 @@ class RoleplayResultService {
 
     if (passStatus !== undefined) {
       params.set('passStatus', String(passStatus));
+    }
+    // Lọc ở server để áp dụng cho toàn bộ lịch sử, không chỉ trang đang xem
+    if (filters.jlptLevel) {
+      params.set('jlptLevel', filters.jlptLevel);
+    }
+    const search = filters.search?.trim();
+    if (search) {
+      params.set('search', search);
     }
 
     return this.request(`${BASE_URL}/results?${params.toString()}`, {
@@ -50,6 +60,18 @@ class RoleplayResultService {
     return this.request(`${BASE_URL}/results/${resultId}`, {
       method: 'GET',
       headers: this.getHeaders(),
+    });
+  }
+
+  /** Nhận thưởng Credit từ quẻ Omikuji của một buổi (mỗi buổi một lần, số Credit do server tính) */
+  public async claimOmikuji(
+    resultId: number,
+    action: 'tied' | 'saved',
+  ): Promise<ApiResponse<ClaimOmikujiResponse>> {
+    return this.request(`${BASE_URL}/results/${resultId}/omikuji`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ action }),
     });
   }
 

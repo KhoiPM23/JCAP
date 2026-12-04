@@ -24,6 +24,8 @@ namespace JCAP.DTOs.Roleplay
         public string JLPTLevel { get; set; } = string.Empty;
         public int OverallScore { get; set; }
         public bool PassStatus { get; set; }
+        /// <summary>Hạng theo điểm (極 優 良 可 研), cùng một thang cho danh sách và trang chi tiết.</summary>
+        public string? KanjiRank { get; set; }
         public DateTime CompletedAt { get; set; }
     }
 
@@ -70,8 +72,14 @@ namespace JCAP.DTOs.Roleplay
         public string? NextRecommendedReason { get; set; }
         public double? PredictedSuccessRateNextScenario { get; set; }
         public string? HankoStampType { get; set; }
-        public string? KanjiRank { get; set; }
         public string? HankoStampText { get; set; }
+        /// <summary>Quẻ Omikuji của buổi này và số Credit thưởng (server quyết định, không nhận số từ giao diện).</summary>
+        public string OmikujiRank { get; set; } = string.Empty;
+        public int OmikujiRewardCredits { get; set; }
+        /// <summary>Thời điểm đã nhận thưởng quẻ; null nếu chưa nhận. Mỗi buổi chỉ nhận một lần.</summary>
+        public DateTime? OmikujiClaimedAt { get; set; }
+        /// <summary>"tied" (buộc sớ) hoặc "saved" (giữ bùa).</summary>
+        public string? OmikujiClaimAction { get; set; }
         public List<string> CompetencyBadges { get; set; } = [];
         public string? TopicCode { get; set; }
         public string? TopicName { get; set; }
@@ -100,6 +108,8 @@ namespace JCAP.DTOs.Roleplay
         public double AverageLatencySeconds { get; set; }
         public double AveragePace { get; set; }
         public bool IsCappedDueToIncomplete { get; set; }
+        /// <summary>Buổi gõ phím: không chấm Trôi chảy, ba phần còn lại tính lại 50 / 37,5 / 12,5.</summary>
+        public bool IsVoiceExempt { get; set; }
         public int FinalOverallScore { get; set; }
         public List<ScoreAdjustmentItemDto> Adjustments { get; set; } = [];
     }
@@ -110,6 +120,23 @@ namespace JCAP.DTOs.Roleplay
         public string Description { get; set; } = string.Empty;
         public int DeltaPoints { get; set; }
         public bool IsPositive => DeltaPoints >= 0;
+    }
+
+    public class ClaimOmikujiRequestDto
+    {
+        /// <summary>"tied" (buộc sớ giải hạn) hoặc "saved" (thỉnh bùa bình an).</summary>
+        public string? Action { get; set; }
+    }
+
+    public class ClaimOmikujiResponseDto
+    {
+        public string Rank { get; set; } = string.Empty;
+        public int Credits { get; set; }
+        public DateTime ClaimedAt { get; set; }
+        public string Action { get; set; } = string.Empty;
+        /// <summary>True nếu buổi này đã nhận trước đó: không cộng thêm Credit.</summary>
+        public bool AlreadyClaimed { get; set; }
+        public int CreditBalance { get; set; }
     }
 
     public class RoleplayAttemptComparisonDto
