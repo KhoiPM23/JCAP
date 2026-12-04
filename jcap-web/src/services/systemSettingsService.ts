@@ -9,15 +9,20 @@ export interface SystemRuntimeSettingsDto {
 export interface AdminSystemSettingsDto {
   placementSandboxEnabled: boolean;
   flashcardSrsTestEnabled: boolean;
+  payOsMockPaymentEnabled: boolean;
   placementSandboxUpdatedAtUtc?: string | null;
   placementSandboxUpdatedByUserId?: string | null;
   flashcardSrsTestUpdatedAtUtc?: string | null;
   flashcardSrsTestUpdatedByUserId?: string | null;
+  payOsMockPaymentUpdatedAtUtc?: string | null;
+  payOsMockPaymentUpdatedByUserId?: string | null;
+  isPayOsConfigured?: boolean;
 }
 
 export interface UpdateAdminSystemSettingsRequestDto {
   placementSandboxEnabled: boolean;
   flashcardSrsTestEnabled: boolean;
+  payOsMockPaymentEnabled: boolean;
 }
 
 class SystemSettingsService {

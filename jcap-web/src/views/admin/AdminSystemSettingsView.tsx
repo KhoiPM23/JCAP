@@ -7,6 +7,7 @@ export const AdminSystemSettingsView: React.FC = () => {
   const [settings, setSettings] = useState<AdminSystemSettingsDto | null>(null);
   const [placementSandboxEnabled, setPlacementSandboxEnabled] = useState<boolean>(false);
   const [flashcardSrsTestEnabled, setFlashcardSrsTestEnabled] = useState<boolean>(false);
+  const [payOsMockPaymentEnabled, setPayOsMockPaymentEnabled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [saving, setSaving] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -20,6 +21,7 @@ export const AdminSystemSettingsView: React.FC = () => {
       setSettings(res.data);
       setPlacementSandboxEnabled(res.data.placementSandboxEnabled);
       setFlashcardSrsTestEnabled(res.data.flashcardSrsTestEnabled);
+      setPayOsMockPaymentEnabled(res.data.payOsMockPaymentEnabled);
     } else {
       setError(res.message || 'Không thể tải cấu hình hệ thống.');
     }
@@ -33,7 +35,8 @@ export const AdminSystemSettingsView: React.FC = () => {
   const hasChanges =
     settings !== null &&
     (placementSandboxEnabled !== settings.placementSandboxEnabled ||
-      flashcardSrsTestEnabled !== settings.flashcardSrsTestEnabled);
+      flashcardSrsTestEnabled !== settings.flashcardSrsTestEnabled ||
+      payOsMockPaymentEnabled !== settings.payOsMockPaymentEnabled);
 
   const handleSave = async () => {
     if (saving) return;
@@ -43,12 +46,14 @@ export const AdminSystemSettingsView: React.FC = () => {
     const res = await systemSettingsService.updateAdminSettings({
       placementSandboxEnabled,
       flashcardSrsTestEnabled,
+      payOsMockPaymentEnabled,
     });
     setSaving(false);
     if (res.success && res.data) {
       setSettings(res.data);
       setPlacementSandboxEnabled(res.data.placementSandboxEnabled);
       setFlashcardSrsTestEnabled(res.data.flashcardSrsTestEnabled);
+      setPayOsMockPaymentEnabled(res.data.payOsMockPaymentEnabled);
       setNotice(res.message || 'Đã lưu cài đặt hệ thống.');
     } else {
       setError(res.message || 'Không thể lưu cài đặt hệ thống.');
@@ -186,6 +191,49 @@ export const AdminSystemSettingsView: React.FC = () => {
               <span
                 className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow transition duration-200 ${
                   flashcardSrsTestEnabled ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+
+          {/* Toggle 3: Mock PayOS Payment */}
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--line)] bg-white p-4">
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm font-bold text-[var(--sumi)]">Thanh toán thử nghiệm (Mock PayOS)</span>
+                <Badge tone={payOsMockPaymentEnabled ? 'warning' : 'neutral'}>
+                  {payOsMockPaymentEnabled ? 'Đang bật (Nạp thẳng)' : 'Đang tắt (PayOS Thật)'}
+                </Badge>
+                {settings?.isPayOsConfigured === false && (
+                  <Badge tone="info">Chưa cấu hình khóa PayOS</Badge>
+                )}
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--sumi-muted)]">
+                Khi bật, mọi giao dịch mua Gói Credit lẻ và Gói Tháng Hội Viên sẽ được cộng thẳng ngay lập tức mà không cần quét mã VietQR PayOS (ghi nhận nhãn{' '}
+                <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px]">[Mock]</code>). Khi tắt, hệ thống sử dụng cổng thanh toán PayOS thật.
+              </p>
+              <p className="text-[11px] text-[var(--sumi-faint)]">
+                Cập nhật gần nhất:{' '}
+                {settings?.payOsMockPaymentUpdatedAtUtc ? formatDateTime(settings.payOsMockPaymentUpdatedAtUtc) : 'Chưa từng thay đổi (dùng mặc định cấu hình)'}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              role="switch"
+              aria-checked={payOsMockPaymentEnabled}
+              aria-label="Bật hoặc tắt Thanh toán thử nghiệm (Mock PayOS)"
+              onClick={() => {
+                setPayOsMockPaymentEnabled((prev) => !prev);
+                setNotice(null);
+              }}
+              className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--focus)] ${
+                payOsMockPaymentEnabled ? 'bg-[var(--ai)]' : 'bg-slate-300'
+              }`}
+            >
+              <span
+                className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow transition duration-200 ${
+                  payOsMockPaymentEnabled ? 'translate-x-5' : 'translate-x-0'
                 }`}
               />
             </button>

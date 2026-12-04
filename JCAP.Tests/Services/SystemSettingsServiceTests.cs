@@ -25,12 +25,16 @@ public class SystemSettingsServiceTests
             .UseInMemoryDatabase($"SystemSettings_{Guid.NewGuid()}")
             .Options);
 
-    private static IConfiguration BuildConfig(bool placementDefault = false, bool flashcardDefault = false) =>
+    private static IConfiguration BuildConfig(
+        bool placementDefault = false,
+        bool flashcardDefault = false,
+        bool payOsMockDefault = false) =>
         new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["PlacementTest:EnableSandboxControls"] = placementDefault ? "true" : "false",
-                ["Flashcard:EnableSrsDebugTools"] = flashcardDefault ? "true" : "false"
+                ["Flashcard:EnableSrsDebugTools"] = flashcardDefault ? "true" : "false",
+                ["PayOS:AllowMock"] = payOsMockDefault ? "true" : "false"
             })
             .Build();
 
@@ -62,15 +66,17 @@ public class SystemSettingsServiceTests
     public async Task GetAdminSettingsAsync_NoDbRows_FallsBackToConfigurationDefaults()
     {
         using var db = CreateInMemoryContext();
-        var service = new SystemSettingsService(db, BuildConfig(placementDefault: false, flashcardDefault: true));
+        var service = new SystemSettingsService(db, BuildConfig(placementDefault: false, flashcardDefault: true, payOsMockDefault: true));
 
         var admin = await service.GetAdminSettingsAsync();
         var runtime = await service.GetRuntimeSettingsAsync();
 
         Assert.False(admin.PlacementSandboxEnabled);
         Assert.True(admin.FlashcardSrsTestEnabled);
+        Assert.True(admin.PayOsMockPaymentEnabled);
         Assert.Null(admin.PlacementSandboxUpdatedAtUtc);
         Assert.Null(admin.FlashcardSrsTestUpdatedAtUtc);
+        Assert.Null(admin.PayOsMockPaymentUpdatedAtUtc);
         Assert.False(runtime.PlacementSandboxEnabled);
         Assert.True(runtime.FlashcardSrsTestEnabled);
     }
@@ -84,29 +90,54 @@ public class SystemSettingsServiceTests
         var res = await service.UpdateAdminSettingsAsync("admin-1", new UpdateAdminSystemSettingsRequestDto
         {
             PlacementSandboxEnabled = true,
-            FlashcardSrsTestEnabled = true
+            FlashcardSrsTestEnabled = true,
+            PayOsMockPaymentEnabled = true
         });
 
         Assert.True(res.Success);
         Assert.True(res.Data!.PlacementSandboxEnabled);
         Assert.True(res.Data.FlashcardSrsTestEnabled);
+        Assert.True(res.Data.PayOsMockPaymentEnabled);
         Assert.Equal("admin-1", res.Data.PlacementSandboxUpdatedByUserId);
         Assert.Equal("admin-1", res.Data.FlashcardSrsTestUpdatedByUserId);
+        Assert.Equal("admin-1", res.Data.PayOsMockPaymentUpdatedByUserId);
         Assert.NotNull(res.Data.PlacementSandboxUpdatedAtUtc);
         Assert.NotNull(res.Data.FlashcardSrsTestUpdatedAtUtc);
+        Assert.NotNull(res.Data.PayOsMockPaymentUpdatedAtUtc);
 
         // Update again to disable one flag and verify existing row updates cleanly
         var res2 = await service.UpdateAdminSettingsAsync("admin-2", new UpdateAdminSystemSettingsRequestDto
         {
             PlacementSandboxEnabled = false,
-            FlashcardSrsTestEnabled = true
+            FlashcardSrsTestEnabled = true,
+            PayOsMockPaymentEnabled = false
         });
 
         Assert.True(res2.Success);
         Assert.False(await service.IsPlacementSandboxEnabledAsync());
         Assert.True(await service.IsFlashcardSrsTestEnabledAsync());
+        Assert.False(await service.IsPayOsMockPaymentEnabledAsync());
         Assert.Equal("admin-2", res2.Data!.PlacementSandboxUpdatedByUserId);
-        Assert.Equal(2, await db.SystemSettings.CountAsync());
+        Assert.Equal("admin-2", res2.Data.PayOsMockPaymentUpdatedByUserId);
+        Assert.Equal(3, await db.SystemSettings.CountAsync());
+    }
+
+    [Fact]
+    public async Task PayOsMockPayment_DbSettingOverridesConfigAllowMockTrue()
+    {
+        using var db = CreateInMemoryContext();
+        var service = new SystemSettingsService(db, BuildConfig(payOsMockDefault: true));
+
+        // Defaults to config true when no DB row exists
+        Assert.True(await service.IsPayOsMockPaymentEnabledAsync());
+
+        // Admin explicitly disables Mock PayOS in DB -> must override PayOS:AllowMock = true
+        await service.SetPayOsMockPaymentEnabledAsync("admin-1", false);
+        Assert.False(await service.IsPayOsMockPaymentEnabledAsync());
+
+        var admin = await service.GetAdminSettingsAsync();
+        Assert.False(admin.PayOsMockPaymentEnabled);
+        Assert.Equal("admin-1", admin.PayOsMockPaymentUpdatedByUserId);
     }
 
     [Fact]

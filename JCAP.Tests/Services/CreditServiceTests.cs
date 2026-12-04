@@ -492,5 +492,65 @@ namespace JCAP.Tests.Services
             Assert.IsType<Microsoft.AspNetCore.Mvc.NotFoundResult>(await controller.SimulateExhaustQuota("5h"));
             Assert.IsType<Microsoft.AspNetCore.Mvc.NotFoundResult>(await controller.SimulateSetCredits(10));
         }
+
+        [Fact]
+        public async Task PurchasePackageAsync_UsesDbSystemSettingForMockPayOs_AndOverridesConfig()
+        {
+            using var dbContext = CreateInMemoryDbContext();
+            var package = new CreditPackage
+            {
+                Id = 20,
+                Name = "Gói Test Mock",
+                Credits = 100,
+                Price = 50000m,
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow
+            };
+            dbContext.CreditPackages.Add(package);
+            await dbContext.SaveChangesAsync();
+
+            var user = new ApplicationUser
+            {
+                Id = "user-mock-db-1",
+                UserName = "mocklearner@test.com",
+                Email = "mocklearner@test.com",
+                CreditBalance = 10
+            };
+
+            var userManagerMock = CreateUserManagerMock();
+            userManagerMock.Setup(x => x.FindByIdAsync(user.Id)).ReturnsAsync(user);
+            userManagerMock.Setup(x => x.UpdateAsync(user)).ReturnsAsync(IdentityResult.Success);
+
+            var config = new ConfigurationBuilder()
+                .AddInMemoryCollection(new Dictionary<string, string?>
+                {
+                    ["PayOS:AllowMock"] = "true"
+                })
+                .Build();
+
+            var settingsService = new SystemSettingsService(dbContext, config);
+            await settingsService.SetPayOsMockPaymentEnabledAsync("admin-1", false);
+
+            var service = new CreditService(
+                dbContext,
+                userManagerMock.Object,
+                Options.Create(new PayOsSettings()),
+                config,
+                new Mock<ILogger<CreditService>>().Object,
+                settingsService);
+
+            // Admin explicitly disabled Mock PayOS in DB -> must override PayOS:AllowMock = true
+            var disabledRes = await service.PurchasePackageAsync(user.Id, 20);
+            Assert.False(disabledRes.Success);
+            Assert.Equal(10, user.CreditBalance);
+
+            // Admin enables Mock PayOS in DB -> succeeds in Mock mode and credits balance
+            await settingsService.SetPayOsMockPaymentEnabledAsync("admin-1", true);
+            var enabledRes = await service.PurchasePackageAsync(user.Id, 20);
+            Assert.True(enabledRes.Success);
+            Assert.NotNull(enabledRes.Data);
+            Assert.True(enabledRes.Data!.IsMock);
+            Assert.Equal(110, user.CreditBalance);
+        }
     }
 }
