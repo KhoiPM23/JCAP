@@ -175,6 +175,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
   const quotaGuardInput = {
     isAdmin,
     hasActiveSubscription: session?.hasActiveSubscription,
+    allowAutoUseExtraCredits: session?.allowAutoUseExtraCredits,
     isSubscriptionQuotaExhausted: session?.isSubscriptionQuotaExhausted,
     remainingSubscriptionQuota: session?.remainingSubscriptionQuota,
     creditBalance: effectiveCreditBalance,
@@ -1356,6 +1357,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
         const initialAllowed = canSendRoleplayTurn({
           isAdmin,
           hasActiveSubscription: res.data.hasActiveSubscription,
+          allowAutoUseExtraCredits: res.data.allowAutoUseExtraCredits,
           isSubscriptionQuotaExhausted: res.data.isSubscriptionQuotaExhausted,
           remainingSubscriptionQuota: res.data.remainingSubscriptionQuota,
           creditBalance: res.data.creditBalance ?? user?.creditBalance,
@@ -1364,7 +1366,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
         if (!initialAllowed && res.data.status !== 'Completed') {
           const msg =
             res.data.creditWarningMessage ||
-            'Bạn chưa có đủ Credit (0 xu). Mặc dù bước khởi tạo kịch bản là miễn phí, việc trò chuyện với AI có tính phí — vui lòng nạp thêm Credit hoặc đăng ký Gói tháng để bắt đầu hội thoại.';
+            'Bạn chưa có đủ Credit (cần tối thiểu 5 xu). Vui lòng nạp thêm Credit hoặc đăng ký Gói tháng để bắt đầu hội thoại.';
           setQuotaBlockedMessage(msg);
           setToastMessage(msg);
           setTimeout(() => setToastMessage(null), 5500);
@@ -1372,6 +1374,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
           const initWarn = resolveRoleplayCreditWarning({
             isAdmin,
             hasActiveSubscription: res.data.hasActiveSubscription,
+            allowAutoUseExtraCredits: res.data.allowAutoUseExtraCredits,
             isSubscriptionQuotaExhausted: res.data.isSubscriptionQuotaExhausted,
             remainingSubscriptionQuota: res.data.remainingSubscriptionQuota,
             creditBalance: res.data.creditBalance ?? user?.creditBalance,
@@ -1965,6 +1968,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
           const nextAllowed = canSendRoleplayTurn({
             isAdmin,
             hasActiveSubscription: turn.hasActiveSubscription ?? session?.hasActiveSubscription,
+            allowAutoUseExtraCredits: turn.allowAutoUseExtraCredits ?? session?.allowAutoUseExtraCredits,
             isSubscriptionQuotaExhausted: turn.isSubscriptionQuotaExhausted ?? session?.isSubscriptionQuotaExhausted,
             remainingSubscriptionQuota:
               turn.remainingSubscriptionQuota !== undefined
@@ -1979,6 +1983,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
             const postTurnWarn = resolveRoleplayCreditWarning({
               isAdmin,
               hasActiveSubscription: turn.hasActiveSubscription ?? session?.hasActiveSubscription,
+              allowAutoUseExtraCredits: turn.allowAutoUseExtraCredits ?? session?.allowAutoUseExtraCredits,
               isSubscriptionQuotaExhausted: turn.isSubscriptionQuotaExhausted ?? session?.isSubscriptionQuotaExhausted,
               remainingSubscriptionQuota:
                 turn.remainingSubscriptionQuota !== undefined
@@ -2021,6 +2026,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
             isNaturallyConcluded: turn.isNaturallyConcluded ?? prev.isNaturallyConcluded,
             creditBalance: turn.creditBalance ?? prev.creditBalance,
             hasActiveSubscription: turn.hasActiveSubscription ?? prev.hasActiveSubscription,
+            allowAutoUseExtraCredits: turn.allowAutoUseExtraCredits ?? prev.allowAutoUseExtraCredits,
             remainingSubscriptionQuota:
               turn.remainingSubscriptionQuota !== undefined
                 ? turn.remainingSubscriptionQuota
@@ -2931,6 +2937,13 @@ const RoleplayPracticeViewInternal: React.FC = () => {
     );
   }
 
+
+  const replyPlaceholder = mobile
+    ? 'Nhập câu trả lời bằng tiếng Nhật'
+    : 'Nhập câu trả lời bằng tiếng Nhật hoặc bấm nút [Nói]...';
+  const recordingPlaceholder = mobile
+    ? 'Đang nghe giọng nói…'
+    : 'Đang lắng nghe giọng nói tiếng Nhật của bạn...';
 
   return (
     <div ref={room} data-theme="phong-luyen" className={`flex h-screen flex-col overflow-hidden bg-[var(--paper-100)] text-[var(--sumi)] font-sans${mobile ? ' jx-mobile-practice' : ''}`}>
@@ -4260,8 +4273,10 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                     <div className="min-w-0">
                       <p className="font-bold text-rose-950 text-sm">
                         {session?.hasActiveSubscription && session?.isSubscriptionQuotaExhausted
-                          ? 'Đã hết hạn mức token Gói tháng và không còn xu dự phòng (0 xu)'
-                          : 'Bạn chưa đủ Credit để trò chuyện với AI (0 xu)'}
+                          ? (!session?.allowAutoUseExtraCredits
+                            ? 'Đã hết hạn mức token Gói tháng (tự dùng Credit dự phòng đang tắt)'
+                            : `Đã hết hạn mức token Gói tháng và không đủ Credit dự phòng (${effectiveCreditBalance ?? 0}/5 xu tối thiểu)`)
+                          : `Bạn chưa đủ Credit để trò chuyện với AI (${effectiveCreditBalance ?? 0}/5 xu tối thiểu)`}
                       </p>
                       <p className="text-[11px] text-rose-800 leading-relaxed mt-0.5">
                         {quotaBlockedMessage ||
@@ -4303,7 +4318,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                   </Link>
                 </div>
               )}
-              <form onSubmit={handleSendMessage} className="flex items-center gap-2">
+              <form onSubmit={handleSendMessage} className="jx-roleplay-input-row flex items-center gap-2">
                 {/* Button xin Hint (Tức thì < 5ms) */}
                 <button
                   type="button"
@@ -4388,7 +4403,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
 
 
                 {/* Text input riêng biệt với viền tròn bao quanh (khóa sửa tay nếu đang giữ bản ghi âm voice) */}
-                <div className={`flex-1 flex items-center min-w-0 rounded-full border border-[var(--line-strong)] bg-white px-3.5 py-1.5 shadow-2xs transition ${
+                <div className={`jx-roleplay-message-field flex-1 flex items-center min-w-0 rounded-full border border-[var(--line-strong)] bg-white px-3.5 py-1.5 shadow-2xs transition ${
                   isRecordingMic
                     ? 'bg-rose-50/60 ring-1 ring-rose-300 border-rose-300'
                     : isVoiceDraftLocked
@@ -4403,6 +4418,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                   <input
                     ref={inputRef}
                     type="text"
+                    aria-label="Nhập câu trả lời bằng tiếng Nhật"
                     value={inputText}
                     readOnly={isVoiceDraftLocked}
                     onChange={(e) => {
@@ -4434,11 +4450,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                         }
                       }
                     }}
-                    placeholder={
-                      isRecordingMic
-                        ? 'Đang lắng nghe giọng nói tiếng Nhật của bạn...'
-                        : 'Nhập câu trả lời bằng tiếng Nhật hoặc bấm nút [Nói]...'
-                    }
+                    placeholder={isRecordingMic ? recordingPlaceholder : replyPlaceholder}
                     disabled={isSending || isOutOfCredits}
                     className={`flex-1 min-w-0 border-0 bg-transparent px-1 py-1 text-sm font-jp text-[var(--sumi)] outline-none ring-0 focus:outline-none focus:ring-0 transition ${
                       isVoiceDraftLocked ? 'cursor-default select-none text-slate-700' : ''

@@ -35,6 +35,7 @@ const PaymentReturnView = React.lazy(() => import('../views/PaymentReturnView').
 const DevShowcaseView = React.lazy(() => import('../views/DevShowcaseView').then((m) => ({ default: m.DevShowcaseView })));
 const VoiceVoxTestView = React.lazy(() => import('../views/VoiceVoxTestView').then((m) => ({ default: m.VoiceVoxTestView })));
 const AdminDashboardView = React.lazy(() => import('../views/admin/AdminDashboardView').then((m) => ({ default: m.AdminDashboardView })));
+const AdminSystemSettingsView = React.lazy(() => import('../views/admin/AdminSystemSettingsView').then((m) => ({ default: m.AdminSystemSettingsView })));
 const AdminCreditPackagesView = React.lazy(() => import('../views/admin/AdminCreditPackagesView').then((m) => ({ default: m.AdminCreditPackagesView })));
 const LearnerDashboardView = React.lazy(() => import('../views/LearnerDashboardView').then((m) => ({ default: m.LearnerDashboardView })));
 const LearnerShadowingListView = React.lazy(() => import('../views/shadowing/LearnerShadowingListView').then((m) => ({ default: m.LearnerShadowingListView })));
@@ -51,12 +52,7 @@ const AdminExploreSpotEditorView = React.lazy(() => import('../views/admin/Admin
 const ChangePasswordView = React.lazy(() => import('../views/ChangePasswordView').then((m) => ({ default: m.ChangePasswordView })));
 const ResultsView = React.lazy(() => import('../views/results/ResultsView').then((m) => ({ default: m.ResultsView })));
 const SettingsView = React.lazy(() => import('../views/SettingsView').then((m) => ({ default: m.SettingsView })));
-const FlashcardSetsView = React.lazy(() => import('../views/self-study/FlashcardSetsView').then((m) => ({ default: m.FlashcardSetsView })));
-const FlashcardSetDetailView = React.lazy(() => import('../views/self-study/FlashcardSetDetailView').then((m) => ({ default: m.FlashcardSetDetailView })));
-const FlashcardSessionView = React.lazy(() => import('../views/self-study/FlashcardSessionView').then((m) => ({ default: m.FlashcardSessionView })));
-const FlashcardTestView = React.lazy(() => import('../views/self-study/FlashcardTestView').then((m) => ({ default: m.FlashcardTestView })));
-const FlashcardQuizHistoryView = React.lazy(() => import('../views/self-study/FlashcardQuizHistoryView').then((m) => ({ default: m.FlashcardQuizHistoryView })));
-const FlashcardReviewHistoryView = React.lazy(() => import('../views/self-study/FlashcardReviewHistoryView').then((m) => ({ default: m.FlashcardReviewHistoryView })));
+const FlashcardBookView = React.lazy(() => import('../views/self-study/FlashcardBookView').then((m) => ({ default: m.FlashcardBookView })));
 const LearnerFeedbackView = React.lazy(() => import('../views/LearnerFeedbackView').then((m) => ({ default: m.LearnerFeedbackView })));
 const AdminFeedbackView = React.lazy(() => import('../views/admin/AdminFeedbackView').then((m) => ({ default: m.AdminFeedbackView })));
 const AdminNotificationView = React.lazy(() => import('../views/admin/AdminNotificationView').then((m) => ({ default: m.AdminNotificationView })));
@@ -386,7 +382,7 @@ export const AppRouter: React.FC = () => {
         <Route path="/admin/scenarios/new scenario" element={<AdminScenarioEditorView />} />
         <Route path="/admin/scenarios/edit/:id" element={<AdminScenarioEditorView />} />
         <Route path="/admin/shadowing" element={<AdminShadowingListView />} />
-        <Route path="/admin/audio" element={<AdminShadowingListView />} />
+        <Route path="/admin/audio" element={<Navigate to="/admin/shadowing" replace />} />
         <Route path="/admin/explore" element={<AdminExploreView />} />
         <Route path="/admin/explore/prefectures/:id" element={<AdminExplorePrefectureView />} />
         <Route path="/admin/explore/prefectures/:id/spots/new" element={<AdminExploreSpotEditorView key="new" />} />
@@ -397,7 +393,7 @@ export const AppRouter: React.FC = () => {
         <Route path="/admin/feedback" element={<AdminFeedbackView />} />
         <Route path="/admin/community" element={<CommunityForumView />} />
         <Route path="/admin/notifications" element={<AdminNotificationView />} />
-        <Route path="/admin/settings" element={<div className="p-8 text-center bg-white m-6 rounded-2xl border border-slate-200 shadow-sm"><h2 className="text-xl font-bold text-slate-800">Cài đặt hệ thống</h2><p className="text-slate-500 mt-2">Tính năng đang được phát triển.</p></div>} />
+        <Route path="/admin/settings" element={<AdminSystemSettingsView />} />
         
         {/* Catch-all cho các route admin không tồn tại */}
         <Route path="/admin/*" element={<div className="p-8 text-center bg-white m-6 rounded-2xl border border-slate-200 shadow-sm"><h2 className="text-xl font-bold text-slate-800">404 - Không tìm thấy trang</h2><p className="text-slate-500 mt-2">Trang quản trị này không tồn tại hoặc đã bị di dời.</p></div>} />
@@ -449,30 +445,12 @@ export const AppRouter: React.FC = () => {
         }
       />
 
-      {/* Fullscreen Flashcard Quizlet-style Test Mode */}
+      {/* Chi tiết một buổi Hội thoại AI: trang riêng không có thanh bên (HANDOFF 9m), học viên và admin cùng dùng */}
       <Route
-        path="/flashcards/test/:topicId/:contentType"
+        path="/roleplay/results/:resultId"
         element={
           <PrivateRoute>
-            <FlashcardTestView />
-          </PrivateRoute>
-        }
-      />
-
-      {/* Fullscreen Flashcard SRS Study Session (Zen Mode, outside MainLayout) */}
-      <Route
-        path="/flashcards/study/:topicId/:contentType"
-        element={
-          <PrivateRoute>
-            <FlashcardSessionView />
-          </PrivateRoute>
-        }
-      />
-      <Route
-        path="/flashcards/study/:topicId"
-        element={
-          <PrivateRoute>
-            <FlashcardSessionView />
+            <ConversationResultDetailView />
           </PrivateRoute>
         }
       />
@@ -504,16 +482,18 @@ export const AppRouter: React.FC = () => {
         {/* UC20 & UC21: Lịch sử và chi tiết kết quả hội thoại */}
         {/* Kết quả: Hội thoại AI và Shadowing, chuyển bằng nút nhỏ trong trang */}
         <Route path="/roleplay/results" element={<ResultsView />} />
-        <Route path="/roleplay/results/:resultId" element={<ConversationResultDetailView />} />
         {/* Lịch sử hoàn thành Placement Test (tách riêng, giữ thanh bên điều hướng) */}
         <Route path="/placement-test/history" element={<PlacementTestHistoryView />} />
 
         {/* FE-05: Học thẻ ghi nhớ (Flashcard & SRS Review) */}
-        <Route path="/flashcards" element={<FlashcardSetsView />} />
-        <Route path="/flashcards/bookmarks" element={<FlashcardSetsView />} />
-        <Route path="/flashcards/sets/:topicId/:contentType" element={<FlashcardSetDetailView />} />
-        <Route path="/flashcards/history" element={<FlashcardReviewHistoryView />} />
-        <Route path="/flashcards/test/history" element={<FlashcardQuizHistoryView />} />
+        <Route path="/flashcards" element={<FlashcardBookView />} />
+        <Route path="/flashcards/bookmarks" element={<FlashcardBookView />} />
+        <Route path="/flashcards/sets/:topicId/:contentType" element={<FlashcardBookView />} />
+        <Route path="/flashcards/history" element={<FlashcardBookView />} />
+        <Route path="/flashcards/test/history" element={<FlashcardBookView />} />
+        <Route path="/flashcards/study/:topicId/:contentType" element={<FlashcardBookView />} />
+        <Route path="/flashcards/study/:topicId" element={<FlashcardBookView />} />
+        <Route path="/flashcards/test/:topicId/:contentType" element={<FlashcardBookView />} />
 
         {/* Kho học liệu (Learning Topics & Content) */}
         <Route path="/learning" element={<React.Suspense fallback={<div className="p-8 text-sumi-muted" role="status">Đang tải kho học liệu…</div>}><Outlet /></React.Suspense>}>
@@ -521,6 +501,7 @@ export const AppRouter: React.FC = () => {
           <Route path="topics" element={<LearningTopicsView />} />
           <Route path="topics/:topicId" element={<LearningTopicContentsView />} />
           <Route path="topics/:topicId/:kind/:contentId" element={<LearningContentDetailView />} />
+          <Route path=":kind/:contentId" element={<LearningContentDetailView />} />
         </Route>
         
         {/* UC07: Xem ho so hoc vien */}

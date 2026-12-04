@@ -34,7 +34,7 @@ public class CreateScenarioLevelConfigDto
 
     public string AiPersona { get; set; } = string.Empty;
 
-    public int CreditCost { get; set; } = 5;
+    public int CreditCost { get; set; } = 0;
 
     public string Status { get; set; } = "Published";
 

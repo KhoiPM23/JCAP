@@ -105,27 +105,35 @@ public sealed class RoleplayEvaluationService : IRoleplayEvaluationService
         var overallScore = calculatedOverallScore;
         var isCapped = false;
 
+        // Buổi gõ phím không chấm Trôi chảy: ba phần còn lại được tính lại theo tỉ lệ (÷0,8),
+        // nên nhãn và số điểm từng phần phải theo trọng số đã tính lại để cộng lại ra đúng điểm tổng.
+        var missionShown = isVoiceExempt ? ClampAndRound(missionCompletionPoints / 0.80) : missionCompletionPoints;
+        var linguisticShown = isVoiceExempt ? ClampAndRound(linguisticPoints / 0.80) : linguisticPoints;
+        var autonomyShown = isVoiceExempt
+            ? calculatedOverallScore - missionShown - linguisticShown
+            : autonomyPoints;
+
         var adjustments = new List<ScoreAdjustmentItemDto>
         {
             new()
             {
-                Category = "Nhiệm vụ kịch bản (40%)",
+                Category = isVoiceExempt ? "Nhiệm vụ kịch bản (50%)" : "Nhiệm vụ kịch bản (40%)",
                 Description = allMissionsCompleted
                     ? $"Hoàn thành trọn vẹn {normalizedCompletedMissionCount}/{normalizedTotalMissionCount} mục tiêu kịch bản"
                     : $"Hoàn thành {normalizedCompletedMissionCount}/{normalizedTotalMissionCount} mục tiêu (Cần xong 100% để đạt)",
-                DeltaPoints = missionCompletionPoints
+                DeltaPoints = missionShown
             },
             new()
             {
-                Category = "Chuẩn xác Ngôn ngữ & Văn phong (30%)",
+                Category = isVoiceExempt ? "Chuẩn xác Ngôn ngữ & Văn phong (37,5%)" : "Chuẩn xác Ngôn ngữ & Văn phong (30%)",
                 Description = $"Ngữ pháp & Trợ từ ({grammarScore}/100), Từ vựng ({vocabularyScore}/100), Văn phong & Lịch sự ({impressionScore}/100)",
-                DeltaPoints = linguisticPoints
+                DeltaPoints = linguisticShown
             },
             new()
             {
-                Category = "Độ trôi chảy & Phản xạ (20%)",
+                Category = isVoiceExempt ? "Độ trôi chảy & Phản xạ (không tính)" : "Độ trôi chảy & Phản xạ (20%)",
                 Description = isVoiceExempt
-                    ? "Miễn trừ chấm âm học (chỉ gõ phím hoặc chưa thu âm — tính điểm theo 3 trụ cột còn lại)"
+                    ? "Buổi gõ phím không chấm Trôi chảy; ba phần còn lại được tính lại theo tỉ lệ"
                     : (avgPace >= 1.0 && avgLatency >= 0.8)
                         ? $"Tốc độ phát âm: {avgPace:F1} âm/giây · Phản xạ: ~{avgLatency:F1}s ({fluencyScore}/100)"
                         : (avgPace >= 1.0)
@@ -135,11 +143,11 @@ public sealed class RoleplayEvaluationService : IRoleplayEvaluationService
             },
             new()
             {
-                Category = "Tự chủ & Khả năng Độc lập (10%)",
+                Category = isVoiceExempt ? "Tự chủ & Khả năng Độc lập (12,5%)" : "Tự chủ & Khả năng Độc lập (10%)",
                 Description = autonomyScore >= 95
                     ? $"Tự chủ đối thoại xuất sắc ({autonomyScore}/100), không phụ thuộc gợi ý"
                     : $"Có dùng trợ giúp gợi ý đối thoại ({autonomyScore}/100)",
-                DeltaPoints = autonomyPoints
+                DeltaPoints = autonomyShown
             }
         };
 
@@ -165,6 +173,7 @@ public sealed class RoleplayEvaluationService : IRoleplayEvaluationService
             AverageLatencySeconds = avgLatency,
             AveragePace = avgPace,
             IsCappedDueToIncomplete = isCapped,
+            IsVoiceExempt = isVoiceExempt,
             FinalOverallScore = overallScore,
             Adjustments = adjustments
         };

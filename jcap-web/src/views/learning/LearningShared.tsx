@@ -9,10 +9,11 @@ import './learning.css';
 
 const listScrollPositions = new Map<string, number>();
 
-export function useLearningResource<T>(path: string, delay = 0) {
+export function useLearningResource<T>(path: string | null, delay = 0) {
   const [retry, setRetry] = useState(0);
   const [state, setState] = useState<{ path: string; data: T | null; loading: boolean; error: LearnerLearningError | null }>({ path: '', data: null, loading: true, error: null });
   useEffect(() => {
+    if (path === null) return;
     const controller = new AbortController();
     setState({ path, data: null, loading: true, error: null });
     const timer = window.setTimeout(() => {
@@ -21,7 +22,7 @@ export function useLearningResource<T>(path: string, delay = 0) {
     }, delay);
     return () => { window.clearTimeout(timer); controller.abort(); };
   }, [path, delay, retry]);
-  return { ...(state.path === path ? state : { data: null, loading: true, error: null }), reload: () => setRetry(n => n + 1) };
+  return { ...(state.path === path ? state : { data: null, loading: path !== null, error: null }), reload: () => setRetry(n => n + 1) };
 }
 export function LearningPage({ children, rememberScroll = false }: { children: ReactNode; rememberScroll?: boolean }) {
   const { pathname, search } = useLocation();
@@ -46,7 +47,16 @@ export function LearningPage({ children, rememberScroll = false }: { children: R
   return <div ref={content} className="lc-page"><div className="lc-container">{children}</div></div>;
 }
 export function LevelBadge({ level }: { level: string }) {
-  return level === 'N5' || level === 'N4' || level === 'N3' ? <JlptBadge level={level} /> : <span className="lc-level">{level}</span>;
+  const upper = String(level || 'N5').toUpperCase();
+  if (upper === 'N5' || upper === 'N4' || upper === 'N3') {
+    return <JlptBadge level={upper} />;
+  }
+  const extraCls = upper === 'N1' ? 'bg-shu-soft text-shu' : 'bg-ai-soft text-ai';
+  return (
+    <span className={`jc-jlpt ${extraCls}`} title={`Trình độ JLPT ${upper}`}>
+      {upper}
+    </span>
+  );
 }
 export function LearningLoading() { return <div className="lc-loading" role="status"><Icon name="progress_activity" spin size={24} /><span>Đang tải học liệu…</span></div>; }
 export function LearningFailure({ error, reload, back }: { error: LearnerLearningError; reload: () => void; back: string }) {

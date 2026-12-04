@@ -363,7 +363,11 @@ namespace JCAP.Services.Implementations
 
             int pageSize = 10,
 
-            bool? passStatus = null)
+            bool? passStatus = null,
+
+            string? jlptLevel = null,
+
+            string? search = null)
 
         {
 
@@ -383,6 +387,20 @@ namespace JCAP.Services.Implementations
 
                 query = query.Where(result => result.PassStatus == passStatus.Value);
 
+            }
+
+            // Lọc trên toàn bộ lịch sử (không chỉ trang đang xem)
+            var level = jlptLevel?.Trim().ToUpperInvariant();
+            if (level is "N5" or "N4" or "N3" or "N2" or "N1")
+            {
+                query = query.Where(result => result.JLPTLevel == level);
+            }
+
+            var keyword = search?.Trim();
+            if (!string.IsNullOrEmpty(keyword))
+            {
+                if (keyword.Length > 100) keyword = keyword[..100];
+                query = query.Where(result => result.ScenarioTitle.Contains(keyword));
             }
 
             var totalCount = await query.CountAsync();
@@ -422,6 +440,8 @@ namespace JCAP.Services.Implementations
             {
 
                 item.CompletedAt = AsUtc(item.CompletedAt);
+
+                item.KanjiRank = RoleplayRankPolicy.KanjiRank(item.OverallScore);
 
             }
 
@@ -506,6 +526,9 @@ namespace JCAP.Services.Implementations
 
             int scenarioLevelConfigId = 0;
 
+            // Chấm lại để dựng bảng cách tính điểm: dùng đúng cờ "kết thúc tự nhiên" như lúc chấm thật
+            bool naturallyConcluded = result.PassStatus;
+
             if (result.RoleplaySessionId > 0)
 
             {
@@ -523,6 +546,8 @@ namespace JCAP.Services.Implementations
                         Config = s.ScenarioLevelConfiguration,
 
                         ConfigId = s.ScenarioLevelConfigurationId ?? 0,
+
+                        NaturallyConcluded = s.IsNaturallyConcluded,
 
                         SessionMissions = s.SessionMissions
 
@@ -581,6 +606,8 @@ namespace JCAP.Services.Implementations
                 if (sessionData != null)
 
                 {
+
+                    naturallyConcluded = sessionData.NaturallyConcluded;
 
                     scenarioId = sessionData.Config?.ScenarioId ?? 0;
 
@@ -711,7 +738,7 @@ namespace JCAP.Services.Implementations
 
                     allMissions.Count,
 
-                    result.PassStatus)
+                    naturallyConcluded)
 
                 : null;
 
@@ -1050,29 +1077,9 @@ namespace JCAP.Services.Implementations
             }
 
             
-            var finalScore = result.OverallScore;
-            string hankoType;
-            string kanjiRank;
-            string hankoText;
-
-            if (finalScore >= 90)
-            {
-                hankoType = "Master";
-                kanjiRank = finalScore >= 95 ? "極" : "優";
-                hankoText = "大変よくできました";
-            }
-            else if (finalScore >= 70)
-            {
-                hankoType = "Pass";
-                kanjiRank = finalScore >= 80 ? "良" : "可";
-                hankoText = "合格";
-            }
-            else
-            {
-                hankoType = "Improve";
-                kanjiRank = "研";
-                hankoText = "精進";
-            }
+            var kanjiRank = RoleplayRankPolicy.KanjiRank(result.OverallScore);
+            var (hankoType, hankoText) = RoleplayRankPolicy.HankoStamp(result.PassStatus, result.OverallScore);
+            var (omikujiRank, omikujiCredits) = RoleplayRankPolicy.Omikuji(result.OverallScore);
 
             List<LearnerBehaviorSignal> signals = [];
             if (result.RoleplaySessionId > 0)
@@ -1168,6 +1175,10 @@ namespace JCAP.Services.Implementations
                 HankoStampType = hankoType,
                 KanjiRank = kanjiRank,
                 HankoStampText = hankoText,
+                OmikujiRank = omikujiRank,
+                OmikujiRewardCredits = result.OmikujiRewardCredits ?? omikujiCredits,
+                OmikujiClaimedAt = result.OmikujiClaimedAt.HasValue ? AsUtc(result.OmikujiClaimedAt.Value) : null,
+                OmikujiClaimAction = result.OmikujiClaimAction,
                 CompetencyBadges = badges,
                 TopicCode = topicCode,
                 TopicName = dbTopic?.Name ?? topicMeta.Name,

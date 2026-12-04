@@ -1,10 +1,10 @@
+import { resolveApiUrl } from '../utils/apiBase';
+
 // ============================================================================
-// Mock Store cho Quản lý & Cài đặt Thông báo Hệ thống (Admin cài đặt -> Hiển thị bên Learner)
-// - Admin cấu hình thông báo tại /admin/notifications
-// - Thông báo hiển thị ở biểu tượng Chuông góc trên cùng bên phải màn hình Trang chủ / Hành trình (Learner)
-// - Có chấm đỏ khi có thông báo chưa đọc
-// - Mốc thời gian thực tế: hiển thị rõ ràng ngày giờ tạo / ngày bắt đầu / ngày kết thúc
-// - Đồng bộ 2 chiều tức thời giữa 2 role (Admin lưu / sửa -> Learner nhận ngay lập tức qua CustomEvent & storage)
+// Store & API Client cho Quản lý Thông báo Hệ thống (Admin -> Learner qua Backend DB)
+// - Admin cấu hình thông báo tại /admin/notifications -> lưu trực tiếp DB qua /api/admin/notifications
+// - Learner nhận thông báo đồng bộ qua mạng Internet từ /api/notifications/active
+// - Trạng thái đã đọc được lưu theo từng User trên DB qua /api/notifications/{id}/read
 // ============================================================================
 
 export type NotificationStyleType = 'ANNOUNCEMENT' | 'MAINTENANCE' | 'PROMOTION';
@@ -192,12 +192,16 @@ const d2End = new Date(now.getTime() + 2 * 3600 * 1000); // 2 giờ tới
 const d3 = new Date(now.getTime() - 24 * 3600 * 1000); // 1 ngày trước
 const d3End = new Date(now.getTime() + 6 * 24 * 3600 * 1000); // 6 ngày tới
 
+const LEGACY_COMMUNITY_URL = 'https://jcap.edu.vn/support-community';
+const getCommunityUrl = () =>
+  typeof window !== 'undefined' ? `${window.location.origin}/community` : '/community';
+
 const DEFAULT_NOTIFICATIONS: NotificationItem[] = [
   {
     id: 'NOTIF-1001',
     title: 'Cập nhật Bản đồ Hành trình & Hội thoại AI',
     content:
-      'Hệ thống vừa cập nhật thêm dữ liệu địa danh mới trên Bản đồ Hành trình và tối ưu hóa độ trễ phản hồi hội thoại AI.\nTham gia cộng đồng học viên để chia sẻ kinh nghiệm học tập:\nhttps://jcap.edu.vn/support-community',
+      `Hệ thống vừa cập nhật thêm dữ liệu địa danh mới trên Bản đồ Hành trình và tối ưu hóa độ trễ phản hồi hội thoại AI.\nTham gia cộng đồng học viên để chia sẻ kinh nghiệm học tập:\n${getCommunityUrl()}`,
     styleType: 'ANNOUNCEMENT',
     placements: ['HOME_DASHBOARD'],
     startAt: toLocalISOString(d1),
@@ -248,7 +252,21 @@ export function getNotifications(): NotificationItem[] {
       return [...DEFAULT_NOTIFICATIONS];
     }
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) return parsed;
+    if (Array.isArray(parsed)) {
+      const communityUrl = getCommunityUrl();
+      let migrated = false;
+      const normalized = parsed.map((item) => {
+        if (item && typeof item.content === 'string' && item.content.includes(LEGACY_COMMUNITY_URL)) {
+          migrated = true;
+          return { ...item, content: item.content.replaceAll(LEGACY_COMMUNITY_URL, communityUrl) };
+        }
+        return item;
+      });
+      if (migrated) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+      }
+      return normalized;
+    }
   } catch (e) {
     console.error('Lỗi đọc mock notifications:', e);
   }
@@ -405,4 +423,172 @@ export function deleteNotification(id: string): boolean {
 export function resetDefaultNotifications() {
   saveNotifications([...DEFAULT_NOTIFICATIONS]);
   clearAllReadStatus();
+}
+
+// ============================================================================
+// REAL BACKEND API (Đồng bộ qua DB cho mọi máy/trình duyệt khi deploy lên Internet)
+// ============================================================================
+
+function getAuthHeaders(): Record<string, string> {
+  const token = localStorage.getItem('jcap_token');
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  return headers;
+}
+
+/** Chuyển chuỗi ISO UTC từ server sang định dạng YYYY-MM-DDTHH:mm cho input datetime-local */
+export function toDatetimeLocalInput(iso?: string | null): string {
+  if (!iso || !iso.trim()) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+/** Chuyển giá trị từ input datetime-local sang ISO UTC gửi lên server (hoặc '' để xoá lịch) */
+function toUtcIsoPayload(raw?: string): string {
+  if (!raw || !raw.trim()) return '';
+  const d = new Date(raw.trim());
+  if (Number.isNaN(d.getTime())) return raw.trim();
+  return d.toISOString();
+}
+
+/** Kiểm tra xem thông báo có cấu hình hiển thị tại đường dẫn hiện tại hay không */
+export function matchesPlacementPath(item: NotificationItem, pathname: string): boolean {
+  if (!Array.isArray(item.placements) || item.placements.length === 0) return false;
+  return item.placements.some((key) => {
+    if (key === 'HOME_DASHBOARD' && pathname === '/') return true;
+    const meta = PLACEMENT_MAP[key];
+    if (!meta) return false;
+    return meta.learnerPathPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+  });
+}
+
+export async function fetchAdminNotifications(): Promise<NotificationItem[]> {
+  const res = await fetch(resolveApiUrl('/api/admin/notifications'), {
+    headers: getAuthHeaders(),
+  });
+  const json = await res.json().catch(() => null);
+  if (!res.ok || !json?.success) {
+    throw new Error(json?.message || `Không thể tải danh sách thông báo (${res.status})`);
+  }
+  return Array.isArray(json.data) ? json.data : [];
+}
+
+export async function createNotificationApi(
+  input: Omit<NotificationItem, 'id' | 'createdAt' | 'updatedAt'>,
+): Promise<NotificationItem> {
+  const res = await fetch(resolveApiUrl('/api/admin/notifications'), {
+    method: 'POST',
+    headers: getAuthHeaders(),
+    body: JSON.stringify({
+      ...input,
+      startAt: toUtcIsoPayload(input.startAt),
+      endAt: toUtcIsoPayload(input.endAt),
+    }),
+  });
+  const json = await res.json().catch(() => null);
+  if (!res.ok || !json?.success || !json.data) {
+    throw new Error(json?.message || `Không thể tạo thông báo (${res.status})`);
+  }
+  emitChange();
+  return json.data as NotificationItem;
+}
+
+export async function updateNotificationApi(
+  id: string,
+  patch: Partial<Omit<NotificationItem, 'id' | 'createdAt'>>,
+): Promise<NotificationItem> {
+  const payload: Record<string, unknown> = { ...patch };
+  if (patch.startAt !== undefined) payload.startAt = toUtcIsoPayload(patch.startAt);
+  if (patch.endAt !== undefined) payload.endAt = toUtcIsoPayload(patch.endAt);
+
+  const res = await fetch(resolveApiUrl(`/api/admin/notifications/${encodeURIComponent(id)}`), {
+    method: 'PUT',
+    headers: getAuthHeaders(),
+    body: JSON.stringify(payload),
+  });
+  const json = await res.json().catch(() => null);
+  if (!res.ok || !json?.success || !json.data) {
+    throw new Error(json?.message || `Không thể cập nhật thông báo (${res.status})`);
+  }
+  emitChange();
+  return json.data as NotificationItem;
+}
+
+export async function deleteNotificationApi(id: string): Promise<void> {
+  const res = await fetch(resolveApiUrl(`/api/admin/notifications/${encodeURIComponent(id)}`), {
+    method: 'DELETE',
+    headers: getAuthHeaders(),
+  });
+  const json = await res.json().catch(() => null);
+  if (!res.ok || !json?.success) {
+    throw new Error(json?.message || `Không thể xoá thông báo (${res.status})`);
+  }
+  emitChange();
+}
+
+export async function resetAllReadStatusApi(): Promise<void> {
+  const res = await fetch(resolveApiUrl('/api/admin/notifications/reset-reads'), {
+    method: 'POST',
+    headers: getAuthHeaders(),
+  });
+  const json = await res.json().catch(() => null);
+  if (!res.ok || !json?.success) {
+    throw new Error(json?.message || `Không thể đặt lại trạng thái đã đọc (${res.status})`);
+  }
+  clearAllReadStatus();
+}
+
+export async function fetchActiveLearnerNotifications(): Promise<{
+  items: NotificationItem[];
+  readIds: string[];
+}> {
+  const token = localStorage.getItem('jcap_token');
+  if (!token) return { items: [], readIds: [] };
+
+  try {
+    const res = await fetch(resolveApiUrl('/api/notifications/active'), {
+      headers: getAuthHeaders(),
+    });
+    const json = await res.json().catch(() => null);
+    if (!res.ok || !json?.success || !json.data) {
+      return { items: [], readIds: [] };
+    }
+    return {
+      items: Array.isArray(json.data.items) ? json.data.items : [],
+      readIds: Array.isArray(json.data.readIds) ? json.data.readIds : [],
+    };
+  } catch {
+    return { items: [], readIds: [] };
+  }
+}
+
+export async function markNotificationAsReadApi(id: string): Promise<void> {
+  const token = localStorage.getItem('jcap_token');
+  if (!token) return;
+  try {
+    await fetch(resolveApiUrl(`/api/notifications/${encodeURIComponent(id)}/read`), {
+      method: 'POST',
+      headers: getAuthHeaders(),
+    });
+  } catch {
+    // ignore transient network errors
+  }
+}
+
+export async function markAllNotificationsAsReadApi(): Promise<void> {
+  const token = localStorage.getItem('jcap_token');
+  if (!token) return;
+  try {
+    await fetch(resolveApiUrl('/api/notifications/read-all'), {
+      method: 'POST',
+      headers: getAuthHeaders(),
+    });
+  } catch {
+    // ignore transient network errors
+  }
 }

@@ -5,10 +5,21 @@ import { usePhoneViewport } from '../hooks/usePhoneViewport';
 import { placementTestService } from '../services/placementTestService';
 import { formatDateTime } from '../utils/dateUtils';
 import type {
+  PlacementAssessmentMode,
   PlacementTestHistoryItemDto,
   PlacementTestHistoryDetailDto,
   PlacementTestStatusDto,
 } from '../types/placementTest';
+
+const getHistoryModeBadge = (mode?: PlacementAssessmentMode | string | null) => {
+  if (mode === 'LevelUpReassessment') {
+    return { label: 'Nâng trình', cls: 'bg-emerald-100 text-emerald-800 border border-emerald-200' };
+  }
+  if (mode === 'PracticeRetake') {
+    return { label: 'Luyện lại', cls: 'bg-amber-100 text-amber-800 border border-amber-200' };
+  }
+  return { label: 'Đầu vào', cls: 'bg-blue-100 text-blue-800 border border-blue-200' };
+};
 
 export const PlacementTestHistoryView: React.FC = () => {
   const navigate = useNavigate();
@@ -77,11 +88,11 @@ export const PlacementTestHistoryView: React.FC = () => {
   }, [selectedSessionId]);
 
   // Retake test (starts a fresh session and redirects)
-  const handleRetake = async () => {
+  const handleRetake = async (mode?: PlacementAssessmentMode) => {
     if (retaking) return;
     setRetaking(true);
     try {
-      const res = await placementTestService.startOrResume(true);
+      const res = await placementTestService.startOrResume(true, mode);
       if (res.success) {
         navigate('/placement-test');
       } else {
@@ -136,17 +147,12 @@ export const PlacementTestHistoryView: React.FC = () => {
               <span>Tiếp tục bài đang dở</span>
             </button>
           )}
-          {(ptStatus?.canStartOrRetake ?? true) && (
+          {ptStatus?.placementTestStatus !== 'Completed' ? (
             <button
               type="button"
-              onClick={mobile ? () => setConfirmRetake(true) : handleRetake}
+              onClick={mobile ? () => setConfirmRetake(true) : () => void handleRetake()}
               disabled={retaking}
               className="inline-flex items-center gap-2 rounded-xl bg-[var(--ai)] px-4 py-2.5 text-sm font-bold text-[var(--on-ai)] shadow-sm hover:bg-[var(--ai-hover)] transition cursor-pointer disabled:opacity-50"
-              title={
-                ptStatus?.activeSessionId
-                  ? 'Huỷ bài đang dở (không lưu vào lịch sử) và làm lại từ đầu'
-                  : 'Bắt đầu một phiên Placement Test mới'
-              }
             >
               <span>✨</span>
               <span>
@@ -154,9 +160,37 @@ export const PlacementTestHistoryView: React.FC = () => {
                   ? 'Đang khởi tạo…'
                   : ptStatus?.activeSessionId
                   ? 'Làm lại bài mới (Huỷ bài cũ)'
-                  : 'Làm lại bài đánh giá'}
+                  : 'Bắt đầu bài đánh giá'}
               </span>
             </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => void handleRetake('LevelUpReassessment')}
+                disabled={retaking || !(ptStatus?.reassessmentProgress?.isReassessmentUnlocked ?? false)}
+                className="inline-flex items-center gap-2 rounded-xl bg-[var(--ai)] px-4 py-2.5 text-sm font-bold text-[var(--on-ai)] shadow-sm hover:bg-[var(--ai-hover)] transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+                title={
+                  ptStatus?.reassessmentProgress?.isReassessmentUnlocked
+                    ? 'Thực hiện Đánh giá nâng trình chính thức'
+                    : `Cần ${ptStatus?.reassessmentProgress?.requiredStandardSessions ?? 3} phiên hội thoại thường hoặc đợi ${ptStatus?.reassessmentProgress?.daysRemaining ?? 14} ngày`
+                }
+              >
+                <span>✨</span>
+                <span>{retaking ? 'Đang khởi tạo…' : 'Đánh giá nâng trình'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleRetake('PracticeRetake')}
+                disabled={retaking || !(ptStatus?.canStartPracticeRetake ?? false)}
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-bold text-[var(--sumi)] shadow-xs hover:border-[var(--ai)] hover:text-[var(--ai)] transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <span>🔄</span>
+                <span>
+                  {`Luyện lại (còn ${ptStatus?.dailyPracticeRemaining ?? 0}/${ptStatus?.dailyPracticeLimit ?? 2} hôm nay)`}
+                </span>
+              </button>
+            </>
           )}
         </div>
       </div>
@@ -180,7 +214,7 @@ export const PlacementTestHistoryView: React.FC = () => {
           </p>
           <button
             type="button"
-            onClick={mobile ? () => navigate('/placement-test') : handleRetake}
+            onClick={mobile ? () => navigate('/placement-test') : () => void handleRetake()}
             className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--ai)] px-5 py-2.5 text-sm font-bold text-[var(--on-ai)] hover:bg-[var(--ai-hover)] transition cursor-pointer"
           >
             Bắt đầu làm bài kiểm tra ngay
@@ -217,9 +251,14 @@ export const PlacementTestHistoryView: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[var(--sumi-faint)]">
-                        Phiên #{s.sessionId}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs font-bold text-[var(--sumi-faint)]">
+                          Phiên #{s.sessionId}
+                        </span>
+                        <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${getHistoryModeBadge(s.assessmentMode).cls}`}>
+                          {getHistoryModeBadge(s.assessmentMode).label}
+                        </span>
+                      </div>
                       <span className="text-xs text-[var(--sumi-muted)]">
                         {formatDate(s.completedAt || s.createdAt)}
                       </span>
@@ -282,9 +321,12 @@ export const PlacementTestHistoryView: React.FC = () => {
                 <div className="overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--paper-50)] p-6 shadow-sm">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] pb-5">
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="text-xs font-bold uppercase tracking-wider text-[var(--sumi-faint)]">
                           Kết luận xếp lớp phiên #{detail.sessionId}
+                        </span>
+                        <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${getHistoryModeBadge(detail.assessmentMode).cls}`}>
+                          {getHistoryModeBadge(detail.assessmentMode).label}
                         </span>
                         <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800">
                           {detail.status === 'Completed' ? 'Hoàn thành trọn vẹn' : detail.status}

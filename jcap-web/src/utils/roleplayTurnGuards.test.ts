@@ -13,7 +13,7 @@ import {
 } from './roleplayTurnGuards.ts';
 
 describe('roleplayTurnGuards (#194, #153, #195, #172, #173, #155)', () => {
-  it('#194/#153: canSendRoleplayTurn blocks 0-credit non-sub learners and quota-blocked users while allowing Admin & active-sub', () => {
+  it('#194/#153: canSendRoleplayTurn enforces >=5 credit minimum and AllowAutoUseExtraCredits toggle while allowing Admin & active-sub with quota', () => {
     assert.equal(
       canSendRoleplayTurn({ isAdmin: true, hasActiveSubscription: false, creditBalance: 0 }),
       true
@@ -22,21 +22,36 @@ describe('roleplayTurnGuards (#194, #153, #195, #172, #173, #155)', () => {
       canSendRoleplayTurn({ isAdmin: false, hasActiveSubscription: true, creditBalance: 0 }),
       true
     );
+    // Exhausted sub + toggle OFF -> blocked even with plenty of credits
     assert.equal(
       canSendRoleplayTurn({
         isAdmin: false,
         hasActiveSubscription: true,
+        allowAutoUseExtraCredits: false,
         isSubscriptionQuotaExhausted: true,
-        creditBalance: 0,
+        creditBalance: 50,
       }),
       false
     );
+    // Exhausted sub + toggle ON + < 5 credits -> blocked
     assert.equal(
       canSendRoleplayTurn({
         isAdmin: false,
         hasActiveSubscription: true,
+        allowAutoUseExtraCredits: true,
         isSubscriptionQuotaExhausted: true,
-        creditBalance: 3,
+        creditBalance: 4,
+      }),
+      false
+    );
+    // Exhausted sub + toggle ON + >= 5 credits -> allowed
+    assert.equal(
+      canSendRoleplayTurn({
+        isAdmin: false,
+        hasActiveSubscription: true,
+        allowAutoUseExtraCredits: true,
+        isSubscriptionQuotaExhausted: true,
+        creditBalance: 5,
       }),
       true
     );
@@ -44,8 +59,13 @@ describe('roleplayTurnGuards (#194, #153, #195, #172, #173, #155)', () => {
       canSendRoleplayTurn({ isAdmin: false, hasActiveSubscription: true, creditBalance: 0, isQuotaBlocked: true }),
       false
     );
+    // Non-sub requires >= 5 credits
     assert.equal(
       canSendRoleplayTurn({ isAdmin: false, hasActiveSubscription: false, creditBalance: 0 }),
+      false
+    );
+    assert.equal(
+      canSendRoleplayTurn({ isAdmin: false, hasActiveSubscription: false, creditBalance: 4 }),
       false
     );
     assert.equal(

@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Toast, ToastType } from '../../components/ui/Toast';
+import { Button, EmptyState, Icon } from '../../components/jcap';
 import { adminShadowingService } from '../../services/adminShadowingService';
 import type {
   ShadowingDialogueItem,
@@ -61,6 +62,7 @@ export interface ToastMessage {
 }
 
 export const AdminShadowingListView: React.FC = () => {
+  const navigate = useNavigate();
   const [items, setItems] = useState<ShadowingDialogueItem[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
@@ -1121,17 +1123,22 @@ export const AdminShadowingListView: React.FC = () => {
   // Filter calculations
   const filteredItems = items.filter((item) => {
     const term = searchTerm.trim();
-    if (!term) return true;
-    if (term.length < 2) return false;
-    const q = term.toLowerCase();
-    const matchTitle = item.title.toLowerCase().includes(q);
-    const matchCode = `SHD_${item.id}`.toLowerCase().includes(q);
-    if (!matchTitle && !matchCode) return false;
+    if (term) {
+      if (term.length < 2) return false;
+      const q = term.toLowerCase();
+      const matchTitle = item.title.toLowerCase().includes(q);
+      const matchCode = `SHD_${item.id}`.toLowerCase().includes(q);
+      const matchDesc = (item.sourceDescription || '').toLowerCase().includes(q);
+      if (!matchTitle && !matchCode && !matchDesc) return false;
+    }
     if (filterLevel !== 'ALL' && item.jlptLevel !== filterLevel) return false;
     if (filterStatus === 'ACTIVE' && !item.isActive) return false;
     if (filterStatus === 'INACTIVE' && item.isActive) return false;
     return true;
   });
+
+  const hasFilters =
+    searchTerm.trim() !== '' || filterLevel !== 'ALL' || filterStatus !== 'ALL';
 
   const totalCount = items.length;
   const activeCount = items.filter((i) => i.isActive).length;
@@ -1153,291 +1160,372 @@ export const AdminShadowingListView: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto p-4 sm:p-6 space-y-6 bg-slate-50 min-h-screen">
+    <div className="mx-auto flex max-w-[1230px] flex-col gap-5 text-sumi font-sans pb-10">
       {/* 1. Breadcrumb & Page Header */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium mb-1">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="min-w-0">
+          <div className="flex items-center gap-1.5 text-xs text-sumi-muted font-medium mb-1">
             <span>Quản lý Nội dung</span>
-            <span>&gt;</span>
+            <span>/</span>
             <span>Nội dung Luyện nói</span>
-            <span>&gt;</span>
-            <span className="text-slate-800 font-semibold">Quản lý Shadowing</span>
+            <span>/</span>
+            <span className="text-sumi font-semibold">Quản lý Shadowing</span>
           </div>
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h1 className="text-[26px] leading-[34px] font-bold text-sumi m-0">
               Quản lý Nội dung Shadowing
             </h1>
-            <span className="bg-blue-100 text-[#0878EE] font-bold text-xs px-2.5 py-0.5 rounded-full border border-blue-200">
+            <span className="bg-ai-soft text-ai font-bold text-xs px-2.5 py-0.5 rounded-full border border-ai/20 whitespace-nowrap">
               {totalCount} bài
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-sm text-sumi-muted mt-1 m-0">
             Quản lý danh mục bài hội thoại mẫu, thiết lập vai nhân vật, ngân hàng câu thoại kèm hỗ trợ AI và thu âm giọng chuẩn.
           </p>
         </div>
 
         {/* Action Header Buttons */}
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            to="/shadowing"
-            className="flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 font-semibold border border-slate-300 px-3.5 py-2 rounded-xl text-xs transition shadow-xs cursor-pointer active:scale-98"
+        <div className="flex flex-wrap lg:flex-nowrap items-center gap-2 shrink-0">
+          <Button
+            variant="secondary"
+            size="sm"
+            icon="headphones"
+            className="whitespace-nowrap"
+            onClick={() => navigate('/shadowing')}
             title="Chuyển sang giao diện luyện nói Shadowing của người học để trải nghiệm thực tế"
           >
-            <span>🎧</span>
-            <span>Vào giao diện người học</span>
-          </Link>
-          <button
+            Giao diện học viên
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            icon="upload_file"
+            className="whitespace-nowrap"
             onClick={() => {
               setImportPreview(null);
               setImportError(null);
               setImportFileName('');
               setIsImportModalOpen(true);
             }}
-            className="flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 font-semibold border border-slate-300 px-3.5 py-2 rounded-xl text-xs transition shadow-xs cursor-pointer active:scale-98"
           >
-            <span>📂</span>
-            <span>Nhập tệp</span>
-          </button>
-          <button
+            Nhập tệp
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            icon="download"
+            className="whitespace-nowrap"
             onClick={handleExportExcel}
-            className="flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 font-semibold border border-slate-300 px-3.5 py-2 rounded-xl text-xs transition shadow-xs cursor-pointer active:scale-98"
           >
-            <span>📥</span>
-            <span>Xuất CSV</span>
-          </button>
-          <button
+            Xuất CSV
+          </Button>
+          <Button
+            variant="primary"
+            size="sm"
+            icon="add"
+            className="whitespace-nowrap"
             onClick={handleOpenCreate}
-            className="flex items-center gap-1.5 bg-[#0878EE] hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow-sm cursor-pointer active:scale-98"
           >
-            <span>+</span>
-            <span>Thêm bài Shadowing mới</span>
-          </button>
+            Thêm bài Shadowing mới
+          </Button>
         </div>
       </div>
 
       {/* Alert Messages */}
       {message && (
         <div
-          className={`p-4 rounded-xl text-xs font-medium border flex items-center justify-between shadow-xs ${
+          className={`px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium border flex items-center justify-between gap-2.5 shadow-xs ${
             message.type === 'success'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-              : 'bg-red-50 border-red-200 text-red-800'
+              ? 'bg-success-soft border-success/30 text-success'
+              : 'bg-danger-soft border-danger/30 text-danger'
           }`}
         >
-          <span>{message.type === 'success' ? '✅' : '⚠️'} {message.text}</span>
-          <button onClick={() => setMessage(null)} className="font-bold hover:opacity-75 cursor-pointer">✕</button>
+          <span className="flex items-center gap-2">
+            <Icon name={message.type === 'success' ? 'check_circle' : 'error'} size={18} />
+            <span>{message.text}</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => setMessage(null)}
+            className="font-bold hover:opacity-75 cursor-pointer"
+          >
+            ✕
+          </button>
         </div>
       )}
 
-      {/* 2. Top Metric Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
-          <div className="flex items-start justify-between">
-            <div>
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                TỔNG SỐ BÀI HỘI THOẠI
-              </span>
-              <div className="flex items-baseline gap-1 mt-1">
-                <span className="text-3xl font-extrabold text-slate-900">{totalCount < 10 ? `0${totalCount}` : totalCount}</span>
-                <span className="text-sm font-semibold text-slate-500">bài</span>
-              </div>
+      {/* 2. Top Metric Summary Cards (Quick Filters) */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <button
+          type="button"
+          onClick={() => setFilterStatus('ALL')}
+          className={`flex items-center justify-between gap-3 p-4 rounded-2xl border bg-paper-50 text-left cursor-pointer shadow-xs transition-all ${
+            filterStatus === 'ALL'
+              ? 'border-ai ring-3 ring-ai/15'
+              : 'border-line hover:border-line-strong'
+          }`}
+        >
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-sumi-muted">
+              Tổng số bài hội thoại
             </div>
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0878EE] flex items-center justify-center text-lg border border-blue-100">
-              📄
+            <div className="flex items-baseline gap-1.5 mt-1">
+              <span className="text-2xl font-extrabold text-sumi">{totalCount}</span>
+              <span className="text-xs font-semibold text-sumi-muted">bài</span>
             </div>
           </div>
-          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-            <span>⚙️</span>
-            <span>Hỗ trợ đa vai nhân vật & AI generation</span>
-          </div>
-        </div>
+          <span className="w-11 h-11 rounded-2xl bg-ai-soft text-ai flex items-center justify-center border border-ai/20 shrink-0">
+            <Icon name="description" size={20} />
+          </span>
+        </button>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
-          <div className="flex items-start justify-between">
-            <div>
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                ĐANG HOẠT ĐỘNG
-              </span>
-              <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-3xl font-extrabold text-slate-900">{activeCount < 10 ? `0${activeCount}` : activeCount}</span>
-                <span className="text-sm font-semibold text-slate-500">bài</span>
-              </div>
+        <button
+          type="button"
+          onClick={() => setFilterStatus('ACTIVE')}
+          className={`flex items-center justify-between gap-3 p-4 rounded-2xl border bg-paper-50 text-left cursor-pointer shadow-xs transition-all ${
+            filterStatus === 'ACTIVE'
+              ? 'border-success ring-3 ring-success/15'
+              : 'border-line hover:border-line-strong'
+          }`}
+        >
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-sumi-muted">
+              Đang hoạt động
             </div>
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg border border-emerald-100">
-              ✔
+            <div className="flex items-baseline gap-1.5 mt-1">
+              <span className="text-2xl font-extrabold text-success">{activeCount}</span>
+              <span className="text-xs font-semibold text-sumi-muted">bài</span>
             </div>
           </div>
-          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span>Sẵn sàng cho người học truy cập</span>
-          </div>
-        </div>
+          <span className="w-11 h-11 rounded-2xl bg-success-soft text-success flex items-center justify-center border border-success/20 shrink-0">
+            <Icon name="check_circle" size={20} />
+          </span>
+        </button>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
-          <div className="flex items-start justify-between">
-            <div>
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                ĐÃ ẨN / TẠM NGƯNG
-              </span>
-              <div className="flex items-baseline gap-1 mt-1">
-                <span className="text-3xl font-extrabold text-slate-900">{inactiveCount < 10 ? `0${inactiveCount}` : inactiveCount}</span>
-                <span className="text-sm font-semibold text-slate-500">bài</span>
-              </div>
+        <button
+          type="button"
+          onClick={() => setFilterStatus('INACTIVE')}
+          className={`flex items-center justify-between gap-3 p-4 rounded-2xl border bg-paper-50 text-left cursor-pointer shadow-xs transition-all ${
+            filterStatus === 'INACTIVE'
+              ? 'border-warning ring-3 ring-warning/15'
+              : 'border-line hover:border-line-strong'
+          }`}
+        >
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-sumi-muted">
+              Đã ẩn / Tạm ngưng
             </div>
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg border border-amber-100">
-              👁️‍🗨️
+            <div className="flex items-baseline gap-1.5 mt-1">
+              <span className="text-2xl font-extrabold text-sumi-muted">{inactiveCount}</span>
+              <span className="text-xs font-semibold text-sumi-muted">bài</span>
             </div>
           </div>
-          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-amber-700 font-medium">
-            <span>ℹ️</span>
-            <span>{inactiveCount > 0 ? `${inactiveCount} bài tạm ẩn` : 'Tất cả bài học đang hiển thị'}</span>
-          </div>
-        </div>
+          <span className="w-11 h-11 rounded-2xl bg-paper-200 text-sumi-muted flex items-center justify-center border border-line shrink-0">
+            <Icon name="visibility_off" size={20} />
+          </span>
+        </button>
       </div>
 
       {/* 3. Search & Filter Bar Row */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-        <div className="relative flex-1">
-          <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 text-sm">
-            🔍
+      <div className="bg-paper-50 rounded-2xl border border-line p-3.5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="relative flex-1 max-w-md">
+          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sumi-faint pointer-events-none flex">
+            <Icon name="search" size={16} />
           </span>
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Tìm theo tiêu đề bài học, mã bài, từ khóa..."
-            className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0878EE] transition"
+            placeholder="Tìm theo tiêu đề bài học, mã SHD, bối cảnh..."
+            className="w-full pl-9 pr-8 py-2 bg-paper-100 border border-line rounded-xl text-sm text-sumi placeholder:text-sumi-faint outline-none focus:bg-paper-50 focus:border-ai focus:ring-2 focus:ring-ai/20 transition"
           />
+          {searchTerm && (
+            <button
+              type="button"
+              onClick={() => setSearchTerm('')}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-sumi-faint hover:text-sumi text-xs cursor-pointer"
+              title="Xóa từ khóa"
+            >
+              ✕
+            </button>
+          )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <select
-            value={filterLevel}
-            onChange={(e) => setFilterLevel(e.target.value)}
-            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0878EE] cursor-pointer"
-          >
-            <option value="ALL">Cấp độ: Tất cả JLPT</option>
-            <option value="N5">JLPT N5</option>
-            <option value="N4">JLPT N4</option>
-            <option value="N3">JLPT N3</option>
-          </select>
+        <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-sumi-muted">
+          <div className="flex items-center gap-1.5">
+            <span>TRÌNH ĐỘ:</span>
+            <div className="inline-flex rounded-xl border border-line p-0.5 bg-paper-100">
+              {(['ALL', 'N5', 'N4', 'N3'] as const).map((lv) => (
+                <button
+                  key={lv}
+                  type="button"
+                  onClick={() => setFilterLevel(lv)}
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    filterLevel === lv
+                      ? 'bg-ai text-on-ai shadow-xs'
+                      : 'text-sumi-muted hover:text-sumi'
+                  }`}
+                >
+                  {lv === 'ALL' ? 'Tất cả' : lv}
+                </button>
+              ))}
+            </div>
+          </div>
 
-          <select
-            value={filterStatus}
-            onChange={(e) => setFilterStatus(e.target.value)}
-            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0878EE] cursor-pointer"
-          >
-            <option value="ALL">Trạng thái: Tất cả</option>
-            <option value="ACTIVE">Hoạt động</option>
-            <option value="INACTIVE">Đã ẩn / Tạm ngưng</option>
-          </select>
+          <div className="flex items-center gap-1.5">
+            <span>TRẠNG THÁI:</span>
+            <div className="inline-flex rounded-xl border border-line p-0.5 bg-paper-100">
+              {([
+                { id: 'ALL', label: 'Tất cả' },
+                { id: 'ACTIVE', label: 'Hoạt động' },
+                { id: 'INACTIVE', label: 'Tạm ngưng' },
+              ] as const).map((st) => (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => setFilterStatus(st.id)}
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap ${
+                    filterStatus === st.id
+                      ? 'bg-ai text-on-ai shadow-xs'
+                      : 'text-sumi-muted hover:text-sumi'
+                  }`}
+                >
+                  {st.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
-          <button
-            onClick={resetFilters}
-            title="Đặt lại bộ lọc"
-            className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs transition cursor-pointer border border-slate-200"
-          >
-            🔄
-          </button>
+          {hasFilters && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              title="Đặt lại bộ lọc"
+              className="p-2 bg-paper-100 hover:bg-paper-200 text-sumi-muted hover:text-sumi rounded-xl transition cursor-pointer border border-line flex items-center justify-center"
+            >
+              <Icon name="refresh" size={16} />
+            </button>
+          )}
         </div>
       </div>
 
       {/* 4. Main Data Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div className="bg-paper-50 rounded-2xl border border-line shadow-xs overflow-hidden">
         {isLoading ? (
-          <div className="p-12 text-center text-slate-400 text-xs">
-            <span className="inline-block animate-spin text-lg mb-2">⏳</span>
-            <p>Đang tải danh mục Shadowing...</p>
+          <div className="flex items-center justify-center gap-3 py-16 text-sumi-muted">
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-line-strong border-t-ai" />
+            <span className="text-sm font-medium">Đang tải danh mục Shadowing...</span>
           </div>
         ) : filteredItems.length === 0 ? (
-          <div className="p-12 text-center text-slate-400 text-xs">
-            <span className="text-3xl mb-2 block">📭</span>
-            <p>Không tìm thấy bài học Shadowing nào phù hợp.</p>
+          <div className="py-12 px-5">
+            <EmptyState
+              icon="search_off"
+              title="Không tìm thấy bài học Shadowing phù hợp"
+              action={
+                hasFilters ? (
+                  <Button variant="secondary" size="sm" onClick={resetFilters}>
+                    Xóa bộ lọc
+                  </Button>
+                ) : (
+                  <Button variant="primary" size="sm" onClick={handleOpenCreate}>
+                    Thêm bài Shadowing đầu tiên
+                  </Button>
+                )
+              }
+            >
+              {hasFilters
+                ? 'Thử đổi từ khóa tìm kiếm hoặc chọn lại bộ lọc phía trên.'
+                : 'Chưa có bài học Shadowing nào trong hệ thống.'}
+            </EmptyState>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                  <th className="py-3 px-4">Bài học</th>
-                  <th className="py-3 px-4">Bối cảnh</th>
-                  <th className="py-3 px-4">Vai hội thoại</th>
-                  <th className="py-3 px-4 text-center">Trạng thái</th>
-                  <th className="py-3 px-4 text-right">Thao tác</th>
+                <tr className="bg-paper-100 border-b border-line text-[11px] font-bold text-sumi-muted uppercase tracking-wider">
+                  <th className="py-3.5 px-4 whitespace-nowrap">Bài học</th>
+                  <th className="py-3.5 px-4 whitespace-nowrap">Bối cảnh</th>
+                  <th className="py-3.5 px-4 whitespace-nowrap">Vai hội thoại</th>
+                  <th className="py-3.5 px-4 text-center whitespace-nowrap">Trạng thái</th>
+                  <th className="py-3.5 px-4 text-center whitespace-nowrap">Thao tác</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
+              <tbody className="divide-y divide-line text-sm">
                 {filteredItems.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50/60 transition">
-                    <td className="py-3 px-4">
-                      <div className="font-bold text-slate-900 flex items-center gap-2">
+                  <tr key={item.id} className="hover:bg-paper-100/70 transition-colors">
+                    <td className="py-3.5 px-4">
+                      <div className="font-bold text-sumi flex items-center gap-2">
                         <span>{item.title}</span>
-                        <span className="bg-blue-50 text-[#0878EE] font-bold text-[10px] px-1.5 py-0.5 rounded border border-blue-200">
+                        <span className="bg-ai-soft text-ai font-bold text-[11px] px-2 py-0.5 rounded-full border border-ai/20 whitespace-nowrap shrink-0">
                           {item.jlptLevel}
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-400 mt-0.5">
-                        Mã: <span className="font-mono text-slate-500 font-semibold">SHD_{item.id}</span> • {item.totalSentences} câu thoại
+                      <div className="text-xs text-sumi-muted mt-0.5 whitespace-nowrap">
+                        Mã: <span className="font-mono text-sumi font-semibold">SHD_{item.id}</span> • {item.totalSentences} câu thoại
                       </div>
                     </td>
-                    <td className="py-3 px-4 max-w-xs truncate text-slate-500">
-                      {item.sourceDescription || '—'}
+                    <td className="py-3.5 px-4 max-w-[260px]">
+                      <div className="text-xs text-sumi-muted line-clamp-2">
+                        {item.sourceDescription || '—'}
+                      </div>
                     </td>
-                    <td className="py-3 px-4">
-                      <div className="flex flex-wrap gap-1">
-                        <span className="bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded text-[10px] font-semibold">
+                    <td className="py-3.5 px-4">
+                      <div className="flex flex-wrap gap-1.5">
+                        <span className="bg-ai-soft text-ai border border-ai/20 px-2 py-0.5 rounded-lg text-[11px] font-semibold whitespace-nowrap">
                           A: {item.speakerRoleA_Name}
                         </span>
-                        <span className="bg-purple-50 text-purple-700 border border-purple-200 px-1.5 py-0.5 rounded text-[10px] font-semibold">
+                        <span className="bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded-lg text-[11px] font-semibold whitespace-nowrap">
                           B: {item.speakerRoleB_Name}
                         </span>
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-center">
+                    <td className="py-3.5 px-4 text-center whitespace-nowrap">
                       {item.isActive ? (
-                        <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full text-[10px] font-bold">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-success bg-success-soft px-2.5 py-1 rounded-full border border-success/30 whitespace-nowrap">
+                          <span className="w-1.5 h-1.5 rounded-full bg-success" />
                           Hoạt động
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-500 border border-slate-200 px-2 py-0.5 rounded-full text-[10px] font-bold">
-                          <span className="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sumi-muted bg-paper-200 px-2.5 py-1 rounded-full border border-line whitespace-nowrap">
+                          <span className="w-1.5 h-1.5 rounded-full bg-sumi-faint" />
                           Tạm ngưng
                         </span>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-right">
-                      <div className="flex items-center justify-end gap-1.5">
+                    <td className="py-3.5 px-4 text-center whitespace-nowrap">
+                      <div className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                         <button
+                          type="button"
                           onClick={() => handleOpenPreview(item.id)}
                           title="Xem chi tiết & âm thanh mẫu"
-                          className="p-1.5 hover:bg-blue-50 text-blue-600 rounded-lg transition border border-transparent hover:border-blue-200 cursor-pointer"
+                          className="p-1.5 hover:bg-ai-soft text-ai rounded-xl transition border border-transparent hover:border-ai/20 cursor-pointer flex items-center justify-center"
                         >
-                          👁️
+                          <Icon name="visibility" size={16} />
                         </button>
                         <Link
                           to={`/shadowing/practice/${item.id}`}
                           target="_blank"
                           title="Luyện thử giao diện học viên"
-                          className="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg transition border border-emerald-200 text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-success-soft hover:bg-success/20 text-success rounded-xl transition border border-success/30 text-xs font-bold cursor-pointer whitespace-nowrap shrink-0"
                         >
-                          <span>🎧</span>
+                          <Icon name="headphones" size={14} />
                           <span>Luyện thử</span>
                         </Link>
                         <button
+                          type="button"
                           onClick={() => handleOpenEdit(item)}
                           title="Chỉnh sửa bài học"
-                          className="p-1.5 hover:bg-slate-100 text-slate-600 rounded-lg transition border border-transparent hover:border-slate-300 cursor-pointer"
+                          className="p-1.5 hover:bg-paper-200 text-sumi-muted hover:text-sumi rounded-xl transition border border-transparent hover:border-line cursor-pointer flex items-center justify-center"
                         >
-                          ✏️
+                          <Icon name="edit" size={16} />
                         </button>
                         <button
+                          type="button"
                           onClick={() => setDeletingItem(item)}
                           title="Vô hiệu hóa (xóa mềm)"
-                          className="p-1.5 hover:bg-red-50 text-red-600 rounded-lg transition border border-transparent hover:border-red-200 cursor-pointer"
+                          className="p-1.5 hover:bg-danger-soft text-danger rounded-xl transition border border-transparent hover:border-danger/30 cursor-pointer flex items-center justify-center"
                         >
-                          🗑️
+                          <Icon name="delete" size={16} />
                         </button>
                       </div>
                     </td>

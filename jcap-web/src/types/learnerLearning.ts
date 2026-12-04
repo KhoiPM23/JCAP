@@ -5,4 +5,4 @@ export interface LearnerPage<T> { items: T[]; total: number; page: number; pageS
 export interface LearnerContentPage { topic: LearnerTopic; contents: LearnerPage<LearnerContentRow> }
 export interface LearnerSource { name: string; version: string; sourceUrl: string; license: string; licenseUrl: string; attribution: string; externalId: string | null }
 export interface LearnerExample { id: number; japaneseText: string; vietnameseTranslation: string | null; furigana: string | null; externalId: string | null; source: LearnerSource | null }
-export interface LearnerContentDetail { topic: LearnerTopic; item: LearnerContentRow; explanation: string | null; usageNotes: string | null; examples: LearnerExample[]; sources: LearnerSource[]; topics: LearnerTopic[]; previousId: number | null; nextId: number | null; previousPage: number; nextPage: number }
+export interface LearnerContentDetail { topic: LearnerTopic | null; item: LearnerContentRow; explanation: string | null; usageNotes: string | null; examples: LearnerExample[]; sources: LearnerSource[]; topics: LearnerTopic[]; previousId: number | null; nextId: number | null; previousPage: number; nextPage: number }

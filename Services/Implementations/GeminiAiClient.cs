@@ -307,9 +307,18 @@ public class GeminiAiClient : IAiClient
             ["temperature"] = request.Temperature
         };
 
+        if (request.Seed.HasValue)
+        {
+            generationConfig["seed"] = request.Seed.Value;
+        }
+
         if (request.ResponseFormat == AiResponseFormat.Json)
         {
             generationConfig["responseMimeType"] = "application/json";
+            if (request.ResponseSchema != null)
+            {
+                generationConfig["responseSchema"] = request.ResponseSchema;
+            }
         }
 
         var thinkingLevel = ResolveThinkingLevel(model);

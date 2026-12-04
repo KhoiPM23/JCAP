@@ -22,4 +22,10 @@ public class LearnerLearningController(LearnerLearningService service) : Control
     public Task<IActionResult> Contents(int topicId, string kind, [FromQuery] LearnerContentQuery q, CancellationToken ct) => Run(() => service.ContentsAsync(topicId, kind, q, ct));
     [HttpGet("topics/{topicId:int}/{kind:regex(^(vocabularies|grammars)$)}/{id:int}")]
     public Task<IActionResult> Detail(int topicId, string kind, int id, [FromQuery] LearnerContentQuery q, CancellationToken ct) => Run(() => service.DetailAsync(topicId, kind, id, q, ct));
+    [HttpGet("{kind:regex(^(vocabularies|grammars)$)}")]
+    public Task<IActionResult> Search(string kind, [FromQuery] LearnerLibraryQuery q, CancellationToken ct)
+        => Run(() => service.SearchAsync(kind, q, ct));
+    [HttpGet("{kind:regex(^(vocabularies|grammars)$)}/{id:int}")]
+    public Task<IActionResult> LibraryDetail(string kind, int id, [FromQuery] LearnerLibraryQuery q, CancellationToken ct)
+        => Run(() => service.LibraryDetailAsync(kind, id, q, ct));
 }

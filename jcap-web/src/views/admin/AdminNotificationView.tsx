@@ -7,29 +7,30 @@ import {
   STYLE_TYPE_META,
   PLACEMENT_OPTIONS,
   PLACEMENT_MAP,
-  getNotifications,
-  createNotification,
-  updateNotification,
-  deleteNotification,
+  fetchAdminNotifications,
+  createNotificationApi,
+  updateNotificationApi,
+  deleteNotificationApi,
   computeNotificationStatus,
-  clearAllReadStatus,
-  resetDefaultNotifications,
+  resetAllReadStatusApi,
+  toDatetimeLocalInput,
 } from '../../services/mockNotificationStore';
 import { AnnouncementPopupCard } from '../../components/admin/AdminAnnouncementPopup';
+import { ConfirmModal } from '../../components/common/ConfirmModal';
 
 const STATUS_BADGE_META: Record<
   ComputedNotificationStatus,
   { label: string; bg: string; text: string; border: string; dot: string }
 > = {
   ACTIVE_NOW: {
-    label: 'Đang hiển thị bên Learner',
+    label: 'Đang hiển thị',
     bg: 'bg-emerald-50',
     text: 'text-emerald-700',
     border: 'border-emerald-200',
     dot: 'bg-emerald-500 animate-pulse',
   },
   SCHEDULED: {
-    label: 'Chờ đến giờ hiện',
+    label: 'Chờ đến giờ',
     bg: 'bg-blue-50',
     text: 'text-blue-700',
     border: 'border-blue-200',
@@ -68,12 +69,10 @@ export const AdminNotificationView: React.FC = () => {
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [nowMs, setNowMs] = useState<number>(Date.now());
 
-  // Bộ lọc danh sách
   const [statusFilter, setStatusFilter] = useState<'ALL' | ComputedNotificationStatus>('ALL');
   const [placementFilter, setPlacementFilter] = useState<'ALL' | NotificationPlacementKey>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Trạng thái Form Cài đặt Thông báo (Tạo mới hoặc Sửa)
   const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState<string>('THÔNG BÁO');
   const [content, setContent] = useState<string>('');
@@ -85,25 +84,35 @@ export const AdminNotificationView: React.FC = () => {
   const [formError, setFormError] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Modal Xem thử toàn màn hình
   const [previewModalItem, setPreviewModalItem] = useState<{
     title: string;
     content: string;
     styleType: NotificationStyleType;
     placementLabel?: string;
+    startAt?: string;
+    endAt?: string;
   } | null>(null);
 
-  const loadData = () => {
-    setNotifications(getNotifications());
-    setNowMs(Date.now());
+  const [deleteTarget, setDeleteTarget] = useState<NotificationItem | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+
+  const loadData = async () => {
+    try {
+      const items = await fetchAdminNotifications();
+      setNotifications(items);
+      setNowMs(Date.now());
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Không thể tải danh sách thông báo.');
+    }
   };
 
   useEffect(() => {
-    loadData();
-    const handleUpdated = () => loadData();
+    void loadData();
+    const handleUpdated = () => {
+      void loadData();
+    };
     window.addEventListener('jcap_notifications_updated', handleUpdated);
 
-    // Tự động cập nhật đồng hồ mỗi 15 giây để xét thời gian xuất hiện / thời gian tắt
     const timer = setInterval(() => setNowMs(Date.now()), 15000);
     return () => {
       window.removeEventListener('jcap_notifications_updated', handleUpdated);
@@ -136,8 +145,8 @@ export const AdminNotificationView: React.FC = () => {
     setContent(item.content);
     setStyleType(item.styleType);
     setPlacements([...item.placements]);
-    setStartAt(item.startAt || '');
-    setEndAt(item.endAt || '');
+    setStartAt(toDatetimeLocalInput(item.startAt));
+    setEndAt(toDatetimeLocalInput(item.endAt));
     setIsEnabled(item.isEnabled);
     setFormError(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -145,7 +154,7 @@ export const AdminNotificationView: React.FC = () => {
 
   const togglePlacement = (key: NotificationPlacementKey) => {
     setPlacements((prev) =>
-      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key],
+      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
     );
     setFormError(null);
   };
@@ -167,8 +176,9 @@ export const AdminNotificationView: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSaving) return;
     setFormError(null);
 
     if (!title.trim()) {
@@ -192,54 +202,76 @@ export const AdminNotificationView: React.FC = () => {
       }
     }
 
-    if (editingId) {
-      updateNotification(editingId, {
-        title: title.trim(),
-        content: content.trim(),
-        styleType,
-        placements,
-        startAt: startAt.trim(),
-        endAt: endAt.trim(),
-        isEnabled,
-      });
-      showToast('Đã cập nhật thông báo! Thay đổi đã có hiệu lực bên giao diện Học viên (Learner).');
-      resetFormToCreate();
-    } else {
-      createNotification({
-        title: title.trim(),
-        content: content.trim(),
-        styleType,
-        placements,
-        startAt: startAt.trim(),
-        endAt: endAt.trim(),
-        isEnabled,
-      });
-      showToast('Đã tạo thông báo mới! Học viên khi vào các mục đã chọn sẽ thấy Popup xuất hiện.');
-      resetFormToCreate();
+    setIsSaving(true);
+    try {
+      if (editingId) {
+        await updateNotificationApi(editingId, {
+          title: title.trim(),
+          content: content.trim(),
+          styleType,
+          placements,
+          startAt: startAt.trim(),
+          endAt: endAt.trim(),
+          isEnabled,
+        });
+        showToast('Đã cập nhật thông báo lên máy chủ! Mọi Học viên sẽ thấy thay đổi ngay.');
+        resetFormToCreate();
+      } else {
+        await createNotificationApi({
+          title: title.trim(),
+          content: content.trim(),
+          styleType,
+          placements,
+          startAt: startAt.trim(),
+          endAt: endAt.trim(),
+          isEnabled,
+        });
+        showToast('Đã tạo thông báo mới! Học viên khi vào các mục đã chọn sẽ thấy thông báo.');
+        resetFormToCreate();
+      }
+      await loadData();
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Không thể lưu thông báo.');
+    } finally {
+      setIsSaving(false);
     }
   };
 
-  const handleToggleEnable = (item: NotificationItem) => {
-    updateNotification(item.id, { isEnabled: !item.isEnabled });
-    showToast(
-      !item.isEnabled
-        ? `Đã bật hiển thị thông báo "${item.title}" bên Learner`
-        : `Đã tạm tắt thông báo "${item.title}"`,
-    );
-  };
-
-  const handleDelete = (item: NotificationItem) => {
-    if (!window.confirm(`Bạn có chắc chắn muốn xoá thông báo "${item.title}" (${item.id})?`)) {
-      return;
+  const handleToggleEnable = async (item: NotificationItem) => {
+    try {
+      const nextEnabled = !item.isEnabled;
+      await updateNotificationApi(item.id, { isEnabled: nextEnabled });
+      await loadData();
+      showToast(
+        nextEnabled
+          ? `Đã bật hiển thị thông báo "${item.title}" bên Learner`
+          : `Đã tạm tắt thông báo "${item.title}"`
+      );
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Không thể đổi trạng thái thông báo.');
     }
-    deleteNotification(item.id);
-    if (editingId === item.id) resetFormToCreate();
-    showToast('Đã xoá thông báo.');
   };
 
-  const handleResetSnooze = () => {
-    clearAllReadStatus();
-    showToast('Đã đặt lại trạng thái đã đọc. Học viên sẽ thấy lại chấm đỏ thông báo mới!');
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget) return;
+    try {
+      await deleteNotificationApi(deleteTarget.id);
+      if (editingId === deleteTarget.id) resetFormToCreate();
+      setDeleteTarget(null);
+      await loadData();
+      showToast('Đã xoá thông báo.');
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Không thể xoá thông báo.');
+    }
+  };
+
+  const handleResetSnooze = async () => {
+    try {
+      await resetAllReadStatusApi();
+      showToast('Đã đặt lại trạng thái đã đọc trên máy chủ. Học viên sẽ thấy lại thông báo mới!');
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Không thể đặt lại trạng thái đã đọc.');
+    }
   };
 
   const stats = useMemo(() => {
@@ -280,102 +312,129 @@ export const AdminNotificationView: React.FC = () => {
   }, [notifications, nowMs, statusFilter, placementFilter, searchQuery]);
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
-      {/* Thông báo Toast góc trên */}
+    <div className="max-w-7xl mx-auto space-y-6 pb-10">
+      {/* Toast */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-sm font-medium animate-in fade-in slide-in-from-bottom-4">
-          <span className="text-emerald-400 text-base">✓</span>
+          <svg className="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
           <span>{toastMessage}</span>
         </div>
       )}
 
-      {/* Banner tiêu đề trang */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 rounded-2xl p-6 sm:p-7 text-white shadow-md relative overflow-hidden border border-slate-800">
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 bg-blue-500/20 border border-blue-400/30 text-blue-200 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
-              <span>📢</span> Quản lý & Cài đặt Thông báo cho Học viên (Learner)
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              Cài đặt Popup Thông báo & Bảo trì theo Chức năng
-            </h1>
-            <p className="text-slate-300 text-sm max-w-2xl leading-relaxed">
-              Thiết lập thông báo hiển thị bên <strong>giao diện Học viên (Learner)</strong> khi học viên vào Trang chủ/Hành trình hoặc bấm vào từng chức năng cụ thể (Hội thoại AI, Shadowing, Flashcard, Gói nạp Credit...).
-            </p>
+      {/* Compact Executive Header */}
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs px-6 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+            <span>Hệ thống &amp; Người dùng</span>
+            <span>&gt;</span>
+            <span className="text-slate-800 font-semibold">Cài đặt Thông báo</span>
           </div>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Quản lý Thông báo &amp; Bảo trì Học viên
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-500 max-w-2xl">
+            Thiết lập thông báo hiển thị bên giao diện Học viên (Learner) theo từng khu vực chức năng và khung giờ tự động.
+          </p>
+        </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={handleResetSnooze}
-              className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2"
-              title="Đặt lại trạng thái đã đọc để test lại chấm đỏ thông báo bên phía Học viên"
-            >
-              <span>🔄</span> Đặt lại thông báo chưa đọc bên Learner (Test chấm đỏ)
-            </button>
-          </div>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={handleResetSnooze}
+            className="px-3.5 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
+            title="Đặt lại trạng thái đã đọc để test lại chấm đỏ thông báo bên phía Học viên"
+          >
+            <svg className="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+              />
+            </svg>
+            Đặt lại chấm đỏ chưa đọc
+          </button>
         </div>
       </div>
 
-      {/* 4 Thẻ thống kê nhanh */}
+      {/* 4 KPI Stat Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
+        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-slate-500 uppercase">Tổng thông báo</p>
-            <p className="text-2xl font-black text-slate-900 mt-1">{stats.total}</p>
+            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Tổng thông báo</p>
+            <p className="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">{stats.total}</p>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-lg">
-            📋
+          <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-emerald-200/80 shadow-2xs flex items-center justify-between">
+        <div className="bg-white p-4 rounded-2xl border border-emerald-200/70 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-emerald-700 uppercase">Đang hiện bên Learner</p>
-            <p className="text-2xl font-black text-emerald-600 mt-1">{stats.activeNow}</p>
+            <p className="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Đang hiện</p>
+            <p className="text-2xl font-extrabold text-emerald-600 mt-1 tabular-nums">{stats.activeNow}</p>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
-            🟢
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-blue-200/80 shadow-2xs flex items-center justify-between">
+        <div className="bg-white p-4 rounded-2xl border border-blue-200/70 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-blue-700 uppercase">Chờ đến giờ hiện</p>
-            <p className="text-2xl font-black text-blue-600 mt-1">{stats.scheduled}</p>
+            <p className="text-xs font-semibold text-blue-700 uppercase tracking-wider">Chờ đến giờ</p>
+            <p className="text-2xl font-extrabold text-blue-600 mt-1 tabular-nums">{stats.scheduled}</p>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
-            ⏰
+          <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
+        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-slate-500 uppercase">Đang tắt / Hết hạn</p>
-            <p className="text-2xl font-black text-slate-600 mt-1">{stats.expiredOrDisabled}</p>
+            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Đang tắt / Hết hạn</p>
+            <p className="text-2xl font-extrabold text-slate-600 mt-1 tabular-nums">{stats.expiredOrDisabled}</p>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center text-lg">
-            ⏸️
+          <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
           </div>
         </div>
       </div>
 
-      {/* Khu vực chính: Form Cài đặt (Trái) & Xem trước trực tiếp (Phải) */}
+      {/* Main Split: Form (Left 7) + Live Preview (Right 5) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* CỘT TRÁI (7/12): FORM CÀI ĐẶT THÔNG BÁO */}
+        {/* Form */}
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden"
+          className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden"
         >
-          <div className="px-6 py-4 bg-slate-50/80 border-b border-slate-200/80 flex items-center justify-between">
+          <div className="px-6 py-4 bg-slate-50/70 border-b border-slate-200/80 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <span className="text-lg">{editingId ? '✏️' : '➕'}</span>
+              <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                {editingId ? (
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                ) : (
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                )}
+              </div>
               <div>
                 <h2 className="text-base font-bold text-slate-900">
                   {editingId ? `Chỉnh sửa thông báo (${editingId})` : 'Cài đặt Thông báo mới'}
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Cấu hình nội dung, thời gian (tuỳ chọn) và chọn các trang bên Học viên sẽ xuất hiện Popup
+                  Cấu hình nội dung, khung giờ và chọn vị trí hiển thị bên Học viên
                 </p>
               </div>
             </div>
@@ -384,25 +443,27 @@ export const AdminNotificationView: React.FC = () => {
               <button
                 type="button"
                 onClick={resetFormToCreate}
-                className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer"
+                className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer"
               >
-                Huỷ sửa / Tạo mới
+                Huỷ sửa
               </button>
             )}
           </div>
 
           <div className="p-6 space-y-5">
             {formError && (
-              <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
-                <span>⚠️</span>
+              <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
+                <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
                 <span>{formError}</span>
               </div>
             )}
 
-            {/* 1. Loại giao diện thông báo */}
+            {/* 1. Kiểu thông báo */}
             <div>
               <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                1. Kiểu thông báo & Màu sắc
+                1. Kiểu thông báo &amp; Màu sắc
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {(Object.keys(STYLE_TYPE_META) as NotificationStyleType[]).map((key) => {
@@ -415,17 +476,17 @@ export const AdminNotificationView: React.FC = () => {
                       onClick={() => handleStyleTypeChange(key)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-2.5 ${
                         active
-                          ? 'border-blue-600 bg-blue-50/60 ring-2 ring-blue-500/20'
+                          ? 'border-indigo-600 bg-indigo-50/50 ring-2 ring-indigo-500/15'
                           : 'border-slate-200 hover:border-slate-300 bg-white'
                       }`}
                     >
                       <span
-                        className="w-4 h-4 rounded-full shrink-0"
+                        className="w-3.5 h-3.5 rounded-full shrink-0"
                         style={{ backgroundColor: meta.accentColor }}
                       />
-                      <div>
-                        <div className="text-xs font-bold text-slate-900">{meta.label}</div>
-                        <div className="text-[11px] text-slate-500">{meta.defaultTitle}</div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-slate-900 truncate">{meta.label}</div>
+                        <div className="text-[11px] text-slate-500 truncate">{meta.defaultTitle}</div>
                       </div>
                     </button>
                   );
@@ -436,9 +497,9 @@ export const AdminNotificationView: React.FC = () => {
             {/* 2. Tiêu đề & Nội dung */}
             <div className="space-y-4">
               <div>
-                <div className="flex items-center justify-between mb-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                    2. Tiêu đề thông báo <span className="text-red-500">*</span>
+                    2. Tiêu đề thông báo <span className="text-rose-500">*</span>
                   </label>
                   <div className="flex items-center gap-1.5">
                     {['THÔNG BÁO', 'THÔNG BÁO BẢO TRÌ', 'CẬP NHẬT HỆ THỐNG'].map((preset) => (
@@ -446,7 +507,7 @@ export const AdminNotificationView: React.FC = () => {
                         key={preset}
                         type="button"
                         onClick={() => setTitle(preset)}
-                        className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 transition-colors cursor-pointer"
+                        className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 transition-colors cursor-pointer"
                       >
                         {preset}
                       </button>
@@ -458,41 +519,39 @@ export const AdminNotificationView: React.FC = () => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="VD: THÔNG BÁO, THÔNG BÁO BẢO TRÌ..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none text-sm font-semibold text-slate-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 outline-none text-sm font-semibold text-slate-900"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                  3. Nội dung thông báo <span className="text-red-500">*</span>
+                  3. Nội dung thông báo <span className="text-rose-500">*</span>
                 </label>
                 <textarea
                   rows={4}
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                   placeholder="Nhập nội dung thông báo bảo trì, hướng dẫn hoặc dán đường dẫn https://... (tự động nhận diện thành link bấm được)"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none text-sm text-slate-800 leading-relaxed"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 outline-none text-sm text-slate-800 leading-relaxed"
                 />
                 <p className="text-[11px] text-slate-400 mt-1">
-                  💡 Mẹo: Bạn có thể xuống dòng hoặc chèn đường dẫn (VD: <code className="text-slate-600">https://...</code>), Popup sẽ tự động làm nổi bật đường dẫn giống ảnh mẫu.
+                  Hỗ trợ xuống dòng và tự động làm nổi bật đường dẫn (<code className="text-slate-600">https://...</code>).
                 </p>
               </div>
             </div>
 
-            {/* 4. Chọn nơi xuất hiện thông báo bên Learner (Multi-select) */}
+            {/* 4. Nơi xuất hiện */}
             <div>
               <div className="flex items-center justify-between mb-2">
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                  4. Chọn nơi xuất hiện bên Học viên (Chọn được nhiều chỗ) <span className="text-red-500">*</span>
+                  4. Nơi xuất hiện bên Học viên <span className="text-rose-500">*</span>
                 </label>
                 <button
                   type="button"
                   onClick={handleSelectAllPlacements}
-                  className="text-xs font-bold text-blue-600 hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer"
                 >
-                  {placements.length === PLACEMENT_OPTIONS.length
-                    ? 'Bỏ chọn tất cả'
-                    : 'Chọn tất cả vị trí'}
+                  {placements.length === PLACEMENT_OPTIONS.length ? 'Bỏ chọn tất cả' : 'Chọn tất cả'}
                 </button>
               </div>
 
@@ -503,9 +562,9 @@ export const AdminNotificationView: React.FC = () => {
                     <label
                       key={opt.key}
                       onClick={() => togglePlacement(opt.key)}
-                      className={`p-3 rounded-xl border transition-all cursor-pointer flex items-start gap-3 select-none ${
+                      className={`p-3 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5 select-none ${
                         checked
-                          ? 'border-blue-600 bg-blue-50/50 shadow-2xs'
+                          ? 'border-indigo-600 bg-indigo-50/40 shadow-2xs'
                           : 'border-slate-200 hover:border-slate-300 bg-white'
                       }`}
                     >
@@ -513,18 +572,15 @@ export const AdminNotificationView: React.FC = () => {
                         type="checkbox"
                         checked={checked}
                         onChange={() => {}}
-                        className="mt-0.5 w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                        className="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                       />
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-                          <span>{opt.icon}</span>
-                          <span className="truncate">{opt.label}</span>
-                        </div>
-                        <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                        <div className="text-xs font-bold text-slate-900 truncate">{opt.label}</div>
+                        <p className="text-[11px] text-slate-500 mt-0.5 leading-snug line-clamp-1">
                           {opt.description}
                         </p>
                         <span className="inline-block mt-1 text-[10px] font-mono text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">
-                          Route: {opt.learnerPathHint}
+                          {opt.learnerPathHint}
                         </span>
                       </div>
                     </label>
@@ -533,15 +589,15 @@ export const AdminNotificationView: React.FC = () => {
               </div>
             </div>
 
-            {/* 5. Thời gian xuất hiện thông báo (Không bắt buộc) */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+            {/* 5. Thời gian xuất hiện */}
+            <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-3">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div>
                   <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">
-                    5. Thời gian xuất hiện thông báo <span className="text-slate-400 font-normal">(Không bắt buộc)</span>
+                    5. Thời gian hiển thị <span className="text-slate-400 font-normal">(Tuỳ chọn)</span>
                   </label>
                   <p className="text-[11px] text-slate-500 mt-0.5">
-                    Nếu bỏ trống cả hai ô, thông báo sẽ <strong>tự động hiện ngay lập tức</strong> khi đang ở trạng thái Bật.
+                    Bỏ trống cả hai ô nếu muốn hiển thị ngay lập tức không giới hạn giờ.
                   </p>
                 </div>
 
@@ -554,7 +610,7 @@ export const AdminNotificationView: React.FC = () => {
                     }}
                     className="text-xs font-semibold text-rose-600 hover:underline cursor-pointer"
                   >
-                    ✕ Xoá thời gian (Đặt về Auto hiện)
+                    Xoá thời gian
                   </button>
                 )}
               </div>
@@ -562,57 +618,52 @@ export const AdminNotificationView: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 mb-1">
-                    Thời gian bắt đầu hiện (Từ lúc)
+                    Bắt đầu từ
                   </label>
                   <input
                     type="datetime-local"
                     value={startAt}
                     onChange={(e) => setStartAt(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-800 focus:border-blue-500 outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-800 focus:border-indigo-500 outline-none"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 mb-1">
-                    Thời gian tự động tắt (Đến lúc)
+                    Tự động tắt lúc
                   </label>
                   <input
                     type="datetime-local"
                     value={endAt}
                     onChange={(e) => setEndAt(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-800 focus:border-blue-500 outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-800 focus:border-indigo-500 outline-none"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-slate-600 bg-white px-3 py-2 rounded-lg border border-slate-200/70">
-                <span>⏱️</span>
-                <span>
-                  Chế độ hiện tại:{' '}
-                  {!startAt && !endAt ? (
-                    <strong className="text-emerald-700">
-                      Tự động hiện ngay lập tức (Không giới hạn thời gian)
-                    </strong>
-                  ) : (
-                    <strong className="text-blue-700">
-                      Hiện từ [{formatDateTimeDisplay(startAt)}] → Tắt lúc [{formatDateTimeDisplay(endAt)}]
-                    </strong>
-                  )}
-                </span>
+              <div className="text-xs text-slate-600 bg-white px-3 py-2 rounded-lg border border-slate-200/70">
+                Trạng thái lịch:{' '}
+                {!startAt && !endAt ? (
+                  <strong className="text-emerald-700">Hiển thị ngay lập tức (Không giới hạn)</strong>
+                ) : (
+                  <strong className="text-indigo-700">
+                    {formatDateTimeDisplay(startAt)} → {formatDateTimeDisplay(endAt)}
+                  </strong>
+                )}
               </div>
             </div>
 
-            {/* 6. Trạng thái kích hoạt & Nút Lưu */}
+            {/* 6. Submit */}
             <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-100">
               <label className="inline-flex items-center gap-2.5 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={isEnabled}
                   onChange={(e) => setIsEnabled(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                  className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                 />
-                <span className="text-sm font-bold text-slate-800">
-                  Kích hoạt hiển thị bên Learner ngay sau khi lưu
+                <span className="text-xs sm:text-sm font-semibold text-slate-800">
+                  Bật hiển thị ngay sau khi lưu
                 </span>
               </label>
 
@@ -624,128 +675,127 @@ export const AdminNotificationView: React.FC = () => {
                       title,
                       content,
                       styleType,
+                      startAt,
+                      endAt,
                       placementLabel:
                         placements.length > 0
                           ? placements.map((k) => PLACEMENT_MAP[k]?.label).join(', ')
                           : 'Chưa chọn vị trí',
                     })
                   }
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  👁️ Bật Popup xem thử
+                  Xem toàn màn hình
                 </button>
 
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-[#0878EE] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md transition-all cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer"
                 >
-                  {editingId ? '💾 Lưu thay đổi' : '🚀 Lưu & Áp dụng Thông báo'}
+                  {editingId ? 'Lưu thay đổi' : 'Lưu & Áp dụng'}
                 </button>
               </div>
             </div>
           </div>
         </form>
 
-        {/* CỘT PHẢI (5/12): KHUNG LIVE PREVIEW TRỰC TIẾP */}
-        <div className="lg:col-span-5 space-y-4 sticky top-[84px]">
-          <div className="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-md">
-            <div className="flex items-center justify-between mb-4">
+        {/* Live Preview Stage (Light realistic backdrop matching Learner modal) */}
+        <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-[84px]">
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-blue-400 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 block">
                   Live Preview (Giao diện Học viên)
                 </span>
-                <h3 className="text-sm font-bold text-white">
-                  Xem trước Popup sẽ hiện bên Learner
+                <h3 className="text-sm font-bold text-slate-900">
+                  Xem trước thực tế bên Learner
                 </h3>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-white/10 text-slate-300 text-[11px] font-medium">
-                {placements.length} vị trí được chọn
+              <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">
+                {placements.length} vị trí
               </span>
             </div>
 
-            {/* Bản xem trước Popup giống hệt ảnh mẫu */}
-            <AnnouncementPopupCard
-              title={title}
-              content={content}
-              styleType={styleType}
-              placementLabel={
-                placements.length > 0
-                  ? PLACEMENT_MAP[placements[0]]?.label +
-                    (placements.length > 1 ? ` (+${placements.length - 1} nơi khác)` : '')
-                  : 'Chưa chọn nơi thông báo'
-              }
-              onClose={() => showToast('Nút [Đóng]: Học viên đóng Popup trong phiên hiện tại.')}
-              onHide6Hours={() => showToast('Nút [Ẩn 6 tiếng]: Học viên tạm ẩn Popup này trong 6 giờ.')}
-              onHide24Hours={() => showToast('Nút [Ẩn 24 tiếng]: Học viên tạm ẩn Popup này trong 24 giờ.')}
-              isInlinePreview
-            />
+            <div className="p-5 bg-slate-900/15">
+              <AnnouncementPopupCard
+                title={title}
+                content={content}
+                styleType={styleType}
+                startAt={startAt}
+                endAt={endAt}
+                placementLabel={
+                  placements.length > 0
+                    ? PLACEMENT_MAP[placements[0]]?.label +
+                      (placements.length > 1 ? ` (+${placements.length - 1})` : '')
+                    : 'Chưa chọn vị trí'
+                }
+                onClose={() => showToast('Nút [Đã hiểu]: Học viên đóng Popup trong phiên hiện tại.')}
+                isInlinePreview
+              />
+            </div>
 
-            <p className="text-[11px] text-slate-400 text-center mt-4 leading-relaxed">
-              Khi <strong>Học viên (Learner)</strong> truy cập vào các trang đã đánh dấu (VD: <strong>Trang chủ / Hành trình</strong>, <strong>Hội thoại AI</strong>, <strong>Shadowing</strong>...), Popup này sẽ tự động bật lên giữa màn hình.
-            </p>
+            <div className="px-5 py-3 bg-slate-50/70 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+              Hiển thị đồng bộ với modal chi tiết thông báo trong chuông thông báo và popup tự động bên Học viên.
+            </div>
           </div>
         </div>
       </div>
 
-      {/* DANH SÁCH THÔNG BÁO ĐÃ CÀI ĐẶT */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-        <div className="p-6 border-b border-slate-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      {/* Installed Notifications List */}
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <span>📑</span> Danh sách các Thông báo đã cài đặt ({filteredList.length})
+            <h2 className="text-base font-bold text-slate-900">
+              Danh sách Thông báo đã cài đặt ({filteredList.length})
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Các thông báo dưới đây sẽ tự động xuất hiện bên tài khoản Học viên (Learner) theo đúng vị trí và khung giờ đã cấu hình
+              Tự động xuất hiện bên tài khoản Học viên theo vị trí và khung giờ đã cấu hình
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            {/* Tìm kiếm */}
+          <div className="flex flex-wrap items-center gap-2">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Tìm tiêu đề, nội dung..."
-              className="px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-blue-500 w-48"
+              className="px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-indigo-500 w-48"
             />
 
-            {/* Lọc theo vị trí */}
             <select
               value={placementFilter}
               onChange={(e) => setPlacementFilter(e.target.value as 'ALL' | NotificationPlacementKey)}
-              className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 bg-white outline-none focus:border-blue-500"
+              className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 bg-white outline-none focus:border-indigo-500"
             >
-              <option value="ALL">Tất cả nơi thông báo</option>
+              <option value="ALL">Tất cả vị trí</option>
               {PLACEMENT_OPTIONS.map((p) => (
                 <option key={p.key} value={p.key}>
-                  {p.icon} {p.label}
+                  {p.label}
                 </option>
               ))}
             </select>
 
-            {/* Lọc theo trạng thái */}
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'ALL' | ComputedNotificationStatus)}
-              className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 bg-white outline-none focus:border-blue-500"
+              className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 bg-white outline-none focus:border-indigo-500"
             >
               <option value="ALL">Tất cả trạng thái</option>
-              <option value="ACTIVE_NOW">🟢 Đang hiển thị bên Learner</option>
-              <option value="SCHEDULED">⏰ Chờ đến giờ hiện</option>
-              <option value="EXPIRED">⌛ Đã qua giờ tắt</option>
-              <option value="DISABLED">⏸️ Đang tắt</option>
+              <option value="ACTIVE_NOW">Đang hiển thị</option>
+              <option value="SCHEDULED">Chờ đến giờ</option>
+              <option value="EXPIRED">Đã qua giờ tắt</option>
+              <option value="DISABLED">Đang tắt</option>
             </select>
 
             <button
               type="button"
               onClick={() => {
-                resetDefaultNotifications();
-                showToast('Đã khôi phục dữ liệu mẫu ban đầu.');
+                void loadData();
+                showToast('Đã làm mới danh sách thông báo từ máy chủ.');
               }}
               className="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer"
-              title="Khôi phục lại 3 thông báo mẫu mặc định"
             >
-              Khôi phục mẫu
+              Làm mới
             </button>
           </div>
         </div>
@@ -773,45 +823,37 @@ export const AdminNotificationView: React.FC = () => {
                         #{item.id}
                       </span>
 
-                      {/* Badge Trạng thái */}
                       <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border ${statusBadge.bg} ${statusBadge.text} ${statusBadge.border}`}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${statusBadge.bg} ${statusBadge.text} ${statusBadge.border}`}
                       >
-                        <span className={`w-2 h-2 rounded-full ${statusBadge.dot}`} />
+                        <span className={`w-1.5 h-1.5 rounded-full ${statusBadge.dot}`} />
                         {statusBadge.label}
                       </span>
 
-                      {/* Badge Loại giao diện */}
                       <span
                         className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${styleMeta.badgeBg} ${styleMeta.badgeText} ${styleMeta.badgeBorder}`}
                       >
                         {styleMeta.label}
                       </span>
 
-                      {/* Thời gian xuất hiện */}
                       <span className="inline-flex items-center gap-1 text-xs text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
-                        <span>🕒</span>
                         {isAutoTime ? (
-                          <span>Auto hiện (Không giới hạn giờ)</span>
+                          <span>Auto hiện (Không giới hạn)</span>
                         ) : (
                           <span>
-                            Hiện: {formatDateTimeDisplay(item.startAt)} → Tắt:{' '}
-                            {formatDateTimeDisplay(item.endAt)}
+                            {formatDateTimeDisplay(item.startAt)} → {formatDateTimeDisplay(item.endAt)}
                           </span>
                         )}
                       </span>
                     </div>
 
-                    <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
-                    <p className="text-sm text-slate-600 whitespace-pre-line line-clamp-2">
+                    <h3 className="text-sm sm:text-base font-bold text-slate-900">{item.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-600 whitespace-pre-line line-clamp-2">
                       {item.content}
                     </p>
 
-                    {/* Các nơi thông báo bên Learner */}
-                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      <span className="text-xs font-semibold text-slate-400 mr-1">
-                        Nơi hiện bên Learner:
-                      </span>
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                      <span className="text-xs font-medium text-slate-400 mr-1">Vị trí:</span>
                       {item.placements.map((pKey) => {
                         const pMeta = PLACEMENT_MAP[pKey];
                         if (!pMeta) return null;
@@ -824,15 +866,15 @@ export const AdminNotificationView: React.FC = () => {
                                 title: item.title,
                                 content: item.content,
                                 styleType: item.styleType,
-                                placementLabel: `${pMeta.label} (${pMeta.learnerPathHint})`,
+                                startAt: item.startAt,
+                                endAt: item.endAt,
+                                placementLabel: `${pMeta.label}`,
                               })
                             }
-                            title={`Nhấn để xem thử Popup tại trang "${pMeta.label}" (${pMeta.learnerPathHint})`}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200/80 text-xs font-semibold transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-indigo-50/70 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 text-xs font-semibold transition-colors cursor-pointer"
                           >
-                            <span>{pMeta.icon}</span>
                             <span>{pMeta.label}</span>
-                            <span className="text-[10px] text-blue-500 font-mono">
+                            <span className="text-[10px] text-indigo-500 font-mono">
                               ({pMeta.learnerPathHint.split(',')[0]})
                             </span>
                           </button>
@@ -841,18 +883,17 @@ export const AdminNotificationView: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Cụm nút thao tác bên phải */}
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={() => handleToggleEnable(item)}
-                      className={`px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
                         item.isEnabled
                           ? 'border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800'
                           : 'border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700'
                       }`}
                     >
-                      {item.isEnabled ? '⏸️ Tạm tắt' : '▶️ Bật hiển thị'}
+                      {item.isEnabled ? 'Tạm tắt' : 'Bật hiển thị'}
                     </button>
 
                     <button
@@ -862,30 +903,32 @@ export const AdminNotificationView: React.FC = () => {
                           title: item.title,
                           content: item.content,
                           styleType: item.styleType,
+                          startAt: item.startAt,
+                          endAt: item.endAt,
                           placementLabel: item.placements
                             .map((k) => PLACEMENT_MAP[k]?.label)
                             .join(', '),
                         })
                       }
-                      className="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer"
                     >
-                      👁️ Xem thử
+                      Xem thử
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleSelectEdit(item)}
-                      className="px-3 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold cursor-pointer"
                     >
-                      ✏️ Sửa
+                      Sửa
                     </button>
 
                     <button
                       type="button"
-                      onClick={() => handleDelete(item)}
-                      className="px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer"
+                      onClick={() => setDeleteTarget(item)}
+                      className="px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer"
                     >
-                      🗑️ Xoá
+                      Xoá
                     </button>
                   </div>
                 </div>
@@ -895,10 +938,10 @@ export const AdminNotificationView: React.FC = () => {
         )}
       </div>
 
-      {/* Modal Xem thử toàn màn hình */}
+      {/* Fullscreen Preview Modal */}
       {previewModalItem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]"
           onClick={() => setPreviewModalItem(null)}
         >
           <div onClick={(e) => e.stopPropagation()} className="w-full max-w-[440px]">
@@ -906,20 +949,29 @@ export const AdminNotificationView: React.FC = () => {
               title={previewModalItem.title}
               content={previewModalItem.content}
               styleType={previewModalItem.styleType}
-              placementLabel={`Xem thử: ${previewModalItem.placementLabel || ''}`}
+              startAt={previewModalItem.startAt}
+              endAt={previewModalItem.endAt}
+              placementLabel={previewModalItem.placementLabel}
               onClose={() => setPreviewModalItem(null)}
-              onHide6Hours={() => {
-                setPreviewModalItem(null);
-                showToast('Đã mô phỏng bấm [Ẩn 6 tiếng]');
-              }}
-              onHide24Hours={() => {
-                setPreviewModalItem(null);
-                showToast('Đã mô phỏng bấm [Ẩn 24 tiếng]');
-              }}
             />
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={deleteTarget !== null}
+        title="Xác nhận xóa thông báo"
+        message={
+          deleteTarget
+            ? `Bạn có chắc chắn muốn xoá thông báo "${deleteTarget.title}" (${deleteTarget.id})?`
+            : ''
+        }
+        confirmLabel="Xóa thông báo"
+        cancelLabel="Hủy"
+        variant="danger"
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 };

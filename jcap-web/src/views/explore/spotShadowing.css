@@ -183,7 +183,7 @@
 .ssc-tab::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 2px 2px 0; background: var(--tc); opacity: 0; transition: opacity 0.15s; }
 .ssc-tab.t-ctx { --tc: var(--nami); } .ssc-tab.t-script { --tc: var(--ai); } .ssc-tab.t-vocab { --tc: var(--region-ink); }
 .ssc-tab.t-gram { --tc: var(--n3); } .ssc-tab.t-res { --tc: var(--shu); }
-.ssc-tab .k { flex: none; width: var(--tv); display: flex; justify-content: center; writing-mode: vertical-rl; text-orientation: upright; font-family: var(--font-mincho); font-size: 15px; line-height: 1; font-weight: 700; letter-spacing: 2px; color: var(--tc); }
+.ssc-tab .k { flex: none; width: var(--tv); display: flex; justify-content: center; align-items: center; writing-mode: vertical-rl; text-orientation: upright; font-family: var(--font-mincho); font-size: 15px; line-height: 1; font-weight: 700; letter-spacing: 2px; color: var(--tc); }
 .ssc-tab .l { white-space: nowrap; opacity: 0; transition: opacity 0.12s; }
 .ssc-tab:hover, .ssc-tab:focus-visible { transform: none; z-index: 2; }
 .ssc-tab:hover .l, .ssc-tab:focus-visible .l { opacity: 1; transition-delay: 0.06s; }
@@ -193,6 +193,13 @@
 .ssc-tab.on .l, .ssc-tab.on::before { display: none; }
 .ssc-tab.on .k { color: var(--paper-50); }
 .ssc-tab .nd { position: absolute; right: calc(var(--tv) - 6px); top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--shu); box-shadow: 0 0 0 2px var(--card); }
+/* Máy tính: tab tô kín màu riêng ngay cả khi chưa chọn cho nổi bật; tab đang chọn vẫn phân biệt nhờ thò ra xa hơn.
+   Điện thoại (hàng tab ngang, không thò ra) giữ nền thẻ để còn thấy tab đang chọn. */
+@media (min-width: 1024px) {
+  .ssc-tab { background: var(--tc); border-color: var(--tc); }
+  .ssc-tab .k, .ssc-tab .l { color: var(--paper-50); }
+  .ssc-tab::before { background: var(--paper-50); }
+}
 
 /* ---------- trang ghi chú: giấy, lề đỏ mảnh như trang sổ ---------- */
 .ssc-page {

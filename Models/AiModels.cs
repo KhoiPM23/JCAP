@@ -28,6 +28,8 @@ public class AiRequest
     public double Temperature { get; set; } = 0.7;
     public string? PreferredModel { get; set; }
     public bool FallbackOnAnyError { get; set; } = false;
+    public int? Seed { get; set; }
+    public object? ResponseSchema { get; set; }
 
     public static AiRequest CreateJson(string? systemInstruction, string userPrompt, double temperature = 0.7)
     {

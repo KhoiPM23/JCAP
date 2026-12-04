@@ -3,9 +3,11 @@ using JCAP.Data.Static;
 using JCAP.DTOs.AdminUser;
 using JCAP.DTOs.Common;
 using JCAP.Models;
+using JCAP.Services.Helpers;
 using JCAP.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace JCAP.Services.Implementations;
 
@@ -13,11 +15,19 @@ public class AdminUserService : IAdminUserService
 {
     private readonly AppDbContext _dbContext;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IEmailService _emailService;
+    private readonly ILogger<AdminUserService> _logger;
 
-    public AdminUserService(AppDbContext dbContext, UserManager<ApplicationUser> userManager)
+    public AdminUserService(
+        AppDbContext dbContext,
+        UserManager<ApplicationUser> userManager,
+        IEmailService emailService,
+        ILogger<AdminUserService> logger)
     {
         _dbContext = dbContext;
         _userManager = userManager;
+        _emailService = emailService;
+        _logger = logger;
     }
 
     public async Task<ApiResponse<AdminUserPagedResponseDto>> SearchAndFilterUsersAsync(
@@ -248,7 +258,148 @@ public class AdminUserService : IAdminUserService
             ? $"Đã mở khóa (Unban) tài khoản '{updatedDto.FullName}' ({updatedDto.Email}) thành công."
             : $"Đã khóa (Ban) tài khoản '{updatedDto.FullName}' ({updatedDto.Email}) thành công.";
 
+        await TrySendAccountEmailAsync(
+            user.Email,
+            updatedDto.FullName,
+            dto.IsActive ? "UNBAN" : "BAN",
+            dto.Reason,
+            cancellationToken);
+
         return ApiResponse<AdminUserListItemDto>.Ok(updatedDto, actionText);
+    }
+
+    public async Task<ApiResponse<bool>> DeleteUserAsync(
+        string targetUserId,
+        string? reason = null,
+        string? currentAdminUserId = null,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(targetUserId))
+        {
+            return ApiResponse<bool>.Fail("Mã người dùng không hợp lệ.");
+        }
+
+        var user = await _userManager.FindByIdAsync(targetUserId);
+        if (user == null)
+        {
+            return ApiResponse<bool>.Fail("Không tìm thấy tài khoản người dùng cần xóa.");
+        }
+
+        if (!string.IsNullOrWhiteSpace(currentAdminUserId) &&
+            string.Equals(user.Id, currentAdminUserId, StringComparison.OrdinalIgnoreCase))
+        {
+            return ApiResponse<bool>.Fail("Không thể tự xóa tài khoản Quản trị viên đang đăng nhập.");
+        }
+
+        var roles = await _userManager.GetRolesAsync(user);
+        if (string.Equals(user.Role, UserRoles.Admin, StringComparison.OrdinalIgnoreCase) ||
+            roles.Any(r => string.Equals(r, UserRoles.Admin, StringComparison.OrdinalIgnoreCase)))
+        {
+            return ApiResponse<bool>.Fail("Không thể xóa tài khoản có vai trò Quản trị viên (Admin).");
+        }
+
+        var recipientEmail = user.Email;
+        var fullName = !string.IsNullOrWhiteSpace(user.FullName) ? user.FullName : (user.Email ?? "bạn");
+
+        await using var tx = await _dbContext.Database.BeginTransactionAsync(cancellationToken);
+        try
+        {
+            // Xóa toàn bộ dữ liệu liên quan (đặc biệt các bảng Restrict/NoAction) để tài khoản biến mất hoàn toàn
+            await _dbContext.ShadowingSentenceEvaluations.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.ShadowingPracticeProgresses.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.ShadowingPracticeSessions.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+
+            await _dbContext.LearnerBehaviorSignals
+                .Where(s => s.Session != null && s.Session.UserId == targetUserId)
+                .ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.RoleplayResults.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.RoleplaySessions.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+
+            await _dbContext.CreditTransactions.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+
+            await _dbContext.Set<ExploreSpotProgress>().Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.Set<ExplorePrefectureStamp>().Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.Set<ExploreChapterUnlock>().Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+
+            await _dbContext.FlashcardQuizAttemptItems
+                .Where(i => i.Attempt != null && i.Attempt.UserId == targetUserId)
+                .ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.FlashcardQuizAttempts.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.FlashcardReviewLogs.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.FlashcardStudySessions.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.LearnerFlashcardProgresses.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.LearnerBookmarks.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.LearnerDailyFlashcardQuotas.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+
+            await _dbContext.FeedbackTickets.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+
+            await _dbContext.CommunityAttachments
+                .Where(a => (a.CommunityComment != null && (a.CommunityComment.AuthorUserId == targetUserId || (a.CommunityComment.CommunityPost != null && a.CommunityComment.CommunityPost.AuthorUserId == targetUserId)))
+                         || (a.CommunityPost != null && a.CommunityPost.AuthorUserId == targetUserId))
+                .ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.CommunityPostUpvotes
+                .Where(u => u.UserId == targetUserId || (u.CommunityPost != null && u.CommunityPost.AuthorUserId == targetUserId))
+                .ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.CommunityComments
+                .Where(c => c.AuthorUserId == targetUserId || (c.CommunityPost != null && c.CommunityPost.AuthorUserId == targetUserId))
+                .ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.CommunityPosts.Where(p => p.AuthorUserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+
+            await _dbContext.LearnerIntelligenceProfiles.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.LearnerSkillMasteries.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.UserNpcRelationships.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.LearnerMemories.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+            await _dbContext.CharacterMemories.Where(e => e.UserId == targetUserId).ExecuteDeleteAsync(cancellationToken);
+
+            var deleteResult = await _userManager.DeleteAsync(user);
+            if (!deleteResult.Succeeded)
+            {
+                await tx.RollbackAsync(cancellationToken);
+                var errors = deleteResult.Errors.Select(e => e.Description).ToList();
+                return ApiResponse<bool>.Fail("Xóa tài khoản thất bại.", errors);
+            }
+
+            await tx.CommitAsync(cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            await tx.RollbackAsync(cancellationToken);
+            _logger.LogError(ex, "Lỗi khi xóa vĩnh viễn tài khoản {UserId}", targetUserId);
+            return ApiResponse<bool>.Fail("Không thể xóa tài khoản do còn dữ liệu ràng buộc trên hệ thống.");
+        }
+
+        await TrySendAccountEmailAsync(recipientEmail, fullName, "DELETE", reason, cancellationToken);
+        return ApiResponse<bool>.Ok(true, $"Đã xóa vĩnh viễn tài khoản '{fullName}' ({recipientEmail}) thành công.");
+    }
+
+    private async Task TrySendAccountEmailAsync(
+        string? recipientEmail,
+        string fullName,
+        string actionType,
+        string? reason,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(recipientEmail))
+        {
+            return;
+        }
+
+        var subject = actionType switch
+        {
+            "BAN" => "[JCAP] Thông báo tạm khóa tài khoản",
+            "UNBAN" => "[JCAP] Thông báo mở khóa tài khoản",
+            _ => "[JCAP] Thông báo xóa tài khoản vĩnh viễn"
+        };
+
+        try
+        {
+            var html = EmailTemplateHelper.BuildAccountStatusNotificationBody(fullName, actionType, reason);
+            await _emailService.SendAsync(recipientEmail, subject, html, cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Không thể gửi email thông báo {ActionType} tới {Email}", actionType, recipientEmail);
+        }
     }
 }
 

@@ -29,13 +29,22 @@ function readCollapsed(): boolean {
 export const isMapPath = (p: string) => p === '/' || p.startsWith('/explore');
 
 /**
- * Các trang đã làm lại theo design system nên có chế độ tối. Trang còn lại (Credit, Flashcard, Kết quả, chi tiết kịch bản…)
+ * Các trang đã làm lại theo design system nên có chế độ tối. Trang còn lại (Credit, chi tiết kịch bản…)
  * vẫn dùng màu cứng của giao diện cũ, nên ở chế độ tối được đặt trong một tấm sáng để chữ không bị chìm.
  */
 const THEMED_PATHS = ['/stamps', '/scenarios', '/shadowing', '/shadowing/catalog', '/profile', '/subscription', '/credits/subscription', '/settings', '/flashcards', '/placement-test/history'];
-/** Diễn đàn, Hỗ trợ và Thư viện Shadowing: sáng dùng giấy ấm của Khám phá (HANDOFF 9h–9j), tối dùng hoc-tap-dem */
+/**
+ * Diễn đàn, Hỗ trợ, Thư viện Shadowing, Flashcard và Kết quả: sáng dùng giấy ấm của Khám phá (HANDOFF 9h–9l), tối dùng hoc-tap-dem.
+ * Nội dung Kết quả còn đè bảng màu riêng (ket-qua-theme.css); ở đây chỉ để thanh bên cùng tông giấy ấm.
+ */
 const isPaperPath = (p: string) =>
-  p.startsWith('/community') || p.startsWith('/forum') || p.startsWith('/feedback') || p === '/shadowing' || p === '/shadowing/catalog';
+  p.startsWith('/community') ||
+  p.startsWith('/forum') ||
+  p.startsWith('/feedback') ||
+  p.startsWith('/flashcards') ||
+  p.startsWith('/roleplay/results') ||
+  p === '/shadowing' ||
+  p === '/shadowing/catalog';
 
 const isThemedPath = (p: string) =>
   p === '/learning' ||
@@ -156,8 +165,10 @@ export const LearnerShell: React.FC = () => {
   const map = looksMap;
   const pending = !mapRoute && looksMap;
   const asleep = !mapRoute && !looksMap;
-  const currentKey = useRef(pathname);
-  currentKey.current = pathname;
+  // Flashcard là một cuốn sổ: đổi tab hay chủ đề chỉ đổi đường dẫn, không dựng lại trang
+  const pageKey = pathname.startsWith('/flashcards') ? '/flashcards' : pathname;
+  const currentKey = useRef(pageKey);
+  currentKey.current = pageKey;
   const ghostRef = useRef<HTMLDivElement>(null);
   const lightIsland = isDark && !mapRoute && !isThemedPath(pathname);
   // Sổ con dấu & Bản đồ Nhiệm vụ Hội thoại AI: cả trang theo giấy Khám phá + sóng biển Seigaiha thanh nhã
@@ -166,7 +177,6 @@ export const LearnerShell: React.FC = () => {
   const isWavyPage =
     stampsPage ||
     cleanPath.startsWith('/scenarios') ||
-    cleanPath.startsWith('/roleplay/results') ||
     cleanPath.startsWith('/placement-test') ||
     cleanPath.startsWith('/profile');
 
@@ -230,8 +240,8 @@ export const LearnerShell: React.FC = () => {
       <div className="jx-pgbg" aria-hidden="true" />
 
       {!mapRoute && (
-        <main key={mobile ? pathname : undefined} className={cx('jx-page', pending && 'is-pending', isWavyPage && 'jx-waves')}>
-          <PageFrame key={pathname} routeKey={pathname} currentKey={currentKey} ghostRef={ghostRef} className="jx-page-inner px-4 py-5 md:p-8">
+        <main key={mobile ? pageKey : undefined} className={cx('jx-page', pending && 'is-pending', isWavyPage && 'jx-waves')}>
+          <PageFrame key={pageKey} routeKey={pageKey} currentKey={currentKey} ghostRef={ghostRef} className="jx-page-inner px-4 py-5 md:p-8">
             {lightIsland ? (
               <div data-theme="hoc-tap" className="jx-light-island">
                 <Outlet />
