@@ -4,7 +4,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { adminExploreService } from '../../services/adminExploreService';
 import { adminLearningService } from '../../services/adminLearningService';
 import { adminShadowingService } from '../../services/adminShadowingService';
-import { adminUserService, type AdminUserItem } from '../../services/adminUserService';
+import { adminUserService } from '../../services/adminUserService';
 import { creditService } from '../../services/creditService';
 import { feedbackService, STATUS_META, type FeedbackTicket } from '../../services/feedbackService';
 import { scenarioService } from '../../services/scenarioService';
@@ -55,7 +55,6 @@ interface DashboardState {
   learnerCount: number;
   activeUsers: number;
   bannedUsers: number;
-  recentUsers: AdminUserItem[];
   // Revenue & Transactions
   revenueSummary: RevenueSummaryData | null;
   recentTransactions: RecentTransactionItem[];
@@ -87,7 +86,7 @@ const INITIAL_STATE: DashboardState = {
   learnerCount: 0,
   activeUsers: 0,
   bannedUsers: 0,
-  recentUsers: [],
+  // Revenue & Transactions
   revenueSummary: null,
   recentTransactions: [],
   openTicketsCount: 0,
@@ -170,7 +169,7 @@ export const AdminDashboardView: React.FC = () => {
         revenueRes,
         txRes,
       ] = await Promise.all([
-        adminUserService.searchAndFilterUsers({ page: 1, pageSize: 5 }).catch(() => null),
+        adminUserService.searchAndFilterUsers({ page: 1, pageSize: 1 }).catch(() => null),
         scenarioService.getAdminScenarios().catch(() => null),
         adminShadowingService.getCatalog().catch(() => null),
         creditService.getPackages().catch(() => null),
@@ -199,7 +198,6 @@ export const AdminDashboardView: React.FC = () => {
         next.learnerCount = usersRes.data.learnerCount;
         next.activeUsers = usersRes.data.activeCount;
         next.bannedUsers = usersRes.data.bannedCount;
-        next.recentUsers = usersRes.data.items || [];
       }
 
       if (scenariosRes?.success && scenariosRes.data) {
@@ -964,68 +962,6 @@ export const AdminDashboardView: React.FC = () => {
               </table>
             </div>
           )}
-        </div>
-
-        {/* Recent Learners */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden flex flex-col">
-          <div className="px-6 py-3.5 border-b border-slate-100 flex items-center justify-between">
-            <div>
-              <h2 className="text-base font-bold text-slate-900">Học viên Mới Gia Nhập</h2>
-              <p className="text-xs text-slate-500">
-                Danh sách tài khoản đăng ký gần nhất
-              </p>
-            </div>
-            <Link
-              to="/admin/users"
-              className="text-xs font-semibold text-indigo-600 hover:underline"
-            >
-              Quản lý →
-            </Link>
-          </div>
-
-          <div className="divide-y divide-slate-100">
-            {isLoading ? (
-              <div className="py-8 text-center text-xs text-slate-400">Đang tải học viên...</div>
-            ) : data.recentUsers.length === 0 ? (
-              <div className="py-8 text-center text-xs text-slate-400">Chưa có dữ liệu học viên.</div>
-            ) : (
-              data.recentUsers.map((u) => {
-                const initial = (u.fullName || u.email || 'U').charAt(0).toUpperCase();
-                return (
-                  <Link
-                    key={u.id}
-                    to="/admin/users"
-                    className="px-6 py-2.5 hover:bg-slate-50/80 transition-colors flex items-center justify-between gap-3"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">
-                        {initial}
-                      </div>
-                      <div className="min-w-0 flex flex-col sm:flex-row sm:items-center sm:gap-2">
-                        <span className="text-xs font-bold text-slate-900 truncate">
-                          {u.fullName || 'Chưa đặt tên'}
-                        </span>
-                        <span className="text-[11px] text-slate-400 truncate">{u.email}</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3 shrink-0 text-xs">
-                      {u.jlptLevel && (
-                        <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-bold">
-                          {u.jlptLevel}
-                        </span>
-                      )}
-                      <span className="text-[11px] font-semibold text-amber-600 tabular-nums min-w-[54px] text-right">
-                        {u.creditBalance} cr
-                      </span>
-                      <span className="text-[11px] text-slate-400 hidden sm:inline min-w-[76px] text-right">
-                        {u.totalRoleplaySessions} phiên Kaiwa
-                      </span>
-                    </div>
-                  </Link>
-                );
-              })
-            )}
-          </div>
         </div>
       </div>
     </div>
