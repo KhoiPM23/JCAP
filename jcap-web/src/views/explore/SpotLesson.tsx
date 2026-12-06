@@ -213,7 +213,7 @@ export const SpotLesson: React.FC<SpotLessonProps> = ({ spot, spotIndex, pref, f
               stamped={stamped}
               red={red}
               onOpen={(id) => {
-                const returnUrl = `/explore?tinh=${pref.slug}&spot=${spotIndex}`;
+                const returnUrl = `/explore?tinh=${pref.slug}&dd=${spotIndex + 1}&hoc=1`;
                 navigate(`/scenarios/${id}?return=${encodeURIComponent(returnUrl)}`);
               }}
             />

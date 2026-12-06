@@ -593,10 +593,22 @@ public class ScenarioService : IScenarioService
             return ApiResponse<ScenarioDetailsDto>.Fail(resolveError);
         }
 
-        // Tự động sinh ScenarioCode duy nhất nếu không được truyền vào
-        var generatedCode = !string.IsNullOrWhiteSpace(dto.ScenarioCode)
-            ? dto.ScenarioCode.Trim().ToUpperInvariant()
-            : $"SCN_{DateTime.UtcNow:yyyyMMdd}_{Guid.NewGuid().ToString("N")[..6].ToUpperInvariant()}";
+        // Kiểm tra trùng ScenarioCode nếu được truyền lên; nếu bỏ trống thì tự sinh mã duy nhất
+        string generatedCode;
+        if (!string.IsNullOrWhiteSpace(dto.ScenarioCode))
+        {
+            generatedCode = dto.ScenarioCode.Trim().ToUpperInvariant();
+            bool codeExists = await _dbContext.Scenarios
+                .AnyAsync(s => s.ScenarioCode != null && s.ScenarioCode.ToUpper() == generatedCode, cancellationToken);
+            if (codeExists)
+            {
+                return ApiResponse<ScenarioDetailsDto>.Fail($"Mã kịch bản '{generatedCode}' đã tồn tại trong hệ thống.");
+            }
+        }
+        else
+        {
+            generatedCode = $"SCN_{DateTime.UtcNow:yyyyMMdd}_{Guid.NewGuid().ToString("N")[..6].ToUpperInvariant()}";
+        }
 
         var scenario = new Scenario
         {
@@ -719,7 +731,14 @@ public class ScenarioService : IScenarioService
         scenario.Thumbnail = dto.Thumbnail?.Trim();
         if (!string.IsNullOrWhiteSpace(dto.ScenarioCode))
         {
-            scenario.ScenarioCode = dto.ScenarioCode.Trim().ToUpperInvariant();
+            var normalizedCode = dto.ScenarioCode.Trim().ToUpperInvariant();
+            bool codeExists = await _dbContext.Scenarios
+                .AnyAsync(s => s.Id != id && s.ScenarioCode != null && s.ScenarioCode.ToUpper() == normalizedCode, cancellationToken);
+            if (codeExists)
+            {
+                return ApiResponse<ScenarioDetailsDto>.Fail($"Mã kịch bản '{normalizedCode}' đã tồn tại trong hệ thống.");
+            }
+            scenario.ScenarioCode = normalizedCode;
         }
         else if (string.IsNullOrWhiteSpace(scenario.ScenarioCode))
         {
