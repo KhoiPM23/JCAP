@@ -14,10 +14,10 @@ const prefersReducedMotion = () => {
 
 export type TtsState = 'idle' | 'gen' | 'play';
 
-/** Nội dung câu tiếng Nhật: HTML ruby khi bật furigana, chữ thường khi tắt */
-const JpLine: React.FC<{ plain: string; rubyHtml: string | null }> = ({ plain, rubyHtml }) =>
+/** Nội dung câu tiếng Nhật: luôn dựng ruby khi có; tắt furigana chỉ ẩn chữ nhỏ (giữ chỗ) để khung không co giãn */
+const JpLine: React.FC<{ plain: string; rubyHtml: string | null; furiOn: boolean }> = ({ plain, rubyHtml, furiOn }) =>
   rubyHtml ? (
-    <p lang="ja" className="jc-jp jc-jp--md" dangerouslySetInnerHTML={{ __html: rubyHtml }} />
+    <p lang="ja" className={`jc-jp jc-jp--md${furiOn ? '' : ' furi-off'}`} dangerouslySetInnerHTML={{ __html: rubyHtml }} />
   ) : (
     <JpText text={plain} size="md" as="p" />
   );
@@ -34,11 +34,9 @@ interface AiLineProps {
   translationCost: string | null;
   translationFlash?: React.ReactNode;
   furiOn: boolean;
-  hasKanji: boolean;
   tts: TtsState;
   onListen: () => void;
   onToggleTranslation: () => void;
-  onToggleFuri: () => void;
 }
 
 export const AiLine: React.FC<AiLineProps> = ({
@@ -53,11 +51,9 @@ export const AiLine: React.FC<AiLineProps> = ({
   translationCost,
   translationFlash,
   furiOn,
-  hasKanji,
   tts,
   onListen,
   onToggleTranslation,
-  onToggleFuri,
 }) => {
   const [typing, setTyping] = useState(() => isTyping && !prefersReducedMotion());
   useEffect(() => {
@@ -83,7 +79,7 @@ export const AiLine: React.FC<AiLineProps> = ({
               <TypewriterText text={plain} baseSpeedMs={35} onComplete={finish} />
             </p>
           ) : (
-            <JpLine plain={plain} rubyHtml={rubyHtml} />
+            <JpLine plain={plain} rubyHtml={rubyHtml} furiOn={furiOn} />
           )}
           {!typing && showTranslation && translation && <p className="vi">{translation}</p>}
         </div>
@@ -130,11 +126,6 @@ export const AiLine: React.FC<AiLineProps> = ({
                 {translationFlash}
               </span>
             )}
-            {hasKanji && (
-              <button type="button" className="ht-tool" aria-pressed={furiOn} onClick={onToggleFuri}>
-                {furiOn ? 'Ẩn Furi' : 'Furi'}
-              </button>
-            )}
           </div>
         )}
       </div>
@@ -151,13 +142,11 @@ interface MyLineProps {
   isTyped: boolean;
   clarity: number | null;
   furiOn: boolean;
-  hasKanji: boolean;
   hasUserAudio: boolean;
   userAudioPlaying: boolean;
   sensei: SumiInkFeedbackDto | null;
   senseiOpen: boolean;
   onPick: () => void;
-  onToggleFuri: () => void;
   onPlayUserAudio: () => void;
   onToggleSensei: () => void;
   onLoadLine: (text: string) => void;
@@ -182,13 +171,11 @@ export const MyLine: React.FC<MyLineProps> = ({
   isTyped,
   clarity,
   furiOn,
-  hasKanji,
   hasUserAudio,
   userAudioPlaying,
   sensei,
   senseiOpen,
   onPick,
-  onToggleFuri,
   onPlayUserAudio,
   onToggleSensei,
   onLoadLine,
@@ -204,7 +191,7 @@ export const MyLine: React.FC<MyLineProps> = ({
         </span>
         <button type="button" className="box" aria-pressed={selected} aria-label="Xem đánh giá câu này" onClick={onPick} disabled={pending}>
           {rubyHtml ? (
-            <span lang="ja" className="jc-jp jc-jp--md" dangerouslySetInnerHTML={{ __html: rubyHtml }} />
+            <span lang="ja" className={`jc-jp jc-jp--md${furiOn ? '' : ' furi-off'}`} dangerouslySetInnerHTML={{ __html: rubyHtml }} />
           ) : (
             <JpText text={plain} size="md" />
           )}
@@ -222,11 +209,6 @@ export const MyLine: React.FC<MyLineProps> = ({
               <Icon name={isTyped ? 'keyboard' : 'mic'} size={16} />
               {isTyped ? 'Gõ phím' : clarity != null ? `${clarity}% rõ` : 'Nói'}
             </span>
-            {hasKanji && (
-              <button type="button" className="ht-tool" aria-pressed={furiOn} onClick={onToggleFuri}>
-                {furiOn ? 'Ẩn Furi' : 'Furi'}
-              </button>
-            )}
             <button type="button" className="ht-tool" onClick={onPick}>
               <Icon name="analytics" size={18} />
               Đánh giá

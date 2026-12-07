@@ -11,6 +11,7 @@ import { RoomHintCard, type HintTier } from '../components/roleplay/room/RoomHin
 import { EndSessionModal, FinishingOverlay, PauseModal, VoiceModal, regionLabelOf, voiceNameOf } from '../components/roleplay/room/RoomModals';
 import { RoomErrorBoundary, RoomLoadError, RoomLoading, roomRootProps } from '../components/roleplay/room/RoomStates';
 import { usePracticeViewport } from '../hooks/usePracticeViewport';
+import { useRoleplaySessionSync } from '../hooks/useRoleplaySessionSync';
 import { roleplayService } from '../services/roleplayService';
 import { roleplayResultService } from '../services/roleplayResultService';
 import { scenarioVoiceService } from '../services/scenarioVoiceService';
@@ -79,20 +80,11 @@ const RoleplayPracticeViewInternal: React.FC = () => {
   // Toggles hiển thị
   const [showTranslation, setShowTranslation] = useState(() => getPracticePrefs().translation);
   const [showFurigana, setShowFurigana] = useState(() => getPracticePrefs().furigana);
-  // Per-sentence Furigana override state (Bật/Tắt Furigana theo từng câu độc lập)
-  const [toggledFuriMessageIds, setToggledFuriMessageIds] = useState<Set<number>>(() => new Set());
-  const isFuriActiveForMsg = useCallback(
-    (msgId: number) => {
-      return toggledFuriMessageIds.has(msgId) ? !showFurigana : showFurigana;
-    },
-    [showFurigana, toggledFuriMessageIds]
-  );
-  const toggleFuriForMessage = useCallback((msgId: number) => {
-    setToggledFuriMessageIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(msgId)) next.delete(msgId);
-      else next.add(msgId);
-      return next;
+  // Furigana bật/tắt chung cho cả cuộc hội thoại (nút 「ふ」 ở cụm công cụ đầu trang), lưu vào tuỳ chọn luyện tập
+  const toggleFurigana = useCallback(() => {
+    setShowFurigana((prev) => {
+      setPracticePref('furigana', !prev);
+      return !prev;
     });
   }, []);
 
@@ -254,6 +246,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
   useEffect(() => {
     sessionConcludedRef.current = Boolean(
       session?.isNaturallyConcluded ||
+      session?.status === 'Completed' || session?.status === 'Abandoned' ||
       (session?.missions && session.missions.length > 0 && session.missions.every((m: any) => m.isCompleted))
     );
   }, [session]);
@@ -1165,6 +1158,8 @@ const RoleplayPracticeViewInternal: React.FC = () => {
       setIsPlayingAiSpeech(false);
       setIsAiAudioActuallyPlaying(false);
       setPlayingMessageId(null);
+      // Dừng giọng AI giữa chừng thì onEnd không chạy: Rảnh tay tự mở micro ở đây
+      scheduleHandsFreeListen(300);
       return;
     }
 
@@ -1200,14 +1195,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
           aiFinishedSpeakingAtRef.current = Date.now();
           // Tự động mở micro đón câu trả lời sau khi AI kết thúc lượt nói (450ms Acoustic Guard Band chống vọng loa ngoài)
           if (isHandsFreeModeRef.current && !sessionConcludedRef.current && !isSendingRef.current && !isOutOfCreditsRef.current) {
-            if (handsFreeAutoListenTimeoutRef.current) {
-              clearTimeout(handsFreeAutoListenTimeoutRef.current);
-            }
-            handsFreeAutoListenTimeoutRef.current = setTimeout(() => {
-              if (!isRecordingMicRef.current && !isPlayingAiSpeechRef.current && !isOutOfCreditsRef.current) {
-                startSpeechRecognition();
-              }
-            }, 450);
+            scheduleHandsFreeListen(450);
 
 
             // GIÀN GIÁO THÍCH ỨNG: Chờ người học phản hồi tự nhiên (AI đệm lời nhẹ nhàng nếu chờ quá 10s)
@@ -1456,6 +1444,14 @@ const RoleplayPracticeViewInternal: React.FC = () => {
         ) {
           hasPlayedOpeningRef.current = true;
           handlePlayMessageAudio(openingAiMsg.id, openingAiMsg.japaneseText, undefined, undefined, res.data.recommendedAiVoiceId || undefined, adaptiveRate);
+        } else if (
+          isHandsFreeModeRef.current &&
+          res.data.status !== 'Completed' &&
+          !res.data.isNaturallyConcluded &&
+          res.data.messages[res.data.messages.length - 1]?.sender === 'Ai'
+        ) {
+          // Vào lại phiên đang dở (câu mở đầu không phát lại): Rảnh tay vẫn mở micro chờ câu trả lời
+          scheduleHandsFreeListen(800);
         }
       } else {
         setLoadError(res.message || 'Không thể tải dữ liệu phiên luyện tập.');
@@ -1479,6 +1475,38 @@ const RoleplayPracticeViewInternal: React.FC = () => {
       ukiyoSound.stopAmbientSound();
     };
   }, [sessionId, reloadKey]);
+
+  useRoleplaySessionSync(
+    sessionId,
+    session?.revision,
+    !isLoading && !isSending && !isEnding && session?.status === 'Active' &&
+      (session.sessionId ?? session.id) === sessionId,
+    (updated) => {
+      if (isSendingRef.current || isEnding || !session || (updated.sessionId ?? updated.id) !== sessionId) return;
+
+      // Keep local audio and formatting for messages already rendered on this device.
+      const localMessages = new Map(session.messages.map(message => [message.id, message]));
+      const latestFeedback = [...updated.messages].reverse().find(message =>
+        message.sender === 'User' && message.linguisticFeedback && !localMessages.has(message.id));
+      setSession({ ...updated, messages: updated.messages.length
+        ? updated.messages.map(message => localMessages.get(message.id) ?? message)
+        : session.messages });
+      if (latestFeedback) setSelectedMessageId(latestFeedback.id);
+
+      if (!isAdmin && typeof updated.creditBalance === 'number' && updated.creditBalance !== session.creditBalance) {
+        creditService.updateLocalCreditBalance(updated.creditBalance);
+      }
+      if (canSendRoleplayTurn({ ...updated, isAdmin, isQuotaBlocked: false })) {
+        setIsQuotaBlocked(false);
+        setQuotaBlockedMessage(null);
+      }
+      if (updated.status !== 'Active') {
+        sessionConcludedRef.current = true;
+        setShowEndModal(false);
+        if (isRecordingMicRef.current) void stopSpeechRecognition({ discardAudio: true });
+      }
+    },
+  );
 
 
   // Quản lý đồng hồ im lặng để AI chủ động gợi ý (Proactive Idle Assist - cho chế độ bấm nói thủ công)
@@ -1849,7 +1877,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
 
 
     const trimmed = (customText ?? (inputText || latestTranscriptRef.current)).trim();
-    if (!trimmed || isSendingRef.current || isSending || !session) return;
+    if (!trimmed || isSendingRef.current || isSending || session?.status !== 'Active') return;
     // Khóa chống gửi đúp tức thì (Double-Submit Prevention Lock)
     isSendingRef.current = true;
     setIsVoiceDraftLocked(false);
@@ -2180,6 +2208,9 @@ const RoleplayPracticeViewInternal: React.FC = () => {
             turn.aiMessage.japaneseText,
             turn.speedScale
           );
+        } else {
+          // Tắt tự động phát giọng AI thì không có onEnd: Rảnh tay mở micro ngay sau khi hiện câu AI
+          scheduleHandsFreeListen(600);
         }
       } else {
         // Khi gửi thất bại: xóa tin nhắn tạm và khôi phục nội dung vào ô nhập liệu
@@ -2538,7 +2569,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
 
   // 5. Kết thúc phiên
   const handleConfirmEnd = async () => {
-    if (!session || isEnding) return;
+    if (session?.status !== 'Active' || isEnding) return;
     setIsEnding(true);
     setEndError(false);
 
@@ -2612,6 +2643,22 @@ const RoleplayPracticeViewInternal: React.FC = () => {
 
   // 7. Voice Handlers (Scenario Voice Integration)
 
+
+  /**
+   * Rảnh tay: hẹn mở micro sau delayMs. Mọi chỗ tự mở micro đều đi qua đây để cùng một bộ điều kiện:
+   * đang bật Rảnh tay, phiên chưa xong, không gửi, còn Credit, micro chưa bật, AI không nói, ô nhập đang trống.
+   */
+  const scheduleHandsFreeListen = (delayMs = 450) => {
+    if (!isHandsFreeModeRef.current) return;
+    if (handsFreeAutoListenTimeoutRef.current) clearTimeout(handsFreeAutoListenTimeoutRef.current);
+    handsFreeAutoListenTimeoutRef.current = setTimeout(() => {
+      handsFreeAutoListenTimeoutRef.current = null;
+      if (!isHandsFreeModeRef.current || sessionConcludedRef.current || isSendingRef.current || isOutOfCreditsRef.current) return;
+      if (isRecordingMicRef.current || isPlayingAiSpeechRef.current) return;
+      if (inputTextRef.current.trim()) return;
+      startSpeechRecognition();
+    }, delayMs);
+  };
 
   const startSpeechRecognition = () => {
     if (isOutOfCreditsRef.current || isPlayingAiSpeechRef.current || isSendingRef.current || sessionConcludedRef.current) {
@@ -3002,6 +3049,14 @@ const RoleplayPracticeViewInternal: React.FC = () => {
   const toggleHandsFree = () => {
     const next = !isHandsFreeMode;
     setIsHandsFreeMode(next);
+    isHandsFreeModeRef.current = next;
+    if (next) {
+      // Bật khi AI đã nói xong: mở micro luôn, không đợi lượt AI kế tiếp
+      scheduleHandsFreeListen(300);
+    } else if (handsFreeAutoListenTimeoutRef.current) {
+      clearTimeout(handsFreeAutoListenTimeoutRef.current);
+      handsFreeAutoListenTimeoutRef.current = null;
+    }
     showToast(
       next
         ? { tone: 'success', title: 'Đã bật Rảnh tay', sub: `Micro tự bật sau khi ${persona} nói xong.` }
@@ -3061,7 +3116,11 @@ const RoleplayPracticeViewInternal: React.FC = () => {
     }
     latestTranscriptRef.current = sentence;
     markLearnerUttering();
-    showToast({ tone: 'success', title: 'Đã nạp câu vào ô nhập', sub: 'Sửa lại nếu cần rồi bấm Gửi.' });
+    showToast(
+      tier === 2
+        ? { tone: 'success', title: 'Đã chèn từ vào ô nhập', sub: 'Ghép thành câu rồi bấm Gửi.' }
+        : { tone: 'success', title: 'Đã nạp câu vào ô nhập', sub: 'Sửa lại nếu cần rồi bấm Gửi.' },
+    );
   };
 
   const retryMic = () => {
@@ -3129,8 +3188,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
     supportParts.push(`Xem dịch ${turnTranslationPeekCount} lần (${turnPeekPenalty > 0 ? `-${turnPeekPenalty}đ` : 'miễn phí'})`);
   }
   const hintOpen = Boolean(hint) || isLoadingHint;
-  const hintGoal =
-    hint?.suggestedVietnameseMeaning || hint?.vietnameseMeaning || activeMission?.content || session.missions.find((m) => !m.isCompleted)?.content || '';
+  const hintMission = activeMission?.content || session.missions.find((m) => !m.isCompleted)?.content || '';
   const recordedSeconds = lastRecordedDurationSecondsRef.current;
   const draftAudioUrl = lastRecordedAudioUrlRef.current;
   const typedText = !isVoiceDraftLocked && !isRecordingMic && inputText.trim().length > 0;
@@ -3225,6 +3283,17 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                 <button type="button" className="so-gb" aria-pressed={isHandsFreeMode} onClick={toggleHandsFree} title="Micro tự bật sau khi AI nói xong">
                   <Icon name="hearing" size={18} />
                   <span>Rảnh tay</span>
+                </button>
+                <button
+                  type="button"
+                  className="so-gb so-furi"
+                  lang="ja"
+                  aria-pressed={showFurigana}
+                  aria-label={showFurigana ? 'Ẩn furigana' : 'Hiện furigana'}
+                  title={showFurigana ? 'Ẩn furigana' : 'Hiện furigana'}
+                  onClick={toggleFurigana}
+                >
+                  ふ
                 </button>
                 <span className="so-setw" ref={settingsRef}>
                   <button
@@ -3348,11 +3417,11 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                 {messages.map((msg: RoleplayMessageDto) => {
                   const isAi = msg.sender === 'Ai';
                   const plain = sanitizeDisplayJapanese(msg.japaneseText || msg.furiganaHtml || '');
-                  const furiOn = isFuriActiveForMsg(msg.id);
+                  const furiOn = showFurigana;
                   const resolvedRuby = /[一-龯]/.test(msg.japaneseText || '') ? getResolvedMessageFurigana(msg) : '';
                   // Chỉ hiện nút Furi khi thật sự dựng được furigana cho câu
                   const hasKanji = resolvedRuby.includes('<ruby>');
-                  const rubyHtml = furiOn && hasKanji ? resolvedRuby : null;
+                  const rubyHtml = hasKanji ? resolvedRuby : null;
                   if (isAi) {
                     const translation =
                       msg.vietnameseMeaning && msg.vietnameseMeaning.trim() !== (msg.japaneseText || '').trim() ? msg.vietnameseMeaning : null;
@@ -3371,11 +3440,9 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                           translationCost={translationCostFor(msg.id)}
                           translationFlash={flashFor(`vi-${msg.id}`)}
                           furiOn={furiOn}
-                          hasKanji={hasKanji}
                           tts={isThis ? (isAiAudioActuallyPlaying ? 'play' : 'gen') : 'idle'}
                           onListen={() => handlePlayMessageAudio(msg.id, msg.japaneseText)}
                           onToggleTranslation={() => toggleAiTranslationPeek(msg.id)}
-                          onToggleFuri={() => toggleFuriForMessage(msg.id)}
                         />
                         {(missionMarkers[msg.id] ?? []).map((name) => (
                           <p key={name} className="ht-sys">
@@ -3406,13 +3473,11 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                       isTyped={Boolean(sd?.isTextInput) || (!sd && !audioUrl)}
                       clarity={clarity}
                       furiOn={furiOn}
-                      hasKanji={hasKanji}
                       hasUserAudio={Boolean(audioUrl)}
                       userAudioPlaying={playingUserAudioId === msg.id}
                       sensei={stain?.hasStain ? stain : null}
                       senseiOpen={expandedSumiInkMsgIds.has(msg.id)}
                       onPick={() => pickMessage(msg.id)}
-                      onToggleFuri={() => toggleFuriForMessage(msg.id)}
                       onPlayUserAudio={() => audioUrl && handlePlayUserAudio(msg.id, audioUrl)}
                       onToggleSensei={() => toggleSumiInkMsg(msg.id)}
                       onLoadLine={loadLineIntoInput}
@@ -3434,17 +3499,27 @@ const RoleplayPracticeViewInternal: React.FC = () => {
               {isSessionClosed ? (
                 <div className="so-block">
                   <span className="okc" aria-hidden="true">
-                    <Icon name="check" size={20} />
+                    <Icon name={session.status === 'Abandoned' ? 'swap_horiz' : 'check'} size={20} />
                   </span>
                   <div className="tx">
-                    <p className="t">Phiên luyện tập đã hoàn thành</p>
-                    <p className="s">Kết quả đã được chấm và lưu lại.</p>
+                    <p className="t">
+                      {session.status === 'Abandoned' ? 'Phiên luyện tập đã được thay thế' : 'Phiên luyện tập đã hoàn thành'}
+                    </p>
+                    <p className="s">
+                      {session.status === 'Abandoned'
+                        ? 'Quay về kịch bản để tiếp tục phiên đang mở.'
+                        : 'Kết quả đã được chấm và lưu lại.'}
+                    </p>
                   </div>
                   <div className="acts">
                     <button
                       type="button"
                       className="so-btn pri"
-                      onClick={() =>
+                      onClick={() => {
+                        if (session.status === 'Abandoned') {
+                          navigate(returnUrl || `/scenarios/${session.scenarioId}`);
+                          return;
+                        }
                         navigate(
                           resolveCompletedResultPath({
                             resultId: session.resultId,
@@ -3452,10 +3527,10 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                             routeSessionId: sessionId,
                             returnUrl,
                           }),
-                        )
-                      }
+                        );
+                      }}
                     >
-                      Xem kết quả đánh giá
+                      {session.status === 'Abandoned' ? 'Quay về kịch bản' : 'Xem kết quả đánh giá'}
                     </button>
                   </div>
                 </div>
@@ -3515,15 +3590,15 @@ const RoleplayPracticeViewInternal: React.FC = () => {
 
                   {hintOpen && !isSending && !isBlindMode && (
                     <RoomHintCard
-                      goal={hintGoal}
+                      mission={hintMission}
+                      meaning={hint?.suggestedVietnameseMeaning || hint?.vietnameseMeaning}
                       keywords={
                         hint?.keywords && hint.keywords.length > 0
                           ? hint.keywords
                           : (session.targetVocabularies ?? []).map((v) => v.word).filter((w) => containsJapanese(w))
                       }
-                      clozeSentence={hint?.clozeSentence}
                       sample={hint?.suggestedJapaneseText || hint?.japaneseSuggestion || ''}
-                      sampleMeaning={hint?.suggestedVietnameseMeaning || hint?.vietnameseMeaning}
+                      furiganaHtml={hint?.furiganaHtml || hint?.suggestedFuriganaHtml}
                       openedTier={Math.max(1, appliedHintTier ?? 0, hintLevelUsedRef.current)}
                       autonomyNow={currentTurnMaxAutonomy}
                       loading={isLoadingHint && !hint}
