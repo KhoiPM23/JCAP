@@ -293,6 +293,9 @@
 .jx-mobile-practice .jx-practice-composer { max-height: 55%; overflow-y: auto; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
 .jx-mobile-practice .jx-practice-composer :is(input, textarea) { font-size: 16px; }
 .jx-mobile-practice .jx-practice-composer :is(input, button[type="submit"], form > div:first-child > button) { min-height: 44px; }
+.jx-mobile-practice .jx-roleplay-input-row { flex-wrap: wrap; }
+.jx-mobile-practice .jx-roleplay-message-field { order: 1; flex: 0 0 100%; }
+.jx-mobile-practice .jx-roleplay-input-row > button[type="submit"] { margin-inline-start: auto; }
 .jx-practice-panel {
   position: fixed; inset: auto 0 0; margin: 0 auto; width: min(100%, 640px); max-width: none;
   max-height: 80dvh; overflow-y: auto; overscroll-behavior: contain;

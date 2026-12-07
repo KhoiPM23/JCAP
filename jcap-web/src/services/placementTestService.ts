@@ -1,5 +1,6 @@
 import type { ApiResponse } from '../types/auth';
 import type {
+  PlacementAssessmentMode,
   PlacementTestStatusDto,
   PlacementTestStartResponseDto,
   PlacementTestMessageRequestDto,
@@ -14,7 +15,7 @@ const BASE_URL = resolveApiUrl('/api/placement-test');
 
 class PlacementTestService {
   private inFlightStart: {
-    reset: boolean;
+    key: string;
     promise: Promise<ApiResponse<PlacementTestStartResponseDto>>;
   } | null = null;
 
@@ -73,14 +74,23 @@ class PlacementTestService {
    * Gộp các lời gọi trùng thời điểm (VD: React StrictMode hoặc bấm đúp) để tránh race condition.
    * @param reset Nếu true, hủy bỏ phiên cũ để bắt đầu bài mới
    */
-  public async startOrResume(reset: boolean = false): Promise<ApiResponse<PlacementTestStartResponseDto>> {
-    if (this.inFlightStart && this.inFlightStart.reset === reset) {
+  public async startOrResume(
+    reset: boolean = false,
+    mode?: PlacementAssessmentMode
+  ): Promise<ApiResponse<PlacementTestStartResponseDto>> {
+    const dedupKey = `${reset}:${mode ?? ''}`;
+    if (this.inFlightStart && this.inFlightStart.key === dedupKey) {
       return this.inFlightStart.promise;
+    }
+
+    const params = new URLSearchParams({ reset: String(reset) });
+    if (mode) {
+      params.set('mode', mode);
     }
 
     const reqPromise = (async (): Promise<ApiResponse<PlacementTestStartResponseDto>> => {
       try {
-        const response = await fetch(`${BASE_URL}/start?reset=${reset}`, {
+        const response = await fetch(`${BASE_URL}/start?${params.toString()}`, {
           method: 'POST',
           headers: this.getHeaders(),
         });
@@ -94,7 +104,7 @@ class PlacementTestService {
       }
     })();
 
-    this.inFlightStart = { reset, promise: reqPromise };
+    this.inFlightStart = { key: dedupKey, promise: reqPromise };
     try {
       return await reqPromise;
     } finally {
@@ -201,6 +211,38 @@ class PlacementTestService {
         data: null as any,
       };
     }
+  }
+
+  private async postSandbox(endpoint: string): Promise<ApiResponse<PlacementTestStatusDto>> {
+    try {
+      const response = await fetch(`${BASE_URL}/sandbox/${endpoint}`, {
+        method: 'POST',
+        headers: this.getHeaders(),
+      });
+      return await this.parseJsonSafe<PlacementTestStatusDto>(response, null as any);
+    } catch (err: any) {
+      return {
+        success: false,
+        message: err.message || 'Không thể thực hiện thao tác Sandbox.',
+        data: null as any,
+      };
+    }
+  }
+
+  public sandboxUnlockReassessment(): Promise<ApiResponse<PlacementTestStatusDto>> {
+    return this.postSandbox('unlock-reassessment');
+  }
+
+  public sandboxLockReassessment(): Promise<ApiResponse<PlacementTestStatusDto>> {
+    return this.postSandbox('lock-reassessment');
+  }
+
+  public sandboxResetDailyPractice(): Promise<ApiResponse<PlacementTestStatusDto>> {
+    return this.postSandbox('reset-daily-practice');
+  }
+
+  public sandboxResetToNotStarted(): Promise<ApiResponse<PlacementTestStatusDto>> {
+    return this.postSandbox('reset-to-not-started');
   }
 }
 

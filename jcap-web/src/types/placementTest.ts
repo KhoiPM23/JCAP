@@ -20,16 +20,43 @@ export interface HotelContextPackageDto {
   roomOptions: HotelRoomOptionDto[];
 }
 
+export type PlacementAssessmentMode = 'Initial' | 'LevelUpReassessment' | 'PracticeRetake';
+
+export interface PlacementReassessmentProgressDto {
+  standardSessionsSinceLastOfficial: number;
+  requiredStandardSessions: number;
+  daysSinceLastOfficial: number;
+  requiredDays: number;
+  daysRemaining: number;
+  isUnlockedBySessions: boolean;
+  isUnlockedByTime: boolean;
+  isReassessmentUnlocked: boolean;
+  unlockReason: 'Sessions' | 'Time' | 'Locked' | string;
+  progressPercent: number;
+  lastOfficialCompletedAtUtc?: string | null;
+}
+
 export interface PlacementTestStatusDto {
   placementTestStatus: 'NotStarted' | 'Skipped' | 'InProgress' | 'InsufficientEvidence' | 'Completed';
   hasSeenPlacementPrompt: boolean;
   activeSessionId?: number | null;
+  activeSessionMode?: PlacementAssessmentMode | null;
   allowRetakeForTesting?: boolean;
   canStartOrRetake?: boolean;
   initialEstimatedLevel?: string | null;
   initialConfidenceTier?: string | null;
   initialProficiencySnapshotJson?: string | null;
   placementTestCompletedAtUtc?: string | null;
+  reassessmentProgress?: PlacementReassessmentProgressDto | null;
+  dailyPracticeUsedToday?: number;
+  dailyPracticeLimit?: number;
+  dailyPracticeRemaining?: number;
+  canStartPracticeRetake?: boolean;
+  placementSandboxEnabled?: boolean;
+  latestReassessmentLevel?: string | null;
+  latestReassessmentConfidenceTier?: string | null;
+  latestReassessmentOverallScore?: number | null;
+  latestReassessmentCompletedAtUtc?: string | null;
   contextPackage: HotelContextPackageDto;
   eventSummaries?: PlacementEventEvidenceSummary[];
 }
@@ -46,6 +73,7 @@ export interface PlacementTestTurnMessageDto {
 export interface PlacementTestStartResponseDto {
   sessionId: number;
   status: string;
+  assessmentMode?: PlacementAssessmentMode;
   currentEvent: string;
   currentDifficultyBand: string;
   isResumed: boolean;
@@ -106,6 +134,7 @@ export interface PlacementEventEvidenceSummary {
 
 export interface PlacementTestCompleteResponseDto {
   sessionId: number;
+  assessmentMode?: PlacementAssessmentMode;
   placementTestStatus: string;
   initialEstimatedLevel: string;
   initialConfidenceTier: string;
@@ -142,6 +171,7 @@ export interface PlacementTurnEvidence {
 export interface PlacementTestHistoryItemDto {
   sessionId: number;
   status: string;
+  assessmentMode?: PlacementAssessmentMode;
   initialEstimatedLevel: string;
   initialConfidenceTier: string;
   overallScore: number;
@@ -158,6 +188,7 @@ export interface PlacementTestHistoryItemDto {
 export interface PlacementTestHistoryDetailDto {
   sessionId: number;
   status: string;
+  assessmentMode?: PlacementAssessmentMode;
   initialEstimatedLevel: string;
   initialConfidenceTier: string;
   overallScore: number;

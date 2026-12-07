@@ -19,9 +19,20 @@ import { placementTestService } from '../services/placementTestService';
 import { scenarioVoiceService } from '../services/scenarioVoiceService';
 import type {
   HotelContextPackageDto,
+  PlacementAssessmentMode,
   PlacementTestTurnMessageDto,
   PlacementTestCompleteResponseDto,
 } from '../types/placementTest';
+
+const getModeBadgeMeta = (mode?: PlacementAssessmentMode | string | null) => {
+  if (mode === 'LevelUpReassessment') {
+    return { label: 'Đánh giá nâng trình', cls: 'bg-emerald-100 text-emerald-800 border border-emerald-200' };
+  }
+  if (mode === 'PracticeRetake') {
+    return { label: 'Luyện lại (không tính nâng trình)', cls: 'bg-amber-100 text-amber-800 border border-amber-200' };
+  }
+  return { label: 'Đánh giá đầu vào', cls: 'bg-blue-100 text-blue-800 border border-blue-200' };
+};
 
 export const PlacementTestRoomView: React.FC = () => {
   const navigate = useNavigate();
@@ -41,6 +52,7 @@ export const PlacementTestRoomView: React.FC = () => {
 
   // 3. Tiến trình sự kiện phiên kiểm tra
   const [currentEvent, setCurrentEvent] = useState<string>('EVT-01');
+  const [assessmentMode, setAssessmentMode] = useState<PlacementAssessmentMode>('Initial');
 
   const [strikeWarning, setStrikeWarning] = useState<string | null>(null);
   const [isConcluded, setIsConcluded] = useState(false);
@@ -256,7 +268,7 @@ export const PlacementTestRoomView: React.FC = () => {
     recognition.start();
   };
 
-  const loadPlacementSession = async (reset: boolean = false) => {
+  const loadPlacementSession = async (reset: boolean = false, requestedMode?: PlacementAssessmentMode) => {
     const runId = ++sessionRunIdRef.current;
     stopMicRecording();
     cancelActiveSpeechRef.current?.();
@@ -274,12 +286,14 @@ export const PlacementTestRoomView: React.FC = () => {
     setShowResultModal(false);
 
     try {
-      const res = await placementTestService.startOrResume(reset);
+      const effectiveMode = requestedMode ?? (reset ? assessmentMode : undefined);
+      const res = await placementTestService.startOrResume(reset, effectiveMode);
       if (!isMountedRef.current || sessionRunIdRef.current !== runId) return;
 
       if (res.success && res.data) {
         setSessionId(res.data.sessionId);
         setCurrentEvent(res.data.currentEvent || 'EVT-01');
+        setAssessmentMode(res.data.assessmentMode ?? 'Initial');
         setContextPackage(res.data.contextPackage);
         const loadedMessages =
           res.data.messageHistory && res.data.messageHistory.length > 0
@@ -329,12 +343,15 @@ export const PlacementTestRoomView: React.FC = () => {
   useEffect(() => {
     isMountedRef.current = true;
     const shouldReset = searchParams.get('reset') === '1';
+    const rawMode = searchParams.get('mode');
+    const requestedMode: PlacementAssessmentMode | undefined =
+      rawMode === 'LevelUpReassessment' || rawMode === 'PracticeRetake' ? rawMode : undefined;
     void placementTestService.getStatus().then((sRes) => {
       if (isMountedRef.current && sRes.success && sRes.data) {
         setAllowRetakeForTesting(sRes.data.allowRetakeForTesting ?? false);
       }
     });
-    void loadPlacementSession(shouldReset);
+    void loadPlacementSession(shouldReset, requestedMode);
     return () => {
       isMountedRef.current = false;
       sessionRunIdRef.current += 1;
@@ -659,9 +676,12 @@ export const PlacementTestRoomView: React.FC = () => {
                   Khách sạn Sakura (ホテルさくら)
                 </h1>
 
-                {/* Badge trạng thái sự kiện cho Tester */}
+                {/* Badge trạng thái sự kiện & chế độ */}
                 <span className="shrink-0 rounded-full bg-[var(--ai-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--ai)] whitespace-nowrap">
                   {currentEvent}
+                </span>
+                <span className={`hidden sm:inline-flex shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold whitespace-nowrap ${getModeBadgeMeta(assessmentMode).cls}`}>
+                  {getModeBadgeMeta(assessmentMode).label}
                 </span>
               </div>
               <div className="text-[11px] text-[var(--sumi-faint)] flex items-center gap-1.5 mt-0.5 min-w-0">
@@ -1166,6 +1186,11 @@ export const PlacementTestRoomView: React.FC = () => {
               <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-100 text-2xl text-emerald-600 mb-1">
                 🎯
               </span>
+              <div>
+                <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold ${getModeBadgeMeta(finalResult.assessmentMode ?? assessmentMode).cls}`}>
+                  {getModeBadgeMeta(finalResult.assessmentMode ?? assessmentMode).label}
+                </span>
+              </div>
               <h2 className="text-lg font-bold text-[var(--sumi)]">Kết quả đánh giá xếp lớp sơ bộ</h2>
               <p className="text-xs text-[var(--sumi-muted)]">
                 Dựa trên kịch bản đối thoại tại Khách sạn Sakura (0 Credit)

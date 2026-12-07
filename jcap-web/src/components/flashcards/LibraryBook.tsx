@@ -27,7 +27,9 @@ import { SavedTab } from './SavedTab';
 import { todayLabel } from './format';
 import { SAVED_EXTRA_URL, SAVED_STUDY_URL, bookUrl, cardsUrl, dueUrl, studyUrl, testUrl, type BookRoute } from './paths';
 import { DueModeModal, QuotaModal, type QuotaTarget } from './QuotaModal';
+import { SrsSandboxCard } from './SrsSandboxCard';
 import { TodayPage } from './TodayPage';
+import { systemSettingsService } from '../../services/systemSettingsService';
 import { TopicCards } from './TopicCards';
 import { TopicPage } from './TopicPage';
 import { TopicToc } from './TopicToc';
@@ -88,6 +90,19 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
   const [quotaTarget, setQuotaTarget] = useState<QuotaTarget | null>(null);
   const [dueOpen, setDueOpen] = useState(false);
   const [error, setError] = useState('');
+  const [srsSandboxEnabled, setSrsSandboxEnabled] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void systemSettingsService.getRuntimeSettings().then((res) => {
+      if (!cancelled && res.success && res.data) {
+        setSrsSandboxEnabled(Boolean(res.data.flashcardSrsTestEnabled));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // ---- cấp, loại và chủ đề đang mở
   const routed = route.kind === 'cards' ? sets.find((s) => String(s.topicId) === route.topicId && s.contentType === route.contentType) : undefined;
@@ -331,6 +346,7 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
                     }
                   }
             }
+            footer={srsSandboxEnabled && status === 'ok' ? <SrsSandboxCard onMutated={data.refresh} /> : undefined}
           />
         )
       }

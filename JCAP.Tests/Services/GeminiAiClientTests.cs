@@ -386,5 +386,41 @@ namespace JCAP.Tests.Services
             Assert.Equal("{\"recovered\":true}", res.Content);
             Assert.Equal(4, attempts);
         }
+
+        [Fact]
+        public async Task GenerateAsync_SerializesSeedAndResponseSchemaOnlyWhenProvided()
+        {
+            var handler = new StubHttpMessageHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(GeminiSuccessJson("{\"ok\":true}"), Encoding.UTF8, "application/json")
+            });
+
+            var client = CreateClient(handler);
+
+            var reqWithDeterministic = AiRequest.CreateJson("sys", "hi", temperature: 0.0);
+            reqWithDeterministic.Seed = 20260501;
+            reqWithDeterministic.ResponseSchema = new Dictionary<string, object> { ["type"] = "OBJECT" };
+            var res1 = await client.GenerateAsync(reqWithDeterministic);
+
+            Assert.True(res1.IsSuccess);
+            using (var doc1 = JsonDocument.Parse(handler.RequestBodies[0]))
+            {
+                var genCfg1 = doc1.RootElement.GetProperty("generationConfig");
+                Assert.Equal(0.0, genCfg1.GetProperty("temperature").GetDouble());
+                Assert.Equal(20260501, genCfg1.GetProperty("seed").GetInt32());
+                Assert.Equal("OBJECT", genCfg1.GetProperty("responseSchema").GetProperty("type").GetString());
+            }
+
+            var reqDefault = AiRequest.CreateJson("sys", "hi");
+            var res2 = await client.GenerateAsync(reqDefault);
+
+            Assert.True(res2.IsSuccess);
+            using (var doc2 = JsonDocument.Parse(handler.RequestBodies[1]))
+            {
+                var genCfg2 = doc2.RootElement.GetProperty("generationConfig");
+                Assert.False(genCfg2.TryGetProperty("seed", out _));
+                Assert.False(genCfg2.TryGetProperty("responseSchema", out _));
+            }
+        }
     }
 }

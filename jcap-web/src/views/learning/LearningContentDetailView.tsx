@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Badge, Icon, JpText, Switch } from '../../components/jcap';
-import type { LearnerContentDetail, LearnerSource } from '../../types/learnerLearning';
-import { catalogHref, contentKind, exampleText, sourceHref } from './learningNavigation';
+import type { LearnerContentDetail } from '../../types/learnerLearning';
+import { catalogHref, contentKind, exampleText, LEARNING_LEVELS, libraryHref, sourceHref } from './learningNavigation';
 import {
   LearningFailure,
   LearningLoading,
@@ -10,58 +10,44 @@ import {
   LevelBadge,
   useLearningResource,
 } from './LearningShared';
+import { groupLearningSources } from './learningSources';
 import './learningDetail.css';
 
-function SourceDisclosure({
-  source,
-  example = false,
-}: {
-  source: LearnerSource;
-  example?: boolean;
-}) {
-  const url = sourceHref(source.sourceUrl);
-  const licenseUrl = sourceHref(source.licenseUrl);
-  return (
-    <details className="lc-source">
-      <summary>
-        <Icon name="info" size={17} />
-        <span>
-          {example ? 'Nguồn câu ví dụ · ' : ''}
-          {source.name} · {source.license}
-        </span>
-      </summary>
-      <div className="lc-source-body">
-        <p>
-          <strong>Phiên bản</strong> {source.version}
-        </p>
-        <p>
-          {url ? (
-            <a href={url} target="_blank" rel="noreferrer">
-              {source.name}
-              <Icon name="open_in_new" size={14} />
-            </a>
-          ) : (
-            source.name
-          )}
-        </p>
-        <p>
-          {licenseUrl ? (
-            <a href={licenseUrl} target="_blank" rel="noreferrer">
-              {source.license}
-            </a>
-          ) : (
-            source.license
-          )}
-        </p>
-        {source.externalId && (
-          <p>
-            <strong>Mã bản ghi</strong> {source.externalId}
-          </p>
-        )}
-        <p className="lc-attribution">{source.attribution}</p>
-      </div>
-    </details>
-  );
+function LearningSources({ sources, examples }: Pick<LearnerContentDetail, 'sources' | 'examples'>) {
+  const groups = groupLearningSources(sources, examples);
+  if (groups.length === 0) return null;
+
+  return <details className="ld-panel ld-sources" id="learning-sources">
+    <summary>
+      <span>Nguồn và giấy phép</span>
+      <span className="ld-source-count">{groups.length} nguồn</span>
+      <Icon name="expand_more" size={20} />
+    </summary>
+    <ul className="ld-source-list">
+      {groups.map(({ key, source, contentRecords, examples: references }) => {
+        const url = sourceHref(source.sourceUrl);
+        const licenseUrl = sourceHref(source.licenseUrl);
+        const contentIds = [...contentRecords].filter(Boolean).join(', ');
+        return <li key={key}>
+          <h3>{url ? <a href={url} target="_blank" rel="noreferrer">{source.name}<Icon name="open_in_new" size={14} /></a> : source.name}</h3>
+          <p>Phiên bản {source.version} · {licenseUrl ? <a href={licenseUrl} target="_blank" rel="noreferrer">{source.license}</a> : source.license}</p>
+          <p className="ld-source-attribution">{source.attribution}</p>
+          {contentRecords.size > 0 && <p>
+            <strong>Nội dung chính</strong>{contentIds && <> · Mã bản ghi {contentIds}</>}
+          </p>}
+          {references.length > 0 && <div>
+            <strong>Câu ví dụ</strong>
+            <ul className="ld-source-references">
+              {references.map(({ number, externalId }) => <li key={number}>
+                <a href={`#learning-example-${number}`}>Ví dụ {number}</a>
+                {externalId && <> · Mã bản ghi {externalId}</>}
+              </li>)}
+            </ul>
+          </div>}
+        </li>;
+      })}
+    </ul>
+  </details>;
 }
 
 export function LearningContentDetailView() {
@@ -71,22 +57,24 @@ export function LearningContentDetailView() {
   const kind = contentKind(routeKind ?? null);
   const isVocabulary = kind === 'vocabularies';
   const validKind = routeKind === 'vocabularies' || routeKind === 'grammars';
+  const detailPath = topicId ? `topics/${topicId}/${kind}` : kind;
   const request = new URLSearchParams({ pageSize: '20' });
-  const keyword = (params.get('keyword') || '').slice(0, 200);
+  const keyword = (params.get(topicId ? 'keyword' : 'q') || '').slice(0, 200);
   if (keyword) request.set('keyword', keyword);
-
+  const level = params.get('level');
+  if (!topicId && level && LEARNING_LEVELS.includes(level)) request.set('jlptLevel', level);
   const { data, loading, error, reload } = useLearningResource<LearnerContentDetail>(
-    `topics/${topicId}/${validKind ? kind : 'invalid'}/${contentId}?${request}`,
+    `${validKind ? detailPath : 'invalid'}/${contentId}?${request}`
   );
   const listParams = new URLSearchParams(params);
-  listParams.set('tab', kind);
-  const list = `/learning/topics/${topicId}?${listParams}`;
-
+  if (topicId) listParams.set('tab', kind);
+  const list = topicId ? `/learning/topics/${topicId}?${listParams}` : libraryHref(kind, params);
   function neighbor(id: number, page: number) {
     const next = new URLSearchParams(listParams);
     next.set('page', String(page));
-    return `/learning/topics/${topicId}/${kind}/${id}?${next}`;
+    return `/learning/${detailPath}/${id}?${next}`;
   }
+
 
   return (
     <LearningPage>
@@ -95,13 +83,17 @@ export function LearningContentDetailView() {
           className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-sumi-muted"
           aria-label="Đường dẫn"
         >
-          <Link to={catalogHref(params)} className="font-semibold text-ai no-underline hover:underline">
+          <Link to={topicId ? catalogHref(params) : list} className="font-semibold text-ai no-underline hover:underline">
             Kho học liệu
           </Link>
-          <Icon name="chevron_right" size={16} />
-          <Link to={list} className="font-semibold text-ai no-underline hover:underline">
-            {data?.topic.name || 'Chủ đề'}
-          </Link>
+          {topicId && (
+            <>
+              <Icon name="chevron_right" size={16} />
+              <Link to={list} className="font-semibold text-ai no-underline hover:underline">
+                {data?.topic?.name || 'Chủ đề'}
+              </Link>
+            </>
+          )}
           <Icon name="chevron_right" size={16} />
           <span className="font-semibold text-sumi" aria-current="page">
             {isVocabulary ? 'Chi tiết từ vựng' : 'Chi tiết ngữ pháp'}
@@ -186,7 +178,7 @@ export function LearningContentDetailView() {
                   {data.examples.length ? (
                     <ul className="ld-examples">
                       {data.examples.map((example, index) => (
-                        <li key={example.id || `legacy-${index}`}>
+                        <li key={example.id || `legacy-${index}`} id={`learning-example-${index + 1}`}>
                           <JpText
                             as="p"
                             text={exampleText(example.japaneseText, example.furigana)}
@@ -196,7 +188,6 @@ export function LearningContentDetailView() {
                           <p className="ld-translation">
                             {example.vietnameseTranslation || 'Chưa có bản dịch tiếng Việt.'}
                           </p>
-                          {example.source && <SourceDisclosure source={example.source} example />}
                         </li>
                       ))}
                     </ul>
@@ -215,17 +206,7 @@ export function LearningContentDetailView() {
                   </section>
                 )}
 
-                {data.sources.length > 0 && (
-                  <section className="ld-panel ld-sources" id="learning-sources">
-                    <h2>Nguồn và giấy phép</h2>
-                    {data.sources.map((source, index) => (
-                      <SourceDisclosure
-                        key={`${source.name}-${source.version}-${source.externalId}-${index}`}
-                        source={source}
-                      />
-                    ))}
-                  </section>
-                )}
+                <LearningSources sources={data.sources} examples={data.examples} />
               </article>
 
               <nav

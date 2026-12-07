@@ -3715,7 +3715,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                                     type="text"
                                     lang="ja"
                                     value={inputText}
-                                    aria-label="Câu trả lời"
+                                    aria-label="Nhập câu trả lời bằng tiếng Nhật"
                                     onChange={(e) => {
                                       const nextValue = e.target.value;
                                       inputEpochRef.current += 1;
@@ -3738,7 +3738,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                                         return;
                                       }
                                     }}
-                                    placeholder="Nhập câu trả lời bằng tiếng Nhật hoặc bấm Nói"
+                                    placeholder={mobile ? 'Trả lời bằng tiếng Nhật' : 'Nhập câu trả lời bằng tiếng Nhật hoặc bấm Nói'}
                                     disabled={isSending || isOutOfCredits}
                                   />
                                   {typedText && (

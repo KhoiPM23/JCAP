@@ -855,6 +855,32 @@
 .fcb .pg-wrap { min-height: 0 }
 .fcb .pg-l, .fcb .pg-r { min-height: 0; overflow-y: auto; overflow-x: hidden }
 .fcb .pg-r { height: 100% }
+.fcb .pg-l.pg-today { display: flex; flex-direction: column }
+.fcb .pg-l.pg-today > * { flex-shrink: 0 }
+.fcb .sbx-wrap { margin-top: auto; padding-top: 16px }
+.fcb .sbx { border-radius: 14px; background: color-mix(in srgb, var(--warning-soft) 52%, var(--paper-50)); border: 1px dashed color-mix(in srgb, var(--warning) 42%, var(--line)); overflow: hidden }
+.fcb .sbx-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 9px 12px; border: 0; background: none; font-size: 12.5px; font-weight: 700; color: var(--warning); cursor: pointer; text-align: left; transition: background .12s }
+.fcb .sbx-hd:hover { background: color-mix(in srgb, var(--warning-soft) 75%, transparent) }
+.fcb .sbx-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0 }
+.fcb .sbx-tag { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--warning) 14%, transparent); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--warning) }
+.fcb .sbx-chev { flex: none; color: var(--warning) }
+.fcb .sbx-bd { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; border-top: 1px dashed color-mix(in srgb, var(--warning) 24%, var(--line)) }
+.fcb .sbx-desc { font-size: 12px; line-height: 17px; color: var(--sumi-muted) }
+.fcb .sbx-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
+.fcb .sbx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 32px; padding: 0 8px; border: 0; border-radius: 10px; background: var(--paper-50); box-shadow: inset 0 0 0 1px var(--line); font-size: 12.5px; font-weight: 600; color: var(--sumi); cursor: pointer; white-space: nowrap; transition: background .12s, box-shadow .12s, color .12s }
+.fcb .sbx-btn:hover:not(:disabled) { background: var(--ai-soft); box-shadow: inset 0 0 0 1px var(--ai); color: var(--ai) }
+.fcb .sbx-btn:disabled { opacity: .55; cursor: not-allowed }
+.fcb .sbx-danger { width: 100%; color: var(--shu); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--shu) 35%, var(--line)) }
+.fcb .sbx-danger:hover:not(:disabled) { background: var(--shu-soft); box-shadow: inset 0 0 0 1px var(--shu); color: var(--shu) }
+.fcb .sbx-cfm { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 10px; background: var(--shu-soft) }
+.fcb .sbx-cfm p { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--shu) }
+.fcb .sbx-cfm-a { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+.fcb .sbx-danger-solid { background: var(--shu); box-shadow: none; color: var(--on-shu) }
+.fcb .sbx-danger-solid:hover:not(:disabled) { background: var(--danger); box-shadow: none; color: var(--on-shu) }
+.fcb .sbx-msg { display: flex; align-items: flex-start; gap: 6px; padding: 7px 9px; border-radius: 9px; font-size: 12px; line-height: 16px; font-weight: 600 }
+.fcb .sbx-msg .jc-icon { flex: none; margin-top: 1px }
+.fcb .sbx-msg.ok { background: var(--success-soft); color: var(--success) }
+.fcb .sbx-msg.err { background: var(--danger-soft); color: var(--danger) }
 .fcb .pg-empty.big { min-height: 0; height: 100%; background: var(--paper-50) }
 .fcb .strip { flex: none }
 .fcb .strip > .jc-seg, .fcb .strip > .jc-btn { flex: none }
@@ -950,6 +976,7 @@
   .fcb .pg-hs { margin-bottom: 8px !important }
   .fcb .todo li { height: 34px }
   .fcb .ql { margin-top: 10px; padding-block: 8px }
+  .fcb .sbx-wrap { padding-top: 10px }
   .fcb .tp-t { margin-top: 6px !important; font-size: 28px; line-height: 36px }
   .fcb .vocab { margin-top: 8px !important }
   .fcb .vocab li { height: 32px }
@@ -988,6 +1015,9 @@
   .fcb .tabs2::-webkit-scrollbar { display: none }
   .fcb .spread { display: grid; grid-template-rows: none }
   .fcb .pg-l, .fcb .pg-r { overflow: visible }
+  .fcb .pg-l.pg-today { display: block }
+  .fcb .pg-l.pg-today.no-m { display: none }
+  .fcb .sbx-wrap { margin-top: 12px; padding-top: 0 }
   .fcb .pg-r { height: auto }
   .fcb .pg-r .cl2, .fcb .pg-r .hl2 { flex: none; min-height: 0; overflow: visible }
   .fcb .pg-empty.big { min-height: 360px }

@@ -1,4 +1,4 @@
-﻿using JCAP.Data;
+using JCAP.Data;
 using JCAP.DTOs.Common;
 using JCAP.DTOs.Credit;
 using JCAP.Models;
@@ -24,6 +24,7 @@ namespace JCAP.Services.Implementations
         private readonly PayOsSettings _payOsSettings;
         private readonly IConfiguration _configuration;
         private readonly ILogger<CreditService> _logger;
+        private readonly ISystemSettingsService? _systemSettingsService;
         private readonly PayOSClient? _payOSClient;
 
         public CreditService(
@@ -31,13 +32,15 @@ namespace JCAP.Services.Implementations
             UserManager<ApplicationUser> userManager,
             IOptions<PayOsSettings> payOsOptions,
             IConfiguration configuration,
-            ILogger<CreditService> logger)
+            ILogger<CreditService> logger,
+            ISystemSettingsService? systemSettingsService = null)
         {
             _dbContext = dbContext;
             _userManager = userManager;
             _payOsSettings = payOsOptions.Value;
             _configuration = configuration;
             _logger = logger;
+            _systemSettingsService = systemSettingsService;
 
             if (_payOsSettings.IsConfigured)
             {
@@ -54,6 +57,16 @@ namespace JCAP.Services.Implementations
                     _payOSClient = null;
                 }
             }
+        }
+
+        private async Task<bool> IsMockPaymentEnabledAsync()
+        {
+            if (_systemSettingsService != null)
+            {
+                return await _systemSettingsService.IsPayOsMockPaymentEnabledAsync();
+            }
+
+            return string.Equals(_configuration["PayOS:AllowMock"], "true", StringComparison.OrdinalIgnoreCase);
         }
 
         public async Task<ApiResponse<List<CreditPackageDto>>> GetActivePackagesAsync()
@@ -90,8 +103,7 @@ namespace JCAP.Services.Implementations
                 return ApiResponse<PurchaseCreditResponseDto>.Fail("Không tìm thấy thông tin người dùng.");
             }
 
-            bool isMockMode = PayOsSettings.IsRuntimeMockEnabled ||
-                              string.Equals(_configuration["PayOS:AllowMock"], "true", StringComparison.OrdinalIgnoreCase);
+            bool isMockMode = await IsMockPaymentEnabledAsync();
 
             if (isMockMode || _payOSClient == null || !_payOsSettings.IsConfigured)
             {
@@ -219,8 +231,7 @@ namespace JCAP.Services.Implementations
                 return ApiResponse<PurchaseCreditResponseDto>.Fail("Không tìm thấy thông tin người dùng.");
             }
 
-            bool isMockMode = PayOsSettings.IsRuntimeMockEnabled ||
-                              string.Equals(_configuration["PayOS:AllowMock"], "true", StringComparison.OrdinalIgnoreCase);
+            bool isMockMode = await IsMockPaymentEnabledAsync();
 
             if (isMockMode || _payOSClient == null || !_payOsSettings.IsConfigured)
             {
@@ -763,8 +774,7 @@ namespace JCAP.Services.Implementations
                 return ApiResponse<PurchaseCreditResponseDto>.Fail("Đơn hàng này đã bị hủy.");
             }
 
-            bool isMockMode = PayOsSettings.IsRuntimeMockEnabled ||
-                              string.Equals(_configuration["PayOS:AllowMock"], "true", StringComparison.OrdinalIgnoreCase);
+            bool isMockMode = await IsMockPaymentEnabledAsync();
 
             if (isMockMode || _payOSClient == null || !_payOsSettings.IsConfigured)
             {

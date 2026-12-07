@@ -167,6 +167,7 @@
 }
 .ld-examples > li {
   min-width: 0;
+  scroll-margin-top: 20px;
 }
 .ld-examples > li + li {
   margin-top: 24px;
@@ -214,9 +215,68 @@
 .ld-pagination a:hover {
   text-decoration: underline;
 }
-.ld-sources .lc-source + .lc-source {
-  border-top: 1px dashed var(--line);
-  padding-top: 12px;
+.ld-sources > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ld-sources > summary::-webkit-details-marker {
+  display: none;
+}
+.ld-sources > summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+.ld-source-count {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sumi-muted);
+  white-space: nowrap;
+}
+.ld-sources > summary .jc-icon {
+  color: var(--sumi-muted);
+}
+.ld-sources[open] > summary .jc-icon {
+  transform: rotate(180deg);
+}
+.ld-source-list, .ld-source-references {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ld-source-list > li {
+  display: grid;
+  gap: 6px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  color: var(--sumi-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.ld-source-list h3 {
+  margin: 0;
+  color: var(--sumi);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ld-source-list a {
+  color: var(--ai);
+  text-decoration: underline;
+}
+.ld-source-list h3 .jc-icon {
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.ld-source-attribution {
+  white-space: pre-line;
 }
 @media (max-width: 800px) {
   .ld-article {

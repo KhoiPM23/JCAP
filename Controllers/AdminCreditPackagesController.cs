@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using JCAP.Services.Interfaces;
 using JCAP.Services.Subscriptions;
 using JCAP.Data;
 using JCAP.DTOs.Common;
@@ -609,12 +611,18 @@ namespace JCAP.Controllers
         /// Lấy trạng thái hiện tại của chế độ thanh toán (PayOS Thật hay Mock Test).
         /// </summary>
         [HttpGet("payment-mode")]
-        public ActionResult<ApiResponse<PaymentModeStatusDto>> GetPaymentMode([FromServices] Microsoft.Extensions.Options.IOptions<PayOsSettings>? payOsOptions = null)
+        public async Task<ActionResult<ApiResponse<PaymentModeStatusDto>>> GetPaymentMode(
+            [FromServices] Microsoft.Extensions.Options.IOptions<PayOsSettings>? payOsOptions = null,
+            [FromServices] ISystemSettingsService? systemSettingsService = null)
         {
             var isConfigured = payOsOptions?.Value?.IsConfigured ?? false;
+            var isMockMode = systemSettingsService != null
+                ? await systemSettingsService.IsPayOsMockPaymentEnabledAsync()
+                : false;
+
             var dto = new PaymentModeStatusDto
             {
-                IsMockMode = PayOsSettings.IsRuntimeMockEnabled,
+                IsMockMode = isMockMode,
                 IsPayOsConfigured = isConfigured
             };
 
@@ -626,23 +634,34 @@ namespace JCAP.Controllers
         /// Bật hoặc tắt chế độ thanh toán thử nghiệm (Mock Mode) trên toàn hệ thống.
         /// </summary>
         [HttpPut("payment-mode")]
-        public ActionResult<ApiResponse<PaymentModeStatusDto>> UpdatePaymentMode(
+        public async Task<ActionResult<ApiResponse<PaymentModeStatusDto>>> UpdatePaymentMode(
             [FromBody] UpdatePaymentModeDto request,
-            [FromServices] Microsoft.Extensions.Options.IOptions<PayOsSettings>? payOsOptions = null)
+            [FromServices] Microsoft.Extensions.Options.IOptions<PayOsSettings>? payOsOptions = null,
+            [FromServices] ISystemSettingsService? systemSettingsService = null)
         {
-            PayOsSettings.IsRuntimeMockEnabled = request.IsMockMode;
+            var adminUserId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+                ?? User.FindFirstValue("nameid")
+                ?? User.FindFirstValue("sub")
+                ?? "admin";
+
+            bool persisted = request.IsMockMode;
+            if (systemSettingsService != null)
+            {
+                persisted = await systemSettingsService.SetPayOsMockPaymentEnabledAsync(adminUserId, request.IsMockMode);
+            }
+
             var isConfigured = payOsOptions?.Value?.IsConfigured ?? false;
 
             _logger.LogInformation("Admin đã chuyển chế độ thanh toán toàn hệ thống sang: {Mode}",
-                request.IsMockMode ? "Mock Test (Nạp thẳng)" : "PayOS Thật (VietQR)");
+                persisted ? "Mock Test (Nạp thẳng)" : "PayOS Thật (VietQR)");
 
             var dto = new PaymentModeStatusDto
             {
-                IsMockMode = PayOsSettings.IsRuntimeMockEnabled,
+                IsMockMode = persisted,
                 IsPayOsConfigured = isConfigured
             };
 
-            var message = request.IsMockMode
+            var message = persisted
                 ? "Đã bật chế độ Thanh toán Thử nghiệm (Mock Mode) — Học viên bấm mua sẽ được nạp thẳng ngay lập tức!"
                 : "Đã chuyển về chế độ Thanh toán PayOS Thật (Quét mã VietQR).";
 

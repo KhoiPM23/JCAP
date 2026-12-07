@@ -14,14 +14,17 @@ namespace JCAP.Controllers
     public class PlacementTestController : ControllerBase
     {
         private readonly IPlacementTestService _placementTestService;
+        private readonly ISystemSettingsService? _systemSettingsService;
         private readonly ILogger<PlacementTestController> _logger;
 
         public PlacementTestController(
             IPlacementTestService placementTestService,
-            ILogger<PlacementTestController> logger)
+            ILogger<PlacementTestController> logger,
+            ISystemSettingsService? systemSettingsService = null)
         {
             _placementTestService = placementTestService;
             _logger = logger;
+            _systemSettingsService = systemSettingsService;
         }
 
         /// <summary>
@@ -51,7 +54,10 @@ namespace JCAP.Controllers
         /// Bắt đầu hoặc tiếp tục (Resume) bài kiểm tra xếp lớp (0 Credit - BR-PT-05).
         /// </summary>
         [HttpPost("start")]
-        public async Task<IActionResult> Start([FromQuery] bool reset = false, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> Start(
+            [FromQuery] bool reset = false,
+            [FromQuery] string? mode = null,
+            CancellationToken cancellationToken = default)
         {
             var userId = GetCurrentUserId();
             if (string.IsNullOrEmpty(userId))
@@ -59,7 +65,7 @@ namespace JCAP.Controllers
                 return Unauthorized(ApiResponse<PlacementTestStartResponseDto>.Fail("Chưa đăng nhập hoặc phiên đăng nhập không hợp lệ."));
             }
 
-            var result = await _placementTestService.StartOrResumeSessionAsync(userId, reset, cancellationToken);
+            var result = await _placementTestService.StartOrResumeSessionAsync(userId, reset, mode, cancellationToken);
             if (!result.Success)
             {
                 return BadRequest(result);
@@ -188,6 +194,46 @@ namespace JCAP.Controllers
             }
 
             var result = await _placementTestService.GetHistoryDetailAsync(userId, sessionId, cancellationToken);
+            if (!result.Success)
+            {
+                return BadRequest(result);
+            }
+
+            return Ok(result);
+        }
+
+        [HttpPost("sandbox/unlock-reassessment")]
+        public Task<IActionResult> SandboxUnlockReassessment(CancellationToken cancellationToken)
+            => ExecuteSandboxActionAsync(_placementTestService.SandboxUnlockReassessmentAsync, cancellationToken);
+
+        [HttpPost("sandbox/lock-reassessment")]
+        public Task<IActionResult> SandboxLockReassessment(CancellationToken cancellationToken)
+            => ExecuteSandboxActionAsync(_placementTestService.SandboxLockReassessmentAsync, cancellationToken);
+
+        [HttpPost("sandbox/reset-daily-practice")]
+        public Task<IActionResult> SandboxResetDailyPractice(CancellationToken cancellationToken)
+            => ExecuteSandboxActionAsync(_placementTestService.SandboxResetDailyPracticeAsync, cancellationToken);
+
+        [HttpPost("sandbox/reset-to-not-started")]
+        public Task<IActionResult> SandboxResetToNotStarted(CancellationToken cancellationToken)
+            => ExecuteSandboxActionAsync(_placementTestService.SandboxResetToNotStartedAsync, cancellationToken);
+
+        private async Task<IActionResult> ExecuteSandboxActionAsync(
+            Func<string, CancellationToken, Task<ApiResponse<PlacementTestStatusDto>>> action,
+            CancellationToken cancellationToken)
+        {
+            var userId = GetCurrentUserId();
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized(ApiResponse<PlacementTestStatusDto>.Fail("Chưa đăng nhập hoặc phiên đăng nhập không hợp lệ."));
+            }
+
+            if (_systemSettingsService != null && !await _systemSettingsService.IsPlacementSandboxEnabledAsync(cancellationToken))
+            {
+                return StatusCode(403, ApiResponse<PlacementTestStatusDto>.Fail("Chế độ Sandbox Placement Test đang tắt trong Cài đặt hệ thống."));
+            }
+
+            var result = await action(userId, cancellationToken);
             if (!result.Success)
             {
                 return BadRequest(result);
