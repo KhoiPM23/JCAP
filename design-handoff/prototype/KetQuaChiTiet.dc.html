@@ -569,14 +569,14 @@ html{scroll-behavior:smooth}
     <x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="{{v.copyIcon}}" on-click="{{v.copy}}">{{v.copyLabel}}</x-import>
     <x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="print" on-click="{{v.noop}}">In hoặc lưu PDF</x-import>
     <span class="sep" aria-hidden="true"></span>
-    <x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="query_stats" on-click="{{v.noop}}">Năng lực cá nhân</x-import>
+    <x-import component-from-global-scope="JCAP.Button" variant="ghost" size="sm" icon="query_stats" on-click="{{v.openNl}}">Năng lực cá nhân</x-import>
   </div>
   <div class="kb-tools m-only" role="group" aria-label="Thao tác với kết quả">
     <sc-if value="{{v.isPage}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="JCAP.IconButton" icon="view_carousel" label="Xem gọn từng bước" variant="ghost" size="sm" on-click="{{v.toFlow}}"></x-import><span class="sep" aria-hidden="true"></span></sc-if>
     <x-import component-from-global-scope="JCAP.IconButton" icon="{{v.copyIcon}}" label="{{v.copyLabel}}" variant="ghost" size="sm" on-click="{{v.copy}}"></x-import>
     <x-import component-from-global-scope="JCAP.IconButton" icon="print" label="In hoặc lưu PDF" variant="ghost" size="sm" on-click="{{v.noop}}"></x-import>
     <span class="sep" aria-hidden="true"></span>
-    <x-import component-from-global-scope="JCAP.IconButton" icon="query_stats" label="Năng lực cá nhân" variant="ghost" size="sm" on-click="{{v.noop}}"></x-import>
+    <x-import component-from-global-scope="JCAP.IconButton" icon="query_stats" label="Năng lực cá nhân" variant="ghost" size="sm" on-click="{{v.openNl}}"></x-import>
   </div>
 </header>
 
@@ -624,7 +624,7 @@ html{scroll-behavior:smooth}
   <div class="ft">
     <x-import component-from-global-scope="JCAP.Button" variant="primary" icon="{{v.cta1Icon}}" on-click="{{v.cta1}}">{{v.cta1Label}}</x-import>
     <x-import component-from-global-scope="JCAP.Button" variant="secondary" icon="{{v.cta2Icon}}" on-click="{{v.cta2}}">{{v.cta2Label}}</x-import>
-    <sc-if value="{{v.notPass}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="JCAP.Button" variant="ghost" icon="query_stats" on-click="{{v.noop}}">Xem Năng lực cá nhân</x-import></sc-if>
+    <sc-if value="{{v.notPass}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="JCAP.Button" variant="ghost" icon="query_stats" on-click="{{v.openNl}}">Xem Năng lực cá nhân</x-import></sc-if>
   </div>
   </sc-if>
 </section>
@@ -919,7 +919,7 @@ html{scroll-behavior:smooth}
 </div>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","default":"cao","options":["cao","fail","keyboard","map","admin"]},"theme":{"editor":"enum","default":"hoc-tap","options":["hoc-tap","hoc-tap-dem"]},"mode":{"editor":"enum","default":"page","options":["page","flow"]},"step":{"editor":"enum","default":"1","options":["1","2","3","4"]},"open":{"editor":"enum","default":"","options":["","all"]},"omikuji":{"editor":"text","default":""},"from":{"editor":"enum","default":"","options":["","list","map","admin"]},"just":{"editor":"text","default":""},"onBack":{"editor":null},"$preview":{"width":1440,"height":2400}}'>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","default":"cao","options":["cao","fail","keyboard","map","admin"]},"theme":{"editor":"enum","default":"hoc-tap","options":["hoc-tap","hoc-tap-dem"]},"mode":{"editor":"enum","default":"page","options":["page","flow"]},"step":{"editor":"enum","default":"1","options":["1","2","3","4"]},"open":{"editor":"enum","default":"","options":["","all"]},"omikuji":{"editor":"text","default":""},"from":{"editor":"enum","default":"","options":["","list","map","admin"]},"just":{"editor":"text","default":""},"onBack":{"editor":null},"onCompetency":{"editor":null},"$preview":{"width":1440,"height":2400}}'>
 function J(a) { return { aiJp: a[0], aiVi: a[1], jp: a[2], vi: a[3], lv: a[4], sum: a[5], items: a[6] || [], nat: a[7] || null, tip: a[8] || '', hint: a[9] || '' }; }
 var SH = {
   ramen: { lv: 'N5', n: 6, pct: 90, title: 'Hội thoại 03: ラーメン屋で (Ở quán mì Ramen)', why: 'Luyện câu gọi món và nhịp nói ngắn, gần với tình huống vừa làm.' },
@@ -1132,6 +1132,7 @@ class Component extends DCLogic {
       i16: 16, i18: 18, i20: 20, i24: 24, i100: 100, i136: 136, yes: true, no: false, noop: function () {},
       backLabel: from === 'admin' ? 'Quay lại Quản lý kịch bản' : from === 'map' ? 'Quay lại Bản đồ Khám phá' : 'Quay lại lịch sử',
       back: function () { if (P.onBack) P.onBack(from); }, history: function () { if (P.onBack) P.onBack('list'); },
+      openNl: function () { if (P.onCompetency) P.onCompetency(); },
       copy: function () { clearTimeout(self._t5); set({ copied: true }); self._t5 = setTimeout(function () { set({ copied: false }); }, 2000); },
       copyIcon: st.copied ? 'check' : 'content_copy', copyLabel: st.copied ? 'Đã sao chép' : 'Sao chép tóm tắt', copyLine: function () { self.flash('Đã chép câu'); },
       id: D.id, title: D.title, lvl: D.lvl, when: D.when, persona: D.persona, pEmb: D.pEmb, relTitle: D.rel, affinity: D.aff, badges: D.badges,

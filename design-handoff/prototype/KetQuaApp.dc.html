@@ -25,11 +25,14 @@
     <div class="{{enterCls}}"><dc-import name="KetQua" theme="{{theme}}" tab="{{tab}}" open="none" on-open="{{openDetail}}" hint-size="100%,1500px"></dc-import></div>
   </sc-if>
   <sc-if value="{{isDetail}}" hint-placeholder-val="{{false}}">
-    <div class="{{enterCls}}"><dc-import name="KetQuaChiTiet" variant="{{variant}}" theme="{{theme}}" mode="{{mode}}" step="1" from="{{from}}" just="{{just}}" on-back="{{goBack}}" hint-size="100%,2600px"></dc-import></div>
+    <div class="{{enterCls}}"><dc-import name="KetQuaChiTiet" variant="{{variant}}" theme="{{theme}}" mode="{{mode}}" step="1" from="{{from}}" just="{{just}}" on-back="{{goBack}}" on-competency="{{openNl}}" hint-size="100%,2600px"></dc-import></div>
+  </sc-if>
+  <sc-if value="{{isNl}}" hint-placeholder-val="{{false}}">
+    <div class="{{enterCls}}"><dc-import name="NangLuc" theme="{{theme}}" on-back="{{nlBack}}" hint-size="100%,1800px"></dc-import></div>
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"hoc-tap","options":["hoc-tap","hoc-tap-dem"]},"start":{"editor":"enum","default":"justDone","options":["justDone","list","map","admin"]},"$preview":{"width":1440,"height":1400}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"hoc-tap","options":["hoc-tap","hoc-tap-dem"]},"start":{"editor":"enum","default":"justDone","options":["justDone","list","map","admin","nl"]},"$preview":{"width":1440,"height":1400}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -37,7 +40,8 @@ class Component extends DCLogic {
     var first = { list: { screen: 'list', variant: 'cao', from: 'list', just: '0', mode: 'page' },
       justDone: { screen: 'detail', variant: 'cao', from: 'list', just: '1', mode: 'flow' },
       map: { screen: 'detail', variant: 'map', from: 'map', just: '1', mode: 'flow' },
-      admin: { screen: 'detail', variant: 'admin', from: 'admin', just: '0', mode: 'page' } }[s] || null;
+      admin: { screen: 'detail', variant: 'admin', from: 'admin', just: '0', mode: 'page' },
+      nl: { screen: 'nl', variant: 'cao', from: 'list', just: '0', mode: 'page', prev: 'list' } }[s] || null;
     this.state = Object.assign({ tab: 'ai' }, first || { screen: 'list', variant: 'cao', from: 'list', just: '0', mode: 'page' });
   }
   calm() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
@@ -48,10 +52,12 @@ class Component extends DCLogic {
     var self = this, st = this.state;
     return {
       theme: this.props.theme || 'hoc-tap',
-      isList: st.screen === 'list', isDetail: st.screen === 'detail', enterCls: st.leaving ? 'kq-out-' + st.leaving : (st.nav === 'b' ? 'kq-in-b' : 'kq-in-f'),
+      isList: st.screen === 'list', isDetail: st.screen === 'detail', isNl: st.screen === 'nl', enterCls: st.leaving ? 'kq-out-' + st.leaving : (st.nav === 'b' ? 'kq-in-b' : 'kq-in-f'),
       tab: st.tab, variant: st.variant, from: st.from, just: st.just, mode: st.mode,
       openDetail: function (v) { self.go('f', { screen: 'detail', variant: v || 'cao', from: 'list', just: '0', mode: 'page' }); },
-      goBack: function (to) { if (to === 'list') self.go('b', { screen: 'list' }); }
+      goBack: function (to) { if (to === 'list') self.go('b', { screen: 'list' }); },
+      openNl: function () { self.go('f', { screen: 'nl', prev: 'detail', just: '0', mode: 'page' }); },
+      nlBack: function () { self.go('b', { screen: st.prev === 'detail' ? 'detail' : 'list' }); }
     };
   }
 }
