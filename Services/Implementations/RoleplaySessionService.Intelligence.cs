@@ -57,7 +57,13 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         return ApiResponse<RoleplayHintDto>.Ok(hint);
     }
 
-    public async Task<ApiResponse<bool>> EndSessionAsync(
+    public Task<ApiResponse<bool>> EndSessionAsync(
+        string userId,
+        int sessionId,
+        CancellationToken cancellationToken = default) => WithUserTurnLockAsync(userId,
+            () => EndSessionCoreAsync(userId, sessionId, cancellationToken), cancellationToken);
+
+    private async Task<ApiResponse<bool>> EndSessionCoreAsync(
         string userId,
         int sessionId,
         CancellationToken cancellationToken = default)
@@ -80,6 +86,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         session.UpdatedAt = DateTime.UtcNow;
 
         await _dbContext.SaveChangesAsync(cancellationToken);
+        _sessionChanges?.Publish(session.Id);
 
         // Finalize Telemetry & Persona Memory
         await _telemetryEvaluator.FinalizeSessionTelemetryAsync(sessionId, userId);
