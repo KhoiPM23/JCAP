@@ -111,6 +111,24 @@ class RoleplayService {
     }
   }
 
+  public async waitForSessionUpdate(sessionId: number, revision: string, signal: AbortSignal) {
+    const query = new URLSearchParams({ after: revision });
+    const response = await fetch(`${BASE_URL}/sessions/${sessionId}/updates?${query}`, {
+      headers: this.getHeaders(),
+      cache: 'no-store',
+      signal,
+    });
+    if (response.status === 204) return { state: 'unchanged' } as const;
+    if ([401, 403, 404].includes(response.status)) return { state: 'closed' } as const;
+    if (!response.ok) throw new Error(`Không thể đồng bộ phiên luyện tập (${response.status}).`);
+
+    const result: ApiResponse<RoleplaySessionDetailsDto> = await response.json();
+    if (!result.success || !result.data?.revision || result.data.revision === revision) {
+      throw new Error('Dữ liệu đồng bộ phiên luyện tập không hợp lệ.');
+    }
+    return { state: 'updated', session: result.data } as const;
+  }
+
   /**
    * Gửi tin nhắn của học viên, nhận phản hồi từ AI và cập nhật tiến độ nhiệm vụ
    */

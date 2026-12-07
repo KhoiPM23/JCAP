@@ -1,11 +1,14 @@
 using System.Security.Claims;
+using JCAP.Data;
 using JCAP.DTOs.Common;
 using JCAP.DTOs.Roleplay;
+using JCAP.Services.Implementations;
 using JCAP.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.EntityFrameworkCore;
 
 namespace JCAP.Controllers;
 
@@ -108,6 +111,37 @@ public class RoleplaySessionController : ControllerBase
         }
 
         return Ok(result);
+    }
+
+    [HttpGet("sessions/{sessionId:int}/updates")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> GetSessionUpdate(
+        int sessionId,
+        [FromQuery] string after,
+        [FromServices] AppDbContext db,
+        [FromServices] RoleplaySessionChanges changes,
+        CancellationToken cancellationToken)
+    {
+        var userId = GetCurrentUserId();
+        if (string.IsNullOrEmpty(userId)) return Unauthorized();
+
+        async Task<string?> ReadRevision()
+        {
+            var changedAt = await db.RoleplaySessions.AsNoTracking()
+                .Where(s => s.Id == sessionId && s.UserId == userId && s.SessionType != "PlacementTest")
+                .Select(s => (DateTime?)(s.UpdatedAt ?? s.CreatedAt))
+                .SingleOrDefaultAsync(cancellationToken);
+            return changedAt is { } value ? RoleplaySessionChanges.Revision(value) : null;
+        }
+
+        string? revision = null;
+        await changes.WaitAsync(sessionId, async () => (revision = await ReadRevision()) == after, cancellationToken);
+        if (revision == after) revision = await ReadRevision();
+        if (revision is null) return NotFound();
+        if (revision == after) return NoContent();
+
+        var result = await _roleplaySessionService.GetSessionDetailsAsync(userId, sessionId, cancellationToken);
+        return result.Success ? Ok(result) : NotFound(result);
     }
 
     /// <summary>

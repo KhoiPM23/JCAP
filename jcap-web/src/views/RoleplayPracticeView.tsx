@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams, Link, useSearchParams } from 'react-router-dom';
 import { PracticePanel } from '../components/jcap/PracticePanel';
 import { usePracticeViewport } from '../hooks/usePracticeViewport';
+import { useRoleplaySessionSync } from '../hooks/useRoleplaySessionSync';
 import { roleplayService } from '../services/roleplayService';
 import { roleplayResultService } from '../services/roleplayResultService';
 import { scenarioVoiceService } from '../services/scenarioVoiceService';
@@ -269,6 +270,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
   useEffect(() => {
     sessionConcludedRef.current = Boolean(
       session?.isNaturallyConcluded ||
+      session?.status === 'Completed' || session?.status === 'Abandoned' ||
       (session?.missions && session.missions.length > 0 && session.missions.every((m: any) => m.isCompleted))
     );
   }, [session]);
@@ -1472,6 +1474,38 @@ const RoleplayPracticeViewInternal: React.FC = () => {
     };
   }, [sessionId]);
 
+  useRoleplaySessionSync(
+    sessionId,
+    session?.revision,
+    !isLoading && !isSending && !isEnding && session?.status === 'Active' &&
+      (session.sessionId ?? session.id) === sessionId,
+    (updated) => {
+      if (isSendingRef.current || isEnding || !session || (updated.sessionId ?? updated.id) !== sessionId) return;
+
+      // Keep local audio and formatting for messages already rendered on this device.
+      const localMessages = new Map(session.messages.map(message => [message.id, message]));
+      const latestFeedback = [...updated.messages].reverse().find(message =>
+        message.sender === 'User' && message.linguisticFeedback && !localMessages.has(message.id));
+      setSession({ ...updated, messages: updated.messages.length
+        ? updated.messages.map(message => localMessages.get(message.id) ?? message)
+        : session.messages });
+      if (latestFeedback) setSelectedMessageId(latestFeedback.id);
+
+      if (!isAdmin && typeof updated.creditBalance === 'number' && updated.creditBalance !== session.creditBalance) {
+        creditService.updateLocalCreditBalance(updated.creditBalance);
+      }
+      if (canSendRoleplayTurn({ ...updated, isAdmin, isQuotaBlocked: false })) {
+        setIsQuotaBlocked(false);
+        setQuotaBlockedMessage(null);
+      }
+      if (updated.status !== 'Active') {
+        sessionConcludedRef.current = true;
+        setShowEndModal(false);
+        if (isRecordingMicRef.current) void stopSpeechRecognition({ discardAudio: true });
+      }
+    },
+  );
+
 
   // Quản lý đồng hồ im lặng để AI chủ động gợi ý (Proactive Idle Assist - cho chế độ bấm nói thủ công)
   const resetIdleTimer = useCallback(() => {
@@ -1841,7 +1875,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
 
 
     const trimmed = (customText ?? (inputText || latestTranscriptRef.current)).trim();
-    if (!trimmed || isSendingRef.current || isSending || !session) return;
+    if (!trimmed || isSendingRef.current || isSending || session?.status !== 'Active') return;
     // Khóa chống gửi đúp tức thì (Double-Submit Prevention Lock)
     isSendingRef.current = true;
     setIsVoiceDraftLocked(false);
@@ -2525,7 +2559,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
 
   // 5. Kết thúc phiên
   const handleConfirmEnd = async () => {
-    if (!session || isEnding) return;
+    if (session?.status !== 'Active' || isEnding) return;
     setIsEnding(true);
 
     const currentSessionId = session.sessionId || session.id || sessionId;
@@ -3234,7 +3268,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
 
 
           {/* End Session Button: Biến thành màu XANH LÁ khi đã hoàn thành 100% nhiệm vụ */}
-          {isAllMissionsCompleted ? (
+          {session.status === 'Active' && (isAllMissionsCompleted ? (
             <button
               type="button"
               onClick={() => setShowEndModal(true)}
@@ -3258,7 +3292,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
               <span className="hidden sm:inline">Kết thúc sớm</span>
               <span className="sm:hidden">Kết thúc</span>
             </button>
-          )}
+          ))}
         </div>
       </header>
 
@@ -4207,16 +4241,22 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                     <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0"><CheckCircleIcon className="w-5 h-5" /></div>
                     <div>
                       <p className="font-bold text-emerald-950 text-sm">
-                        Phiên luyện tập đã hoàn thành!
+                        {session.status === 'Abandoned' ? 'Phiên luyện tập đã được thay thế.' : 'Phiên luyện tập đã hoàn thành!'}
                       </p>
                       <p className="text-[11px] text-emerald-800">
-                        Toàn bộ lượt thoại và chỉ số năng lực đã được lưu lại an toàn. Bạn có thể xem bảng kết quả chi tiết.
+                        {session.status === 'Abandoned'
+                          ? 'Quay về kịch bản để tiếp tục phiên đang mở.'
+                          : 'Toàn bộ lượt thoại và chỉ số năng lực đã được lưu lại an toàn. Bạn có thể xem bảng kết quả chi tiết.'}
                       </p>
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => {
+                      if (session.status === 'Abandoned') {
+                        navigate(returnUrl || `/scenarios/${session.scenarioId}`);
+                        return;
+                      }
                       navigate(
                         resolveCompletedResultPath({
                           resultId: session.resultId,
@@ -4228,7 +4268,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                     }}
                     className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition active:scale-95 cursor-pointer"
                   >
-                    <span>Xem kết quả đánh giá</span>
+                    <span>{session.status === 'Abandoned' ? 'Quay về kịch bản' : 'Xem kết quả đánh giá'}</span>
                     <ArrowRightIcon className="w-3.5 h-3.5" />
                   </button>
                 </div>

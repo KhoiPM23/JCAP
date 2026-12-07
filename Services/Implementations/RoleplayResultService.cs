@@ -39,6 +39,7 @@ namespace JCAP.Services.Implementations
         private readonly IPersonaMemoryService? _personaMemory;
 
         private readonly IAdaptiveProfileService? _adaptiveProfileService;
+        private readonly RoleplaySessionChanges? _sessionChanges;
 
         public RoleplayResultService(
 
@@ -54,7 +55,8 @@ namespace JCAP.Services.Implementations
 
             IPersonaMemoryService? personaMemory = null,
 
-            IAdaptiveProfileService? adaptiveProfileService = null)
+            IAdaptiveProfileService? adaptiveProfileService = null,
+            RoleplaySessionChanges? sessionChanges = null)
 
         {
 
@@ -71,6 +73,7 @@ namespace JCAP.Services.Implementations
             _personaMemory = personaMemory;
 
             _adaptiveProfileService = adaptiveProfileService;
+            _sessionChanges = sessionChanges;
 
         }
 
@@ -97,21 +100,16 @@ namespace JCAP.Services.Implementations
         return (persona, score, title);
     }
 
-    public async Task<ApiResponse<CompleteRoleplaySessionResponseDto>> CompleteSessionAsync(
-
-            string userId,
-
-            int sessionId)
-
+        public Task<ApiResponse<CompleteRoleplaySessionResponseDto>> CompleteSessionAsync(string userId, int sessionId)
         {
-
             if (string.IsNullOrWhiteSpace(userId) || sessionId <= 0)
+                return Task.FromResult(ApiResponse<CompleteRoleplaySessionResponseDto>.Fail("Phiên luyện tập không hợp lệ."));
 
-            {
+            return RoleplaySessionService.WithUserTurnLockAsync(userId, () => CompleteSessionCoreAsync(userId, sessionId));
+        }
 
-                return ApiResponse<CompleteRoleplaySessionResponseDto>.Fail("Phiên luyện tập không hợp lệ.");
-
-            }
+        private async Task<ApiResponse<CompleteRoleplaySessionResponseDto>> CompleteSessionCoreAsync(string userId, int sessionId)
+        {
 
             var existingResult = await _dbContext.RoleplayResults
 
@@ -248,6 +246,7 @@ namespace JCAP.Services.Implementations
             {
 
                 await _dbContext.SaveChangesAsync();
+                _sessionChanges?.Publish(session.Id);
 
                 // Ghi nhận NPC Affinity và số buổi luyện tập hoàn thành
                 if (_personaMemory != null)
