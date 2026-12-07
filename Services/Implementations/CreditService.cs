@@ -231,6 +231,14 @@ namespace JCAP.Services.Implementations
                 return ApiResponse<PurchaseCreditResponseDto>.Fail("Không tìm thấy thông tin người dùng.");
             }
 
+            var checkNow = DateTime.UtcNow;
+            bool hasActiveSub = user.SubscriptionExpiresAt.HasValue && user.SubscriptionExpiresAt.Value > checkNow;
+            if (hasActiveSub && string.Equals(user.SubscriptionPlanId, plan.Id, StringComparison.OrdinalIgnoreCase))
+            {
+                return ApiResponse<PurchaseCreditResponseDto>.Fail(
+                    $"Bạn đang sở hữu {plan.Name}. Không thể đăng ký lại gói này cho đến khi gói hiện tại hết hạn.");
+            }
+
             bool isMockMode = await IsMockPaymentEnabledAsync();
 
             if (isMockMode || _payOSClient == null || !_payOsSettings.IsConfigured)
@@ -241,13 +249,11 @@ namespace JCAP.Services.Implementations
 
                     var now = DateTime.UtcNow;
                     bool hadActiveSub = user.SubscriptionExpiresAt.HasValue && user.SubscriptionExpiresAt.Value > now;
-                    var startFrom = hadActiveSub
-                        ? user.SubscriptionExpiresAt!.Value
-                        : now;
 
+                    // Khi mua gói mới (hoặc chuyển sang gói khác), gói mới bắt đầu ngay từ hiện tại và thay thế gói cũ (không cộng dồn thời hạn).
                     user.SubscriptionPlanId = plan.Id;
                     user.SubscriptionStartedAt = now;
-                    user.SubscriptionExpiresAt = startFrom.AddDays(plan.DurationDays);
+                    user.SubscriptionExpiresAt = now.AddDays(plan.DurationDays);
                     if (!hadActiveSub)
                     {
                         user.AllowAutoUseExtraCredits = false;
@@ -595,16 +601,13 @@ namespace JCAP.Services.Implementations
                 {
                     var plan = SubscriptionPlanCatalog.FindOrDefault(transaction.SubscriptionPlanId);
 
-                    // Gia hạn nối tiếp: nếu gói hiện tại còn hiệu lực thì cộng dồn từ ngày hết hạn cũ,
-                    // không cắt ngắn thời gian người dùng đã trả tiền.
+                    // Khi kích hoạt gói mới (hoặc chuyển sang gói khác), gói mới bắt đầu từ thời điểm thanh toán
+                    // và thay thế gói cũ thay vì cộng dồn thời hạn.
                     bool hadActiveSub = user.SubscriptionExpiresAt.HasValue && user.SubscriptionExpiresAt.Value > now;
-                    var startFrom = hadActiveSub
-                        ? user.SubscriptionExpiresAt!.Value
-                        : now;
 
                     user.SubscriptionPlanId = plan.Id;
                     user.SubscriptionStartedAt = now;
-                    user.SubscriptionExpiresAt = startFrom.AddDays(plan.DurationDays);
+                    user.SubscriptionExpiresAt = now.AddDays(plan.DurationDays);
                     if (!hadActiveSub)
                     {
                         user.AllowAutoUseExtraCredits = false;
