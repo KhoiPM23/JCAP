@@ -16,11 +16,26 @@ namespace JCAP.Controllers
     {
         private readonly ICreditService _creditService;
         private readonly IWebHostEnvironment _env;
+        private readonly ISystemSettingsService? _systemSettingsService;
 
-        public CreditController(ICreditService creditService, IWebHostEnvironment env)
+        public CreditController(
+            ICreditService creditService,
+            IWebHostEnvironment env,
+            ISystemSettingsService? systemSettingsService = null)
         {
             _creditService = creditService;
             _env = env;
+            _systemSettingsService = systemSettingsService;
+        }
+
+        private async Task<bool> IsCreditSandboxEnabledAsync(CancellationToken cancellationToken = default)
+        {
+            if (_systemSettingsService != null)
+            {
+                return await _systemSettingsService.IsCreditSandboxEnabledAsync(cancellationToken);
+            }
+
+            return _env.IsDevelopment();
         }
 
         /// <summary>
@@ -31,6 +46,17 @@ namespace JCAP.Controllers
         public async Task<IActionResult> GetPackages()
         {
             var result = await _creditService.GetActivePackagesAsync();
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// Thống kê số lượt mua thành công của các gói hội viên tháng để gán nhãn Phổ biến nhất
+        /// </summary>
+        [HttpGet("subscription-popularity")]
+        [AllowAnonymous]
+        public async Task<IActionResult> GetSubscriptionPopularity()
+        {
+            var result = await _creditService.GetSubscriptionPopularityAsync();
             return Ok(result);
         }
 
@@ -229,17 +255,17 @@ namespace JCAP.Controllers
         }
 
         /// <summary>
-        /// DEBUG / TEST (chỉ Development): Bật/tắt chế độ Test (Sandbox).
+        /// DEBUG / TEST (điều khiển bởi công tắc "Test token và credit" trong Cài đặt hệ thống): Bật/tắt chế độ Test (Sandbox).
         /// Khi bật: chụp lại toàn bộ trạng thái thật hiện tại rồi reset về 0 xu &amp; không có gói.
-        /// Khi tắt: khôi phục nguyên trạng số dư thật, gói tháng thật và dọn các giao dịch Sandbox.
+        /// Khi tắt: luôn cho phép khôi phục nguyên trạng số dư thật, gói tháng thật và dọn các giao dịch Sandbox.
         /// </summary>
         [HttpPost("debug/sandbox")]
         [Authorize]
-        public async Task<IActionResult> ToggleSandboxMode([FromQuery] bool enabled = true)
+        public async Task<IActionResult> ToggleSandboxMode([FromQuery] bool enabled = true, CancellationToken cancellationToken = default)
         {
-            if (!_env.IsDevelopment())
+            if (enabled && !await IsCreditSandboxEnabledAsync(cancellationToken))
             {
-                return NotFound();
+                return StatusCode(403, ApiResponse<UserQuotaDto>.Fail("Chế độ Test token và credit đang tắt trong Cài đặt hệ thống."));
             }
 
             var userId = GetCurrentUserId();
@@ -258,15 +284,15 @@ namespace JCAP.Controllers
         }
 
         /// <summary>
-        /// DEBUG / TEST (chỉ Development): Gán nhanh gói tháng (plan-pro / plan-promax) trong chế độ Test.
+        /// DEBUG / TEST: Gán nhanh gói tháng (plan-pro / plan-promax) trong chế độ Test.
         /// </summary>
         [HttpPost("debug/grant-subscription")]
         [Authorize]
-        public async Task<IActionResult> SimulateGrantSubscription([FromQuery] string planId = "plan-pro")
+        public async Task<IActionResult> SimulateGrantSubscription([FromQuery] string planId = "plan-pro", CancellationToken cancellationToken = default)
         {
-            if (!_env.IsDevelopment())
+            if (!await IsCreditSandboxEnabledAsync(cancellationToken))
             {
-                return NotFound();
+                return StatusCode(403, ApiResponse<UserQuotaDto>.Fail("Chế độ Test token và credit đang tắt trong Cài đặt hệ thống."));
             }
 
             var userId = GetCurrentUserId();
@@ -285,15 +311,15 @@ namespace JCAP.Controllers
         }
 
         /// <summary>
-        /// DEBUG / TEST (chỉ Development): Giả lập thời gian trôi qua (giờ/ngày) để kiểm thử hồi phục hạn mức 5h, tuần và hết hạn gói tháng (30 ngày).
+        /// DEBUG / TEST: Giả lập thời gian trôi qua (giờ/ngày) để kiểm thử hồi phục hạn mức 5h, tuần và hết hạn gói tháng (30 ngày).
         /// </summary>
         [HttpPost("debug/simulate-time")]
         [Authorize]
-        public async Task<IActionResult> SimulateTime([FromQuery] double hours = 0, [FromQuery] int days = 0)
+        public async Task<IActionResult> SimulateTime([FromQuery] double hours = 0, [FromQuery] int days = 0, CancellationToken cancellationToken = default)
         {
-            if (!_env.IsDevelopment())
+            if (!await IsCreditSandboxEnabledAsync(cancellationToken))
             {
-                return NotFound();
+                return StatusCode(403, ApiResponse<UserQuotaDto>.Fail("Chế độ Test token và credit đang tắt trong Cài đặt hệ thống."));
             }
 
             var userId = GetCurrentUserId();
@@ -312,15 +338,15 @@ namespace JCAP.Controllers
         }
 
         /// <summary>
-        /// DEBUG / TEST (chỉ Development): Giả lập dùng hết hạn mức 5h hoặc tuần của gói tháng để kiểm thử chặn cuộc trò chuyện &amp; công tắc tự dùng Credit.
+        /// DEBUG / TEST: Giả lập dùng hết hạn mức 5h hoặc tuần của gói tháng để kiểm thử chặn cuộc trò chuyện &amp; công tắc tự dùng Credit.
         /// </summary>
         [HttpPost("debug/exhaust-quota")]
         [Authorize]
-        public async Task<IActionResult> SimulateExhaustQuota([FromQuery] string scope = "5h")
+        public async Task<IActionResult> SimulateExhaustQuota([FromQuery] string scope = "5h", CancellationToken cancellationToken = default)
         {
-            if (!_env.IsDevelopment())
+            if (!await IsCreditSandboxEnabledAsync(cancellationToken))
             {
-                return NotFound();
+                return StatusCode(403, ApiResponse<UserQuotaDto>.Fail("Chế độ Test token và credit đang tắt trong Cài đặt hệ thống."));
             }
 
             var userId = GetCurrentUserId();
@@ -339,15 +365,15 @@ namespace JCAP.Controllers
         }
 
         /// <summary>
-        /// DEBUG / TEST (chỉ Development): Đặt nhanh số dư CreditBalance của người dùng hiện tại để kiểm thử ngưỡng tối thiểu 5 credit.
+        /// DEBUG / TEST: Đặt nhanh số dư CreditBalance của người dùng hiện tại để kiểm thử ngưỡng tối thiểu 5 credit.
         /// </summary>
         [HttpPost("debug/set-credits")]
         [Authorize]
-        public async Task<IActionResult> SimulateSetCredits([FromQuery] int amount = 0)
+        public async Task<IActionResult> SimulateSetCredits([FromQuery] int amount = 0, CancellationToken cancellationToken = default)
         {
-            if (!_env.IsDevelopment())
+            if (!await IsCreditSandboxEnabledAsync(cancellationToken))
             {
-                return NotFound();
+                return StatusCode(403, ApiResponse<UserQuotaDto>.Fail("Chế độ Test token và credit đang tắt trong Cài đặt hệ thống."));
             }
 
             var userId = GetCurrentUserId();

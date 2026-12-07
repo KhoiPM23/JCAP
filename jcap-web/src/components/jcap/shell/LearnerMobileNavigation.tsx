@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../contexts/AuthContext';
+import { requestLeave } from '../../../utils/leaveGuard';
 import { Icon, Logo } from '..';
 import { LearnerNotificationBell } from '../../learner/LearnerNotificationBell';
 import { PracticeConfirmation } from '../PracticeConfirmation';
@@ -81,6 +82,7 @@ export function LearnerMobileNavigation() {
           </nav>
           <button type="button" className="jx-mobile-sign-out" disabled={signingOut} onClick={() => {
             sheet.current?.close();
+            if (!requestLeave('__logout__')) return;
             setConfirmSignOut(true);
           }}><Icon name="logout" size={22} />{signingOut ? 'Đang đăng xuất…' : 'Đăng xuất'}</button>
         </div>

@@ -17,6 +17,7 @@ import { roleplayResultService } from '../services/roleplayResultService';
 import { scenarioVoiceService } from '../services/scenarioVoiceService';
 import { flashcardService } from '../services/flashcardService';
 import { creditService } from '../services/creditService';
+import type { UserQuota } from '../types/credit';
 import { voicevoxService, type VoiceOption } from '../services/voicevoxService';
 import { resolveMediaUrl } from '../utils/apiBase';
 import {
@@ -439,6 +440,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setIsSettingsOpen(false);
+        setIsCreditPopoverOpen(false);
         setShowEndModal(false);
         setShowLeaveModal(false);
         setIsVoiceModalOpen(false);
@@ -457,20 +459,46 @@ const RoleplayPracticeViewInternal: React.FC = () => {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const settingsRef = useRef<HTMLDivElement>(null);
 
+  // Popover Hạn mức & Credit (góc trên bên phải phòng hội thoại)
+  const [isCreditPopoverOpen, setIsCreditPopoverOpen] = useState(false);
+  const creditPopoverRef = useRef<HTMLDivElement>(null);
+  const [roomQuota, setRoomQuota] = useState<UserQuota | null>(null);
+  const [isUpdatingAutoUseInRoom, setIsUpdatingAutoUseInRoom] = useState(false);
+  const [leaveModalMode, setLeaveModalMode] = useState<'scenarios' | 'credits'>('scenarios');
+  const [leaveModalReason, setLeaveModalReason] = useState<string | null>(null);
+
+  const loadRoomQuota = useCallback(async () => {
+    if (isAdmin) return;
+    try {
+      const res = await creditService.getQuota();
+      if (res.success && res.data) {
+        setRoomQuota(res.data);
+      }
+    } catch {
+      // bỏ qua lỗi mạng tạm thời
+    }
+  }, [isAdmin]);
+
+  useEffect(() => {
+    void loadRoomQuota();
+  }, [loadRoomQuota, session?.messages?.length]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (settingsRef.current && !settingsRef.current.contains(e.target as Node)) {
         setIsSettingsOpen(false);
       }
+      if (creditPopoverRef.current && !creditPopoverRef.current.contains(e.target as Node)) {
+        setIsCreditPopoverOpen(false);
+      }
     };
-    if (isSettingsOpen) {
+    if (isSettingsOpen || isCreditPopoverOpen) {
       document.addEventListener('mousedown', handleClickOutside);
     }
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [isSettingsOpen]);
+  }, [isSettingsOpen, isCreditPopoverOpen]);
 
 
   useEffect(() => {
@@ -2597,9 +2625,30 @@ const RoleplayPracticeViewInternal: React.FC = () => {
   };
 
 
+  const openLeaveToScenarios = () => {
+    setIsCreditPopoverOpen(false);
+    setLeaveModalMode('scenarios');
+    setLeaveModalReason(null);
+    setShowLeaveModal(true);
+  };
+
+  const openLeaveToCredits = (reason?: string) => {
+    setIsCreditPopoverOpen(false);
+    setLeaveModalMode('credits');
+    setLeaveModalReason(
+      reason ||
+        'Tiến độ và hội thoại đã được tự động lưu. Bạn có muốn tạm dừng phiên luyện tập để sang trang mua gói / nạp thêm Credit không?',
+    );
+    setShowLeaveModal(true);
+  };
+
   // 6. Tạm dừng và rời phòng (giữ nguyên trạng thái Active, không hoàn tất phiên)
   const handleConfirmLeave = () => {
     setShowLeaveModal(false);
+    if (leaveModalMode === 'credits') {
+      navigate('/credits');
+      return;
+    }
     if (returnUrl) {
       navigate(returnUrl);
     } else if (session) {
@@ -3200,7 +3249,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
 
   const sceneHeader = (
     <header className="so-scene">
-      <button type="button" className="so-icb" aria-label="Rời phòng" title="Rời phòng" onClick={() => setShowLeaveModal(true)}>
+      <button type="button" className="so-icb" aria-label="Rời phòng" title="Rời phòng" onClick={openLeaveToScenarios}>
         <Icon name="arrow_back" size={20} />
       </button>
       <div className="so-tt">
@@ -3234,7 +3283,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
       {/* Thanh trên (chỉ điện thoại) */}
       <header className="so-top">
         <div className="so-tl">
-          <button type="button" className="so-icb" aria-label="Rời phòng" title="Rời phòng" onClick={() => setShowLeaveModal(true)}>
+          <button type="button" className="so-icb" aria-label="Rời phòng" title="Rời phòng" onClick={openLeaveToScenarios}>
             <Icon name="arrow_back" size={20} />
           </button>
           <div className="so-tt">
@@ -3396,17 +3445,239 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                     <Icon name="science" size={16} />
                     <span>Kiểm thử · miễn Credit</span>
                   </span>
-                ) : (
-                  <Link
-                    to="/credits"
-                    className={`so-stat credit${isOutOfCredits ? ' low' : lowCreditWarningMessage ? ' warn' : ''}`}
-                    title="Credit còn lại · bấm để nạp thêm"
-                  >
-                    <Icon name="toll" size={16} />
-                    <b className="tn">{effectiveCreditBalance ?? '—'}</b>
-                    <span className="u">Credit</span>
-                  </Link>
-                )}
+                ) : (() => {
+                  const hasActiveSub = Boolean(roomQuota?.hasActiveSubscription ?? session?.hasActiveSubscription);
+                  const fiveHourRem = hasActiveSub ? Math.max(0, Math.min(100, Math.round(roomQuota?.fiveHourRemainingPercent ?? 0))) : 0;
+                  const weeklyRem = hasActiveSub ? Math.max(0, Math.min(100, Math.round(roomQuota?.weeklyRemainingPercent ?? 0))) : 0;
+                  const primaryRem = hasActiveSub ? Math.min(fiveHourRem, weeklyRem) : 0;
+                  const currentExtra = roomQuota?.extraCreditBalance ?? effectiveCreditBalance ?? 0;
+                  const currentAutoUse = roomQuota?.allowAutoUseExtraCredits ?? Boolean(session?.allowAutoUseExtraCredits);
+                  const canEnableAutoUse = hasActiveSub && currentExtra >= 5;
+
+                  const ringRadius = 7;
+                  const ringCircumference = 2 * Math.PI * ringRadius;
+                  const ringDashOffset = ringCircumference * (1 - primaryRem / 100);
+                  const ringColor =
+                    primaryRem <= 10
+                      ? 'var(--danger)'
+                      : primaryRem <= 20
+                      ? 'var(--warning)'
+                      : 'var(--success)';
+
+                  const handleToggleAutoUseInRoom = async (checked: boolean) => {
+                    if (isUpdatingAutoUseInRoom) return;
+                    if (checked && !canEnableAutoUse) {
+                      const reason = !hasActiveSub
+                        ? 'Tính năng tự dùng Credit khi hết dung lượng gói chỉ áp dụng khi bạn đang có gói hội viên tháng và tối thiểu 5 Credit dự phòng. Tiến độ đã được lưu — bạn có muốn tạm dừng để sang trang mua gói / nạp Credit không?'
+                        : `Bạn cần có tối thiểu 5 Credit dự phòng để bật tính năng này (hiện có ${currentExtra} Credit). Tiến độ đã được lưu — bạn có muốn tạm dừng để sang trang nạp Credit không?`;
+                      openLeaveToCredits(reason);
+                      return;
+                    }
+
+                    setIsUpdatingAutoUseInRoom(true);
+                    try {
+                      const res = await creditService.updateAutoUseExtraCredits(checked);
+                      if (res.success && res.data) {
+                        const nextVal = res.data.allowAutoUseExtraCredits;
+                        const nextBal = res.data.extraCreditBalance;
+                        setRoomQuota((prev) =>
+                          prev
+                            ? { ...prev, allowAutoUseExtraCredits: nextVal, extraCreditBalance: nextBal }
+                            : prev,
+                        );
+                        setSession((prev) =>
+                          prev
+                            ? { ...prev, allowAutoUseExtraCredits: nextVal, creditBalance: nextBal }
+                            : prev,
+                        );
+                        showToast({
+                          tone: 'success',
+                          title: nextVal ? 'Đã bật tự dùng Credit dự phòng' : 'Đã tắt tự dùng Credit dự phòng',
+                          sub: nextVal
+                            ? 'Khi hết hạn mức gói tháng, hệ thống sẽ tự trừ Credit nạp thêm để không gián đoạn.'
+                            : 'Khi hết hạn mức gói tháng, buổi luyện sẽ tạm dừng chờ hồi phục.',
+                        });
+                      } else {
+                        openLeaveToCredits(
+                          `${res.message || 'Bạn chưa đủ điều kiện bật tính năng này (cần gói tháng và tối thiểu 5 Credit).'} Tiến độ đã được lưu — bạn có muốn tạm dừng để sang trang nạp Credit không?`,
+                        );
+                      }
+                    } catch {
+                      showToast({
+                        tone: 'danger',
+                        title: 'Không thể cập nhật cài đặt',
+                        sub: 'Vui lòng thử lại sau giây lát.',
+                      });
+                    } finally {
+                      setIsUpdatingAutoUseInRoom(false);
+                    }
+                  };
+
+                  return (
+                    <span className="so-setw" ref={creditPopoverRef}>
+                      <button
+                        type="button"
+                        className={`so-stat credit${isOutOfCredits ? ' low' : lowCreditWarningMessage ? ' warn' : ''}`}
+                        aria-expanded={isCreditPopoverOpen}
+                        title={
+                          hasActiveSub
+                            ? `Còn ${primaryRem}% hạn mức gói tháng · bấm để xem chi tiết`
+                            : 'Credit còn lại · bấm để xem chi tiết'
+                        }
+                        onClick={() => {
+                          setIsSettingsOpen(false);
+                          setIsCreditPopoverOpen((prev) => {
+                            const next = !prev;
+                            if (next) void loadRoomQuota();
+                            return next;
+                          });
+                        }}
+                      >
+                        {hasActiveSub ? (
+                          <>
+                            <b className="tn" style={{ color: primaryRem <= 20 ? ringColor : undefined }}>
+                              {primaryRem}%
+                            </b>
+                            <span className="u" style={{ color: primaryRem <= 20 ? ringColor : undefined }}>
+                              còn lại
+                            </span>
+                            <svg
+                              width="18"
+                              height="18"
+                              viewBox="0 0 18 18"
+                              aria-hidden="true"
+                              style={{ transform: 'rotate(-90deg)', flexShrink: 0 }}
+                            >
+                              <circle
+                                cx="9"
+                                cy="9"
+                                r={ringRadius}
+                                fill="none"
+                                stroke="var(--line)"
+                                strokeWidth="2.4"
+                              />
+                              <circle
+                                cx="9"
+                                cy="9"
+                                r={ringRadius}
+                                fill="none"
+                                stroke={ringColor}
+                                strokeWidth="2.4"
+                                strokeLinecap="round"
+                                strokeDasharray={ringCircumference}
+                                strokeDashoffset={ringDashOffset}
+                              />
+                            </svg>
+                          </>
+                        ) : (
+                          <>
+                            <Icon name="toll" size={16} />
+                            <b className="tn">{currentExtra}</b>
+                            <span className="u">Credit</span>
+                          </>
+                        )}
+                      </button>
+
+                      {isCreditPopoverOpen && (
+                        <div
+                          className="so-pop"
+                          role="dialog"
+                          aria-label="Hạn mức gói và Credit"
+                          style={{ width: 320 }}
+                        >
+                          <div className="so-pop-h">
+                            <span>Hạn mức &amp; Credit</span>
+                            <button
+                              type="button"
+                              className="so-icb sm"
+                              aria-label="Đóng"
+                              onClick={() => setIsCreditPopoverOpen(false)}
+                            >
+                              <Icon name="close" size={18} />
+                            </button>
+                          </div>
+
+                          {hasActiveSub && (
+                            <div className="so-opt col" style={{ gap: 10 }}>
+                              <div className="so-opt-r" style={{ justifyContent: 'space-between', width: '100%' }}>
+                                <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--sumi)' }}>
+                                  {roomQuota?.planName || 'Gói hội viên tháng'}
+                                </span>
+                                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--success)' }}>
+                                  Đang hoạt động
+                                </span>
+                              </div>
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%' }}>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
+                                    <span style={{ fontWeight: 600, color: 'var(--sumi)' }}>5 giờ</span>
+                                    <span style={{ color: 'var(--sumi-muted)', fontVariantNumeric: 'tabular-nums' }}>
+                                      {fiveHourRem}% còn lại
+                                    </span>
+                                  </div>
+                                  <div className={`jx-um-bar ${fiveHourRem <= 0 ? 'is-empty' : fiveHourRem <= 20 ? 'is-low' : ''}`}>
+                                    <i style={{ width: `${fiveHourRem}%` }} />
+                                  </div>
+                                </div>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
+                                    <span style={{ fontWeight: 600, color: 'var(--sumi)' }}>Tuần này</span>
+                                    <span style={{ color: 'var(--sumi-muted)', fontVariantNumeric: 'tabular-nums' }}>
+                                      {weeklyRem}% còn lại
+                                    </span>
+                                  </div>
+                                  <div className={`jx-um-bar ${weeklyRem <= 0 ? 'is-empty' : weeklyRem <= 20 ? 'is-low' : ''}`}>
+                                    <i style={{ width: `${weeklyRem}%` }} />
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          )}
+
+                          <div className="so-opt" style={{ justifyContent: 'space-between' }}>
+                            <span className="oi">
+                              <Icon name="toll" size={18} />
+                            </span>
+                            <div className="ot">
+                              <p className="t">Credit nạp thêm</p>
+                              <p className="d">Dùng vĩnh viễn khi hết hạn mức gói</p>
+                            </div>
+                            <b className="tn" style={{ fontSize: 14, color: 'var(--credit)', whiteSpace: 'nowrap' }}>
+                              {currentExtra.toLocaleString('vi-VN')} Credit
+                            </b>
+                          </div>
+
+                          <div className="so-opt">
+                            <span className="oi">
+                              <Icon name="autorenew" size={18} />
+                            </span>
+                            <div className="ot">
+                              <p className="t">Tự dùng Credit khi hết gói</p>
+                              <p className="d">Yêu cầu có gói tháng &amp; tối thiểu 5 Credit</p>
+                            </div>
+                            <Switch
+                              checked={currentAutoUse}
+                              disabled={isUpdatingAutoUseInRoom}
+                              onChange={(checked) => void handleToggleAutoUseInRoom(checked)}
+                            />
+                          </div>
+
+                          <div style={{ padding: '4px 12px 10px' }}>
+                            <button
+                              type="button"
+                              className="so-btn pri"
+                              style={{ width: '100%', justifyContent: 'center' }}
+                              onClick={() => openLeaveToCredits()}
+                            >
+                              <Icon name="add" size={16} />
+                              <span>Mua gói / Nạp thêm Credit</span>
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </span>
+                  );
+                })()}
               </div>
               {reflexBadge}
               {endButton}
@@ -3911,6 +4182,8 @@ const RoleplayPracticeViewInternal: React.FC = () => {
         done={completedMissionsCount}
         total={totalMissionsCount}
         turns={userMessages.length}
+        description={leaveModalMode === 'credits' ? (leaveModalReason ?? undefined) : undefined}
+        confirmLabel={leaveModalMode === 'credits' ? 'Tạm dừng & Nạp Credit' : undefined}
         onStay={() => setShowLeaveModal(false)}
         onLeave={handleConfirmLeave}
       />

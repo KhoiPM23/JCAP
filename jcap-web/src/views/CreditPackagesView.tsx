@@ -1,12 +1,34 @@
-﻿import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { Alert, Badge, Button, CreditBadge, Icon } from '../components/jcap';
 import { ConfirmModal } from '../components/common/ConfirmModal';
 import { creditService } from '../services/creditService';
 import { profileService } from '../services/profileService';
+import { parseDateTime } from '../utils/dateUtils';
 import type { CreditPackage, UserQuota } from '../types/credit';
 import { subscriptionPlanService, type SubscriptionPlanItem } from '../services/subscriptionPlanService';
+
+const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+function isCreatedWithinOneWeek(createdAt?: string | null, fallbackPlanId?: string): boolean {
+  let createdMs: number | null = null;
+  if (createdAt) {
+    const parsed = parseDateTime(createdAt);
+    if (parsed) {
+      createdMs = parsed.getTime();
+    }
+  }
+  if (createdMs === null && fallbackPlanId) {
+    const match = /^plan-(\d{13})$/.exec(fallbackPlanId.trim());
+    if (match) {
+      createdMs = Number(match[1]);
+    }
+  }
+  if (createdMs === null || Number.isNaN(createdMs)) return false;
+  const ageMs = Date.now() - createdMs;
+  return ageMs >= -60_000 && ageMs <= ONE_WEEK_MS;
+}
 
 export const CreditPackagesView: React.FC = () => {
   const navigate = useNavigate();
@@ -24,6 +46,7 @@ export const CreditPackagesView: React.FC = () => {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [isFadingOut, setIsFadingOut] = useState<boolean>(false);
   const [activeQuota, setActiveQuota] = useState<UserQuota | null>(null);
+  const [subscriptionPopularity, setSubscriptionPopularity] = useState<Record<string, number>>({});
   const [pendingSwitchPlan, setPendingSwitchPlan] = useState<SubscriptionPlanItem | null>(null);
 
   // Tự động mờ dần và tắt thông báo sau 5 giây
@@ -95,6 +118,30 @@ export const CreditPackagesView: React.FC = () => {
       const res = await creditService.getQuota();
       if (res.success && res.data) {
         setActiveQuota(res.data);
+        window.dispatchEvent(
+          new CustomEvent('jcap_subscription_updated', {
+            detail: {
+              hasActiveSubscription: Boolean(res.data.hasActiveSubscription),
+              planName: res.data.planName,
+              planTier: res.data.planTier,
+            },
+          }),
+        );
+      }
+    } catch {
+      // ignore
+    }
+  };
+
+  const loadSubscriptionPopularity = async () => {
+    try {
+      const res = await creditService.getSubscriptionPopularity();
+      if (res.success && res.data) {
+        const normalized: Record<string, number> = {};
+        Object.entries(res.data).forEach(([k, v]) => {
+          normalized[k.toLowerCase()] = Number(v) || 0;
+        });
+        setSubscriptionPopularity(normalized);
       }
     } catch {
       // ignore
@@ -104,6 +151,7 @@ export const CreditPackagesView: React.FC = () => {
   useEffect(() => {
     loadPackages();
     void loadActiveQuota();
+    void loadSubscriptionPopularity();
 
     if (cancelParam === 'true' || statusParam === 'CANCELLED') {
       setError('Yêu cầu thanh toán đã bị hủy. Bạn có thể chọn gói khác để thử lại.');
@@ -155,18 +203,46 @@ export const CreditPackagesView: React.FC = () => {
     return 3320;
   }, [currentBalance, user?.creditBalance]);
 
-  const bestValuePkgId = useMemo(() => {
-    if (packages.length <= 1) return null;
-    let bestId = packages[0].id;
-    let minCost = packages[0].price / (packages[0].credits || 1);
-    packages.forEach((p) => {
-      const cost = p.price / (p.credits || 1);
-      if (cost < minCost) {
-        minCost = cost;
-        bestId = p.id;
-      }
+  // Tính toán danh hiệu (Badge) tự động cho Gói Nạp Credit:
+  // - Phổ biến nhất: nhiều lượt mua thành công nhất (> 0)
+  // - Tiết kiệm nhất: đ/credit thấp nhất (nếu bằng nhau ưu tiên số credit cao hơn), chỉ tính khi có > 1 gói
+  // - Mới nhất: được tạo trong vòng 1 tuần (7 ngày) gần nhất
+  // Cho phép 1 gói hiển thị đồng thời 1, 2 hoặc cả 3 nhãn.
+  const processedCreditPackages = useMemo(() => {
+    if (packages.length === 0) return [];
+
+    const maxPurchases = Math.max(0, ...packages.map((p) => p.purchaseCount || 0));
+
+    let bestCost = Infinity;
+    let bestCredits = -1;
+    if (packages.length > 1) {
+      packages.forEach((p) => {
+        const credits = p.credits || 1;
+        const cost = p.price / credits;
+        if (cost < bestCost - 1e-6 || (Math.abs(cost - bestCost) <= 1e-6 && credits > bestCredits)) {
+          bestCost = cost;
+          bestCredits = credits;
+        }
+      });
+    }
+
+    return packages.map((pkg) => {
+      const credits = pkg.credits || 1;
+      const cost = pkg.price / credits;
+      const unitPrice = Math.round(cost);
+      const isMostPopular = maxPurchases > 0 && (pkg.purchaseCount || 0) === maxPurchases;
+      const isBestValue =
+        packages.length > 1 && Math.abs(cost - bestCost) <= 1e-6 && credits === bestCredits;
+      const isNewest = isCreatedWithinOneWeek(pkg.createdAt);
+
+      return {
+        ...pkg,
+        unitPrice,
+        isMostPopular,
+        isBestValue,
+        isNewest,
+      };
     });
-    return bestId;
   }, [packages]);
 
   // Danh sách Gói Tháng (Subscription Plans) - Đọc trực tiếp từ subscriptionPlanService và đồng bộ với cấu hình Admin
@@ -196,59 +272,54 @@ export const CreditPackagesView: React.FC = () => {
     };
   }, []);
 
-  // Tính toán danh hiệu (Badge) tự động: Phổ Biến Nhất, Tiết Kiệm Nhất
+  // Tính toán danh hiệu (Badge) tự động cho Gói Hội Viên Tháng:
+  // - Phổ biến nhất: nhiều lượt mua thành công nhất (> 0)
+  // - Tiết kiệm nhất: đ/credit thấp nhất và credit/tuần cao nhất (chỉ tính khi có > 1 gói)
+  // - Mới nhất: được tạo trong vòng 1 tuần (7 ngày) gần nhất
+  // Cho phép 1 gói hiển thị đồng thời 1, 2 hoặc cả 3 nhãn.
   const processedMonthlyPlans = useMemo(() => {
     if (monthlyPlans.length === 0) return [];
 
-    let bestValueId: string | null = null;
-    let minCost = Infinity;
+    const maxPurchases = Math.max(
+      0,
+      ...monthlyPlans.map((p) => subscriptionPopularity[p.id.toLowerCase()] || 0),
+    );
 
+    let bestCost = Infinity;
+    let bestWeeklyCredits = -1;
     if (monthlyPlans.length > 1) {
       monthlyPlans.forEach((p) => {
-        const cost = p.price / (p.creditsAmount || 1);
-        if (cost < minCost) {
-          minCost = cost;
-          bestValueId = p.id;
+        const weeklyCredits = p.creditsAmount || 1;
+        const cost = p.price / weeklyCredits;
+        if (
+          cost < bestCost - 1e-6 ||
+          (Math.abs(cost - bestCost) <= 1e-6 && weeklyCredits > bestWeeklyCredits)
+        ) {
+          bestCost = cost;
+          bestWeeklyCredits = weeklyCredits;
         }
       });
     }
 
     return monthlyPlans.map((plan) => {
-      const nameLower = plan.name.toLowerCase();
-      const isPopular =
-        plan.isPopular ||
-        nameLower.includes('tiêu chuẩn') ||
-        nameLower.includes('cơ bản') ||
-        nameLower.includes('phổ biến');
+      const weeklyCredits = plan.creditsAmount || 1;
+      const cost = plan.price / weeklyCredits;
+      const purchases = subscriptionPopularity[plan.id.toLowerCase()] || 0;
+      const isMostPopular = maxPurchases > 0 && purchases === maxPurchases;
       const isBestValue =
-        !isPopular &&
-        (plan.id === bestValueId ||
-          nameLower.includes('chuyên sâu') ||
-          nameLower.includes('tiết kiệm'));
-
-      let badgeText: string | null = null;
-      let badgeBg = '';
-
-      if (isPopular) {
-        badgeText = 'Phổ Biến Nhất';
-        badgeBg = 'bg-[#0878EE]';
-      } else if (isBestValue) {
-        badgeText = 'Tiết Kiệm Nhất';
-        badgeBg = 'bg-amber-500';
-      } else if (plan.badgeText && plan.badgeText.trim() && plan.badgeText.trim() !== '-') {
-        badgeText = plan.badgeText.trim();
-        badgeBg = 'bg-blue-600';
-      }
+        monthlyPlans.length > 1 &&
+        Math.abs(cost - bestCost) <= 1e-6 &&
+        weeklyCredits === bestWeeklyCredits;
+      const isNewest = isCreatedWithinOneWeek(plan.createdAt, plan.id);
 
       return {
         ...plan,
-        isPopular,
+        isMostPopular,
         isBestValue,
-        badgeText,
-        badgeBg,
+        isNewest,
       };
     });
-  }, [monthlyPlans]);
+  }, [monthlyPlans, subscriptionPopularity]);
 
   const handlePurchase = async (pkg: CreditPackage) => {
     setPurchasingId(pkg.id);
@@ -271,6 +342,7 @@ export const CreditPackagesView: React.FC = () => {
             creditService.updateLocalCreditBalance(res.data.newCreditBalance);
           }
           void refreshUser();
+          void loadPackages();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
           setSuccessMessage(res.message || 'Nạp credit thành công!');
@@ -308,6 +380,7 @@ export const CreditPackagesView: React.FC = () => {
             creditService.updateLocalCreditBalance(res.data.newCreditBalance);
           }
           void loadActiveQuota();
+          void loadSubscriptionPopularity();
           void refreshUser();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
@@ -415,12 +488,11 @@ export const CreditPackagesView: React.FC = () => {
 
         {/* 3. Gói hội viên theo tháng */}
         <section className="jx-um-sec" aria-labelledby="cp-1">
-          <div className="jx-um-line" style={{ alignItems: 'center' }}>
+          <div className="jx-um-line">
             <div>
               <h2 id="cp-1" className="jx-um-h">Gói hội viên theo tháng</h2>
               <p className="jx-um-muted">Hạn mức tự hồi phục sau mỗi 5 giờ và mỗi tuần, gia hạn hàng tháng.</p>
             </div>
-            <Badge tone="info" icon="autorenew">Tự hồi phục</Badge>
           </div>
 
           {processedMonthlyPlans.length === 0 ? (
@@ -437,15 +509,12 @@ export const CreditPackagesView: React.FC = () => {
                     <div>
                       <h3 className="jx-cp-name">
                         {plan.name}
-                        {isOwnedPlan ? (
+                        {isOwnedPlan && (
                           <Badge tone="success" icon="check_circle">Đang sở hữu</Badge>
-                        ) : (
-                          plan.badgeText && (
-                            <Badge tone={plan.isPopular ? 'ai' : plan.isBestValue ? 'success' : 'neutral'}>
-                              {plan.badgeText}
-                            </Badge>
-                          )
                         )}
+                        {plan.isMostPopular && <Badge tone="ai">Phổ biến nhất</Badge>}
+                        {plan.isBestValue && <Badge tone="success">Tiết kiệm nhất</Badge>}
+                        {plan.isNewest && <Badge tone="info">Mới nhất</Badge>}
                       </h3>
                       <p className="jx-cp-meta">{plan.subtitle || 'Dành cho việc luyện tập đều đặn'}</p>
                       <p className="jx-cp-meta">
@@ -467,7 +536,7 @@ export const CreditPackagesView: React.FC = () => {
                         </span>
                       </div>
                       <Button
-                        variant={isOwnedPlan ? 'secondary' : plan.isPopular ? 'primary' : 'secondary'}
+                        variant={isOwnedPlan ? 'secondary' : plan.isMostPopular ? 'primary' : 'secondary'}
                         size="md"
                         icon={isOwnedPlan ? 'check_circle' : undefined}
                         loading={subscribingPlanId === plan.id}
@@ -492,59 +561,50 @@ export const CreditPackagesView: React.FC = () => {
 
         {/* 4. Gói nạp credit vĩnh viễn */}
         <section className="jx-um-sec" aria-labelledby="cp-2">
-          <div className="jx-um-line" style={{ alignItems: 'center' }}>
+          <div className="jx-um-line">
             <div>
               <h2 id="cp-2" className="jx-um-h">Gói nạp credit (dùng vĩnh viễn)</h2>
               <p className="jx-um-muted">Thanh toán chuyển khoản quét mã VietQR qua PayOS, cộng credit ngay sau khi thanh toán.</p>
             </div>
-            <Badge tone="success" icon="lock">Bảo mật PayOS</Badge>
           </div>
 
           {isLoading ? (
             <p className="jx-cp-state" role="status">
               <Icon name="progress_activity" size={18} spin /> Đang tải danh sách gói nạp…
             </p>
-          ) : packages.length === 0 ? (
+          ) : processedCreditPackages.length === 0 ? (
             <p className="jx-cp-state">Hiện chưa có gói credit nào khả dụng. Vui lòng quay lại sau.</p>
           ) : (
             <div className="jx-cp-list">
-              {packages.map((pkg) => {
-                const nameLower = pkg.name.toLowerCase();
-                const unitPrice = Math.round(pkg.price / (pkg.credits || 1));
-                const isPopular = nameLower.includes('tiêu chuẩn') || nameLower.includes('phổ biến');
-                const isBestValue =
-                  !isPopular &&
-                  (pkg.id === bestValuePkgId || nameLower.includes('chuyên sâu') || nameLower.includes('tiết kiệm'));
-
-                return (
-                  <div key={pkg.id} className="jx-cp-row">
-                    <div>
-                      <h3 className="jx-cp-name">
-                        {pkg.name}
-                        {isPopular && <Badge tone="ai">Phổ biến nhất</Badge>}
-                        {isBestValue && <Badge tone="success">Tiết kiệm nhất</Badge>}
-                      </h3>
-                      <p className="jx-cp-meta">
-                        {pkg.credits.toLocaleString('vi-VN')} credit · ~{unitPrice.toLocaleString('vi-VN')} đ / credit · Dùng vĩnh viễn
-                      </p>
-                    </div>
-                    <div className="jx-cp-buy">
-                      <div className="jx-cp-price">
-                        <b>{formatVnd(pkg.price)}</b>
-                      </div>
-                      <Button
-                        variant={isPopular ? 'primary' : 'secondary'}
-                        size="md"
-                        loading={purchasingId === pkg.id}
-                        disabled={anyBusy}
-                        onClick={() => handlePurchase(pkg)}
-                      >
-                        {purchasingId === pkg.id ? 'Đang khởi tạo…' : 'Nạp'}
-                      </Button>
-                    </div>
+              {processedCreditPackages.map((pkg) => (
+                <div key={pkg.id} className="jx-cp-row">
+                  <div>
+                    <h3 className="jx-cp-name">
+                      {pkg.name}
+                      {pkg.isMostPopular && <Badge tone="ai">Phổ biến nhất</Badge>}
+                      {pkg.isBestValue && <Badge tone="success">Tiết kiệm nhất</Badge>}
+                      {pkg.isNewest && <Badge tone="info">Mới nhất</Badge>}
+                    </h3>
+                    <p className="jx-cp-meta">
+                      {pkg.credits.toLocaleString('vi-VN')} credit · ~{pkg.unitPrice.toLocaleString('vi-VN')} đ / credit · Dùng vĩnh viễn
+                    </p>
                   </div>
-                );
-              })}
+                  <div className="jx-cp-buy">
+                    <div className="jx-cp-price">
+                      <b>{formatVnd(pkg.price)}</b>
+                    </div>
+                    <Button
+                      variant={pkg.isMostPopular ? 'primary' : 'secondary'}
+                      size="md"
+                      loading={purchasingId === pkg.id}
+                      disabled={anyBusy}
+                      onClick={() => handlePurchase(pkg)}
+                    >
+                      {purchasingId === pkg.id ? 'Đang khởi tạo…' : 'Nạp'}
+                    </Button>
+                  </div>
+                </div>
+              ))}
             </div>
           )}
         </section>

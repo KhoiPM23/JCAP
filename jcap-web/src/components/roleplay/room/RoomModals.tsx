@@ -92,9 +92,20 @@ interface PauseModalProps extends SummaryProps {
   open: boolean;
   onStay: () => void;
   onLeave: () => void;
+  description?: string;
+  confirmLabel?: string;
+  stayLabel?: string;
 }
 
-export const PauseModal: React.FC<PauseModalProps> = ({ open, onStay, onLeave, ...sum }) => {
+export const PauseModal: React.FC<PauseModalProps> = ({
+  open,
+  onStay,
+  onLeave,
+  description = 'Tiến độ và hội thoại đã được tự động lưu. Bạn có thể quay lại tiếp tục từ trang kịch bản.',
+  confirmLabel = 'Tạm dừng và rời phòng',
+  stayLabel = 'Ở lại luyện tiếp',
+  ...sum
+}) => {
   if (!open) return null;
   return (
     <Modal
@@ -106,16 +117,16 @@ export const PauseModal: React.FC<PauseModalProps> = ({ open, onStay, onLeave, .
       footer={
         <div className="so-mfoot">
           <button type="button" className="so-btn" onClick={onStay}>
-            Ở lại luyện tiếp
+            {stayLabel}
           </button>
           <button type="button" className="so-btn pri" onClick={onLeave}>
-            Tạm dừng và rời phòng
+            {confirmLabel}
           </button>
         </div>
       }
     >
       <Summary {...sum} progressLabel="Tiến độ hiện tại" turnsLabel="Số lượt đã nói" />
-      <p>Tiến độ và hội thoại đã được tự động lưu. Bạn có thể quay lại tiếp tục từ trang kịch bản.</p>
+      <p>{description}</p>
     </Modal>
   );
 };

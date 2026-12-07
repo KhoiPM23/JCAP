@@ -91,35 +91,42 @@ public class SystemSettingsServiceTests
         {
             PlacementSandboxEnabled = true,
             FlashcardSrsTestEnabled = true,
-            PayOsMockPaymentEnabled = true
+            PayOsMockPaymentEnabled = true,
+            CreditSandboxEnabled = true
         });
 
         Assert.True(res.Success);
         Assert.True(res.Data!.PlacementSandboxEnabled);
         Assert.True(res.Data.FlashcardSrsTestEnabled);
         Assert.True(res.Data.PayOsMockPaymentEnabled);
+        Assert.True(res.Data.CreditSandboxEnabled);
         Assert.Equal("admin-1", res.Data.PlacementSandboxUpdatedByUserId);
         Assert.Equal("admin-1", res.Data.FlashcardSrsTestUpdatedByUserId);
         Assert.Equal("admin-1", res.Data.PayOsMockPaymentUpdatedByUserId);
+        Assert.Equal("admin-1", res.Data.CreditSandboxUpdatedByUserId);
         Assert.NotNull(res.Data.PlacementSandboxUpdatedAtUtc);
         Assert.NotNull(res.Data.FlashcardSrsTestUpdatedAtUtc);
         Assert.NotNull(res.Data.PayOsMockPaymentUpdatedAtUtc);
+        Assert.NotNull(res.Data.CreditSandboxUpdatedAtUtc);
 
         // Update again to disable one flag and verify existing row updates cleanly
         var res2 = await service.UpdateAdminSettingsAsync("admin-2", new UpdateAdminSystemSettingsRequestDto
         {
             PlacementSandboxEnabled = false,
             FlashcardSrsTestEnabled = true,
-            PayOsMockPaymentEnabled = false
+            PayOsMockPaymentEnabled = false,
+            CreditSandboxEnabled = false
         });
 
         Assert.True(res2.Success);
         Assert.False(await service.IsPlacementSandboxEnabledAsync());
         Assert.True(await service.IsFlashcardSrsTestEnabledAsync());
         Assert.False(await service.IsPayOsMockPaymentEnabledAsync());
+        Assert.False(await service.IsCreditSandboxEnabledAsync());
         Assert.Equal("admin-2", res2.Data!.PlacementSandboxUpdatedByUserId);
         Assert.Equal("admin-2", res2.Data.PayOsMockPaymentUpdatedByUserId);
-        Assert.Equal(3, await db.SystemSettings.CountAsync());
+        Assert.Equal("admin-2", res2.Data.CreditSandboxUpdatedByUserId);
+        Assert.Equal(4, await db.SystemSettings.CountAsync());
     }
 
     [Fact]

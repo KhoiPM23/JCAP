@@ -1,6 +1,6 @@
-import React, { useEffect, useState, useRef, useCallback } from 'react';
+import React, { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Button } from '../components/ui/Button';
+import { Alert, Badge, Button, CreditBadge, EmptyState, Icon, SegmentedControl } from '../components/jcap';
 import { useAuth } from '../contexts/AuthContext';
 import { creditService } from '../services/creditService';
 import { formatDateTime, parseDateTime } from '../utils/dateUtils';
@@ -14,6 +14,8 @@ export const CreditHistoryView: React.FC = () => {
   const [data, setData] = useState<CreditHistoryResponse | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const [typeFilter, setTypeFilter] = useState<string>('ALL');
+  const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [isFadingOut, setIsFadingOut] = useState<boolean>(false);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
@@ -35,12 +37,10 @@ export const CreditHistoryView: React.FC = () => {
     setIsFadingOut(false);
     setNotification({ type, text });
 
-    // Tự động làm mờ sau 5 giây (chuẩn style Add Scenario)
     fadeTimerRef.current = setTimeout(() => {
       setIsFadingOut(true);
     }, 5000);
 
-    // Xóa hoàn toàn sau 5.5 giây
     clearTimerRef.current = setTimeout(() => {
       setNotification(null);
       setIsFadingOut(false);
@@ -58,7 +58,7 @@ export const CreditHistoryView: React.FC = () => {
     if (!silent) {
       setIsLoading(true);
     }
-    
+
     try {
       const res = await creditService.getHistory(page, pageSize);
       if (res.success && res.data) {
@@ -82,8 +82,6 @@ export const CreditHistoryView: React.FC = () => {
     void fetchHistory(currentPage, false);
   }, [currentPage, fetchHistory]);
 
-  // Tự động đồng bộ khi người dùng chuyển từ tab PayOS quay lại tab Lịch sử giao dịch
-  // hoặc đang treo song song 2 tab mà có giao dịch ở trạng thái Pending
   const hasPendingTransactions = Boolean(
     data?.transactions?.some((tx) => tx.status.toLowerCase() === 'pending')
   );
@@ -134,7 +132,6 @@ export const CreditHistoryView: React.FC = () => {
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
 
-  // Khi đồng hồ đếm ngược 10 phút về 00:00 -> tự động kích hoạt hủy giao dịch và làm mới danh sách
   useEffect(() => {
     if (!data?.transactions) return;
 
@@ -163,256 +160,392 @@ export const CreditHistoryView: React.FC = () => {
 
   const formatDate = (dateStr: string) => formatDateTime(dateStr);
 
-  const getStatusBadge = (tx: CreditTransaction) => {
-    const status = tx.status;
-    switch (status.toLowerCase()) {
+  const renderStatusBadge = (tx: CreditTransaction) => {
+    switch (tx.status.toLowerCase()) {
       case 'paid':
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <Badge tone="success" icon="check_circle">
             Thành công
-          </span>
+          </Badge>
         );
       case 'pending': {
         const remainingSec = getRemainingSeconds(tx.createdAt, nowMs);
         if (remainingSec <= 0) {
-          return (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200">
-              Đã hủy
-            </span>
-          );
+          return <Badge tone="neutral">Đã hủy</Badge>;
         }
-        const isUrgent = remainingSec <= 120;
         return (
-          <div className="inline-flex flex-col items-start gap-1">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-              Chờ thanh toán
-            </span>
-            <span
-              className={`inline-flex items-center gap-1 text-[11px] font-mono font-semibold px-2 py-0.5 rounded-md ${
-                isUrgent
-                  ? 'bg-red-50 text-red-600 border border-red-200 animate-pulse'
-                  : 'bg-slate-100 text-slate-600'
-              }`}
-              title="Đơn hàng sẽ tự động hủy sau 10 phút nếu chưa hoàn tất thanh toán"
-            >
-              <span>⏳</span>
-              <span>Tự hủy: {formatCountdown(remainingSec)}</span>
-            </span>
-          </div>
+          <Badge tone="warning" icon="schedule">
+            Chờ thanh toán · {formatCountdown(remainingSec)}
+          </Badge>
         );
       }
       case 'cancelled':
       case 'failed':
-        return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200">
-            Đã hủy
-          </span>
-        );
+        return <Badge tone="neutral">Đã hủy</Badge>;
       default:
-        return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-            {status}
-          </span>
-        );
+        return <Badge tone="info">{tx.status}</Badge>;
     }
   };
 
   const formatDescription = (desc?: string) => {
-    if (!desc) return '—';
+    if (!desc) return 'Không có mô tả';
     return desc.replace(/Nạp gói Gói/gi, 'Nạp Gói').replace(/Nạp gói gói/gi, 'Nạp gói');
   };
 
-  const getTypeLabel = (type: string) => {
+  const getTypeMeta = (type: string) => {
     switch (type.toLowerCase()) {
       case 'topup':
-        return 'Nạp Credit';
+        return { label: 'Nạp Credit', icon: 'toll', bg: 'bg-amber-50 text-amber-600 border-amber-200' };
       case 'subscription':
-        return 'Đăng ký Gói Tháng';
+        return { label: 'Đăng ký Gói Tháng', icon: 'workspace_premium', bg: 'bg-ai-soft text-ai border-ai/25' };
       case 'deduct':
-        return 'Sử dụng hội thoại';
+        return { label: 'Sử dụng hội thoại', icon: 'forum', bg: 'bg-paper-100 text-sumi-muted border-line' };
       case 'voucher':
-        return 'Mã quà tặng';
-      case 'reward':
-        return 'Thưởng quẻ Omikuji';
+        return { label: 'Mã quà tặng', icon: 'redeem', bg: 'bg-emerald-50 text-emerald-600 border-emerald-200' };
       default:
-        return type;
+        return { label: type, icon: 'receipt_long', bg: 'bg-paper-100 text-sumi-muted border-line' };
     }
   };
 
-  return (
-    <div className="jx-touch-page jx-credit-page max-w-6xl mx-auto py-8 px-4 sm:px-6 font-sans">
-      {/* Breadcrumb & Nút Thoát / Quay lại */}
-      <div className="jx-mobile-wrap w-full flex items-center justify-between gap-4 mb-8">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 font-medium">
-          <Link to="/" className="hover:text-[#0878EE] transition">Trang chủ</Link>
-          <span>/</span>
-          <Link to="/subscription" className="hover:text-[#0878EE] transition">Gói Dịch Vụ & Hạn Mức</Link>
-          <span>/</span>
-          <span className="text-slate-800 font-semibold">Lịch sử giao dịch</span>
-        </div>
+  const filteredTransactions = useMemo(() => {
+    const list = data?.transactions || [];
+    return list.filter((tx) => {
+      const t = tx.type.toLowerCase();
+      const s = tx.status.toLowerCase();
+      const matchType = typeFilter === 'ALL' || t === typeFilter;
+      let matchStatus = true;
+      if (statusFilter === 'paid') matchStatus = s === 'paid';
+      else if (statusFilter === 'pending') matchStatus = s === 'pending' && getRemainingSeconds(tx.createdAt, nowMs) > 0;
+      else if (statusFilter === 'cancelled') {
+        matchStatus = s === 'cancelled' || s === 'failed' || (s === 'pending' && getRemainingSeconds(tx.createdAt, nowMs) <= 0);
+      }
+      return matchType && matchStatus;
+    });
+  }, [data?.transactions, typeFilter, statusFilter, getRemainingSeconds, nowMs]);
 
-        <button
-          type="button"
-          onClick={() => navigate('/subscription')}
-          className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-2xs transition cursor-pointer flex-shrink-0"
-          title="Quay lại trang Gói Dịch Vụ & Hạn Mức"
-        >
-          <span>←</span>
-          <span>Quay lại Gói & Hạn Mức</span>
-        </button>
+  const pageStats = useMemo(() => {
+    const list = data?.transactions || [];
+    let paid = 0;
+    let pending = 0;
+    let cancelled = 0;
+    list.forEach((tx) => {
+      const s = tx.status.toLowerCase();
+      if (s === 'paid') paid += 1;
+      else if (s === 'pending' && getRemainingSeconds(tx.createdAt, nowMs) > 0) pending += 1;
+      else cancelled += 1;
+    });
+    return { paid, pending, cancelled, totalOnPage: list.length };
+  }, [data?.transactions, getRemainingSeconds, nowMs]);
+
+  const displayBalance = data?.currentCreditBalance ?? user?.creditBalance ?? 0;
+
+  return (
+    <div className="relative mx-auto flex max-w-[1180px] flex-col gap-6 bg-transparent pb-12">
+      <div className="pointer-events-none absolute inset-0 -z-10 rounded-3xl seigaiha-subtle opacity-35" />
+
+      {/* 1. Breadcrumb & Nút Quay lại */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <nav className="jx-cp-crumb" aria-label="Đường dẫn">
+          <Link to="/">Trang chủ</Link>
+          <span aria-hidden="true">/</span>
+          <Link to="/subscription">Gói &amp; Hạn mức</Link>
+          <span aria-hidden="true">/</span>
+          <b>Lịch sử giao dịch</b>
+        </nav>
+        <Button variant="ghost" size="sm" icon="arrow_back" onClick={() => navigate('/subscription')}>
+          Quay lại Gói &amp; Hạn mức
+        </Button>
       </div>
 
-      {/* Header & Balance card */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 pb-6 border-b border-[#E6EDF5]">
-        <div>
-          <h1 className="text-2xl font-bold text-[#071A44]">Lịch Sử Giao Dịch Credit</h1>
-          <p className="text-xs text-[#71809A] mt-1">
-            Tra cứu biến động số dư và theo dõi các khoản nạp qua cổng PayOS.
+      {/* 2. Header thanh nhã kiểu Hội thoại AI */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center gap-2">
+            <span className="rounded-full bg-[var(--ai)]/10 px-2.5 py-0.5 text-[11px] font-bold text-[var(--ai)] uppercase tracking-wider font-mono">
+              Biến động ví &amp; thanh toán · 取引履歴
+            </span>
+            <span className="text-xs font-serif text-sumi-muted tracking-widest hidden sm:inline">
+              決済・利用履歴
+            </span>
+          </div>
+          <h1 className="m-0 text-[28px] font-bold leading-[38px] text-sumi font-serif">
+            Lịch sử giao dịch Credit
+          </h1>
+          <p className="m-0 text-[14px] leading-6 text-sumi-muted">
+            Tra cứu biến động số dư, đăng ký gói hội viên và theo dõi trạng thái thanh toán qua cổng VietQR PayOS.
           </p>
         </div>
 
-        <div className="flex items-center gap-4">
-          <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 text-right flex items-center gap-3">
-            <span className="text-2xl">🪙</span>
-            <div>
-              <span className="text-[11px] uppercase tracking-wider text-amber-800 font-semibold block">Số dư hiện tại</span>
-              <span className="text-xl font-extrabold text-amber-900">
-                {data?.currentCreditBalance ?? user?.creditBalance ?? 0} <span className="text-xs font-normal">Credits</span>
-              </span>
-            </div>
-          </div>
-
-          <Link to="/credits">
-            <Button variant="primary" size="md">
-              + Nạp Thêm
-            </Button>
-          </Link>
+        <div className="flex items-center gap-3 flex-wrap shrink-0">
+          <CreditBadge amount={displayBalance} size="lg" />
+          <Button variant="primary" size="md" icon="add" onClick={() => navigate('/credits')}>
+            Nạp thêm
+          </Button>
         </div>
       </div>
 
-      {/* Toast Notification Banner (Chuẩn phong cách Add Scenario - tự làm mờ sau 5s, không in đậm) */}
+      {/* Thông báo */}
       {notification && (
-        <div
-          className={`mb-6 px-4 py-3 rounded-2xl text-xs sm:text-sm border flex items-center gap-2.5 shadow-xs transition-opacity duration-500 ease-in-out ${
-            notification.type === 'success'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-              : 'bg-red-50 border-red-200 text-red-700'
-          } ${isFadingOut ? 'opacity-0' : 'opacity-100'}`}
-        >
-          <span className="text-base">{notification.type === 'success' ? '✅' : '⚠️'}</span>
-          <span>{notification.text}</span>
+        <div className={`jx-cp-alerts${isFadingOut ? ' is-fading' : ''}`} style={{ paddingTop: 0 }}>
+          <Alert tone={notification.type === 'success' ? 'success' : 'danger'} title={notification.text} />
         </div>
       )}
 
-      {/* Table Content */}
-      <div className="bg-white rounded-xl border border-[#E6EDF5] shadow-sm overflow-hidden">
-        {isLoading ? (
-          <div className="p-12 text-center">
-            <div className="w-8 h-8 border-4 border-blue-200 border-t-[#0878EE] rounded-full animate-spin mx-auto mb-3"></div>
-            <p className="text-xs text-[#71809A]">Đang tải dữ liệu giao dịch...</p>
+      {/* 3. Thanh bộ lọc nổi giống phần Hội thoại AI */}
+      <div className="flex flex-col gap-2.5 rounded-2xl border border-line bg-paper-50 px-4 py-3 shadow-2xs">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none py-0.5">
+            <span className="text-xs font-medium text-sumi-muted shrink-0">Loại:</span>
+            <SegmentedControl
+              ariaLabel="Lọc theo loại giao dịch"
+              size="sm"
+              value={typeFilter}
+              onChange={setTypeFilter}
+              options={[
+                { value: 'ALL', label: 'Tất cả' },
+                { value: 'topup', label: 'Nạp Credit' },
+                { value: 'subscription', label: 'Gói Tháng' },
+              ]}
+            />
           </div>
-        ) : !data || data.transactions.length === 0 ? (
-          <div className="p-12 text-center">
-            <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
-              📋
-            </div>
-            <h3 className="text-base font-semibold text-[#071A44] mb-1">Chưa có giao dịch nào</h3>
-            <p className="text-xs text-[#71809A] mb-4">Bạn chưa thực hiện bất kỳ giao dịch nạp hoặc sử dụng credit nào.</p>
-            <Link to="/credits">
-              <Button variant="primary" size="sm">
-                Nạp Credit Ngay
-              </Button>
-            </Link>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table role="table" aria-label="Các giao dịch Credit" className="jx-mobile-records jx-credit-records w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="bg-slate-50 border-b border-[#E6EDF5] text-[#71809A] uppercase tracking-wider font-semibold">
-                  <th className="py-3.5 px-6">Thời Gian</th>
-                  <th className="py-3.5 px-6">Loại Giao Dịch</th>
-                  <th className="py-3.5 px-6 text-right">Biến Động</th>
-                  <th className="py-3.5 px-6">Trạng Thái</th>
-                  <th className="py-3.5 px-6">Diễn Giải</th>
-                  <th className="py-3.5 px-6">Mã Đơn PayOS</th>
-                </tr>
-              </thead>
-              <tbody role="rowgroup" className="divide-y divide-[#E6EDF5]">
-                {data.transactions.map((tx: CreditTransaction) => {
-                  const isPositive = tx.amount > 0;
 
-                  return (
-                    <tr key={tx.id} role="row" className="jx-record-row hover:bg-slate-50/70 transition-colors">
-                      <td role="cell" className="py-4 px-6 text-[#071A44] font-medium whitespace-nowrap">
-                        {formatDate(tx.createdAt)}
-                      </td>
-                      <td role="cell" className="py-4 px-6 text-[#475467] whitespace-nowrap">
-                        {getTypeLabel(tx.type)}
-                      </td>
-                      <td role="cell" className="py-4 px-6 text-right whitespace-nowrap">
-                        {tx.type.toLowerCase() === 'subscription' ? (
-                          <span className="font-bold text-xs text-[#0878EE] bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
-                            Hạn mức {tx.amount} Credits/tuần
+          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none py-0.5">
+            <span className="text-xs font-medium text-sumi-muted shrink-0">Trạng thái:</span>
+            <SegmentedControl
+              ariaLabel="Lọc theo trạng thái"
+              size="sm"
+              value={statusFilter}
+              onChange={setStatusFilter}
+              options={[
+                { value: 'ALL', label: 'Tất cả' },
+                { value: 'paid', label: 'Thành công' },
+                { value: 'cancelled', label: 'Đã hủy' },
+              ]}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* 4. Bố cục 2 cột rộng rãi (Master-Detail giống Hội thoại AI) */}
+      <div className="flex flex-wrap items-start gap-6">
+        {/* Cột trái: Danh sách giao dịch */}
+        <div className="flex min-w-0 flex-[999_1_580px] flex-col gap-3">
+          <div className="flex items-center justify-between">
+            <h2 className="m-0 flex items-center gap-2 text-base font-semibold leading-6 text-sumi">
+              <span>Nhật ký giao dịch</span>
+              <span className="text-[13px] font-medium text-sumi-muted">
+                ({filteredTransactions.length} / {data?.totalCount ?? 0})
+              </span>
+            </h2>
+            {hasPendingTransactions && (
+              <Badge tone="warning" icon="autorenew">
+                Đang đồng bộ PayOS
+              </Badge>
+            )}
+          </div>
+
+          {isLoading ? (
+            <div className="rounded-jc-xl border border-line bg-paper-50 p-10 text-center">
+              <p className="m-0 inline-flex items-center gap-2 text-sm text-sumi-muted" role="status">
+                <Icon name="progress_activity" size={18} spin /> Đang tải lịch sử giao dịch…
+              </p>
+            </div>
+          ) : !data || data.transactions.length === 0 ? (
+            <div className="rounded-jc-xl border border-line bg-paper-50 p-8">
+              <EmptyState
+                compact
+                icon="receipt_long"
+                title="Chưa có giao dịch nào"
+                action={
+                  <Button variant="primary" size="sm" icon="add" onClick={() => navigate('/credits')}>
+                    Nạp credit ngay
+                  </Button>
+                }
+              >
+                Bạn chưa thực hiện bất kỳ giao dịch nạp hoặc sử dụng credit nào.
+              </EmptyState>
+            </div>
+          ) : filteredTransactions.length === 0 ? (
+            <div className="rounded-jc-xl border border-line bg-paper-50 p-8">
+              <EmptyState
+                compact
+                icon="filter_list_off"
+                title="Không có giao dịch khớp bộ lọc"
+                action={
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      setTypeFilter('ALL');
+                      setStatusFilter('ALL');
+                    }}
+                  >
+                    Xóa bộ lọc
+                  </Button>
+                }
+              >
+                Thử chọn loại hoặc trạng thái khác trên trang này.
+              </EmptyState>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2.5" role="list" aria-label="Danh sách giao dịch Credit">
+              {filteredTransactions.map((tx: CreditTransaction) => {
+                const isPositive = tx.amount > 0;
+                const isSubscription = tx.type.toLowerCase() === 'subscription';
+                const meta = getTypeMeta(tx.type);
+
+                return (
+                  <div
+                    key={tx.id}
+                    role="listitem"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-jc-xl border border-line bg-paper-50 p-4 transition-colors hover:border-[var(--ai)]/40 hover:bg-paper-100/60"
+                  >
+                    <div className="flex items-start gap-3.5 min-w-0">
+                      <span
+                        className={`inline-flex h-11 w-11 flex-none items-center justify-center rounded-xl border ${meta.bg}`}
+                      >
+                        <Icon name={meta.icon} size={22} />
+                      </span>
+                      <div className="min-w-0 flex flex-col gap-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-bold text-sumi">{meta.label}</span>
+                          {renderStatusBadge(tx)}
+                        </div>
+                        <p className="m-0 text-xs leading-5 text-sumi-muted break-words">
+                          {formatDescription(tx.description)}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono text-sumi-faint">
+                          <span>{formatDate(tx.createdAt)}</span>
+                          {tx.payOsOrderCode && (
+                            <>
+                              <span>·</span>
+                              <span>Mã đơn #{tx.payOsOrderCode}</span>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-1 shrink-0 pl-14 sm:pl-0">
+                      {isSubscription ? (
+                        <Badge tone="ai">
+                          Hạn mức {tx.amount.toLocaleString('vi-VN')} credit / tuần
+                        </Badge>
+                      ) : (
+                        <>
+                          <span
+                            className="text-base font-extrabold tabular-nums"
+                            style={{
+                              color: isPositive ? 'var(--jx-green-ink, #15803d)' : 'var(--danger, #dc2626)',
+                            }}
+                          >
+                            {isPositive ? `+${tx.amount.toLocaleString('vi-VN')}` : tx.amount.toLocaleString('vi-VN')}
                           </span>
-                        ) : (
-                          <>
-                            <span
-                              className={`font-bold text-sm ${
-                                isPositive ? 'text-emerald-600' : 'text-red-600'
-                              }`}
-                            >
-                              {isPositive ? `+${tx.amount}` : tx.amount}
-                            </span>{' '}
-                            <span className="text-[11px] text-[#71809A]">Credits</span>
-                          </>
-                        )}
-                      </td>
-                      <td role="cell" className="py-4 px-6 whitespace-nowrap">
-                        {getStatusBadge(tx)}
-                      </td>
-                      <td role="cell" className="py-4 px-6 text-[#475467] max-w-xs truncate">
-                        {formatDescription(tx.description)}
-                      </td>
-                      <td role="cell" className="py-4 px-6 text-[#71809A] font-mono text-[11px] whitespace-nowrap">
-                        {tx.payOsOrderCode ? `#${tx.payOsOrderCode}` : '—'}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
+                          <span className="text-[11px] text-sumi-muted">Credit</span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
 
-        {/* Pagination controls */}
-        {data && data.totalPages > 1 && (
-          <div className="flex items-center justify-between px-6 py-4 border-t border-[#E6EDF5] bg-slate-50">
-            <span className="text-xs text-[#71809A]">
-              Trang <span className="font-semibold text-[#071A44]">{data.page}</span> trên{' '}
-              <span className="font-semibold text-[#071A44]">{data.totalPages}</span> ({data.totalCount} giao dịch)
-            </span>
-            <div className="flex items-center gap-2">
+          {/* Phân trang */}
+          {data && data.totalPages > 1 && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-jc-xl border border-line bg-paper-50 px-4 py-3 text-xs text-sumi-muted">
+              <span>
+                Trang <b className="text-sumi">{data.page}</b> / <b className="text-sumi">{data.totalPages}</b> ({data.totalCount.toLocaleString('vi-VN')} giao dịch)
+              </span>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  icon="chevron_left"
+                  disabled={currentPage <= 1 || isLoading}
+                  onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+                >
+                  Trước
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  iconRight="chevron_right"
+                  disabled={currentPage >= data.totalPages || isLoading}
+                  onClick={() => setCurrentPage((prev) => Math.min(data.totalPages, prev + 1))}
+                >
+                  Tiếp
+                </Button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Cột phải: Thẻ tóm tắt ví & thống kê (Sticky giống Hội thoại AI) */}
+        <aside className="flex w-full flex-[1_1_320px] flex-col gap-4 lg:sticky lg:top-6">
+          <div className="rounded-jc-xl border border-line bg-paper-50 p-5 shadow-2xs flex flex-col gap-4">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-line">
+              <div>
+                <span className="text-[11px] font-mono uppercase tracking-wider text-sumi-muted">
+                  Ví Credit của bạn
+                </span>
+                <div className="mt-1">
+                  <CreditBadge amount={displayBalance} size="lg" />
+                </div>
+              </div>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-ai-soft text-ai">
+                <Icon name="account_balance_wallet" size={22} />
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2.5 text-xs">
+              <div className="rounded-xl border border-line bg-paper-100/60 p-3">
+                <span className="text-sumi-muted block">Tổng</span>
+                <b className="text-lg font-bold text-sumi tabular-nums mt-0.5 block">
+                  {(data?.totalCount ?? 0).toLocaleString('vi-VN')}
+                </b>
+              </div>
+              <div className="rounded-xl border border-line bg-paper-100/60 p-3">
+                <span className="text-sumi-muted block">Thành công</span>
+                <b className="text-lg font-bold text-emerald-700 tabular-nums mt-0.5 block">
+                  {pageStats.paid}
+                </b>
+              </div>
+              <div className="rounded-xl border border-line bg-paper-100/60 p-3">
+                <span className="text-sumi-muted block">Đã hủy</span>
+                <b className="text-lg font-bold text-sumi-muted tabular-nums mt-0.5 block">
+                  {pageStats.cancelled}
+                </b>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2 pt-2 border-t border-line">
               <Button
-                variant="secondary"
-                size="sm"
-                disabled={currentPage <= 1 || isLoading}
-                onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+                variant="primary"
+                size="md"
+                icon="add"
+                block
+                onClick={() => navigate('/credits')}
               >
-                Trước
+                Nạp thêm Credit / Đổi gói
               </Button>
               <Button
                 variant="secondary"
-                size="sm"
-                disabled={currentPage >= data.totalPages || isLoading}
-                onClick={() => setCurrentPage((prev) => Math.min(data.totalPages, prev + 1))}
+                size="md"
+                icon="tune"
+                block
+                onClick={() => navigate('/subscription')}
               >
-                Tiếp
+                Quản lý Gói &amp; Hạn mức
               </Button>
             </div>
+
+            <p className="m-0 text-[11px] leading-5 text-sumi-muted">
+              Đơn hàng chưa thanh toán sẽ tự động hủy sau 10 phút theo phiên giao dịch của cổng PayOS.
+            </p>
           </div>
-        )}
+        </aside>
       </div>
     </div>
   );
 };
-

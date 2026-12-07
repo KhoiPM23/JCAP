@@ -51,6 +51,32 @@ class CreditService {
   }
 
   /**
+   * Lấy thống kê số lượt mua thành công của các gói hội viên tháng
+   */
+  public async getSubscriptionPopularity(): Promise<ApiResponse<Record<string, number>>> {
+    try {
+      const response = await fetch(`${BASE_URL}/subscription-popularity`, {
+        method: 'GET',
+        headers: this.getHeaders(),
+      });
+
+      if (response.ok) {
+        return await response.json();
+      }
+
+      return {
+        success: false,
+        message: `Lỗi tải thống kê gói hội viên (${response.status})`,
+      };
+    } catch {
+      return {
+        success: false,
+        message: 'Không thể kết nối đến máy chủ.',
+      };
+    }
+  }
+
+  /**
    * UC12: Mua gói credit (Hỗ trợ cả Mock và Link PayOS thật)
    */
   public async purchasePackage(packageId: number): Promise<ApiResponse<PurchaseCreditResponse>> {
@@ -462,6 +488,10 @@ class CreditService {
     }
 
     if (!user || typeof user !== 'object' || !user.id || !user.email) {
+      return;
+    }
+
+    if (user.creditBalance === newBalance) {
       return;
     }
 

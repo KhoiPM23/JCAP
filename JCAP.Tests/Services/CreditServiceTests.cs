@@ -485,12 +485,12 @@ namespace JCAP.Tests.Services
 
             var controller = new JCAP.Controllers.CreditController(creditServiceMock.Object, envMock.Object);
 
-            // Act & Assert
-            Assert.IsType<Microsoft.AspNetCore.Mvc.NotFoundResult>(await controller.ToggleSandboxMode(true));
-            Assert.IsType<Microsoft.AspNetCore.Mvc.NotFoundResult>(await controller.SimulateGrantSubscription("plan-pro"));
-            Assert.IsType<Microsoft.AspNetCore.Mvc.NotFoundResult>(await controller.SimulateTime(5, 0));
-            Assert.IsType<Microsoft.AspNetCore.Mvc.NotFoundResult>(await controller.SimulateExhaustQuota("5h"));
-            Assert.IsType<Microsoft.AspNetCore.Mvc.NotFoundResult>(await controller.SimulateSetCredits(10));
+            // Act & Assert: khi công tắc Test token và credit đang tắt ở Production, các endpoint debug trả 403 Forbidden
+            Assert.Equal(403, Assert.IsType<Microsoft.AspNetCore.Mvc.ObjectResult>(await controller.ToggleSandboxMode(true)).StatusCode);
+            Assert.Equal(403, Assert.IsType<Microsoft.AspNetCore.Mvc.ObjectResult>(await controller.SimulateGrantSubscription("plan-pro")).StatusCode);
+            Assert.Equal(403, Assert.IsType<Microsoft.AspNetCore.Mvc.ObjectResult>(await controller.SimulateTime(5, 0)).StatusCode);
+            Assert.Equal(403, Assert.IsType<Microsoft.AspNetCore.Mvc.ObjectResult>(await controller.SimulateExhaustQuota("5h")).StatusCode);
+            Assert.Equal(403, Assert.IsType<Microsoft.AspNetCore.Mvc.ObjectResult>(await controller.SimulateSetCredits(10)).StatusCode);
         }
 
         [Fact]
