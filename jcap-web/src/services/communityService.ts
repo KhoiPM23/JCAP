@@ -1,5 +1,5 @@
 import type { ApiResponse } from '../types/auth';
-import { resolveApiUrl } from '../utils/apiBase';
+import { resolveApiUrl, resolveMediaUrl } from '../utils/apiBase';
 import type {
   CommunityNotification,
   CommunityNotificationType,
@@ -114,7 +114,7 @@ function mapDtoToForumPost(dto: BackendCommunityPostDto): ForumPost {
     content: dto.content,
     authorId: dto.authorId,
     authorName: dto.authorName,
-    authorAvatar: dto.authorAvatar || undefined,
+    authorAvatar: resolveMediaUrl(dto.authorAvatar) || undefined,
     authorLevel: dto.authorLevel || 'N5',
     authorRole: dto.authorRole === 'ADMIN' ? 'ADMIN' : 'LEARNER',
     isAnonymous: Boolean(dto.isAnonymous),
@@ -130,7 +130,7 @@ function mapDtoToForumPost(dto: BackendCommunityPostDto): ForumPost {
       fileName: a.name,
       fileSize: a.size,
       fileType: a.type === 'FILE' ? 'FILE' : 'IMAGE',
-      url: a.url,
+      url: resolveMediaUrl(a.url) || a.url,
     })),
     comments: Array.from(
       new Map(
@@ -142,7 +142,7 @@ function mapDtoToForumPost(dto: BackendCommunityPostDto): ForumPost {
             parentCommentId: c.parentCommentId ? String(c.parentCommentId) : null,
             authorId: c.authorId,
             authorName: c.authorName,
-            authorAvatar: c.authorAvatar || undefined,
+            authorAvatar: resolveMediaUrl(c.authorAvatar) || undefined,
             authorLevel: c.authorLevel || 'N5',
             authorRole: c.authorRole === 'ADMIN' ? 'ADMIN' : 'LEARNER',
             isAnonymous: Boolean(c.isAnonymous),
@@ -164,7 +164,7 @@ function mapDtoToForumPost(dto: BackendCommunityPostDto): ForumPost {
               fileName: a.name,
               fileSize: a.size,
               fileType: a.type === 'FILE' ? 'FILE' : 'IMAGE',
-              url: a.url,
+              url: resolveMediaUrl(a.url) || a.url,
             })),
           },
         ])

@@ -401,6 +401,36 @@
   .jx-um-row .jx-um-lab { grid-column: 1 / -1; }
 }
 
+/* ===== Trang Nạp credit: danh sách gói tối giản, cùng ngôn ngữ với .jx-um (Gói & Hạn mức) ===== */
+.jx-cp-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 8px; }
+.jx-cp-crumb { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; line-height: 20px; color: var(--sumi-muted); }
+.jx-cp-crumb a { color: var(--sumi-muted); text-decoration: underline; text-underline-offset: 3px; }
+.jx-cp-crumb a:hover { color: var(--ai); }
+.jx-cp-crumb b { font-weight: 600; color: var(--sumi); }
+.jx-cp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 12px 0 24px; border-bottom: 1px solid var(--line); }
+.jx-cp-title { margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; }
+.jx-cp-balance { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.jx-cp-balance span { font-size: 13px; line-height: 20px; color: var(--sumi-muted); }
+.jx-cp-alerts { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; transition: opacity .5s var(--e, ease); }
+.jx-cp-alerts.is-fading { opacity: 0; }
+.jx-cp-list { display: flex; flex-direction: column; margin-top: 10px; }
+.jx-cp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 24px; padding: 16px 0; }
+.jx-cp-row + .jx-cp-row { border-top: 1px solid var(--line); }
+.jx-cp-name { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; font-size: 15px; line-height: 22px; font-weight: 600; }
+.jx-cp-meta { margin: 2px 0 0; font-size: 13px; line-height: 20px; color: var(--sumi-muted); }
+.jx-cp-buy { display: flex; align-items: center; gap: 20px; }
+.jx-cp-price { display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.jx-cp-price b { font-size: 17px; line-height: 24px; font-weight: 700; }
+.jx-cp-price span { font-size: 13px; line-height: 20px; color: var(--sumi-muted); }
+.jx-cp-state { display: flex; align-items: center; gap: 8px; padding: 20px 0; font-size: 14px; line-height: 22px; color: var(--sumi-muted); }
+.jx-cp-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 16px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; line-height: 20px; color: var(--sumi-muted); }
+@media (max-width: 767px) {
+  .jx-cp-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .jx-cp-balance { align-items: flex-start; }
+  .jx-cp-row { grid-template-columns: 1fr; }
+  .jx-cp-buy { justify-content: space-between; }
+}
+
 body[data-theme$="-dem"] { background-color: var(--paper-100); color: var(--sumi); }
 /* Tấm sáng cho trang chưa làm lại theo design system khi bật chế độ tối (màu cứng cũ vẫn đọc được) */
 .jx-light-island { padding: 20px; border-radius: 20px; border: 1px solid var(--line); }

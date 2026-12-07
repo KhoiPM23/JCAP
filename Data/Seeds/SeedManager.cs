@@ -43,6 +43,9 @@ namespace JCAP.Data.Seeds
                     await FeedbackSeeder.SeedAsync(services);
                 }
 
+                // 4d. Seed thông báo hệ thống mẫu (nếu bảng SystemNotifications đang trống)
+                await SystemNotificationSeeder.SeedAsync(services);
+
                 // 5. Chuẩn hóa diễn giải các giao dịch đã tạo trước đây trong DB
                 var oldTransactions = await context.CreditTransactions
                     .Where(t => t.Description != null && (t.Description.Contains("Nạp gói Gói") || t.Description.Contains("Nạp gói gói")))
