@@ -465,20 +465,23 @@ namespace JCAP.Services.Implementations
             string userText = "",
             string aiReplyJapanese = "")
         {
-            // Điều chỉnh bậc độ khó thích ứng cho câu hỏi của AI (Step-up / Maintain / Step-down)
-            if (demonstratedBand == "N3" && taskScore >= 75 && grammarScore >= 75)
-            {
-                state.CurrentDifficultyBand = "N3";
-            }
-            else if (taskScore >= 75 && grammarScore >= 75)
-            {
-                if (state.CurrentDifficultyBand == "N5") state.CurrentDifficultyBand = "N4";
-                else if (state.CurrentDifficultyBand == "N4" && taskScore >= 85 && grammarScore >= 85 && vocabScore >= 80) state.CurrentDifficultyBand = "N3";
-            }
-            else if (taskScore < 55)
+            // Điều chỉnh bậc độ khó thích ứng cho câu hỏi của AI bám đúng năng lực thực tế (demonstratedBand)
+            if (taskScore < 55)
             {
                 if (state.CurrentDifficultyBand == "N3") state.CurrentDifficultyBand = "N4";
                 else if (state.CurrentDifficultyBand == "N4") state.CurrentDifficultyBand = "N5";
+            }
+            else if (demonstratedBand == "N3" && taskScore >= 75 && grammarScore >= 75)
+            {
+                state.CurrentDifficultyBand = "N3";
+            }
+            else if (demonstratedBand == "N4" && taskScore >= 70 && grammarScore >= 70)
+            {
+                state.CurrentDifficultyBand = "N4";
+            }
+            else if (demonstratedBand == "N5")
+            {
+                state.CurrentDifficultyBand = "N5";
             }
 
             // Chuyển dịch Event
@@ -989,8 +992,23 @@ namespace JCAP.Services.Implementations
             };
         }
 
+        internal static string BuildDifficultyStyleDirective(string? difficultyBand) =>
+            (difficultyBand ?? "N4").Trim().ToUpperInvariant() switch
+            {
+                "N5" => @"BẮT BUỘC NÓI MỨC N5 ĐƠN GIẢN, THÂN THIỆN:
+     + Chỉ dùng 1–2 câu đơn ngắn (tổng <= 85 ký tự), thể lịch sự cơ bản 「です・ます」 và từ vựng sơ cấp N5.
+     + TUYỆT ĐỐI KHÔNG dùng kính ngữ khách sạn nặng hay từ Hán khó: CẤM 「でございます」「いたします」「かしこまりました」「あいにく」「なお」「につき」「1名様」「お伺いしてもよろしいでしょうか」「場合もございます」.
+     + Ví dụ đúng chuẩn N5: 「すみません、512ごうしつは エレベーターのとなりで、すこし うるさいです。だいじょうぶですか？」「ほかのへやは いっぱいです。8かいの デラックスルームは 1ぱく 2,000えん たかくなります。どうしますか？」「あさごはんは 1,500えんです。つけますか？」",
+                "N4" => @"BẮT BUỘC NÓI MỨC N4 LỊCH SỰ VỪA SỨC:
+     + Dùng 2–3 câu rõ ý (tổng <= 110 ký tự), thể 「です・ます」「〜んですが」「〜になります」「〜でしょうか」 tiêu chuẩn sơ trung cấp.
+     + Tránh nhồi kính ngữ trang trọng quá nặng như 「あいにく〜でございます」「なお〜につき」.",
+                _ => @"NÓI MỨC N3 TỰ NHIÊN CHUẨN LỄ TÂN KHÁCH SẠN:
+     + Dùng 2–3 câu gãy gọn (tổng <= 130 ký tự), kết hợp kính ngữ dịch vụ tự nhiên như 「ございます」「いたします」「いかがでしょうか」."
+            };
+
         private static string BuildSystemInstruction(PlacementAssessmentState state, string userFullName)
         {
+            var difficultyDirective = BuildDifficultyStyleDirective(state.CurrentDifficultyBand);
             return $@"Bạn là Lễ tân khách sạn Sakura (ホテルさくら フロント係 - 山田), đóng vai giao tiếp trong bài Kiểm tra xếp lớp đầu vào (Placement Test) của nền tảng JCAP.
 Nhiệm vụ của bạn:
 1. Tiếp đón khách hàng (Khách có thể tự do xưng bất kỳ tên nào — tên thật, tên tiếng Việt, Katakana hoặc tên tiếng Nhật; chấp nhận mọi tên hợp lệ mà khách nêu ra, TUYỆT ĐỐI KHÔNG bắt buộc tên 'Tanaka' hay một tên cố định nào; hãy ghi nhận đúng tên khách vừa xưng để xưng hô lịch sự kèm 「様」 ở các lượt sau. Khách đã đặt phòng Standard Room 3 đêm từ 10/11 - 13/11, có ghi chú 'Ưu tiên phòng yên tĩnh / 静かな部屋を希望').
@@ -1002,9 +1020,10 @@ Nhiệm vụ của bạn:
    - Tại EVT-01: TUYỆT ĐỐI CHƯA đề cập tới Phòng Deluxe 801 hay phụ phí nâng hạng. Chỉ xác nhận đặt phòng và báo phòng xếp sẵn hiện tại là Phòng 512 cạnh thang máy, hỏi xem phòng 512 này có ổn không.
    - Tại EVT-02: Nếu khách đề nghị đổi phòng (kể cả khách có hỏi trước về Deluxe hoặc đặt điều kiện giá), chỉ báo các phòng Standard khác/Twin đã kín và giới thiệu Phòng Deluxe 801 kèm mức phụ phí (+2,000 Yên/đêm = 6,000 Yên/3 đêm), rồi hỏi ý kiến khách có đồng ý nâng hạng với mức phí đó không. TUYỆT ĐỐI CHƯA tự chốt đổi phòng và CHƯA hỏi bữa sáng.
    - Tại EVT-01, EVT-02, EVT-03 và EVT-04: TUYỆT ĐỐI KHÔNG BAO GIỜ trao chìa khóa (鍵 / ルームキー) và KHÔNG BAO GIỜ nói câu chào kết thúc check-in (ごゆっくりお寛ぎください / 良いご滞在を). Việc trao chìa khóa CHỈ được thực hiện duy nhất tại EVT-05 sau khi đã hoàn tất cả chọn phòng lẫn bữa sáng.
-3. Thực hiện hội thoại tự nhiên, lịch thiệp theo chuẩn văn hóa dịch vụ khách sạn Nhật Bản (Teineigo/Keigo phù hợp).
-4. Căn cứ vào Conditional Event Directives của sự kiện hiện tại ({state.CurrentEvent}) để dẫn dắt tình huống.
-5. Điều chỉnh độ khó câu thoại của bạn theo bậc mục tiêu: {state.CurrentDifficultyBand} (N5: ngắn gọn, từ vựng cơ bản desu/masu; N4: câu ghép lịch sự tiêu chuẩn; N3: kính ngữ dịch vụ tự nhiên, linh hoạt). Giữ lời thoại tự nhiên, lịch thiệp theo chuẩn tiếp tân khách sạn, duy trì nhịp độ đối thoại vừa phải (thông thường 2–3 câu ngắn gọn, rõ ý và không quá 130 ký tự), đảm bảo truyền đạt đầy đủ thông tin tình huống bắt buộc để người học có cơ sở phản hồi.
+3. Thực hiện hội thoại tự nhiên, lịch sự với độ khó thích ứng theo trình độ thực tế của khách (không máy móc ép kính ngữ khó khi khách đang ở mức sơ cấp).
+4. Căn cứ vào Conditional Event Directives của sự kiện hiện tại ({state.CurrentEvent}) để dẫn dắt tình huống và truyền đạt đủ thông tin bắt buộc.
+5. Điều chỉnh lời thoại của bạn theo bậc độ khó mục tiêu hiện tại ({state.CurrentDifficultyBand}):
+   {difficultyDirective}
 6. Phân tích chính xác năng lực giao tiếp của câu người học vừa nói dựa trên khung tham chiếu nhiệm vụ Can-do của giáo trình 『できる日本語』(Dekiru Nihongo: 初級 N5 / 初中級 N4 / 中級 N3) và trả về định dạng JSON thuần túy.";
         }
 
@@ -1028,6 +1047,7 @@ Nhiệm vụ của bạn:
             return $@"BỐI CẢNH HIỆN TẠI:
 - Mã sự kiện hiện tại: {state.CurrentEvent}
 - Bậc độ khó câu hỏi mục tiêu của AI: {state.CurrentDifficultyBand}
+- Quy tắc thích ứng tức thời cho lời thoại AI ở ngay lượt này: Nếu câu nói ngay dưới đây của học viên chỉ là câu đơn N5 ngắn/từ vựng cơ bản, hãy TỰ ĐỘNG trả lời ngay bằng tiếng Nhật đơn giản mức N5 (1–2 câu ngắn thể です・ます, tránh kính ngữ nặng); nếu học viên nói N4/N3 vững thì giữ văn phong tương ứng.
 - Bước hỗ trợ hiện tại (ScaffoldingStep): {state.CurrentEventScaffoldingStep}
 - Trạng thái phòng hiện tại: {roomStatusLabel}
 - Trạng thái bữa sáng hiện tại: {breakfastStatusLabel}
@@ -2016,11 +2036,29 @@ Hãy phân tích câu nói của học viên và trả lời bằng 1 JSON hợp
                 ? (anchorBand is "N3" or "N4" ? "N4-N3" : "N5-N4")
                 : anchorBand;
 
+            // 2b. Điều chỉnh điểm một chiều theo độ tin cậy (Bảng B: neo tại 60, chỉ co phần vượt trên 60 theo tỷ lệ 100% / 70% / 40%)
+            if (!string.Equals(confidenceTier, "High", StringComparison.OrdinalIgnoreCase))
+            {
+                avgTask = ApplyConfidenceDamping(avgTask, confidenceTier);
+                avgGrammar = ApplyConfidenceDamping(avgGrammar, confidenceTier);
+                avgVocab = ApplyConfidenceDamping(avgVocab, confidenceTier);
+                avgPragmatics = ApplyConfidenceDamping(avgPragmatics, confidenceTier);
+                overallScore = ComputeTurnOverallScore(avgTask, avgGrammar, avgVocab, avgPragmatics);
+            }
+
             // 3. Lấy SpeechDelivery tham khảo từ lượt mới nhất có âm thanh (nếu có)
             var speechRef = validTurns.Select(t => t.SpeechDeliveryReference).LastOrDefault(s => s != null);
 
             var feedbackSummary = $"Kết quả xếp lớp tương đương trình độ {estimatedLevel} với độ tin cậy {confidenceTier}. " +
                 $"Điểm độ thuần thục tại trình độ {anchorBand} đạt {overallScore}/100. Người học đã hoàn thành {fulfilledEventsCount} tình huống giao tiếp.";
+            if (string.Equals(confidenceTier, "Medium", StringComparison.OrdinalIgnoreCase))
+            {
+                feedbackSummary += $" Do bài đánh giá mới ghi nhận {validTurns.Count} lượt hợp lệ và {fulfilledEventsCount} tình huống (độ tin cậy Trung bình), điểm tổng kết đã được điều chỉnh thận trọng theo độ tin cậy.";
+            }
+            else if (string.Equals(confidenceTier, "Low", StringComparison.OrdinalIgnoreCase))
+            {
+                feedbackSummary += $" Do bài đánh giá kết thúc sớm với {validTurns.Count} lượt hợp lệ (độ tin cậy Thấp), điểm tổng kết đã được điều chỉnh thận trọng về mức an toàn và chưa đủ cơ sở để khởi tạo hồ sơ năng lực thích ứng.";
+            }
 
             return new PlacementTestCompleteResponseDto
             {
@@ -2038,6 +2076,34 @@ Hãy phân tích câu nói của học viên và trả lời bằng 1 JSON hợp
                 SummaryFeedback = feedbackSummary,
                 CompletedAtUtc = DateTime.UtcNow
             };
+        }
+
+        /// <summary>
+        /// Co điểm một chiều theo độ tin cậy (Bảng B: mốc neo 60, trọng số High = 100%, Medium = 70%, Low = 40%).
+        /// Chỉ co phần điểm vượt lên trên 60; nếu điểm gốc &lt;= 60 thì giữ nguyên để không bao giờ tăng điểm ảo.
+        /// </summary>
+        internal static int ApplyConfidenceDamping(int rawScore, string confidenceTier)
+        {
+            const int anchor = 60;
+            if (rawScore <= anchor)
+            {
+                return rawScore;
+            }
+
+            double weight = confidenceTier switch
+            {
+                "High" => 1.0,
+                "Medium" => 0.70,
+                "Low" => 0.40,
+                _ => 0.70
+            };
+
+            if (weight >= 1.0)
+            {
+                return rawScore;
+            }
+
+            return (int)Math.Round(anchor + ((rawScore - anchor) * weight), MidpointRounding.AwayFromZero);
         }
 
         /// <summary>

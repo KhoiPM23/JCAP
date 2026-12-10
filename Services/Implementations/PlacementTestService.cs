@@ -615,9 +615,9 @@ namespace JCAP.Services.Implementations
             _dbContext.RoleplaySessions.Add(newSession);
             await _dbContext.SaveChangesAsync(cancellationToken);
 
-            // Câu mở đầu chuẩn mực của Lễ tân khách sạn Sakura
-            const string openingJa = "いらっしゃいませ。ホテルさくらへようこそ。本日のチェックインでいらっしゃいますか？お名前をお伺いしてもよろしいでしょうか？";
-            const string openingVi = "Xin kính chào quý khách! Chào mừng quý khách đến với Khách sạn Sakura. Quý khách đến nhận phòng hôm nay phải không ạ? Xin phép được hỏi quý khách tên là gì ạ?";
+            // Câu mở đầu vừa sức chuẩn N4 của Lễ tân khách sạn Sakura
+            const string openingJa = "いらっしゃいませ。ホテルさくらへようこそ。チェックインですね。お名前を教えていただけますか？";
+            const string openingVi = "Xin chào quý khách! Chào mừng đến với Khách sạn Sakura. Quý khách làm thủ tục nhận phòng phải không ạ? Quý khách có thể cho tôi biết tên được không ạ?";
 
             var openingMsg = new RoleplayMessage
             {

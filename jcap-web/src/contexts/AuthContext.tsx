@@ -41,7 +41,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Nếu đã có sẵn cả user hợp lệ và token từ localStorage thì không cần hiện màn hình loading xoay vòng
   const [isLoading, setIsLoading] = useState<boolean>(() => {
     const urlParams = new URLSearchParams(window.location.search);
-    const isGoogleCallback = window.location.pathname === '/scenarios' && urlParams.has('token');
+    const isGoogleCallback =
+      (window.location.pathname === '/' || window.location.pathname === '/scenarios') && urlParams.has('token');
     const hasGoogleError =
       window.location.pathname === '/login' && urlParams.has('error') && !urlParams.has('confirmed');
     if (isGoogleCallback || hasGoogleError) return true;
@@ -160,7 +161,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const initAuth = async () => {
       try {
         const urlParams = new URLSearchParams(window.location.search);
-        const isGoogleCallback = window.location.pathname === '/scenarios' && urlParams.has('token');
+        const isGoogleCallback =
+          (window.location.pathname === '/' || window.location.pathname === '/scenarios') && urlParams.has('token');
         const googleToken = isGoogleCallback ? urlParams.get('token') : null;
         const googleError =
           window.location.pathname === '/login' && !urlParams.has('confirmed')
