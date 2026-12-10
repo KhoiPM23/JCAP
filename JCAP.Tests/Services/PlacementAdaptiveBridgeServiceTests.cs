@@ -673,4 +673,64 @@ public class PlacementAdaptiveBridgeServiceTests
         Assert.Single(res.Data.UnobservedAxes);
         Assert.Equal("mora", res.Data.UnobservedAxes[0]);
     }
+
+    [Fact]
+    public async Task SeedColdStartFromPlacementAsync_LowConfidence_IsBlockedAndLeavesProfileUntouched()
+    {
+        using var db = CreateInMemoryContext();
+        var bridge = new PlacementAdaptiveBridgeService(db, CreateConfig(), NullLogger<PlacementAdaptiveBridgeService>.Instance);
+
+        var lowConfidenceResult = CreateCompletedResult(
+            sessionId: 720,
+            level: "N4-N3",
+            confidence: "Low",
+            overall: 72,
+            task: 72,
+            grammar: 72,
+            vocab: 72,
+            pragmatics: 72);
+
+        var outcome = await bridge.SeedColdStartFromPlacementAsync(
+            "user-low-conf",
+            720,
+            lowConfidenceResult,
+            CreateState(errorCodes: new[] { "E02" }));
+
+        Assert.False(outcome.Applied);
+        Assert.Equal("LowConfidenceBlocked", outcome.Reason);
+        Assert.Empty(db.LearnerIntelligenceProfiles.Where(p => p.UserId == "user-low-conf"));
+        Assert.Empty(db.LearnerSkillMasteries.Where(m => m.UserId == "user-low-conf"));
+    }
+
+    [Fact]
+    public async Task SeedColdStartFromPlacementAsync_MediumConfidence_SeedsUsingAlreadyDampedScores()
+    {
+        using var db = CreateInMemoryContext();
+        var bridge = new PlacementAdaptiveBridgeService(db, CreateConfig(), NullLogger<PlacementAdaptiveBridgeService>.Instance);
+
+        var mediumResult = CreateCompletedResult(
+            sessionId: 721,
+            level: "N4",
+            confidence: "Medium",
+            overall: 81,
+            task: 81,
+            grammar: 81,
+            vocab: 81,
+            pragmatics: 81);
+
+        var outcome = await bridge.SeedColdStartFromPlacementAsync(
+            "user-med-conf",
+            721,
+            mediumResult,
+            CreateState());
+
+        Assert.True(outcome.Applied);
+        Assert.Equal("SeededInitial", outcome.Reason);
+
+        var profile = await db.LearnerIntelligenceProfiles.SingleAsync(p => p.UserId == "user-med-conf");
+        Assert.Equal(81.0, profile.ParticleAccuracyRate);
+        Assert.Equal(81.0, profile.KeigoCommandScore);
+        Assert.Equal(81.0, profile.CommunicativeConfidenceScore);
+        Assert.Equal(79.0, profile.CommunicativeProficiencyIndex);
+    }
 }

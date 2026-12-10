@@ -218,7 +218,7 @@ namespace JCAP.Controllers
             }
 
             var data = result.Data;
-            var redirectUrl = $"{frontendUrl}/scenarios?token={Uri.EscapeDataString(data.Token)}" +
+            var redirectUrl = $"{frontendUrl}/?token={Uri.EscapeDataString(data.Token)}" +
                 $"&userId={Uri.EscapeDataString(data.UserId)}" +
                 $"&email={Uri.EscapeDataString(data.Email)}" +
                 $"&fullName={Uri.EscapeDataString(data.FullName)}" +

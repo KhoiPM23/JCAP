@@ -72,7 +72,7 @@ const LearningContentDetailView = React.lazy(() => import('../views/learning/Lea
 // Route Wrappers
 // ============================================================
 
-/** Redirects if already authenticated (Admin -> /admin/dashboard, Learner -> /scenarios) */
+/** Redirects if already authenticated (Admin -> /admin/dashboard, Learner -> /) */
 const PublicRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isAuthenticated, user } = useAuth();
   const location = useLocation();
@@ -292,7 +292,7 @@ const RootRedirect: React.FC = () => {
     } catch {}
   }
   if (userRole === 'Admin') return <Navigate to="/admin/dashboard" replace />;
-  return <Navigate to="/scenarios" replace />;
+  return <Navigate to="/" replace />;
 };
 
 // ============================================================
