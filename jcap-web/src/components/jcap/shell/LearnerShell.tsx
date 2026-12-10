@@ -32,7 +32,7 @@ export const isMapPath = (p: string) => p === '/' || p.startsWith('/explore');
  * Các trang đã làm lại theo design system nên có chế độ tối. Trang còn lại (Credit, chi tiết kịch bản…)
  * vẫn dùng màu cứng của giao diện cũ, nên ở chế độ tối được đặt trong một tấm sáng để chữ không bị chìm.
  */
-const THEMED_PATHS = ['/stamps', '/scenarios', '/shadowing', '/shadowing/catalog', '/profile', '/subscription', '/credits/subscription', '/settings', '/flashcards', '/placement-test/history'];
+const THEMED_PATHS = ['/stamps', '/scenarios', '/shadowing', '/shadowing/catalog', '/profile', '/subscription', '/credits', '/credits/history', '/credits/subscription', '/settings', '/flashcards', '/placement-test/history'];
 /**
  * Diễn đàn, Hỗ trợ, Thư viện Shadowing, Flashcard và Kết quả: sáng dùng giấy ấm của Khám phá (HANDOFF 9h–9l), tối dùng hoc-tap-dem.
  * Nội dung Kết quả còn đè bảng màu riêng (ket-qua-theme.css); ở đây chỉ để thanh bên cùng tông giấy ấm.

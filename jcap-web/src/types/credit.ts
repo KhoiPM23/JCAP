@@ -5,6 +5,7 @@ export interface CreditPackage {
   price: number;
   isActive: boolean;
   createdAt: string;
+  purchaseCount?: number;
 }
 
 export interface PurchaseCreditRequest {

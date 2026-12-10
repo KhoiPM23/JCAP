@@ -4,18 +4,22 @@ import { resolveApiUrl } from '../utils/apiBase';
 export interface SystemRuntimeSettingsDto {
   placementSandboxEnabled: boolean;
   flashcardSrsTestEnabled: boolean;
+  creditSandboxEnabled: boolean;
 }
 
 export interface AdminSystemSettingsDto {
   placementSandboxEnabled: boolean;
   flashcardSrsTestEnabled: boolean;
   payOsMockPaymentEnabled: boolean;
+  creditSandboxEnabled: boolean;
   placementSandboxUpdatedAtUtc?: string | null;
   placementSandboxUpdatedByUserId?: string | null;
   flashcardSrsTestUpdatedAtUtc?: string | null;
   flashcardSrsTestUpdatedByUserId?: string | null;
   payOsMockPaymentUpdatedAtUtc?: string | null;
   payOsMockPaymentUpdatedByUserId?: string | null;
+  creditSandboxUpdatedAtUtc?: string | null;
+  creditSandboxUpdatedByUserId?: string | null;
   isPayOsConfigured?: boolean;
 }
 
@@ -23,6 +27,7 @@ export interface UpdateAdminSystemSettingsRequestDto {
   placementSandboxEnabled: boolean;
   flashcardSrsTestEnabled: boolean;
   payOsMockPaymentEnabled: boolean;
+  creditSandboxEnabled: boolean;
 }
 
 class SystemSettingsService {
@@ -48,7 +53,7 @@ class SystemSettingsService {
       return {
         success: false,
         message: err?.message || 'Không thể tải cấu hình hệ thống.',
-        data: { placementSandboxEnabled: false, flashcardSrsTestEnabled: false },
+        data: { placementSandboxEnabled: false, flashcardSrsTestEnabled: false, creditSandboxEnabled: false },
       };
     }
   }

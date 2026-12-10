@@ -30,27 +30,27 @@ interface LevelStyleMeta {
 
 const levelMeta: Record<ScenarioLevelConfiguration['jlptLevel'], LevelStyleMeta> = {
   N5: {
-    bg: 'bg-emerald-50/80',
-    text: 'text-emerald-800',
-    border: 'border-emerald-200',
+    bg: 'bg-[var(--n5-soft)]',
+    text: 'text-[var(--n5)]',
+    border: 'border-[var(--n5)]/25',
     ring: 'ring-emerald-500',
     accent: 'var(--n5)',
     badgeLabel: 'JLPT N5',
     descLabel: 'Cơ bản',
   },
   N4: {
-    bg: 'bg-sky-50/80',
-    text: 'text-sky-800',
-    border: 'border-sky-200',
+    bg: 'bg-[var(--n4-soft)]',
+    text: 'text-[var(--n4)]',
+    border: 'border-[var(--n4)]/25',
     ring: 'ring-sky-500',
     accent: 'var(--n4)',
     badgeLabel: 'JLPT N4',
     descLabel: 'Sơ trung',
   },
   N3: {
-    bg: 'bg-purple-50/80',
-    text: 'text-purple-800',
-    border: 'border-purple-200',
+    bg: 'bg-[var(--n3-soft)]',
+    text: 'text-[var(--n3)]',
+    border: 'border-[var(--n3)]/25',
     ring: 'ring-purple-500',
     accent: 'var(--n3)',
     badgeLabel: 'JLPT N3',
@@ -355,9 +355,9 @@ export const ScenarioDetailsView: React.FC = () => {
   if (error || !scenario || !selectedLevel) {
     return (
       <div className="min-h-[60vh] bg-transparent px-4 py-16">
-        <div className="mx-auto w-full max-w-xl rounded-3xl border border-red-200 bg-[var(--paper-50)] p-8 text-center shadow-sm">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-2xl text-red-600">
-            <AlertCircleIcon className="w-8 h-8 text-red-600" />
+        <div className="mx-auto w-full max-w-xl rounded-3xl border border-[var(--danger)]/30 bg-[var(--paper-50)] p-8 text-center shadow-sm">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--danger-soft)] text-2xl text-[var(--danger)]">
+            <AlertCircleIcon className="w-8 h-8 text-[var(--danger)]" />
           </div>
           <h2 className="mt-4 text-lg font-bold font-sans text-[var(--sumi)]">
             Không thể tải thông tin kịch bản
@@ -422,9 +422,9 @@ export const ScenarioDetailsView: React.FC = () => {
   const practiceActions = (
     <>
       {startError && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700 space-y-1">
+        <div className="rounded-xl border border-[var(--danger)]/30 bg-[var(--danger-soft)] p-3 text-xs text-[var(--danger)] space-y-1">
           <p className="font-bold flex items-center gap-1.5">
-            <AlertCircleIcon className="w-4 h-4 text-red-600 shrink-0" />
+            <AlertCircleIcon className="w-4 h-4 text-[var(--danger)] shrink-0" />
             <span>Không thể khởi tạo phòng:</span>
           </p>
           <p className="leading-relaxed">{startError}</p>
@@ -443,7 +443,7 @@ export const ScenarioDetailsView: React.FC = () => {
       <div className="space-y-1.5 pt-0.5">
         <button
           type="button"
-          className={`${mobile ? 'min-h-12 ' : ''}w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--ai)] hover:bg-[var(--ai-hover)] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-all active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer`}
+          className={`${mobile ? 'min-h-12 ' : ''}w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--ai)] hover:bg-[var(--ai-hover)] px-4 py-2.5 text-sm font-bold text-[var(--on-ai)] shadow-sm transition-all active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer`}
           disabled={isStarting}
           onClick={() => {
             ukiyoSound.playTaikoThud();
@@ -507,7 +507,7 @@ export const ScenarioDetailsView: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate(backToList)}
-            className="group inline-flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-white/90 px-3 py-1.5 text-xs font-semibold text-[var(--sumi-muted)] transition-all hover:border-[var(--ai)] hover:text-[var(--ai)] shadow-2xs active:scale-95 cursor-pointer"
+            className="group inline-flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--paper-50)] px-3 py-1.5 text-xs font-semibold text-[var(--sumi-muted)] transition-all hover:border-[var(--ai)] hover:text-[var(--ai)] shadow-2xs active:scale-95 cursor-pointer"
           >
             <span className="transition-transform group-hover:-translate-x-0.5" aria-hidden="true">←</span>
             <span>{returnUrl ? 'Bản đồ Khám phá' : 'Thư viện tình huống'}</span>
@@ -519,14 +519,14 @@ export const ScenarioDetailsView: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="rounded-lg border border-[var(--line)] bg-white/90 px-2.5 py-1 font-mono text-[11px] font-bold text-[var(--ai)]">
+          <span className="rounded-lg border border-[var(--line)] bg-[var(--paper-50)] px-2.5 py-1 font-mono text-[11px] font-bold text-[var(--ai)]">
             {scenario.scenarioCode || `SCN_${scenario.id}`}
           </span>
 
           {isAdmin && (
             <Link
               to={`/admin/scenarios/edit/${scenario.id}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-800 transition hover:bg-amber-100 active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--warning)]/35 bg-[var(--warning-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--warning)] transition hover:opacity-90 active:scale-95"
               title="Mở trong hệ thống CMS Quản trị"
             >
               <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -546,7 +546,7 @@ export const ScenarioDetailsView: React.FC = () => {
         <div className="min-w-0 space-y-4">
 
           {/* Khối 1: Hero & Thiết lập cấp độ Hợp nhất (Zero trùng lặp, liền mạch 1 bề mặt) */}
-          <section className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white/95 shadow-xs">
+          <section className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper-50)] shadow-xs">
             {/* Phần 1A: Scenario Identity Header */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5 p-4 sm:p-5">
               <div className="relative group overflow-hidden rounded-xl border border-[var(--line)]/80 bg-[var(--paper-100)] w-full sm:w-32 md:w-36 aspect-[16/9] sm:aspect-square shrink-0">
@@ -576,7 +576,7 @@ export const ScenarioDetailsView: React.FC = () => {
             </div>
 
             {/* Phần 1B: Bộ chọn cấp độ tích hợp (1 vị trí duy nhất, không lặp lại) */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)]/70 bg-[var(--paper-50)]/70 px-4 sm:px-5 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)]/70 bg-[var(--paper-100)]/60 px-4 sm:px-5 py-3">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-[var(--sumi)]">Cấp độ luyện tập:</span>
                 <span className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold ${currentMeta.bg} ${currentMeta.text} ${currentMeta.border}`}>
@@ -605,7 +605,7 @@ export const ScenarioDetailsView: React.FC = () => {
                       }}
                       className={`relative inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer active:scale-95 ${
                         isSelected
-                          ? `bg-white ${meta.text} shadow-2xs ring-1 ring-[var(--line)]`
+                          ? `bg-[var(--paper-50)] ${meta.text} shadow-2xs ring-1 ring-[var(--line)]`
                           : 'text-[var(--sumi-muted)] hover:text-[var(--sumi)]'
                       }`}
                     >
@@ -647,7 +647,7 @@ export const ScenarioDetailsView: React.FC = () => {
 
               {/* Bối cảnh giao tiếp */}
               <div className="p-4 sm:px-5 sm:py-4 flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700 border border-amber-200/80 mt-0.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--warning-soft)] text-[var(--warning)] border border-[var(--warning)]/30 mt-0.5">
                   <CompassIcon className="w-4 h-4" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -666,7 +666,7 @@ export const ScenarioDetailsView: React.FC = () => {
           </section>
 
           {/* Khối 2: Nhiệm vụ cần hoàn thành — Checklist liền mạch dễ quét */}
-          <section className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white/95 shadow-xs">
+          <section className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper-50)] shadow-xs">
             <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-[var(--line)]/70">
               <div className="flex items-center gap-2">
                 <h2 className="text-sm sm:text-base font-bold font-sans text-[var(--sumi)]">
@@ -685,7 +685,7 @@ export const ScenarioDetailsView: React.FC = () => {
               {selectedLevel.missions.map((mission, idx) => (
                 <div
                   key={mission.id}
-                  className="group flex items-center gap-3 px-4 sm:px-5 py-3 transition-colors hover:bg-[var(--paper-50)]/80"
+                  className="group flex items-center gap-3 px-4 sm:px-5 py-3 transition-colors hover:bg-[var(--paper-100)]/70"
                 >
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--paper-100)] font-mono text-[11px] font-bold text-[var(--sumi-muted)] border border-[var(--line)] group-hover:border-[var(--ai)]/50 group-hover:text-[var(--ai)] group-hover:bg-[var(--ai-soft)] transition-colors">
                     {String(mission.order || idx + 1).padStart(2, '0')}
@@ -704,13 +704,13 @@ export const ScenarioDetailsView: React.FC = () => {
         <aside className="space-y-4 lg:sticky lg:top-5 self-start">
 
           {/* Main Action Launchpad */}
-          <section className="rounded-2xl border border-[var(--line)] bg-white/95 p-4 sm:p-5 shadow-xs space-y-3.5">
+          <section className="rounded-2xl border border-[var(--line)] bg-[var(--paper-50)] p-4 sm:p-5 shadow-xs space-y-3.5">
             {/* Resume Notice nhỏ gọn nếu có phiên dở ở cấp khác */}
             {hasActiveSession && activeSessionId && !isSelectedLevelActive && (
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2 text-[11px]">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--warning)]/35 bg-[var(--warning-soft)] px-3 py-2 text-[11px]">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500 shrink-0" />
-                  <span className="font-semibold text-amber-900 truncate">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--warning)] shrink-0" />
+                  <span className="font-semibold text-[var(--warning)] truncate">
                     Đang dở phiên JLPT {activeSessionLevel}
                   </span>
                 </div>
@@ -721,7 +721,7 @@ export const ScenarioDetailsView: React.FC = () => {
                       setActiveLevel(activeSessionLevel);
                     }
                   }}
-                  className="font-bold text-amber-800 hover:text-amber-950 underline shrink-0 cursor-pointer"
+                  className="font-bold text-[var(--warning)] hover:opacity-80 underline shrink-0 cursor-pointer"
                 >
                   Mở →
                 </button>
@@ -740,9 +740,9 @@ export const ScenarioDetailsView: React.FC = () => {
                   </h3>
                   <span className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${
                     isActiveSessionMissionsDone
-                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                      ? 'bg-[var(--success-soft)] text-[var(--success)] border-[var(--success)]/30'
                       : isSelectedLevelActive
-                      ? 'bg-amber-50 text-amber-800 border-amber-200'
+                      ? 'bg-[var(--warning-soft)] text-[var(--warning)] border-[var(--warning)]/30'
                       : `${currentMeta.bg} ${currentMeta.text} ${currentMeta.border}`
                   }`}>
                     {isActiveSessionMissionsDone
@@ -761,16 +761,16 @@ export const ScenarioDetailsView: React.FC = () => {
 
             {/* Progress Breakdown khi có phiên đang dở ở cấp độ này */}
             {isSelectedLevelActive && activeSession && (
-              <div className="rounded-xl bg-[var(--paper-50)] p-3 space-y-1.5 border border-[var(--line)]/80 text-xs">
+              <div className="rounded-xl bg-[var(--paper-100)] p-3 space-y-1.5 border border-[var(--line)]/80 text-xs">
                 <div className="flex justify-between items-center">
                   <span className="text-[var(--sumi-muted)] font-medium">Tiến độ phiên hiện tại</span>
-                  <span className="font-bold text-emerald-700">
+                  <span className="font-bold text-[var(--success)]">
                     {activeSession.completedMissionsCount ?? 0}/{activeSession.totalMissionsCount ?? 0} nhiệm vụ · {activeSession.messageCount ?? 0} lượt
                   </span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-[var(--paper-200)] overflow-hidden">
                   <div
-                    className="h-full bg-emerald-500 rounded-full transition-all duration-500"
+                    className="h-full bg-[var(--success)] rounded-full transition-all duration-500"
                     style={{
                       width: `${activeSession.totalMissionsCount
                         ? Math.min(100, Math.round(((activeSession.completedMissionsCount ?? 0) / activeSession.totalMissionsCount) * 100))
@@ -787,7 +787,7 @@ export const ScenarioDetailsView: React.FC = () => {
               <span className="inline-flex items-center rounded-md bg-[var(--paper-100)] px-2 py-1 font-medium text-[var(--sumi-muted)]">
                 Đối thoại rảnh tay
               </span>
-              <span className="inline-flex items-center rounded-md bg-emerald-50/80 px-2 py-1 font-medium text-emerald-800">
+              <span className="inline-flex items-center rounded-md bg-[var(--success-soft)] px-2 py-1 font-medium text-[var(--success)]">
                 Chấm điểm tự động sau phiên
               </span>
             </div>
@@ -796,7 +796,7 @@ export const ScenarioDetailsView: React.FC = () => {
           </section>
 
           {/* Kiến thức trọng tâm — Gọn theo danh sách mảnh (list-divided), bỏ card lồng card */}
-          <section className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white/95 shadow-xs">
+          <section className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper-50)] shadow-xs">
             <div className="px-4 sm:px-5 pt-4 pb-3 border-b border-[var(--line)]/70 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-bold font-sans text-[var(--sumi)]">
@@ -813,7 +813,7 @@ export const ScenarioDetailsView: React.FC = () => {
                   onClick={() => setCheatsheetTab('vocab')}
                   className={`py-1.5 px-2 rounded-lg transition-all cursor-pointer ${
                     cheatsheetTab === 'vocab'
-                      ? 'bg-white text-[var(--ai)] shadow-2xs'
+                      ? 'bg-[var(--paper-50)] text-[var(--ai)] shadow-2xs'
                       : 'text-[var(--sumi-muted)] hover:text-[var(--sumi)]'
                   }`}
                 >
@@ -824,7 +824,7 @@ export const ScenarioDetailsView: React.FC = () => {
                   onClick={() => setCheatsheetTab('grammar')}
                   className={`py-1.5 px-2 rounded-lg transition-all cursor-pointer ${
                     cheatsheetTab === 'grammar'
-                      ? 'bg-white text-[var(--ai)] shadow-2xs'
+                      ? 'bg-[var(--paper-50)] text-[var(--ai)] shadow-2xs'
                       : 'text-[var(--sumi-muted)] hover:text-[var(--sumi)]'
                   }`}
                 >
@@ -875,7 +875,7 @@ export const ScenarioDetailsView: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => void scenarioVoiceService.playAiSpeech(vocab.word, 2)}
-                            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--paper-50)] text-[var(--ai)] transition hover:bg-[var(--ai)] hover:text-white active:scale-90 cursor-pointer mt-0.5"
+                            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--paper-100)] text-[var(--ai)] transition hover:bg-[var(--ai)] hover:text-[var(--on-ai)] active:scale-90 cursor-pointer mt-0.5"
                             title="Nghe phát âm chuẩn Tokyo"
                             aria-label={`Nghe phát âm ${vocab.word}`}
                           >
@@ -918,7 +918,7 @@ export const ScenarioDetailsView: React.FC = () => {
                               onClick={() => void scenarioVoiceService.playAiSpeech(
                                 grammar.exampleSentence || grammar.pattern, 2
                               )}
-                              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--line)] bg-[var(--paper-50)] text-[var(--ai)] transition hover:bg-[var(--ai)] hover:text-white active:scale-90 cursor-pointer"
+                              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--line)] bg-[var(--paper-100)] text-[var(--ai)] transition hover:bg-[var(--ai)] hover:text-[var(--on-ai)] active:scale-90 cursor-pointer"
                               title={`Nghe câu mẫu: ${grammar.exampleSentence || grammar.pattern}`}
                               aria-label={`Nghe phát âm mẫu ${grammar.pattern}`}
                             >
@@ -957,12 +957,12 @@ export const ScenarioDetailsView: React.FC = () => {
               <div className="flex items-center gap-3">
                 <div
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-xl ${confirmModal.isSwitchingLevel
-                      ? 'bg-amber-100 text-amber-700'
-                      : 'bg-blue-100 text-[var(--ai)]'
+                      ? 'bg-[var(--warning-soft)] text-[var(--warning)]'
+                      : 'bg-[var(--ai-soft)] text-[var(--ai)]'
                     }`}
                 >
                   {confirmModal.isSwitchingLevel ? (
-                    <svg className="w-5 h-5 text-amber-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg className="w-5 h-5 text-[var(--warning)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="m16 3 4 4-4 4" />
                       <path d="M20 7H4" />
                       <path d="m8 21-4-4 4-4" />
@@ -991,7 +991,7 @@ export const ScenarioDetailsView: React.FC = () => {
                   <>
                     <div className="flex justify-between items-center">
                       <span className="text-[var(--sumi-faint)]">Phiên đang dở dang:</span>
-                      <span className="font-semibold text-amber-700">
+                      <span className="font-semibold text-[var(--warning)]">
                         JLPT {activeSessionLevel} ({activeSession?.completedMissionsCount ?? 0}/{activeSession?.totalMissionsCount ?? 0} nhiệm vụ)
                       </span>
                     </div>
@@ -1016,7 +1016,7 @@ export const ScenarioDetailsView: React.FC = () => {
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-[var(--sumi-faint)]">Tiến độ sẽ đặt lại:</span>
-                      <span className="font-bold text-amber-700">
+                      <span className="font-bold text-[var(--warning)]">
                         {activeSession?.completedMissionsCount ?? 0} / {activeSession?.totalMissionsCount ?? 0} nhiệm vụ đã xong
                       </span>
                     </div>
@@ -1055,9 +1055,9 @@ export const ScenarioDetailsView: React.FC = () => {
                   type="button"
                   onClick={() => executeStartSession(confirmModal.targetLevel, true)}
                   disabled={isStarting}
-                  className={`rounded-xl px-4 py-2 text-xs font-bold text-white shadow-xs transition disabled:opacity-50 active:scale-95 ${confirmModal.isSwitchingLevel
-                      ? 'bg-[var(--ai)] hover:bg-[var(--ai-hover)]'
-                      : 'bg-amber-600 hover:bg-amber-700'
+                  className={`rounded-xl px-4 py-2 text-xs font-bold shadow-xs transition disabled:opacity-50 active:scale-95 ${confirmModal.isSwitchingLevel
+                      ? 'bg-[var(--ai)] hover:bg-[var(--ai-hover)] text-[var(--on-ai)]'
+                      : 'bg-[var(--warning)] hover:opacity-90 text-white'
                     }`}
                 >
                   {isStarting ? (
@@ -1089,8 +1089,8 @@ export const ScenarioDetailsView: React.FC = () => {
                 <div
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
                     preEntryWarning.severity === 'blocked'
-                      ? 'bg-rose-50 border-rose-200 text-rose-600'
-                      : 'bg-amber-50 border-amber-200 text-amber-600'
+                      ? 'bg-[var(--danger-soft)] border-[var(--danger)]/30 text-[var(--danger)]'
+                      : 'bg-[var(--warning-soft)] border-[var(--warning)]/30 text-[var(--warning)]'
                   }`}
                 >
                   <AlertCircleIcon className="w-6 h-6" />
@@ -1117,7 +1117,7 @@ export const ScenarioDetailsView: React.FC = () => {
                 {preEntryWarning.quota.hasActiveSubscription && (
                   <div className="flex justify-between items-center">
                     <span className="text-[var(--sumi-faint)]">Token gói còn lại (5h / tuần):</span>
-                    <span className="font-bold text-amber-700">
+                    <span className="font-bold text-[var(--warning)]">
                       {preEntryWarning.quota.fiveHourRemainingCredits} / {preEntryWarning.quota.weeklyRemainingCredits} token
                     </span>
                   </div>
@@ -1133,7 +1133,7 @@ export const ScenarioDetailsView: React.FC = () => {
                     <span className="text-[var(--sumi-faint)]">Tự dùng Credit dự phòng:</span>
                     <span
                       className={`font-bold ${
-                        preEntryWarning.quota.allowAutoUseExtraCredits ? 'text-emerald-700' : 'text-rose-600'
+                        preEntryWarning.quota.allowAutoUseExtraCredits ? 'text-[var(--success)]' : 'text-[var(--danger)]'
                       }`}
                     >
                       {preEntryWarning.quota.allowAutoUseExtraCredits ? 'Đang BẬT' : 'Đang TẮT'}
@@ -1183,7 +1183,7 @@ export const ScenarioDetailsView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('/credits')}
-                  className="rounded-xl bg-[var(--ai)] hover:bg-[var(--ai-hover)] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition cursor-pointer"
+                  className="rounded-xl bg-[var(--ai)] hover:bg-[var(--ai-hover)] px-3.5 py-2 text-xs font-bold text-[var(--on-ai)] shadow-xs transition cursor-pointer"
                 >
                   Nạp Credit
                 </button>

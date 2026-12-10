@@ -8,5 +8,6 @@ namespace JCAP.DTOs.Credit
         public decimal Price { get; set; }
         public bool IsActive { get; set; }
         public DateTime CreatedAt { get; set; }
+        public int PurchaseCount { get; set; }
     }
 }

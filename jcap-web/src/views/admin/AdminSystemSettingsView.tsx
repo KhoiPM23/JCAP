@@ -8,6 +8,7 @@ export const AdminSystemSettingsView: React.FC = () => {
   const [placementSandboxEnabled, setPlacementSandboxEnabled] = useState<boolean>(false);
   const [flashcardSrsTestEnabled, setFlashcardSrsTestEnabled] = useState<boolean>(false);
   const [payOsMockPaymentEnabled, setPayOsMockPaymentEnabled] = useState<boolean>(false);
+  const [creditSandboxEnabled, setCreditSandboxEnabled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [saving, setSaving] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -22,6 +23,7 @@ export const AdminSystemSettingsView: React.FC = () => {
       setPlacementSandboxEnabled(res.data.placementSandboxEnabled);
       setFlashcardSrsTestEnabled(res.data.flashcardSrsTestEnabled);
       setPayOsMockPaymentEnabled(res.data.payOsMockPaymentEnabled);
+      setCreditSandboxEnabled(Boolean(res.data.creditSandboxEnabled));
     } else {
       setError(res.message || 'Không thể tải cấu hình hệ thống.');
     }
@@ -36,7 +38,8 @@ export const AdminSystemSettingsView: React.FC = () => {
     settings !== null &&
     (placementSandboxEnabled !== settings.placementSandboxEnabled ||
       flashcardSrsTestEnabled !== settings.flashcardSrsTestEnabled ||
-      payOsMockPaymentEnabled !== settings.payOsMockPaymentEnabled);
+      payOsMockPaymentEnabled !== settings.payOsMockPaymentEnabled ||
+      creditSandboxEnabled !== Boolean(settings.creditSandboxEnabled));
 
   const handleSave = async () => {
     if (saving) return;
@@ -47,6 +50,7 @@ export const AdminSystemSettingsView: React.FC = () => {
       placementSandboxEnabled,
       flashcardSrsTestEnabled,
       payOsMockPaymentEnabled,
+      creditSandboxEnabled,
     });
     setSaving(false);
     if (res.success && res.data) {
@@ -54,6 +58,7 @@ export const AdminSystemSettingsView: React.FC = () => {
       setPlacementSandboxEnabled(res.data.placementSandboxEnabled);
       setFlashcardSrsTestEnabled(res.data.flashcardSrsTestEnabled);
       setPayOsMockPaymentEnabled(res.data.payOsMockPaymentEnabled);
+      setCreditSandboxEnabled(Boolean(res.data.creditSandboxEnabled));
       setNotice(res.message || 'Đã lưu cài đặt hệ thống.');
     } else {
       setError(res.message || 'Không thể lưu cài đặt hệ thống.');
@@ -234,6 +239,47 @@ export const AdminSystemSettingsView: React.FC = () => {
               <span
                 className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow transition duration-200 ${
                   payOsMockPaymentEnabled ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+
+          {/* Toggle 4: Test token và credit (Sandbox) */}
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--line)] bg-white p-4">
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm font-bold text-[var(--sumi)]">Test token và credit</span>
+                <Badge tone={creditSandboxEnabled ? 'success' : 'neutral'}>
+                  {creditSandboxEnabled ? 'Đang bật' : 'Đang tắt'}
+                </Badge>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--sumi-muted)]">
+                Hiển thị bộ công cụ Chế độ Test (Sandbox) trên trang Gói &amp; Hạn mức của học viên (về 0 xu, gán nhanh gói Pro/Pro Max, đặt số dư, giả lập hết hạn mức 5h/tuần và tua thời gian) và mở các API{' '}
+                <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px]">/api/credits/debug/*</code>.
+                Chỉ hoạt động trong trang Gói &amp; Hạn mức; khi học viên chuyển tab hoặc đăng xuất sẽ cảnh báo và tự động tắt Sandbox để khôi phục số dư thật.
+              </p>
+              <p className="text-[11px] text-[var(--sumi-faint)]">
+                Cập nhật gần nhất:{' '}
+                {settings?.creditSandboxUpdatedAtUtc ? formatDateTime(settings.creditSandboxUpdatedAtUtc) : 'Chưa từng thay đổi (dùng mặc định cấu hình)'}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              role="switch"
+              aria-checked={creditSandboxEnabled}
+              aria-label="Bật hoặc tắt Test token và credit"
+              onClick={() => {
+                setCreditSandboxEnabled((prev) => !prev);
+                setNotice(null);
+              }}
+              className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--focus)] ${
+                creditSandboxEnabled ? 'bg-[var(--ai)]' : 'bg-slate-300'
+              }`}
+            >
+              <span
+                className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow transition duration-200 ${
+                  creditSandboxEnabled ? 'translate-x-5' : 'translate-x-0'
                 }`}
               />
             </button>
