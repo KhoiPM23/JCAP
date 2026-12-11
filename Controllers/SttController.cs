@@ -101,7 +101,7 @@ public class SttController : ControllerBase
     [RequestFormLimits(MultipartBodyLengthLimit = MaxAudioUploadBytes)]
     [EnableRateLimiting("roleplay-ai")]
     public async Task<ActionResult<ApiResponse<WhisperTranscribeResponseDto>>> Transcribe(
-        [FromForm] IFormFile? file,
+        IFormFile? file,
         [FromQuery] string language = "ja",
         CancellationToken cancellationToken = default)
     {
@@ -141,7 +141,7 @@ public class SttController : ControllerBase
     [RequestFormLimits(MultipartBodyLengthLimit = MaxAudioUploadBytes)]
     [EnableRateLimiting("roleplay-ai")]
     public async Task<ActionResult<ApiResponse<object>>> SaveAudio(
-        [FromForm] IFormFile? file,
+        IFormFile? file,
         CancellationToken cancellationToken = default)
     {
         if (!ValidateAudioFile(file, out var validationError, out var normalizedExtension))
