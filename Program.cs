@@ -243,6 +243,7 @@ builder.Services.AddEndpointsApiExplorer();
 // 6. Cấu hình Swagger với nút "Authorize" hỗ trợ Bearer Token
 builder.Services.AddSwaggerGen(c =>
 {
+    c.CustomSchemaIds(type => type.FullName?.Replace("+", "."));
     c.SwaggerDoc("v1", new OpenApiInfo
     {
         Title = "JCAP Web API - Nền tảng luyện nói tiếng Nhật cùng AI",

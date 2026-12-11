@@ -16,10 +16,10 @@ public class AdminLearningImportController(AdminLearningImportService service) :
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "JCAP_Learning_Import_v1.xlsx");
 
     [HttpPost("preview"), RequestSizeLimit(6 * 1024 * 1024), RequestFormLimits(MultipartBodyLengthLimit = 6 * 1024 * 1024)]
-    public Task<IActionResult> Preview([FromForm] IFormFile file, CancellationToken ct) => Run(file, null, ct);
+    public Task<IActionResult> Preview(IFormFile file, CancellationToken ct) => Run(file, null, ct);
 
     [HttpPost("confirm"), RequestSizeLimit(6 * 1024 * 1024), RequestFormLimits(MultipartBodyLengthLimit = 6 * 1024 * 1024)]
-    public Task<IActionResult> Confirm([FromForm] IFormFile file, [FromForm] string fileHash, CancellationToken ct) => Run(file, fileHash, ct);
+    public Task<IActionResult> Confirm(IFormFile file, [FromForm] string fileHash, CancellationToken ct) => Run(file, fileHash, ct);
 
     private async Task<IActionResult> Run(IFormFile file, string? fileHash, CancellationToken ct)
     {
