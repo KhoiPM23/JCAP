@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 叱る tại https://kotobank.jp/word/叱る-2045125 và しっかり tại https://www.jlogos.com/d001/705079410.html. Ghi rõ câu nguồn của しかる và lỗi chữ thừa trong ví dụ của 島."
   ],
   "Entries": [
     {
@@ -12,8 +13,8 @@
       "Fields": {
         "Meaning": "Cách làm, phương pháp",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "仕方（しかた）có nghĩa là cách làm, phương pháp.",
-        "UsageNotes": null
+        "Explanation": "Chỉ cách thực hiện một việc. ～の仕方 dùng để nói «cách làm …», như チェスの仕方 (cách chơi cờ vua).",
+        "UsageNotes": "仕方がない là cách nói «đành chịu» hoặc «không còn cách nào khác»."
       },
       "Examples": {
         "232519": "Bạn có biết cách chơi cờ vua không?",
@@ -26,9 +27,9 @@
       "ExternalId": "f9a20b5203",
       "Fields": {
         "Meaning": "Mắng, rầy",
-        "PartOfSpeech": "Từ bổ nghĩa trực tiếp cho danh từ",
-        "Explanation": "しかる（しかる）có nghĩa là mắng, rầy.",
-        "UsageNotes": null
+        "PartOfSpeech": "Động từ nhóm 1, tha động từ",
+        "Explanation": "Khi viết 叱る, しかる là động từ chỉ việc quở trách ai vì hành vi bị xem là sai. Cả hai câu nguồn đều dùng nghĩa này.",
+        "UsageNotes": "Hai câu ví dụ đều dùng 叱る (mắng). Nghĩa tiếng Anh «a particular» trong dữ liệu nguồn thuộc mục từ khác. Kho cũng có một bản ghi 叱る ở N3."
       },
       "Examples": {
         "99133": "Hễ đến là anh ấy lại mắng chúng tôi.",
@@ -76,7 +77,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "126888": "Khi có động đất, hãy khóa gas.",
+        "126888": "Khi có động đất, hãy khóa van ga.",
         "211029": "Tòa nhà đó bị hư hại nặng do động đất."
       },
       "SourceHash": "6ab941870a40b0a735400085ed0f5af4a7fd58ebca6d6a0718058eaf2d7cde1b"
@@ -91,7 +92,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "137613": "Thời đại học tôi đặt mua báo tiếng Anh.",
+        "137613": "Thời còn học đại học, tôi đặt báo tiếng Anh dài hạn.",
         "173205": "Hồi học cấp ba tôi thường chơi quần vợt."
       },
       "SourceHash": "eae48fcaa05cb31503907d9ab0a7579f787c71182b56aa2fa4ad3488fea71e8d"
@@ -117,12 +118,12 @@
       "Fields": {
         "Meaning": "Sự chuẩn bị, chuẩn bị",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "支度（したく）có nghĩa là sự chuẩn bị, chuẩn bị.",
+        "Explanation": "Chỉ việc chuẩn bị để làm một việc, như chuẩn bị cho chuyến đi hoặc chuẩn bị bữa tối. Có thể dùng 支度をする hoặc 支度する.",
         "UsageNotes": null
       },
       "Examples": {
         "82847": "Mẹ đang chuẩn bị bữa tối.",
-        "214817": "Hãy chuẩn bị đi ngay."
+        "214817": "Hãy chuẩn bị cho chuyến đi ngay."
       },
       "SourceHash": "96af970ce868bdec9ca3909b48a23a6dcff087fecc3a482b8235e4e2655388ff"
     },
@@ -130,9 +131,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "48fce6928c",
       "Fields": {
-        "Meaning": "Chắc chắn, vững, nghiêm túc",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "しっかり（しっかり）có nghĩa là chắc chắn, vững, nghiêm túc.",
+        "Meaning": "Chắc, vững, cẩn thận, nghiêm túc",
+        "PartOfSpeech": "Phó từ, dùng được với する",
+        "Explanation": "Thường bổ nghĩa cho động từ để nói làm chắc tay, kỹ hoặc nghiêm túc. しっかり握る là nắm chắc. しっかりする có thể diễn tả sự vững vàng hoặc việc lấy lại bình tĩnh.",
         "UsageNotes": null
       },
       "Examples": {
@@ -152,7 +153,7 @@
       },
       "Examples": {
         "149599": "Nếu thất bại thì thử lại nhé.",
-        "235715": "Ai cũng có lúc thất bại một hai lần."
+        "235715": "Ai cũng có khi mắc sai sót một hai lần."
       },
       "SourceHash": "af744c9d848b7e6c3da13fc1049567d5f38d0744ae2c60b2bdc73038d8f9d820"
     },
@@ -191,7 +192,7 @@
       "Fields": {
         "Meaning": "Một lúc, một thời gian",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "しばらく（しばらく）có nghĩa là một lúc, một thời gian.",
+        "Explanation": "Chỉ một khoảng thời gian có độ dài tùy ngữ cảnh. しばらく待つ là đợi một lúc, còn ここしばらく là trong khoảng thời gian gần đây.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,7 +208,7 @@
         "Meaning": "Đảo",
         "PartOfSpeech": "Danh từ",
         "Explanation": "島（しま）có nghĩa là đảo.",
-        "UsageNotes": null
+        "UsageNotes": "Trong câu 島にはまったく人気がなかった, 人気 đọc là ひとけ và chỉ dấu hiệu có người. Câu 207508 trong nguồn có thừa chữ に trong 近づきにやすい. Dạng thông thường là 近づきやすい."
       },
       "Examples": {
         "207508": "Rất dễ đến gần hòn đảo đó.",
@@ -221,7 +222,7 @@
       "Fields": {
         "Meaning": "Cư dân thành phố, công dân",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "市民（しみん）có nghĩa là cư dân thành phố, công dân.",
+        "Explanation": "Chỉ cư dân của một thành phố hoặc người dân nói chung. 千葉市民 là cư dân thành phố Chiba.",
         "UsageNotes": null
       },
       "Examples": {
@@ -255,7 +256,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "118414": "Ông ấy sống cả đời ở tầng lớp dưới của xã hội.",
+        "118414": "Ông ấy sống cả đời ở tầng lớp thấp của xã hội.",
         "205092": "Việc đó có lẽ sẽ có ích cho xã hội."
       },
       "SourceHash": "c5b6a7e2531fa0741274fc9171b0b9577d5d673999cd85d813527273b9e9337b"
@@ -264,10 +265,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "a40ee6e509",
       "Fields": {
-        "Meaning": "Giám đốc, chủ tịch công ty",
+        "Meaning": "Người đứng đầu công ty, giám đốc công ty",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "社長（しゃちょう）có nghĩa là giám đốc, chủ tịch công ty.",
-        "UsageNotes": null
+        "Explanation": "Cách gọi người giữ chức vụ đứng đầu điều hành công ty. Tên chức vụ tương đương trong tiếng Việt tùy tổ chức.",
+        "UsageNotes": "Trong tiếng Nhật, 会長 thường dùng cho chức chủ tịch hội đồng hoặc chủ tịch hội."
       },
       "Examples": {
         "160067": "Tôi đã làm quen với vị giám đốc đó.",
@@ -279,9 +280,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "694ea10b56",
       "Fields": {
-        "Meaning": "Cản trở, vướng",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "じゃま（じゃま）có nghĩa là cản trở, vướng.",
+        "Meaning": "Cản trở, vướng víu",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な, động từ với する",
+        "Explanation": "邪魔だ chỉ thứ gây vướng hoặc cản đường. 邪魔をする hay 邪魔する có thể nghĩa là quấy rầy hoặc cản trở người khác.",
         "UsageNotes": null
       },
       "Examples": {
@@ -301,7 +302,7 @@
       },
       "Examples": {
         "213049": "Tôi nếm thử một chút mứt đó.",
-        "229062": "Dâu tây được làm thành mứt."
+        "229062": "Dâu tây được dùng để làm mứt."
       },
       "SourceHash": "65f77e798366fa18bf21fd82b441b939a89a59f3d3a55272947a2bcd68f701f7"
     }

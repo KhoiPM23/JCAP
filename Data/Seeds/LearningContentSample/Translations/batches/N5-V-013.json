@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Rà soát 20 từ và 39 câu theo bản Nhật. Mục 再来年 có một câu nguồn.",
-    "Dùng lại bản dịch câu 74148. Câu 172375 có lỗi chính tả ở いらしゃいました, đã ghi dạng chuẩn trong phần lưu ý."
+    "Dùng lại bản dịch câu 74148. Câu 172375 có lỗi chính tả ở いらしゃいました, đã ghi dạng chuẩn trong phần lưu ý.",
+    "Rà soát lần hai 20 mục và 39 ví dụ tiếng Nhật theo dữ liệu nguồn. Đối chiếu cách dùng 差す trong 傘を差す và 差し出す tại https://kotobank.jp/word/差す-510683 và https://dictionary.sanseido-publ.co.jp/wordpress/wp-content/themes/dictionaryandbeyond/pdf/ssd10854.pdf ."
   ],
   "Entries": [
     {
@@ -137,7 +138,7 @@
         "UsageNotes": "Hai câu nguồn dùng さあ để chuyển sang hành động tiếp theo."
       },
       "Examples": {
-        "195024": "Mọi người, nào, nghe đây.",
+        "195024": "Mọi người, nghe đây nào.",
         "216960": "Nào, chúng ta kết thúc buổi tiệc thôi."
       },
       "SourceHash": "219c79e62fbab712a3e40d7dccb419ab59617cbb5af445abcbb49b718016026d"
@@ -206,9 +207,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "4e2aefb855",
       "Fields": {
-        "Meaning": "Giương, che (ô), đưa ra",
+        "Meaning": "Giương (ô); đưa, chìa ra",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "傘を差す nghĩa là giương ô để che mưa hoặc nắng. 差す cũng gặp trong cụm 手を差し出す (đưa tay ra).",
+        "Explanation": "傘を差す nghĩa là giương ô để che mưa hoặc nắng. Nghĩa đưa ra cũng gặp trong động từ ghép 差し出す, như 手を差し出す (chìa tay ra).",
         "UsageNotes": "差さずに nghĩa là không giương ô mà vẫn làm việc tiếp theo trong câu nguồn."
       },
       "Examples": {
@@ -243,7 +244,7 @@
       },
       "Examples": {
         "170890": "Chúng ta phải xoay xở mà không có đường.",
-        "196232": "Trong hũ không còn nhiều đường."
+        "196232": "Trong hũ không có nhiều đường."
       },
       "SourceHash": "b17851cb8363c1eef299b78c1023026f6434ca7f9740b7503b7bfcb7acde7849"
     },

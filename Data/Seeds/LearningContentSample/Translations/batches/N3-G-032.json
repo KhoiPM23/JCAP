@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu ないうちに với Japan Foundation tại https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201609.html.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu ないうちに với Japan Foundation tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00065/ja/render.do."
   ],
   "Entries": [
     {
@@ -12,12 +14,12 @@
       "Fields": {
         "Meaning": "Cùng với, song song với",
         "Formation": "Danh từ hoặc động từ thể từ điển ＋ と共に",
-        "Explanation": "Nêu người cùng tham gia hoặc hai sự thay đổi diễn ra song song.",
-        "UsageNotes": null
+        "Explanation": "Sau danh từ, mẫu chỉ người hoặc bên cùng tham gia. Sau động từ hoặc danh từ chỉ sự biến đổi, mẫu có thể chỉ hai thay đổi diễn ra song song.",
+        "UsageNotes": "Trong hội thoại, と一緒に thường tự nhiên khi nói làm gì cùng ai. Khi tả hai sự biến đổi song song, と共に có thể đứng sau động từ chỉ tiến triển, như 技術が進むと共に (cùng với đà tiến bộ của công nghệ)."
       },
       "Examples": {
         "to-tomo-ni:example:1": "Các sinh viên tốt nghiệp chia sẻ niềm vui cùng gia đình.",
-        "to-tomo-ni:example:2": "Cùng với tiến bộ công nghệ, cuộc sống của chúng ta cũng dần thay đổi."
+        "to-tomo-ni:example:2": "Công nghệ ngày một tiến bộ, cuộc sống của chúng ta cũng dần thay đổi theo."
       },
       "SourceHash": "69bac87cf6abc6b9fef3e528a4dff9ebe09937e25716627ffe50369c239953ae"
     },
@@ -27,11 +29,11 @@
       "Fields": {
         "Meaning": "Sánh ngang, cùng hàng với",
         "Formation": "Danh từ ＋ と並んで",
-        "Explanation": "Đặt một đối tượng ngang hàng với đối tượng khác về mức độ nổi tiếng, đánh giá hoặc vị trí.",
-        "UsageNotes": null
+        "Explanation": "Có thể chỉ vị trí bên cạnh hoặc đặt một đối tượng ngang hàng với đối tượng khác về mức độ được ưa chuộng hay đánh giá.",
+        "UsageNotes": "Mốc được đặt ngang hàng đi với と, như 京都と並んで. Tùy ngữ cảnh, mẫu có thể tả vị trí đứng cạnh nhau hoặc mức độ nổi tiếng, uy tín tương đương."
       },
       "Examples": {
-        "to-narande:example:1": "Suối nước nóng này nổi tiếng không kém các điểm du lịch nổi tiếng.",
+        "to-narande:example:1": "Suối nước nóng này được ưa chuộng không kém các điểm du lịch nổi tiếng.",
         "to-narande:example:2": "Ông ấy được đánh giá cao ngang với các họa sĩ tiêu biểu của thời đó."
       },
       "SourceHash": "c705dfdf4275a3e30f375fe447842d033791903426affacb1834542f9f673a6b"
@@ -43,7 +45,7 @@
         "Meaning": "Chưa chắc, không phải lúc nào cũng",
         "Formation": "Mệnh đề thể thường ＋ とは限らない",
         "Explanation": "Nêu rằng kết quả hoặc nhận định không đúng trong mọi trường hợp.",
-        "UsageNotes": null
+        "UsageNotes": "Thường đi với 必ずしも để bác bỏ nhận định quá tuyệt đối, hoặc với ～からといって để nói một lý do chưa đủ bảo đảm kết quả."
       },
       "Examples": {
         "towa-kagiranai:example:1": "Đồ đắt tiền chưa chắc đã tốt.",
@@ -56,13 +58,13 @@
       "ExternalId": "donna-ni-temo",
       "Fields": {
         "Meaning": "Dù… đến đâu",
-        "Formation": "どんなに ＋ dạng ても／でも",
-        "Explanation": "Kết quả ở vế sau vẫn giữ nguyên dù mức độ ở vế trước cao đến đâu.",
-        "UsageNotes": null
+        "Formation": "どんなに ＋ động từ thể て ＋ も\nどんなに ＋ tính từ đuôi い dạng くても hoặc tính từ đuôi な dạng でも",
+        "Explanation": "Nêu mức độ rất cao để nhấn mạnh kết quả ở vế sau vẫn vậy. Với hành động, có thể dịch «dù làm đến mấy». Với tính chất, thường dịch «dù… đến đâu».",
+        "UsageNotes": "Ở mẫu nhượng bộ này, どんなに đi với ～ても hoặc ～でも, như どんなに忙しくても (dù bận đến đâu). Vế chính cho biết điều vẫn xảy ra hoặc vẫn được giữ nguyên."
       },
       "Examples": {
-        "donna-ni-temo:example:1": "Dù luyện tập đến mấy, tôi vẫn khó tiến bộ.",
-        "donna-ni-temo:example:2": "Dù bận đến đâu, tôi cũng nhất định ăn sáng."
+        "donna-ni-temo:example:1": "Dù luyện tập đến mấy, tôi vẫn chưa khá lên được.",
+        "donna-ni-temo:example:2": "Dù bận đến đâu, tôi vẫn luôn ăn sáng."
       },
       "SourceHash": "163241689dccce96ac46725ad292135821b342a4ba8ee3078f9d381467bc8b84"
     },
@@ -72,12 +74,12 @@
       "Fields": {
         "Meaning": "Trước khi, trong lúc chưa",
         "Formation": "Động từ thể ない ＋ うちに",
-        "Explanation": "Khuyên làm một việc khi điều kiện còn thuận lợi, trước khi trạng thái thay đổi.",
-        "UsageNotes": null
+        "Explanation": "Nêu khoảng thời gian trước khi một việc xảy ra hoặc một trạng thái thay đổi. Hành động ở vế sau được thực hiện khi vẫn còn dịp.",
+        "UsageNotes": "Dùng thể ない, như 忘れないうちに (trước khi quên). Dạng khẳng định ～うちに cũng có thể nói tranh thủ khi một trạng thái còn tiếp diễn, như 明るいうちに (khi trời còn sáng)."
       },
       "Examples": {
         "nai-uchi-ni:example:1": "Về nhà trước khi trời tối nhé.",
-        "nai-uchi-ni:example:2": "Hãy ghi lại những thứ cần thiết trước khi quên."
+        "nai-uchi-ni:example:2": "Mình ghi lại những thứ cần thiết ngay kẻo quên."
       },
       "SourceHash": "4ad79d79e8764301a67b71e5adbdd6dc9a88fa4625c1ab90f40e4b2cc7fccde5"
     }

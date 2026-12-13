@@ -6,7 +6,8 @@
     "Rà soát 20 mục và 40 câu ví dụ theo nguyên bản tiếng Nhật.",
     "Câu 192345 chứa tên đường 五つ木通り. Bản dịch giữ chữ Nhật của tên riêng và phần lưu ý giải thích vì sao câu này không minh họa cách đếm.",
     "Câu 127233 được hiểu theo nghĩa bóng của 見下ろす, tức coi thường. Đối chiếu mục từ trong Digital Daijisen tại https://kotobank.jp/word/%E8%A6%8B%E4%B8%8B%E3%82%8D%E3%81%99-637170",
-    "Mục いる giải thích cả cách dùng chỉ sự hiện diện và cách dùng trợ động từ trong 〜ている. Câu 214668 thuộc cách dùng trợ động từ."
+    "Mục いる giải thích cả cách dùng chỉ sự hiện diện và cách dùng trợ động từ trong 〜ている. Câu 214668 thuộc cách dùng trợ động từ.",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo bản ghi nguồn."
   ],
   "Entries": [
     {
@@ -184,7 +185,7 @@
         "UsageNotes": "入る（はいる）diễn tả chủ thể đi hoặc lọt vào, còn 入れる（いれる）diễn tả việc đưa thứ gì vào."
       },
       "Examples": {
-        "81634": "Xin đừng đặt sách lộn đầu.",
+        "81634": "Xin đừng xếp sách lộn đầu khi cho vào.",
         "205330": "Tôi đã cất nó vào ngăn kéo rồi."
       },
       "SourceHash": "b6c244e8f055ee1ea07af54e585545294a2d26e653a6dcf65dc4c356220aa838"
@@ -284,7 +285,7 @@
       "ExternalId": "3464318c23",
       "Fields": {
         "Meaning": "Hát, ca hát",
-        "PartOfSpeech": "Động từ nhóm 1",
+        "PartOfSpeech": "Động từ nhóm 1, tự động từ hoặc tha động từ",
         "Explanation": "歌う chỉ việc cất giọng hát. Có thể dùng độc lập như うまく歌う (hát hay) hoặc kèm tên bài hát với を.",
         "UsageNotes": "Thể て là 歌って và thể quá khứ là 歌った."
       },

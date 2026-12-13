@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu ご覧になる https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/006/500/2024gaido.pdf#page=70."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Việc, chuyện, điều",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "こと（こと）có nghĩa là việc, chuyện, điều.",
+        "Explanation": "Chỉ một sự việc, chuyện hoặc điều trừu tượng. ～ということ dùng để nêu nội dung của điều đang nói đến.",
         "UsageNotes": null
       },
       "Examples": {
@@ -31,7 +32,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "146915": "Những con chim nhỏ đang hót líu lo, nghe rất vui.",
+        "146915": "Những chú chim nhỏ đang vui vẻ hót líu lo.",
         "146916": "Những con chim nhỏ đang hót trên cây."
       },
       "SourceHash": "291d94b4fd756350ca4bbcdc912d3f51f8e8097ffb53b994c152c4d8238d56c8"
@@ -56,7 +57,7 @@
       "ExternalId": "22f8fe69bf",
       "Fields": {
         "Meaning": "Dạo này, gần đây",
-        "PartOfSpeech": "Phó từ, Danh từ",
+        "PartOfSpeech": "Phó từ, danh từ",
         "Explanation": "このごろ（このごろ）có nghĩa là dạo này, gần đây.",
         "UsageNotes": null
       },
@@ -121,8 +122,8 @@
         "UsageNotes": null
       },
       "Examples": {
-        "122230": "Người Nhật sống nhờ ăn gạo.",
-        "122232": "Người Nhật lấy gạo và cá làm thức ăn chính."
+        "122230": "Người Nhật sống nhờ ăn cơm.",
+        "122232": "Người Nhật chủ yếu ăn cơm và cá."
       },
       "SourceHash": "712fef0cd8d083afe8681fe71d1788d01ca07d93a3c638b017a8edd23c01b76f"
     },
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Xem, nhìn (kính ngữ)",
         "PartOfSpeech": "Động từ nhóm 1",
-        "Explanation": "ごらんになる（ごらんになる）có nghĩa là xem, nhìn (kính ngữ).",
+        "Explanation": "Dạng tôn kính của 見る (xem, nhìn). Có thể viết ご覧になる.",
         "UsageNotes": null
       },
       "Examples": {
@@ -151,7 +152,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "218963": "Mong anh/chị tiếp tục tận hưởng cuộc sống.",
+        "218963": "Mong anh/chị từ nay vẫn tiếp tục tận hưởng cuộc sống.",
         "218973": "Từ nay tôi sẽ học nhiều hơn."
       },
       "SourceHash": "a469dbc7e4e7626f0b4371c3eaab9100d938759d0e13a631861093e75912c521"
@@ -167,7 +168,7 @@
       },
       "Examples": {
         "153050": "Tôi ngạc nhiên hơn là sợ.",
-        "234669": "Chê bai cậu ta thì đáng lo chuyện xảy ra sau đó."
+        "234669": "Chê bai cậu ta thì phải lo chuyện gì sẽ xảy ra sau đó."
       },
       "SourceHash": "893790519ce8b9bdbd34458b7cf930e2bab7cf7c36065d80a5d1a26a2213ec0d"
     },
@@ -182,7 +183,7 @@
       },
       "Examples": {
         "210011": "Chuyện đó phá tan mọi ước mơ của anh ấy.",
-        "226267": "Khá nhiều nhà bị bão phá hỏng."
+        "226267": "Khá nhiều ngôi nhà bị bão phá hủy."
       },
       "SourceHash": "40f07b49952ef2b902d902049d37238ea3381567f8403da717e09f468a4c884f"
     },
@@ -223,7 +224,7 @@
         "Meaning": "Lần này, lần tới, sắp tới",
         "PartOfSpeech": "Danh từ, phó từ",
         "Explanation": "今度（こんど）có nghĩa là lần này, lần tới, sắp tới.",
-        "UsageNotes": null
+        "UsageNotes": "Thời điểm được xác định theo ngữ cảnh. 今度の土曜日 thường dịch là «thứ Bảy tới»."
       },
       "Examples": {
         "151080": "Kỳ thi bắt đầu vào thứ Hai tới.",
@@ -271,7 +272,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "82998": "Mẹ tôi mới nằm viện đến gần đây.",
+        "82998": "Mẹ tôi nằm viện cho đến cách đây không lâu.",
         "170658": "Dạo này tôi hầu như không có thời gian đọc sách."
       },
       "SourceHash": "548d009c95e6be1e3a291ca92ce411a0b649304c5713174d994c3ff7388fe507"
@@ -287,7 +288,7 @@
       },
       "Examples": {
         "170560": "Kỳ thi cuối chắc sẽ kéo sang tháng sau.",
-        "172408": "Tôi đang làm nốt bước hoàn thiện cuối cùng."
+        "172408": "Tôi đang chuẩn bị làm nốt khâu hoàn thiện."
       },
       "SourceHash": "71d2ee555fd6faa585068d0e66cba474f0b47123eafe9077d77005aa06134da7"
     },
@@ -296,13 +297,13 @@
       "ExternalId": "f5c169269f",
       "Fields": {
         "Meaning": "Đầu tiên, ban đầu",
-        "PartOfSpeech": "Bổ nghĩa với の, Danh từ, phó từ",
+        "PartOfSpeech": "Danh từ, phó từ, bổ nghĩa với の",
         "Explanation": "最初（さいしょ）có nghĩa là đầu tiên, ban đầu.",
         "UsageNotes": null
       },
       "Examples": {
         "156860": "Tôi biết chuyện đó ngay từ đầu.",
-        "170491": "Người đến đầu tiên là anh/chị Gray."
+        "170491": "Người đến đầu tiên là Gray."
       },
       "SourceHash": "76ff7b727b5a7f0291543bf235a316fa32b9d97be47934f68d0474f4f1d8de02"
     }

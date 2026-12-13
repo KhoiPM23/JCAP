@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu ～たら và ～たらいいですか tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00108/ja/render.do, cùng ～たところ và ～たばかり tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00036/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu sắc thái đề xuất của たらどう tại https://bunpro.jp/grammar_points/%E3%81%9F%E3%82%89%E3%81%A9%E3%81%86."
   ],
   "Entries": [
     {
@@ -13,7 +15,7 @@
         "Meaning": "Mới làm, mới xảy ra",
         "Formation": "Động từ thể た ＋ ばかりだ",
         "Explanation": "Người nói cảm thấy việc xảy ra gần đây. Khoảng thời gian có thể khác nhau tùy sự kiện và ngữ cảnh.",
-        "UsageNotes": null
+        "UsageNotes": "～たばかりだ dựa vào cảm nhận rằng thời gian từ lúc sự việc xảy ra còn ngắn. ～たところだ thường nói sự việc vừa xong sát thời điểm đang nói."
       },
       "Examples": {
         "ta-bakari:example:1": "Tôi mới vào công ty này nên còn nhiều điều chưa biết.",
@@ -26,9 +28,9 @@
       "ExternalId": "tara",
       "Fields": {
         "Meaning": "Nếu, khi… thì",
-        "Formation": "Dạng quá khứ thể thường ＋ ら (như 着いたら hoặc 安かったら)",
-        "Explanation": "Nêu điều kiện giả định hoặc một mốc phải đến trước hành động tiếp theo.",
-        "UsageNotes": null
+        "Formation": "Động từ thể た ＋ ら: 着いたら\nTính từ い ở dạng ～かった ＋ ら: 安かったら\nDanh từ hoặc gốc tính từ な ＋ だったら: 休みだったら\nDạng phủ định: ～なかったら",
+        "Explanation": "Nêu điều kiện giả định, hoặc một việc có thể hoặc sẽ xảy ra trước việc tiếp theo. Trong 家に着いたら電話します, hành động gọi điện diễn ra sau khi về đến nhà.",
+        "UsageNotes": "Dạng quá khứ đứng trước ら là thành phần của công thức. Cả câu vẫn có thể nói về một việc trong tương lai."
       },
       "Examples": {
         "tara:example:1": "Khi về đến nhà, tôi sẽ gọi điện.",
@@ -43,7 +45,7 @@
         "Meaning": "Nên làm thế nào, nên làm gì?",
         "Formation": "Từ để hỏi ＋ động từ thể た ＋ らいいですか",
         "Explanation": "Hỏi chỉ dẫn hoặc xin lời khuyên về cách làm phù hợp.",
-        "UsageNotes": null
+        "UsageNotes": "Có thể hỏi bằng 何 (việc gì), どこ (ở đâu) hoặc どう (làm thế nào). どうしたらいいですか là «Tôi nên làm gì bây giờ?»."
       },
       "Examples": {
         "tara-ii-desu-ka:example:1": "Tôi nên nộp giấy tờ này ở đâu ạ?",
@@ -55,10 +57,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "tara-dou",
       "Fields": {
-        "Meaning": "Thử làm… thì sao?",
+        "Meaning": "Thử làm… xem sao, sao không làm…",
         "Formation": "Động từ thể た ＋ らどう／らどうですか",
-        "Explanation": "Đề xuất một hành động để người nghe cân nhắc.",
-        "UsageNotes": null
+        "Explanation": "Đề xuất để người nghe cân nhắc. ～たらどうですか lịch sự hơn dạng ngắn ～たらどう.",
+        "UsageNotes": "Thường dùng để đề xuất một việc cho người nghe thử. Dạng ngắn ～たらどう có thể nghe như thúc ép hoặc chê trách nếu nói cộc. ～たらどうですか và giọng nhẹ nhàng giúp lời gợi ý lịch sự hơn."
       },
       "Examples": {
         "tara-dou:example:1": "Nếu mệt thì bạn nghỉ một chút xem sao?",
@@ -73,11 +75,11 @@
         "Meaning": "Dần dần",
         "Formation": "だんだん ＋ vị ngữ chỉ sự thay đổi",
         "Explanation": "Diễn tả mức độ thay đổi từng chút một theo thời gian.",
-        "UsageNotes": null
+        "UsageNotes": "Thường gặp với ～くなる hoặc ～になる, như だんだん暖かくなる (dần ấm lên)."
       },
       "Examples": {
         "dandan:example:1": "Sang xuân, trời dần ấm lên.",
-        "dandan:example:2": "Tập mỗi ngày nên tôi dần tiến bộ."
+        "dandan:example:2": "Nhờ luyện tập mỗi ngày, tôi dần tiến bộ."
       },
       "SourceHash": "09bdcb2d4da3bb859c1f08dc9f33db788953607eb3f26f888a593995653e24b9"
     }

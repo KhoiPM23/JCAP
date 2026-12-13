@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 解く và 解ける theo https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf#page=44. Chú giải mốc tuổi trong câu nguồn về 投票 theo https://www.gov-online.go.jp/article/201602/entry-7825.html."
   ],
   "Entries": [
     {
@@ -12,11 +13,11 @@
       "Fields": {
         "Meaning": "Đạo đức",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "道徳（どうとく）có nghĩa là đạo đức.",
+        "Explanation": "Chỉ chuẩn mực về cách cư xử đúng và sai trong đời sống. 道徳に反する là trái với đạo đức.",
         "UsageNotes": null
       },
       "Examples": {
-        "101627": "Anh ấy thiếu ý chí đạo đức.",
+        "101627": "Anh ấy thiếu bản lĩnh đạo đức.",
         "204964": "Điều đó trái đạo đức."
       },
       "SourceHash": "c7500e8d35a5cb19f78c0915b84ea99d05f23a974fbbee6a49f2aada86e01b42"
@@ -27,8 +28,8 @@
       "Fields": {
         "Meaning": "Bỏ phiếu",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "投票（とうひょう）có nghĩa là bỏ phiếu.",
-        "UsageNotes": null
+        "Explanation": "Chỉ việc bỏ phiếu để chọn người hay phương án. 投票する là bỏ phiếu và 投票所 là điểm bỏ phiếu.",
+        "UsageNotes": "Câu nguồn nhắc mốc 20 tuổi. Ở Nhật Bản, tuổi tối thiểu để có quyền bầu cử đã hạ xuống 18 theo sửa đổi Luật Bầu cử."
       },
       "Examples": {
         "110581": "Anh ấy đã trưởng thành nên có thể bỏ phiếu.",
@@ -42,12 +43,12 @@
       "Fields": {
         "Meaning": "Tương tự, như",
         "PartOfSpeech": "Bổ nghĩa với の, tính từ đuôi な, Danh từ, hậu tố",
-        "Explanation": "同様（どうよう）có nghĩa là tương tự, như.",
+        "Explanation": "Chỉ hai thứ tương tự nhau ở mặt đang xét. ～同様 có thể mang nghĩa gần như hoặc chẳng khác gì.",
         "UsageNotes": null
       },
       "Examples": {
         "221386": "Chiếc xe này còn như mới.",
-        "229747": "Có một công việc cũng không khó như việc kia."
+        "229747": "Có một công việc cũng không khó, giống như việc kia."
       },
       "SourceHash": "5ea668acc20fb852568ad047c1c4feadf1e1c617034596ea1d30a8301a3794d5"
     },
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Đồng nghiệp",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "同僚（どうりょう）có nghĩa là đồng nghiệp.",
+        "Explanation": "Chỉ người làm việc cùng mình. 同僚と打ち解ける là trở nên cởi mở và thân thiện với đồng nghiệp.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,11 +73,11 @@
       "Fields": {
         "Meaning": "Đường, đường sá",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "道路（どうろ）có nghĩa là đường, đường sá.",
+        "Explanation": "Chỉ đường dành cho người và phương tiện đi lại. 高速道路 là đường cao tốc.",
         "UsageNotes": null
       },
       "Examples": {
-        "198717": "Đường phố New York rất rộng.",
+        "198717": "Đường phố ở New York rất rộng.",
         "211693": "Vách đá nhô ra phía trên con đường."
       },
       "SourceHash": "7b1b580e7acafe245d2d8b63ff35458afc8e24aec25aaaf9c4b7552f9483d9ff"
@@ -87,12 +88,12 @@
       "Fields": {
         "Meaning": "Cho qua, dẫn vào, giữ vững",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "通す（とおす）có nghĩa là cho qua, dẫn vào, giữ vững.",
+        "Explanation": "Chỉ để cho người, vật hay tín hiệu đi qua hoặc vào trong. Theo nghĩa bóng, 意見を通す là làm cho ý kiến của mình được chấp nhận.",
         "UsageNotes": null
       },
       "Examples": {
         "97850": "Anh ấy mời khách vào phòng khách.",
-        "110500": "Anh ấy là người luôn làm theo ý mình."
+        "110500": "Anh ấy là người luôn cố làm theo ý mình."
       },
       "SourceHash": "ab4ff0fc7004f01994b1577e3c7af55603bff00e59122609b3ecc154c886cd2e"
     },
@@ -100,9 +101,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "6763e0f981",
       "Fields": {
-        "Meaning": "Đường, lối đi, sự lưu thông",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "通り（とおり）có nghĩa là đường, lối đi, sự lưu thông.",
+        "Meaning": "Đường phố, sự lưu thông, đúng như",
+        "PartOfSpeech": "Danh từ, hậu tố",
+        "Explanation": "Có thể chỉ đường phố, lượng người qua lại hoặc mức thông thoáng của đường dẫn. Trong ～の通り hoặc 予定どおり, nghĩa là đúng như điều đã nói hay đã định.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Đi qua, đi ngang qua",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "通り過ぎる（とおりすぎる）có nghĩa là đi qua, đi ngang qua.",
+        "Explanation": "Chỉ đi qua một chỗ mà không dừng. Cũng dùng khi lỡ đi quá nơi cần đến.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Thành phố lớn, đô thị",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "都会（とかい）có nghĩa là thành phố lớn, đô thị.",
+        "Explanation": "Chỉ nơi đô thị đông đúc và phát triển. Thường dùng khi đối chiếu cuộc sống thành phố với nông thôn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,12 +148,12 @@
       "Fields": {
         "Meaning": "Lúc, khi, thời gian",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "時（とき）có nghĩa là lúc, khi, thời gian.",
+        "Explanation": "Chỉ một thời điểm hoặc dịp. Khi theo sau mệnh đề, ～時 chỉ lúc sự việc diễn ra.",
         "UsageNotes": null
       },
       "Examples": {
         "79711": "Ban đêm là lúc hầu hết mọi người ngủ.",
-        "235958": "Anh ấy vỡ giọng năm 12 tuổi."
+        "235958": "Năm 12 tuổi, anh ấy vỡ giọng."
       },
       "SourceHash": "9961aed919103596abd6feca498995db958ca7330d917df50b3b76897c65bfce"
     },
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Giải, tháo, miễn khỏi",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "解く（とく）có nghĩa là giải, tháo, miễn khỏi.",
+        "Explanation": "Chỉ tháo chỗ buộc, giải bài toán hoặc tháo bỏ sự ràng buộc. ～の任を解く là cho thôi nhiệm vụ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Độc, chất độc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "毒（どく）có nghĩa là độc, chất độc.",
+        "Explanation": "Chỉ chất độc hoặc tính độc. Với động vật, có thể dịch là nọc độc nếu ngữ cảnh nói về rắn hay loài có nọc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -190,9 +191,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "f57860a6ca",
       "Fields": {
-        "Meaning": "Giỏi, sở trường",
+        "Meaning": "Giỏi, sở trường, đắc ý",
         "PartOfSpeech": "Danh từ, tính từ đuôi な, bổ nghĩa với の",
-        "Explanation": "得意（とくい）có nghĩa là giỏi, sở trường.",
+        "Explanation": "Dùng trong ～が得意だ để nói mình giỏi một việc. 得意げ là tỏ ra đắc ý hoặc tự hào.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Đọc sách",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "読書（どくしょ）có nghĩa là đọc sách.",
+        "Explanation": "Chỉ hoạt động đọc sách. 読書する nghĩa là đọc sách, thường nói về việc đọc như một hoạt động.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Độc thân",
         "PartOfSpeech": "Bổ nghĩa với の, Danh từ",
-        "Explanation": "独身（どくしん）có nghĩa là độc thân.",
+        "Explanation": "Chỉ tình trạng không có vợ hoặc chồng. 独身のまま là vẫn sống độc thân.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Đặc điểm, nét đặc trưng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "特徴（とくちょう）có nghĩa là đặc điểm, nét đặc trưng.",
+        "Explanation": "Chỉ nét dùng để nhận ra hoặc phân biệt một đối tượng. ～の特徴 là đặc điểm của ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Độc đáo, riêng có",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の, tính từ đuôi な",
-        "Explanation": "独特（どくとく）có nghĩa là độc đáo, riêng có.",
+        "Explanation": "Chỉ đặc điểm riêng có của người, vùng hoặc nhóm. ～独特の～ là ～ mang nét đặc trưng riêng của ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Độc lập, tự lập",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "独立（どくりつ）có nghĩa là độc lập, tự lập.",
+        "Explanation": "Chỉ một nước giành quyền tự chủ hoặc một người sống, làm việc mà không phụ thuộc người khác. Đối tượng không còn phụ thuộc thường đi với から.",
         "UsageNotes": null
       },
       "Examples": {
@@ -282,12 +283,12 @@
       "Fields": {
         "Meaning": "Giải được, được tháo ra",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "解ける（とける）có nghĩa là giải được, được tháo ra.",
+        "Explanation": "Chỉ nút buộc tự tuột, hoặc vấn đề được giải ra. Trong mẫu ～を解ける, 解ける là dạng khả năng của 解く.",
         "UsageNotes": null
       },
       "Examples": {
         "98792": "Cả anh ấy và tôi đều giải được bài toán đó.",
-        "112339": "Tôi nghĩ anh ấy giải được bài đó."
+        "112339": "Tôi nghĩ anh ấy có thể giải được bài đó."
       },
       "SourceHash": "9bbc386e8c38446772cb43f5464914e2df53c1c8d36db6796af6f644b1c9338c"
     },
@@ -295,9 +296,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "dce7ebe444",
       "Fields": {
-        "Meaning": "Đâu đó, chỗ nào đó",
+        "Meaning": "Đâu đó, chỗ nào đó, có gì đó",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "どこか（どこか）có nghĩa là đâu đó, chỗ nào đó.",
+        "Explanation": "Chỉ nơi chưa xác định. Khi bổ nghĩa cho nhận xét, như どこかおかしい, có nghĩa là có gì đó không ổn.",
         "UsageNotes": null
       },
       "Examples": {

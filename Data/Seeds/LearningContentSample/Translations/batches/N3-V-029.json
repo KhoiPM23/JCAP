@@ -3,16 +3,17 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu cách đọc 今日 theo https://kotobank.jp/word/今日-477559. Ghi nhận câu nguồn nói về hạn nộp bài thường đọc きょう và thêm ví dụ cho こんにち. Đối chiếu chú thích 119 theo Cơ quan Phòng cháy và Quản lý Thiên tai Nhật Bản tại https://www.fdma.go.jp/publication/materials/post11.html."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "050f3bbfac",
       "Fields": {
-        "Meaning": "Túp lều, nhà kho nhỏ",
+        "Meaning": "Lều, chòi, nhà kho nhỏ, chuồng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "小屋（こや）có nghĩa là túp lều, nhà kho nhỏ.",
+        "Explanation": "Chỉ công trình nhỏ như túp lều, chòi hoặc nhà kho. Trong 鳥小屋, từ này chỉ chuồng chim.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Những cái này, những điều này",
         "PartOfSpeech": "Đại từ",
-        "Explanation": "これら（これら）có nghĩa là những cái này, những điều này.",
+        "Explanation": "Đại từ dùng để chỉ một nhóm đồ vật hoặc những điều đã nêu. これらの + danh từ là những thứ này.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,11 +43,11 @@
       "Fields": {
         "Meaning": "Khoảng, hồi, vào lúc",
         "PartOfSpeech": "Danh từ, phó từ, hậu tố",
-        "Explanation": "頃（ころ）có nghĩa là khoảng, hồi, vào lúc.",
+        "Explanation": "Chỉ thời điểm hoặc khoảng thời gian. Đọc ころ trong 子供の頃 và thường đọc ごろ khi thêm sau giờ hoặc mốc, như 三時ごろ.",
         "UsageNotes": null
       },
       "Examples": {
-        "179773": "Đến lúc hết tiền thì vẫn còn một tháng nữa.",
+        "179773": "Còn một tháng nữa mới hết tiền.",
         "227560": "Mãi đến khoảng trưa mặt trời mới ló ra."
       },
       "SourceHash": "36fbaac87db2f9daebecfd8de8b830ee692bc6b2f628210bf12e5e9a5c8e0b62"
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Giết, làm chết",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "殺す（ころす）có nghĩa là giết, làm chết.",
+        "Explanation": "Chỉ việc làm cho người hoặc động vật chết. Trong nghĩa bóng, 声を殺す chỉ việc cố nén tiếng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Ngã, té",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "転ぶ（ころぶ）có nghĩa là ngã, té.",
+        "Explanation": "Chỉ việc mất thăng bằng rồi ngã. 転ばないように là để khỏi ngã.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Lần này, đợt này",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "今回（こんかい）có nghĩa là lần này, đợt này.",
+        "Explanation": "Chỉ lần, đợt hoặc sự kiện đang được nói tới. 今回は thường dùng khi đối chiếu lần này với những lần khác.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Từ nay về sau",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "今後（こんご）có nghĩa là từ nay về sau.",
+        "Explanation": "Chỉ thời gian kể từ hiện tại trở đi, thường gặp khi nói về kế hoạch, lời nhắc hoặc tình hình tương lai.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,12 +118,12 @@
       "Fields": {
         "Meaning": "Đông đúc, ùn tắc",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "混雑（こんざつ）có nghĩa là đông đúc, ùn tắc.",
+        "Explanation": "Chỉ tình trạng có quá đông người hoặc xe ở cùng một chỗ. ～で混雑している nêu nguyên nhân gây đông đúc.",
         "UsageNotes": null
       },
       "Examples": {
         "206184": "Chuyến tàu chật kín học sinh cấp ba.",
-        "207425": "Con đường đó tắc vì xe cộ."
+        "207425": "Con đường đó đang ùn tắc vì xe cộ đông."
       },
       "SourceHash": "6dd3880b475669c65533964b32c0494df53e5a04b3c40f09762dc7d5b10c5808"
     },
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Đến thế này, đến mức này",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "こんなに（こんなに）có nghĩa là đến thế này, đến mức này.",
+        "Explanation": "Nhấn mạnh mức độ đang thấy hoặc đang trải qua. こんなに遅く có nghĩa là muộn đến thế này.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Khó khăn, gian nan",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "困難（こんなん）có nghĩa là khó khăn, gian nan.",
+        "Explanation": "Chỉ vấn đề khó giải quyết hoặc tình huống cần nhiều công sức. 困難な状況 là tình huống khó khăn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -160,14 +161,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "380bf1226c",
       "Fields": {
-        "Meaning": "Hôm nay, ngày nay",
+        "Meaning": "Ngày nay, hiện nay, hôm nay (cách nói trang trọng)",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "今日（こんにち）có nghĩa là hôm nay, ngày nay.",
-        "UsageNotes": null
+        "Explanation": "Đọc こんにち khi nói về thời đại hiện nay hoặc khi dùng trang trọng với nghĩa hôm nay. Trong câu nguồn nói về hạn nộp bài, cách đọc tự nhiên thường là きょう.",
+        "UsageNotes": "Ví dụ theo cách đọc こんにち: 今日では、オンラインで日本語を学ぶ人が増えている。 → Ngày nay, ngày càng nhiều người học tiếng Nhật trực tuyến."
       },
       "Examples": {
         "104312": "Anh ấy phải làm xong bài tập hôm nay.",
-        "120918": "Chính ông ấy đã xây dựng công ty được như ngày nay."
+        "120918": "Chính ông ấy đã gây dựng nên công ty như ngày nay."
       },
       "SourceHash": "8384aaf24ce874d75358c4ee68121f344f8d152dbd844e72d4e04af22d2d96af"
     },
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Máy tính",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "コンピューター（コンピューター）có nghĩa là máy tính.",
+        "Explanation": "Chỉ máy tính. Có thể dùng cho máy tính cá nhân hoặc máy tính nói chung.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Đính hôn",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "婚約（こんやく）có nghĩa là đính hôn.",
+        "Explanation": "Chỉ việc hai người chính thức hứa kết hôn. 婚約する là đính hôn, còn 結婚する là kết hôn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Hỗn loạn, rối loạn",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "混乱（こんらん）có nghĩa là hỗn loạn, rối loạn.",
+        "Explanation": "Chỉ tình trạng rối loạn của một nơi, tập thể, sự việc hoặc suy nghĩ. ～で混乱が起こる là sự hỗn loạn xảy ra vì một nguyên nhân.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Sự khác biệt, chênh lệch",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "差（さ）có nghĩa là sự khác biệt, chênh lệch.",
+        "Explanation": "Chỉ độ chênh giữa hai số liệu, năng lực hoặc quan điểm. 差がある là có sự chênh lệch, còn 大した差はない là không khác nhau đáng kể.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,12 +238,12 @@
       "Fields": {
         "Meaning": "Dịch vụ, phục vụ, ưu đãi",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "サービス（サービス）có nghĩa là dịch vụ, phục vụ, ưu đãi.",
+        "Explanation": "Chỉ dịch vụ hoặc cách phục vụ. Trong cửa hàng và nhà hàng, サービスする cũng có thể mang nghĩa tặng thêm hoặc ưu đãi cho khách.",
         "UsageNotes": null
       },
       "Examples": {
         "230537": "Cửa hàng đó phục vụ tốt.",
-        "231226": "Nhà hàng đó phục vụ tốt."
+        "231226": "Nhà hàng kia phục vụ tốt."
       },
       "SourceHash": "e35c58143122f81f5315fe63823ef61f87e81e5ed4bc04cffe4faffd4ead7a3c"
     },
@@ -252,11 +253,11 @@
       "Fields": {
         "Meaning": "Khi, trong trường hợp",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "際（さい）có nghĩa là khi, trong trường hợp.",
-        "UsageNotes": null
+        "Explanation": "Dùng như ～の際 hoặc ～する際 để chỉ dịp hay tình huống cụ thể. Thường gặp trong lời nhắc hoặc thông báo trang trọng.",
+        "UsageNotes": "119 trong câu nguồn là số gọi cứu hỏa tại Nhật Bản."
       },
       "Examples": {
-        "146261": "Khi lên Tokyo, xin báo trước cho tôi.",
+        "146261": "Khi anh/chị đến Tokyo, xin báo trước cho tôi.",
         "186687": "Khi có hỏa hoạn, hãy gọi 119."
       },
       "SourceHash": "283efc31b9f2e3d6e2f1b8861ffbffc789bf1cdf0849d8b63cd6764d81c6c30e"
@@ -267,12 +268,12 @@
       "Fields": {
         "Meaning": "Cao nhất, tốt nhất, tuyệt nhất",
         "PartOfSpeech": "Bổ nghĩa với の, tính từ đuôi な, Danh từ",
-        "Explanation": "最高（さいこう）có nghĩa là cao nhất, tốt nhất, tuyệt nhất.",
+        "Explanation": "Chỉ mức cao nhất hoặc thứ được đánh giá tốt nhất. 最高の～ là ～ tốt nhất, còn 最高だ là tuyệt nhất.",
         "UsageNotes": null
       },
       "Examples": {
         "107610": "Ông ấy là nghệ sĩ xuất sắc nhất còn sống.",
-        "218227": "Cái này vượt xa mọi cái còn lại."
+        "218227": "Cái này rõ ràng là tốt nhất trong tất cả."
       },
       "SourceHash": "d52592695e4ffc2a4b3dbfdf65cab6f0cd4841b2c92e07b058bdaba06cfec585"
     },
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Tài sản, của cải",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "財産（ざいさん）có nghĩa là tài sản, của cải.",
+        "Explanation": "Chỉ tài sản có giá trị vật chất, như tiền, nhà đất hay của cải. Cũng có thể dùng nghĩa bóng cho thứ có giá trị lâu dài, như kinh nghiệm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Cuối cùng, chót",
         "PartOfSpeech": "Bổ nghĩa với の, Danh từ",
-        "Explanation": "最終（さいしゅう）có nghĩa là cuối cùng, chót.",
+        "Explanation": "Chỉ vị trí cuối của một chuỗi hoặc lịch trình. 最終電車 là chuyến tàu cuối, còn 最終日 là ngày cuối cùng.",
         "UsageNotes": null
       },
       "Examples": {

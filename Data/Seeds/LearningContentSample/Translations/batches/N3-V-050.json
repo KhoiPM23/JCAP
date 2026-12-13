@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu các chữ cùng đọc たま tại https://www.kanjipedia.jp/sakuin/doukunigi/items/0004577300 và https://kotobank.jp/word/偶-482277. Ghi chú ví dụ nguồn dùng 玉 ở mục 弾 và thêm ví dụ đúng theo mục từ."
   ],
   "Entries": [
     {
@@ -12,12 +13,12 @@
       "Fields": {
         "Meaning": "Chuyến đi, du hành",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "旅（たび）có nghĩa là chuyến đi, du hành.",
+        "Explanation": "Chỉ việc đi xa khỏi nơi ở hoặc một chuyến đi. 旅に出る là lên đường đi xa.",
         "UsageNotes": null
       },
       "Examples": {
         "78201": "Đi đây đó là một cách học tốt.",
-        "191186": "Trước kia người ta thường đi bộ khi du hành."
+        "191186": "Trước kia, người ta thường đi bộ trong những chuyến đi xa."
       },
       "SourceHash": "25e7addbee7684b7e2c17f61fadf882581fbc87428b8870378adbc20193ab187"
     },
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Thường xuyên, nhiều lần",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "たびたび（たびたび）có nghĩa là thường xuyên, nhiều lần.",
+        "Explanation": "Chỉ hành động lặp lại nhiều lần hoặc thường xuyên. Có thể viết 度々.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,12 +43,12 @@
       "Fields": {
         "Meaning": "Viên, quả cầu, đồng xu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "玉（たま）có nghĩa là viên, quả cầu, đồng xu.",
+        "Explanation": "Chỉ vật nhỏ hình tròn, viên hoặc đồng xu. 雪の玉 là quả cầu tuyết, còn ～セント玉 là đồng xu có mệnh giá nêu trước.",
         "UsageNotes": null
       },
       "Examples": {
         "168794": "Bọn trẻ đang lăn một quả cầu tuyết lớn.",
-        "198775": "Đồng nickel là đồng xu năm xu."
+        "198775": "Đồng nickel là đồng 5 cent."
       },
       "SourceHash": "c465e8375acd67caee510d1802f74971e06246dd2350fc53a5d8f27abbc7aafb"
     },
@@ -57,11 +58,11 @@
       "Fields": {
         "Meaning": "Hiếm khi, thỉnh thoảng",
         "PartOfSpeech": "Bổ nghĩa với の, tính từ đuôi な, Danh từ",
-        "Explanation": "偶（たま）có nghĩa là hiếm khi, thỉnh thoảng.",
+        "Explanation": "Đọc たま, thường viết bằng kana. たまの～ chỉ việc hiếm hoi, còn たまに nghĩa là thỉnh thoảng.",
         "UsageNotes": null
       },
       "Examples": {
-        "75682": "Yuriko tận hưởng trọn vẹn cuộc hẹn hiếm hoi ấy."
+        "75682": "Yuriko đã tận hưởng trọn vẹn buổi hẹn hiếm hoi ấy."
       },
       "SourceHash": "592d37055dd43e3e6eb08454f824780d4b4e929d5c2cf02f2e47e544b2eab6f6"
     },
@@ -71,12 +72,12 @@
       "Fields": {
         "Meaning": "Viên đạn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Đọc たま khi chỉ viên đạn. Câu thứ hai viết 玉, chỉ đồng xu trong ngữ cảnh đó.",
-        "UsageNotes": null
+        "Explanation": "Đọc たま khi chỉ viên đạn. Câu nguồn thứ hai viết 玉 và nói về đồng xu, cùng âm nhưng khác nghĩa.",
+        "UsageNotes": "Ví dụ bổ sung: 博物館には昔の弾が展示されている。 → Bảo tàng trưng bày những viên đạn thời trước."
       },
       "Examples": {
         "127330": "Viên đạn sượt qua má anh ấy.",
-        "198775": "Đồng nickel là đồng xu năm xu."
+        "198775": "Đồng nickel là đồng 5 cent."
       },
       "SourceHash": "a52c57ddaedbbf8aab46abb56917056a683c2a74a837a3b2d399d75fb82249c6"
     },
@@ -86,7 +87,7 @@
       "Fields": {
         "Meaning": "Tình cờ",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "たまたま（たまたま）có nghĩa là tình cờ.",
+        "Explanation": "Chỉ việc tình cờ xảy ra, chẳng hạn gặp người quen khi không hẹn trước. たまに chỉ tần suất thỉnh thoảng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -99,9 +100,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "2b5e5351b0",
       "Fields": {
-        "Meaning": "Không chịu nổi, vô cùng",
+        "Meaning": "Không chịu nổi, vô cùng (khi bổ nghĩa)",
         "PartOfSpeech": "Cụm từ, Tính từ đuôi い",
-        "Explanation": "たまらない（たまらない）có nghĩa là không chịu nổi, vô cùng.",
+        "Explanation": "Dùng sau ～て để nhấn mạnh cảm giác hoặc mong muốn rất mạnh. たまらなく đứng trước từ chỉ cảm xúc với nghĩa vô cùng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -116,7 +117,7 @@
       "Fields": {
         "Meaning": "Im lặng, nín",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "黙る（だまる）có nghĩa là im lặng, nín.",
+        "Explanation": "Chỉ ngừng nói, giữ im lặng hoặc không nói ra một điều. 黙っている là đang im lặng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -129,9 +130,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "a913d4b1f6",
       "Fields": {
-        "Meaning": "Sự thử, làm thử",
+        "Meaning": "Việc thử, sự thử nghiệm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "試し（ためし）có nghĩa là sự thử, làm thử.",
+        "Explanation": "Là danh từ của 試す. 試しに thường đi với ～てみる, nghĩa là làm thử để xem ra sao.",
         "UsageNotes": null
       },
       "Examples": {
@@ -146,12 +147,12 @@
       "Fields": {
         "Meaning": "Thử, thử nghiệm",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "試す（ためす）có nghĩa là thử, thử nghiệm.",
+        "Explanation": "Chỉ làm thử để biết kết quả, tính phù hợp hoặc hiệu quả. 試してみる là thử xem.",
         "UsageNotes": null
       },
       "Examples": {
         "194297": "Tôi thử lại lần nữa nhưng vẫn thất bại.",
-        "227838": "Ngon đấy. Bạn nên thử đi."
+        "227838": "Ngon đấy. Bạn nên thử xem."
       },
       "SourceHash": "06cf69bcdf842b9c1119a5dea268ff3458c4d3f892dd0492c6a7abb4b9377b15"
     },
@@ -160,8 +161,8 @@
       "ExternalId": "a733c62080",
       "Fields": {
         "Meaning": "Tin tức, thư từ",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "便り（たより）có nghĩa là tin tức, thư từ.",
+        "PartOfSpeech": "Danh từ, hậu tố",
+        "Explanation": "Chỉ thư từ hoặc tin tức nhận được từ người ở xa. ～から便りがある là có tin từ ai.",
         "UsageNotes": null
       },
       "Examples": {
@@ -175,12 +176,12 @@
       "ExternalId": "593919cd0f",
       "Fields": {
         "Meaning": "Dựa vào, trông cậy",
-        "PartOfSpeech": "Động từ nhóm 1",
-        "Explanation": "頼る（たよる）có nghĩa là dựa vào, trông cậy.",
+        "PartOfSpeech": "Động từ nhóm 1, tự động từ và tha động từ",
+        "Explanation": "Chỉ dựa vào người, phương tiện hoặc nguồn hỗ trợ. Trong mẫu ～に頼る, に đánh dấu người hoặc nguồn mình trông cậy.",
         "UsageNotes": null
       },
       "Examples": {
-        "102448": "Anh ấy nhờ bố mẹ chi trả học phí đại học.",
+        "102448": "Anh ấy trông cậy vào bố mẹ để trả học phí đại học.",
         "230313": "Đừng dựa dẫm quá nhiều vào người khác."
       },
       "SourceHash": "edd6c20adb40ada65ca3506004f0787f46bc78e578d7aab3bf7cd749c81d7ed9"
@@ -191,7 +192,7 @@
       "Fields": {
         "Meaning": "Ai đó, có ai",
         "PartOfSpeech": "Đại từ",
-        "Explanation": "誰か（だれか）có nghĩa là ai đó, có ai.",
+        "Explanation": "Chỉ người chưa xác định hoặc hỏi có người nào không. Khi dùng trong câu hỏi, 誰かいますか nghĩa là có ai ở đó không?",
         "UsageNotes": null
       },
       "Examples": {
@@ -206,12 +207,12 @@
       "Fields": {
         "Meaning": "Bậc, tầng, cấp",
         "PartOfSpeech": "Danh từ, trợ số từ",
-        "Explanation": "段（だん）có nghĩa là bậc, tầng, cấp.",
+        "Explanation": "Chỉ một bậc thang, tầng, mức hoặc cấp bậc. 三段 là ba bậc khi nói về cầu thang, nhưng có thể là đẳng thứ ba khi xếp hạng.",
         "UsageNotes": null
       },
       "Examples": {
-        "108972": "Anh ấy chạy lên cầu thang, mỗi lần bước ba bậc.",
-        "158445": "Tôi chạy lên hai bậc một lúc."
+        "108972": "Anh ấy chạy lên cầu thang, mỗi bước vượt ba bậc.",
+        "158445": "Tôi chạy lên hai bậc thang cùng một lúc."
       },
       "SourceHash": "dfff4a7c496ad7c6d0b2d391baa9b5a570c63e070142d939b60e1d048b2b862f"
     },
@@ -221,7 +222,7 @@
       "Fields": {
         "Meaning": "Đơn vị, tín chỉ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "単位（たんい）có nghĩa là đơn vị, tín chỉ.",
+        "Explanation": "Chỉ đơn vị dùng để đo, đếm hoặc tính. Trong trường học, 単位 có thể chỉ tín chỉ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -234,9 +235,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b91001d17a",
       "Fields": {
-        "Meaning": "Từ, từ vựng",
+        "Meaning": "Từ, từ vựng (từng từ)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "単語（たんご）có nghĩa là từ, từ vựng.",
+        "Explanation": "Chỉ một từ có thể dùng độc lập hoặc được học như một mục từ. 語彙 thường chỉ vốn từ hoặc tập hợp các từ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -251,12 +252,12 @@
       "Fields": {
         "Meaning": "Nam giới, học sinh nam",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "男子（だんし）có nghĩa là nam giới, học sinh nam.",
+        "Explanation": "Chỉ nam giới hoặc học sinh nam trong ngữ cảnh phân nhóm. 男子のみ là chỉ dành cho nam.",
         "UsageNotes": null
       },
       "Examples": {
         "74986": "Chuyện đó thì nam và nữ khác nhau đấy.",
-        "223848": "Lớp này có nhiều nữ hơn nam."
+        "223848": "Lớp này có nhiều học sinh nữ hơn học sinh nam."
       },
       "SourceHash": "305b8dd86641aa7c4418e23dd9fe2824fb23a43a8b6758c79e6324e4c3d2ddd1"
     },
@@ -266,7 +267,7 @@
       "Fields": {
         "Meaning": "Đơn giản, cả tin",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "単純（たんじゅん）có nghĩa là đơn giản, cả tin.",
+        "Explanation": "Miêu tả điều đơn giản, ít yếu tố phức tạp. Khi tả người trong ngữ cảnh chê, có thể hàm ý suy nghĩ đơn giản hoặc dễ tin.",
         "UsageNotes": null
       },
       "Examples": {
@@ -281,7 +282,7 @@
       "Fields": {
         "Meaning": "Ra đời, sự ra đời",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "誕生（たんじょう）có nghĩa là ra đời, sự ra đời.",
+        "Explanation": "Chỉ sự sinh ra hoặc bắt đầu tồn tại của người, sự sống, tổ chức hay sản phẩm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -294,13 +295,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "59dd72cefc",
       "Fields": {
-        "Meaning": "Điệu nhảy, khiêu vũ",
+        "Meaning": "Nhảy múa, khiêu vũ, điệu nhảy",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "ダンス（ダンス）có nghĩa là điệu nhảy, khiêu vũ.",
+        "Explanation": "Chỉ việc nhảy múa theo nhạc hoặc một điệu nhảy. ダンスをする là nhảy hoặc khiêu vũ.",
         "UsageNotes": null
       },
       "Examples": {
-        "120819": "Xem anh ấy nhảy thật đáng xem.",
+        "120819": "Cảnh anh ấy nhảy thật đáng xem.",
         "203075": "Nhảy múa giúp cải thiện vóc dáng."
       },
       "SourceHash": "22f0b99fe5b419fa863d17793c386830acf754f1e93d6c69f04635e8555069ef"

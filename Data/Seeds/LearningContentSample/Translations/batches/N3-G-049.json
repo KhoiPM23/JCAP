@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu を通じて／を通して tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00047/ja/render.do và をはじめ tại https://marugoto.jpf.go.jp/assets/docs/teacher/resource/intermediate1/intermediate1_teaching_topic.pdf#page=50.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ nội dung nguồn, diễn đạt lại theo ngữ cảnh Nhật."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "o-komete",
       "Fields": {
         "Meaning": "Gửi gắm, dồn vào",
-        "Formation": "Cảm xúc hoặc tâm ý ＋ を込めて ＋ hành động",
-        "Explanation": "Cho biết cảm xúc được gửi vào lời nói, việc làm hoặc tác phẩm.",
-        "UsageNotes": null
+        "Formation": "Danh từ chỉ tình cảm hoặc tâm ý ＋ を込めて ＋ hành động",
+        "Explanation": "Diễn đạt tình cảm mà người làm đặt vào một lời nói hay việc làm. 感謝を込めて nghĩa là với lòng biết ơn, còn 心を込めて là bằng cả tấm lòng.",
+        "UsageNotes": "Danh từ thường là 心 (tấm lòng), 愛 (tình yêu), 感謝 (lòng biết ơn) hoặc 願い (điều mong ước). だらけ thường nói một thứ bị phủ đầy, như 泥だらけ (lấm bùn)."
       },
       "Examples": {
         "o-komete:example:1": "Tôi viết thư cho mẹ để gửi gắm lòng biết ơn.",
@@ -26,9 +28,9 @@
       "ExternalId": "o-chuushin-ni",
       "Fields": {
         "Meaning": "Lấy… làm trung tâm, chủ yếu ở",
-        "Formation": "Danh từ ＋ を中心に",
-        "Explanation": "Nêu tâm điểm trong không gian hoặc nhóm chiếm phần chính.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ を中心に（して）\nDanh từ ＋ を中心とした ＋ danh từ khác",
+        "Explanation": "Nêu tâm điểm mà các đối tượng khác tập trung quanh, hoặc nhóm giữ phần chính trong phạm vi đang nói.",
+        "UsageNotes": "を中心に xác định một tâm điểm hoặc nhóm chiếm phần chính. について phù hợp khi chỉ muốn nêu chủ đề đang được bàn."
       },
       "Examples": {
         "o-chuushin-ni:example:1": "Ở thị trấn này, cửa hàng tập trung quanh ga.",
@@ -42,12 +44,12 @@
       "Fields": {
         "Meaning": "Qua, thông qua, suốt",
         "Formation": "Danh từ ＋ を通じて／を通して",
-        "Explanation": "Nêu phương tiện, người trung gian hoặc cả khoảng thời gian mà điều gì diễn ra.",
-        "UsageNotes": null
+        "Explanation": "Nêu kênh, trải nghiệm hoặc người trung gian giúp việc gì xảy ra. Khi đi sau một cụm thời gian, mẫu cũng có thể chỉ suốt khoảng thời gian đó.",
+        "UsageNotes": "Hai dạng thường có thể thay nhau. を通して có thể nhấn vào việc chủ động dùng một kênh hay người trung gian, như 通訳を通して話す (nói qua phiên dịch)."
       },
       "Examples": {
         "o-tsuujite:example:1": "Chúng tôi quen nhau qua một người bạn chung.",
-        "o-tsuujite:example:2": "Vùng này có nhiều mưa suốt năm."
+        "o-tsuujite:example:2": "Vùng này mưa nhiều quanh năm."
       },
       "SourceHash": "48c678e3d708341a70c756bfb0dda2389bbe69b3334ea30af1c4f50e433f2768"
     },
@@ -55,10 +57,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "o-hajime",
       "Fields": {
-        "Meaning": "Đứng đầu là, tiêu biểu là",
-        "Formation": "Danh từ tiêu biểu ＋ をはじめ、nhóm rộng hơn",
-        "Explanation": "Nêu một thành phần tiêu biểu trước khi mở rộng sang những thành phần cùng nhóm.",
-        "UsageNotes": null
+        "Meaning": "Tiêu biểu là, kể đến… và nhiều… khác",
+        "Formation": "Danh từ tiêu biểu ＋ をはじめ（として）、＋ nhóm rộng hơn\nDanh từ tiêu biểu ＋ をはじめとする ＋ danh từ khác",
+        "Explanation": "Giới thiệu một người, vật hoặc trường hợp tiêu biểu rồi mở rộng sang những thành viên khác trong cùng nhóm.",
+        "UsageNotes": "Danh từ đứng trước mẫu thường là người hoặc vật tiêu biểu, được nêu trước để dẫn vào những người hoặc vật cùng nhóm."
       },
       "Examples": {
         "o-hajime:example:1": "Cửa hàng này bán táo và nhiều loại trái cây khác.",
@@ -72,8 +74,8 @@
       "Fields": {
         "Meaning": "Đừng làm, không được làm",
         "Formation": "Động từ thể từ điển ＋ んじゃない（よ）",
-        "Explanation": "Dùng cuối câu với giọng dứt khoát để cấm hoặc nhắc đừng làm.",
-        "UsageNotes": null
+        "Explanation": "Đặt ở cuối câu với giọng dứt khoát để cấm hoặc quở trách. Thường dùng với người thân hoặc người nhỏ tuổi.",
+        "UsageNotes": "Giọng và ngữ cảnh giúp phân biệt lời cấm ～んじゃない！ với câu hỏi nhận định có ngữ điệu nghi vấn ～んじゃない？."
       },
       "Examples": {
         "n-janai:example:1": "Nguy hiểm lắm, đừng leo lên chỗ cao như vậy.",

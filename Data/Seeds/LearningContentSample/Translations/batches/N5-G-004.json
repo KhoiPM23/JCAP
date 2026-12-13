@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật."
+    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật.",
+    "Rà soát lần hai 5 mục và 10 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -32,7 +33,7 @@
       },
       "Examples": {
         "ga-hoshii:example:1": "Tôi muốn có một chiếc túi mới.",
-        "ga-hoshii:example:2": "Bây giờ tôi muốn có thời gian."
+        "ga-hoshii:example:2": "Lúc này tôi muốn có chút thời gian."
       },
       "SourceHash": "5fa55d6114be0f8dacd53fa54bfdd8e76cbe9ae194fde359d8077920d098e4fe"
     },

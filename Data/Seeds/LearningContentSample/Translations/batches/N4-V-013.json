@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 差し上げる https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf#page=18 và 産業 https://kotobank.jp/word/産業-513151."
   ],
   "Entries": [
     {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Hạ xuống, tụt xuống, treo thõng",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "下がる（さがる）có nghĩa là hạ xuống, tụt xuống, treo thõng.",
+        "Explanation": "Dùng khi mức độ giảm xuống, một vật lùi xuống hoặc treo từ một điểm cao. 値段が下がる nghĩa là giá giảm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,8 +73,8 @@
       "Fields": {
         "Meaning": "Hạ, giảm, treo",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "下げる（さげる）có nghĩa là hạ, giảm, treo.",
-        "UsageNotes": null
+        "Explanation": "Diễn tả việc hạ, giảm hoặc treo một thứ gì. 音量を下げる là giảm âm lượng.",
+        "UsageNotes": "下げる có tác nhân làm giảm. 下がる mô tả thứ gì đó tự giảm hoặc hạ xuống."
       },
       "Examples": {
         "192617": "Bạn vặn nhỏ tiếng radio giúp tôi được không?",
@@ -87,12 +88,12 @@
       "Fields": {
         "Meaning": "Biếu, tặng (khiêm nhường)",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "差し上げる（さしあげる）có nghĩa là biếu, tặng (khiêm nhường).",
+        "Explanation": "Cách nói khiêm nhường của あげる (cho, tặng) dùng để thể hiện sự tôn trọng với người nhận.",
         "UsageNotes": null
       },
       "Examples": {
         "145875": "Sau bữa ăn tôi sẽ mời anh/chị cà phê.",
-        "189953": "Tôi mời anh/chị dùng đồ uống nhé?"
+        "189953": "Tôi mời anh/chị dùng chút đồ uống được không ạ?"
       },
       "SourceHash": "4dbe47a0e9724bafe870754645eb4113815b0ab96f6e19b4cac2dac2d2a324ab"
     },
@@ -115,14 +116,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "6dc70626da",
       "Fields": {
-        "Meaning": "Cô đơn, buồn vắng",
+        "Meaning": "Cô đơn, buồn vì vắng vẻ, quạnh hiu",
         "PartOfSpeech": "Tính từ đuôi い",
         "Explanation": "寂しい（さびしい）có nghĩa là cô đơn, buồn vắng.",
-        "UsageNotes": null
+        "UsageNotes": "Cùng chữ 寂しい cũng có cách đọc さみしい. Câu さみしさにおぼれる dùng danh từ さみしさ."
       },
       "Examples": {
         "205781": "Vì vậy cô ấy cảm thấy rất cô đơn.",
-        "216740": "Chìm trong nỗi cô đơn rồi rơi sâu hơn."
+        "216740": "Tôi cứ chìm sâu dần trong nỗi cô đơn."
       },
       "SourceHash": "f4e09ed69405cf78c493f19d76a133fb00a6ed0d5b3ee3f4f0fb10fd759a4284"
     },
@@ -173,9 +174,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "5afe333d1c",
       "Fields": {
-        "Meaning": "Làm ồn, náo động",
+        "Meaning": "Làm ồn, làm ầm lên, náo động",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "騒ぐ（さわぐ）có nghĩa là làm ồn, náo động.",
+        "Explanation": "Có thể nói hành động làm ồn hoặc phản ứng ầm ĩ, xôn xao trước một việc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -189,9 +190,9 @@
       "ExternalId": "6d0bb40a1f",
       "Fields": {
         "Meaning": "Chạm, sờ",
-        "PartOfSpeech": "Động từ nhóm 1",
+        "PartOfSpeech": "Động từ nhóm 1, tự động từ hoặc tha động từ",
         "Explanation": "触る（さわる）có nghĩa là chạm, sờ.",
-        "UsageNotes": null
+        "UsageNotes": "Trợ từ に thường chỉ vật được chạm vào, như カメラに触る (chạm vào máy ảnh)."
       },
       "Examples": {
         "145944": "Cứ để nguyên đó, đừng chạm vào.",
@@ -203,14 +204,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "28faf8f7a3",
       "Fields": {
-        "Meaning": "Công nghiệp, ngành sản xuất",
+        "Meaning": "Ngành kinh tế, ngành sản xuất và dịch vụ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "産業（さんぎょう）có nghĩa là công nghiệp, ngành sản xuất.",
+        "Explanation": "Tên gọi chung cho các ngành hoạt động kinh tế, gồm cả nông nghiệp, sản xuất và dịch vụ. Trong 産業国, có thể dịch tự nhiên là «nước công nghiệp».",
         "UsageNotes": null
       },
       "Examples": {
         "122463": "Nhật Bản là một nước công nghiệp.",
-        "210593": "Nước đó sống dựa vào công nghiệp."
+        "210593": "Các ngành kinh tế là chỗ dựa của đất nước đó."
       },
       "SourceHash": "1c9e111cddf76b4a99c1a6690afd5575651d70148ee80e046fef6b70c7973c9f"
     },
@@ -224,7 +225,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "229530": "Đi xăng-đan đế dày như thế coi chừng ngã trẹo chân đấy."
+        "229530": "Đi dép xăng-đan đế dày như thế coi chừng ngã rồi bị bong gân đấy."
       },
       "SourceHash": "1cc5082f022da5edf003320a99f4d3b4b1fbc104e20e1322981abd87982f205c"
     },
@@ -248,8 +249,8 @@
       "ExternalId": "6243a1575b",
       "Fields": {
         "Meaning": "Tiếc, đáng tiếc",
-        "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "残念（ざんねん）có nghĩa là tiếc, đáng tiếc.",
+        "PartOfSpeech": "Tính từ đuôi な, danh từ",
+        "Explanation": "Diễn tả sự tiếc nuối hoặc thất vọng khi kết quả khác điều mong muốn. ～のが残念です có thể dịch là «Tôi tiếc vì …».",
         "UsageNotes": null
       },
       "Examples": {
@@ -294,7 +295,7 @@
       "Fields": {
         "Meaning": "Trận đấu",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "試合（しあい）có nghĩa là trận đấu.",
+        "Explanation": "Chỉ trận đấu hoặc cuộc thi đấu, thường trong thể thao. 試合をする là thi đấu.",
         "UsageNotes": null
       },
       "Examples": {

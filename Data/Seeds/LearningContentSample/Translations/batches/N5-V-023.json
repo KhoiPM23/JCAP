@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 từ và 40 câu theo bản Nhật.",
-    "Giữ nhất quán bốn câu đã xuất hiện ở các lô trước."
+    "Giữ nhất quán bốn câu đã xuất hiện ở các lô trước.",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo dữ liệu nguồn. Trong câu 202981, なる là dạng liên thể của trợ động từ なり thuộc văn ngôn. Đối chiếu https://kotobank.jp/word/なり-590074 ."
   ],
   "Entries": [
     {
@@ -13,7 +14,7 @@
       "Fields": {
         "Meaning": "Xếp hàng, đứng thành hàng, ở cạnh nhau",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "並ぶ（ならぶ）chỉ người hoặc vật tự xếp thành hàng. 並んで座る nghĩa là ngồi cạnh nhau.",
+        "Explanation": "並ぶ（ならぶ）dùng khi người đứng thành hàng hoặc vật nằm nối tiếp nhau. 並んで座る nghĩa là ngồi thành hàng hoặc ngồi cạnh nhau, tùy ngữ cảnh.",
         "UsageNotes": "並べる chỉ hành động xếp các vật thành hàng."
       },
       "Examples": {
@@ -44,7 +45,7 @@
         "Meaning": "Trở thành, trở nên",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
         "Explanation": "なる chỉ sự thay đổi. Với tính từ đuôi い, đổi い thành く trước なる, như 長くなる (trở nên dài hơn).",
-        "UsageNotes": "Trong インターネットなるもの, なる mang nghĩa được gọi là. Đây là cách dùng khác với nghĩa trở thành."
+        "UsageNotes": "Trong インターネットなるもの, なる là dạng bổ nghĩa cho danh từ của trợ động từ cổ なり. Cả cụm có nghĩa là “thứ được gọi là Internet”."
       },
       "Examples": {
         "122958": "Ban ngày đang dần dài hơn.",
@@ -288,7 +289,7 @@
       },
       "Examples": {
         "149076": "Tôi hỏi bạn có muốn đi xe cùng không.",
-        "195969": "Kìa, tàu bạn sẽ đi đến rồi."
+        "195969": "Kìa, chuyến tàu bạn định đi đã tới rồi."
       },
       "SourceHash": "ba4043d6307e65c32ee1d1e4268110f11ea274625fe4b016904a64250dc740b4"
     },

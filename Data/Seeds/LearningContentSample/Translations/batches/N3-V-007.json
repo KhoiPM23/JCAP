@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu cách đọc うわ tại https://repository.ninjal.ac.jp/record/1304/files/kkrep_127.pdf#page=72. Bổ sung ví dụ tự soạn cho các mục không có ví dụ nguồn. Mục không có câu ví dụ từ nguồn: 撃つ, 上."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Nhận, tiếp nhận",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "受け取る（うけとる）có nghĩa là nhận, tiếp nhận.",
+        "Explanation": "Chỉ việc nhận vật, thông tin hoặc khoản thanh toán mà người khác chuyển cho mình. Quà, tiền hoặc tài liệu thường đi với を.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Di chuyển, làm lay động",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "動かす（うごかす）có nghĩa là di chuyển, làm lay động.",
+        "Explanation": "Dùng khi làm một vật di chuyển, vận hành một thứ hoặc khiến ai xúc động. 自分で動く là tự di chuyển, còn ～を動かす là làm cho thứ đó chuyển động.",
         "UsageNotes": null
       },
       "Examples": {
@@ -91,7 +92,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "104206": "Anh ấy nghi ngờ khả năng chiến thắng à?",
+        "104206": "Anh ấy nghi ngờ liệu mình có thắng được không à?",
         "196384": "Bạn vẫn nghi ngờ lời tôi nói à?"
       },
       "SourceHash": "7592df7d00d75a8bdc2ac35cc8d3fa505604f7284a15ec08e460b4146b7839e5"
@@ -100,7 +101,7 @@
       "SourceKey": "openjlpt",
       "ExternalId": "2594292c24",
       "Fields": {
-        "Meaning": "Vũ trụ, không gian",
+        "Meaning": "Vũ trụ, không gian ngoài Trái Đất",
         "PartOfSpeech": "Danh từ",
         "Explanation": "宇宙（うちゅう）có nghĩa là vũ trụ, không gian.",
         "UsageNotes": null
@@ -117,8 +118,8 @@
       "Fields": {
         "Meaning": "Bắn, nổ súng",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "撃つ（うつ）có nghĩa là bắn, nổ súng.",
-        "UsageNotes": null
+        "Explanation": "Dùng khi nói hành động bắn bằng súng, như 銃を撃つ.",
+        "UsageNotes": "Ví dụ minh họa: 映画の中で銃を撃つ音がした。 – Trong phim vang lên tiếng súng."
       },
       "Examples": {},
       "SourceHash": "ad1562d68c7f932051ead5c89a141a392c1455107de1074a58b4d2fe48099a3c"
@@ -129,12 +130,12 @@
       "Fields": {
         "Meaning": "Chuyển, dời, lây sang",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "移す（うつす）có nghĩa là chuyển, dời, lây sang.",
+        "Explanation": "Dùng khi chuyển vật hoặc người sang nơi khác, đưa một ý định thành hành động hay truyền bệnh sang người khác. 行動に移す nghĩa là bắt tay thực hiện.",
         "UsageNotes": null
       },
       "Examples": {
         "74880": "Có thật là lây cảm cho người khác thì sẽ khỏi không?",
-        "127108": "Biết và đưa vào hành động là hai chuyện khác nhau."
+        "127108": "Biết và bắt tay thực hiện là hai chuyện khác nhau."
       },
       "SourceHash": "acf0cec9ba6f585d65fdb727937eee77a04080535423797929b06dbb811347d7"
     },
@@ -142,9 +143,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e729fb355f",
       "Fields": {
-        "Meaning": "Kiện, kêu gọi, than phiền",
+        "Meaning": "Kiện, khẩn cầu, kêu gọi, than phiền",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "訴える（うったえる）có nghĩa là kiện, kêu gọi, than phiền.",
+        "Explanation": "Tùy ngữ cảnh, có thể là kiện ra tòa, trình bày điều mình cần được giải quyết hoặc bày tỏ nỗi đau, lời cầu xin.",
         "UsageNotes": null
       },
       "Examples": {
@@ -159,7 +160,7 @@
       "Fields": {
         "Meaning": "Rên, gầm gừ",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "うなる（うなる）có nghĩa là rên, gầm gừ.",
+        "Explanation": "Có thể viết 唸る. Chỉ tiếng rên hoặc gầm gừ. うなり声 là tiếng do hành động đó phát ra.",
         "UsageNotes": null
       },
       "Examples": {
@@ -190,7 +191,7 @@
         "Meaning": "Ngựa",
         "PartOfSpeech": "Danh từ",
         "Explanation": "馬（うま）có nghĩa là ngựa.",
-        "UsageNotes": null
+        "UsageNotes": "Câu về ngựa được tặng là tục ngữ nhắc không nên soi xét quá kỹ món quà mình nhận."
       },
       "Examples": {
         "177011": "Bạn biết cưỡi ngựa không?",
@@ -204,7 +205,7 @@
       "Fields": {
         "Meaning": "Nơi sinh, xuất thân, thời điểm sinh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "生まれ（うまれ）có nghĩa là nơi sinh, xuất thân, thời điểm sinh.",
+        "Explanation": "Chỉ xuất thân, nơi hoặc thời điểm sinh. 生まれも育ちも東京 nói cả nơi sinh lẫn nơi lớn lên đều là Tokyo.",
         "UsageNotes": null
       },
       "Examples": {
@@ -219,7 +220,7 @@
       "Fields": {
         "Meaning": "Cây mơ Nhật, quả mơ Nhật",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "梅（うめ）có nghĩa là cây mơ Nhật, quả mơ Nhật.",
+        "Explanation": "Chỉ cây, hoa hoặc quả mơ Nhật. 梅の花 là hoa mơ, còn 梅干し là mơ muối.",
         "UsageNotes": null
       },
       "Examples": {
@@ -250,7 +251,7 @@
         "Meaning": "Bán được, bán chạy",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
         "Explanation": "売れる（うれる）có nghĩa là bán được, bán chạy.",
-        "UsageNotes": null
+        "UsageNotes": "よく売れる là bán chạy. 売る diễn tả hành động bán của người bán."
       },
       "Examples": {
         "219633": "Dạo này cuốn sách này bán rất chạy.",
@@ -262,10 +263,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "9ce542fed7",
       "Fields": {
-        "Meaning": "Phần trên, mặt ngoài",
+        "Meaning": "Phần trên, mặt ngoài (đọc うわ)",
         "PartOfSpeech": "Danh từ, tiền tố",
-        "Explanation": "上（うわ）có nghĩa là phần trên, mặt ngoài.",
-        "UsageNotes": null
+        "Explanation": "Cách đọc うわ thường xuất hiện ở đầu từ ghép để chỉ phần trên hoặc ngoài, như 上着 (うわぎ, áo khoác ngoài).",
+        "UsageNotes": "Ví dụ minh họa: 寒いので上着を着ました。 – Vì trời lạnh nên tôi mặc áo khoác. Khi 上 đứng riêng nói vị trí ở phía trên, thường đọc うえ."
       },
       "Examples": {},
       "SourceHash": "e7b59115c4265b18a450ef77414c882ad09f2debd967c9967473bf8288237b22"
@@ -277,7 +278,7 @@
         "Meaning": "Tin đồn, lời đồn",
         "PartOfSpeech": "Danh từ, động từ với する",
         "Explanation": "噂（うわさ）có nghĩa là tin đồn, lời đồn.",
-        "UsageNotes": null
+        "UsageNotes": "噂が広がる là tin đồn lan ra. 噂をする có thể nghĩa là bàn tán hoặc đồn đại."
       },
       "Examples": {
         "144628": "Tin đồn về người khác khó mà tin được.",
@@ -291,7 +292,7 @@
       "Fields": {
         "Meaning": "Vận, may mắn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "運（うん）có nghĩa là vận, may mắn.",
+        "Explanation": "Chỉ vận may hoặc vận số. 運がいい là may mắn, còn 運が開ける là vận may bắt đầu mở ra.",
         "UsageNotes": null
       },
       "Examples": {

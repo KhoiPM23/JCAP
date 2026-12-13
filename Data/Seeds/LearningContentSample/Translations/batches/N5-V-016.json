@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 từ và 40 câu nguồn. Dùng lại bản dịch câu 214855, 223642 và 214120.",
-    "Mục ズボン ghi cách diễn đạt tự nhiên hơn cho câu 202838."
+    "Mục ズボン ghi cách diễn đạt tự nhiên hơn cho câu 202838.",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo dữ liệu nguồn. Mục b48d0c99d4 có gloss nguồn economy và nhãn từ loại của 節倹. Hai câu Nhật minh họa 石鹸; giữ nghĩa xà phòng ở mục N5 và ghi chú hai cách viết cùng cách đọc. Đối chiếu https://kotobank.jp/word/石鹸-87235 và https://kokugo.jitenon.jp/word/p27932 ."
   ],
   "Entries": [
     {
@@ -62,7 +63,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "113365": "Anh ấy sưởi ấm người bên lò sưởi.",
+        "113365": "Anh ấy sưởi ấm bên lò sưởi.",
         "157236": "Tôi trả giá mười đô la cho chiếc lò sưởi cũ."
       },
       "SourceHash": "edce4e88057554ef86ccdb6d818b740e80c640c2645c3b102891ac031c465916"
@@ -78,7 +79,7 @@
       },
       "Examples": {
         "214525": "Cho tôi xin một cái thìa được không ạ?",
-        "214526": "Thiếu một cái thìa."
+        "214526": "Không có thìa."
       },
       "SourceHash": "fe2ed58571b0b540580ee15330093a12e74597a31a68071816cead896697cad1"
     },
@@ -137,7 +138,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "201568": "Sao anh ấy lại từng sống ở Mỹ?",
+        "201568": "Sao hồi đó lại sống ở Mỹ vậy?",
         "224491": "Trước đây anh/chị từng sống ở đây à?"
       },
       "SourceHash": "872aa6598585097d933ea4a740dbc3008dd840ee954c7d816805fed802a3568a"
@@ -239,7 +240,7 @@
         "Meaning": "Xà phòng",
         "PartOfSpeech": "Danh từ",
         "Explanation": "せっけん có thể viết là 石鹸. せっけんで手を洗う nghĩa là rửa tay bằng xà phòng. だらけ chỉ việc dính đầy thứ gì.",
-        "UsageNotes": null
+        "UsageNotes": "石鹸 (xà phòng) và 節倹 (tiết kiệm, tằn tiện) cùng đọc là せっけん. Hai câu ví dụ ở đây dùng nghĩa xà phòng."
       },
       "Examples": {
         "214032": "Đừng chạm vào tôi bằng đôi tay đầy xà phòng.",

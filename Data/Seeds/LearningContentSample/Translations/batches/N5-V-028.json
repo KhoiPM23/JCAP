@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 từ và 39 câu theo bản Nhật. Dùng lại năm câu đã dịch.",
-    "Câu 219866 được dịch theo dạng trần thuật của bản Nhật."
+    "Câu 219866 được dịch theo dạng trần thuật của bản Nhật.",
+    "Rà soát lần hai 20 mục và 39 ví dụ tiếng Nhật theo dữ liệu nguồn. Đối chiếu cách dùng 〜てほしい tại https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201507.html . Thống nhất bản dịch câu 81634 ở hai mục 本 và 入れる."
   ],
   "Entries": [
     {
@@ -12,9 +13,9 @@
       "ExternalId": "418493d941",
       "Fields": {
         "Meaning": "Muốn có, mong có",
-        "PartOfSpeech": "Tính từ đuôi い",
+        "PartOfSpeech": "Tính từ đuôi い, có thể dùng bổ trợ sau thể て",
         "Explanation": "欲しい thường đi với vật ＋ が để nói muốn có vật đó. 欲しがる diễn tả mong muốn biểu hiện ra của người khác.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng 〜てほしい khi muốn ai đó làm gì, như 来てほしい (muốn ai đó đến)."
       },
       "Examples": {
         "79360": "Bạn tôi muốn có một chiếc ô tô riêng.",
@@ -47,8 +48,8 @@
         "UsageNotes": null
       },
       "Examples": {
-        "102553": "Anh ấy to béo vậy mà giọng lại mảnh.",
-        "237482": "Hãy yêu tôi nhẹ nhàng và lâu dài."
+        "102553": "Anh ấy to béo vậy mà giọng lại nhỏ và yếu.",
+        "237482": "Hãy dành cho tôi chút tình yêu bền lâu."
       },
       "SourceHash": "c053915645ac2d879183f1ce0e3dac41d7e056a421d2df106544952e53312729"
     },
@@ -78,7 +79,7 @@
       },
       "Examples": {
         "197388": "Đi đến khách sạn Hilton hết bao nhiêu tiền?",
-        "232725": "Bạn đang ở khách sạn này phải không?"
+        "232725": "Anh/chị là khách lưu trú ở khách sạn này phải không?"
       },
       "SourceHash": "4bc2735f58e05b8592a5f70514c40168d9416d91a8572da95382441df92791ac"
     },
@@ -92,7 +93,7 @@
         "UsageNotes": "Câu về whisky dùng 本 làm đơn vị đếm chai."
       },
       "Examples": {
-        "81634": "Xin đừng đặt sách lộn đầu.",
+        "81634": "Xin đừng xếp sách lộn đầu khi cho vào.",
         "228339": "Tôi có một chai whisky."
       },
       "SourceHash": "3f6642bd4018b4f1d1513576bf3322cdb5d5c53fa65583a828f9cde1b2da66aa"

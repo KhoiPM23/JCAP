@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật."
+    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật.",
+    "Rà soát lần hai 5 mẫu và 10 ví dụ Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -13,7 +14,7 @@
         "Meaning": "Xin đừng làm gì",
         "Formation": "Động từ thể ない ＋ でください",
         "Explanation": "Mẫu này dùng để lịch sự yêu cầu người nghe không làm một việc. 撮らないでください nghĩa là xin đừng chụp.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng thể ない thông thường, như 入らないでください (xin đừng vào). Trong hội thoại thân mật, có thể lược ください, như 入らないで (đừng vào)."
       },
       "Examples": {
         "naide-kudasai:example:1": "Xin đừng chụp ảnh ở đây.",
@@ -28,7 +29,7 @@
         "Meaning": "Phải làm gì",
         "Formation": "Động từ thể ない ＋ といけない／といけません",
         "Explanation": "Mẫu này diễn tả nghĩa vụ hoặc việc cần làm. Có thể hiểu là nếu không làm thì không được, nên phải làm.",
-        "UsageNotes": "いけません là dạng lịch sự."
+        "UsageNotes": "いけません là dạng lịch sự. Trong hội thoại thân mật, có thể lược phần sau: もう行かないと (tôi phải đi rồi)."
       },
       "Examples": {
         "naito-ikenai:example:1": "Ngày mai tôi phải dậy sớm.",
@@ -43,7 +44,7 @@
         "Meaning": "Tốt hơn là đừng làm gì",
         "Formation": "Động từ thể ない ＋ ほうがいい",
         "Explanation": "Dùng mẫu này để khuyên người nghe tránh một việc. Có thể nêu điều kiện trước, như 熱があるなら (nếu bị sốt).",
-        "UsageNotes": null
+        "UsageNotes": "Lời khuyên tránh một việc dùng thể ない, như 食べないほうがいい. Khi khuyên nên làm, mẫu tương ứng thường dùng thể た, như 食べたほうがいい."
       },
       "Examples": {
         "nai-hou-ga-ii:example:1": "Bạn không nên uống cà phê vào đêm muộn.",
@@ -58,7 +59,7 @@
         "Meaning": "Phải làm, cần làm (thân mật)",
         "Formation": "Động từ thể ない: đổi ない thành なくちゃ hoặc なきゃ",
         "Explanation": "なくちゃ rút gọn từ なくては, còn なきゃ rút gọn từ なければ. Trong hội thoại, phần diễn tả nghĩa vụ ở sau thường được lược mà câu vẫn mang nghĩa phải làm.",
-        "UsageNotes": null
+        "UsageNotes": "なくちゃ và なきゃ dùng trong lời nói thân mật. Trong tình huống trang trọng, có thể dùng dạng đầy đủ như なくてはいけません hoặc なければなりません."
       },
       "Examples": {
         "nakucha:example:1": "Tôi phải về rồi.",
@@ -73,7 +74,7 @@
         "Meaning": "Phải làm gì",
         "Formation": "Động từ thể ない: đổi ない thành なくて ＋ はいけない／はいけません",
         "Explanation": "Dùng mẫu này khi một hành động là cần thiết hoặc bắt buộc. 〜なくてはいけません là cách nói lịch sự.",
-        "UsageNotes": null
+        "UsageNotes": "なくてはいけない nghĩa là phải làm; てはいけない nghĩa là không được làm. Trong hội thoại thân mật, なくては có thể rút thành なくちゃ."
       },
       "Examples": {
         "nakute-wa-ikenai:example:1": "Học sinh phải học mỗi ngày.",

@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Bổ sung ví dụ song ngữ cho 逆 và phân biệt cách dùng 急激, 急速, 急に. Mục không có câu ví dụ từ nguồn: 逆."
   ],
   "Entries": [
     {
@@ -40,9 +41,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "8e2ffbbcc1",
       "Fields": {
-        "Meaning": "Câu hỏi, nghi vấn",
+        "Meaning": "Thắc mắc, nghi vấn, sự hoài nghi",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "疑問（ぎもん）có nghĩa là câu hỏi, nghi vấn.",
+        "Explanation": "Chỉ điều mình chưa hiểu hoặc còn nghi ngờ. 疑問の余地がない là không có chỗ cho sự nghi ngờ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,8 +58,8 @@
       "Fields": {
         "Meaning": "Ngược, trái lại, chiều ngược",
         "PartOfSpeech": "Bổ nghĩa với の, tính từ đuôi な, Danh từ",
-        "Explanation": "逆（ぎゃく）có nghĩa là ngược, trái lại, chiều ngược.",
-        "UsageNotes": null
+        "Explanation": "Chỉ chiều hướng hoặc kết quả ngược với dự kiến. 逆に thường có nghĩa là trái lại hoặc theo chiều ngược lại.",
+        "UsageNotes": "Ví dụ bổ sung: 駅へ行くつもりだったのに、逆の方向へ歩いていた。 → Tôi định đi đến ga mà lại đang đi bộ theo hướng ngược lại."
       },
       "Examples": {},
       "SourceHash": "2b0064eb8933d9e3b6945a2072d7938b2a7caeb8d0328d81c8579939a8c666e1"
@@ -103,7 +104,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "126968": "Trái Đất có dạng gần như hình cầu.",
+        "126968": "Trái Đất có dạng giống một hình cầu.",
         "182377": "Quả bóng lăn xuống suối."
       },
       "SourceHash": "36081a8560d5ee1f8bffd2ed76b0d138d61be9349130b15900df16cc9bd0b846"
@@ -114,12 +115,12 @@
       "Fields": {
         "Meaning": "Cấp, hạng, lớp",
         "PartOfSpeech": "Danh từ, trợ số từ",
-        "Explanation": "級（きゅう）có nghĩa là cấp, hạng, lớp.",
+        "Explanation": "Chỉ cấp, hạng hoặc bậc trong một hệ thống phân loại. Trong ví dụ, ４級 là cấp 4 của một kỳ thi hoặc hệ thống xếp hạng. Số lớp phổ thông ở Nhật thường dùng ～年生.",
         "UsageNotes": null
       },
       "Examples": {
         "115300": "Cậu ấy đang học lớp 10.",
-        "542960": "Bạn nhớ được bao nhiêu chữ kanji cấp 4?"
+        "542960": "Bạn nhớ được bao nhiêu chữ kanji ở cấp 4?"
       },
       "SourceHash": "ec5ce3b39a02602278a6b8751cf5b671b55ce729e88e0a185570b1500d9d9d74"
     },
@@ -129,12 +130,12 @@
       "Fields": {
         "Meaning": "Cũ, trước đây",
         "PartOfSpeech": "Tiền tố",
-        "Explanation": "旧（きゅう）có nghĩa là cũ, trước đây.",
+        "Explanation": "Tiền tố đặt trước tên gọi để chỉ phiên bản cũ hoặc tên trước đây. 旧トンネル là đường hầm cũ, đối lập với 新トンネル là đường hầm mới.",
         "UsageNotes": null
       },
       "Examples": {
         "145302": "Đường hầm mới dài gấp đôi đường hầm cũ.",
-        "183956": "Giới chức đang theo dõi diễn biến việc sửa đổi các quy định cũ."
+        "183956": "Các viên chức đang theo dõi diễn biến việc sửa đổi các quy định cũ."
       },
       "SourceHash": "03895aefe37861e176b14f590276698246a58a7caa1ad8b24672072369b45ae6"
     },
@@ -174,7 +175,7 @@
       "Fields": {
         "Meaning": "Đột ngột, mạnh, nhanh chóng",
         "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "急激（きゅうげき）có nghĩa là đột ngột, mạnh, nhanh chóng.",
+        "Explanation": "Nhấn vào sự thay đổi xảy ra rất nhanh và mạnh, thường trong thời gian ngắn. 急激な変化 là sự thay đổi đột ngột và rõ rệt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -219,7 +220,7 @@
       "Fields": {
         "Meaning": "Nhanh, mau chóng",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "急速（きゅうそく）có nghĩa là nhanh, mau chóng.",
+        "Explanation": "Nhấn vào tốc độ nhanh của sự phát triển, tiến triển hoặc thay đổi. 急速に発展する là phát triển nhanh chóng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -238,7 +239,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "108466": "Anh ấy đột nhiên quay sang tỏ thái độ thách thức.",
+        "108466": "Anh ấy bỗng trở nên ngang ngược.",
         "183215": "Vì lo nghĩ, anh ấy bỗng trông già hẳn đi."
       },
       "SourceHash": "1be288100f9a7f12b1b31a9caca0410cef106c29083ad70e3e73b8cbda0770bc"
@@ -283,7 +284,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "180312": "Tôi nên làm gì về sách giáo khoa ạ?",
+        "180312": "Còn sách giáo khoa thì tôi nên làm thế nào ạ?",
         "180314": "Hãy mở sách giáo khoa trang 50."
       },
       "SourceHash": "d90a04d1b8e1c14e66c4ef334c646b8645f4438c02ad80240b1e822c6718ba0b"

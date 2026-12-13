@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu て済む tại https://www.japanesejlpt.com/learn-japanese/n3-grammar/te-sumu/.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu hai dạng てしょうがない và てしかたがない tại https://bunpro.jp/ja/grammar_points/432."
   ],
   "Entries": [
     {
@@ -12,12 +14,12 @@
       "Fields": {
         "Meaning": "Nếu có thể, nếu được",
         "Formation": "できれば／できたら ＋ mong muốn hoặc lời nhờ",
-        "Explanation": "Nêu mong muốn có điều kiện với giọng nhẹ nhàng.",
-        "UsageNotes": null
+        "Explanation": "Đặt trước một lời nhờ hoặc mong muốn để cho người nghe biết họ có thể từ chối nếu không thuận tiện.",
+        "UsageNotes": "Cả hai cách đều để người nghe cân nhắc tùy khả năng hoặc sự thuận tiện. できれば hơi trang trọng hơn, còn できたら thường gặp trong hội thoại thân mật."
       },
       "Examples": {
-        "dekireba-dekitara:example:1": "Nếu được, tôi mong nhận phản hồi chậm nhất vào ngày mai.",
-        "dekireba-dekitara:example:2": "Nếu bạn đến sớm một chút được thì tốt quá."
+        "dekireba-dekitara:example:1": "Nếu được, tôi mong nhận được phản hồi chậm nhất là ngày mai.",
+        "dekireba-dekitara:example:2": "Nếu bạn có thể đến sớm một chút thì sẽ giúp tôi rất nhiều."
       },
       "SourceHash": "b5bcb87de3dc80869cd6697ee12c999d5efb2769c24e42c6e558dc9114ccbcff"
     },
@@ -25,10 +27,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "te-goran",
       "Fields": {
-        "Meaning": "Thử làm xem, xem kìa",
+        "Meaning": "Thử làm xem, hãy làm xem",
         "Formation": "Động từ thể て ＋ ごらん",
         "Explanation": "Khuyến khích người nghe thử làm, thường khi nói với người nhỏ tuổi hoặc thân thiết.",
-        "UsageNotes": null
+        "UsageNotes": "Thường dùng khi người lớn nói với trẻ em hoặc khi nói với người thân thiết. 見てごらん là «nhìn thử xem»."
       },
       "Examples": {
         "te-goran:example:1": "Không khó đâu, con thử tự làm xem.",
@@ -41,9 +43,9 @@
       "ExternalId": "te-shou-ga-nai",
       "Fields": {
         "Meaning": "Rất, đến mức không chịu nổi",
-        "Formation": "Dạng て／で ＋ しょうがない／しかたがない",
-        "Explanation": "Nhấn mạnh cảm giác hoặc cảm xúc mạnh khó kiềm chế.",
-        "UsageNotes": null
+        "Formation": "Động từ thể て hoặc tính từ đuôi い dạng くて ＋ しょうがない／しかたがない\nTính từ đuôi な dạng で ＋ しょうがない／しかたがない",
+        "Explanation": "Nhấn mạnh cảm giác hoặc cảm xúc mạnh đến mức khó chịu đựng hoặc khó gạt khỏi đầu. Thường dùng khi nói về cảm nhận của chính người nói.",
+        "UsageNotes": "Hai dạng gần như cùng nghĩa. しょうがない thường nghe thân mật hơn. Mẫu này nhấn cảm giác, cảm xúc hoặc mong muốn mạnh khó kìm, chẳng hạn 眠くてしょうがない (buồn ngủ không chịu nổi)."
       },
       "Examples": {
         "te-shou-ga-nai:example:1": "Từ sáng chưa ăn gì nên tôi đói cồn cào.",
@@ -56,13 +58,13 @@
       "ExternalId": "te-sumu",
       "Fields": {
         "Meaning": "Chỉ cần… là xong",
-        "Formation": "Cách xử lý ＋ で済む／động từ thể từ điển ＋ だけで済む／động từ thể て ＋ 済む",
-        "Explanation": "Nêu cách xử lý đủ để giải quyết việc mà không cần làm thêm.",
-        "UsageNotes": null
+        "Formation": "Danh từ chỉ cách xử lý ＋ で済む\nĐộng từ thể て ＋ 済む／động từ thể từ điển ＋ だけで済む",
+        "Explanation": "Nêu mức xử lý đủ để giải quyết việc, thường ít công sức, chi phí hoặc rắc rối hơn dự tính.",
+        "UsageNotes": "Ví dụ, 電話で済む là xử lý được chỉ bằng một cuộc gọi. 消毒するだけで済む là chỉ cần sát trùng."
       },
       "Examples": {
         "te-sumu:example:1": "Vết thương nhẹ nên chỉ cần sát trùng là xong.",
-        "te-sumu:example:2": "Hôm nay tôi chỉ có những việc giải quyết được qua điện thoại."
+        "te-sumu:example:2": "Hôm nay tôi chỉ có những việc xử lý được qua điện thoại."
       },
       "SourceHash": "505e2b476390e7a2e6499b8f03cb87340d7a4b4605135cc21bebe85319ef79c7"
     },
@@ -73,7 +75,7 @@
         "Meaning": "Vậy thì, thôi nhé",
         "Formation": "では／それでは／じゃあ ＋ câu tiếp theo",
         "Explanation": "Chuyển sang việc tiếp theo hoặc kết thúc cuộc trò chuyện. じゃあ thân mật hơn.",
-        "UsageNotes": null
+        "UsageNotes": "では và それでは dùng được khi chuyển phần trong cuộc họp, còn じゃあ thường gặp trong lời chào hoặc chuyển ý thân mật."
       },
       "Examples": {
         "dewa-soredewa:example:1": "Vậy thì bắt đầu cuộc họp hôm nay nhé.",

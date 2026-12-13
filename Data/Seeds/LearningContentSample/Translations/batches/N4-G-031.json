@@ -3,17 +3,19 @@
   "Level": "N4",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nội dung tiếng Việt, cấu trúc hoặc từ loại, ghi chú và toàn bộ câu ví dụ. Đối chiếu điều kiện ～ば tại https://coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/083.html. Làm rõ hai cấu trúc của ばかり và cách nối với 場合.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu các cách diễn đạt điều kiện với TUFS tại https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/083.html."
   ],
   "Entries": [
     {
       "SourceKey": "nihongo-mono",
       "ExternalId": "no-you-ni-no-you-na",
       "Fields": {
-        "Meaning": "Như, giống như",
-        "Formation": "Danh từ ＋ のように ＋ vị ngữ／のような ＋ danh từ",
-        "Explanation": "ように bổ nghĩa vị ngữ, còn ような bổ nghĩa danh từ.",
-        "UsageNotes": null
+        "Meaning": "Như…, giống như…",
+        "Formation": "Danh từ ＋ のように ＋ động từ hoặc tính từ\nDanh từ ＋ のような ＋ danh từ",
+        "Explanation": "Dùng danh từ làm hình ảnh so sánh. のように bổ nghĩa cách làm hoặc mức độ của một đặc điểm. のような đứng trước danh từ được mô tả.",
+        "UsageNotes": "雪のような白い花 có thể dịch là «những bông hoa trắng như tuyết»."
       },
       "Examples": {
         "no-you-ni-no-you-na:example:1": "Cô ấy hát hay như ca sĩ.",
@@ -26,12 +28,12 @@
       "ExternalId": "ba",
       "Fields": {
         "Meaning": "Nếu… thì",
-        "Formation": "Động từ nhóm 1: hàng え ＋ ば／nhóm 2: bỏ る ＋ れば／tính từ い: bỏ い ＋ ければ",
-        "Explanation": "Nêu điều kiện để kết quả ở vế sau xảy ra. する thành すれば và 来る thành 来れば.",
-        "UsageNotes": null
+        "Formation": "Động từ nhóm 1: đổi âm cuối sang âm có nguyên âm e rồi thêm ば, như 押す → 押せば\nĐộng từ nhóm 2: bỏ る ＋ れば\nする → すれば／来る（くる） → 来れば（くれば）\nTính từ い: bỏ い ＋ ければ\nDạng phủ định: ～なければ",
+        "Explanation": "Nêu điều kiện để sự việc ở vế sau xảy ra. Với danh từ hoặc tính từ な, có thể dùng ～なら hoặc ～であれば.",
+        "UsageNotes": "～ば thường nêu điều kiện chung hoặc giả định. Nếu lời nhờ gắn với một việc cụ thể sắp diễn ra, ～たら thường tự nhiên hơn, như 駅に着いたら電話してください. Dạng điều kiện phủ định là ～なければ."
       },
       "Examples": {
-        "ba:example:1": "Nếu sang xuân thì hoa anh đào sẽ nở.",
+        "ba:example:1": "Khi sang xuân, hoa anh đào sẽ nở.",
         "ba:example:2": "Nếu bấm nút thì đèn sẽ sáng."
       },
       "SourceHash": "3334fc3ba38e46bd8a8515308f165394eb58d942b3f7286ac37b61f8e79fefd5"
@@ -42,8 +44,8 @@
       "Fields": {
         "Meaning": "Còn… thì, A… nhưng B…",
         "Formation": "A ＋ は ＋ vị ngữ ＋ が、B ＋ は ＋ vị ngữ",
-        "Explanation": "Hai trợ từ は đặt hai đối tượng hoặc thời điểm vào thế đối chiếu.",
-        "UsageNotes": null
+        "Explanation": "Nhắc riêng hai đối tượng hoặc thời điểm bằng は để đối chiếu. が nối hai nhận xét có nội dung tương phản.",
+        "UsageNotes": "Có thể dùng trong câu thể thường hoặc thể lịch sự. Ở cả hai ví dụ, vế sau có は riêng để nêu đối tượng thứ hai."
       },
       "Examples": {
         "wa-ga-wa:example:1": "Tôi ăn thịt, còn cá thì không ăn.",
@@ -56,9 +58,9 @@
       "ExternalId": "baai-wa",
       "Fields": {
         "Meaning": "Trong trường hợp",
-        "Formation": "Danh từ ＋ の場合は／mệnh đề bổ nghĩa ＋ 場合は",
+        "Formation": "Danh từ ＋ の場合は／gốc tính từ な ＋ な場合は\nĐộng từ hoặc tính từ い thể thường ＋ 場合は",
         "Explanation": "Nêu tình huống áp dụng một quy định, hướng dẫn hoặc cách xử lý.",
-        "UsageNotes": null
+        "UsageNotes": "Thường gặp trong hướng dẫn và quy định. Chẳng hạn 分からない場合は nghĩa là «trường hợp không hiểu» hoặc «nếu không hiểu»."
       },
       "Examples": {
         "baai-wa:example:1": "Nếu trời mưa, trận đấu sẽ bị hủy.",
@@ -70,14 +72,14 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "bakari",
       "Fields": {
-        "Meaning": "Toàn, chỉ suốt ngày",
-        "Formation": "Danh từ ＋ ばかり／động từ thể て ＋ ばかりいる",
-        "Explanation": "Nhấn mạnh một thứ chiếm phần lớn hoặc một việc cứ lặp đi lặp lại.",
-        "UsageNotes": null
+        "Meaning": "Toàn, chỉ, cứ làm mãi",
+        "Formation": "Danh từ ＋ ばかり\nĐộng từ thể て ＋ ばかりいる",
+        "Explanation": "Nhấn việc một thứ chiếm phần lớn hoặc một hành động lặp quá nhiều. Tùy ngữ cảnh, có thể mang sắc thái phê bình.",
+        "UsageNotes": "ゲームばかりしている dùng danh từ＋ばかり rồi mới đến động từ. 食べてばかりいる dùng trực tiếp động từ thể て＋ばかりいる."
       },
       "Examples": {
         "bakari:example:1": "Em trai tôi suốt ngày chơi game.",
-        "bakari:example:2": "Đừng chỉ ăn đồ ngọt."
+        "bakari:example:2": "Đừng ăn toàn đồ ngọt."
       },
       "SourceHash": "efbd34502be7c2989c9dd4708e00b944afe53cf6fd8dd7110a5fb0312e42a305"
     }

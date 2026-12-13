@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn.",
+    "Rà soát lần hai 5 mục và 10 ví dụ Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -13,7 +14,7 @@
         "Meaning": "Cũng, cả",
         "Formation": "Danh từ ＋ も\nDanh từ A ＋ も ＋ danh từ B ＋ も",
         "Explanation": "も thêm một người hoặc vật vào nhóm có cùng đặc điểm. Lặp も để nói cả A lẫn B.",
-        "UsageNotes": null
+        "UsageNotes": "も thường thay は, が hoặc を trong mẫu này, như 私も (tôi cũng). Với động từ phủ định, 私も行きません nghĩa là tôi cũng không đi."
       },
       "Examples": {
         "mo:example:1": "Tôi cũng là sinh viên.",
@@ -28,7 +29,7 @@
         "Meaning": "Đã, rồi, không còn",
         "Formation": "もう ＋ câu khẳng định hoặc phủ định",
         "Explanation": "もう với khẳng định thường báo việc đã xảy ra. Với phủ định, nó thường cho biết trạng thái trước đó đã chấm dứt.",
-        "UsageNotes": null
+        "UsageNotes": "もう子供ではありません nghĩa là không còn là trẻ con nữa. もう còn có nghĩa ‘thêm’ trước một lượng, như もう一つ (thêm một cái)."
       },
       "Examples": {
         "mou:example:1": "Tôi ăn trưa rồi.",
@@ -43,11 +44,11 @@
         "Meaning": "Nhận, được cho",
         "Formation": "Người nhận ＋ は／が ＋ người cho ＋ に／から ＋ vật ＋ を ＋ もらう",
         "Explanation": "もらう diễn tả việc nhận từ phía người nhận. Có thể lược người nhận nếu đã rõ.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng に hoặc から cho người cho. Trong もらう, chủ ngữ là người nhận; trong くれる, chủ ngữ là người cho."
       },
       "Examples": {
         "morau:example:1": "Tôi được bạn tặng một cuốn sách.",
-        "morau:example:2": "Tôi nhận một chiếc xe đạp cũ từ chị gái."
+        "morau:example:2": "Tôi được chị gái cho một chiếc xe đạp cũ."
       },
       "SourceHash": "bf2e8ceb9ae4a9244bf5a3f597f80068258a420e69568909c822eb39dd6975ab"
     },
@@ -58,7 +59,7 @@
         "Meaning": "Và những thứ như",
         "Formation": "Danh từ A ＋ や ＋ danh từ B（＋ など）",
         "Explanation": "や nêu một vài ví dụ trong danh sách còn có thể có những mục khác. Có thể thêm など để làm rõ ý liệt kê mở.",
-        "UsageNotes": null
+        "UsageNotes": "や nêu một vài mục làm ví dụ. Dùng と khi muốn nêu đủ các mục cần kể. Có thể thêm など ở cuối cụm với や để nói ‘vân vân’."
       },
       "Examples": {
         "ya:example:1": "Trên bàn có sách, vở và những thứ tương tự.",
@@ -73,7 +74,7 @@
         "Meaning": "Đấy, nhé (báo tin hoặc nhấn mạnh)",
         "Formation": "Câu ＋ よ",
         "Explanation": "よ đứng cuối câu khi người nói muốn báo thông tin, lưu ý hoặc nhấn mạnh điều người nghe có thể chưa biết.",
-        "UsageNotes": null
+        "UsageNotes": "よ có thể báo điều người nghe chưa biết hoặc nhấn mạnh lời nhắc. ね thường dùng khi muốn chia sẻ nhận xét hoặc hỏi người nghe có đồng tình không."
       },
       "Examples": {
         "yo:example:1": "Bánh ở tiệm này ngon đấy.",

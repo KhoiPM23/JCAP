@@ -6,7 +6,8 @@
     "Đối chiếu từng mục và 36 câu ví dụ theo nguyên bản tiếng Nhật. Bản dịch do AI biên soạn và tự rà soát.",
     "Nguồn không có ví dụ cho あれ và いいえ. Giữ danh sách ví dụ trống cho hai mục này.",
     "Mục 一日 giữ cách đọc いちにち cho nghĩa chỉ thời lượng. Ghi rõ ついたち là cách đọc khi chỉ ngày mùng một. Đối chiếu tài liệu Cơ quan Văn hóa Nhật Bản tại https://www.bunka.go.jp/seisaku/kokugo_nihongo/kyoiku/seikatsusha/h25_nihongo_program_a/pdf/a_25.pdf",
-    "Hai ví dụ của 忙しい đều chỉ sự bận rộn. Câu 235804 lược đối tượng được yêu cầu nên bản dịch giữ cách diễn đạt chung."
+    "Hai ví dụ của 忙しい đều chỉ sự bận rộn. Câu 235804 lược đối tượng được yêu cầu nên bản dịch giữ cách diễn đạt chung.",
+    "Rà soát lần hai 20 mục và 36 ví dụ tiếng Nhật theo bản ghi nguồn."
   ],
   "Entries": [
     {
@@ -84,11 +85,11 @@
       "Fields": {
         "Meaning": "Nhà, nhà ở",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "家（いえ）chỉ căn nhà hoặc nơi mình ở. 家にいる nghĩa là ở nhà, còn 家に帰る nghĩa là về nhà.",
+        "Explanation": "家（いえ）chỉ căn nhà hoặc nơi mình ở. 家が見える nghĩa là nhìn thấy một căn nhà, còn 家に帰る là về nhà.",
         "UsageNotes": "家 cũng có thể đọc là うち trong một số ngữ cảnh. Mục này dùng cách đọc いえ."
       },
       "Examples": {
-        "80048": "Có thể nhìn thấy một căn nhà giữa những hàng cây.",
+        "80048": "Có thể nhìn thấy một căn nhà giữa lùm cây.",
         "83093": "Mẹ tôi đâu phải lúc nào cũng ở nhà."
       },
       "SourceHash": "0f2fd92aecb65aa33d4c76ec890be223f629b81965813ff459212fd3cb65c3ff"
@@ -238,7 +239,7 @@
         "UsageNotes": "Cách đọc thay đổi theo từ ghép và đơn vị đếm, như 一本（いっぽん）và 一人（ひとり）."
       },
       "Examples": {
-        "218179": "Đây là nhà hàng Ấn Độ ngon nhất Tokyo.",
+        "218179": "Đây là nhà hàng Ấn Độ số một ở Tokyo.",
         "223472": "Hãy đi dọc con đường này một dặm."
       },
       "SourceHash": "32f1b4763b9651360769af1927b477f6f61bfe887a45c7eedafa36f0b36f6fb1"

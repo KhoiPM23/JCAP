@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn.",
+    "Rà soát lần hai 20 mục và 38 ví dụ Nhật theo dữ liệu nguồn. 以下 và 以上 tính cả mốc đã nêu. Đối chiếu từ loại 安心 tại https://kotobank.jp/word/安心-29217 ."
   ],
   "Entries": [
     {
@@ -11,9 +12,9 @@
       "ExternalId": "1056f23586",
       "Fields": {
         "Meaning": "Xin lỗi, tạ lỗi",
-        "PartOfSpeech": "Động từ nhóm 1, tự động từ",
+        "PartOfSpeech": "Động từ nhóm 1, tự động từ hoặc tha động từ",
         "Explanation": "謝る（あやまる）chỉ hành động xin lỗi. Người được xin lỗi thường đi với に.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng 人に謝る để nói xin lỗi ai. Cũng có thể dùng を cho việc mình xin lỗi, như 無礼を謝る (xin lỗi vì đã vô lễ)."
       },
       "Examples": {
         "77695": "Dù không có lỗi, bạn vẫn nên xin lỗi.",
@@ -53,8 +54,8 @@
       "ExternalId": "d06643e4e1",
       "Fields": {
         "Meaning": "Yên tâm, an tâm",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "安心（あんしん）chỉ trạng thái hết lo. 安心する nghĩa là cảm thấy yên tâm.",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な, động từ với する",
+        "Explanation": "安心（あんしん）chỉ cảm giác yên tâm. 安心する là trở nên yên tâm, còn 安心だ nói rằng có thể yên tâm trong tình huống đang xét.",
         "UsageNotes": null
       },
       "Examples": {
@@ -115,7 +116,7 @@
         "Meaning": "Trở xuống, không quá, dưới đây",
         "PartOfSpeech": "Danh từ, từ chỉ giới hạn",
         "Explanation": "以下（いか）sau một số bao gồm cả mốc đó. 以下の通り nghĩa là như trình bày dưới đây.",
-        "UsageNotes": null
+        "UsageNotes": "1000円以下 nghĩa là tối đa 1.000 yên, kể cả đúng 1.000 yên. 1000円未満 mới chỉ mức dưới 1.000 yên."
       },
       "Examples": {
         "191220": "Tôi xin đặt hàng như sau.",
@@ -217,10 +218,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "13ab63d79a",
       "Fields": {
-        "Meaning": "Trở lên, vượt mức, hết",
+        "Meaning": "Từ… trở lên; quá mức (trong 必要以上); hết (kết lời)",
         "PartOfSpeech": "Danh từ, từ chỉ giới hạn",
         "Explanation": "以上（いじょう）sau một số thường bao gồm cả mốc đó. 必要以上 nghĩa là quá mức cần thiết. 以上です có thể báo đã trình bày hết.",
-        "UsageNotes": null
+        "UsageNotes": "1000円以上 bao gồm cả mức 1.000 yên. 1000円を超える diễn tả mức lớn hơn 1.000 yên."
       },
       "Examples": {
         "85431": "Đừng tiêu nhiều tiền hơn mức cần thiết.",
@@ -239,7 +240,7 @@
       },
       "Examples": {
         "143705": "Mang cho tôi một ít nước, nhanh lên.",
-        "198784": "Nick vội lên để kịp xe buýt."
+        "198784": "Nick vội vã để kịp chuyến xe buýt."
       },
       "SourceHash": "c4c8ad7ffa044b0c3000d1188abdf6124a3d2c96c655d5f88d3985477e8c511f"
     },

@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu chức năng phó từ của ちゃんと theo https://ndlsearch.ndl.go.jp/books/R000000025-I012420003283288. Làm rõ cách đọc 中 và nghĩa bóng của 中心."
   ],
   "Entries": [
     {
@@ -12,8 +13,8 @@
       "Fields": {
         "Meaning": "Trí thông minh, năng lực nhận thức",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "知能（ちのう）có nghĩa là trí thông minh, năng lực nhận thức.",
-        "UsageNotes": null
+        "Explanation": "Chỉ năng lực hiểu, học và xử lý thông tin. 知能が高い nghĩa là có năng lực nhận thức cao.",
+        "UsageNotes": "Câu nguồn so sánh con người với động vật theo cách nói khái quát."
       },
       "Examples": {
         "144312": "Con người đều có trí thông minh cao hơn động vật.",
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Đường chân trời trên đất liền",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "地平線（ちへいせん）có nghĩa là đường chân trời trên đất liền.",
+        "Explanation": "Chỉ đường nhìn thấy giữa mặt đất và bầu trời. Khi nói đường ngăn mặt biển và bầu trời, tiếng Nhật thường dùng 水平線.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,12 +43,12 @@
       "Fields": {
         "Meaning": "Địa phương, vùng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "地方（ちほう）có nghĩa là địa phương, vùng.",
+        "Explanation": "Chỉ một vùng địa lý như 東北地方 hoặc địa phương khi nói về bản tin, cơ quan hay sự kiện tại một vùng nhất định.",
         "UsageNotes": null
       },
       "Examples": {
         "107061": "Mùa hè năm nay anh ấy đi du lịch vùng Tōhoku.",
-        "204987": "Tin đó có trên bản tin địa phương."
+        "204987": "Tin đó xuất hiện trong bản tin địa phương."
       },
       "SourceHash": "d07f604833b90d0fdd431bad2bf3ebb2b08ce34634655d0ee9168342e335fb83"
     },
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Trà, màu nâu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "茶（ちゃ）có nghĩa là trà, màu nâu.",
+        "Explanation": "Chỉ trà. Trong ngữ cảnh mô tả màu sắc, 茶 có thể là cách nói ngắn của 茶色, nghĩa là màu nâu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Cơ hội",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "チャンス（チャンス）có nghĩa là cơ hội.",
+        "Explanation": "Chỉ dịp thuận lợi để làm việc gì. チャンスをつかむ là nắm lấy cơ hội.",
         "UsageNotes": null
       },
       "Examples": {
@@ -86,8 +87,8 @@
       "ExternalId": "5c3831a496",
       "Fields": {
         "Meaning": "Đúng cách, đàng hoàng, rõ",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "ちゃんと（ちゃんと）có nghĩa là đúng cách, đàng hoàng, rõ.",
+        "PartOfSpeech": "Phó từ, dùng trong ちゃんとする",
+        "Explanation": "Chỉ việc làm đúng cách, đầy đủ, cẩn thận hoặc nắm chắc điều gì. ちゃんとした là chỉnh tề, đàng hoàng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -100,14 +101,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "06b85de79a",
       "Fields": {
-        "Meaning": "Trong số, trong lúc",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "Sau số lượng, đọc ちゅう để chỉ trong số. Sau danh từ như 旅行, đọc ちゅう để chỉ đang trong một hoạt động.",
+        "Meaning": "Trong số, đang trong, đang diễn ra",
+        "PartOfSpeech": "Danh từ, hậu tố",
+        "Explanation": "Sau số lượng, ～中 đọc ちゅう khi chỉ trong tổng số. Sau một danh từ chỉ hoạt động, 旅行中 nghĩa là đang đi du lịch. Có những từ đọc じゅう khi bao quát toàn bộ, như 一日中 là suốt cả ngày.",
         "UsageNotes": null
       },
       "Examples": {
         "98997": "Anh ấy bị ốm trong chuyến đi.",
-        "236029": "Trong mười người có ba người có máy video."
+        "236029": "Trong số mười người thì có ba người có đầu máy video."
       },
       "SourceHash": "07aaf0a711e3cdc5f1e54810e5641e94fd3f804eac57aa5b1c933ed31163589b"
     },
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Chú thích, ghi chú",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "注（ちゅう）có nghĩa là chú thích, ghi chú.",
+        "Explanation": "Chỉ chú thích giải nghĩa cho nội dung chính trong sách hay văn bản. 脚注 là chú thích ở cuối trang.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Chính giữa, trung tâm",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "中央（ちゅうおう）có nghĩa là chính giữa, trung tâm.",
+        "Explanation": "Chỉ chính giữa một không gian hoặc khu vực trung tâm. Cũng dùng trong 中央政府 để chỉ chính phủ trung ương.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Trung học cơ sở",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "中学（ちゅうがく）có nghĩa là trung học cơ sở.",
+        "Explanation": "Dạng rút gọn của 中学校, trường trung học cơ sở. 中学時代 là thời học cấp hai.",
         "UsageNotes": null
       },
       "Examples": {
@@ -161,13 +162,13 @@
       "ExternalId": "ebe5867327",
       "Fields": {
         "Meaning": "Đồ đã qua sử dụng, đồ cũ",
-        "PartOfSpeech": "Bổ nghĩa với の",
-        "Explanation": "中古（ちゅうこ）có nghĩa là đồ đã qua sử dụng, đồ cũ.",
+        "PartOfSpeech": "Danh từ, bổ nghĩa với の",
+        "Explanation": "Chỉ đồ từng được sử dụng. 中古の冷蔵庫 là tủ lạnh đã qua sử dụng, khác với một chiếc tủ chỉ cũ vì sản xuất lâu rồi.",
         "UsageNotes": null
       },
       "Examples": {
         "199120": "Có gì đâu, đồ cũ ấy mà.",
-        "207845": "Chiếc tủ lạnh cũ đó thật tệ."
+        "207845": "Chiếc tủ lạnh đã qua sử dụng đó đúng là tệ."
       },
       "SourceHash": "ca98583480e47afa7e10d3170a7782c3e5499f61735b47a322f95e05a18f96a9"
     },
@@ -177,11 +178,11 @@
       "Fields": {
         "Meaning": "Hủy, dừng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "中止（ちゅうし）có nghĩa là hủy, dừng.",
+        "Explanation": "Chỉ việc dừng hoặc hủy một hoạt động đang diễn ra hay đã lên kế hoạch. 中止になる là bị hủy hoặc phải dừng.",
         "UsageNotes": null
       },
       "Examples": {
-        "82499": "Công trình đường bộ bị dừng vì bão.",
+        "82499": "Việc thi công đường bị đình lại vì bão.",
         "171414": "Cuộc họp dự kiến hôm nay đã bị hủy."
       },
       "SourceHash": "5616a5e455520f9fe5b816f224e8087a7f3ea88b8b776e7b8b90ae2d3bdcadb1"
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Đỗ xe",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "駐車（ちゅうしゃ）có nghĩa là đỗ xe.",
+        "Explanation": "Chỉ việc để xe đỗ lại tại một nơi. 駐車場 là bãi đỗ xe.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Bữa trưa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "昼食（ちゅうしょく）có nghĩa là bữa trưa.",
+        "Explanation": "Chỉ bữa ăn vào giữa ngày. 昼食をとる là ăn trưa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Trung tâm, trọng tâm",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "中心（ちゅうしん）có nghĩa là trung tâm, trọng tâm.",
+        "Explanation": "Chỉ vị trí ở giữa hoặc phần đóng vai trò chính. Trong nghĩa bóng, ～を中心に là lấy ～ làm trọng tâm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Chú ý, để mắt",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "注目（ちゅうもく）có nghĩa là chú ý, để mắt.",
+        "Explanation": "Chỉ tập trung sự chú ý vào ai, việc hoặc chi tiết. ～が注目される nghĩa là một việc được chú ý.",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Đặt hàng, gọi món",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "注文（ちゅうもん）có nghĩa là đặt hàng, gọi món.",
+        "Explanation": "Chỉ việc đặt mua hàng hoặc gọi món. Ngoài ra, 注文 có thể chỉ yêu cầu cụ thể của người đặt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Dài hạn, thời gian dài",
         "PartOfSpeech": "Bổ nghĩa với の, Danh từ",
-        "Explanation": "長期（ちょうき）có nghĩa là dài hạn, thời gian dài.",
+        "Explanation": "Chỉ thời gian kéo dài hoặc kế hoạch có tầm nhìn xa. 長期にわたる là kéo dài trong một thời gian dài.",
         "UsageNotes": null
       },
       "Examples": {
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Điều tra, khảo sát",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "調査（ちょうさ）có nghĩa là điều tra, khảo sát.",
+        "Explanation": "Chỉ việc thu thập và kiểm tra thông tin qua khảo sát, nghiên cứu hoặc điều tra. 調査中 là đang điều tra.",
         "UsageNotes": null
       },
       "Examples": {
@@ -295,9 +296,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "94696ff83d",
       "Fields": {
-        "Meaning": "Tình trạng, phong độ, nhịp điệu",
+        "Meaning": "Tình trạng, phong độ, nhịp điệu, giọng điệu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "調子（ちょうし）có nghĩa là tình trạng, phong độ, nhịp điệu.",
+        "Explanation": "Chỉ tình trạng vận hành, sức khỏe hay phong độ. Trong 声の調子, từ này chỉ giọng điệu của người nói.",
         "UsageNotes": null
       },
       "Examples": {

@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 直す／治す và 直る／治る tại https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf, なかなか tại https://takushoku-u.repo.nii.ac.jp/record/303/files/2019_a0162_1.pdf#page=30."
   ],
   "Entries": [
     {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Cuối cùng, rốt cuộc",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "とうとう（とうとう）có nghĩa là cuối cùng, rốt cuộc.",
+        "Explanation": "Chỉ một kết quả cuối cùng sau một thời gian chờ đợi hoặc sau nhiều diễn biến. Kết quả có thể tốt hoặc xấu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -47,7 +48,7 @@
       },
       "Examples": {
         "165392": "Chúng tôi thấy khỉ ở vườn thú.",
-        "217495": "Kền kền Andes không bao giờ lớn lên được trong vườn thú."
+        "217495": "Kền kền không thể lớn lên trong vườn thú."
       },
       "SourceHash": "5347d8029347247d0b535c0649eb8e9d34efcba027565af8a4fbf79688655189"
     },
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Đi qua, được biết đến với tên",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "通る（とおる）có nghĩa là đi qua, được biết đến với tên.",
+        "Explanation": "Nghĩa chính là đi qua một chỗ, như 教会の前を通る. ～という名で通る nghĩa là được biết đến với tên đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -101,8 +102,8 @@
       "ExternalId": "cc2bd01f0a",
       "Fields": {
         "Meaning": "Đặc biệt",
-        "PartOfSpeech": "Tính từ đuôi な, bổ nghĩa với の, phó từ, Danh từ",
-        "Explanation": "特別（とくべつ）có nghĩa là đặc biệt.",
+        "PartOfSpeech": "Tính từ đuôi な, bổ nghĩa với の, phó từ, danh từ",
+        "Explanation": "Chỉ điều khác biệt với thông lệ. Có thể gắn trực tiếp với danh từ, như 特別料理 (món đặc biệt), hoặc dùng 特別に để nói «đặc biệt».",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Tiệm cắt tóc, thợ cắt tóc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "とこや（とこや）có nghĩa là tiệm cắt tóc, thợ cắt tóc.",
+        "Explanation": "Cũng viết 床屋. Có thể chỉ tiệm cắt tóc hoặc người thợ. 床屋に行く là đi cắt tóc hoặc đi đến tiệm cắt tóc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -133,7 +134,7 @@
         "Meaning": "Trên đường, giữa chừng",
         "PartOfSpeech": "Danh từ, phó từ",
         "Explanation": "途中（とちゅう）có nghĩa là trên đường, giữa chừng.",
-        "UsageNotes": null
+        "UsageNotes": "途中で có thể chỉ việc xảy ra trên đường đi hoặc khi một quá trình đang diễn ra."
       },
       "Examples": {
         "124585": "Đừng bỏ cuộc giữa chừng.",
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Tàu tốc hành đặc biệt",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "特急（とっきゅう）có nghĩa là tàu tốc hành đặc biệt.",
+        "Explanation": "Tên một loại tàu tốc hành của Nhật, thường dừng ở ít ga hơn tàu 急行. Trên biển chỉ dẫn tiếng Anh, thường ghi Limited Express.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Giao, chuyển đến, trình báo",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "届ける（とどける）có nghĩa là giao, chuyển đến, trình báo.",
+        "Explanation": "Có thể chỉ giao hoặc chuyển thứ gì đến nơi nhận, hoặc trình báo với cơ quan có thẩm quyền. 届く là tự động từ chỉ việc thứ gì đã đến nơi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -190,9 +191,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3aadcbc234",
       "Fields": {
-        "Meaning": "Dừng, chặn, ghim cố định",
+        "Meaning": "Làm dừng, chặn, cố định",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "止める（とめる）có nghĩa là dừng, chặn, ghim cố định.",
+        "Explanation": "止める thường dùng khi làm cho xe hoặc chuyển động dừng lại. Với nghĩa cố định bằng ghim, cũng có thể gặp cách viết 留める.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Liên tục, nhanh, dồn dập",
         "PartOfSpeech": "Phó từ, phó từ có thể đi với と",
-        "Explanation": "どんどん（どんどん）có nghĩa là liên tục, nhanh, dồn dập.",
+        "Explanation": "Chỉ việc xảy ra nhanh, liên tục hoặc tăng dần. Khi tả tiếng đập cửa, どんどん là từ tượng thanh, tương đương «thình thịch».",
         "UsageNotes": null
       },
       "Examples": {
@@ -253,7 +254,7 @@
         "Meaning": "Sửa, sửa chữa",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
         "Explanation": "直す（なおす）có nghĩa là sửa, sửa chữa.",
-        "UsageNotes": null
+        "UsageNotes": "直す là sửa đồ vật hoặc sửa sai. Khi nói chữa bệnh, động từ cùng âm thường viết là 治す."
       },
       "Examples": {
         "199216": "Sao bạn không sửa cầu chì?",
@@ -268,7 +269,7 @@
         "Meaning": "Khỏi, lành",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
         "Explanation": "治る（なおる）có nghĩa là khỏi, lành.",
-        "UsageNotes": null
+        "UsageNotes": "治る dùng khi bệnh hoặc vết thương khỏi. Đồ vật hỏng được sửa thường dùng 直る."
       },
       "Examples": {
         "150179": "Phải mất một thời gian mới khỏi nhỉ.",
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Được sửa, trở lại bình thường, bỏ được tật",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "直る（なおる）có nghĩa là được sửa, trở lại bình thường, bỏ được tật.",
+        "Explanation": "Diễn tả thứ bị hỏng trở lại bình thường hoặc một tật xấu thay đổi theo hướng tốt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -295,9 +296,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d3b3911a79",
       "Fields": {
-        "Meaning": "Khá, mãi vẫn chưa",
-        "PartOfSpeech": "Phó từ, tính từ đuôi な",
-        "Explanation": "中々（なかなか）có nghĩa là khá, mãi vẫn chưa.",
+        "Meaning": "Khá, đáng kể, mãi mà chưa",
+        "PartOfSpeech": "Phó từ",
+        "Explanation": "Trong câu khẳng định, なかなか chỉ mức độ khá cao. Khi đi với phủ định, thường diễn tả việc mãi chưa xảy ra hoặc khó thực hiện.",
         "UsageNotes": null
       },
       "Examples": {

@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 直に（じかに・じきに）và 直（じき）theo https://kotobank.jp/word/直に-517341 và https://kotobank.jp/word/直-25740. Chú giải câu nguồn khái quát về oxy theo https://www.microbiologyresearch.org/content/journal/micro/10.1099/00221287-125-1-41."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Tham khảo",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "参考（さんこう）có nghĩa là tham khảo.",
+        "Explanation": "Chỉ việc lấy thông tin làm căn cứ khi tìm hiểu hoặc quyết định. 参考にする là dùng để tham khảo.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Đồng ý, tán thành",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "賛成（さんせい）có nghĩa là đồng ý, tán thành.",
+        "Explanation": "Chỉ việc đồng tình với một ý kiến hoặc kế hoạch. Nội dung được tán thành thường đi với に, như 計画に賛成する.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,8 +43,8 @@
       "Fields": {
         "Meaning": "Oxy",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "酸素（さんそ）có nghĩa là oxy.",
-        "UsageNotes": null
+        "Explanation": "Chỉ nguyên tố oxy. 酸素不足 nghĩa là tình trạng thiếu oxy.",
+        "UsageNotes": "Câu nguồn về sinh vật dùng cách nói khái quát. Trong thực tế có các sinh vật sống không cần oxy."
       },
       "Examples": {
         "142697": "Sinh vật không thể sống thiếu oxy.",
@@ -55,9 +56,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "9ba2a9c365",
       "Fields": {
-        "Meaning": "Ông, bà, anh, chị (hậu tố trang trọng)",
+        "Meaning": "Ông, bà (hậu tố trang trọng sau tên)",
         "PartOfSpeech": "Hậu tố",
-        "Explanation": "氏（し）có nghĩa là ông, bà, anh, chị (hậu tố trang trọng).",
+        "Explanation": "Gắn sau họ hoặc tên để gọi hay nhắc đến ai đó một cách trang trọng, thường gặp trong báo chí và văn bản. 氏（し）không tự chỉ giới tính.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,11 +73,11 @@
       "Fields": {
         "Meaning": "Thơ, bài thơ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "詩（し）có nghĩa là thơ, bài thơ.",
+        "Explanation": "Chỉ thơ nói chung hoặc một bài thơ. 詩を書く là làm thơ, còn 詩を暗記する là học thuộc thơ.",
         "UsageNotes": null
       },
       "Examples": {
-        "78633": "Hãy học thuộc bài thơ đó chậm nhất vào tuần sau.",
+        "78633": "Hãy học thuộc bài thơ đó chậm nhất là vào tuần sau.",
         "221719": "Ai viết bài thơ này vậy?"
       },
       "SourceHash": "7bc64eae010e27cbff9e200dfdbac3144a47efa72bdecd2ce4f7f62cd79bd236"
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Hạnh phúc, may mắn",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "幸せ（しあわせ）có nghĩa là hạnh phúc, may mắn.",
+        "Explanation": "Chỉ cảm giác hạnh phúc hoặc hoàn cảnh đem lại niềm vui. 幸せな生活 là cuộc sống hạnh phúc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Quần jeans",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ジーンズ（ジーンズ）có nghĩa là quần jeans.",
+        "Explanation": "Chỉ quần jeans. Với quần áo mặc ở thân dưới như ジーンズ, tiếng Nhật dùng はく.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,12 +118,12 @@
       "Fields": {
         "Meaning": "Máy bay phản lực",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ジェット機（ジェットき）có nghĩa là máy bay phản lực.",
+        "Explanation": "Chỉ máy bay dùng động cơ phản lực. ジェット là phản lực và 機 ở đây chỉ máy bay.",
         "UsageNotes": null
       },
       "Examples": {
         "216393": "Máy bay phản lực đã hạ cánh ở Tokyo.",
-        "2660390": "Khi máy bay phản lực bay qua trên tòa nhà, kính cửa sổ rung lên."
+        "2660390": "Khi máy bay phản lực bay qua phía trên tòa nhà, kính cửa sổ rung bần bật."
       },
       "SourceHash": "b034c25850700ef21a2f7ad5b62ffb737690e90a1ececf91967d63cc854751b4"
     },
@@ -130,14 +131,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "8b180f444a",
       "Fields": {
-        "Meaning": "Trực tiếp, ngay",
+        "Meaning": "Trực tiếp, không qua trung gian",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "Hai câu ví dụ dùng cách đọc じかに, nghĩa là trực tiếp. じきに có thể mang nghĩa sớm, ngay sau đó.",
+        "Explanation": "Với cách đọc じかに, từ này chỉ làm trực tiếp hoặc tiếp xúc trực tiếp. Cùng chữ 直に khi đọc じきに thì có nghĩa là sắp, chẳng bao lâu nữa.",
         "UsageNotes": null
       },
       "Examples": {
         "188981": "Đại sứ Anh yêu cầu gặp trực tiếp tổng thống.",
-        "233865": "Tôi có chuyện muốn gặp trực tiếp và nói kỹ với bạn."
+        "233865": "Tôi có chuyện muốn gặp bạn trực tiếp để nói cho kỹ."
       },
       "SourceHash": "7526c2da80d3650e326f555ffce615f2c1600b62c28cb2e8878f4c0401527a71"
     },
@@ -147,12 +148,12 @@
       "Fields": {
         "Meaning": "Hơn nữa, lại còn",
         "PartOfSpeech": "Liên từ",
-        "Explanation": "しかも（しかも）có nghĩa là hơn nữa, lại còn.",
+        "Explanation": "Nối hai ý để bổ sung hoặc nhấn mạnh ý sau. Trong câu 品質がよく、しかも安い, hai ưu điểm là chất lượng tốt và giá rẻ.",
         "UsageNotes": null
       },
       "Examples": {
         "109508": "Anh ấy di chuyển vừa nhanh vừa không gây tiếng động.",
-        "204886": "Cái đó chất lượng tốt mà còn rẻ."
+        "204886": "Cái đó có chất lượng tốt mà lại còn rẻ."
       },
       "SourceHash": "65ef20ab7f52a73b9b7313ef4318e58eb553725564abceaf2e8b9980717c2297"
     },
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Mắng, trách",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "叱る（しかる）có nghĩa là mắng, trách.",
+        "Explanation": "Chỉ việc mắng hoặc khiển trách ai vì hành vi của họ. ～に叱られる là bị ai mắng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -176,8 +177,8 @@
       "ExternalId": "69417b0273",
       "Fields": {
         "Meaning": "Công thức, phương trình, buổi lễ",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "式（しき）có nghĩa là công thức, phương trình, buổi lễ.",
+        "PartOfSpeech": "Danh từ, hậu tố",
+        "Explanation": "Chỉ buổi lễ, nghi thức hoặc biểu thức toán học. 卒業式 là lễ tốt nghiệp và 方程式 là phương trình.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Thời điểm, thời kỳ",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "時期（じき）có nghĩa là thời điểm, thời kỳ.",
+        "Explanation": "Chỉ một giai đoạn hoặc thời điểm phù hợp để làm việc gì. ～する時期 là lúc nên hoặc cần làm việc đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -205,9 +206,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0894c700f3",
       "Fields": {
-        "Meaning": "Sắp, chẳng mấy chốc",
-        "PartOfSpeech": "Tính từ đuôi な, phó từ, Danh từ",
-        "Explanation": "Đọc じき trong câu ví dụ, nghĩa là chẳng mấy chốc.",
+        "Meaning": "Sắp, chẳng bao lâu nữa",
+        "PartOfSpeech": "Phó từ",
+        "Explanation": "Trong nghĩa chỉ thời gian, じき và じきに đều cho biết một việc sẽ xảy ra sớm. Câu nguồn dùng じき khi nói về khả năng sớm khỏe lại.",
         "UsageNotes": null
       },
       "Examples": {
@@ -221,7 +222,7 @@
       "Fields": {
         "Meaning": "Cấp phát, trợ cấp",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "支給（しきゅう）có nghĩa là cấp phát, trợ cấp.",
+        "Explanation": "Chỉ việc cấp tiền, đồng phục hoặc vật dụng cho người được nhận, thường do tổ chức thực hiện.",
         "UsageNotes": null
       },
       "Examples": {
@@ -234,13 +235,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "a39cf53f66",
       "Fields": {
-        "Meaning": "Liên tục, tha thiết",
+        "Meaning": "Liên tục, nhiều lần, rất muốn (tùy động từ)",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "しきりに（しきりに）có nghĩa là liên tục, tha thiết.",
+        "Explanation": "Nhấn vào hành động lặp lại liên tục hoặc mong muốn rất mạnh. しきりに～たがる diễn tả việc ai đó rất muốn làm gì.",
         "UsageNotes": null
       },
       "Examples": {
-        "92817": "Cô ấy cứ muốn về.",
+        "92817": "Cô ấy cứ nằng nặc muốn về.",
         "200084": "Tom rất muốn mua xe mới."
       },
       "SourceHash": "69c26f05a92f88c57124b3ed5faa9d55912fd5a826ce810baaaed76a64cc1b96"
@@ -251,7 +252,7 @@
       "Fields": {
         "Meaning": "Kích thích, tác nhân kích thích",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "刺激（しげき）có nghĩa là kích thích, tác nhân kích thích.",
+        "Explanation": "Chỉ tác động gây phản ứng hoặc thúc đẩy thay đổi. Dùng với giác quan và cả nghĩa bóng như kích thích thị trường.",
         "UsageNotes": null
       },
       "Examples": {
@@ -266,7 +267,7 @@
       "Fields": {
         "Meaning": "Tài nguyên, nguồn lực",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "資源（しげん）có nghĩa là tài nguyên, nguồn lực.",
+        "Explanation": "Chỉ nguồn có thể khai thác hoặc sử dụng, như 水資源 là tài nguyên nước và 人的資源 là nguồn nhân lực.",
         "UsageNotes": null
       },
       "Examples": {
@@ -281,7 +282,7 @@
       "Fields": {
         "Meaning": "Vụ việc, vụ án",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "事件（じけん）có nghĩa là vụ việc, vụ án.",
+        "Explanation": "Chỉ vụ việc đáng chú ý, thường là vụ bất thường hoặc cần điều tra. 事件を調べる là điều tra vụ việc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -296,7 +297,7 @@
       "Fields": {
         "Meaning": "Thời điểm, giờ giấc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "時刻（じこく）có nghĩa là thời điểm, giờ giấc.",
+        "Explanation": "Chỉ mốc giờ cụ thể theo đồng hồ hoặc lịch trình. 時刻表 là bảng giờ tàu xe.",
         "UsageNotes": null
       },
       "Examples": {

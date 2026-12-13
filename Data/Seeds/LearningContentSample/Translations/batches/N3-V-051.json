@@ -3,16 +3,17 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Làm rõ mẫu ～に違いない và vai trò của 知事 trong hệ thống cấp tỉnh ở Nhật theo https://ndlsearch.ndl.go.jp/en/rnavi/politics/440739."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "ce509fd4c7",
       "Fields": {
-        "Meaning": "Tổ chức, đoàn thể",
+        "Meaning": "Tổ chức, đoàn thể, đoàn người",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "団体（だんたい）có nghĩa là tổ chức, đoàn thể.",
+        "Explanation": "Chỉ tổ chức hoặc nhóm hoạt động như một đơn vị. 団体旅行 là chuyến đi theo đoàn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Phụ trách, đảm nhiệm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "担当（たんとう）có nghĩa là phụ trách, đảm nhiệm.",
+        "Explanation": "Chỉ phần việc hoặc người được giao phụ trách. ～を担当する là đảm nhiệm một công việc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,11 +43,11 @@
       "Fields": {
         "Meaning": "Đơn thuần là, chỉ là",
         "PartOfSpeech": "Từ bổ nghĩa trực tiếp cho danh từ",
-        "Explanation": "単なる（たんなる）có nghĩa là đơn thuần là, chỉ là.",
+        "Explanation": "Đứng ngay trước danh từ để giới hạn cách đánh giá, nghĩa là chỉ là, đơn thuần là. 単なる偶然 là chỉ một sự trùng hợp.",
         "UsageNotes": null
       },
       "Examples": {
-        "159773": "Tôi nghĩ đó chỉ là trùng hợp.",
+        "159773": "Tôi nghĩ đó chỉ là một sự trùng hợp.",
         "204990": "Đó chỉ là một sơ suất."
       },
       "SourceHash": "996488c5b7f914ce59b4101f0a1bdd7d58427c0dedae5c4c2d29379d674e8efb"
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Chỉ, đơn giản là",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "単に（たんに）có nghĩa là chỉ, đơn giản là.",
+        "Explanation": "Phó từ dùng để giới hạn nguyên nhân, phạm vi hoặc điều kiện theo nghĩa chỉ. 単に～だけ nhấn mạnh rằng chỉ có điều được nêu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Đất, mặt đất, vùng đất",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "地（ち）có nghĩa là đất, mặt đất, vùng đất.",
+        "Explanation": "Chỉ đất, mặt đất hoặc một nơi. 地に足がつく là thực tế và vững vàng. Dạng phủ định mô tả người thiếu thực tế.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Địa vị, chức vị",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "地位（ちい）có nghĩa là địa vị, chức vị.",
+        "Explanation": "Chỉ địa vị xã hội hoặc vị trí trong một tổ chức. 高い地位にある là giữ vị trí cao.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Khu vực, vùng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "地域（ちいき）có nghĩa là khu vực, vùng.",
+        "Explanation": "Chỉ khu vực hoặc vùng có chung vị trí địa lý, đặc điểm hay phạm vi ảnh hưởng. 地域全体 là cả khu vực.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Phô mai",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "チーズ（チーズ）có nghĩa là phô mai.",
+        "Explanation": "Chỉ phô mai, thực phẩm làm từ sữa. チーズを買う là mua phô mai.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,11 +133,11 @@
       "Fields": {
         "Meaning": "Đội, nhóm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "チーム（チーム）có nghĩa là đội, nhóm.",
+        "Explanation": "Chỉ một đội thi đấu hoặc nhóm cùng làm việc. チームのリーダー là người dẫn dắt đội hoặc nhóm.",
         "UsageNotes": null
       },
       "Examples": {
-        "111972": "Anh ấy là cầu thủ giỏi vượt trội trong đội.",
+        "111972": "Anh ấy là cầu thủ giỏi nhất đội, vượt xa những người còn lại.",
         "161000": "Tôi là đội trưởng của đội này."
       },
       "SourceHash": "ed07c2c00cf6ddfdd42fa18020582a693ddd2c5490d2048a92ba0775ebbe93f4"
@@ -147,12 +148,12 @@
       "Fields": {
         "Meaning": "Trí khôn, sự khôn ngoan",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "知恵（ちえ）có nghĩa là trí khôn, sự khôn ngoan.",
+        "Explanation": "Chỉ khả năng suy xét và tìm cách giải quyết công việc dựa vào kinh nghiệm. 知恵を出す là nghĩ cách.",
         "UsageNotes": null
       },
       "Examples": {
         "102248": "Anh ấy là người khôn ngoan.",
-        "112253": "Anh ấy cũng chỉ nghĩ được đến thế thôi."
+        "112253": "Khả năng suy xét của anh ấy cũng chỉ đến thế thôi."
       },
       "SourceHash": "9ccf5ca7817c6ccec8b51c69a56490ba744d87ad2eb0140efa96df5a6748d778"
     },
@@ -160,9 +161,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "79d117da8a",
       "Fields": {
-        "Meaning": "Dưới đất, ngầm",
+        "Meaning": "Dưới đất, tầng hầm, ngầm",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "地下（ちか）có nghĩa là dưới đất, ngầm.",
+        "Explanation": "Chỉ nơi nằm dưới mặt đất, như tầng hầm. Trong nghĩa bóng, 地下活動 chỉ hoạt động bí mật.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Khác biệt, sự khác nhau",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "違い（ちがい）có nghĩa là khác biệt, sự khác nhau.",
+        "Explanation": "Chỉ sự khác biệt giữa nhiều sự vật, nhận định hoặc tình trạng. AとBの違い là sự khác nhau giữa A và B.",
         "UsageNotes": null
       },
       "Examples": {
@@ -191,13 +192,13 @@
       "ExternalId": "ce7946728d",
       "Fields": {
         "Meaning": "Chắc chắn, hẳn là",
-        "PartOfSpeech": "Cụm từ, Tính từ đuôi い",
-        "Explanation": "違いない（ちがいない）có nghĩa là chắc chắn, hẳn là.",
+        "PartOfSpeech": "Cụm ngữ pháp",
+        "Explanation": "Mẫu ～に違いない dùng để nêu suy đoán chắc chắn dựa vào căn cứ người nói có. Đứng sau dạng thông thường hoặc sau danh từ.",
         "UsageNotes": null
       },
       "Examples": {
         "92241": "Chắc chắn cô ấy đã làm việc đó hôm qua.",
-        "110547": "Giờ đã tái hôn, chắc hẳn anh ấy hạnh phúc hơn."
+        "110547": "Giờ đã tái hôn, hẳn anh ấy hạnh phúc hơn."
       },
       "SourceHash": "85f566c00fdf3f1bcf5f545ffb98a6bbfc4a52de11bbd14a2c29164e1a5d5184"
     },
@@ -207,11 +208,11 @@
       "Fields": {
         "Meaning": "Gần đây, dạo này",
         "PartOfSpeech": "Phó từ, Danh từ, bổ nghĩa với の",
-        "Explanation": "近頃（ちかごろ）có nghĩa là gần đây, dạo này.",
+        "Explanation": "Chỉ khoảng thời gian gần đây kéo đến hiện tại. Có thể viết 近ごろ hoặc 近頃.",
         "UsageNotes": null
       },
       "Examples": {
-        "179829": "Ngày nay đi du lịch dễ dàng.",
+        "179829": "Dạo này đi du lịch dễ dàng hơn.",
         "179856": "Dạo này tôi không nhận được tin gì từ cô ấy."
       },
       "SourceHash": "c6007aa53bbc2c6cedaaea4be9d81374a11ce259ed41c226cd4b0fcd126a22c7"
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Trái Đất",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "地球（ちきゅう）có nghĩa là trái Đất.",
+        "Explanation": "Chỉ Trái Đất, hành tinh mà con người sinh sống. 地球以外 là ngoài Trái Đất.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Khu vực, địa bàn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "地区（ちく）có nghĩa là khu vực, địa bàn.",
+        "Explanation": "Chỉ một khu vực đã được xác định là một phần của địa bàn rộng hơn, như một khu phố hoặc khu dân cư.",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Đi muộn, đến trễ",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "遅刻（ちこく）có nghĩa là đi muộn, đến trễ.",
+        "Explanation": "Chỉ đến sau giờ quy định, thường được nói về lớp học, nơi làm việc hoặc cuộc hẹn. ～に遅刻する nêu nơi hoặc sự kiện bị đến trễ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -265,14 +266,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "f86edd9d41",
       "Fields": {
-        "Meaning": "Thống đốc, tỉnh trưởng",
+        "Meaning": "Thống đốc, người đứng đầu chính quyền cấp tỉnh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "知事（ちじ）có nghĩa là thống đốc, tỉnh trưởng.",
+        "Explanation": "Chỉ người đứng đầu chính quyền một đơn vị cấp tỉnh của Nhật. 県知事 là thống đốc tỉnh.",
         "UsageNotes": null
       },
       "Examples": {
         "102246": "Anh ấy quen vị thống đốc nhiều năm rồi.",
-        "127056": "Chính thống đốc đã xuất hiện trên truyền hình."
+        "127056": "Đích thân thống đốc đã xuất hiện trên truyền hình."
       },
       "SourceHash": "29f4e4436fbe63035c6eab4675aecfe6fb9e567d57141bdcce915da6980da8f9"
     },
@@ -282,11 +283,11 @@
       "Fields": {
         "Meaning": "Kiến thức, hiểu biết",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "知識（ちしき）có nghĩa là kiến thức, hiểu biết.",
+        "Explanation": "Chỉ thông tin hoặc hiểu biết đã thu nhận về một lĩnh vực. ～の知識がある là có kiến thức về điều gì.",
         "UsageNotes": null
       },
       "Examples": {
-        "82865": "Mẹ tôi học được tiếng Anh ở Hoa Kỳ.",
+        "82865": "Mẹ tôi đã học được tiếng Anh ở Hoa Kỳ.",
         "164147": "Kiến thức tiếng Đức của tôi còn hạn chế."
       },
       "SourceHash": "a434200163161dcd3701fd76cc95bb138d76ff34ddf88372f37a6944e862585e"
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Cha, bố",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "父親（ちちおや）có nghĩa là cha, bố.",
+        "Explanation": "Chỉ cha hoặc bố trong vai trò phụ huynh. 父親に似ている là giống bố.",
         "UsageNotes": null
       },
       "Examples": {

@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu hai cách dùng ところで theo https://kotobank.jp/word/所で-2067335. Làm rõ sắc thái của 途端 và 留める."
   ],
   "Entries": [
     {
@@ -12,11 +13,11 @@
       "Fields": {
         "Meaning": "Thế nhưng, vậy mà",
         "PartOfSpeech": "Liên từ",
-        "Explanation": "ところが（ところが）có nghĩa là thế nhưng, vậy mà.",
+        "Explanation": "Nối sang diễn biến hoặc kết quả trái với điều người nghe chờ đợi. Thường đứng đầu câu sau.",
         "UsageNotes": null
       },
       "Examples": {
-        "193645": "Nếu giàu thì tôi sẽ đi du học, nhưng thực tế tôi không thể.",
+        "193645": "Nếu giàu, tôi sẽ đi du học. Thế nhưng thực tế tôi không thể đi.",
         "200872": "Thế nhưng thật ra chẳng làm gì được."
       },
       "SourceHash": "95d68195100e8c9bd63381588640e53efda537b0df28f12ceda70be32087541d"
@@ -26,8 +27,8 @@
       "ExternalId": "af617a11ed",
       "Fields": {
         "Meaning": "Nhân tiện, dù có làm cũng",
-        "PartOfSpeech": "Trợ từ, Liên từ",
-        "Explanation": "Đứng đầu câu để chuyển đề tài. Sau động từ thể た, mẫu たところで có nghĩa dù làm cũng.",
+        "PartOfSpeech": "Liên từ, thành tố của mẫu ～たところで",
+        "Explanation": "Đứng đầu câu để chuyển đề tài, nghĩa là nhân tiện. Sau động từ dạng た, mẫu ～たところで chỉ việc dù cố làm cũng không thay đổi được kết quả.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,11 +43,11 @@
       "Fields": {
         "Meaning": "Leo núi",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "登山（とざん）có nghĩa là leo núi.",
+        "Explanation": "Chỉ hoạt động leo núi như một môn thể thao hoặc một chuyến đi. 登山靴 là giày leo núi.",
         "UsageNotes": null
       },
       "Examples": {
-        "190626": "Cả đoàn không leo được ngọn núi đó.",
+        "190626": "Cả đoàn không leo được lên ngọn núi đó.",
         "211334": "Đôi giày đó không hợp để leo núi đâu."
       },
       "SourceHash": "5284f6be8408761ee0bd9d25c6c3b6750b7727376ad202e89f7b27ea21a3abb9"
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Thành phố, đô thị",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "都市（とし）có nghĩa là thành phố, đô thị.",
+        "Explanation": "Chỉ thành phố hoặc khu vực đô thị. 都市部 là khu vực thành thị.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,11 +73,11 @@
       "Fields": {
         "Meaning": "Năm tháng, khoảng thời gian",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "年月（としつき）có nghĩa là năm tháng, khoảng thời gian.",
+        "Explanation": "Chỉ khoảng thời gian tính theo năm tháng. Đọc としつき hoặc ねんげつ tùy cách dùng.",
         "UsageNotes": null
       },
       "Examples": {
-        "229759": "Bạn mất bao lâu để sưu tầm ngần ấy đồng xu?",
+        "229759": "Bạn mất bao nhiêu năm để sưu tầm được ngần ấy đồng xu?",
         "236018": "Mười năm là một quãng thời gian dài."
       },
       "SourceHash": "4379d3637d12a443f0b9d471de617962acbb8ab43cd04607e53763033303e2f2"
@@ -87,11 +88,11 @@
       "Fields": {
         "Meaning": "Sách, tài liệu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "図書（としょ）có nghĩa là sách, tài liệu.",
+        "Explanation": "Chỉ sách và tài liệu đọc, thường dùng khi nói về thư viện, trường học hoặc bộ sưu tập.",
         "UsageNotes": null
       },
       "Examples": {
-        "164142": "Xin cứ tự nhiên sử dụng sách của tôi."
+        "164142": "Xin cứ tự nhiên dùng sách ở chỗ tôi."
       },
       "SourceHash": "196599cb4a2bd6ccb77f98950c90e7256c652b6e1309d9aaf1ce8a37dc030591"
     },
@@ -100,8 +101,8 @@
       "ExternalId": "2af3aed135",
       "Fields": {
         "Meaning": "Người cao tuổi",
-        "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "年寄（としより）có nghĩa là người cao tuổi.",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "Chỉ người cao tuổi, thường viết 年寄り. Cách gọi お年寄り có sắc thái lịch sự hơn trong hội thoại.",
         "UsageNotes": null
       },
       "Examples": {
@@ -115,8 +116,8 @@
       "ExternalId": "e599741fb6",
       "Fields": {
         "Meaning": "Đóng, khép, nhắm",
-        "PartOfSpeech": "Động từ nhóm 2",
-        "Explanation": "閉じる（とじる）có nghĩa là đóng, khép, nhắm.",
+        "PartOfSpeech": "Động từ nhóm 2, tự động từ và tha động từ",
+        "Explanation": "Chỉ đóng sách, khép cửa, nhắm mắt hoặc kết thúc hoạt động. Thường dùng với 目を閉じる, nhắm mắt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -131,7 +132,7 @@
       "Fields": {
         "Meaning": "Ngay khi, vừa… thì",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "途端（とたん）có nghĩa là ngay khi, vừa… thì.",
+        "Explanation": "Dùng trong mẫu ～た途端 để nói ngay sau một việc thì chuyện khác đột ngột xảy ra.",
         "UsageNotes": null
       },
       "Examples": {
@@ -146,12 +147,12 @@
       "Fields": {
         "Meaning": "Đất, mảnh đất",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "土地（とち）có nghĩa là đất, mảnh đất.",
+        "Explanation": "Chỉ đất đai hoặc một mảnh đất có vị trí cụ thể. 土地の所有権 là quyền sở hữu đất.",
         "UsageNotes": null
       },
       "Examples": {
         "100337": "Anh ấy thừa kế một mảnh đất lớn từ bố.",
-        "114962": "Anh ấy có quyền sở hữu mảnh đất đằng kia."
+        "114962": "Anh ấy có quyền sở hữu mảnh đất ở đằng kia."
       },
       "SourceHash": "2974edc78d26f6cf0166a792c1400d899c054d2e2fb2c371228c8e1e6ca35714"
     },
@@ -161,11 +162,11 @@
       "Fields": {
         "Meaning": "Đột nhiên, bất ngờ",
         "PartOfSpeech": "Bổ nghĩa với の, tính từ đuôi な, phó từ",
-        "Explanation": "突然（とつぜん）có nghĩa là đột nhiên, bất ngờ.",
+        "Explanation": "Miêu tả việc xảy ra đột ngột, thường không báo trước. 突然の知らせ là tin bất ngờ.",
         "UsageNotes": null
       },
       "Examples": {
-        "123274": "Tất cả đèn đột nhiên tắt hết.",
+        "123274": "Đèn đột nhiên tắt hết.",
         "214359": "Mọi chuyện xảy ra đột ngột."
       },
       "SourceHash": "938c2697db2aaf8236ae3e734bdaf51f36070f1f1c15720cc0fe22623eb7159b"
@@ -174,9 +175,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "7ea8d83553",
       "Fields": {
-        "Meaning": "Đứng đầu, vị trí cao nhất",
+        "Meaning": "Vị trí đứng đầu, người đứng đầu, nhóm dẫn đầu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "トップ（トップ）có nghĩa là đứng đầu, vị trí cao nhất.",
+        "Explanation": "Chỉ vị trí cao nhất, người đứng đầu tổ chức hoặc hạng đứng đầu trong bảng xếp hạng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -191,7 +192,7 @@
       "Fields": {
         "Meaning": "Đến nơi, tới được, với tới",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "届く（とどく）có nghĩa là đến nơi, tới được, với tới.",
+        "Explanation": "Chỉ thư hoặc hàng đến tay người nhận, hoặc tiếng nói và tầm với đến được một nơi. 届ける là chủ động chuyển cho tới nơi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -206,11 +207,11 @@
       "Fields": {
         "Meaning": "Dù sao, trước hết",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "とにかく（とにかく）có nghĩa là dù sao, trước hết.",
+        "Explanation": "Dùng để quay về việc được xem là quan trọng trước mắt hoặc kết luận dù còn chuyện khác chưa rõ.",
         "UsageNotes": null
       },
       "Examples": {
-        "200436": "Dù sao, anh chị đến được thì tôi rất vui.",
+        "200436": "Dù sao thì anh/chị đến được là tôi vui rồi.",
         "200472": "Dù sao thì thi xong tôi cũng thấy nhẹ nhõm."
       },
       "SourceHash": "a8dde24393a2fb9d26b7b6657ef22bfbe25b101219f2099806fe77811a3e4279"
@@ -221,7 +222,7 @@
       "Fields": {
         "Meaning": "Cho bay, phóng đi, bỏ qua",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "飛ばす（とばす）có nghĩa là cho bay, phóng đi, bỏ qua.",
+        "Explanation": "Chỉ làm cho vật bay hay phóng đi, hoặc bỏ qua một phần theo thứ tự. 順番を飛ばす là bỏ qua một lượt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -236,7 +237,7 @@
       "Fields": {
         "Meaning": "Lao ra, nhảy ra",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "飛び出す（とびだす）có nghĩa là lao ra, nhảy ra.",
+        "Explanation": "Chỉ lao, nhảy hoặc bay ra đột ngột khỏi nơi đang ở. ～から nêu nơi xuất phát, còn ～に có thể nêu hướng lao ra.",
         "UsageNotes": null
       },
       "Examples": {
@@ -251,12 +252,12 @@
       "Fields": {
         "Meaning": "Giữ lại, cố định, lưu tâm",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "留める（とめる）có nghĩa là giữ lại, cố định, lưu tâm.",
+        "Explanation": "Chỉ cố định hoặc giữ một vật tại chỗ. 心に留める là ghi nhớ, còn 目に留める có thể nghĩa là để ý hoặc đọc qua.",
         "UsageNotes": null
       },
       "Examples": {
         "80064": "Mảnh gỗ được cố định bằng một thanh chặn.",
-        "219902": "Xin chỉ mình anh chị xem tài liệu này."
+        "219902": "Tôi mong chỉ anh/chị xem tài liệu này."
       },
       "SourceHash": "c7ad6744cfdb02da63177ce62c5ad390c2c70a7ee61af9d4d71c6bb122d530a7"
     },
@@ -266,7 +267,7 @@
       "Fields": {
         "Meaning": "Bạn, bạn bè",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "友（とも）có nghĩa là bạn, bạn bè.",
+        "Explanation": "Chỉ bạn hoặc người đồng hành. Chữ 友 thường gặp trong lối viết, tục ngữ hoặc từ ghép.",
         "UsageNotes": null
       },
       "Examples": {
@@ -281,7 +282,7 @@
       "Fields": {
         "Meaning": "Cùng, cùng nhau, cả hai",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "共に（ともに）có nghĩa là cùng, cùng nhau, cả hai.",
+        "Explanation": "Chỉ cùng làm, cùng có mặt hoặc cùng mang một tính chất. Aと共に là cùng A, còn A、B共に có nghĩa là cả A lẫn B.",
         "UsageNotes": null
       },
       "Examples": {
@@ -296,7 +297,7 @@
       "Fields": {
         "Meaning": "Thứ Bảy",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "土曜（どよう）có nghĩa là thứ Bảy.",
+        "Explanation": "Dạng rút gọn của 土曜日, thứ Bảy. Thường dùng khi nói hoặc ghi lịch.",
         "UsageNotes": null
       },
       "Examples": {

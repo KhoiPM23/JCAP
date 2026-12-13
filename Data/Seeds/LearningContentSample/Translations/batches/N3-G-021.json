@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu cách đọc 中 với NINJAL tại https://mmsrv.ninjal.ac.jp/kamus/data/item1283.html và cách dùng っけ tại https://bunpro.jp/grammar_points/%E3%81%A3%E3%81%91.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "chuu-juu",
       "Fields": {
         "Meaning": "Trong, suốt, nội trong",
-        "Formation": "Khoảng thời gian ＋ 中（ちゅう／じゅう）",
-        "Explanation": "午前中に đặt hạn trong buổi sáng. 一日中 đọc là いちにちじゅう và chỉ suốt cả ngày.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ 中（ちゅう／じゅう）\nCụm chỉ thời gian ＋ 中に",
+        "Explanation": "Hậu tố 中 có thể đánh dấu việc đang diễn ra, phạm vi kéo dài suốt một khoảng, hoặc thời hạn. 会議中（かいぎちゅう） là đang họp; 一日中（いちにちじゅう） là suốt ngày; 世界中（せかいじゅう） là khắp thế giới.",
+        "UsageNotes": "午前中に（ごぜんちゅうに） là trong buổi sáng hoặc chậm nhất vào cuối buổi sáng tùy ngữ cảnh. 今日中に（きょうじゅうに） là trước khi hết hôm nay."
       },
       "Examples": {
         "chuu-juu:example:1": "Tôi sẽ làm xong bài tập trong buổi sáng.",
@@ -27,12 +29,12 @@
       "Fields": {
         "Meaning": "Lỡ, vô tình, bất giác",
         "Formation": "つい ＋ động từ (thường đi với てしまう)",
-        "Explanation": "Nói về việc làm ngoài dự định hoặc không cưỡng lại được.",
-        "UsageNotes": null
+        "Explanation": "Chỉ một hành động xảy ra ngoài dự định, thường do thói quen, bị cuốn theo hoặc không kiềm được. ～てしまう thường giúp thể hiện rằng việc đó đã lỡ xảy ra.",
+        "UsageNotes": "つい hay đi với ～てしまう để nhấn hành động ngoài dự định, như つい食べてしまった (lỡ ăn mất). ついに báo việc cuối cùng đã hoặc vẫn chưa xảy ra."
       },
       "Examples": {
         "tsui:example:1": "Đang ăn kiêng mà tôi lỡ ăn đồ ngọt.",
-        "tsui:example:2": "Sách hay quá nên tôi đọc mãi đến khuya."
+        "tsui:example:2": "Sách cuốn quá, tôi mải đọc đến tận khuya lúc nào không hay."
       },
       "SourceHash": "7d7c62551b83fd185bb3587ce9962cb9cd437f5993457fab53ebf2a478df5fdb"
     },
@@ -43,11 +45,11 @@
         "Meaning": "Nhân tiện, tiện thể",
         "Formation": "Động từ thể từ điển hoặc thể た ＋ ついでに／danh từ ＋ のついでに",
         "Explanation": "Tận dụng dịp thực hiện việc chính để làm thêm việc khác.",
-        "UsageNotes": null
+        "UsageNotes": "Việc đứng trước ついでに tạo dịp để làm việc đứng sau. Thứ tự diễn ra thực tế tùy tình huống."
       },
       "Examples": {
         "tsuide-ni:example:1": "Tiện đi mua đồ, tôi sẽ ghé luôn bưu điện.",
-        "tsuide-ni:example:2": "Tôi đi dạo rồi tiện mua bánh mì mang về."
+        "tsuide-ni:example:2": "Nhân lúc đi dạo, tôi mua bánh mì mang về."
       },
       "SourceHash": "d7f93daa3031ce08db95c653e0f4f8fa15d83ac264147373b2f21de6c955cefc"
     },
@@ -57,12 +59,12 @@
       "Fields": {
         "Meaning": "Cuối cùng, rốt cuộc",
         "Formation": "ついに ＋ mệnh đề kết quả",
-        "Explanation": "Nhấn mạnh kết quả sau thời gian chờ đợi hoặc cố gắng.",
-        "UsageNotes": null
+        "Explanation": "Đánh dấu lúc một việc cuối cùng xảy ra sau một thời gian chờ đợi, cố gắng hoặc chuyển biến. Khi đi với phủ định, có thể chỉ việc đến cuối cùng vẫn chưa xảy ra.",
+        "UsageNotes": "Với phủ định, ついに cho biết đến cuối cùng điều đó vẫn chưa xảy ra, như ついに分からなかった (rốt cuộc vẫn không hiểu được). つい dùng khi lỡ làm gì ngoài dự định."
       },
       "Examples": {
         "tsui-ni:example:1": "Sau bao nỗ lực, cuối cùng tôi cũng thi đỗ.",
-        "tsui-ni:example:2": "Trò chơi mới tôi mong chờ cuối cùng cũng đã ra mắt."
+        "tsui-ni:example:2": "Trò chơi mới mà tôi mong đợi cuối cùng cũng được phát hành."
       },
       "SourceHash": "54a8cece0de76f80aa1f5824b5883789365733bda60c8749565589ef966128a5"
     },
@@ -71,9 +73,9 @@
       "ExternalId": "kke",
       "Fields": {
         "Meaning": "Ấy nhỉ, rồi nhỉ?",
-        "Formation": "Thể thường ＋ っけ／danh từ ＋ だっけ",
+        "Formation": "Câu ở thể thân mật ＋ っけ\nDạng thường gặp: động từ thể た ＋ っけ hoặc danh từ／tính từ đuôi な ＋ だっけ",
         "Explanation": "Cách nói thân mật để tự nhớ lại hoặc hỏi xác nhận điều mình nhớ chưa chắc.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng khi đang cố nhớ lại hoặc xác nhận điều đã từng biết. Trong câu dịch có thể dùng «ấy nhỉ?» hoặc «là… nhỉ?»."
       },
       "Examples": {
         "kke:example:1": "Ơ, mình để chìa khóa ở đâu ấy nhỉ?",

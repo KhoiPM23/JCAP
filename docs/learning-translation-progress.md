@@ -13,7 +13,7 @@ Tệp được tạo bởi `node Data/Seeds/LearningContentSample/Translations/b
 | N3 | Từ vựng | 1659 | 5 | 1654 | 0 |
 | N3 | Ngữ pháp | 248 | 2 | 246 | 0 |
 
-## Các lô mới
+## Các lô dịch và hiệu đính
 
 - N3-G-001.json: 5 mục, 10 bản dịch ví dụ.
 - N3-G-002.json: 5 mục, 10 bản dịch ví dụ.
@@ -65,6 +65,7 @@ Tệp được tạo bởi `node Data/Seeds/LearningContentSample/Translations/b
 - N3-G-048.json: 5 mục, 10 bản dịch ví dụ.
 - N3-G-049.json: 5 mục, 10 bản dịch ví dụ.
 - N3-G-050.json: 1 mục, 2 bản dịch ví dụ.
+- N3-G-L001.json: 2 mục, 4 bản dịch ví dụ.
 - N3-V-001.json: 20 mục, 40 bản dịch ví dụ.
 - N3-V-002.json: 20 mục, 38 bản dịch ví dụ.
 - N3-V-003.json: 20 mục, 38 bản dịch ví dụ.
@@ -148,6 +149,7 @@ Tệp được tạo bởi `node Data/Seeds/LearningContentSample/Translations/b
 - N3-V-081.json: 20 mục, 38 bản dịch ví dụ.
 - N3-V-082.json: 20 mục, 38 bản dịch ví dụ.
 - N3-V-083.json: 14 mục, 26 bản dịch ví dụ.
+- N3-V-L001.json: 5 mục, 10 bản dịch ví dụ.
 - N4-G-001.json: 5 mục, 10 bản dịch ví dụ.
 - N4-G-002.json: 5 mục, 10 bản dịch ví dụ.
 - N4-G-003.json: 5 mục, 10 bản dịch ví dụ.
@@ -186,6 +188,7 @@ Tệp được tạo bởi `node Data/Seeds/LearningContentSample/Translations/b
 - N4-G-036.json: 5 mục, 10 bản dịch ví dụ.
 - N4-G-037.json: 5 mục, 10 bản dịch ví dụ.
 - N4-G-038.json: 2 mục, 4 bản dịch ví dụ.
+- N4-G-L001.json: 2 mục, 4 bản dịch ví dụ.
 - N4-V-001.json: 20 mục, 40 bản dịch ví dụ.
 - N4-V-002.json: 20 mục, 38 bản dịch ví dụ.
 - N4-V-003.json: 20 mục, 38 bản dịch ví dụ.
@@ -218,6 +221,7 @@ Tệp được tạo bởi `node Data/Seeds/LearningContentSample/Translations/b
 - N4-V-030.json: 20 mục, 40 bản dịch ví dụ.
 - N4-V-031.json: 20 mục, 40 bản dịch ví dụ.
 - N4-V-032.json: 5 mục, 10 bản dịch ví dụ.
+- N4-V-L001.json: 5 mục, 10 bản dịch ví dụ.
 - N5-G-001.json: 5 mục, 10 bản dịch ví dụ.
 - N5-G-002.json: 5 mục, 10 bản dịch ví dụ.
 - N5-G-003.json: 5 mục, 10 bản dịch ví dụ.
@@ -241,6 +245,7 @@ Tệp được tạo bởi `node Data/Seeds/LearningContentSample/Translations/b
 - N5-G-021.json: 5 mục, 10 bản dịch ví dụ.
 - N5-G-022.json: 5 mục, 10 bản dịch ví dụ.
 - N5-G-023.json: 5 mục, 10 bản dịch ví dụ.
+- N5-G-L001.json: 4 mục, 8 bản dịch ví dụ.
 - N5-V-001.json: 20 mục, 40 bản dịch ví dụ.
 - N5-V-002.json: 20 mục, 40 bản dịch ví dụ.
 - N5-V-003.json: 20 mục, 36 bản dịch ví dụ.
@@ -274,6 +279,8 @@ Tệp được tạo bởi `node Data/Seeds/LearningContentSample/Translations/b
 - N5-V-031.json: 20 mục, 40 bản dịch ví dụ.
 - N5-V-032.json: 20 mục, 37 bản dịch ví dụ.
 - N5-V-033.json: 8 mục, 16 bản dịch ví dụ.
+- N5-V-L001.json: 20 mục, 40 bản dịch ví dụ.
+- N5-V-L002.json: 6 mục, 10 bản dịch ví dụ.
 
 ## Cách tiếp tục qua các lượt làm việc
 
@@ -283,4 +290,4 @@ Tệp được tạo bởi `node Data/Seeds/LearningContentSample/Translations/b
 4. Chạy build.mjs rồi kiểm tra SQL trên database thử nghiệm. Chỉ áp dụng sau khi kiểm tra. Cập nhật Translations/verification.md riêng để ghi việc áp dụng DB.
 5. Có thể dừng sau mỗi lô hoàn chỉnh; không cần nhớ tiến độ trong chat. Không đánh dấu lô còn thiếu ví dụ là hoàn tất.
 
-Các số trên phản ánh bản dịch lưu trong source, không khẳng định mọi DB đã cập nhật. “Đã có trước” là bộ mẫu và đợt food-permission cũ, chưa được rà soát lại trong đợt này. Bản dịch mới do AI biên soạn và tự rà soát, chưa có thẩm định độc lập.
+Các số trên phản ánh bản dịch lưu trong source, không khẳng định mọi DB đã cập nhật. “Đã có trước” là bộ mẫu và đợt food-permission cũ. Các lô có mã L ghi lại bản dịch thuộc nhóm này đã được rà soát lần hai. Bản dịch mới do AI biên soạn và tự rà soát, chưa có thẩm định độc lập.

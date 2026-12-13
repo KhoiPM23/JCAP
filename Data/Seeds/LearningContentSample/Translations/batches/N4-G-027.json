@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu ～ながら tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00121/ja/render.do, cách nêu lý do phủ định tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00030/ja/render.do và mẫu nghĩa vụ tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00112/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -12,12 +14,12 @@
       "Fields": {
         "Meaning": "Mãi không, khó mà",
         "Formation": "なかなか ＋ vị ngữ phủ định",
-        "Explanation": "Nêu việc chậm xảy ra hoặc khó thực hiện dù đã đợi hay cố gắng.",
-        "UsageNotes": null
+        "Explanation": "Nêu điều khó thực hiện hoặc mãi chưa xảy ra dù đã chờ hay thử. なかなか đứng trước vị ngữ phủ định.",
+        "UsageNotes": "なかなか来ない là «mãi chưa đến», thường ngụ ý người nói đã chờ hoặc mong đợi. Với vị ngữ khẳng định, như なかなかおいしい, なかなか lại chỉ mức «khá»."
       },
       "Examples": {
         "nakanaka-nai:example:1": "Xe buýt mãi không đến.",
-        "nakanaka-nai:example:2": "Bài này khó giải quá."
+        "nakanaka-nai:example:2": "Bài này mãi vẫn chưa giải được."
       },
       "SourceHash": "ac96bd0dbddc6e847cd5d8b15ed12de47e6e18e06f003a31d9e7b83c1e2bbdda"
     },
@@ -26,9 +28,9 @@
       "ExternalId": "nagara",
       "Fields": {
         "Meaning": "Vừa làm A vừa làm B",
-        "Formation": "Gốc ます ＋ ながら ＋ hành động chính",
-        "Explanation": "Hai hành động cùng diễn ra và thường có cùng chủ thể. Hành động chính đứng sau ながら.",
-        "UsageNotes": null
+        "Formation": "Động từ thứ nhất thể ます bỏ ます ＋ ながら ＋ hành động chính",
+        "Explanation": "Diễn tả hai hành động đồng thời hoặc diễn ra trong cùng giai đoạn, cùng một chủ thể. Hành động chính đứng sau ながら.",
+        "UsageNotes": "聞きながら勉強する có trọng tâm là học, còn nghe nhạc là việc diễn ra đồng thời."
       },
       "Examples": {
         "nagara:example:1": "Tôi vừa nghe nhạc vừa học.",
@@ -41,9 +43,9 @@
       "ExternalId": "nakute",
       "Fields": {
         "Meaning": "Không… nên, không… và",
-        "Formation": "Phủ định ない → なくて",
-        "Explanation": "Nối ý phủ định với phản ứng, nguyên nhân hoặc ý tiếp theo. Tính từ な và danh từ thường dùng じゃなくて hoặc ではなくて.",
-        "UsageNotes": null
+        "Formation": "Động từ thể ない: ない → なくて\nTính từ い: ～くない → ～くなくて\nDanh từ hoặc tính từ な: ～ではない／～じゃない → ～ではなくて／～じゃなくて",
+        "Explanation": "Nối một ý phủ định với ý tiếp theo. Hai câu ví dụ dùng việc không xảy ra hoặc đặc điểm không có để giải thích cảm xúc ở vế sau.",
+        "UsageNotes": "Khi diễn tả «làm B mà không làm A», thường dùng ～ないで thay cho dạng nêu nguyên nhân như ～なくて."
       },
       "Examples": {
         "nakute:example:1": "Bài kiểm tra không khó như tôi nghĩ nên tôi thấy yên tâm.",
@@ -56,9 +58,9 @@
       "ExternalId": "nakereba-ikenai",
       "Fields": {
         "Meaning": "Phải, cần phải làm",
-        "Formation": "Động từ thể ない bỏ い ＋ ければいけない",
-        "Explanation": "Diễn đạt việc cần thực hiện. Có thể dùng いけません để nói lịch sự.",
-        "UsageNotes": null
+        "Formation": "Động từ thể ない bỏ ない ＋ なければいけない／なければいけません\n起きない → 起きなければいけない",
+        "Explanation": "Diễn tả một việc phải làm. Dạng lịch sự kết thúc bằng いけません.",
+        "UsageNotes": "Từ 行かない, bỏ ない rồi thêm なければいけない để được 行かなければいけない (phải đi). Khi muốn nói không bắt buộc làm, dùng ～なくてもいい (không làm cũng được)."
       },
       "Examples": {
         "nakereba-ikenai:example:1": "Sáng mai tôi phải dậy sớm.",
@@ -71,9 +73,9 @@
       "ExternalId": "nakereba-naranai",
       "Fields": {
         "Meaning": "Phải, có nghĩa vụ làm",
-        "Formation": "Động từ thể ない bỏ い ＋ ければならない",
-        "Explanation": "Nêu sự cần thiết hoặc nghĩa vụ, thường gặp khi nói về quy tắc hay yêu cầu.",
-        "UsageNotes": null
+        "Formation": "Động từ thể ない bỏ ない ＋ なければならない／なければなりません\n守らない → 守らなければならない",
+        "Explanation": "Diễn tả sự cần thiết hoặc nghĩa vụ, thường gặp trong quy tắc, yêu cầu chung hoặc điều người nói thấy mình phải làm.",
+        "UsageNotes": "Hai mẫu ～なければならない và ～なければいけない có thể cùng dịch là «phải». Trong hội thoại thân mật, có thể nghe dạng rút gọn ～なきゃ."
       },
       "Examples": {
         "nakereba-naranai:example:1": "Ai cũng phải giữ lời hứa.",

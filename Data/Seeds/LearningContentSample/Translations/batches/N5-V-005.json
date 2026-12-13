@@ -6,7 +6,8 @@
     "Rà soát 20 mục và 40 câu ví dụ theo tiếng Nhật. Bản dịch do AI biên soạn và tự kiểm tra.",
     "Câu 198017 được hiểu là bán theo đơn giá mỗi pao. Câu 201867 dùng かぎ theo nghĩa móc treo, đối chiếu câu tương ứng tại https://www.manythings.org/japanese/ipad/Japanese-English_Sentences_-_Vol._1.pdf",
     "Câu 184950 diễn tả tranh treo ở phía trên bàn. Mục 起きる giải thích thêm trạng thái còn thức trong 起きている.",
-    "Các câu lược chủ ngữ được dịch theo ngữ cảnh thông dụng của hội thoại. Phần lưu ý làm rõ cấu trúc với 多い và 大きな."
+    "Các câu lược chủ ngữ được dịch theo ngữ cảnh thông dụng của hội thoại. Phần lưu ý làm rõ cấu trúc với 多い và 大きな.",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo bản ghi nguồn."
   ],
   "Entries": [
     {
@@ -19,7 +20,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "185086": "Chỉ còn một dặm nữa là tới biển.",
+        "185086": "Từ đây ra biển chỉ một dặm.",
         "187770": "Dù thế nào tôi cũng muốn được tận mắt nhìn thấy biển một lần."
       },
       "SourceHash": "10a2021ea4ac24169922f5903b6e287550739c8c8c92c0a435231760edee5cac"
@@ -239,12 +240,12 @@
       "ExternalId": "57ed89b240",
       "Fields": {
         "Meaning": "Nhiều người, đông người",
-        "PartOfSpeech": "Danh từ, có thể dùng như phó từ",
+        "PartOfSpeech": "Danh từ (có thể dùng với の)",
         "Explanation": "大勢（おおぜい）dùng cho số lượng người đông. 大勢の人 nghĩa là nhiều người, còn 大勢で行く nghĩa là nhiều người cùng đi.",
         "UsageNotes": "Mục này đọc là おおぜい. Chữ 大勢 còn có cách đọc たいせい với nghĩa khác."
       },
       "Examples": {
-        "137691": "Đã có rất nhiều người.",
+        "137691": "Có rất nhiều người.",
         "213674": "Ở đó có rất nhiều người."
       },
       "SourceHash": "059d11d6aec656204b19502248202901e24c463945d1b9c929f745cb28b43e10"
@@ -268,9 +269,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "669019c625",
       "Fields": {
-        "Meaning": "Bánh kẹo, đồ ăn vặt",
+        "Meaning": "Bánh kẹo (gồm cả một số loại bánh mặn)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "お菓子 chỉ bánh, kẹo và những món ăn vặt như bánh quy hoặc đồ ăn nhẹ. Từ này có thể bao gồm cả đồ ngọt và đồ ăn vặt có vị mặn.",
+        "Explanation": "お菓子 chỉ các loại bánh, kẹo hoặc đồ ăn nhẹ như bánh quy. Một số món có vị mặn cũng được gọi là お菓子, chẳng hạn bánh gạo senbei.",
         "UsageNotes": "菓子（かし）là dạng không có tiền tố お."
       },
       "Examples": {

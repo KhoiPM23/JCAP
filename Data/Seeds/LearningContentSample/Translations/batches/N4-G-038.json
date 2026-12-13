@@ -3,7 +3,8 @@
   "Level": "N4",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nội dung tiếng Việt, cấu trúc hoặc từ loại, ghi chú và toàn bộ câu ví dụ. Đối chiếu thể khả năng với thể bị động tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00012/ja/render.do và làm rõ cách nối ～んだけど／～んですが."
   ],
   "Entries": [
     {
@@ -11,13 +12,13 @@
       "ExternalId": "rareru-potential",
       "Fields": {
         "Meaning": "Thể khả năng, có thể làm",
-        "Formation": "Nhóm 1: hàng え ＋ る／nhóm 2: bỏ る ＋ られる／する → できる／来る → 来られる",
-        "Explanation": "Diễn tả khả năng hoặc điều kiện để làm. Nhóm 1 dùng dạng như 読める.",
-        "UsageNotes": null
+        "Formation": "Nhóm 1: đổi âm cuối sang âm có nguyên âm e rồi thêm る, như 読む → 読める\nNhóm 2: bỏ る ＋ られる, như 起きる → 起きられる\nする → できる／来る（くる） → 来られる（こられる）",
+        "Explanation": "Diễn tả năng lực hoặc điều kiện cho phép làm một việc. Đối tượng của hành động thường có thể đi với が, như 漢字が読める.",
+        "UsageNotes": "Với nhóm 2, phân biệt thể khả năng và thể bị động dựa vào nghĩa câu. Nhóm 1 có dạng riêng, như 読める (đọc được) và 読まれる (được đọc)."
       },
       "Examples": {
         "rareru-potential:example:1": "Bạn đọc được chữ kanji này không?",
-        "rareru-potential:example:2": "Tôi không dậy sớm được nên đã đến muộn."
+        "rareru-potential:example:2": "Vì không dậy sớm được nên tôi đến muộn."
       },
       "SourceHash": "4e703efd989f6a1e71d08c023fc3ed3ea5757c4409f755754b7368e6dda6e792"
     },
@@ -26,12 +27,12 @@
       "ExternalId": "ndakedo-ndesuga",
       "Fields": {
         "Meaning": "Dẫn vào câu hỏi hoặc lời nhờ một cách nhẹ nhàng",
-        "Formation": "Thể thông thường ＋ んだけど／んですが (danh từ và tính từ な dùng な)",
-        "Explanation": "Nêu bối cảnh trước khi hỏi hoặc nhờ. Người nói có thể bỏ lửng phần sau nếu ý đã rõ.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ い thể thường ＋ んだけど／んですが\nDanh từ hoặc tính từ な ở hiện tại khẳng định ＋ なんだけど／なんですが",
+        "Explanation": "Nêu bối cảnh trước lời hỏi, lời nhờ hoặc lời xin phép. Có thể bỏ lửng phần sau khi người nghe hiểu ý.",
+        "UsageNotes": "んだけど phù hợp với lối nói thân mật. んですが lịch sự hơn, như khi mở đầu một câu hỏi với người chưa quen."
       },
       "Examples": {
-        "ndakedo-ndesuga:example:1": "À, tôi có chút chuyện muốn hỏi ạ.",
+        "ndakedo-ndesuga:example:1": "À, tôi có một việc muốn hỏi ạ.",
         "ndakedo-ndesuga:example:2": "Mình đau đầu, nghỉ một chút được không?"
       },
       "SourceHash": "acd490980e1bfafef65199eaedf164c447b10e53c01a3685d858922d549f498a"

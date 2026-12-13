@@ -6,7 +6,8 @@
     "Bản dịch do AI biên soạn và tự rà soát theo 10 câu Nhật cùng giải thích nguồn, chưa có thẩm định độc lập.",
     "う動詞: bổ sung ngoại lệ う→わ, ある→ない, 行く→行った để tránh suy sai từ quy tắc tổng quát trong nguồn.",
     "お・ご: phân biệt kính trọng người khác với làm lời nói nhã nhặn; không cấm tuyệt đối dùng お với đồ của mình.",
-    "が: không đồng nhất mọi trường hợp が với chủ thể thực hiện hành động; giữ cách dùng chỉ đối tượng với 好き／分かる."
+    "が: không đồng nhất mọi trường hợp が với chủ thể thực hiện hành động; giữ cách dùng chỉ đối tượng với 好き／分かる.",
+    "Rà soát lần hai 5 mục và 10 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -49,7 +50,7 @@
         "UsageNotes": "Trong hội thoại thân mật, người nói thường bỏ か và lên giọng, như 行く？. Thêm か trực tiếp vào thể thông thường có thể tạo sắc thái mạnh hoặc khác với câu hỏi lịch sự, tùy ngữ cảnh và ngữ điệu."
       },
       "Examples": {
-        "ka:example:1": "Bạn có phải là học sinh hoặc sinh viên không?",
+        "ka:example:1": "Bạn có phải là sinh viên không?",
         "ka:example:2": "Bây giờ là mấy giờ?"
       },
       "SourceHash": "26724974e5b9e4afbae65e63ed0af64a661de0884bcb184b772c70ddb8911d37"

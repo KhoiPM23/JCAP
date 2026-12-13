@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 từ và 37 câu theo bản Nhật. 零 không có ví dụ, ラジカセ có một ví dụ.",
-    "Câu 78052 được dịch theo cách phủ định một phần trong câu Nhật. Đối chiếu cách dùng both trong từ điển Sanseido tại https://www.sanseido.jp/site/07ncdic/JCE000948.html"
+    "Câu 78052 được dịch theo cách phủ định một phần trong câu Nhật. Đối chiếu cách dùng both trong từ điển Sanseido tại https://www.sanseido.jp/site/07ncdic/JCE000948.html",
+    "Rà soát lần hai 20 mục và 37 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -41,13 +42,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "1a0aec6793",
       "Fields": {
-        "Meaning": "Đêm, ban đêm",
+        "Meaning": "Buổi tối, ban đêm",
         "PartOfSpeech": "Danh từ chỉ thời gian",
         "Explanation": "夜（よる）chỉ buổi tối hoặc ban đêm. 夜に chỉ thời điểm vào ban đêm.",
         "UsageNotes": null
       },
       "Examples": {
-        "79751": "Ban đêm tôi không bật đèn trong phòng làm việc.",
+        "79751": "Ban đêm, người ta không bật đèn trong phòng thu.",
         "231522": "Ban đêm bạn ngủ không ngon à?"
       },
       "SourceHash": "2df54dbb38d317bbcdc6772d30ce70f6332f75d01596f26ad1781c23b72beb82"
@@ -63,7 +64,7 @@
       },
       "Examples": {
         "204593": "Bạn nói thế thì tôi khó xử quá.",
-        "212696": "Sợi dây đó rất yếu."
+        "212696": "Sợi dây đó rất dễ đứt."
       },
       "SourceHash": "506b6eae9c7f4fcdbfbfa0bbcae227681704ac2fbe1ed6e4576b85e56ff9ca97"
     },
@@ -284,7 +285,7 @@
       },
       "Examples": {
         "77345": "Có hỏa hoạn ở cuối hành lang.",
-        "173664": "Hanako bước tới dọc hành lang, chân gõ lóc cóc."
+        "173664": "Hanako bước dọc hành lang, tiếng bước chân vang lóc cóc."
       },
       "SourceHash": "c6f9224f1d0375f82b0e9313e8e6aea224c8661c69a379f8d3de3a7bd27e3186"
     },

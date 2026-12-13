@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Rà soát 20 mục và 40 câu ví dụ theo nguyên bản Nhật.",
-    "Câu 80097 dùng bản dịch đã có ở N5-V-002."
+    "Câu 80097 dùng bản dịch đã có ở N5-V-002.",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo bản ghi nguồn. Thống nhất bản dịch câu Tatoeba 80097 với lô N5-V-002."
   ],
   "Entries": [
     {
@@ -92,7 +93,7 @@
         "UsageNotes": "Cả hai câu ví dụ dùng 軽く theo nghĩa ăn nhẹ."
       },
       "Examples": {
-        "153039": "Tôi thường chỉ ăn sáng nhẹ.",
+        "153039": "Tôi thường ăn nhẹ vào bữa sáng.",
         "176051": "Chúng ta ăn nhẹ thôi nhé."
       },
       "SourceHash": "71c8c65942d70393ac60bc141d1a4cab3eadc783c681f26039dc15fc3ca82aa1"
@@ -182,7 +183,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "80097": "Cây cối hầu như không có, mà nếu có thì cũng rất ít.",
+        "80097": "Cây cối, nếu có, thì cũng chỉ lác đác.",
         "206562": "Cây đó sai trĩu quả."
       },
       "SourceHash": "ad5b73d3922be726858905f2055a20dfdbbae149fb0fbd9af954f5f4739ea283"
@@ -288,7 +289,7 @@
       },
       "Examples": {
         "195841": "Trời ơi, vị khách đó bẩn quá!",
-        "215815": "Jack đã chơi xấu tôi bằng một trò khăm."
+        "215815": "Jack đã giở trò bẩn với tôi."
       },
       "SourceHash": "89bdf89dcaf8ed81bbc5a94d054bbd26b4752e3214325112a054972312dd05f2"
     },
@@ -302,7 +303,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "142111": "Xin hãy ký vắt qua con tem.",
+        "142111": "Xin ký sao cho chữ ký vắt qua con tem.",
         "220864": "Bạn chọn con nào trong hai con tem này, tôi tặng con đó."
       },
       "SourceHash": "94eca65587a2ae5942540cedcce66f9b124e7ca9ca9bfb958d2218eb5a1f0ac4"

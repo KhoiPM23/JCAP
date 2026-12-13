@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu trợ số từ ～切れ tại https://kotobank.jp/word/切れ-480539 và hai cách dùng 禁煙 tại https://kotobank.jp/word/禁煙-480774."
   ],
   "Entries": [
     {
@@ -55,13 +56,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "9453cb20ca",
       "Fields": {
-        "Meaning": "Giáo sư, sự giảng dạy",
+        "Meaning": "Giáo sư, sự truyền dạy",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "教授（きょうじゅ）có nghĩa là giáo sư, sự giảng dạy.",
+        "Explanation": "Khi chỉ người, 教授 là giáo sư ở đại học. 教授する là giảng dạy hoặc truyền dạy kiến thức và kỹ năng.",
         "UsageNotes": null
       },
       "Examples": {
-        "110344": "Ông ấy là giáo sư tiếng Anh tại Đại học Leeds.",
+        "110344": "Ông ấy là giáo sư môn tiếng Anh tại Đại học Leeds.",
         "190473": "Một vị giáo sư thì thầm."
       },
       "SourceHash": "f6ee9729985056ad8bfaae0fe12a006360f62026cf2f69bf6b3c7430b6c30f7f"
@@ -86,8 +87,8 @@
       "ExternalId": "d207be5049",
       "Fields": {
         "Meaning": "Chung, điểm chung",
-        "PartOfSpeech": "Bổ nghĩa với の, tính từ đuôi な, Danh từ",
-        "Explanation": "共通（きょうつう）có nghĩa là chung, điểm chung.",
+        "PartOfSpeech": "Danh từ, động từ với する, bổ nghĩa với の và な",
+        "Explanation": "Chỉ đặc điểm có chung ở nhiều đối tượng. 共通点 là điểm chung. 共通する là có chung một đặc điểm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -100,9 +101,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "6285f625ab",
       "Fields": {
-        "Meaning": "Chung, cùng làm",
+        "Meaning": "Chung, cùng thực hiện, hợp tác",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "共同（きょうどう）có nghĩa là chung, cùng làm.",
+        "Explanation": "Chỉ việc nhiều người hoặc tổ chức cùng làm, cùng sử dụng hoặc cùng điều hành. 共同で行う là cùng thực hiện; 共同研究 là nghiên cứu chung.",
         "UsageNotes": null
       },
       "Examples": {
@@ -121,7 +122,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "157615": "Tôi sợ đến gần như phát điên.",
+        "157615": "Tôi sợ đến mức tưởng chừng phát điên.",
         "210237": "Đứa trẻ không hề tỏ ra sợ hãi."
       },
       "SourceHash": "9e8b5c96c726f09cc94b043e7ef8f517368272d752fbed74a0eccafad48e996b"
@@ -160,9 +161,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ab46c02abb",
       "Fields": {
-        "Meaning": "Cục, đài, trạm",
+        "Meaning": "Cục, đài, trạm, đơn vị đếm đài",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "局（きょく）có nghĩa là cục, đài, trạm.",
+        "Explanation": "Chỉ cơ quan, đài phát sóng hoặc trạm, như 放送局 là đài phát sóng. ～局 còn dùng khi đếm số đài, như 三局 là ba đài.",
         "UsageNotes": null
       },
       "Examples": {
@@ -221,13 +222,13 @@
       "ExternalId": "32bd2e24f7",
       "Fields": {
         "Meaning": "Miếng, lát, mảnh vải",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "切れ（きれ）có nghĩa là miếng, lát, mảnh vải.",
+        "PartOfSpeech": "Danh từ, trợ số từ",
+        "Explanation": "Chỉ miếng, lát hoặc mảnh vải. Khi đi sau số lượng, ～切れ đếm các lát hoặc miếng thức ăn, như パンを二切れ, hai lát bánh mì.",
         "UsageNotes": null
       },
       "Examples": {
         "122987": "Anh chị muốn mấy lát thịt?",
-        "142112": "Mảnh vải bị xé thành nhiều mảnh."
+        "142112": "Mảnh vải bị xé tan tành."
       },
       "SourceHash": "61c072c89600b7e91a86b4060d16ca73cd8a245831de5df8997c999b158f0338"
     },
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Sắc, đứt, hết",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "切れる（きれる）có nghĩa là sắc, đứt, hết.",
+        "Explanation": "Dùng khi dao kéo sắc hoặc cắt được, khi vật đang nối bị đứt, hoặc khi lượng dự trữ cạn. ガソリンが切れる là hết xăng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -257,7 +258,7 @@
       },
       "Examples": {
         "80936": "Chưa từng có trường hợp sự im lặng được ghi lại.",
-        "92673": "Cô ấy ghi lại mọi khoản mua sắm."
+        "92673": "Cô ấy ghi lại mọi thứ mình mua."
       },
       "SourceHash": "241dcf0704765bc153591ad5172b6ba1b247392d56e8b7c0b1e5eb2fa8715c68"
     },
@@ -296,13 +297,13 @@
       "ExternalId": "235bb74e62",
       "Fields": {
         "Meaning": "Cấm hút thuốc, bỏ thuốc lá",
-        "PartOfSpeech": "Cụm từ",
-        "Explanation": "禁煙（きんえん）có nghĩa là cấm hút thuốc, bỏ thuốc lá.",
+        "PartOfSpeech": "Danh từ, động từ với する",
+        "Explanation": "禁煙 có thể chỉ quy định cấm hút thuốc ở một nơi, như 禁煙の表示. Với người làm chủ thể, 禁煙する có thể là bỏ thuốc lá.",
         "UsageNotes": null
       },
       "Examples": {
         "120463": "Anh ấy bỏ thuốc là đúng.",
-        "228670": "Không biết khi nào họ mới tắt biển cấm hút thuốc nhỉ."
+        "228670": "Không biết khi nào họ mới tắt đèn báo cấm hút thuốc nhỉ."
       },
       "SourceHash": "2164bea05ab4f3418571e92b8634681ed526414dbe624d061b773ee42a68d683"
     }

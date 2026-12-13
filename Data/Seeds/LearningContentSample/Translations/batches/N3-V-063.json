@@ -3,16 +3,17 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 伸ばす, 延ばす, 伸びる, 延びる, 昇る và 登る theo https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf#page=45."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "31f735aed4",
       "Fields": {
-        "Meaning": "Cho lên xe, chở",
+        "Meaning": "Đặt lên, cho lên xe, chở",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "乗せる（のせる）có nghĩa là cho lên xe, chở.",
+        "Explanation": "Chỉ đặt vật lên một bề mặt hoặc cho người lên phương tiện. Trong 車に乗せる, nghĩa thường là chở hoặc cho đi nhờ xe.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,12 +28,12 @@
       "Fields": {
         "Meaning": "Loại bỏ, ngoại trừ",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "除く（のぞく）có nghĩa là loại bỏ, ngoại trừ.",
+        "Explanation": "Chỉ bỏ một thứ ra khỏi tổng thể hoặc loại một yếu tố khỏi phạm vi xét. ～を除けば nghĩa là nếu loại trừ ～.",
         "UsageNotes": null
       },
       "Examples": {
         "121323": "Ngoại trừ phần phát âm, mọi người đều nói tiếng Pháp giỏi.",
-        "190768": "Bác sĩ giúp anh ấy hết đau."
+        "190768": "Bác sĩ đã giúp anh ấy hết đau."
       },
       "SourceHash": "f877dd186a046503c5842d82c649cb25422af2095454369140577bf29bc5418a"
     },
@@ -42,12 +43,12 @@
       "Fields": {
         "Meaning": "Mong muốn, hy vọng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "望み（のぞみ）có nghĩa là mong muốn, hy vọng.",
+        "Explanation": "Chỉ điều một người mong muốn hoặc khả năng đạt được kết quả tốt. ～の望みがある nghĩa là vẫn có hy vọng về ～.",
         "UsageNotes": null
       },
       "Examples": {
         "231309": "Đội đó hầu như chẳng có hy vọng vô địch.",
-        "233025": "Mong điều bạn muốn sẽ thành hiện thực."
+        "233025": "Mong điều bạn ước sẽ thành hiện thực."
       },
       "SourceHash": "3c112e762a2e5b3ed55f936e6b3050904fb32113fe65805de4318a555ef7fdc2"
     },
@@ -55,9 +56,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "767cb5e2e6",
       "Fields": {
-        "Meaning": "Mong muốn",
+        "Meaning": "Mong muốn, mong đợi, nhìn ra",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "望む（のぞむ）có nghĩa là mong muốn.",
+        "Explanation": "Thường chỉ mong một kết quả xảy ra. Trong văn viết, 山を望む cũng có thể nghĩa là nhìn ra phía núi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,11 +73,11 @@
       "Fields": {
         "Meaning": "Sau, về sau",
         "PartOfSpeech": "Danh từ, phó từ, bổ nghĩa với の",
-        "Explanation": "後（のち）có nghĩa là sau, về sau.",
+        "Explanation": "Với cách đọc のち, chỉ thời điểm sau mốc đã nêu. Trong dự báo thời tiết, 晴れ後曇り là nắng rồi chuyển nhiều mây.",
         "UsageNotes": null
       },
       "Examples": {
-        "122897": "Nhật ký là nền tảng cho cuốn sách cô ấy viết sau này.",
+        "122897": "Cuốn nhật ký là nền tảng cho cuốn sách cô ấy viết về sau.",
         "142999": "Trời nắng, sau đó chuyển nhiều mây."
       },
       "SourceHash": "d41cb3e013a8999ba2c814c431abd94a49403dfc900c247f4ae2a7bc20c9316c"
@@ -85,9 +86,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "4850008747",
       "Fields": {
-        "Meaning": "Gõ cửa",
+        "Meaning": "Gõ cửa, tiếng gõ cửa",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "ノック（ノック）có nghĩa là gõ cửa.",
+        "Explanation": "Chỉ tiếng gõ cửa hoặc hành động gõ cửa để báo có người đứng ngoài. ドアをノックする là gõ cửa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -100,9 +101,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ad88f57a3e",
       "Fields": {
-        "Meaning": "Duỗi, kéo dài",
+        "Meaning": "Duỗi, kéo dài, làm phát triển",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "伸ばす（のばす）có nghĩa là duỗi, kéo dài.",
+        "Explanation": "Chỉ làm cho tay chân duỗi ra, vật dài ra hoặc khả năng tốt hơn. Khi nói hoãn thời điểm, cách viết thường là 延ばす.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,11 +118,11 @@
       "Fields": {
         "Meaning": "Dài ra, phát triển",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "伸びる（のびる）có nghĩa là dài ra, phát triển.",
+        "Explanation": "Dùng khi vật dài ra, cây cao lên hoặc một chỉ số tăng. Khi nói lịch bị dời, cách viết thường là 延びる.",
         "UsageNotes": null
       },
       "Examples": {
-        "146413": "Mức tiêu dùng có lẽ chỉ tăng nhẹ.",
+        "146413": "Mức tiêu dùng có lẽ chỉ nhích lên đôi chút.",
         "169528": "Cỏ dại mọc cao hơn hoa."
       },
       "SourceHash": "871f89f5a0b24e6c55d3aff7a7834601091d7e9c7944dde27bdb706018806cb4"
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Nêu, trình bày",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "述べる（のべる）có nghĩa là nêu, trình bày.",
+        "Explanation": "Chỉ trình bày bằng lời hoặc văn bản, thường gặp trong ngữ cảnh trang trọng. 意見を述べる là nêu ý kiến.",
         "UsageNotes": null
       },
       "Examples": {
@@ -145,14 +146,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "9df259e377",
       "Fields": {
-        "Meaning": "Lên, mọc",
+        "Meaning": "Mọc, lên cao",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "昇る（のぼる）có nghĩa là lên, mọc.",
+        "Explanation": "昇る thường dùng với mặt trời, khói hoặc sự vật đi lên cao. Khi nói leo cây hoặc leo núi, cách viết thường là 登る. Câu nguồn thứ hai dùng cả hai chữ.",
         "UsageNotes": null
       },
       "Examples": {
         "121929": "Mèo leo cây được, còn chó thì không.",
-        "212895": "Lúc ấy mặt trời vừa mọc."
+        "212895": "Lúc ấy mặt trời đang chuẩn bị mọc."
       },
       "SourceHash": "701b8cbd64ed66be0fecd37ceb6047397d961d2f3297840294e68f5ec35f92d6"
     },
@@ -161,8 +162,8 @@
       "ExternalId": "2af9a4e3e2",
       "Fields": {
         "Meaning": "Thảnh thơi, thong thả",
-        "PartOfSpeech": "Phó từ, phó từ có thể đi với と",
-        "Explanation": "のんびり（のんびり）có nghĩa là thảnh thơi, thong thả.",
+        "PartOfSpeech": "Phó từ, có thể đi với と, dùng trong のんびりする",
+        "Explanation": "Miêu tả cách nghỉ ngơi, sinh sống hoặc làm việc thong thả, không vội vàng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -175,13 +176,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ca4cbf878d",
       "Fields": {
-        "Meaning": "Nơi, dịp, bầu không khí",
+        "Meaning": "Nơi, dịp, bầu không khí, trường (vật lý)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "場（ば）có nghĩa là nơi, dịp, bầu không khí.",
+        "Explanation": "Chỉ địa điểm, tình huống xã hội hoặc bầu không khí chung. その場 thường chỉ ngay tại chỗ hoặc ngay lúc đó.",
         "UsageNotes": null
       },
       "Examples": {
-        "146091": "Bầu không khí chùng xuống.",
+        "146091": "Bầu không khí trở nên gượng gạo.",
         "223399": "Cà vạt này không hợp với dịp như thế."
       },
       "SourceHash": "5b1cf6d05ac5009e05e5308399c75e3e12879f8b7e7c52618b2e789cf5d86b28"
@@ -190,9 +191,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "08f58c3770",
       "Fields": {
-        "Meaning": "À, ôi, hầy",
+        "Meaning": "À, vâng, tiếng thở dài",
         "PartOfSpeech": "Thán từ",
-        "Explanation": "はあ（はあ）có nghĩa là à, ôi, hầy.",
+        "Explanation": "Thán từ có thể dùng để đáp lời, biểu thị ngập ngừng hoặc thở dài. Trong ví dụ nguồn, はぁ là tiếng thở dài.",
         "UsageNotes": null
       },
       "Examples": {
@@ -206,7 +207,7 @@
       "Fields": {
         "Meaning": "Phần trăm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "パーセント（パーセント）có nghĩa là phần trăm.",
+        "Explanation": "Đơn vị phần trăm, chỉ số phần trên một trăm. １０パーセント割引 là giảm mười phần trăm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -221,7 +222,7 @@
       "Fields": {
         "Meaning": "Tro",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "灰（はい）có nghĩa là tro.",
+        "Explanation": "Chỉ tro còn lại sau khi vật cháy. Cũng gặp trong 火山灰 để chỉ tro núi lửa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -234,13 +235,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "f59cd43bb0",
       "Fields": {
-        "Meaning": "Đàn violin",
+        "Meaning": "Đàn violin, đàn vĩ cầm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "バイオリン（バイオリン）có nghĩa là đàn violin.",
+        "Explanation": "Chỉ đàn vĩ cầm. Có thể viết バイオリン hoặc ヴァイオリン.",
         "UsageNotes": null
       },
       "Examples": {
-        "91768": "Cô ấy chơi violin rất giỏi.",
+        "91768": "Cô ấy chơi vĩ cầm rất giỏi.",
         "198358": "Âm thanh của đàn vĩ cầm rất đẹp."
       },
       "SourceHash": "999fe82130001afa8c3aff7e21a5db87ce759a59fdfbb96d176cf64b8477c65b"
@@ -251,7 +252,7 @@
       "Fields": {
         "Meaning": "Đi bộ đường dài",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "ハイキング（ハイキング）có nghĩa là đi bộ đường dài.",
+        "Explanation": "Chỉ đi bộ ngoài trời trên một tuyến đường hoặc qua vùng thiên nhiên để vận động và thưởng ngoạn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -264,13 +265,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "c4a32b9e77",
       "Fields": {
-        "Meaning": "Giao hàng",
+        "Meaning": "Giao hàng, chuyển phát",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "配達（はいたつ）có nghĩa là giao hàng.",
+        "Explanation": "Chỉ chuyển hàng, thư hoặc đồ đã đặt đến địa chỉ người nhận. 配達日 là ngày giao hàng.",
         "UsageNotes": null
       },
       "Examples": {
-        "122151": "Anh chị giao vào Chủ nhật được không?",
+        "122151": "Anh/chị có thể giao hàng vào Chủ nhật được không ạ?",
         "199667": "Bao lâu thì giao được hàng ạ?"
       },
       "SourceHash": "08f80b06f384737e7167f2d65b8641be3ab1328da7f61bc1371518659dd041fc"
@@ -279,9 +280,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "f33e48aa94",
       "Fields": {
-        "Meaning": "Ống, tẩu",
+        "Meaning": "Ống, ống dẫn, tẩu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "パイプ（パイプ）có nghĩa là ống, tẩu.",
+        "Explanation": "Chỉ ống, ống dẫn hoặc tẩu hút thuốc. Trong nghĩa bóng, có thể chỉ mối liên lạc giữa hai người hoặc tổ chức.",
         "UsageNotes": null
       },
       "Examples": {
@@ -296,7 +297,7 @@
       "Fields": {
         "Meaning": "Diễn viên",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "俳優（はいゆう）có nghĩa là diễn viên.",
+        "Explanation": "Chỉ diễn viên sân khấu, truyền hình hay điện ảnh, dùng cho mọi giới. 女優 chỉ nữ diễn viên.",
         "UsageNotes": null
       },
       "Examples": {

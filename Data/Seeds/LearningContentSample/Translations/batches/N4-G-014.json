@@ -3,17 +3,19 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu sai khiến tại https://www.coelang.tufs.ac.jp/modules/grammar/gmod/courses/c01/lesson08/step5/card/040.html và sắc thái của 数量＋しか tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00122/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
       "SourceKey": "nihongo-mono",
       "ExternalId": "suuryou-wa",
       "Fields": {
-        "Meaning": "Ít nhất khoảng, phải đến",
+        "Meaning": "Ít nhất, phải đến",
         "Formation": "Số lượng ＋ は ＋ vị ngữ",
-        "Explanation": "Đưa ra một mốc tối thiểu theo ước tính của người nói.",
-        "UsageNotes": null
+        "Explanation": "は đặt sau số lượng để nêu mốc tối thiểu theo đánh giá của người nói. Câu vẫn thể hiện sự ước lượng khi nói về tương lai.",
+        "UsageNotes": "20分はかかる nghĩa là mất ít nhất hoặc phải tới 20 phút. 20分もかかる nhấn 20 phút là lâu."
       },
       "Examples": {
         "suuryou-wa:example:1": "Đi bộ đến ga mất ít nhất hai mươi phút.",
@@ -28,7 +30,7 @@
         "Meaning": "Không ít, khá nhiều",
         "Formation": "少ない → 少なくない",
         "Explanation": "Dùng phủ định để nói số lượng đáng kể mà không nêu con số cụ thể.",
-        "UsageNotes": null
+        "UsageNotes": "Đây là cách nói giảm để khẳng định số lượng đáng kể. Ví dụ, 反対する人は少なくない nghĩa là «có không ít người phản đối». 少しも～ない phủ định mạnh, với nghĩa «không… chút nào»."
       },
       "Examples": {
         "sukunakunai:example:1": "Thị trấn này có không ít nhà cũ.",
@@ -43,7 +45,7 @@
         "Meaning": "Không… chút nào",
         "Formation": "少しも ＋ vị ngữ phủ định",
         "Explanation": "Nhấn mạnh rằng đặc điểm hay phản ứng hoàn toàn vắng mặt.",
-        "UsageNotes": null
+        "UsageNotes": "少しも đứng trước vị ngữ phủ định, dùng được với động từ, như 少しも驚かない, hoặc tính từ, như 少しも寒くない."
       },
       "Examples": {
         "sukoshi-mo-nai:example:1": "Nghe tin đó tôi chẳng ngạc nhiên chút nào.",
@@ -56,9 +58,9 @@
       "ExternalId": "saseru",
       "Fields": {
         "Meaning": "Bắt hoặc cho phép làm gì",
-        "Formation": "Nhóm 1: hàng あ ＋ せる (う → わせる)／nhóm 2: bỏ る ＋ させる／する → させる／来る → 来させる",
-        "Explanation": "Thể sai khiến có thể chỉ sự bắt buộc hoặc cho phép, tùy ngữ cảnh.",
-        "UsageNotes": null
+        "Formation": "Nhóm 1: thể ない bỏ ない ＋ せる, như 帰る → 帰らせる, 買う → 買わせる\nNhóm 2: bỏ る ＋ させる, như 食べる → 食べさせる\nする → させる／来る（くる） → 来させる（こさせる）",
+        "Explanation": "Thể sai khiến có thể nói việc bắt, bảo hoặc cho phép người khác làm. Cách hiểu phụ thuộc ngữ cảnh.",
+        "UsageNotes": "Với tha động từ, người được bảo làm thường đi với に, vì tân ngữ đã đi với を. Với tự động từ, người thực hiện thường đi với を, như 学生を帰らせる."
       },
       "Examples": {
         "saseru:example:1": "Mẹ bảo em gái tôi dọn phòng.",
@@ -73,7 +75,7 @@
         "Meaning": "Hoàn toàn không",
         "Formation": "全然 ＋ vị ngữ phủ định",
         "Explanation": "Nhấn mạnh mức độ phủ định, như hoàn toàn không có khả năng hoặc không có đặc điểm được nêu.",
-        "UsageNotes": null
+        "UsageNotes": "Toàn bộ mẫu có nghĩa phủ định mạnh. 全然読めない là hoàn toàn không đọc được, còn 全然熱くない là chẳng nóng chút nào."
       },
       "Examples": {
         "zenzen-nai:example:1": "Tôi hoàn toàn không đọc được kanji.",

@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 từ và 40 câu theo bản Nhật. Dùng lại ba câu đã dịch.",
-    "Bản nguồn ghi half minute cho 半分. Sửa theo hai câu Nhật đều chỉ một nửa. Đối chiếu nghĩa khẩu ngữ của 引く với Digital Daijisen tại https://kotobank.jp/word/%E5%BC%95%E3%81%8F-609321"
+    "Bản nguồn ghi half minute cho 半分. Sửa theo hai câu Nhật đều chỉ một nửa. Đối chiếu nghĩa khẩu ngữ của 引く với Digital Daijisen tại https://kotobank.jp/word/%E5%BC%95%E3%81%8F-609321",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo dữ liệu nguồn. Gloss nguồn half minute bị lệch với cách đọc はんぶん và hai câu gốc. Giữ nghĩa một nửa đã được kiểm tra tại https://kokugo.jitenon.jp/word/p42250 . Đối chiếu 引く với https://kotobank.jp/word/引く-609321 ."
   ],
   "Entries": [
     {
@@ -153,7 +154,7 @@
       },
       "Examples": {
         "183770": "Có vẻ trời sẽ sớm hửng lên.",
-        "234462": "Mong ngày mai trời quang lên."
+        "234462": "Mong ngày mai trời quang đãng."
       },
       "SourceHash": "0ee83ace9c59cade24ebbbad7d6c9b9969216f8b71f9e297310c38a7e38d6b1c"
     },
@@ -182,7 +183,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "121181": "Có lẽ trời sẽ mưa trước tối.",
+        "121181": "Chắc đến tối trời sẽ mưa.",
         "207157": "Đêm đó có trăng."
       },
       "SourceHash": "acc5fdac77d9148ae09381077561190c62df16ba4f763c25706df0b15c85f0da"
@@ -224,7 +225,7 @@
         "Meaning": "Một nửa, phân nửa",
         "PartOfSpeech": "Danh từ chỉ lượng",
         "Explanation": "半分（はんぶん）chỉ một trong hai phần bằng nhau. 半分に切る nghĩa là cắt làm đôi.",
-        "UsageNotes": null
+        "UsageNotes": "量を半分にする nghĩa là giảm lượng còn một nửa. 半分ずつ nghĩa là chia ra để mỗi bên nhận một nửa."
       },
       "Examples": {
         "204534": "Hãy cắt cái đó làm đôi.",
@@ -252,7 +253,7 @@
       "ExternalId": "5b84039234",
       "Fields": {
         "Meaning": "Kéo, lùi lại, thấy mất hứng",
-        "PartOfSpeech": "Động từ nhóm 1",
+        "PartOfSpeech": "Động từ nhóm 1, thường là tha động từ",
         "Explanation": "引く（ひく）có nghĩa cơ bản là kéo, như カーテンを引く (kéo rèm). Trong hội thoại, 引く cũng có thể diễn tả phản ứng muốn tránh xa hoặc mất hứng trước điều gây khó chịu.",
         "UsageNotes": "Câu 76875 dùng nghĩa khẩu ngữ và thể hiện nhận xét chủ quan của người nói."
       },

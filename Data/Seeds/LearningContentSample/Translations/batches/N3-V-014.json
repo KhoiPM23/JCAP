@@ -3,16 +3,17 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu cách đọc 方々 tại https://kotobank.jp/word/方方-463336, từ loại がっかり tại https://kotobank.jp/word/がっかり-3209281 và chữ 硬 theo https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "8c7a0c5f8b",
       "Fields": {
-        "Meaning": "Bánh kẹo, đồ ngọt",
+        "Meaning": "Bánh kẹo, đồ ăn vặt",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "菓子（かし）có nghĩa là bánh kẹo, đồ ngọt.",
+        "Explanation": "Chỉ các loại bánh, kẹo và đồ ăn vặt, gồm cả loại ngọt lẫn loại mặn như bánh gạo. お菓子 là cách gọi thông dụng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,12 +28,12 @@
       "Fields": {
         "Meaning": "Việc cho mượn, món nợ ân tình",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "貸し（かし）có nghĩa là việc cho mượn, món nợ ân tình.",
+        "Explanation": "Là danh từ chỉ việc cho mượn hoặc điều có thể trông đợi được đáp lại sau khi giúp ai. Trong ペンをお貸しする, 貸し là dạng tiếp nối của động từ 貸す trong cách nói lịch sự.",
         "UsageNotes": null
       },
       "Examples": {
         "196643": "Nếu cần bút, tôi sẽ cho bạn mượn.",
-        "202119": "Nhưng lần này cậu nợ tớ một lần giúp đỡ nhé."
+        "202119": "Nhưng vậy là cậu nợ tớ một ân tình đấy nhé."
       },
       "SourceHash": "b037761ec854c1d92117e8210c89999497fcbb601a96eec19a09dca6e9d8b56e"
     },
@@ -47,7 +48,7 @@
       },
       "Examples": {
         "152333": "Tôi giúp bố mẹ làm việc nhà.",
-        "170362": "Những việc vợ tôi làm chỉ giới hạn trong việc nhà."
+        "170362": "Vợ tôi chỉ làm các công việc trong nhà."
       },
       "SourceHash": "35318c41dc3f934b9278bc6e5c890972daa8c49f7be0fa4b99941586749cc29e"
     },
@@ -100,9 +101,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d45fe050fc",
       "Fields": {
-        "Meaning": "Kiếm tiền, kiếm được",
+        "Meaning": "Kiếm tiền, kiếm được, câu giờ",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "稼ぐ（かせぐ）có nghĩa là kiếm tiền, kiếm được.",
+        "Explanation": "Dùng khi kiếm tiền, thu nhập hoặc điểm số. Trong 時間を稼ぐ, từ này có nghĩa là kéo dài thời gian để có thêm thời gian xoay xở.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Khuôn, kiểu, mẫu",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "型（かた）có nghĩa là khuôn, kiểu, mẫu.",
+        "Explanation": "Chỉ khuôn để tạo hình, kiểu hoặc mẫu dùng để phân loại. 血液型 là nhóm máu, còn 型にはまる là theo khuôn mẫu. 肩（かた）nghĩa là vai.",
         "UsageNotes": null
       },
       "Examples": {
@@ -160,9 +161,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "cae9ac1779",
       "Fields": {
-        "Meaning": "Cứng, chắc, khô cứng",
+        "Meaning": "Cứng, khó uốn, khô cứng",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "硬い（かたい）có nghĩa là cứng, chắc, khô cứng.",
+        "Explanation": "Miêu tả vật cứng, khó uốn hoặc lối diễn đạt khô cứng. 堅い có thể nhấn vào sự chắc chắn, đáng tin. 固い có thể nhấn vào độ kết chặt hoặc ý chí kiên định.",
         "UsageNotes": null
       },
       "Examples": {
@@ -175,14 +176,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d9627ee0f6",
       "Fields": {
-        "Meaning": "Các vị, những người, nhiều nơi",
+        "Meaning": "Các vị, những người (cách nói kính trọng)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Đọc かたがた khi gọi nhiều người một cách kính trọng và ほうぼう khi chỉ nhiều nơi.",
+        "Explanation": "Khi đọc かたがた, 方々 là cách gọi nhiều người một cách kính trọng. 方々 đọc ほうぼう chỉ nhiều nơi hoặc nhiều phía, như câu 方々の人に聞く trong ví dụ.",
         "UsageNotes": null
       },
       "Examples": {
         "192039": "Nếu không hiểu thì nên hỏi người ở nhiều nơi.",
-        "230802": "Đó có phải những người anh chị gặp hôm qua không?"
+        "230802": "Những người kia có phải là những người anh/chị gặp hôm qua không?"
       },
       "SourceHash": "16e06f80aa459e666f51eb7cbb2cc7e244b1cd6e323a3ca763f8bdd9f23ddcee"
     },
@@ -212,7 +213,7 @@
       },
       "Examples": {
         "84850": "Bố kể cho tôi nghe những trải nghiệm trong chiến tranh.",
-        "173334": "Hành động có sức nói lên nhiều hơn lời nói."
+        "173334": "Hành động nói lên nhiều hơn lời nói."
       },
       "SourceHash": "4a6a3b2d0a496e68c3fa723323f991d4f5003cedd7b2de87660029b3a14fac1a"
     },
@@ -251,8 +252,8 @@
       "ExternalId": "ca8605d113",
       "Fields": {
         "Meaning": "Thất vọng, hụt hẫng",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "がっかり（がっかり）có nghĩa là thất vọng, hụt hẫng.",
+        "PartOfSpeech": "Phó từ, động từ với する",
+        "Explanation": "Diễn tả cảm giác hụt hẫng khi sự việc không như mong đợi. 期待していたのにがっかりした nghĩa là tôi đã kỳ vọng, vậy mà lại thất vọng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Sức sống, sự sôi động",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "活気（かっき）có nghĩa là sức sống, sự sôi động.",
+        "Explanation": "Chỉ sự sôi động hoặc sinh khí của một nơi hay tập thể. 活気にあふれる là tràn đầy sức sống.",
         "UsageNotes": null
       },
       "Examples": {
@@ -302,7 +303,7 @@
       },
       "Examples": {
         "88075": "Cô ấy tham gia nhiều hoạt động ở trường.",
-        "114600": "Anh ấy lúc nào cũng tất bật hoạt động."
+        "114600": "Anh ấy lúc nào cũng tất bật."
       },
       "SourceHash": "5710b499e8df18c390331b0e095d2436cc82051df011d9eeb5d89637fe89ae7c"
     }

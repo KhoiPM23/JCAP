@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu ～のに chỉ kết quả trái kỳ vọng tại https://coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/082.html, ～のに chỉ công dụng hoặc nguồn lực tại https://nihongokyoin-planet.com/oshiekata/minna-2/42 và ～のは tại https://www.irodori.jpf.go.jp/assets/data/elementary02/pdf/Z_L03.pdf#page=22.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -12,11 +14,11 @@
       "Fields": {
         "Meaning": "Sau, đứng ngay sau",
         "Formation": "Danh từ ＋ の次に ＋ hành động hoặc đặc điểm",
-        "Explanation": "Nêu vị trí kế tiếp trong trình tự hoặc thứ hạng.",
-        "UsageNotes": null
+        "Explanation": "Chỉ việc, vật hoặc người đứng ngay sau một mốc trong trình tự hay thứ hạng.",
+        "UsageNotes": "Nối mốc bằng の, như 英語の次に. Trong xếp hạng, 一番 nêu vị trí đầu và ～の次に nêu lựa chọn đứng ngay sau mốc đó."
       },
       "Examples": {
-        "no-tsugi-ni:example:1": "Bạn có biết ngọn núi nào cao thứ hai sau núi Phú Sĩ không?",
+        "no-tsugi-ni:example:1": "Bạn có biết ngọn núi nào cao thứ hai, sau núi Phú Sĩ, không?",
         "no-tsugi-ni:example:2": "Sau tiếng Anh, tôi muốn học tiếng Pháp."
       },
       "SourceHash": "7bafeaa854d2c27fe8011f89a648dff2723ae3f11ab25c784ca3d9a784c941a6"
@@ -27,8 +29,8 @@
       "Fields": {
         "Meaning": "Trong số, trong nhóm",
         "Formation": "Danh từ chỉ nhóm ＋ の中で",
-        "Explanation": "Xác định phạm vi để so sánh hoặc chọn. Thường đi với 一番 để nói mức cao nhất.",
-        "UsageNotes": null
+        "Explanation": "Chỉ phạm vi xét đến khi so sánh, chọn hoặc xếp hạng. Có thể dùng với 一番 để nêu đối tượng đứng đầu trong nhóm.",
+        "UsageNotes": "Đọc 中 là なか trong mẫu này. ～の中で nêu phạm vi so sánh, như クラスの中で一番 (đứng đầu trong lớp)."
       },
       "Examples": {
         "no-naka-de:example:1": "Trong lớp, bạn Tanaka cao nhất.",
@@ -41,9 +43,9 @@
       "ExternalId": "noni-although",
       "Fields": {
         "Meaning": "Mặc dù, vậy mà",
-        "Formation": "Thể thông thường ＋ のに (danh từ và tính từ な dùng な)",
-        "Explanation": "Nêu kết quả trái kỳ vọng, thường kèm ngạc nhiên hoặc tiếc nuối.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ い thể thường ＋ のに\nDanh từ hoặc tính từ な ở hiện tại khẳng định ＋ なのに",
+        "Explanation": "Nối hai sự việc khi vế sau trái với điều người ta có thể chờ đợi từ vế trước. Có thể kèm sắc thái ngạc nhiên hoặc tiếc nuối.",
+        "UsageNotes": "冬なのに là «dù đang là mùa đông». Cách dùng này khác với 動詞＋のに＋かかる, trong đó のに nêu việc cần thời gian."
       },
       "Examples": {
         "noni-although:example:1": "Tôi học rất nhiều mà điểm kiểm tra vẫn thấp.",
@@ -55,10 +57,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "noni-in-order-to",
       "Fields": {
-        "Meaning": "Để làm, cho việc làm",
-        "Formation": "Động từ thể từ điển ＋ のに",
-        "Explanation": "Nêu mục đích hoặc việc cần thời gian, công cụ hay phương tiện để thực hiện.",
-        "UsageNotes": null
+        "Meaning": "Để làm…, cần hoặc dùng cho việc…",
+        "Formation": "Động từ thể từ điển ＋ のに ＋ かかる／必要だ／使う／便利だ…",
+        "Explanation": "Nêu việc cần một nguồn lực, tốn thời gian hoặc được thực hiện bằng phương tiện nào. Câu thường đi với かかる (mất), 必要だ (cần), 使う (dùng) hoặc 便利だ (tiện).",
+        "UsageNotes": "Ở đây の danh từ hóa hành động và に nêu việc mà nguồn lực được dùng vào."
       },
       "Examples": {
         "noni-in-order-to:example:1": "Tôi mất hai tiếng để làm chiếc bánh này.",
@@ -70,10 +72,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "nowa-da",
       "Fields": {
-        "Meaning": "Điều được nhấn mạnh là…",
-        "Formation": "Mệnh đề thể thông thường ＋ のは ＋ thành phần được nhấn mạnh ＋ だ／です",
-        "Explanation": "Danh từ hóa mệnh đề bằng の rồi nêu thông tin cần xác định, như người, nơi hoặc thời điểm.",
-        "UsageNotes": null
+        "Meaning": "Điều được xác định hoặc nhấn mạnh là…",
+        "Formation": "Vị ngữ thể thường ＋ のは ＋ người, nơi, thời điểm hoặc thông tin được xác định ＋ だ／です\nDanh từ hoặc tính từ な ở hiện tại khẳng định ＋ なのは",
+        "Explanation": "Phần trước のは nêu sự việc làm nền. Phần sau xác định thông tin mới hoặc cần nhấn mạnh, như ai, ở đâu hay khi nào.",
+        "UsageNotes": "の biến phần trước thành một cụm danh từ. Trong 私が買ったのは本です, phần được nhấn là 本 (sách). Động từ 買った vẫn giữ の trước は."
       },
       "Examples": {
         "nowa-da:example:1": "Nơi tôi sinh ra là Hokkaido.",

@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu にとって tại https://jn1et.com/nitotte/.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,13 +13,13 @@
       "ExternalId": "ni-shite-mo",
       "Fields": {
         "Meaning": "Ngay cả nếu, dù có là",
-        "Formation": "Mệnh đề thể thường hoặc danh từ ＋ にしても",
-        "Explanation": "Tạm chấp nhận một giả định rồi nêu nhận xét vẫn đúng trong trường hợp đó.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường ＋ にしても\nDanh từ ＋ にしても",
+        "Explanation": "Tạm chấp nhận một khả năng, cách giải thích hoặc quyết định để nói rằng nhận xét ở vế sau vẫn có hiệu lực.",
+        "UsageNotes": "冗談にしても tạm chấp nhận khả năng «dù chỉ là đùa» rồi đưa ra nhận xét. 初心者にしては lấy chuẩn «so với người mới học» để đánh giá kết quả."
       },
       "Examples": {
         "ni-shite-mo:example:1": "Dù có đi thì cũng mất thời gian chuẩn bị.",
-        "ni-shite-mo:example:2": "Dù chỉ đùa, nói như thế cũng quá đáng."
+        "ni-shite-mo:example:2": "Dù chỉ là đùa thì nói như thế cũng quá đáng."
       },
       "SourceHash": "7e80161c8bdc8abe04937935dad68e3f2d0ec6a72d7397a1dece09cb2822a5c9"
     },
@@ -26,12 +28,12 @@
       "ExternalId": "ni-chigai-nai",
       "Fields": {
         "Meaning": "Chắc chắn là, hẳn là",
-        "Formation": "Mệnh đề thể thường hoặc danh từ ＋ に違いない",
-        "Explanation": "Diễn tả suy đoán chắc chắn từ dấu hiệu. Danh từ và tính từ な thường bỏ だ.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường ＋ に違いない\nDanh từ hoặc gốc tính từ đuôi な ＋ に違いない",
+        "Explanation": "Thể hiện mức độ tin chắc cao của người nói khi suy đoán từ dấu hiệu hoặc thông tin đang có.",
+        "UsageNotes": "Thể hiện suy đoán rất chắc từ dấu hiệu có được. かもしれない chỉ nêu một khả năng và mang mức độ chắc chắn thấp hơn."
       },
       "Examples": {
-        "ni-chigai-nai:example:1": "Đèn đã tắt nên chắc hẳn anh ấy ngủ rồi.",
+        "ni-chigai-nai:example:1": "Đèn đã tắt, chắc hẳn anh ấy đi ngủ rồi.",
         "ni-chigai-nai:example:2": "Viên đá quý này chắc chắn là hàng thật."
       },
       "SourceHash": "90854df435f8f48cb3d0ea818b4255547b0996138ab69153eb05c2a67e297b76"
@@ -41,9 +43,9 @@
       "ExternalId": "ni-tsuite",
       "Fields": {
         "Meaning": "Về, liên quan đến",
-        "Formation": "Danh từ ＋ について／についての ＋ danh từ",
+        "Formation": "Danh từ ＋ について ＋ động từ hoặc mệnh đề\nDanh từ ＋ についての ＋ danh từ khác",
         "Explanation": "Đánh dấu chủ đề được tìm hiểu, trình bày hoặc nhận xét.",
-        "UsageNotes": null
+        "UsageNotes": "調べる và 話す có thể đi sau について. Khi từ theo sau là danh từ như 意見, dùng についての意見."
       },
       "Examples": {
         "ni-tsuite:example:1": "Tôi đang tìm hiểu lịch sử của thị trấn này.",
@@ -57,11 +59,11 @@
       "Fields": {
         "Meaning": "Càng… thì càng, theo đà",
         "Formation": "Động từ thể từ điển hoặc danh từ chỉ sự thay đổi ＋ につれて",
-        "Explanation": "Một trạng thái thay đổi dần khi trạng thái kia tiến triển.",
-        "UsageNotes": null
+        "Explanation": "Diễn tả hai thay đổi cùng tiến triển. Khi một quá trình diễn ra dần, trạng thái ở vế sau cũng thay đổi theo.",
+        "UsageNotes": "Mẫu này hợp với biến đổi diễn ra theo thời gian, như 時間がたつにつれて (theo thời gian) hoặc 年をとるにつれて (càng có tuổi)."
       },
       "Examples": {
-        "ni-tsurete:example:1": "Theo thời gian, cơn đau dần biến mất.",
+        "ni-tsurete:example:1": "Thời gian trôi qua, cơn đau cũng dần biến mất.",
         "ni-tsurete:example:2": "Càng lớn tuổi, thể lực của tôi càng giảm."
       },
       "SourceHash": "ca469f342c965db0d9d58eebf387b4a1bb6d0d6aea0068a3f4d9815e8467f362"
@@ -71,13 +73,13 @@
       "ExternalId": "ni-totte",
       "Fields": {
         "Meaning": "Đối với, xét từ góc độ",
-        "Formation": "Người hoặc nhóm ＋ にとって",
-        "Explanation": "Nêu người hoặc nhóm làm mốc đánh giá giá trị, độ khó hay ý nghĩa.",
-        "UsageNotes": null
+        "Formation": "Danh từ chỉ người hoặc nhóm ＋ にとって（は／も）\nDanh từ chỉ người hoặc nhóm ＋ にとっての ＋ danh từ khác",
+        "Explanation": "Nêu góc nhìn của người hoặc nhóm liên quan khi đánh giá một điều là quan trọng, khó, có giá trị hay có ý nghĩa.",
+        "UsageNotes": "Sau にとって thường là đánh giá như 大切, 必要 hoặc 難しい theo góc nhìn được nêu. Khi nói mua thứ gì cho mẹ, có thể dùng 母のために hoặc dùng に để đánh dấu người nhận trong cấu trúc phù hợp."
       },
       "Examples": {
         "ni-totte:example:1": "Đối với tôi, gia đình là quan trọng nhất.",
-        "ni-totte:example:2": "Bài này quá khó đối với trẻ em."
+        "ni-totte:example:2": "Vấn đề này quá khó đối với trẻ em."
       },
       "SourceHash": "04367166b71c8b912ce9fb107eaa27468ffe4ce8401a2f9473d4c5f1684dba72"
     }

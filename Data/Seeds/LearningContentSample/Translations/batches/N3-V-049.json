@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu từ loại theo từng nghĩa của たとえ tại https://mmsrv.ninjal.ac.jp/kamus/data/item3463.html và cách dùng 直ちに tại https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/sisaku/enkaku/pdf/h08_420.pdf#page=2."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Kiểm tra, xác nhận",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "確かめる（たしかめる）có nghĩa là kiểm tra, xác nhận.",
+        "Explanation": "Chỉ kiểm tra trực tiếp hoặc xác minh để biết thông tin có đúng không. Thường dùng với câu hỏi gián tiếp kết thúc bằng か.",
         "UsageNotes": null
       },
       "Examples": {
@@ -25,9 +26,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "63e2832ca0",
       "Fields": {
-        "Meaning": "Một ít, đôi chút, ít nhiều",
+        "Meaning": "Đôi chút, phần nào, mức độ nhiều hay ít",
         "PartOfSpeech": "Phó từ, bổ nghĩa với の",
-        "Explanation": "多少（たしょう）có nghĩa là một ít, đôi chút, ít nhiều.",
+        "Explanation": "Làm phó từ nêu một mức độ nhỏ hoặc vừa phải. 多少の + danh từ chỉ một lượng nhất định, thường là không nhiều.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Giúp, cứu, hỗ trợ",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "助ける（たすける）có nghĩa là giúp, cứu, hỗ trợ.",
+        "Explanation": "Chỉ giúp ai làm việc gì, hỗ trợ một quá trình hoặc cứu ai khỏi nguy hiểm. ～のを助ける có thể dùng với hành động được hỗ trợ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -56,8 +57,8 @@
       "ExternalId": "3e80832e23",
       "Fields": {
         "Meaning": "Chỉ, miễn phí",
-        "PartOfSpeech": "Bổ nghĩa với の, Danh từ",
-        "Explanation": "ただ（ただ）có nghĩa là chỉ, miễn phí.",
+        "PartOfSpeech": "Danh từ, phó từ, bổ nghĩa với の",
+        "Explanation": "Đứng trước hành động để giới hạn nghĩa là chỉ. Dùng ただで khi nói không phải trả tiền, và ただの để nói chỉ là một thứ thông thường.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,12 +73,12 @@
       "Fields": {
         "Meaning": "Cuộc chiến, cuộc đấu tranh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "戦い（たたかい）có nghĩa là cuộc chiến, cuộc đấu tranh.",
+        "Explanation": "Danh từ chỉ cuộc giao tranh hoặc quá trình đấu tranh. Cũng có thể dùng theo nghĩa bóng, như cuộc đấu tranh với bệnh tật.",
         "UsageNotes": null
       },
       "Examples": {
         "125939": "Cuộc chiến kéo dài kết thúc năm 1920.",
-        "141337": "Chiến tranh khơi dậy thú tính của con người."
+        "141337": "Giao tranh khơi dậy thú tính của con người."
       },
       "SourceHash": "27544e3e711f27314192fa9ce960a3278a4905e3e736564b52a4cd28c54ad4de"
     },
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Chiến đấu, đấu tranh",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "戦う（たたかう）có nghĩa là chiến đấu, đấu tranh.",
+        "Explanation": "Chỉ chiến đấu hoặc đấu tranh với đối thủ, thử thách hay vấn đề. Có thể gặp 闘う khi nhấn mạnh sự đấu tranh với khó khăn, như trong 病気と闘う.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,11 +103,11 @@
       "Fields": {
         "Meaning": "Đánh, đập, gõ",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "叩く（たたく）có nghĩa là đánh, đập, gõ.",
+        "Explanation": "Chỉ việc đánh, đập hoặc gõ. 手を叩く có thể nghĩa là vỗ tay, tùy đối tượng và ngữ cảnh.",
         "UsageNotes": null
       },
       "Examples": {
-        "115677": "Anh ấy đập nắm tay xuống bàn một tiếng rầm.",
+        "115677": "Anh ấy nện nắm tay xuống bàn đánh rầm.",
         "173891": "Tôi cãi lại nên bị bố đánh."
       },
       "SourceHash": "2dbfb3a79656847a4b53e2ffd5cec95273627a11c8c74dfa2310c12b78b1e1a1"
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Ngay lập tức",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "直ちに（ただちに）có nghĩa là ngay lập tức.",
+        "Explanation": "Chỉ việc làm ngay, không chậm trễ. 直に đọc じかに lại chỉ cách làm trực tiếp.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Đứng dậy, khởi động",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "立ち上がる（たちあがる）có nghĩa là đứng dậy, khởi động.",
+        "Explanation": "Chỉ đứng dậy, đứng lên hành động hoặc việc hệ thống hay máy tính khởi động.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,12 +148,12 @@
       "Fields": {
         "Meaning": "Lập trường, vị trí, hoàn cảnh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "立場（たちば）có nghĩa là lập trường, vị trí, hoàn cảnh.",
+        "Explanation": "Chỉ vị trí, vai trò hoặc góc nhìn của một người. ～の立場から là từ góc độ của ai.",
         "UsageNotes": null
       },
       "Examples": {
         "93854": "Hãy nhìn vấn đề từ góc độ của cô ấy.",
-        "226792": "Tôi không ở vị trí có thể trả lời."
+        "226792": "Tôi không ở cương vị có thể trả lời câu hỏi đó."
       },
       "SourceHash": "8e193562204dd91c946e8ee4ccc2bbe192132210d7a79268f69341887cada5ab"
     },
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Trôi qua (thời gian)",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "経つ（たつ）có nghĩa là trôi qua (thời gian).",
+        "Explanation": "Chỉ thời gian trôi qua. Khoảng thời gian hoặc các từ như 時間 và 時 thường làm chủ ngữ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -176,12 +177,12 @@
       "ExternalId": "356b9404ce",
       "Fields": {
         "Meaning": "Đạt tới, lên tới",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "達する（たっする）có nghĩa là đạt tới, lên tới.",
+        "PartOfSpeech": "Động từ với する",
+        "Explanation": "Chỉ việc chạm tới vị trí, số lượng hoặc kết quả. Mốc thường đi với に hoặc まで, như 合意に達する là đi đến thỏa thuận.",
         "UsageNotes": null
       },
       "Examples": {
-        "97823": "Như vậy họ có lẽ sẽ đạt được thỏa thuận.",
+        "97823": "Bằng cách đó, có lẽ họ sẽ đi đến thỏa thuận.",
         "143733": "Nước lên đến ngang thắt lưng anh ấy."
       },
       "SourceHash": "040a3a4dd41dcebf08a757b2cf3edd31a26cc2cf3c9f9cb2730030e32faf7aa1"
@@ -191,8 +192,8 @@
       "ExternalId": "01558111d1",
       "Fields": {
         "Meaning": "Ngay cả, cũng, vì (thân mật)",
-        "PartOfSpeech": "Trợ từ",
-        "Explanation": "Sau danh từ, だって có thể nghĩa là cũng hoặc ngay cả. Đứng đầu câu, từ này có thể mở lời giải thích trong giao tiếp thân mật.",
+        "PartOfSpeech": "Trợ từ, liên từ trong hội thoại",
+        "Explanation": "Sau danh từ, だって nghĩa là cũng hoặc ngay cả. Đứng đầu câu, nó có thể mở lời giải thích hoặc phản bác trong giao tiếp thân mật.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Dồi dào, nhiều, đầy",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "たっぷり（たっぷり）có nghĩa là dồi dào, nhiều, đầy.",
+        "Explanation": "Chỉ có nhiều hoặc đủ dư so với nhu cầu. 時間がたっぷりある nghĩa là còn dư dả thời gian.",
         "UsageNotes": null
       },
       "Examples": {
@@ -220,10 +221,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "f1ff353185",
       "Fields": {
-        "Meaning": "Cho dù, dẫu",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "たとえ thường đi cùng ても để nêu giả định nhượng bộ. Câu thứ hai dùng たとえは theo nghĩa 例えば (chẳng hạn).",
-        "UsageNotes": null
+        "Meaning": "Cho dù, dẫu, cách ví von (nghĩa danh từ)",
+        "PartOfSpeech": "Phó từ, danh từ",
+        "Explanation": "Khi là phó từ, たとえ thường đi với ～ても để nêu giả định nhượng bộ. Từ đồng âm viết 例え hoặc 譬え là danh từ chỉ sự ví von. たとえは trong câu nguồn thứ hai được hiểu là たとえば, nghĩa là chẳng hạn.",
+        "UsageNotes": "Ví dụ cho nghĩa danh từ: そのたとえは分かりやすい。 → Cách ví von đó dễ hiểu."
       },
       "Examples": {
         "77717": "Dù có chuyện gì xảy ra tôi cũng không bỏ cuộc.",
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Thung lũng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "谷（たに）có nghĩa là thung lũng.",
+        "Explanation": "Chỉ vùng đất thấp giữa các sườn núi hay đồi, đôi khi có sông chảy qua.",
         "UsageNotes": null
       },
       "Examples": {
@@ -250,9 +251,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b3c2007820",
       "Fields": {
-        "Meaning": "Người khác",
+        "Meaning": "Người khác, người ngoài",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "他人（たにん）có nghĩa là người khác.",
+        "Explanation": "Chỉ người khác với mình hoặc người không có quan hệ thân thuộc trong một ngữ cảnh nhất định.",
         "UsageNotes": null
       },
       "Examples": {
@@ -267,8 +268,8 @@
       "Fields": {
         "Meaning": "Hạt giống, nguồn cơn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "種（たね）có nghĩa là hạt giống, nguồn cơn.",
-        "UsageNotes": null
+        "Explanation": "Chỉ hạt có thể gieo trồng. Nghĩa bóng là nguyên cớ hoặc nguồn nảy sinh sự việc hay cảm xúc.",
+        "UsageNotes": "Câu nguồn thứ nhất viết 種なる. Trong cách viết thông thường, cụm này là 種になる, trở thành nguồn cơn."
       },
       "Examples": {
         "118758": "Anh ấy chẳng có gì để phàn nàn.",
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Bó, xấp",
         "PartOfSpeech": "Danh từ, hậu tố, trợ số từ",
-        "Explanation": "束（たば）có nghĩa là bó, xấp.",
+        "Explanation": "Chỉ những vật được gom thành bó hoặc xấp. 書類の束 là một xấp giấy tờ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -296,8 +297,8 @@
       "ExternalId": "4087e49c73",
       "Fields": {
         "Meaning": "Mỗi lần, dịp",
-        "PartOfSpeech": "Danh từ, hậu tố, trợ số từ",
-        "Explanation": "度（たび）có nghĩa là mỗi lần, dịp.",
+        "PartOfSpeech": "Danh từ, thành tố hậu tố",
+        "Explanation": "Với cách đọc たび, dùng trong ～するたび hoặc ～のたび để nói mỗi lần việc đó xảy ra. Khi đếm số lần theo dạng 一度, 二度, chữ 度 thường đọc ど.",
         "UsageNotes": null
       },
       "Examples": {

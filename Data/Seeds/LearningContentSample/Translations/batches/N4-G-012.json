@@ -3,17 +3,19 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu cách xin phép tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00097/ja/render.do và dạng sai khiến bị động tại https://repository.ninjal.ac.jp/record/1862/files/kk_nkss_022.pdf#page=80.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu さすが tại https://kotobank.jp/word/%E6%B5%81%E7%9F%B3-510701."
   ],
   "Entries": [
     {
       "SourceKey": "nihongo-mono",
       "ExternalId": "koro-goro",
       "Fields": {
-        "Meaning": "Khoảng, hồi",
-        "Formation": "Giờ ＋ ごろ／danh từ ＋ の ＋ ころ",
-        "Explanation": "ごろ chỉ giờ gần đúng. ころ có thể chỉ một giai đoạn trong đời.",
-        "UsageNotes": null
+        "Meaning": "Khoảng, vào tầm, hồi",
+        "Formation": "Mốc thời gian ＋ ごろ\nDanh từ chỉ giai đoạn ＋ の ＋ ころ",
+        "Explanation": "～ごろ nêu một mốc thời gian gần đúng, như 八時ごろ (khoảng tám giờ). ～のころ nói về một giai đoạn, như 子どものころ (hồi nhỏ).",
+        "UsageNotes": "Khi nói một khoảng thời lượng gần đúng, chẳng hạn «khoảng tám tiếng», dùng 八時間ぐらい."
       },
       "Examples": {
         "koro-goro:example:1": "Ngày mai tôi sẽ gọi khoảng tám giờ.",
@@ -26,9 +28,9 @@
       "ExternalId": "sa",
       "Fields": {
         "Meaning": "Độ, mức độ của một đặc điểm",
-        "Formation": "Bỏ い của tính từ い hoặc lấy gốc tính từ な ＋ さ",
-        "Explanation": "Tạo danh từ chỉ mức độ hay đặc điểm, như 深さ là độ sâu.",
-        "UsageNotes": null
+        "Formation": "Tính từ い: bỏ い ＋ さ\nTính từ な: gốc tính từ ＋ さ\nいい → よさ",
+        "Explanation": "Tạo danh từ chỉ đặc điểm hoặc mức độ. 深い → 深さ (độ sâu), còn 大変だ → 大変さ (mức độ vất vả).",
+        "UsageNotes": "Với tính từ đuôi い, bỏ い rồi thêm さ, như 高い → 高さ (độ cao). ～さ dùng được với nhiều tính từ để nói mức độ, còn ～み đi với ít từ hơn và thường nhấn vào cảm giác, như 悲しみ (nỗi buồn)."
       },
       "Examples": {
         "sa:example:1": "Bạn có biết con sông này sâu bao nhiêu không?",
@@ -41,13 +43,13 @@
       "ExternalId": "sasuga",
       "Fields": {
         "Meaning": "Đúng là, quả nhiên, cũng phải",
-        "Formation": "さすが ＋ danh từ／さすがに ＋ vị ngữ",
-        "Explanation": "さすが khen điều xứng với kỳ vọng. さすがに cũng dùng cho phản ứng dễ hiểu trong hoàn cảnh đã nêu.",
-        "UsageNotes": null
+        "Formation": "さすが（は）＋ danh từ\nさすがに ＋ vị ngữ",
+        "Explanation": "さすが nêu điều xứng với kỳ vọng. さすがに cũng có thể nhấn mạnh phản ứng dễ hiểu khi tình huống đã đến mức nào đó.",
+        "UsageNotes": "さすが（は） thường dùng để công nhận điều xứng với kỳ vọng. さすがに cũng có thể nêu phản ứng dễ hiểu khi tình huống đã đến một mức nào đó. Mẫu さすがの～も nghĩa là «đến cả… cũng…» khi một người hay một vật vốn nổi trội gặp giới hạn."
       },
       "Examples": {
         "sasuga:example:1": "Đúng là dân chuyên nghiệp nhỉ. Làm nhanh thật.",
-        "sasuga:example:2": "Đi bộ nhiều thế này thì tôi cũng mệt rồi."
+        "sasuga:example:2": "Đi bộ nhiều đến thế thì tôi cũng mệt thật."
       },
       "SourceHash": "6566b111e9bb734138dfe984ca156e252f2cc6b872408faadbe4f4af2a393b35"
     },
@@ -56,9 +58,9 @@
       "ExternalId": "sasete-kudasai",
       "Fields": {
         "Meaning": "Xin cho tôi làm gì",
-        "Formation": "Động từ thể sai khiến dạng て ＋ ください",
-        "Explanation": "Xin phép để chính người nói thực hiện hành động.",
-        "UsageNotes": null
+        "Formation": "Động từ thể sai khiến đổi sang thể て ＋ ください\n使う → 使わせてください／帰る → 帰らせてください",
+        "Explanation": "Người nói xin người nghe cho phép mình thực hiện hành động. 使わせてください nghĩa là «xin cho tôi dùng».",
+        "UsageNotes": "Có thể dùng ～させていただけませんか khi cần xin phép trang trọng hơn."
       },
       "Examples": {
         "sasete-kudasai:example:1": "Xin lỗi, cho tôi dùng điện thoại này được không ạ?",
@@ -71,13 +73,13 @@
       "ExternalId": "saserareru",
       "Fields": {
         "Meaning": "Bị bắt làm gì",
-        "Formation": "Thể sai khiến bị động, như 食べさせられる hoặc 待たされる",
-        "Explanation": "Chủ thể phải làm việc do người khác yêu cầu. に có thể đánh dấu người khiến chủ thể làm.",
-        "UsageNotes": null
+        "Formation": "Nhóm 1: thể ない bỏ ない ＋ せられる, như 待たせられる\nNhiều động từ nhóm 1 có dạng rút gọn ～される, như 待たされる\nNhóm 2: bỏ る ＋ させられる, như 食べさせられる\nする → させられる／来る（くる） → 来させられる（こさせられる）",
+        "Explanation": "Diễn tả việc chủ thể bị buộc hoặc phải làm điều gì do người khác gây ra. Người khiến chủ thể làm thường đi với に.",
+        "UsageNotes": "Với động từ nhóm 1 kết thúc bằng す, thường giữ dạng đầy đủ như 話す → 話させられる."
       },
       "Examples": {
         "saserareru:example:1": "Hồi nhỏ tôi bị mẹ bắt ăn rau.",
-        "saserareru:example:2": "Tôi phải đợi bạn ở ga đến hai tiếng."
+        "saserareru:example:2": "Bạn tôi để tôi đợi ở ga tới hai tiếng."
       },
       "SourceHash": "87fc8274db76e4108a8c9abb981044d07b1a704e46b0fc858f2de0e2f80bfa77"
     }

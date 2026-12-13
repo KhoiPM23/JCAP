@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu べき và べきではない tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00044/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ nội dung nguồn, diễn đạt lại theo ngữ cảnh Nhật."
   ],
   "Entries": [
     {
@@ -11,13 +13,13 @@
       "ExternalId": "furi-o-suru",
       "Fields": {
         "Meaning": "Giả vờ làm, làm như thể",
-        "Formation": "Mệnh đề bổ nghĩa ＋ ふりをする",
-        "Explanation": "Tỏ ra đang làm, biết hoặc cảm thấy điều gì để người khác tin như vậy.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường ＋ ふりをする\nTính từ đuôi な dạng な ＋ ふりをする／danh từ ＋ のふりをする",
+        "Explanation": "Tỏ ra đang làm gì hoặc có trạng thái nào đó để người khác nghĩ là thật. 寝ているふり là giả vờ ngủ, còn 気づかないふり là làm như không để ý.",
+        "UsageNotes": "気づかないふりをする là giả vờ không để ý. Sau danh từ dùng の như 病気のふり, còn tính từ đuôi な giữ な như 元気なふり."
       },
       "Examples": {
         "furi-o-suru:example:1": "Gặp thầy ngoài đường nhưng tôi giả vờ không nhận ra.",
-        "furi-o-suru:example:2": "Em trai giả vờ ngủ để lén nghe chuyện."
+        "furi-o-suru:example:2": "Em trai tôi giả vờ ngủ, nhưng vẫn lén nghe chuyện."
       },
       "SourceHash": "d90c3bcff6f1cd4bc8d0c8cb5121f4f8f21a21ab3e57300fadbf946e1e4ce5cf"
     },
@@ -28,10 +30,10 @@
         "Meaning": "Nên, cần phải",
         "Formation": "Động từ thể từ điển ＋ べきだ (する → するべき／すべき)",
         "Explanation": "Nêu điều nên làm theo trách nhiệm hoặc cách ứng xử được cho là đúng.",
-        "UsageNotes": null
+        "UsageNotes": "Thường là lời khuyên khá mạnh hoặc nhận định về bổn phận. Với する, cả するべき và すべき đều được dùng."
       },
       "Examples": {
-        "beki-da:example:1": "Đã hứa rồi thì nên chịu trách nhiệm đến cùng.",
+        "beki-da:example:1": "Đã hứa rồi thì phải có trách nhiệm đến cùng.",
         "beki-da:example:2": "Nếu thấy không khỏe thì nên nghỉ, đừng cố quá."
       },
       "SourceHash": "7ffa79607f6b79f5c812a2b16a1c67c6dd0c35b60e373cbb9285ab7b69243cbb"
@@ -41,13 +43,13 @@
       "ExternalId": "beki-dewa-nai",
       "Fields": {
         "Meaning": "Không nên",
-        "Formation": "Động từ thể từ điển ＋ べきではない",
-        "Explanation": "Nêu hành động không phù hợp. べきではなかった diễn tả lẽ ra không nên làm một việc đã xảy ra.",
-        "UsageNotes": null
+        "Formation": "Động từ thể từ điển ＋ べきではない／べきじゃない",
+        "Explanation": "Nêu việc người nói cho rằng không nên làm. Dạng quá khứ べきではなかった diễn tả sự hối tiếc hoặc đánh giá rằng lẽ ra không nên làm việc đã xảy ra.",
+        "UsageNotes": "Phủ định ở べきではない, như 言うべきではない (không nên nói). べきではなかった dùng để nhìn lại và nói «lẽ ra không nên…»."
       },
       "Examples": {
         "beki-dewa-nai:example:1": "Không nên tự tiện đọc nhật ký của người khác.",
-        "beki-dewa-nai:example:2": "Lẽ ra tôi không nên nói vậy khi chưa nghĩ đến cảm xúc của người kia."
+        "beki-dewa-nai:example:2": "Lẽ ra tôi không nên nói những lời đó mà chẳng nghĩ đến cảm xúc của người kia."
       },
       "SourceHash": "42b9cac984f947344025cba0a8876356f56bea66cd05d53a1be92dad5bb1fdd9"
     },
@@ -57,12 +59,12 @@
       "Fields": {
         "Meaning": "Không có gì đặc biệt, không… lắm",
         "Formation": "別に ＋ vị ngữ phủ định",
-        "Explanation": "Phủ nhận rằng có điều gì đáng kể, thường với giọng thản nhiên.",
-        "UsageNotes": null
+        "Explanation": "Kết hợp với phủ định để nói rằng không có điều gì đặc biệt hoặc mức độ không đáng kể. Giọng nói có thể thản nhiên hoặc hơi lạnh nhạt.",
+        "UsageNotes": "別に đứng một mình trong câu trả lời có thể nghe cộc hoặc né tránh. Trong mẫu này, nó thường đi với phủ định. Ở ngữ cảnh khác, 別に còn có nghĩa «riêng ra»."
       },
       "Examples": {
         "betsu-ni-nai:example:1": "“Có chuyện gì vậy?” “Không có gì đâu.”",
-        "betsu-ni-nai:example:2": "Phim này cũng chẳng hay lắm."
+        "betsu-ni-nai:example:2": "Phim này chẳng có gì đặc biệt thú vị."
       },
       "SourceHash": "4c3be4c116ff0652aae1261ee0a781243262d3e84a9b2b80a85eb2e13c46ec66"
     },
@@ -71,9 +73,9 @@
       "ExternalId": "hodo",
       "Fields": {
         "Meaning": "Đến mức, tới độ",
-        "Formation": "Mệnh đề hoặc cụm chỉ mức độ ＋ ほど",
-        "Explanation": "Dùng một tình huống cụ thể để minh họa mức độ mạnh của cảm giác hoặc trạng thái.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường, hoặc danh từ ＋ ほど",
+        "Explanation": "Lấy một hình ảnh hay tình huống để cho thấy mức độ. 泣きたいほどうれしい nghĩa là «vui đến mức muốn khóc».",
+        "UsageNotes": "死ぬほど疲れた thường dịch tự nhiên là «mệt rã rời». Sau con số, ほど có thể diễn tả xấp xỉ như 三十分ほど (khoảng 30 phút)."
       },
       "Examples": {
         "hodo:example:1": "Chân tôi mỏi đến mức không đứng nổi.",

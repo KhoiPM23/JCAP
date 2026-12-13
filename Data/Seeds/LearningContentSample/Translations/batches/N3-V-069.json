@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Làm rõ nghĩa của 節, 不可, 不自由 và phân biệt hai từ đồng âm 夫人 với 婦人."
   ],
   "Entries": [
     {
@@ -12,12 +13,12 @@
       "Fields": {
         "Meaning": "Sáo, còi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "笛（ふえ）có nghĩa là sáo, còi.",
+        "Explanation": "Chỉ sáo, còi hoặc dụng cụ phát tiếng khi thổi. 笛を吹く có thể nghĩa là thổi sáo hoặc thổi còi tùy bối cảnh.",
         "UsageNotes": null
       },
       "Examples": {
         "125293": "Cuộc đua bắt đầu khi còi vang lên.",
-        "225283": "Còi được thổi để bắt đầu trò chơi."
+        "225283": "Người ta thổi còi để bắt đầu trò chơi."
       },
       "SourceHash": "b54827f78014157b0f6172c21848074ce7b9cc861e6b0e1c7b0148b92a8ce468"
     },
@@ -25,13 +26,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "089623da2c",
       "Fields": {
-        "Meaning": "Không được phép, không đạt",
+        "Meaning": "Không được phép, không đạt, không chấp nhận được",
         "PartOfSpeech": "Bổ nghĩa với の, tính từ đuôi な, Danh từ, hậu tố",
-        "Explanation": "不可（ふか）có nghĩa là không được phép, không đạt.",
+        "Explanation": "Dùng để chỉ một việc không được phép hoặc một kết quả không được chấp nhận. 可 và 不可 thường đối lập trong phiếu đánh giá hoặc thông báo.",
         "UsageNotes": null
       },
       "Examples": {
-        "205312": "Cái đó ở mức không tốt cũng không tệ."
+        "205312": "Cái đó có thể xem là chưa tốt cũng chưa tệ."
       },
       "SourceHash": "c9a90ae2d51a887dd62874fe5faa616c6ada26ee65044a0bad2328c136c69d75"
     },
@@ -41,7 +42,7 @@
       "Fields": {
         "Meaning": "Vũ khí",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "武器（ぶき）có nghĩa là vũ khí.",
+        "Explanation": "Danh từ chung chỉ vũ khí. Theo nghĩa bóng, cũng có thể chỉ một lợi thế, như kiến thức hay kỹ năng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -56,7 +57,7 @@
       "Fields": {
         "Meaning": "Trang phục, cách ăn mặc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "服装（ふくそう）có nghĩa là trang phục, cách ăn mặc.",
+        "Explanation": "Chỉ bộ đồ đang mặc hoặc cách lựa chọn trang phục. 服装の趣味 là gu ăn mặc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -69,9 +70,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3dd04815d8",
       "Fields": {
-        "Meaning": "Bao gồm, chứa",
+        "Meaning": "Chứa, bao gồm, ngậm",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "含む（ふくむ）có nghĩa là bao gồm, chứa.",
+        "Explanation": "Chỉ bên trong có một thành phần hoặc một mục được tính chung. 口に含む nghĩa là ngậm trong miệng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -86,7 +87,7 @@
       "Fields": {
         "Meaning": "Túi, bao",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "袋（ふくろ）có nghĩa là túi, bao.",
+        "Explanation": "Chỉ bao hoặc túi mềm dùng để đựng đồ. 紙袋 là túi giấy và 袋に入れる là cho vào túi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -101,7 +102,7 @@
       "Fields": {
         "Meaning": "Bất hạnh, tai họa",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "不幸（ふこう）có nghĩa là bất hạnh, tai họa.",
+        "Explanation": "Chỉ bất hạnh hoặc biến cố gây đau buồn. Một số cách nói dùng ご不幸 để nói tránh về việc có người qua đời.",
         "UsageNotes": null
       },
       "Examples": {
@@ -114,13 +115,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "f898b4b8d2",
       "Fields": {
-        "Meaning": "Đốt, đoạn, dấu hiệu",
+        "Meaning": "Đốt, đoạn, nét giai điệu, dấu hiệu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "節（ふし）có nghĩa là đốt, đoạn, dấu hiệu.",
+        "Explanation": "Chỉ đốt tre, khúc nhạc hoặc một điểm đáng kể. Trong ～という節がある, từ này chỉ dấu hiệu hoặc căn cứ để nghi một điều.",
         "UsageNotes": null
       },
       "Examples": {
-        "118907": "Có dấu hiệu cho thấy anh ấy coi thường người Kakogawa."
+        "118907": "Có vẻ anh ấy coi thường người Kakogawa."
       },
       "SourceHash": "d99f1f4b2f25f7fc1d93a24ef0bc43e30ff75d68f1f0647284a473d7acc2a5df"
     },
@@ -128,9 +129,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b7bd2b9ad8",
       "Fields": {
-        "Meaning": "Bình an, vô sự",
+        "Meaning": "Bình an, vô sự, suôn sẻ",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "無事（ぶじ）có nghĩa là bình an, vô sự.",
+        "Explanation": "Miêu tả người vẫn an toàn hoặc sự việc hoàn tất không gặp trở ngại. 無事に着く là đến nơi an toàn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -145,7 +146,7 @@
       "Fields": {
         "Meaning": "Kỳ lạ, khó hiểu",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "不思議（ふしぎ）có nghĩa là kỳ lạ, khó hiểu.",
+        "Explanation": "Tả điều lạ và khó giải thích. ～のは不思議だ nghĩa là thật lạ khi việc đó xảy ra.",
         "UsageNotes": null
       },
       "Examples": {
@@ -159,8 +160,8 @@
       "ExternalId": "6ee6c57219",
       "Fields": {
         "Meaning": "Bất tiện, hạn chế khả năng",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "不自由（ふじゆう）có nghĩa là bất tiện, hạn chế khả năng.",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な, động từ với する",
+        "Explanation": "Chỉ sự thiếu tiện nghi hoặc khó sử dụng một khả năng. 耳が不自由 là khó nghe hoặc khiếm thính.",
         "UsageNotes": null
       },
       "Examples": {
@@ -175,12 +176,12 @@
       "Fields": {
         "Meaning": "Bà, phu nhân, vợ",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "夫人（ふじん）có nghĩa là bà, phu nhân, vợ.",
+        "Explanation": "Chỉ vợ của ai theo cách trang trọng. Sau họ, như ヤング夫人, có thể dịch là bà hoặc phu nhân.",
         "UsageNotes": null
       },
       "Examples": {
         "100438": "Ông ấy đưa vợ đi cùng.",
-        "193002": "Bà Young chắc không phiền nếu tôi ghé thăm đột xuất."
+        "193002": "Bà Young chắc không phiền nếu tôi đến thăm bất ngờ."
       },
       "SourceHash": "794118061edc0a281a099415c4167a8e53be106c1bcff9e5b1f52482aa9f5b90"
     },
@@ -188,14 +189,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d60c9a1ed3",
       "Fields": {
-        "Meaning": "Phụ nữ, quý bà",
+        "Meaning": "Phụ nữ (cách gọi trang trọng hoặc cũ)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "婦人（ふじん）có nghĩa là phụ nữ, quý bà.",
+        "Explanation": "Chỉ phụ nữ, thường thấy trong văn phong trang trọng và các tên gọi đã dùng lâu. 夫人 cùng âm nhưng chỉ vợ của ai hoặc dùng sau tên.",
         "UsageNotes": null
       },
       "Examples": {
-        "84970": "Nhiều nghề hiện mở cửa cho phụ nữ.",
-        "233653": "Có một phụ nữ muốn gặp anh chị."
+        "84970": "Có nhiều ngành nghề mở cửa cho phụ nữ.",
+        "233653": "Có một phụ nữ muốn gặp anh/chị."
       },
       "SourceHash": "1c432e342feb0548cae96eb75c747e95c7aee1cfb2e83c99a7d3c02e27fff513"
     },
@@ -205,7 +206,7 @@
       "Fields": {
         "Meaning": "Sai trái, gian lận",
         "PartOfSpeech": "Danh từ, tính từ đuôi な, bổ nghĩa với の",
-        "Explanation": "不正（ふせい）có nghĩa là sai trái, gian lận.",
+        "Explanation": "Chỉ hành vi sai quy tắc, bất công hoặc gian lận. 不正行為 là hành vi sai trái hoặc gian lận.",
         "UsageNotes": null
       },
       "Examples": {
@@ -220,7 +221,7 @@
       "Fields": {
         "Meaning": "Ngăn chặn, phòng ngừa",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "防ぐ（ふせぐ）có nghĩa là ngăn chặn, phòng ngừa.",
+        "Explanation": "Chỉ làm cho việc có hại không xảy ra hoặc không lan rộng. ～のを防ぐ là ngăn việc gì xảy ra.",
         "UsageNotes": null
       },
       "Examples": {
@@ -235,11 +236,11 @@
       "Fields": {
         "Meaning": "Thiếu hụt, không đủ",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "不足（ふそく）có nghĩa là thiếu hụt, không đủ.",
+        "Explanation": "Chỉ không đủ số lượng hoặc mức cần thiết. ～が不足する là thiếu ～.",
         "UsageNotes": null
       },
       "Examples": {
-        "211286": "Kế hoạch đó thiếu kinh phí.",
+        "211286": "Kế hoạch đó không có đủ kinh phí.",
         "228370": "Ấn Độ hiện đang thiếu thực phẩm."
       },
       "SourceHash": "667e2493a4b7e590173aa552c6b435fa7a6b070c35a3e13baf21dce617b6be18"
@@ -248,9 +249,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "2e83a59cd5",
       "Fields": {
-        "Meaning": "Sân khấu, bối cảnh",
+        "Meaning": "Sân khấu, buổi diễn, bối cảnh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "舞台（ぶたい）có nghĩa là sân khấu, bối cảnh.",
+        "Explanation": "Chỉ sân khấu hoặc phần biểu diễn trên đó. Trong truyện và phim, 舞台 là bối cảnh nơi câu chuyện diễn ra.",
         "UsageNotes": null
       },
       "Examples": {
@@ -263,9 +264,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3303a98af1",
       "Fields": {
-        "Meaning": "Sinh đôi, cặp song sinh",
+        "Meaning": "Cặp song sinh, người sinh đôi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "双子（ふたご）có nghĩa là sinh đôi, cặp song sinh.",
+        "Explanation": "Chỉ hai người cùng một lần sinh, hoặc một người trong cặp khi dùng với danh từ khác. 双子の兄 là anh trai sinh đôi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -280,7 +281,7 @@
       "Fields": {
         "Meaning": "Lại, một lần nữa",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "再び（ふたたび）có nghĩa là lại, một lần nữa.",
+        "Explanation": "Chỉ một việc xảy ra một lần nữa. Với phủ định, 再び～ない có thể nghĩa là không bao giờ lặp lại.",
         "UsageNotes": null
       },
       "Examples": {
@@ -295,7 +296,7 @@
       "Fields": {
         "Meaning": "Thường ngày, thường",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "普段（ふだん）có nghĩa là thường ngày, thường.",
+        "Explanation": "Chỉ thói quen hoặc tình hình vào ngày thường. 普段は dùng khi muốn nói bình thường thì làm gì.",
         "UsageNotes": null
       },
       "Examples": {

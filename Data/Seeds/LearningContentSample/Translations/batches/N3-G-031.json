@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu 途中で／途中に tại https://nihongokyoin-planet.com/oshiekata/chukyu-manabo/04 và https://nihongokyoin-planet.com/oshiekata/dekiru-3/04.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu として với Japan Foundation tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00002/ja/render.do."
   ],
   "Entries": [
     {
@@ -12,11 +14,11 @@
       "Fields": {
         "Meaning": "Với tư cách, dùng làm",
         "Formation": "Danh từ ＋ として",
-        "Explanation": "Nêu vai trò, tư cách hoặc công dụng của một người hay vật.",
-        "UsageNotes": null
+        "Explanation": "Đặt sau từ nêu vai trò, tư cách hoặc công dụng. 通訳として参加する là tham gia với tư cách phiên dịch viên, còn 物置として使う là dùng làm kho.",
+        "UsageNotes": "として nêu vai trò, như 代表として (với tư cách đại diện). にとって nêu góc nhìn đánh giá, như 私にとって (đối với tôi). Cụm 原則として có nghĩa «về nguyên tắc»."
       },
       "Examples": {
-        "toshite:example:1": "Cô ấy dự cuộc họp với tư cách phiên dịch viên.",
+        "toshite:example:1": "Cô ấy tham dự cuộc họp với tư cách là phiên dịch viên.",
         "toshite:example:2": "Hiện chúng tôi dùng phòng này làm kho."
       },
       "SourceHash": "9a0ecf14d30a7f41e6af6236f1298fc0ed5ba53e946c48549e5eb792f6f83ca7"
@@ -26,12 +28,12 @@
       "ExternalId": "to-sureba-to-shitara",
       "Fields": {
         "Meaning": "Giả sử, nếu đúng là",
-        "Formation": "Thể thông thường ＋ とすれば／としたら／とすると",
-        "Explanation": "Đặt một giả định rồi nêu hệ quả hoặc nhận định dựa trên giả định đó.",
-        "UsageNotes": null
+        "Formation": "Mệnh đề thể thường ＋ とすれば／としたら／とすると\nDanh từ hoặc tính từ đuôi な ở dạng khẳng định hiện tại ＋ だ ＋ cùng mẫu",
+        "Explanation": "Tạm coi một điều là đúng rồi suy ra hệ quả hoặc nhận xét dựa trên điều đó. Có thể đặt một giả định về tương lai hoặc xem xét lại thông tin vừa nghe.",
+        "UsageNotes": "Sau giả định thường là phán đoán hoặc hệ quả suy ra, như 本当だとしたら大変だ (nếu đúng là thật thì rắc rối to). ～たら đứng riêng cũng có thể dẫn vào việc kế tiếp, như 着いたら電話して (tới nơi thì gọi nhé)."
       },
       "Examples": {
-        "to-sureba-to-shitara:example:1": "Nếu xuất phát bây giờ thì có lẽ đến nơi đã là buổi tối.",
+        "to-sureba-to-shitara:example:1": "Nếu xuất phát ngay bây giờ thì có lẽ phải đến tối mới tới nơi.",
         "to-sureba-to-shitara:example:2": "Nếu chuyện này là thật thì đó là vấn đề lớn."
       },
       "SourceHash": "b9314b4bf837264311fc948cd8692e6de8bcb398631ce55fb462ef17d51bcd5d"
@@ -41,13 +43,13 @@
       "ExternalId": "tochuu-de",
       "Fields": {
         "Meaning": "Trên đường, giữa chừng",
-        "Formation": "Động từ thể từ điển ＋ 途中で／途中に hoặc danh từ ＋ の途中で／の途中に",
-        "Explanation": "Nêu việc xảy ra trên đường đi hoặc khi một quá trình chưa kết thúc.",
-        "UsageNotes": null
+        "Formation": "Động từ thể từ điển hoặc thể ている ＋ 途中で／途中に\nDanh từ ＋ の途中で／の途中に",
+        "Explanation": "Nêu điểm giữa một hành trình hay quá trình còn dang dở. 途中で thường đi với điều xảy ra hoặc hành động xen vào. 途中に cũng dùng để chỉ vị trí nằm trên đường đi.",
+        "UsageNotes": "Sau danh từ thường dùng の, như 会議の途中で (giữa cuộc họp). 途中で thường đặt sự việc vào một điểm giữa chừng, còn ～間に hay ～うちに lấy cả khoảng thời gian làm phạm vi."
       },
       "Examples": {
         "tochuu-de:example:1": "Tôi đánh rơi ví trên đường đến ga.",
-        "tochuu-de:example:2": "Anh ấy ngủ thiếp đi giữa chừng khi xem phim."
+        "tochuu-de:example:2": "Anh ấy ngủ thiếp đi khi phim còn đang chiếu."
       },
       "SourceHash": "6262c697423912c82af63fab90349ef13234b5b4a891319f5a35e0a818d22aa1"
     },
@@ -56,13 +58,13 @@
       "ExternalId": "totemo-nai",
       "Fields": {
         "Meaning": "Hoàn toàn không thể, không tài nào",
-        "Formation": "とても ＋ vị ngữ phủ định",
-        "Explanation": "Nhấn mạnh việc vượt quá khả năng hoặc khó có thể thực hiện.",
-        "UsageNotes": null
+        "Formation": "とても ＋ động từ phủ định, thường là thể khả năng phủ định",
+        "Explanation": "Nhấn mạnh rằng việc gì đó vượt quá khả năng hoặc khó có thể thành hiện thực trong tình huống đang nói. とても買えない là «không tài nào mua nổi».",
+        "UsageNotes": "Với phủ định, thường gặp dạng chỉ khả năng như とても買えない (không tài nào mua nổi) hoặc とても食べきれない (không tài nào ăn hết). Với câu khẳng định, とても thường chỉ mức độ cao, như とても高い (rất đắt)."
       },
       "Examples": {
         "totemo-nai:example:1": "Tôi không tài nào mua nổi chiếc xe đắt như vậy.",
-        "totemo-nai:example:2": "Nhiều bài tập thế này thì tôi không thể làm xong được."
+        "totemo-nai:example:2": "Nhiều bài tập thế này thì tôi không tài nào làm xong được."
       },
       "SourceHash": "709debb85a9e3da150b636c6d0ffbac5b909ba29dd21fb70b7735c696b8058f8"
     },
@@ -71,13 +73,13 @@
       "ExternalId": "to-douji-ni",
       "Fields": {
         "Meaning": "Đồng thời, ngay khi",
-        "Formation": "Mệnh đề thể thường hoặc danh từ ＋ と同時に",
+        "Formation": "Động từ thể từ điển hoặc danh từ chỉ sự kiện ＋ と同時に\nDanh từ hoặc tính từ đuôi な ＋ であると同時に",
         "Explanation": "Chỉ hai sự việc xảy ra cùng lúc hoặc hai đặc điểm cùng tồn tại.",
-        "UsageNotes": null
+        "UsageNotes": "Có thể nói hai việc diễn ra cùng thời điểm, hoặc nói một người hay sự việc cùng lúc có hai đặc điểm."
       },
       "Examples": {
         "to-douji-ni:example:1": "Ngay khi chuông reo, học sinh ra khỏi lớp.",
-        "to-douji-ni:example:2": "Công việc này vất vả nhưng đồng thời cũng rất đáng làm."
+        "to-douji-ni:example:2": "Công việc này vất vả nhưng cũng rất đáng công sức bỏ ra."
       },
       "SourceHash": "8311e60b6581d4e4e3fa11097e48a74e66f458af87e96a2b979910108632f08d"
     }

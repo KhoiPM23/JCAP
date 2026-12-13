@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 工業 https://kotobank.jp/word/工業-494690. Mục こう không có ví dụ nguồn. Đã bổ sung câu minh họa tự soạn và bản dịch. Mục không có câu ví dụ từ nguồn: こう."
   ],
   "Entries": [
     {
@@ -28,7 +29,7 @@
         "Meaning": "Thế này, theo cách này",
         "PartOfSpeech": "Phó từ",
         "Explanation": "Chỉ cách thức gần với người nói hoặc cách vừa được chỉ ra. こうする nghĩa là làm thế này.",
-        "UsageNotes": null
+        "UsageNotes": "Ví dụ minh họa: この紙をこう折ります。 – Gấp tờ giấy này như thế này."
       },
       "Examples": {},
       "SourceHash": "f11befa9a7572fe656f97f6ae2e453b50c7219447e3015a21999b6797a7dcdc7"
@@ -44,7 +45,7 @@
       },
       "Examples": {
         "154872": "Tôi sống ở ngoại ô Tokyo.",
-        "173285": "Những học sinh sống ở ngoại ô đi học bằng xe buýt."
+        "173285": "Những học sinh ở ngoại ô đi xe buýt đến trường."
       },
       "SourceHash": "4bc53d1c04063825e020381d7ed111aaa150bb5bb5333e470ce5ad1dcf814a1e"
     },
@@ -67,9 +68,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "baaaf1524a",
       "Fields": {
-        "Meaning": "Công nghiệp, ngành sản xuất",
+        "Meaning": "Công nghiệp chế biến, chế tạo",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "工業（こうぎょう）có nghĩa là công nghiệp, ngành sản xuất.",
+        "Explanation": "Chỉ lĩnh vực sản xuất công nghiệp, tập trung vào chế biến nguyên liệu hoặc chế tạo sản phẩm. 工業生産 là sản xuất công nghiệp.",
         "UsageNotes": null
       },
       "Examples": {
@@ -103,7 +104,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "161516": "Tôi trao đổi thư với một học sinh trung học phổ thông ở Mỹ.",
+        "161516": "Tôi thường trao đổi thư từ với một học sinh trung học phổ thông ở Mỹ.",
         "197476": "Một học sinh trung học phổ thông đã làm ra con rô-bốt này."
       },
       "SourceHash": "dc7a112a5d9bb3929e9cbc16b01651295d5838c7a2f705ec5e88b045500ef08a"
@@ -142,14 +143,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d64432f194",
       "Fields": {
-        "Meaning": "Giao thông, việc đi lại",
+        "Meaning": "Giao thông, việc đi lại, vận tải",
         "PartOfSpeech": "Danh từ, động từ với する",
         "Explanation": "交通（こうつう）có nghĩa là giao thông, việc đi lại.",
         "UsageNotes": null
       },
       "Examples": {
         "174166": "Phải chú ý xe cộ.",
-        "224283": "Ở đây giao thông đặc biệt đông vào buổi sáng."
+        "224283": "Ở đây xe cộ đặc biệt đông vào buổi sáng."
       },
       "SourceHash": "79373159fe6f6828b292fd823e2daf44984b78aa1b4f76fa3ea754e7711fa919"
     },
@@ -157,9 +158,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "8786f4e971",
       "Fields": {
-        "Meaning": "Hội trường, giảng đường",
+        "Meaning": "Hội trường, khán phòng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "講堂（こうどう）có nghĩa là hội trường, giảng đường.",
+        "Explanation": "Phòng lớn dùng cho buổi lễ, buổi nói chuyện hoặc sinh hoạt tập thể.",
         "UsageNotes": null
       },
       "Examples": {
@@ -187,9 +188,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "a431dff83f",
       "Fields": {
-        "Meaning": "Công chức, người làm việc trong khu vực công",
+        "Meaning": "Công chức, người làm việc cho cơ quan công quyền",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "公務員（こうむいん）có nghĩa là công chức, người làm việc trong khu vực công.",
+        "Explanation": "Chỉ người làm việc trong cơ quan nhà nước hoặc chính quyền địa phương. Ví dụ 市役所で働く公務員 là công chức làm việc tại tòa thị chính.",
         "UsageNotes": null
       },
       "Examples": {
@@ -203,8 +204,8 @@
       "ExternalId": "8fd9bc63e8",
       "Fields": {
         "Meaning": "Quốc tế",
-        "PartOfSpeech": "Bổ nghĩa với の, Danh từ",
-        "Explanation": "国際（こくさい）có nghĩa là quốc tế.",
+        "PartOfSpeech": "Danh từ, bổ nghĩa với の",
+        "Explanation": "Chỉ yếu tố quốc tế. Có thể kết hợp trực tiếp với danh từ khác, như 国際貿易 (thương mại quốc tế).",
         "UsageNotes": null
       },
       "Examples": {
@@ -219,7 +220,7 @@
       "Fields": {
         "Meaning": "Lòng, tâm trí, tinh thần",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "心（こころ）có nghĩa là lòng, tâm trí, tinh thần.",
+        "Explanation": "Tùy ngữ cảnh, 心 có thể chỉ suy nghĩ bên trong, tình cảm hoặc trạng thái tinh thần. 心が休まる nghĩa là cảm thấy nhẹ lòng, thư thái.",
         "UsageNotes": null
       },
       "Examples": {
@@ -234,7 +235,7 @@
       "Fields": {
         "Meaning": "Chồng anh/chị, chồng của người khác (lịch sự)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "御主人（ごしゅじん）có nghĩa là chồng anh/chị, chồng của người khác (lịch sự).",
+        "Explanation": "Cách nói lịch sự khi nhắc đến chồng của người đối thoại hoặc chồng của người khác. Cũng viết ご主人.",
         "UsageNotes": null
       },
       "Examples": {
@@ -263,7 +264,7 @@
       "Fields": {
         "Meaning": "Biết (kính ngữ)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Dùng khi hỏi hoặc nói một cách kính trọng rằng người nghe hay người được nhắc đến biết điều gì.",
+        "Explanation": "Dùng khi hỏi hoặc nói một cách tôn kính rằng người nghe hoặc người được nhắc đến biết điều gì. Cách hỏi thường gặp là ご存じですか。",
         "UsageNotes": null
       },
       "Examples": {
@@ -278,7 +279,7 @@
       "Fields": {
         "Meaning": "Câu trả lời, đáp án",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Cũng thường viết 答え. Cả hai câu dùng nghĩa câu trả lời.",
+        "Explanation": "Cũng thường viết 答え. Dùng cho câu trả lời hoặc đáp án của một câu hỏi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -294,10 +295,10 @@
         "Meaning": "Bữa thịnh soạn, món ngon",
         "PartOfSpeech": "Danh từ",
         "Explanation": "ごちそう（ごちそう）có nghĩa là bữa thịnh soạn, món ngon.",
-        "UsageNotes": null
+        "UsageNotes": "ごちそうさまでした là lời cảm ơn sau khi ăn."
       },
       "Examples": {
-        "161183": "Tôi coi cua là một món rất ngon.",
+        "161183": "Tôi xem cua là một món ăn sang trọng.",
         "198836": "Bữa ăn thịnh soạn quá!"
       },
       "SourceHash": "0a4125d039e55d9fd0edf6febb5e355adc7a1e4ed8797a68d250016c9ffdedda"

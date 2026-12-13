@@ -3,21 +3,23 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu góc nhìn người cho và nhận tại https://coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/086.html và でございます tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00093/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
       "SourceKey": "nihongo-mono",
       "ExternalId": "te-kurenai-te-moraenai",
       "Fields": {
-        "Meaning": "Bạn có thể làm giúp không?",
-        "Formation": "Động từ thể て ＋ くれない？／もらえない？",
-        "Explanation": "Hai cách nhờ thân mật. くれない hỏi người kia có làm giúp, còn もらえない hỏi mình có thể nhận sự giúp đỡ hay không.",
-        "UsageNotes": null
+        "Meaning": "Bạn làm giúp mình được không? (thân mật)",
+        "Formation": "Động từ thể て ＋ くれない？\nĐộng từ thể て ＋ もらえない？",
+        "Explanation": "Cả hai mẫu dùng để nhờ thân mật. くれない？ đặt người được nhờ ở vai trò người làm. もらえない？ đặt người nói ở vai trò người nhận sự giúp đỡ.",
+        "UsageNotes": "Khi cần hỏi trang trọng hơn, có thể dùng ～ていただけませんか."
       },
       "Examples": {
         "te-kurenai-te-moraenai:example:1": "Bạn giúp mình một chút được không?",
-        "te-kurenai-te-moraenai:example:2": "Bạn lấy giúp mình lọ muối đó được không?"
+        "te-kurenai-te-moraenai:example:2": "Bạn lấy giúp mình lọ muối kia được không?"
       },
       "SourceHash": "02725d90e2a46bfbb188dbc78112be37fc82186d0d4f3c5202fe2bdda9a5155f"
     },
@@ -26,9 +28,9 @@
       "ExternalId": "te-kureru",
       "Fields": {
         "Meaning": "Làm gì giúp tôi hoặc phía tôi",
-        "Formation": "Động từ thể て ＋ くれる",
-        "Explanation": "Người thực hiện là chủ thể, còn người nói hoặc người thuộc phía người nói nhận lợi ích.",
-        "UsageNotes": null
+        "Formation": "Người giúp ＋ が／は ＋ động từ thể て ＋ くれる",
+        "Explanation": "Chủ thể là người làm việc giúp người nói hoặc người thuộc phía người nói. Người nhận lợi ích thường được lược bỏ khi đã rõ.",
+        "UsageNotes": "Với ～てもらう, người nhận sự giúp đỡ đứng ở vị trí chủ thể."
       },
       "Examples": {
         "te-kureru:example:1": "Bạn tôi đã giúp tôi làm bài tập.",
@@ -41,9 +43,9 @@
       "ExternalId": "de-gozaimasu",
       "Fields": {
         "Meaning": "Là, ở (rất trang trọng)",
-        "Formation": "Danh từ ＋ でございます",
-        "Explanation": "Dạng trang trọng của です, thường gặp khi giới thiệu hoặc chỉ dẫn cho khách.",
-        "UsageNotes": null
+        "Formation": "A ＋ は／が ＋ danh từ ＋ でございます",
+        "Explanation": "Dạng rất lịch sự của です. Dùng để giới thiệu hoặc xác định sự vật. Danh từ trước でございます có thể là tên địa điểm hay số tầng trong lời chỉ dẫn.",
+        "UsageNotes": "二階でございます xác định tầng của nhà vệ sinh. 二階にございます là cách lịch sự để nói nhà vệ sinh nằm ở tầng hai."
       },
       "Examples": {
         "de-gozaimasu:example:1": "Đây là phòng họp ạ.",
@@ -56,9 +58,9 @@
       "ExternalId": "te-shimau-chau",
       "Fields": {
         "Meaning": "Làm xong hẳn, lỡ làm",
-        "Formation": "Động từ thể て ＋ しまう／て → ちゃう／で → じゃう",
-        "Explanation": "Tùy ngữ cảnh, nhấn mạnh việc đã làm hết hoặc kết quả ngoài ý muốn. ちゃう và じゃう là dạng rút gọn trong lời nói.",
-        "UsageNotes": null
+        "Formation": "Động từ thể て ＋ しまう\n～てしまう → ～ちゃう／～でしまう → ～じゃう\n忘れてしまう → 忘れちゃう／読んでしまう → 読んじゃう",
+        "Explanation": "Có thể nhấn việc được làm hết hoặc nhấn kết quả xảy ra ngoài ý muốn, thường kèm tiếc nuối. ちゃう và じゃう là dạng rút gọn trong văn nói.",
+        "UsageNotes": "Dạng quá khứ rút gọn là ～ちゃった hoặc ～じゃった."
       },
       "Examples": {
         "te-shimau-chau:example:1": "Tôi lỡ làm mất giấy tờ quan trọng.",
@@ -70,14 +72,14 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "te-sumimasen",
       "Fields": {
-        "Meaning": "Xin lỗi vì đã làm gì",
+        "Meaning": "Xin lỗi vì đã…, xin lỗi vì…",
         "Formation": "Động từ thể て ＋ すみません／すみませんでした",
-        "Explanation": "Nêu sự việc trước lời xin lỗi. Dạng でした thường dùng khi xin lỗi về việc đã qua.",
-        "UsageNotes": null
+        "Explanation": "Nêu việc gây phiền hoặc lý do xin lỗi bằng thể て. Có thể dùng すみません cho việc vừa xảy ra, còn すみませんでした thường dùng khi nhìn lại việc đã qua.",
+        "UsageNotes": "Với việc đã qua, có thể nói 遅れてすみませんでした (xin lỗi vì đã đến muộn). Để xin lỗi vì chưa làm được một việc, dùng dạng なくて, như 返事できなくてすみません (xin lỗi vì chưa trả lời được)."
       },
       "Examples": {
         "te-sumimasen:example:1": "Xin lỗi vì tôi đến muộn.",
-        "te-sumimasen:example:2": "Xin lỗi vì tôi đã gọi nhiều lần."
+        "te-sumimasen:example:2": "Tôi xin lỗi vì đã gọi điện nhiều lần."
       },
       "SourceHash": "81cddf35fd3e60312783a84ec1a66729ad186c92abc724804dc76f5215aa918d"
     }

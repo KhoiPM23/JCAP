@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu 20 từ và 40 câu theo bản Nhật. Dùng lại ba câu đã dịch ở các lô trước."
+    "Đối chiếu 20 từ và 40 câu theo bản Nhật. Dùng lại ba câu đã dịch ở các lô trước.",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -116,8 +117,8 @@
       "ExternalId": "f8fc73bd75",
       "Fields": {
         "Meaning": "Trang, trang web",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "ページ dùng cho trang sách hoặc trang web. Sau số, như ３ページ, từ này có thể chỉ số trang.",
+        "PartOfSpeech": "Danh từ, đơn vị đếm trang",
+        "Explanation": "ページ chỉ trang sách hoặc trang web. Sau một con số, như ３ページ, từ này có thể chỉ ba trang hoặc trang số ba, tùy câu.",
         "UsageNotes": null
       },
       "Examples": {

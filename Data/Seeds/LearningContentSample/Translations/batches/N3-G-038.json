@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu cách dẫn nguồn によると tại https://jn1et.com/niyotte/."
   ],
   "Entries": [
     {
@@ -11,13 +13,13 @@
       "ExternalId": "ni-yoru-to",
       "Fields": {
         "Meaning": "Theo, theo nguồn tin",
-        "Formation": "Nguồn tin ＋ によると／によれば",
-        "Explanation": "Dẫn nguồn trước khi thuật lại thông tin. Thường đi với そうだ hoặc らしい.",
-        "UsageNotes": null
+        "Formation": "Nguồn tin ＋ によると／によれば、＋ thông tin được thuật lại",
+        "Explanation": "Nêu nguồn trước khi thuật lại điều đã nghe hoặc đã đọc. Vế sau thường có dấu hiệu dẫn tin như そうだ hoặc らしい.",
+        "UsageNotes": "Đặt nguồn tin trước mẫu, như ニュースによると (theo bản tin). Vế sau thường có そうだ hoặc らしい để cho thấy thông tin được thuật lại. Khi nêu phương tiện thực hiện, có thể dùng によって."
       },
       "Examples": {
-        "ni-yoru-to:example:1": "Theo bản tin, ngày mai có tuyết lớn.",
-        "ni-yoru-to:example:2": "Theo lời bạn tôi, bánh ở tiệm đó ngon lắm."
+        "ni-yoru-to:example:1": "Theo bản tin, ngày mai sẽ có tuyết rơi dày.",
+        "ni-yoru-to:example:2": "Bạn tôi bảo bánh ở tiệm đó ngon lắm."
       },
       "SourceHash": "cc230732219e0b8cb71e5c55c6d30ee8f46b9aa15c214c48253ae1a757efa91d"
     },
@@ -26,9 +28,9 @@
       "ExternalId": "no-aida-ni",
       "Fields": {
         "Meaning": "Trong lúc, trong khoảng",
-        "Formation": "Danh từ ＋ の間に／mệnh đề bổ nghĩa ＋ 間に",
-        "Explanation": "Nêu khoảng thời gian mà việc khác diễn ra hoặc được hoàn thành bên trong.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ の間に\nMệnh đề ở dạng bổ nghĩa, thường có động từ thể ている ＋ 間に",
+        "Explanation": "Đặt một việc vào bên trong một khoảng thời gian hoặc giai đoạn khác. Việc đó có thể xảy ra hoặc được thực hiện vào một lúc trong khoảng ấy.",
+        "UsageNotes": "～間に thường nhìn vào việc xảy ra bên trong khoảng thời gian. ～間 có thể nhấn mạnh hoạt động kéo dài suốt khoảng đó."
       },
       "Examples": {
         "no-aida-ni:example:1": "Trong lúc mẹ ra ngoài, tôi đã dọn phòng sạch sẽ.",
@@ -41,13 +43,13 @@
       "ExternalId": "no-deshou-ka",
       "Fields": {
         "Meaning": "Không biết…, xin hỏi…?",
-        "Formation": "Thể thông thường ＋ のでしょうか (danh từ và tính từ な thêm な)",
-        "Explanation": "Đặt câu hỏi hoặc bày tỏ sự băn khoăn với giọng mềm và lịch sự.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường ＋ のでしょうか\nDanh từ hoặc gốc tính từ đuôi な ＋ なのでしょうか",
+        "Explanation": "Hỏi một thông tin với giọng lịch sự hoặc diễn đạt điều người nói đang tự hỏi. Cụm でしょうか làm câu hỏi mềm hơn.",
+        "UsageNotes": "Với danh từ hoặc tính từ đuôi な ở dạng khẳng định hiện tại, dùng なのでしょうか, như 大丈夫なのでしょうか (liệu có ổn không ạ?). Câu hỏi kết bằng ～ですか thường trực tiếp hơn."
       },
       "Examples": {
         "no-deshou-ka:example:1": "Xin hỏi chữ kanji này đọc thế nào ạ?",
-        "no-deshou-ka:example:2": "Xin hỏi cuộc họp bắt đầu lúc mấy giờ ạ?"
+        "no-deshou-ka:example:2": "Cho tôi hỏi cuộc họp bắt đầu lúc mấy giờ ạ?"
       },
       "SourceHash": "35e24d1015ae083fbe5b02fc7ee1dc1921b9a31b2af2ddd6ab3b15e25c835b8b"
     },
@@ -56,13 +58,13 @@
       "ExternalId": "no-wa-no-hou-da",
       "Fields": {
         "Meaning": "Người hoặc bên… là X",
-        "Formation": "Mệnh đề bổ nghĩa ＋ のは ＋ X ＋ の方だ",
-        "Explanation": "Đưa X vào vị trí được nhấn mạnh, thường khi đối chiếu với một bên khác.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường ＋ のは ＋ danh từ ＋ の方だ\nTính từ đuôi な dạng bổ nghĩa ＋ のは ＋ danh từ ＋ の方だ",
+        "Explanation": "Đưa hành vi hoặc đặc điểm lên trước rồi nhấn mạnh người hay bên mang đặc điểm ấy, thường để đối chiếu với bên còn lại.",
+        "UsageNotes": "方 ở đây đọc là ほう, chỉ «bên» hoặc «phía». Mẫu thường dùng khi cần đối chiếu hai người hoặc hai phía, như 悪いのは私の方だ (người có lỗi là tôi)."
       },
       "Examples": {
         "no-wa-no-hou-da:example:1": "Người có lỗi là tôi nên tôi sẽ xin lỗi.",
-        "no-wa-no-hou-da:example:2": "Người bận là mẹ tôi, còn bố trông có vẻ rảnh mỗi ngày."
+        "no-wa-no-hou-da:example:2": "Mẹ tôi mới là người bận, còn bố thì ngày nào trông cũng có vẻ rảnh."
       },
       "SourceHash": "c59aea79e22a2c5c321eeac5514c09bb3a81dc138298612187c6cff654f1e5e1"
     },
@@ -70,10 +72,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "wa-kurai-desu",
       "Fields": {
-        "Meaning": "Cũng chỉ khoảng, cùng lắm chỉ",
+        "Meaning": "Chỉ khoảng, cũng chỉ có, cùng lắm chỉ",
         "Formation": "Chủ đề ＋ は ＋ danh từ hoặc mệnh đề ＋ くらいです",
-        "Explanation": "Nêu giới hạn hoặc việc duy nhất đáng kể trong phạm vi đang nói tới.",
-        "UsageNotes": null
+        "Explanation": "Dùng くらい để nêu lượng xấp xỉ hoặc giới hạn những gì người nói có thể kể đến. Nếu nêu một món hay một hoạt động duy nhất, thường dịch «cũng chỉ có…».",
+        "UsageNotes": "Trong câu như 作れる料理は卵焼きくらいです, くらい giới hạn câu trả lời ở một ví dụ, với giọng khiêm tốn. Có thể dùng ぐらい với cùng sắc thái."
       },
       "Examples": {
         "wa-kurai-desu:example:1": "Món tôi nấu được thì cũng chỉ có trứng cuộn.",

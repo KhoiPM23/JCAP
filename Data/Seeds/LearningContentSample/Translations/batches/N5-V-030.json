@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 từ và 39 câu theo bản Nhật. メートル có một câu nguồn.",
-    "Mục 門 ghi cách ngắt câu 79781. Mục 目 ghi cách dùng hậu tố chỉ thứ tự."
+    "Mục 門 ghi cách ngắt câu 79781. Mục 目 ghi cách dùng hậu tố chỉ thứ tự.",
+    "Rà soát lần hai 20 mục và 39 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -27,7 +28,7 @@
       "ExternalId": "2676514561",
       "Fields": {
         "Meaning": "Mọi người, tất cả",
-        "PartOfSpeech": "Danh từ, phó từ",
+        "PartOfSpeech": "Danh từ, đại từ, phó từ",
         "Explanation": "みんな chỉ tất cả người hoặc vật trong nhóm. ほとんどみんな nghĩa là gần như tất cả.",
         "UsageNotes": "Khi gọi một nhóm lịch sự hơn, có thể dùng 皆さん."
       },
@@ -48,7 +49,7 @@
       },
       "Examples": {
         "235021": "Tôi đã không thể đi học trong sáu ngày.",
-        "235224": "Anh/chị có thể gặp chúng tôi vào ngày 5 hoặc ngày 6 tháng 4 được không ạ?"
+        "235224": "Anh/chị có thể gặp mặt vào ngày 5 hoặc 6 tháng 4 được không ạ?"
       },
       "SourceHash": "26506da80bfc87ab6c0f70e3509932c761d5b14ba2696d968ca9532c9202b6d9"
     },
@@ -77,7 +78,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "184760": "Học tiếng Nhật là việc khó đối với người nước ngoài.",
+        "184760": "Tiếng Nhật khó học đối với người nước ngoài.",
         "196964": "Nói tiếng Pháp rất khó."
       },
       "SourceHash": "8e0498656e5197d51fc991f3137d48e2c3de1c06c9d52333b67ea052cf421785"
@@ -256,7 +257,7 @@
         "UsageNotes": "Câu thứ hai thiếu dấu ngắt sau たたけ. Có thể đọc thành 門をたたけ。たたくものはあけてもらえるだろう。"
       },
       "Examples": {
-        "79781": "Hãy gõ cổng, rồi người gõ sẽ được mở cổng cho.",
+        "79781": "Hãy gõ cổng, rồi sẽ có người mở cho.",
         "215219": "John bước ra tới cổng."
       },
       "SourceHash": "2cc0ad6c7982994119260c9ec5fe970312f1db2778aa79ed45c5a59af228f2ae"

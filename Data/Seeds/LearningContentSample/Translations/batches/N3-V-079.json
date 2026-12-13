@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu phát âm và cách viết 言う theo https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-41/ và https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/gendaikana/huhyo_yu.html. Bổ sung ví dụ cho 夕べ. Mục không có câu ví dụ từ nguồn: 夕べ."
   ],
   "Entries": [
     {
@@ -12,8 +13,8 @@
       "Fields": {
         "Meaning": "Duy nhất",
         "PartOfSpeech": "Bổ nghĩa với の, Danh từ, phó từ",
-        "Explanation": "唯一（ゆいいつ）có nghĩa là duy nhất.",
-        "UsageNotes": null
+        "Explanation": "Chỉ một đối tượng duy nhất trong phạm vi đang xét. 唯一の～ nghĩa là ～ duy nhất.",
+        "UsageNotes": "Câu nguồn về việc dùng lửa là một nhận định khái quát, không phải định nghĩa của 唯一."
       },
       "Examples": {
         "144304": "Con người là động vật duy nhất biết dùng lửa.",
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Nói, gọi là",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "言う（ゆう）có nghĩa là nói, gọi là.",
+        "Explanation": "Chỉ nói ra lời hoặc gọi tên. Dạng từ điển có thể phát âm ゆう, nhưng khi viết bằng kana thì viết いう. 言います đọc いいます.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,12 +43,12 @@
       "Fields": {
         "Meaning": "Can đảm, dũng khí",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "勇気（ゆうき）có nghĩa là can đảm, dũng khí.",
+        "Explanation": "Chỉ sự can đảm để đối mặt việc khó hoặc để làm điều khiến mình e ngại. 勇気を出す là lấy hết can đảm.",
         "UsageNotes": null
       },
       "Examples": {
         "94785": "Bạn có đủ can đảm để gọi cho cô ấy không?",
-        "107832": "Anh ấy tuyệt nhiên không thiếu can đảm."
+        "107832": "Anh ấy hoàn toàn không phải là người thiếu can đảm."
       },
       "SourceHash": "046e77686f42b07e5c2a790ce08b81f90706b106e5ce13a0a79f997a8b35a0f8"
     },
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Có hiệu lực, hữu hiệu",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "有効（ゆうこう）có nghĩa là có hiệu lực, hữu hiệu.",
+        "Explanation": "Chỉ giấy tờ, vé có hiệu lực hoặc biện pháp có tác dụng. Dùng với khoảng thời gian để nói còn giá trị bao lâu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Xuất sắc, ưu tú",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "優秀（ゆうしゅう）có nghĩa là xuất sắc, ưu tú.",
+        "Explanation": "Miêu tả người hoặc kết quả nổi bật hơn mức thông thường. 優秀な学生 là học sinh hoặc sinh viên xuất sắc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Vô địch, đoạt giải nhất",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "優勝（ゆうしょう）có nghĩa là vô địch, đoạt giải nhất.",
+        "Explanation": "Chỉ đứng đầu một cuộc thi hay giải đấu. ～で優勝する nêu cuộc thi hoặc giải đã thắng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Tình bạn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "友情（ゆうじょう）có nghĩa là tình bạn.",
+        "Explanation": "Chỉ tình cảm gắn bó giữa những người bạn. 友情を育む là vun đắp tình bạn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Bạn bè, người bạn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "友人（ゆうじん）có nghĩa là bạn bè, người bạn.",
+        "Explanation": "Chỉ người bạn. Trong văn viết và lời nói trang trọng, 友人 thường dùng thay cho 友達.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Có năng lực",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "有能（ゆうのう）có nghĩa là có năng lực.",
+        "Explanation": "Miêu tả người có năng lực làm việc tốt hoặc xử lý việc hiệu quả. 有能な助手 là trợ lý có năng lực.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,11 +148,11 @@
       "Fields": {
         "Meaning": "Bưu chính, thư từ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "郵便（ゆうびん）có nghĩa là bưu chính, thư từ.",
+        "Explanation": "Chỉ thư tín hoặc dịch vụ gửi thư và bưu phẩm. 郵便局 là bưu điện.",
         "UsageNotes": null
       },
       "Examples": {
-        "81288": "Họ đến thu thư lúc ba giờ chiều mỗi ngày.",
+        "81288": "Họ đến thu gom thư lúc ba giờ chiều mỗi ngày.",
         "180482": "Bọn cướp phá tan đoàn tàu bưu chính."
       },
       "SourceHash": "ffa896bd438fc0adfee044785e29d4fb42ce4db88782fc4ecaf987bfabee5cbe"
@@ -162,8 +163,8 @@
       "Fields": {
         "Meaning": "Buổi tối, tối qua",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "夕べ（ゆうべ）có nghĩa là buổi tối, tối qua.",
-        "UsageNotes": null
+        "Explanation": "Chỉ buổi tối hoặc tối hôm qua. Khi nhắc một việc đã xảy ra vào đêm gần nhất, thường dịch là tối qua.",
+        "UsageNotes": "Ví dụ bổ sung: 夕べ、友人から電話があった。 → Tối qua có một người bạn gọi cho tôi."
       },
       "Examples": {},
       "SourceHash": "22a0b024f72b9c678e5e613431d56f8e1b1879e2297871caa7f8659f2fbad9b1"
@@ -174,7 +175,7 @@
       "Fields": {
         "Meaning": "Sự hài hước",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ユーモア（ユーモア）có nghĩa là sự hài hước.",
+        "Explanation": "Chỉ sự hài hước hoặc khả năng tạo không khí vui vẻ. ユーモアに富む nghĩa là giàu tính hài hước.",
         "UsageNotes": null
       },
       "Examples": {
@@ -189,7 +190,7 @@
       "Fields": {
         "Meaning": "Có lợi, thuận lợi",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "有利（ゆうり）có nghĩa là có lợi, thuận lợi.",
+        "Explanation": "Miêu tả điều kiện tạo lợi thế cho một bên. ～に有利だ nghĩa là có lợi cho ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -204,7 +205,7 @@
       "Fields": {
         "Meaning": "Sàn nhà",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "床（ゆか）có nghĩa là sàn nhà.",
+        "Explanation": "Đọc ゆか khi chỉ sàn nhà. Cùng chữ 床 đọc とこ trong 床に就く, nghĩa là lên giường đi ngủ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -219,12 +220,12 @@
       "Fields": {
         "Meaning": "Vui vẻ, thú vị",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "愉快（ゆかい）có nghĩa là vui vẻ, thú vị.",
+        "Explanation": "Tả cảm giác vui thích hoặc tình huống đem lại niềm vui. 愉快に過ごす là có khoảng thời gian vui vẻ.",
         "UsageNotes": null
       },
       "Examples": {
         "144685": "Càng đông càng vui.",
-        "232012": "Hôm qua bạn có vui không?"
+        "232012": "Hôm qua bạn có một ngày vui vẻ chứ?"
       },
       "SourceHash": "3645320d76a5a12d04b06cd2a6bc7467d812000ca3f0050642f9d9dad7e4cf58"
     },
@@ -232,9 +233,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "33f792ec39",
       "Fields": {
-        "Meaning": "Nhường, nhượng bộ",
+        "Meaning": "Nhường, chuyển giao, nhượng bộ",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "譲る（ゆずる）có nghĩa là nhường, nhượng bộ.",
+        "Explanation": "Chỉ nhường chỗ, chuyển tài sản hoặc nhường ý kiến. 一歩も譲れない nghĩa là không thể nhượng bộ chút nào.",
         "UsageNotes": null
       },
       "Examples": {
@@ -249,7 +250,7 @@
       "Fields": {
         "Meaning": "Phong phú, dồi dào",
         "PartOfSpeech": "Tính từ đuôi な, hậu tố",
-        "Explanation": "豊か（ゆたか）có nghĩa là phong phú, dồi dào.",
+        "Explanation": "Miêu tả nguồn lực, vật chất hoặc tinh thần phong phú. 心が豊か là có đời sống tinh thần phong phú.",
         "UsageNotes": null
       },
       "Examples": {
@@ -263,13 +264,13 @@
       "ExternalId": "ccd27b3d04",
       "Fields": {
         "Meaning": "Chậm rãi, thong thả",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "ゆっくり（ゆっくり）có nghĩa là chậm rãi, thong thả.",
+        "PartOfSpeech": "Phó từ, có thể đi với と, dùng trong ゆっくりする",
+        "Explanation": "Chỉ làm chậm rãi hoặc ở lại nghỉ ngơi thong thả. ゆっくり話す là nói chậm, còn ゆっくりする là nghỉ ngơi.",
         "UsageNotes": null
       },
       "Examples": {
         "192972": "Chậm mà chắc thì sẽ thắng.",
-        "192973": "Bạn ở lại thong thả uống chút trà nhé?"
+        "192973": "Bạn ở lại nghỉ một lát và uống chút trà nhé?"
       },
       "SourceHash": "623d300f7315770fa42a26bdc83bc739d15fce4b5cdd7bb522436dc25de21c02"
     },
@@ -279,11 +280,11 @@
       "Fields": {
         "Meaning": "Cho phép, tha thứ",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "許す（ゆるす）có nghĩa là cho phép, tha thứ.",
+        "Explanation": "Chỉ cho phép một việc hoặc tha thứ một lỗi. ～を許す nêu điều được cho phép hoặc lỗi được bỏ qua.",
         "UsageNotes": null
       },
       "Examples": {
-        "123041": "Tôi sẽ không bỏ qua lỗi của bạn lần nữa.",
+        "123041": "Tôi sẽ không bỏ qua sai sót của bạn thêm lần nào nữa.",
         "126716": "Xin tha lỗi cho tôi vì đã đến muộn."
       },
       "SourceHash": "ae399d383565c8b60b7da1d0501c3bfcb96867618a5fa7c386eeea0899724072"
@@ -294,7 +295,7 @@
       "Fields": {
         "Meaning": "Rạng đông, bình minh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "夜明け（よあけ）có nghĩa là rạng đông, bình minh.",
+        "Explanation": "Chỉ lúc trời bắt đầu sáng. 夜明け前 là trước rạng đông.",
         "UsageNotes": null
       },
       "Examples": {

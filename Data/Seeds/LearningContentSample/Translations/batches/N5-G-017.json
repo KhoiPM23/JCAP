@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn.",
+    "Rà soát lần hai 5 mẫu và 10 ví dụ Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -13,10 +14,10 @@
         "Meaning": "Trở thành, trở nên",
         "Formation": "Danh từ hoặc gốc tính từ đuôi な ＋ になる\nTính từ đuôi い bỏ い cuối ＋ くなる",
         "Explanation": "なる diễn tả sự thay đổi sang trạng thái mới. 寒くなる nghĩa là trở nên lạnh.",
-        "UsageNotes": null
+        "UsageNotes": "Đổi い cuối thành く với tính từ đuôi い, như 高い → 高くなる. なる nêu sự thay đổi, còn にする có thể nêu lựa chọn do ai đó quyết định."
       },
       "Examples": {
-        "naru:example:1": "Năm sau em trai tôi sẽ trở thành sinh viên đại học.",
+        "naru:example:1": "Năm sau em trai tôi sẽ vào đại học.",
         "naru:example:2": "Gần đây trời đã lạnh hơn."
       },
       "SourceHash": "dea2773923558b06fefdf2e1fe40df8030e13ea7d95b1cffca88958080014690"
@@ -28,7 +29,7 @@
         "Meaning": "Nhỉ, phải không",
         "Formation": "Câu ＋ ね",
         "Explanation": "ね ở cuối câu có thể mời người nghe đồng tình hoặc chia sẻ một nhận xét.",
-        "UsageNotes": null
+        "UsageNotes": "ね thường mời người nghe chia sẻ nhận xét hoặc đồng tình. よ thường dùng để báo hoặc nhấn mạnh điều người nói muốn người nghe biết."
       },
       "Examples": {
         "ne:example:1": "Hôm nay trời đẹp nhỉ.",
@@ -43,7 +44,7 @@
         "Meaning": "Của, thuộc về, liên quan đến",
         "Formation": "Danh từ A ＋ の ＋ danh từ B",
         "Explanation": "Aの bổ nghĩa cho B. Quan hệ có thể là sở hữu hoặc lĩnh vực, như 日本語の先生 là giáo viên tiếng Nhật.",
-        "UsageNotes": null
+        "UsageNotes": "Danh từ bổ nghĩa đứng trước の. Có thể nối nhiều danh từ, như 友達のお父さんの車 (xe của bố người bạn)."
       },
       "Examples": {
         "no-possession:example:1": "Đây là sách của tôi.",
@@ -58,7 +59,7 @@
         "Meaning": "Đuôi の dùng để hỏi hoặc giải thích",
         "Formation": "Động từ hoặc tính từ đuôi い thể thông thường ＋ の\nDanh từ hoặc gốc tính từ đuôi な ＋ なの",
         "Explanation": "の ở cuối câu có thể hỏi chuyện gì xảy ra hoặc đưa ra lời giải thích. Ngữ điệu và ngữ cảnh giúp phân biệt.",
-        "UsageNotes": null
+        "UsageNotes": "Trong câu khẳng định hiện tại với danh từ hoặc tính từ đuôi な, dùng なの, như 元気なの？. Mẫu này thân mật; んですか và んです là các dạng lịch sự tương ứng để hỏi hoặc giải thích."
       },
       "Examples": {
         "no-explanatory:example:1": "Có chuyện gì vậy?",
@@ -73,7 +74,7 @@
         "Meaning": "Việc làm gì",
         "Formation": "Mệnh đề thể thông thường ＋ の ＋ は／が／を…",
         "Explanation": "の biến mệnh đề thành cụm có chức năng như danh từ. Trợ từ sau の cho biết vai trò của cụm trong câu.",
-        "UsageNotes": null
+        "UsageNotes": "の thường dùng khi nói về việc trực tiếp thấy hoặc nghe, như 走るのを見た (thấy ai đó chạy). Trong mẫu này, の thường đi với một trợ từ tiếp theo; の ở cuối một câu hỏi thân mật có chức năng khác."
       },
       "Examples": {
         "no-nominalizer:example:1": "Nói tiếng Nhật khó.",

@@ -3,21 +3,23 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu っぽい và つもり theo Japan Foundation tại https://marugoto.jpf.go.jp/assets/docs/teacher/resource/intermediate2/intermediate2_teaching_topic.pdf#page=54 và https://www.kyozai.jpf.go.jp/kyozai/material/BMA00032/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu っぱなし tại https://bunpro.jp/ja/grammar_points/%E3%81%A3%E3%81%B1%E3%81%AA%E3%81%97 và つもり với Japan Foundation tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00032/ja/render.do."
   ],
   "Entries": [
     {
       "SourceKey": "nihongo-mono",
       "ExternalId": "ppanashi",
       "Fields": {
-        "Meaning": "Cứ để nguyên trạng thái",
+        "Meaning": "Cứ để nguyên, làm liên tục",
         "Formation": "Gốc ます ＋ っぱなし／っぱなしにする",
-        "Explanation": "Giữ một trạng thái hoặc hành động kéo dài, thường do quên xử lý sau khi làm.",
-        "UsageNotes": null
+        "Explanation": "Chỉ việc giữ nguyên trạng thái sau một hành động, như 開けっぱなし (cứ để mở), hoặc kéo dài một hành động không ngắt quãng, như 立ちっぱなし (đứng suốt). Cách dùng thứ nhất thường hàm ý quên hoặc bỏ mặc.",
+        "UsageNotes": "Dùng gốc ます, như つける → つけっぱなし (cứ để bật). So với まま, っぱなし thường dễ gợi ý quên xử lý hoặc để tình trạng kéo dài quá mức."
       },
       "Examples": {
-        "ppanashi:example:1": "Tôi ra ngoài mà quên tắt đèn.",
-        "ppanashi:example:2": "Tôi để cửa sổ mở mãi nên phòng lạnh đi."
+        "ppanashi:example:1": "Tôi lỡ để đèn sáng rồi ra ngoài.",
+        "ppanashi:example:2": "Tôi để cửa sổ mở suốt, thành ra phòng lạnh đi."
       },
       "SourceHash": "970c3f048a5c9142a748958e7262997c6bd931f2f75c39d2fb91e38965b13fbd"
     },
@@ -26,12 +28,12 @@
       "ExternalId": "ppoi",
       "Fields": {
         "Meaning": "Có vẻ như, mang tính, hay",
-        "Formation": "Danh từ hoặc gốc ます ＋ っぽい",
-        "Explanation": "Gợi đặc điểm nổi bật hoặc khuynh hướng. Từ tạo thành chia như tính từ い.",
-        "UsageNotes": null
+        "Formation": "Danh từ, gốc tính từ đuôi い hoặc gốc ます của động từ ＋ っぽい",
+        "Explanation": "Gợi dáng vẻ, đặc điểm nổi bật hoặc khuynh hướng dễ lặp lại, như 子供っぽい (có vẻ trẻ con), 安っぽい (trông rẻ tiền) và 忘れっぽい (hay quên). Từ ghép chia như tính từ đuôi い.",
+        "UsageNotes": "Sau gốc ます của động từ, っぽい có thể nêu khuynh hướng, như 怒りっぽい (dễ nổi giận). 安っぽい đánh giá vẻ ngoài trông rẻ tiền, còn 安い chỉ giá rẻ hoặc chi phí thấp."
       },
       "Examples": {
-        "ppoi:example:1": "Anh ấy hay quên nên thường quên các cuộc hẹn.",
+        "ppoi:example:1": "Anh ấy đãng trí, thường quên cả các cuộc hẹn.",
         "ppoi:example:2": "Tôi thấy màu đó hơi trẻ con."
       },
       "SourceHash": "f4baa86dcb9883895a21736b9dd102d402c493ee35f8287352b794d1deda148b"
@@ -41,12 +43,12 @@
       "ExternalId": "tsumari",
       "Fields": {
         "Meaning": "Tức là, tóm lại",
-        "Formation": "Ý trước ＋ つまり ＋ ý diễn giải hoặc kết luận",
-        "Explanation": "Nói lại cho rõ hoặc rút ra kết luận từ thông tin vừa nêu.",
-        "UsageNotes": null
+        "Formation": "Ý trước。つまり、＋ ý diễn giải hoặc kết luận\nA、つまり B",
+        "Explanation": "Có thể đổi sang cách nói dễ hiểu hơn, chỉ rõ đối tượng vừa nhắc, hoặc chốt điều suy ra từ câu trước.",
+        "UsageNotes": "つまり dùng để diễn đạt lại, tóm tắt hoặc nêu điều có thể suy ra từ nội dung trước. Khi kể một hệ quả mới xảy ra vì tình huống trước, có thể dùng だから hoặc それで tùy ngữ cảnh."
       },
       "Examples": {
-        "tsumari:example:1": "Chị của bố tôi, tức bác tôi, đến chơi.",
+        "tsumari:example:1": "Bác tôi, tức chị gái của bố tôi, đến chơi.",
         "tsumari:example:2": "Anh ấy không trả lời. Tức là anh ấy không quan tâm."
       },
       "SourceHash": "809e25173274bb787d364f1321f59b565a15d94b678e7070ea79f7578052efd4"
@@ -57,11 +59,11 @@
       "Fields": {
         "Meaning": "Đã định, cứ tưởng đã làm",
         "Formation": "Động từ thể từ điển／thể た ＋ つもりだった",
-        "Explanation": "Thể từ điển nói dự định trước đó. Thể た nói việc người nói tưởng mình đã làm.",
-        "UsageNotes": null
+        "Explanation": "Dùng thể từ điển để nhắc một dự định đã có từ trước, thường khi kết quả khác dự định. Dùng thể た để nhắc việc người nói tin mình đã làm hoặc nghĩ mình đã làm được.",
+        "UsageNotes": "早く帰るつもりだった nói dự định về sớm, thường là dự định không thực hiện được. 送ったつもりだった nghĩa là cứ tưởng mình đã gửi."
       },
       "Examples": {
-        "tsumori-datta:example:1": "Tôi định ngủ sớm hôm nay, vậy mà lại thức muộn.",
+        "tsumori-datta:example:1": "Hôm nay tôi đã định đi ngủ sớm, vậy mà cuối cùng lại thức khuya.",
         "tsumori-datta:example:2": "Tôi cứ tưởng đã gửi email, nhưng nó vẫn nằm trong mục thư nháp."
       },
       "SourceHash": "cc66c52d6a8a8581d644434b5e8d5afb51e73c33cde6bad6971c600a467b133b"
@@ -71,13 +73,13 @@
       "ExternalId": "tsumori-de",
       "Fields": {
         "Meaning": "Với ý định, coi như",
-        "Formation": "Động từ thể từ điển hoặc thể た ＋ つもりで",
-        "Explanation": "Chỉ mục đích khi hành động hoặc tâm thế giả định mà chủ thể chọn.",
-        "UsageNotes": null
+        "Formation": "Động từ thể từ điển／thể た ＋ つもりで\nDanh từ ＋ のつもりで",
+        "Explanation": "Nêu ý định hoặc tâm thế khi làm một việc. Dạng thể た có thể cho biết chủ thể giả định mình đã làm việc đó rồi hành động theo giả định ấy.",
+        "UsageNotes": "つもりで nối tâm thế hoặc giả định với hành động theo sau. 貯金したつもりで là «coi như mình đã tiết kiệm số tiền đó». つもりだ thường dùng để kết câu nêu dự định."
       },
       "Examples": {
-        "tsumori-de:example:1": "Tôi sẽ lấy lại tinh thần và cố gắng như thể mình mới vào năm nhất.",
-        "tsumori-de:example:2": "Tôi đến để giúp, nên cứ bảo tôi làm bất cứ việc gì."
+        "tsumori-de:example:1": "Với tâm thế mới, tôi sẽ cố gắng như thể mình vừa vào năm nhất.",
+        "tsumori-de:example:2": "Tôi đến để giúp nên có việc gì cứ bảo tôi nhé."
       },
       "SourceHash": "af6c12bf79a6c7de27e9302bb713e5094eb551ac17f6feebc7500f4836b27302"
     }

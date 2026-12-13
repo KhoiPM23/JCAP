@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu từ loại きちんと tại https://kotobank.jp/word/きちんと-474623. bổ sung cách dùng 気に入る và ～気味."
   ],
   "Entries": [
     {
@@ -32,7 +33,7 @@
       },
       "Examples": {
         "160040": "Tôi tưởng người phụ nữ đó là phóng viên.",
-        "183070": "Phóng viên ghi lại mọi điều được nói."
+        "183070": "Phóng viên ghi lại mọi điều người ta nói."
       },
       "SourceHash": "6f85014808de394103bc7cef4564596beaae27d9c4f7e5a08a98d63b9818f03d"
     },
@@ -46,8 +47,8 @@
         "UsageNotes": null
       },
       "Examples": {
-        "185035": "Nước biển làm vết thương xót quá.",
-        "224405": "Chỗ này có vết xước, anh chị giảm giá giúp tôi nhé."
+        "185035": "Nước biển ngấm vào vết thương, xót quá.",
+        "224405": "Chỗ này có vết xước, anh/chị giảm giá giúp tôi nhé."
       },
       "SourceHash": "f2da5d0c90165fd1316067f0bed82b8af289fbfbcf44ebd2cbaad5613f6df573"
     },
@@ -61,7 +62,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "98969": "Anh ấy trông mong vào tài sản của bố mẹ.",
+        "98969": "Anh ấy trông chờ được hưởng tài sản của cha mẹ.",
         "200440": "Dù sao, hãy hy vọng mọi việc suôn sẻ."
       },
       "SourceHash": "d5624a60cc39237c21e5e3b9ea974b5a583779c9d82d14c5839a32add92fcefe"
@@ -115,14 +116,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "a4e6e6b186",
       "Fields": {
-        "Meaning": "Đàng hoàng, đúng, chỉnh tề",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "きちんと（きちんと）có nghĩa là đàng hoàng, đúng, chỉnh tề.",
+        "Meaning": "Chỉnh tề, gọn gàng, đúng cách, đầy đủ",
+        "PartOfSpeech": "Phó từ, động từ với する",
+        "Explanation": "Bổ nghĩa cho hành động được thực hiện đúng cách, đầy đủ hoặc gọn gàng. きちんとした服装 là trang phục chỉnh tề.",
         "UsageNotes": null
       },
       "Examples": {
         "79538": "Nên thực hiện đúng lời hứa.",
-        "163492": "Đồng hồ của tôi chạy đúng."
+        "163492": "Đồng hồ của tôi chạy chuẩn."
       },
       "SourceHash": "cbccb0efba5d1bf8458e267766a7ca90f4e19fbf26eac18c43db77c75a82768f"
     },
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Nhận ra, để ý",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "気付く（きづく）có nghĩa là nhận ra, để ý.",
+        "Explanation": "Dùng khi để ý hoặc nhận ra một điều. Người hoặc việc được nhận ra thường đi với に, như 間違いに気付く, nhận ra chỗ sai.",
         "UsageNotes": null
       },
       "Examples": {
@@ -161,8 +162,8 @@
       "ExternalId": "1b3b057ef9",
       "Fields": {
         "Meaning": "Ưng ý, thích",
-        "PartOfSpeech": "Động từ nhóm 1",
-        "Explanation": "気に入る（きにいる）có nghĩa là ưng ý, thích.",
+        "PartOfSpeech": "Cụm động từ nhóm 1",
+        "Explanation": "Dùng khi một người thấy ai đó hoặc điều gì đó hợp ý. Mẫu thường gặp là ～が気に入る hoặc ～が気に入っている, trong đó が đánh dấu đối tượng mình ưng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Kỷ niệm, tưởng niệm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "記念（きねん）có nghĩa là kỷ niệm, tưởng niệm.",
+        "Explanation": "Chỉ việc kỷ niệm một sự kiện hoặc điều giúp gợi nhớ về trải nghiệm. ～を記念して nghĩa là nhân dịp kỷ niệm điều gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -212,7 +213,7 @@
       },
       "Examples": {
         "196926": "Chức năng của phanh là dừng xe.",
-        "217306": "Sao họ lại thêm chức năng thừa thãi này nhỉ?"
+        "217306": "Sao họ lại thêm tính năng thừa này nhỉ?"
       },
       "SourceHash": "2ea70c10ccb4629ba15a2c79db0f8fd7d70e1e8286a0183525c8af37c5e01ecd"
     },
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Tội nghiệp, đáng tiếc",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "気の毒（きのどく）có nghĩa là tội nghiệp, đáng tiếc.",
+        "Explanation": "Diễn tả sự cảm thông khi ai đó gặp chuyện không may. ～を気の毒に思う nghĩa là thấy thương cho ai.",
         "UsageNotes": null
       },
       "Examples": {
@@ -242,7 +243,7 @@
       },
       "Examples": {
         "88278": "Cô ấy quyên góp cho Hội Chữ thập đỏ.",
-        "97324": "Họ đang quyên tiền cho nhà thờ."
+        "97324": "Họ đang kêu gọi quyên góp cho nhà thờ."
       },
       "SourceHash": "31bf29edb4c426b67986595af5e9b33fd194bc2ffc57ce3733432d0c711fee16"
     },
@@ -295,9 +296,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "49b6490720",
       "Fields": {
-        "Meaning": "Cảm giác, dấu hiệu hơi có",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "気味（きみ）có nghĩa là cảm giác, dấu hiệu hơi có.",
+        "Meaning": "Cảm giác, vẻ hơi có dấu hiệu",
+        "PartOfSpeech": "Danh từ, hậu tố",
+        "Explanation": "Dùng trong 気味が悪い để chỉ cảm giác rờn rợn. Khi đứng sau danh từ hoặc thân động từ, ～気味（ぎみ）chỉ dấu hiệu hơi nghiêng về một tình trạng, như 風邪気味 là hơi có dấu hiệu cảm.",
         "UsageNotes": null
       },
       "Examples": {

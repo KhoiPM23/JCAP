@@ -1,0 +1,72 @@
+{
+  "Status": "reviewed-by-agent",
+  "Kind": "Grammars",
+  "Level": "N5",
+  "PreviouslyLocalized": true,
+  "ReviewNotes": [
+    "Đối chiếu các mẫu yêu cầu, xin phép và cấm thuộc bộ mẫu và food-permission cũ.",
+    "Rà soát lần hai 4 mục và 8 ví dụ Nhật theo dữ liệu nguồn."
+  ],
+  "Entries": [
+    {
+      "SourceKey": "nihongo-mono",
+      "ExternalId": "te-kudasai",
+      "Fields": {
+        "Meaning": "Hãy…; vui lòng…",
+        "Formation": "Động từ thể て + ください",
+        "Explanation": "Dùng để đưa ra lời yêu cầu hoặc hướng dẫn lịch sự, mong người nghe thực hiện một hành động. Thường gặp trong lớp học, biển hướng dẫn và các tình huống dịch vụ.",
+        "UsageNotes": "Với người có vai vế cao hơn, có thể dùng cách nói mềm hơn như てくださいませんか. Muốn yêu cầu không làm gì, dùng động từ thể ない + でください."
+      },
+      "Examples": {
+        "te-kudasai:example:1": "Vui lòng viết tên vào đây.",
+        "te-kudasai:example:2": "Vui lòng nói lại một lần nữa."
+      },
+      "SourceHash": "bf03f48f44acf79fd3ce20f9c5f215fa430bd4a7eb71f34a04dc5a9d93a4bdb9"
+    },
+    {
+      "SourceKey": "nihongo-mono",
+      "ExternalId": "temo-ii",
+      "Fields": {
+        "Meaning": "Được phép…; có thể… được không?",
+        "Formation": "Cho phép: động từ thể て ＋ もいい／もいいです\nXin phép: động từ thể て ＋ もいいですか",
+        "Explanation": "Diễn tả một hành động được cho phép. Khi thêm ですか, mẫu này trở thành câu hỏi xin phép; ở dạng khẳng định, nó cho biết người nghe có thể thực hiện hành động.",
+        "UsageNotes": "Câu xin phép thường dùng てもいいですか. Với danh từ và tính từ đuôi な, dùng でもいい thay vì てもいい."
+      },
+      "Examples": {
+        "temo-ii:example:1": "Tôi ngồi ở đây được không?",
+        "temo-ii:example:2": "Bạn có thể viết bằng bút chì."
+      },
+      "SourceHash": "a2366d748cad868f28249a2b4c961d96d0adcd5dee4c602cfd6d8dc78af8d9c0"
+    },
+    {
+      "SourceKey": "nihongo-mono",
+      "ExternalId": "cha-ikenai",
+      "Fields": {
+        "Meaning": "Không được làm… (cách nói rút gọn)",
+        "Formation": "Dạng て của động từ: ては → ちゃ, では → じゃ. Sau đó thêm いけない hoặc いけません.",
+        "Explanation": "Dùng để cấm làm một việc trong hội thoại. Rút gọn ては thành ちゃ, còn では thành じゃ, như 食べては → 食べちゃ và 遊んでは → 遊んじゃ.",
+        "UsageNotes": "ちゃいけない và じゃいけない thường gặp trong lời nói. Có thể dùng ちゃいけません hoặc じゃいけません để kết câu lịch sự hơn; văn bản nội quy thường dùng dạng đầy đủ てはいけません."
+      },
+      "Examples": {
+        "cha-ikenai:example:1": "Không được chơi ở đây đâu.",
+        "cha-ikenai:example:2": "Không được ngủ trong giờ học."
+      },
+      "SourceHash": "0b484725fa879a61065661730340a2115ea52a2b7eddf74f68d7bb7cff7a9cc4"
+    },
+    {
+      "SourceKey": "nihongo-mono",
+      "ExternalId": "te-wa-ikenai",
+      "Fields": {
+        "Meaning": "Không được làm…; cấm làm…",
+        "Formation": "Động từ thể て ＋ は ＋ いけない／いけません",
+        "Explanation": "Nêu một quy định hoặc điều cấm. Đặt はいけない sau động từ thể て; dùng はいけません khi cần nói lịch sự. Đối chiếu với てもいい, mẫu dùng để cho phép.",
+        "UsageNotes": "Phân biệt てはいけない (không được làm) với なくてはいけない (phải làm). Trong hội thoại, ては và では có thể rút gọn thành ちゃ và じゃ."
+      },
+      "Examples": {
+        "te-wa-ikenai:example:1": "Không được chụp ảnh ở đây.",
+        "te-wa-ikenai:example:2": "Không được ngủ trong giờ học."
+      },
+      "SourceHash": "14a70aaae44bb36a42324ed26bf2f1905e1d720783e847b0109cb0913f712de5"
+    }
+  ]
+}

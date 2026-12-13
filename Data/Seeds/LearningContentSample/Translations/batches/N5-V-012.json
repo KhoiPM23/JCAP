@@ -4,14 +4,15 @@
   "Level": "N5",
   "ReviewNotes": [
     "Rà soát 20 từ và 35 câu theo bản Nhật.",
-    "ここ và コップ không có câu nguồn. コート có một câu, dùng nghĩa áo khoác."
+    "ここ và コップ không có câu nguồn. コート có một câu, dùng nghĩa áo khoác.",
+    "Rà soát lần hai 20 mục và 35 ví dụ tiếng Nhật theo bản ghi nguồn."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "8699b8bec2",
       "Fields": {
-        "Meaning": "Giao lộ, ngã giao đường",
+        "Meaning": "Giao lộ, nơi các đường giao nhau",
         "PartOfSpeech": "Danh từ",
         "Explanation": "交差点（こうさてん）chỉ nơi các đường giao nhau, như ngã ba hoặc ngã tư. 交差点で chỉ địa điểm xảy ra một việc.",
         "UsageNotes": null
@@ -88,7 +89,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "174382": "Chiều nay tôi nên ghé thăm vào khoảng mấy giờ ạ?",
+        "174382": "Buổi chiều tôi nên ghé khoảng mấy giờ ạ?",
         "174404": "Tôi định chơi quần vợt vào buổi chiều."
       },
       "SourceHash": "143ff2f6a3f3d5db7be8e6d2bee8772b5782972b528e04018b69633925287bc9"
@@ -103,7 +104,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "137653": "Đến ngày thứ chín của giải, đã xác định đủ tám người vào vòng trong.",
+        "137653": "Đến ngày thứ chín của giải, tám suất vào vòng trong đã được xác định.",
         "214544": "Cuộc thi hùng biện diễn ra vào ngày 9 tháng 11."
       },
       "SourceHash": "42ded7776150e51307b2bca5c995c49bc4fa583617448eb58e36e4d6ae32b9bc"
@@ -289,14 +290,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "61994485cb",
       "Fields": {
-        "Meaning": "Gặp khó khăn, lúng túng, khổ sở",
+        "Meaning": "Gặp khó khăn, lúng túng, khó xoay xở",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "困る（こまる）diễn tả tình cảnh khó xử hoặc gặp vấn đề. 〜ことで困っている nghĩa là đang gặp khó khăn về chuyện đó.",
+        "Explanation": "困る（こまる）diễn tả tình cảnh gặp vấn đề và không biết nên làm gì hoặc thấy khó xoay xở. 〜ことで困っている nghĩa là đang gặp khó khăn vì chuyện đó.",
         "UsageNotes": null
       },
       "Examples": {
         "149067": "Tôi đang gặp rắc rối với chiếc xe.",
-        "150625": "Tôi đang rất khổ sở vì không có thời gian."
+        "150625": "Tôi đang rất khó xoay xở vì thiếu thời gian."
       },
       "SourceHash": "a88acca2fdfa7182c9008d23f8a13b2da15357aa91bf79aaed330470e3b66f3a"
     }

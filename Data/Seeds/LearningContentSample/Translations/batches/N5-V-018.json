@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 từ và 40 câu theo bản Nhật.",
-    "Mục たて phân biệt phương dọc và kích thước theo phương đó. Đối chiếu Digital Daijisen tại https://kotobank.jp/word/%E7%B8%A6-526217"
+    "Mục たて phân biệt phương dọc và kích thước theo phương đó. Đối chiếu Digital Daijisen tại https://kotobank.jp/word/%E7%B8%A6-526217",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -228,7 +229,7 @@
       },
       "Examples": {
         "78471": "Ăn trứng vào thì bị nổi mề đay.",
-        "78480": "Hãy đóng trứng thành từng tá."
+        "78480": "Hãy đóng gói trứng, mỗi phần một tá."
       },
       "SourceHash": "ea7e91680c9f18b5cf2bdcd2d8b4bf9eda85c137027390f321389e002f4164fb"
     },
@@ -258,7 +259,7 @@
       },
       "Examples": {
         "127349": "Sinh nhật là ngày một người được sinh ra.",
-        "217561": "Đây là quà sinh nhật cho bạn."
+        "217561": "Đây là quà sinh nhật đấy."
       },
       "SourceHash": "782269a4fbef3a6077b06c984cb614ec109aeea03d0c30dcba2eb8ceda6a72d2"
     },

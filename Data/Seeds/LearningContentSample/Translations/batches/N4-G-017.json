@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu ～たところ và ～たばかり tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00036/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "dake-de",
       "Fields": {
         "Meaning": "Chỉ cần, chỉ bằng",
-        "Formation": "Động từ thể từ điển hoặc danh từ ＋ だけで",
-        "Explanation": "Nêu một việc hoặc phương tiện đã đủ để có kết quả.",
-        "UsageNotes": null
+        "Formation": "Động từ thể từ điển ＋ だけで\nDanh từ hoặc số lượng ＋ だけで",
+        "Explanation": "Nêu hành động, phương tiện hoặc điều kiện đã đủ để tạo ra kết quả. Câu thường có thể dịch là «chỉ cần … là …».",
+        "UsageNotes": "だけ giới hạn phạm vi với nghĩa «chỉ». で thêm ý về cách thức hoặc điều kiện đã đủ để có kết quả. Trong mẫu này, động từ thể từ điển đứng ngay trước だけで, như 見るだけで (chỉ cần nhìn là…)."
       },
       "Examples": {
         "dake-de:example:1": "Chỉ cần nghe giọng bạn là tôi thấy phấn chấn.",
@@ -28,11 +30,11 @@
         "Meaning": "Không chỉ A mà còn B",
         "Formation": "A ＋ だけでなく ＋ B ＋ も",
         "Explanation": "Mở rộng phạm vi từ A sang B. A và B thường là các thành phần song song.",
-        "UsageNotes": null
+        "UsageNotes": "A và B thường cùng loại, chẳng hạn hai danh từ hoặc hai mệnh đề. も đi với thành phần được thêm vào."
       },
       "Examples": {
-        "dake-de-naku:example:1": "Cô ấy nói được cả tiếng Anh lẫn tiếng Trung.",
-        "dake-de-naku:example:2": "Ở tiệm này, bánh ngọt và bánh mì đều được ưa chuộng."
+        "dake-de-naku:example:1": "Cô ấy không chỉ nói được tiếng Anh mà còn nói được tiếng Trung.",
+        "dake-de-naku:example:2": "Ở tiệm này, không chỉ bánh ngọt mà bánh mì cũng được ưa chuộng."
       },
       "SourceHash": "498194e32a7a696dd91d3b733c717fcc7d11b1444e20b53aed9e95bdbc7e38bb"
     },
@@ -41,9 +43,9 @@
       "ExternalId": "tadoushi-jidoushi",
       "Fields": {
         "Meaning": "Tha động từ và tự động từ",
-        "Formation": "Chủ thể ＋ が／は ＋ tân ngữ ＋ を ＋ tha động từ／đối tượng ＋ が／は ＋ tự động từ",
-        "Explanation": "Tha động từ như 消す nêu hành động tác động lên đối tượng. Tự động từ như 消える nêu sự thay đổi của chính đối tượng.",
-        "UsageNotes": null
+        "Formation": "Tha động từ: người thực hiện ＋ が／は ＋ tân ngữ ＋ を ＋ động từ\nTự động từ: người hoặc vật được nói đến ＋ が／は ＋ động từ",
+        "Explanation": "Tha động từ thường có tân ngữ, như 電気を消す (tắt đèn). Tự động từ mô tả người hoặc vật tự hành động hay thay đổi, như 電気が消える (đèn tắt).",
+        "UsageNotes": "Công thức minh họa các cách dùng phổ biến. を cũng có thể đánh dấu nơi đi qua với tự động từ chỉ chuyển động, như 道を歩く."
       },
       "Examples": {
         "tadoushi-jidoushi:example:1": "Tôi tắt đèn.",
@@ -57,8 +59,8 @@
       "Fields": {
         "Meaning": "Ví dụ, chẳng hạn",
         "Formation": "例えば ＋ ví dụ hoặc đề xuất",
-        "Explanation": "Đưa ra trường hợp cụ thể để minh họa ý chung hoặc nêu một phương án.",
-        "UsageNotes": null
+        "Explanation": "Dùng 例えば để minh họa một ý khái quát bằng trường hợp cụ thể. Cũng có thể mở đầu một đề xuất để người nghe cân nhắc.",
+        "UsageNotes": "Sau 例えば thường ngắt nhẹ hoặc viết dấu phẩy. Có thể đặt など hoặc とか sau ví dụ để cho thấy còn những trường hợp khác. とか mang sắc thái thân mật hơn."
       },
       "Examples": {
         "tatoeba:example:1": "Tôi thích trái cây, chẳng hạn như táo và quýt.",
@@ -70,10 +72,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "ta-tokoro",
       "Fields": {
-        "Meaning": "Vừa mới làm xong",
+        "Meaning": "Vừa mới làm xong, vừa mới xảy ra",
         "Formation": "Động từ thể た ＋ ところだ",
         "Explanation": "Đặt thời điểm nói ngay sau khi hành động vừa kết thúc.",
-        "UsageNotes": null
+        "UsageNotes": "～たところだ thường đặt sự việc ngay trước thời điểm nói. ～たばかりだ nhấn việc đó vẫn được người nói xem là mới."
       },
       "Examples": {
         "ta-tokoro:example:1": "Tôi vừa đến ga.",

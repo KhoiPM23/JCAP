@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu ～たがり tại https://kotobank.jp/word/たがる-559558. Làm rõ cách lấy gốc động từ và phân biệt ～出す với ～始める. Đối chiếu sắc thái của ～づらい và ～にくい tại https://otemae.repo.nii.ac.jp/record/820/files/2014_u_h095-118_suzuki.pdf#page=23.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "owaru",
       "Fields": {
         "Meaning": "Làm xong, làm hết",
-        "Formation": "Gốc ます ＋ 終わる",
-        "Explanation": "Đánh dấu một hành động đã hoặc sẽ được làm đến hết, như 読み終わる là đọc xong.",
-        "UsageNotes": null
+        "Formation": "Động từ thể ます bỏ ます ＋ 終わる",
+        "Explanation": "Cho biết một hành động được làm đến hết. Ví dụ 読む → 読みます → 読み終わる, nghĩa là đọc xong.",
+        "UsageNotes": "Khi kể việc đã hoàn thành, dùng ～終わった. Khi nối với việc tiếp theo, có thể dùng ～終わって hoặc ～終わったら."
       },
       "Examples": {
         "owaru:example:1": "Khi đọc xong cuốn sách này, tôi sẽ cho bạn mượn.",
@@ -25,14 +27,14 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "gari",
       "Fields": {
-        "Meaning": "Người hay cảm thấy, người nhạy với điều gì",
-        "Formation": "Bỏ い của tính từ đuôi い ＋ がり",
-        "Explanation": "寒がり chỉ người dễ thấy lạnh, còn 寂しがり chỉ người dễ thấy cô đơn. Dạng này tạo danh từ chỉ đặc điểm thường thấy.",
-        "UsageNotes": null
+        "Meaning": "Người hay có cảm giác hoặc khuynh hướng nào đó",
+        "Formation": "Gốc tính từ chỉ cảm giác phù hợp ＋ がり\nĐộng từ thể ます bỏ ます ＋ たがり",
+        "Explanation": "Tạo danh từ chỉ người có khuynh hướng thường xuyên, như 寒がり (người dễ thấy lạnh), 寂しがり (người dễ thấy cô đơn) hoặc 目立ちたがり (người thích gây chú ý).",
+        "UsageNotes": "～がり gọi tên đặc điểm. ～がる là dạng động từ chỉ việc bộc lộ cảm giác hoặc khuynh hướng đó."
       },
       "Examples": {
         "gari:example:1": "Em gái tôi dễ bị lạnh nên mùa đông lúc nào cũng mặc áo khoác dày.",
-        "gari:example:2": "Anh ấy dễ thấy cô đơn nên không quen ở một mình."
+        "gari:example:2": "Anh ấy dễ thấy cô đơn nên không thích ở một mình."
       },
       "SourceHash": "a744507fc18796bc4056c2a6a3f99c0271b64bf237b9c496bd9af15e047c73e9"
     },
@@ -41,9 +43,9 @@
       "ExternalId": "dasu",
       "Fields": {
         "Meaning": "Bỗng bắt đầu làm gì",
-        "Formation": "Gốc ます ＋ 出す",
+        "Formation": "Động từ thể ます bỏ ます ＋ 出す",
         "Explanation": "Nhấn mạnh thời điểm một hành động hay hiện tượng bất ngờ bắt đầu, như 泣き出す là bật khóc.",
-        "UsageNotes": null
+        "UsageNotes": "～出す thường gợi sự khởi đầu đột ngột hoặc dễ nhận thấy. ～始める chỉ thời điểm bắt đầu với sắc thái trung tính hơn."
       },
       "Examples": {
         "dasu:example:1": "Em bé bỗng bật khóc.",
@@ -56,9 +58,9 @@
       "ExternalId": "tsuzukeru",
       "Fields": {
         "Meaning": "Tiếp tục làm gì",
-        "Formation": "Gốc ます ＋ 続ける",
-        "Explanation": "Diễn tả hành động hoặc trạng thái được duy trì qua một khoảng thời gian.",
-        "UsageNotes": null
+        "Formation": "Động từ thể ます bỏ ます ＋ 続ける",
+        "Explanation": "Diễn tả việc tiếp tục một hành động hoặc duy trì một trạng thái trong một khoảng thời gian. 歌い続ける là hát liên tục, 持ち続ける là tiếp tục giữ hoặc nuôi dưỡng.",
+        "UsageNotes": "Bỏ ます rồi thêm 続ける, như 読む → 読み続ける (đọc tiếp). Dạng ghép nêu một chủ thể tiếp tục làm gì. Khi nói một tình trạng tự kéo dài, có thể dùng riêng 続く, như 雨が続く (mưa kéo dài)."
       },
       "Examples": {
         "tsuzukeru:example:1": "Cô ấy hát liền suốt ba tiếng.",
@@ -70,14 +72,14 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "zurai",
       "Fields": {
-        "Meaning": "Khó làm vì vướng hoặc ngại",
-        "Formation": "Gốc ます ＋ づらい",
+        "Meaning": "Khó làm, thấy khó hoặc ngại làm",
+        "Formation": "Động từ thể ます bỏ ます ＋ づらい",
         "Explanation": "Nhấn mạnh cái khó mà người làm cảm nhận, có thể do bất tiện về thể chất hoặc ngại về tâm lý.",
-        "UsageNotes": null
+        "UsageNotes": "～づらい thường nhấn mạnh sự khó chịu, bất tiện hoặc ngại ngùng mà người thực hiện cảm thấy. ～にくい cũng diễn tả khó làm và dùng được khi việc gì khó xảy ra."
       },
       "Examples": {
         "zurai:example:1": "Chữ này nhỏ nên khó đọc.",
-        "zurai:example:2": "Sự thật này hơi khó nói."
+        "zurai:example:2": "Nói ra sự thật thì hơi khó."
       },
       "SourceHash": "e0a258eb74dc79545e6dddc0e88cdbaecaeb1d6cbccbbaa7c47a073700e353cc"
     }

@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 換える, 替える, 係 và 香り theo https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf."
   ],
   "Entries": [
     {
@@ -31,7 +32,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "109074": "Anh ấy tham dự các cuộc họp không đều.",
+        "109074": "Anh ấy dự họp lúc có lúc không.",
         "218560": "Đây là một cuộc họp rất quan trọng."
       },
       "SourceHash": "c8bc2a9ee2e586127071529e2b366f98884e610a879e56a873eb8428dded490e"
@@ -61,7 +62,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "125053": "Thời tiết có lẽ sẽ làm cuộc đua bắt đầu muộn.",
+        "125053": "Do thời tiết, cuộc đua có lẽ sẽ bắt đầu muộn.",
         "198470": "Chúng ta có đến kịp lúc bữa tiệc bắt đầu không?"
       },
       "SourceHash": "8dc3eea402e277094af87c6f2fe6ef64565e2df0f1c8b86b53d3e5aeb14d5936"
@@ -76,7 +77,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "161700": "Tôi rất tán thành cách bạn diễn giải.",
+        "161700": "Tôi rất đồng tình với cách hiểu của bạn.",
         "205583": "Có thể hiểu điều đó theo hai cách."
       },
       "SourceHash": "f5053d312a99db9089065112c2d1d7bf7400b686ef4c73e79a57821d088f8bbf"
@@ -106,7 +107,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "185140": "Vẫn còn rất nhiều chỗ có thể cải thiện.",
+        "185140": "Vẫn còn nhiều điểm có thể cải thiện.",
         "221533": "Cuốn từ điển này còn nhiều điểm có thể cải tiến."
       },
       "SourceHash": "1bda0e4c16a14acb6218f13ac95807e5ed3c0572762417cdf70f90c2100ca6e4"
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Thoải mái, dễ chịu",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "快適（かいてき）có nghĩa là thoải mái, dễ chịu.",
+        "Explanation": "Miêu tả cảm giác thoải mái khi sống, làm việc hoặc di chuyển trong điều kiện dễ chịu. 快適な住まい là nơi ở tiện nghi, dễ chịu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,12 +133,12 @@
       "Fields": {
         "Meaning": "Hồi phục, khôi phục",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "回復（かいふく）có nghĩa là hồi phục, khôi phục.",
+        "Explanation": "Chỉ việc trở lại tình trạng tốt hơn sau khi bị suy giảm. 病気から回復する là hồi phục sau bệnh, còn 体力を回復する là lấy lại thể lực.",
         "UsageNotes": null
       },
       "Examples": {
         "92711": "Cô ấy đã khỏi bệnh hoàn toàn.",
-        "185180": "Khả năng hồi phục gần như không có."
+        "185180": "Gần như không thể hồi phục."
       },
       "SourceHash": "86951a008fb523377896c3e250dc7454400492bfe3bc73f53928fef33584b2ce"
     },
@@ -160,14 +161,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "2f3ce71d72",
       "Fields": {
-        "Meaning": "Đổi sang, quy đổi",
+        "Meaning": "Đổi, quy đổi, đổi sang dạng khác",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "換える（かえる）có nghĩa là đổi sang, quy đổi.",
+        "Explanation": "Dùng khi đổi một thứ lấy thứ khác hoặc sang một dạng khác, chẳng hạn 小切手を現金に換える, đổi séc lấy tiền mặt.",
         "UsageNotes": null
       },
       "Examples": {
-        "179585": "Ngân hàng có thể đổi tấm séc 50 đô la đó thành tiền mặt.",
-        "217653": "Anh chị có thể đổi cái này sang tiền mặt giúp tôi không?"
+        "179585": "Nếu đến ngân hàng, họ sẽ đổi tấm séc 50 đô la đó thành tiền mặt cho bạn.",
+        "217653": "Anh/chị có thể đổi cái này sang tiền mặt giúp tôi không?"
       },
       "SourceHash": "faa871509876dc53f4633a3459d05c8aced900fa732f37f4bda2b448c06b4b60"
     },
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Thay, đổi sang cái khác",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "替える（かえる）có nghĩa là thay, đổi sang cái khác.",
+        "Explanation": "Dùng khi thay cái đang dùng bằng cái khác. お花の水を替える là thay nước cho hoa. 換える thường nhấn vào việc trao đổi hoặc quy đổi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Hương, mùi thơm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "香り（かおり）có nghĩa là hương, mùi thơm.",
+        "Explanation": "Chỉ hương thơm thường dễ chịu, như hương hoa, trà hoặc thức ăn. 花の香り là hương hoa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,12 +223,12 @@
       "Fields": {
         "Meaning": "Ôm, mang trong tay, gánh vác",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "抱える（かかえる）có nghĩa là ôm, mang trong tay, gánh vác.",
+        "Explanation": "Chỉ việc ôm hoặc mang một vật trong tay. Khi dùng với 問題 hoặc 仕事, từ này chỉ việc đang phải lo một vấn đề hoặc gánh một khối lượng công việc.",
         "UsageNotes": null
       },
       "Examples": {
         "98993": "Anh ấy ôm một chiếc hộp lớn bằng cả hai tay.",
-        "102487": "Anh ấy đến với một bó hoa lớn ôm trong tay."
+        "102487": "Anh ấy ôm một bó hoa lớn đến."
       },
       "SourceHash": "c1ac84dd0d381a3de75911db98cba21a234af470313e7b7007033d6f1202fe33"
     },
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Người phụ trách, bộ phận phụ trách",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "係（かかり）có nghĩa là người phụ trách, bộ phận phụ trách.",
+        "Explanation": "Chỉ người, bộ phận hoặc phần việc được giao phụ trách. Trong hai câu ví dụ, 係り là một cách viết của 係（かかり）.",
         "UsageNotes": null
       },
       "Examples": {
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Mắc bệnh, bị bệnh",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "罹る（かかる）có nghĩa là mắc bệnh, bị bệnh.",
+        "Explanation": "Chỉ việc mắc một bệnh hoặc bị một tình trạng như ngộ độc. Tên bệnh hoặc tình trạng đứng trước trợ từ に, như 食中毒に罹る.",
         "UsageNotes": null
       },
       "Examples": {

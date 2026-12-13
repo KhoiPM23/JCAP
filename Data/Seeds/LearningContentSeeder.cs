@@ -12,7 +12,7 @@ public static class LearningContentSeeder
     private static readonly string[] Resources =
     [
         "learning-n5-n3.json", "localize-n5-food-permission.sql", "Translations.reviewed.sql",
-        "tango-n5-topics.json", "learning-topic-catalog-n5-n3.json"
+        "tango-n5-topics.json", "learning-topic-catalog-n5-n3.json", "update-reviewed-topic-catalog.sql"
     ];
     private static readonly Lazy<string> Version = new(ComputeVersion);
     public static string CurrentVersion => Version.Value;
@@ -60,12 +60,14 @@ public static class LearningContentSeeder
                     var reviewedSql = await reviewedLocalization.ReadToEndAsync(ct);
 
                     await LearningContentSampleImporter.ImportAsync(db, dataset, full: true);
-                    await db.Database.ExecuteSqlRawAsync(sql, ct);
-                    await db.Database.ExecuteSqlRawAsync(reviewedSql, ct);
                     await using var tangoTopics = OpenResource("tango-n5-topics.json");
                     await LearningCatalogTopicSeeder.SeedAsync(db, dataset, tangoTopics);
                     await using var catalogTopics = OpenResource("learning-topic-catalog-n5-n3.json");
                     await LearningCatalogTopicSeeder.SeedAsync(db, dataset, catalogTopics);
+                    using var topicReview = new StreamReader(OpenResource("update-reviewed-topic-catalog.sql"));
+                    await db.Database.ExecuteSqlRawAsync(await topicReview.ReadToEndAsync(ct), ct);
+                    await db.Database.ExecuteSqlRawAsync(sql, ct);
+                    await db.Database.ExecuteSqlRawAsync(reviewedSql, ct);
 
                     var state = await db.LearningContentSeedStates.SingleOrDefaultAsync(item => item.Key == SeedKey, ct);
                     if (state is null) { state = new() { Key = SeedKey }; db.LearningContentSeedStates.Add(state); }

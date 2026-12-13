@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 近代 tại https://kotobank.jp/word/近代-54336. tách nghĩa 臭い theo cách đọc và bổ sung ví dụ song ngữ cho 臭い（くさい）, 管 và 具体. Mục không có câu ví dụ từ nguồn: 管, 具体."
   ],
   "Entries": [
     {
@@ -85,14 +86,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "c479f65e9c",
       "Fields": {
-        "Meaning": "Thời cận đại, hiện đại",
+        "Meaning": "Thời cận đại, thời hiện đại",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "近代（きんだい）có nghĩa là thời cận đại, hiện đại.",
+        "Explanation": "Chỉ thời cận đại khi phân kỳ lịch sử. Trong những cụm như 近代医学 và 近代技術, thường dịch là y học hiện đại và kỹ thuật hiện đại.",
         "UsageNotes": null
       },
       "Examples": {
         "179799": "Công nghệ hiện đại đem lại cho chúng ta nhiều thứ.",
-        "179801": "Y học hiện đại đã trải qua một chặng đường dài."
+        "179801": "Y học hiện đại đã trải qua một chặng đường phát triển dài."
       },
       "SourceHash": "ef90a6ec9c5080ab41b843f57dd86a90bda11c7bd5bd1f80695f807c9fd71805"
     },
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Thứ Sáu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "金曜（きんよう）có nghĩa là thứ Sáu.",
+        "Explanation": "Dạng rút gọn của 金曜日（きんようび）, thứ Sáu. 月曜から金曜まで là từ thứ Hai đến thứ Sáu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,12 +178,12 @@
       "Fields": {
         "Meaning": "Ăn (suồng sã), ngốn",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "食う（くう）có nghĩa là ăn (suồng sã), ngốn.",
+        "Explanation": "Cách nói suồng sã của 食べる, thường gặp trong hội thoại thân mật. Trong 金を食う, từ này mang nghĩa bóng là ngốn tiền.",
         "UsageNotes": null
       },
       "Examples": {
-        "221667": "Việc kinh doanh này ngốn tiền.",
-        "226677": "Người đàn ông đói bụng ngấu nghiến thức ăn."
+        "221667": "Dự án kinh doanh này ngốn tiền.",
+        "226677": "Người đàn ông đang đói ngấu nghiến thức ăn."
       },
       "SourceHash": "bdfaaa96a9e31a0e2444d455275da6ea2cbafe0644082a1670840223806673e2"
     },
@@ -197,7 +198,7 @@
       },
       "Examples": {
         "154817": "Tôi tình cờ gặp một người bạn cũ trên đường.",
-        "179276": "Tôi tình cờ bắt gặp từ đó."
+        "179276": "Tôi chỉ tình cờ bắt gặp từ đó thôi."
       },
       "SourceHash": "406f77a6b1db1d7eb51538fc0a2f9fa7cc32e228db021e0e91697708cf198bd2"
     },
@@ -205,10 +206,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "def0fe1435",
       "Fields": {
-        "Meaning": "Mùi, mùi hôi, đáng ngờ",
+        "Meaning": "Có mùi hôi, đáng ngờ",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "Đọc におい khi là danh từ chỉ mùi. Đọc くさい khi là tính từ chỉ mùi hôi hoặc sự đáng ngờ.",
-        "UsageNotes": null
+        "Explanation": "Đọc くさい khi là tính từ chỉ mùi hôi hoặc diễn tả người, việc đáng ngờ. Trong 犬にその臭いをかがせた, 臭い đọc におい, là danh từ chỉ mùi.",
+        "UsageNotes": "Ví dụ bổ sung với cách đọc くさい: この靴は臭い。 → Đôi giày này có mùi hôi."
       },
       "Examples": {
         "176191": "Cảnh sát cho chó đánh hơi mùi đó.",
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Thối, hỏng",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "腐る（くさる）có nghĩa là thối, hỏng.",
+        "Explanation": "Chỉ đồ ăn hoặc vật hữu cơ bị hỏng, thối. 腐るほど là cách nói cường điệu, chỉ số lượng nhiều đến mức khó dùng hết.",
         "UsageNotes": null
       },
       "Examples": {
@@ -256,7 +257,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "93028": "Cô ấy có thói quen uống khá nhiều rượu.",
+        "93028": "Cô ấy có tật hay uống quá chén.",
         "210240": "Đứa trẻ đã bỏ được tật xấu."
       },
       "SourceHash": "dd8185cc19b68f15b109544c09c3cc35b83cf8c100eaa15b8497c773a5eaeb1a"
@@ -267,8 +268,8 @@
       "Fields": {
         "Meaning": "Ống, đường ống",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "管（くだ）có nghĩa là ống, đường ống.",
-        "UsageNotes": null
+        "Explanation": "Chỉ vật dạng ống để dẫn chất lỏng hoặc khí, như 水を通す管 là ống dẫn nước. Trong từ ghép như 配管, chữ 管 thường đọc かん.",
+        "UsageNotes": "Ví dụ bổ sung: 水はこの管を通って流れる。 → Nước chảy qua ống này."
       },
       "Examples": {},
       "SourceHash": "2f3da8387b7a9ae16258e80d2d2e2060b366193f0ca9e4d73d1651e8727443d6"
@@ -277,10 +278,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e73cc9df41",
       "Fields": {
-        "Meaning": "Sự cụ thể, điều cụ thể",
+        "Meaning": "Điều cụ thể, nội dung cụ thể",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "具体（ぐたい）có nghĩa là sự cụ thể, điều cụ thể.",
-        "UsageNotes": null
+        "Explanation": "Chỉ nội dung có thể nêu rõ bằng chi tiết hoặc ví dụ. Thường gặp trong 具体的な説明 (lời giải thích cụ thể) và 具体例 (ví dụ cụ thể).",
+        "UsageNotes": "Ví dụ bổ sung: もう少し具体的に説明してください。 → Anh/chị hãy giải thích cụ thể hơn một chút."
       },
       "Examples": {},
       "SourceHash": "223224a7016e113885e513487202d63fef5c26a72b54b458ad728d16adc8ec76"
@@ -291,7 +292,7 @@
       "Fields": {
         "Meaning": "Hạ xuống, đưa ra quyết định hoặc phán quyết",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "下す（くだす）có nghĩa là hạ xuống, đưa ra quyết định hoặc phán quyết.",
+        "Explanation": "Chỉ hành động đưa ra phán đoán, quyết định hoặc phán quyết, như 判決を下す. Từ này cũng có thể mang nghĩa hạ xuống hoặc truyền xuống tùy cụm.",
         "UsageNotes": null
       },
       "Examples": {

@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Kiểm tra cách nêu nguồn tin, suy đoán từ dấu hiệu và dạng rút gọn ～ないと.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -13,11 +15,11 @@
         "Meaning": "Tôi nghe nói rằng",
         "Formation": "Thể thông thường ＋ と聞いた／と聞きました",
         "Explanation": "Thuật lại điều người nói đã nghe. Sau danh từ hoặc tính từ な, dùng だ trước と.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng để kể lại thông tin mình đã nghe. Có thể nêu người hoặc nguồn bằng ～から聞いた hoặc ～に聞いた."
       },
       "Examples": {
         "to-kiita:example:1": "Tôi nghe nói anh Tanaka sẽ kết hôn vào tháng sau.",
-        "to-kiita:example:2": "Tôi nghe nói quán đó hôm nay nghỉ."
+        "to-kiita:example:2": "Tôi nghe nói hôm nay quán đó nghỉ đấy."
       },
       "SourceHash": "3bd16f4560e0b9cfdbf2ce64a0177837d4c3113f75dfeba77f7c53233d932999"
     },
@@ -26,13 +28,13 @@
       "ExternalId": "to-sarete-iru",
       "Fields": {
         "Meaning": "Được xem là, được quy định là",
-        "Formation": "Thể thông thường ＋ とされている",
-        "Explanation": "Nêu cách đánh giá hoặc quy ước đang được chấp nhận, thường không chỉ rõ ai đưa ra.",
-        "UsageNotes": null
+        "Formation": "Mệnh đề thể thường ＋ とされている／とされています",
+        "Explanation": "Trình bày đánh giá, cách phân loại hoặc quy ước được chấp nhận. Cách nói thường không nêu cụ thể người đặt ra đánh giá hay quy tắc.",
+        "UsageNotes": "Hay gặp trong văn bản quy định, tiêu chuẩn hoặc cách phân loại. Có thể dùng một mệnh đề đầy đủ như マナー違反だとされている, hoặc nêu trực tiếp nhãn phân loại như 正解とされている."
       },
       "Examples": {
         "to-sarete-iru:example:1": "Ngôi đền này được xem là lâu đời nhất thị trấn.",
-        "to-sarete-iru:example:2": "Gọi điện trong cuộc họp được xem là thiếu lịch sự."
+        "to-sarete-iru:example:2": "Gọi điện thoại trong cuộc họp được xem là thiếu lịch sự."
       },
       "SourceHash": "d692c6cc20058f84a5947c4cc5600fe2c4907e1972a2af054e8aa30e0c603324"
     },
@@ -41,13 +43,13 @@
       "ExternalId": "to-mieru-to-miete",
       "Fields": {
         "Meaning": "Xem ra, có vẻ như",
-        "Formation": "Thể thông thường ＋ とみえる／とみえて",
-        "Explanation": "Suy đoán từ dấu hiệu quan sát được. とみえて có thể nối suy đoán với dấu hiệu ở vế sau.",
-        "UsageNotes": null
+        "Formation": "Suy đoán thể thường ＋ とみえる\nSuy đoán thể thường ＋ とみえて ＋ tình huống đi kèm",
+        "Explanation": "Suy đoán từ những dấu hiệu có thể quan sát. とみえる đặt lời suy đoán ở cuối câu. とみえて có thể nối với sự việc khiến người nói đi đến suy đoán.",
+        "UsageNotes": "Dùng trong nhận định dựa trên dấu hiệu, chẳng hạn nhìn đường ướt rồi đoán đêm qua đã mưa."
       },
       "Examples": {
         "to-mieru-to-miete:example:1": "Đường ướt. Xem ra đêm qua có mưa.",
-        "to-mieru-to-miete:example:2": "Có vẻ đứa trẻ mệt nên ngủ ngay."
+        "to-mieru-to-miete:example:2": "Đứa trẻ ngủ ngay, có vẻ vì đã mệt."
       },
       "SourceHash": "e7143fc3459c9e2390f82b752fa5730af6c28f5c2ae9fc54103a10f703e2b71a"
     },
@@ -55,10 +57,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "dondon",
       "Fields": {
-        "Meaning": "Nhanh chóng, liên tục, cứ thoải mái",
+        "Meaning": "Nhanh, liên tục, cứ … thoải mái",
         "Formation": "どんどん ＋ động từ",
-        "Explanation": "Nêu sự tiến triển nhanh hoặc nhiều lần liên tiếp. Trong lời mời, khuyến khích người nghe làm mà không ngại.",
-        "UsageNotes": null
+        "Explanation": "Chỉ việc tiến triển nhanh hoặc nhiều hành động nối tiếp. Khi đặt trong lời mời, có thể khuyến khích người nghe chủ động làm.",
+        "UsageNotes": "Đặt どんどん trước động từ để nói việc diễn ra nhanh hoặc nối tiếp nhau. だんだん phù hợp khi nói sự thay đổi dần dần."
       },
       "Examples": {
         "dondon:example:1": "Bọn trẻ lớn nhanh lắm.",
@@ -71,9 +73,9 @@
       "ExternalId": "naito",
       "Fields": {
         "Meaning": "Phải làm, cần làm",
-        "Formation": "Động từ thể ない ＋ と（いけない）",
-        "Explanation": "Dạng nói thân mật có thể lược いけない khi người nghe hiểu điều phải làm.",
-        "UsageNotes": null
+        "Formation": "Động từ thể ない ＋ といけない\nTrong hội thoại: động từ thể ない ＋ と",
+        "Explanation": "Nêu việc cần làm. Trong câu kết thúc bằng ～ないと, phần như いけない được lược khi người nghe có thể hiểu.",
+        "UsageNotes": "Khi ～ないと còn có mệnh đề chỉ hậu quả theo sau, nó có thể là điều kiện phủ định «nếu không … thì …»."
       },
       "Examples": {
         "naito:example:1": "Muộn rồi, tôi phải về thôi.",

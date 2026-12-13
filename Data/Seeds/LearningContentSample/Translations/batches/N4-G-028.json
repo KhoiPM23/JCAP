@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu ～なら tại https://www.coelang.tufs.ac.jp/mt/ja/gmod/courses/c02/lesson42/step1/explanation/083.html và なさる tại https://www.bunka.go.jp/seisaku/kokugo_nihongo/kokugo_shisaku/keigo/chapter2/detail.html.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu なさる và いたす với hướng dẫn kính ngữ của Cục Văn hóa Nhật Bản tại https://www.bunka.go.jp/seisaku/kokugo_nihongo/kokugo_shisaku/keigo/chapter2/detail.html."
   ],
   "Entries": [
     {
@@ -11,13 +13,13 @@
       "ExternalId": "nasai",
       "Fields": {
         "Meaning": "Hãy làm, làm đi",
-        "Formation": "Gốc ます ＋ なさい",
-        "Explanation": "Mệnh lệnh thường dùng với trẻ em hoặc học sinh. Sắc thái có thể cứng khi dùng với người ngang hàng.",
-        "UsageNotes": null
+        "Formation": "Động từ thể ます bỏ ます ＋ なさい",
+        "Explanation": "Mệnh lệnh trực tiếp thường gặp khi cha mẹ nhắc con hoặc giáo viên hướng dẫn học sinh. Mức độ gắt hay quan tâm phụ thuộc tình huống và ngữ điệu.",
+        "UsageNotes": "Gắn vào dạng ます đã bỏ ます, như 起きなさい (dậy đi). Dạng này thường dành cho người đang được chỉ dẫn, chẳng hạn trẻ em hoặc học sinh. Nếu cần nhắc đừng làm, có thể dùng ～ないで. Với khách hoặc cấp trên, chọn cách nhờ lịch sự phù hợp."
       },
       "Examples": {
         "nasai:example:1": "Muộn rồi, đi ngủ sớm đi.",
-        "nasai:example:2": "Trật tự và chú ý nghe thầy cô nói."
+        "nasai:example:2": "Giữ trật tự và chú ý nghe thầy cô nói."
       },
       "SourceHash": "d8fac294b6edda7deca484da64b316b72ddfeb7d081e635b5d95d11b1d8bfc86"
     },
@@ -26,12 +28,12 @@
       "ExternalId": "nasaru",
       "Fields": {
         "Meaning": "Làm (kính ngữ)",
-        "Formation": "する → なさる／danh từ chỉ hành động ＋ なさる",
-        "Explanation": "Dùng khi nói về hành động của người được tôn trọng. Dạng lịch sự là なさいます.",
-        "UsageNotes": null
+        "Formation": "する → なさる／なさいます\nDanh từ chỉ hành động ＋ （を）なさる",
+        "Explanation": "Dạng tôn kính của する. Dùng để nói đến hành động của người được tôn trọng. Dạng với ます là なさいます.",
+        "UsageNotes": "Dạng lịch sự là なさいます. なさる nâng mức tôn kính với người thực hiện hành động. Khi nói khiêm nhường về việc mình hoặc phía mình làm, có thể dùng いたす."
       },
       "Examples": {
-        "nasaru:example:1": "Thầy đi dạo trong công viên mỗi sáng.",
+        "nasaru:example:1": "Thầy/cô đi dạo ở công viên mỗi sáng.",
         "nasaru:example:2": "Trưởng phòng có dự cuộc họp ngày mai không ạ?"
       },
       "SourceHash": "3af150283f29254a53dd49f8641b000349e0a969ed1a433f51e8e7878563cd1c"
@@ -41,9 +43,9 @@
       "ExternalId": "nado",
       "Fields": {
         "Meaning": "Chẳng hạn như, vân vân",
-        "Formation": "Danh từ ＋ など／A ＋ や ＋ B ＋ など",
-        "Explanation": "Liệt kê một vài ví dụ đại diện. や thường nối các ví dụ trước など.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ など\nA ＋ や ＋ B ＋ など\nTrợ từ có thể đứng sau など, như などを／などが",
+        "Explanation": "Nêu ví dụ đại diện mà không liệt kê toàn bộ. や có thể nối các ví dụ trước など.",
+        "UsageNotes": "など báo rằng danh sách còn có các mục khác. なんか và なんて cũng có thể nêu ví dụ trong hội thoại, nhưng tùy giọng nói còn có thể mang sắc thái xem nhẹ."
       },
       "Examples": {
         "nado:example:1": "Cuối tuần tôi làm những việc như mua sắm và dọn dẹp.",
@@ -56,9 +58,9 @@
       "ExternalId": "nara",
       "Fields": {
         "Meaning": "Nếu, còn về… thì",
-        "Formation": "Thể thông thường ＋ なら (danh từ và tính từ な thường bỏ だ)",
-        "Explanation": "Tiếp nhận một giả định hoặc chủ đề đã nêu để đưa lời khuyên hay thông tin liên quan.",
-        "UsageNotes": null
+        "Formation": "Mệnh đề thể thường ＋ なら\nDanh từ hoặc tính từ な ở hiện tại khẳng định: bỏ だ trước なら",
+        "Explanation": "Lấy một giả định, thông tin vừa nghe hoặc chủ đề người nghe nêu làm căn cứ để trả lời, khuyên hoặc đánh giá.",
+        "UsageNotes": "Vế sau có thể là lời khuyên cần thực hiện trước điều ở vế なら. Mẫu này không tự ấn định thứ tự thời gian giữa hai vế."
       },
       "Examples": {
         "nara:example:1": "Nếu đi Kyoto thì đi tàu điện tiện đấy.",
@@ -70,14 +72,14 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "naru-beku",
       "Fields": {
-        "Meaning": "Cố gắng hết mức có thể",
+        "Meaning": "Nếu có thể thì…, … nhất có thể",
         "Formation": "なるべく ＋ cụm diễn tả hành động hoặc mức độ",
-        "Explanation": "Nêu điều sẽ cố thực hiện trong khả năng cho phép.",
-        "UsageNotes": null
+        "Explanation": "Nêu việc hoặc mức độ người nói sẽ cố đạt trong điều kiện cho phép.",
+        "UsageNotes": "なるべく nêu mức cố gắng trong điều kiện cho phép. Nó đứng trước phần được bổ nghĩa, như なるべく安い店 (cửa hàng càng rẻ càng tốt). Để nêu một việc bắt buộc, có thể dùng ～なければいけない."
       },
       "Examples": {
-        "naru-beku:example:1": "Mai là ngày quan trọng nên tôi sẽ cố ngủ sớm nhất có thể.",
-        "naru-beku:example:2": "Tôi không có nhiều tiền nên sẽ cố mua ở cửa hàng càng rẻ càng tốt."
+        "naru-beku:example:1": "Mai là ngày quan trọng nên tôi sẽ cố đi ngủ sớm nhất có thể.",
+        "naru-beku:example:2": "Tiền không nhiều nên tôi sẽ cố chọn mua ở cửa hàng có giá rẻ nhất có thể."
       },
       "SourceHash": "645910851ef65b2c1490d46c0a56eef55a7a21c2b70dcde8bb0e2a5971b3a67d"
     }

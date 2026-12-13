@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu にしたがって và にしては tại https://jn1et.com/nisitagatte/ và https://jn1et.com/nisiteha/. Đối chiếu nghĩa 電子マネー tại https://kotobank.jp/word/%E9%9B%BB%E5%AD%90%E3%83%9E%E3%83%8D%E3%83%BC-3160587.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu cách dùng にしては và わりに tại https://jn1et.com/nisiteha/."
   ],
   "Entries": [
     {
@@ -12,12 +14,12 @@
       "Fields": {
         "Meaning": "Thay cho, thay mặt",
         "Formation": "Danh từ ＋ に代わって／に代わり",
-        "Explanation": "Chỉ người đại diện hoặc thứ được dùng thay cho thứ trước đó.",
-        "UsageNotes": null
+        "Explanation": "Nêu người được đại diện hoặc thứ mà phương án mới thay thế. に代わり thường gặp trong văn viết hay lời giới thiệu trang trọng.",
+        "UsageNotes": "社長に代わって có thể dịch «thay mặt giám đốc». 代わりに cũng dùng khi thay thế, và còn có thể nêu việc được làm để đổi lại hoặc bù lại."
       },
       "Examples": {
-        "ni-kawatte:example:1": "Tôi xin gửi lời chào thay mặt giám đốc.",
-        "ni-kawatte:example:2": "Gần đây ngày càng nhiều người dùng tiền điện tử thay cho tiền mặt."
+        "ni-kawatte:example:1": "Thay mặt giám đốc công ty, tôi xin gửi lời chào.",
+        "ni-kawatte:example:2": "Gần đây, ngày càng nhiều người thanh toán điện tử thay cho dùng tiền mặt."
       },
       "SourceHash": "daaccb0c02176b032d39b1e9d1a4454c254b25662d4f2f618393f7dcef2184fa"
     },
@@ -26,12 +28,12 @@
       "ExternalId": "ni-kan-shite",
       "Fields": {
         "Meaning": "Về, liên quan đến",
-        "Formation": "Danh từ ＋ に関して／に関する ＋ danh từ",
+        "Formation": "Danh từ ＋ に関して ＋ hành động hoặc nhận định\nDanh từ ＋ に関する ＋ danh từ khác",
         "Explanation": "に関して nêu chủ đề, còn に関する bổ nghĩa cho danh từ theo sau.",
-        "UsageNotes": null
+        "UsageNotes": "Thường dùng khi nói về chủ đề điều tra, nghiên cứu hoặc thông báo. に関する本 là cuốn sách về chủ đề được nêu."
       },
       "Examples": {
-        "ni-kan-shite:example:1": "Cảnh sát đang điều tra về vụ việc đó.",
+        "ni-kan-shite:example:1": "Cảnh sát đang điều tra vụ việc đó.",
         "ni-kan-shite:example:2": "Tôi đang đọc một cuốn sách về vấn đề môi trường."
       },
       "SourceHash": "ff581adde68fd46e57dd95d34cb069c2f07b8a784693d9a8d0d869db25a44760"
@@ -41,9 +43,9 @@
       "ExternalId": "ni-kurabete",
       "Fields": {
         "Meaning": "So với",
-        "Formation": "Mốc so sánh ＋ に比べて",
+        "Formation": "Danh từ chỉ mốc so sánh ＋ に比べて／に比べ",
         "Explanation": "Đặt một đối tượng làm mốc rồi nêu chênh lệch hoặc đặc điểm của đối tượng đang xét.",
-        "UsageNotes": null
+        "UsageNotes": "Ở vế sau có thể nói điểm khác nhau về lượng hoặc chất, như 雨が多い hoặc 物価が安い."
       },
       "Examples": {
         "ni-kurabete:example:1": "Năm nay mưa nhiều hơn năm ngoái.",
@@ -56,13 +58,13 @@
       "ExternalId": "ni-shitagatte",
       "Fields": {
         "Meaning": "Theo, càng… thì càng",
-        "Formation": "Danh từ ＋ にしたがって／động từ thể từ điển ＋ にしたがって",
-        "Explanation": "Có thể nói làm theo chỉ dẫn hoặc hai thay đổi diễn ra song song.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ にしたがって\nĐộng từ thể từ điển hoặc danh từ chỉ sự thay đổi ＋ にしたがって",
+        "Explanation": "Với chỉ dẫn, mẫu mang nghĩa «làm theo». Với một biến đổi tiến triển, mẫu giới thiệu một biến đổi khác diễn ra tương ứng.",
+        "UsageNotes": "係員の指示にしたがって nghĩa là theo chỉ dẫn của nhân viên. Với 山を登るにしたがって, vế sau nêu thay đổi theo quá trình lên cao, chẳng hạn không khí dần loãng hơn."
       },
       "Examples": {
         "ni-shitagatte:example:1": "Càng lên cao trên núi, không khí càng loãng.",
-        "ni-shitagatte:example:2": "Hãy sơ tán theo hướng dẫn của nhân viên."
+        "ni-shitagatte:example:2": "Xin hãy sơ tán theo chỉ dẫn của nhân viên phụ trách."
       },
       "SourceHash": "066c8546bc9b91009d7463f97a469f06dabe3fc7c86015f6a6770c6dd4ca2370"
     },
@@ -71,13 +73,13 @@
       "ExternalId": "ni-shite-wa",
       "Fields": {
         "Meaning": "Xét là… thì, so với mức thường thấy",
-        "Formation": "Mệnh đề thể thường hoặc danh từ ＋ にしては",
-        "Explanation": "Đưa ra nhận xét khác với điều thường mong đợi ở người hoặc hoàn cảnh đó.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường ＋ にしては\nDanh từ hoặc gốc tính từ đuôi な ＋ にしては",
+        "Explanation": "Lấy một hoàn cảnh hoặc nhóm cụ thể làm chuẩn để đưa ra nhận xét khác với mức thông thường được mong đợi ở đó.",
+        "UsageNotes": "Mẫu thường lấy một mốc cụ thể, như 初心者 (người mới học) hoặc 冬 (mùa đông), để nói điều khác kỳ vọng. わりに có thể dùng với tiêu chí rộng hơn, như giá hoặc tuổi."
       },
       "Examples": {
-        "ni-shite-wa:example:1": "Đối với người mới học, anh ấy chơi piano khá giỏi.",
-        "ni-shite-wa:example:2": "Đang mùa đông mà hôm nay ấm nhỉ."
+        "ni-shite-wa:example:1": "Mới học mà anh ấy chơi piano khá giỏi.",
+        "ni-shite-wa:example:2": "Hôm nay trời ấm hơn thường thấy vào mùa đông nhỉ."
       },
       "SourceHash": "78589164b02ba7554c55a7d650a6b7efb40b03ad9fb9eb32b84bfe1ab1f7ea56"
     }

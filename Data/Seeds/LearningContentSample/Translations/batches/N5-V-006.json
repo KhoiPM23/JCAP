@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Rà soát 20 mục và 39 câu ví dụ theo nguyên bản Nhật. Mục 一昨年 có một ví dụ trong nguồn.",
-    "Các câu lược chủ ngữ được dịch theo ngữ cảnh hội thoại thông dụng. Phân biệt cách gọi người nhà và cách giới thiệu người nhà với người ngoài."
+    "Các câu lược chủ ngữ được dịch theo ngữ cảnh hội thoại thông dụng. Phân biệt cách gọi người nhà và cách giới thiệu người nhà với người ngoài.",
+    "Rà soát lần hai 20 mục và 39 ví dụ tiếng Nhật theo bản ghi nguồn. Cách dùng 同じ trước danh từ và làm vị ngữ được đối chiếu với https://da.lib.kobe-u.ac.jp/da/kernel/81013089/81013089.pdf ."
   ],
   "Entries": [
     {
@@ -86,7 +87,7 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ce8facdf69",
       "Fields": {
-        "Meaning": "Đẩy, ấn, nhấn",
+        "Meaning": "Đẩy, ấn, nhấn; đóng (dấu)",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
         "Explanation": "押す dùng khi đẩy một vật hoặc nhấn nút. ボタンを押す là nhấn nút, シャッターを押す là bấm nút chụp ảnh.",
         "UsageNotes": "Thể て là 押して. 押す cũng dùng trong cụm 判を押す, nghĩa là đóng dấu."
@@ -107,7 +108,7 @@
         "UsageNotes": "Dịch theo ngữ cảnh tốc độ hay thời gian."
       },
       "Examples": {
-        "126737": "Muộn còn hơn chẳng có gì.",
+        "126737": "Muộn còn hơn không.",
         "213942": "Đó là lý do tôi đến muộn."
       },
       "SourceHash": "081519f8844d108c5e2ad71992c54b41cf20bbc88447479ab68d33c6a73e7b10"
@@ -183,7 +184,7 @@
       },
       "Examples": {
         "127249": "Con trai nghịch ngợm thì cũng đành chịu thôi.",
-        "231277": "Nhìn cậu con trai đẹp trai kia kìa."
+        "231277": "Nhìn cậu bé đẹp trai kia kìa."
       },
       "SourceHash": "38ac956abe640c4422739960b59823404632f6f63235075d46de1aa6bd3e6862"
     },
@@ -226,7 +227,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "137483": "Chỉ người lớn mới được xem bộ phim này.",
+        "137483": "Chỉ người lớn mới xem được bộ phim này.",
         "219579": "Cuốn sách này được nhiều người lớn đọc."
       },
       "SourceHash": "4b492a190f6a0f05c8df87076a078e9cb26875f52a0b96274e3606933e9ac386"
@@ -251,9 +252,9 @@
       "ExternalId": "7c134ec812",
       "Fields": {
         "Meaning": "Giống nhau, cùng một",
-        "PartOfSpeech": "Danh từ, từ bổ nghĩa cho danh từ",
+        "PartOfSpeech": "Từ bổ nghĩa cho danh từ, dùng được làm vị ngữ",
         "Explanation": "同じ diễn tả hai thứ giống nhau hoặc cùng thuộc một thứ. Dùng Aと同じ để nói giống A, và 同じクラス để nói cùng lớp.",
-        "UsageNotes": "Trước danh từ thường dùng trực tiếp 同じ, như 同じ本."
+        "UsageNotes": "Trước danh từ dùng trực tiếp 同じ, như 同じ本 (cùng một quyển sách). Khi làm vị ngữ có thể dùng 同じだ hoặc 同じです (giống nhau)."
       },
       "Examples": {
         "195787": "Mike và Tom học cùng lớp.",

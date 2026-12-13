@@ -4,7 +4,8 @@
   "Level": "N3",
   "ReviewNotes": [
     "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
-    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: 379b767ed6."
+    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: 379b767ed6.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Sửa nhãn từ loại của ～によると thành cụm ngữ pháp. Đối chiếu hai nghĩa của ライター theo https://kotobank.jp/word/らいたー-3174397 và nghĩa đất liền của 陸 theo https://kotobank.jp/word/陸-451175. Mục không có câu ví dụ từ nguồn: ライター."
   ],
   "Entries": [
     {
@@ -13,7 +14,7 @@
       "Fields": {
         "Meaning": "Xã hội, thế gian",
         "PartOfSpeech": "Cụm từ, Danh từ",
-        "Explanation": "世の中（よのなか）có nghĩa là xã hội, thế gian.",
+        "Explanation": "Chỉ xã hội, những gì diễn ra trên đời hoặc thời thế. 世の中には～ là trên đời có ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -26,13 +27,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "718ef13639",
       "Fields": {
-        "Meaning": "Thêm, dư ra",
+        "Meaning": "Dư, thêm, thừa",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "余分（よぶん）có nghĩa là thêm, dư ra.",
+        "Explanation": "Chỉ số lượng vượt quá mức dùng hoặc mức cần thiết. 余分に có thể dịch là thêm.",
         "UsageNotes": null
       },
       "Examples": {
-        "78942": "Còn rất nhiều thời gian dư.",
+        "78942": "Có rất nhiều thời gian rảnh.",
         "165044": "Chúng tôi cần thêm mười đô la."
       },
       "SourceHash": "4a8d6b7cd32dd9391c722f3743a3ac5d994d1ca5914236e9f6b3625966e4357e"
@@ -43,7 +44,7 @@
       "Fields": {
         "Meaning": "Dự báo",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "予報（よほう）có nghĩa là dự báo.",
+        "Explanation": "Chỉ thông tin dự báo được công bố, thường gặp nhất trong 天気予報, dự báo thời tiết.",
         "UsageNotes": null
       },
       "Examples": {
@@ -58,7 +59,7 @@
       "Fields": {
         "Meaning": "Phòng ngừa, phòng bệnh",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "予防（よぼう）có nghĩa là phòng ngừa, phòng bệnh.",
+        "Explanation": "Chỉ biện pháp thực hiện trước để giảm khả năng xuất hiện bệnh tật hoặc sự cố. 予防する là phòng ngừa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -73,7 +74,7 @@
       "Fields": {
         "Meaning": "Cách đọc, việc đọc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "読み（よみ）có nghĩa là cách đọc, việc đọc.",
+        "Explanation": "Chỉ cách đọc chữ hoặc việc đọc theo một cách nhất định. 飛ばし読み là đọc bỏ qua vài đoạn. Câu nguồn thứ hai dùng 読み như thân của động từ 読む.",
         "UsageNotes": null
       },
       "Examples": {
@@ -88,12 +89,12 @@
       "Fields": {
         "Meaning": "Vợ, con dâu, cô dâu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "嫁（よめ）có nghĩa là vợ, con dâu, cô dâu.",
+        "Explanation": "Chỉ con dâu, cô dâu hoặc vợ tùy cách dùng. 嫁にやる là cách nói cũ về việc gả con gái.",
         "UsageNotes": null
       },
       "Examples": {
         "187150": "Tôi có ba cô con gái cần gả chồng.",
-        "199386": "Người đàn ông nào rồi cũng có người phù hợp để lấy làm vợ."
+        "199386": "Đàn ông nào rồi cũng có người phù hợp để lấy làm vợ."
       },
       "SourceHash": "573049b0da6260600ad4913ae7da9efe7bc717f0e761707c18526a145e0bd1b6"
     },
@@ -101,9 +102,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "8bdbbb4bf4",
       "Fields": {
-        "Meaning": "Sự dư dả, khả năng xoay xở",
+        "Meaning": "Dư dả, khoảng dự phòng, khả năng xoay xở",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "余裕（よゆう）có nghĩa là sự dư dả, khả năng xoay xở.",
+        "Explanation": "Chỉ phần dư về tiền, thời gian hoặc sức lực. 心の余裕 là sự thong thả, bình tĩnh về tinh thần.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,8 +118,8 @@
       "ExternalId": "a3e1ac6ec4",
       "Fields": {
         "Meaning": "Theo, căn cứ theo",
-        "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "よると（よると）có nghĩa là theo, căn cứ theo.",
+        "PartOfSpeech": "Cụm ngữ pháp",
+        "Explanation": "Mẫu ～によると dẫn nguồn thông tin, như bản tin, tài liệu hoặc lời của ai. Thường dịch là theo ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -133,7 +134,7 @@
       "Fields": {
         "Meaning": "Niềm vui",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "喜び（よろこび）có nghĩa là niềm vui.",
+        "Explanation": "Danh từ của 喜ぶ, chỉ cảm giác vui mừng hoặc điều đem lại niềm vui.",
         "UsageNotes": null
       },
       "Examples": {
@@ -148,12 +149,12 @@
       "Fields": {
         "Meaning": "Gửi lời hỏi thăm, mong được giúp đỡ",
         "PartOfSpeech": "Cụm từ, phó từ",
-        "Explanation": "よろしく（よろしく）có nghĩa là gửi lời hỏi thăm, mong được giúp đỡ.",
+        "Explanation": "Dùng để gửi lời hỏi thăm, nhờ giúp đỡ hoặc mở đầu lời chào. ～によろしく là gửi lời hỏi thăm tới ～.",
         "UsageNotes": null
       },
       "Examples": {
-        "217196": "Cho tôi gửi lời hỏi thăm cả nhà.",
-        "233634": "Cho tôi gửi lời hỏi thăm mọi người ở nhà."
+        "217196": "Cho tôi gửi lời hỏi thăm cả nhà nhé.",
+        "233634": "Cho tôi gửi lời hỏi thăm mọi người ở nhà nhé."
       },
       "SourceHash": "a6ee5de9b6b026499cc70f8f5ef793a7f9316f1f96687e6c521b1b3f6a9d9958"
     },
@@ -176,10 +177,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0294bdc5ab",
       "Fields": {
-        "Meaning": "Bật lửa, người viết",
+        "Meaning": "Bật lửa, người viết bài",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ライター（ライター）có nghĩa là bật lửa, người viết.",
-        "UsageNotes": null
+        "Explanation": "Hai từ mượn tiếng Anh lighter và writer cùng viết là ライター. Một từ chỉ bật lửa, từ kia chỉ người viết bài.",
+        "UsageNotes": "Ví dụ bổ sung: ライターでろうそくに火をつけた。 → Tôi dùng bật lửa thắp nến.\n彼女は雑誌のライターです。 → Cô ấy là người viết bài cho một tạp chí."
       },
       "Examples": {},
       "SourceHash": "4a63b73753564863caee6330c336f7371d3ca10d34d73149b7b35b1f088da204"
@@ -190,7 +191,7 @@
       "Fields": {
         "Meaning": "Nhẹ nhàng, thoải mái, dễ",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "楽（らく）có nghĩa là nhẹ nhàng, thoải mái, dễ.",
+        "Explanation": "Chỉ cảm giác thoải mái hoặc mức độ ít vất vả. 楽にできる là làm được dễ dàng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -205,7 +206,7 @@
       "Fields": {
         "Meaning": "Vợt",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ラケット（ラケット）có nghĩa là vợt.",
+        "Explanation": "Chỉ vợt trong các môn như quần vợt, cầu lông hoặc bóng bàn. Cách dịch theo loại dụng cụ của từng môn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -220,12 +221,12 @@
       "Fields": {
         "Meaning": "Lợi ích, lợi nhuận",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "利益（りえき）có nghĩa là lợi ích, lợi nhuận.",
+        "Explanation": "Chỉ lợi ích nhận được hoặc lợi nhuận trong kinh doanh. 利益になる là có ích hoặc đem lại lợi ích.",
         "UsageNotes": null
       },
       "Examples": {
         "78401": "Hãy đọc những cuốn sách có ích cho bạn.",
-        "147975": "Công nghiệp nặng luôn thu lợi từ chiến tranh."
+        "147975": "Ngành công nghiệp nặng luôn thu lợi từ chiến tranh."
       },
       "SourceHash": "c28b5fec615d82cc3dbab21cb3416aa883bf82c3712123c58de6b39c88e739d5"
     },
@@ -235,7 +236,7 @@
       "Fields": {
         "Meaning": "Hiểu, sự thấu hiểu",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "理解（りかい）có nghĩa là hiểu, sự thấu hiểu.",
+        "Explanation": "Chỉ hiểu thông tin, lý do hoặc cảm xúc của người khác. ～を理解する là hiểu ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -250,7 +251,7 @@
       "Fields": {
         "Meaning": "Đất liền",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "陸（りく）có nghĩa là đất liền.",
+        "Explanation": "Đọc りく khi chỉ đất liền đối với biển hoặc mặt nước. 陸に近づく là tiến gần đất liền.",
         "UsageNotes": null
       },
       "Examples": {
@@ -265,11 +266,11 @@
       "Fields": {
         "Meaning": "Thông minh, lanh lợi",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "利口（りこう）có nghĩa là thông minh, lanh lợi.",
+        "Explanation": "Miêu tả người lanh lợi, biết suy xét hoặc hiểu nhanh. 利口な子 là một đứa trẻ thông minh.",
         "UsageNotes": null
       },
       "Examples": {
-        "108282": "Anh ấy chẳng chăm chỉ cũng chẳng thông minh.",
+        "108282": "Anh ấy vừa không chăm chỉ, vừa không lanh lợi.",
         "216336": "Nhưng Tony không phải một cậu bé lanh lợi."
       },
       "SourceHash": "039d391ba4f9aac7c58f91e5db8d89ec1eb29b35ad5a6ec43c4c22a89cbafbb8"
@@ -280,11 +281,11 @@
       "Fields": {
         "Meaning": "Ly hôn",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "離婚（りこん）có nghĩa là ly hôn.",
+        "Explanation": "Chỉ việc chấm dứt hôn nhân. 離婚に同意する là đồng ý ly hôn.",
         "UsageNotes": null
       },
       "Examples": {
-        "78334": "Tôi rất tiếc khi nghe anh chị đã ly hôn.",
+        "78334": "Tôi rất tiếc khi nghe anh/chị đã ly hôn.",
         "152363": "Tôi định đồng ý ly hôn."
       },
       "SourceHash": "72c3b4da46d2713d7cc4f6fcccaf9bfa777beff9dd4a632954b6ac7a00a9d3c9"
@@ -295,7 +296,7 @@
       "Fields": {
         "Meaning": "Lý tưởng",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "理想（りそう）có nghĩa là lý tưởng.",
+        "Explanation": "Chỉ hình mẫu hoặc trạng thái lý tưởng mà một người hướng tới. 理想の～ là ～ lý tưởng.",
         "UsageNotes": null
       },
       "Examples": {

@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Rà soát 20 từ và 40 câu theo bản Nhật.",
-    "Câu 201896 dùng 閉まっていた. Dịch là cửa đóng vì câu Nhật không nói rõ cửa có khóa."
+    "Câu 201896 dùng 閉まっていた. Dịch là cửa đóng vì câu Nhật không nói rõ cửa có khóa.",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -92,7 +93,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "76109": "Anh ấy bị sa thải vì chểnh mảng trong công việc.",
+        "76109": "Anh ấy bị sa thải vì trốn việc.",
         "200317": "Công việc nào cũng chẳng dễ làm."
       },
       "SourceHash": "b0bb5a63c4f8dbd1e001618082e6333755c9b098edf0ae1cc752c44444ca3fa3"
@@ -137,7 +138,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "80128": "Có một chiếc ghế băng dưới gốc cây.",
+        "80128": "Có một chiếc ghế băng dưới tán cây.",
         "225669": "Cookie đang ở dưới bàn."
       },
       "SourceHash": "1b1bc155644c3ec933c87ddebec1a05e26ecd2053e4d5a72892adfa27d6e24f1"

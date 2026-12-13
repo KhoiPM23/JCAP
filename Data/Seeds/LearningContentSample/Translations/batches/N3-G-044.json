@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu 向き và 向け tại https://jn1et.com/muki/.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ nội dung nguồn, diễn đạt lại theo ngữ cảnh Nhật."
   ],
   "Entries": [
     {
@@ -12,8 +14,8 @@
       "Fields": {
         "Meaning": "Cảm giác, nét, độ",
         "Formation": "Gốc một số tính từ ＋ み",
-        "Explanation": "Tạo danh từ chỉ cảm giác hoặc đặc điểm được cảm nhận, như 痛み và 深み. Chỉ dùng với những từ đã có cách kết hợp quen thuộc.",
-        "UsageNotes": null
+        "Explanation": "Thêm vào gốc một số tính từ để tạo danh từ chỉ cảm giác hoặc sắc thái được cảm nhận, như 痛い → 痛み (cơn đau), 深い → 深み (chiều sâu). Chỉ dùng ở những cách kết hợp đã quen thuộc.",
+        "UsageNotes": "～み chỉ đi với một số từ đã quen dùng như 痛み và 温かみ, thường nhấn vào cảm giác hoặc sắc thái. ～さ có thể kết hợp với nhiều tính từ hơn để nói mức độ, chẳng hạn 高さ (độ cao)."
       },
       "Examples": {
         "mi:example:1": "Cơn đau ở vết thương dịu dần.",
@@ -26,12 +28,12 @@
       "ExternalId": "muki",
       "Fields": {
         "Meaning": "Phù hợp với, thích hợp cho",
-        "Formation": "Danh từ chỉ đối tượng ＋ 向き",
-        "Explanation": "Đánh giá thứ gì phù hợp với đối tượng nào.",
-        "UsageNotes": null
+        "Formation": "Danh từ chỉ đối tượng ＋ 向き／向きだ\nDanh từ chỉ đối tượng ＋ 向きの ＋ danh từ khác",
+        "Explanation": "Đánh giá một thứ phù hợp với nhóm người hoặc mục đích nào. 初心者向き là phù hợp với người mới học.",
+        "UsageNotes": "向き đánh giá mức độ phù hợp, còn 向け nhấn vào người hoặc nhóm được hướng tới. 向き cũng chỉ phương hướng, như 南向き (hướng nam)."
       },
       "Examples": {
-        "muki:example:1": "Từ điển này hợp với người mới học và giải thích dễ hiểu.",
+        "muki:example:1": "Từ điển này phù hợp với người mới học, phần giải thích cũng dễ hiểu.",
         "muki:example:2": "Phim đó hợp với người lớn và hơi khó hiểu đối với trẻ em."
       },
       "SourceHash": "8a34d357acab72e3bb1f7ae90acaf51333b2318346bee5572f8702b7eaca8633"
@@ -41,12 +43,12 @@
       "ExternalId": "muke",
       "Fields": {
         "Meaning": "Dành cho, hướng đến",
-        "Formation": "Danh từ chỉ đối tượng ＋ 向け／向けの ＋ danh từ",
-        "Explanation": "Chỉ đối tượng hoặc thị trường mà sản phẩm hay nội dung chủ ý hướng tới.",
-        "UsageNotes": null
+        "Formation": "Danh từ chỉ đối tượng ＋ 向け／向けだ\nDanh từ chỉ đối tượng ＋ 向けに ＋ động từ\nDanh từ chỉ đối tượng ＋ 向けの ＋ danh từ khác",
+        "Explanation": "Nêu nhóm người, thị trường hoặc đối tượng mà nội dung hay sản phẩm được chủ ý làm ra cho họ.",
+        "UsageNotes": "Dùng の để bổ nghĩa danh từ như 子供向けの番組 (chương trình dành cho trẻ em), hoặc に với động từ như 海外向けに販売する (bán cho thị trường nước ngoài)."
       },
       "Examples": {
-        "muke:example:1": "Tạp chí này được làm dành cho phụ nữ trẻ.",
+        "muke:example:1": "Tạp chí này được biên soạn dành cho phụ nữ trẻ.",
         "muke:example:2": "Công ty phát triển sản phẩm mới cho thị trường nước ngoài."
       },
       "SourceHash": "bdf4d33cae166925142b7e8eebd0edf4d4309883fbbab9bf6e952f7a18b3ba69"
@@ -56,13 +58,13 @@
       "ExternalId": "mushiro",
       "Fields": {
         "Meaning": "Đúng hơn là, thà… hơn",
-        "Formation": "むしろ ＋ phương án hoặc nhận định",
-        "Explanation": "Đưa ra lựa chọn được ưu tiên hoặc cách mô tả sát hơn.",
-        "UsageNotes": null
+        "Formation": "（A より／A というより、）むしろ ＋ B",
+        "Explanation": "Đưa ra phương án mình nghiêng về hoặc cách mô tả mình thấy sát hơn. Có thể bỏ phần A nếu người nghe đã biết ý đối chiếu.",
+        "UsageNotes": "Thường gặp sau ～より hoặc ～というより để chọn cách đánh giá phù hợp hơn. Khi muốn nói thay thế người hoặc vật, dùng 代わりに."
       },
       "Examples": {
         "mushiro:example:1": "Tôi muốn sống yên tĩnh ở nông thôn hơn là ở thành phố.",
-        "mushiro:example:2": "Anh ấy trông buồn hơn là giận."
+        "mushiro:example:2": "Anh ấy trông có vẻ buồn nhiều hơn là giận."
       },
       "SourceHash": "c59f0fef5083e04b7ff0764f12df16d7168ef8fc18a5da416d6712b31ff48be4"
     },
@@ -73,7 +75,7 @@
         "Meaning": "Hiếm khi, ít khi",
         "Formation": "めったに ＋ vị ngữ phủ định",
         "Explanation": "Nêu một hành động hoặc sự kiện xảy ra rất ít.",
-        "UsageNotes": null
+        "UsageNotes": "Vị ngữ tiếng Nhật đứng ở dạng phủ định, còn bản dịch tiếng Việt thường dùng «hiếm khi» hoặc «hầu như không bao giờ»."
       },
       "Examples": {
         "metta-ni-nai:example:1": "Bố tôi hiếm khi uống rượu.",

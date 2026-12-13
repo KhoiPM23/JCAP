@@ -1,0 +1,312 @@
+{
+  "Status": "reviewed-by-agent",
+  "Kind": "Vocabularies",
+  "Level": "N5",
+  "PreviouslyLocalized": true,
+  "ReviewNotes": [
+    "Rà soát các bản dịch N5 thuộc bộ mẫu và bản Việt hóa đầu tiên. Hai ví dụ do JCAP biên soạn trong localize-n5-food-permission.sql cũng đã được đọc lại.",
+    "Đối chiếu いただきます theo tài liệu Bộ Nông Lâm Ngư nghiệp Nhật Bản và デジタル大辞泉: https://www.maff.go.jp/j/keikaku/syokubunka/syokuiku/pdf/sry.pdf#page=13 và https://kotobank.jp/word/頂く-432989 ."
+  ],
+  "Entries": [
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "eac7a22620",
+      "Fields": {
+        "Meaning": "Xin phép dùng bữa; xin nhận hoặc xin dùng (khiêm nhường)",
+        "PartOfSpeech": "Cụm từ",
+        "Explanation": "Nói いただきます trước bữa ăn để bày tỏ sự biết ơn. Trong những câu có tân ngữ đi với を, いただきます là cách nói khiêm nhường của nhận, ăn hoặc uống, tùy ngữ cảnh. Nhân viên cũng có thể dùng khi báo số tiền xin thu.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "192061": "Tôi xin dùng rượu vang.",
+        "234953": "Tôi xin thu 8 đô la 50 xu ạ."
+      },
+      "SourceHash": "c4ccb116f82646abdf5f14d6a9b342fec42689a74e42b804895a916d836f9705"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "8fa5a63fc7",
+      "Fields": {
+        "Meaning": "To; lớn",
+        "PartOfSpeech": "Tính từ đuôi い",
+        "Explanation": "Diễn tả kích thước, quy mô hoặc mức độ lớn. Có thể đứng trực tiếp trước danh từ, như 大きい家, hoặc làm vị ngữ.",
+        "UsageNotes": "Khi bổ nghĩa cho danh từ có thể gặp 大きな, nhưng 大きな không dùng độc lập làm vị ngữ."
+      },
+      "Examples": {
+        "193236": "Có cỡ lớn hơn không ạ?",
+        "225891": "Nhà của bạn lớn thật đấy!"
+      },
+      "SourceHash": "4cff40ff08c2ade6a846d2689cdb09b3bf4ee7c42389d6179a964fb7d37a09da"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "f843b00173",
+      "Fields": {
+        "Meaning": "Rượu; đồ uống có cồn",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "お酒 có thể chỉ đồ uống có cồn nói chung. Khi cần nói rõ là rượu sake của Nhật, dùng 日本酒（にほんしゅ）.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "195774": "Mike bỏ rượu rồi à?",
+        "227033": "Tôi uống rượu được không?"
+      },
+      "SourceHash": "60d8646fee712c9a3c8f2d91a4b6c53a80a31b8e47538bbe466e33790c20db47"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "edca336b1f",
+      "Fields": {
+        "Meaning": "Trà; thường là trà xanh",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "Trong ngữ cảnh Nhật Bản, お茶 thường chỉ trà xanh, nhưng cũng có thể gọi chung là trà. お茶にする còn dùng khi rủ nhau nghỉ uống trà.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "226878": "Bạn dùng trà hay cà phê ạ?",
+        "235316": "Ba giờ mình nghỉ uống trà nhé."
+      },
+      "SourceHash": "e1c4d75d1391cd21b4e6c14a77c135f59834a6085af13b2c533ceccf665fdd82"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "dd8ac16bd2",
+      "Fields": {
+        "Meaning": "Trường học",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "Chỉ cơ sở giáo dục nơi học sinh hoặc sinh viên đến học. Thường gặp trong 学校に行く (đến trường) và 学校で勉強する (học ở trường).",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "184354": "Sau khi ra trường, bạn định làm gì?",
+        "222600": "Trường này có nhiều học sinh."
+      },
+      "SourceHash": "cfcedb6acfb961e340d635eb600b6513ddc3bbf61b32b8ce39f0188e839dbdf3"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "5620a00afc",
+      "Fields": {
+        "Meaning": "Quán cà phê, quán trà",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "喫茶店 thường chỉ quán cà phê hoặc trà, nhất là quán theo kiểu truyền thống ở Nhật. Một số quán cũng phục vụ bữa nhẹ.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "165940": "Chúng tôi ăn trưa ở quán cà phê.",
+        "222392": "Hồi đó chúng mình hay trò chuyện ở quán cà phê này nhỉ."
+      },
+      "SourceHash": "c7f07719495809109221db5cea120b0e91b19e61e7fb1094c2809fe7fa7e257d"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "797ae8d562",
+      "Fields": {
+        "Meaning": "Sữa bò",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "牛乳 chỉ sữa bò. Từ ミルク cũng có thể chỉ sữa và thường thấy trong tên đồ uống hoặc công thức món ăn.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "182266": "Người ta dùng sữa bò để làm phô mai và bơ.",
+        "182280": "Sữa bò được chế biến thành bơ và phô mai."
+      },
+      "SourceHash": "b5c438463cfe18dcfb7291096a753a62a57803508a25764f01da5378c0e8fb73"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "6b454b895e",
+      "Fields": {
+        "Meaning": "Trái cây",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "果物 là tên chung của trái cây. Có thể dùng trong cụm 果物を食べる hoặc gọi tên cụ thể như りんご（táo）.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "84708": "Bố tôi không ăn trái cây nhiều đến vậy đâu.",
+        "84755": "Bố tôi không ăn nhiều trái cây lắm."
+      },
+      "SourceHash": "d2983af4a8ab6c96946fc29291cce1c5c515ee81f50f9562c1fe2e0c21579ab3"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "1288e600be",
+      "Fields": {
+        "Meaning": "Trà đen; hồng trà",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "紅茶 là trà đen, phân biệt với 緑茶（りょくちゃ）là trà xanh. Trong lời mời có thể đặt cạnh コーヒー để khách chọn.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "173507": "Bạn dùng trà đen hay cà phê ạ?",
+        "218548": "Trà đen này khá ngon đấy."
+      },
+      "SourceHash": "960dbd71e179bcbdcdc04601f5ecc94685c9b49ceb260b0af5dad446210175d6"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "67126059f1",
+      "Fields": {
+        "Meaning": "Cà phê",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "Khi gọi một tách cà phê, có thể nói コーヒーを一杯（いっぱい）. もう一杯 nghĩa là thêm một tách nữa.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "213210": "Cà phê đó thơm quá.",
+        "224880": "Cho tôi thêm một tách cà phê."
+      },
+      "SourceHash": "6915040bed2b8079ad95417e264908de0232ff817652d034ae5cc49c719664f9"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "a2694d259e",
+      "Fields": {
+        "Meaning": "Cơm; bữa ăn",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "ご飯 chỉ cơm đã nấu, như khi nói chọn giữa cơm và bánh mì. Trong ご飯を食べる, từ này cũng có thể chỉ một bữa ăn.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "79311": "Tôi được bạn mời một bữa.",
+        "217034": "Bạn muốn dùng cơm hay bánh mì?"
+      },
+      "SourceHash": "a423e2f77f5f06d2638bff5bf41563829779b7e0267e29e1aed016ef86ee3878"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "dbd7cd319c",
+      "Fields": {
+        "Meaning": "Cá",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "魚 chỉ con cá khi nói về động vật và chỉ món hoặc nguyên liệu cá trong ngữ cảnh ăn uống. 魚を食べる nghĩa là ăn cá.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "122254": "Người Nhật có ăn nhiều cá không?",
+        "182097": "Cá chỉ sống được dưới nước."
+      },
+      "SourceHash": "5724be7be4faf793ade2a1e80d676467f759600992d77429fdf533286fa84586"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "1c0b0f77b6",
+      "Fields": {
+        "Meaning": "Nhà bếp; gian bếp",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "台所 thường chỉ khu vực nấu ăn trong nhà. Với hành động vào bếp, dùng 台所に入る; với hoạt động diễn ra trong bếp, dùng 台所で.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "192405": "Chắc Lucy đang ở trong bếp.",
+        "212931": "Có thể ra vào bếp qua cánh cửa đó."
+      },
+      "SourceHash": "16549ee8c6809845f752b2398f5f925c82fc900803de92f9981e259563fd802a"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "5c89b3094a",
+      "Fields": {
+        "Meaning": "Thức ăn; đồ ăn",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "食べ物 là tên chung của những thứ để ăn. ご飯 có thể chỉ một bữa ăn, còn 飲み物 chỉ đồ uống.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "145896": "Nên nhai kỹ thức ăn.",
+        "145899": "Thức ăn đã hết sạch rồi."
+      },
+      "SourceHash": "7bbb9c43b9168016c6a4f6d6e9117b811729cd13de7c5edce762fd3bf57cb4ff"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "86f67e2dc3",
+      "Fields": {
+        "Meaning": "Ăn",
+        "PartOfSpeech": "Động từ nhóm 2; tha động từ",
+        "Explanation": "Chỉ hành động ăn thức ăn. Món ăn thường đi với trợ từ を. Các dạng thường dùng gồm 食べます, 食べて và 食べない.",
+        "UsageNotes": "Không nhầm với 飲む, dùng khi uống nước hoặc các loại đồ uống."
+      },
+      "Examples": {
+        "145934": "Không được vừa ăn vừa đọc.",
+        "202896": "Đúng món tôi muốn ăn."
+      },
+      "SourceHash": "14c0531862aa9de23e264f2ebefbc1dbe2e97c290330b5a727032ba675f12f34"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "3d12036023",
+      "Fields": {
+        "Meaning": "Bát ăn cơm; chén trà tùy ngữ cảnh",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "茶碗（ちゃわん）thường là bát ăn cơm trong sinh hoạt hằng ngày. Trong ngữ cảnh trà đạo, từ này cũng có thể chỉ chén dùng để uống trà.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "202391": "Trên bàn có một cái bát.",
+        "220567": "Cái bát này đẹp quá!"
+      },
+      "SourceHash": "2bf3915cf06a604d3c2dc437c9229e6ba03dd80da42f557e1bf6f219c0ba4e2f"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "62b5c13164",
+      "Fields": {
+        "Meaning": "Tàu điện",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "Chỉ tàu chạy bằng điện, thường dùng khi nói về việc đi lại bằng đường sắt. 電車で diễn tả phương tiện di chuyển; 電車に乗る là lên tàu.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "124800": "Tôi bị móc túi trên tàu điện rồi.",
+        "124816": "Tôi bị móc mất đồ trong túi khi đi tàu điện."
+      },
+      "SourceHash": "0c6d4ca3b60be5d9210b197c8029d118dcbd335b317ab02720de3d976d0d1999"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "3669c65744",
+      "Fields": {
+        "Meaning": "Thịt gà",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "鶏肉 chỉ thịt gà dùng làm thực phẩm. 鶏（にわとり）chỉ con gà, còn 肉 là thịt nói chung.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "125767": "Cho tôi ba pao thịt gà.",
+        "222186": "Miếng thịt gà này được chiên kỹ."
+      },
+      "SourceHash": "3ce11800c042ba653ec553717fa376e64523b92377355a36995061a32b740faa"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "efac1fc502",
+      "Fields": {
+        "Meaning": "Thịt; phần thịt",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "肉 chỉ thịt nói chung. Khi cần nói cụ thể, có thể dùng 牛肉（thịt bò）, 豚肉（thịt lợn）hoặc 鶏肉（thịt gà）.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "122996": "Miếng thịt đã có giòi.",
+        "226787": "Tôi không ăn được thịt."
+      },
+      "SourceHash": "f9d9c99b723c581645213698f936cf36e20f171cc2f4b0d70410a3705e2ea7c7"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "5e8fc8669c",
+      "Fields": {
+        "Meaning": "Đồ uống; thức uống",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "飲み物 là tên chung của đồ uống. Khi chưa cần gọi tên một loại cụ thể, có thể nói 何か飲み物（thứ gì đó để uống）.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "188051": "Cho tôi xin thứ gì đó để uống được không?",
+        "199117": "Cho tôi một thức uống ngon nhé."
+      },
+      "SourceHash": "acea6e2421258aa34a7823d316c1460384ad66e0cb6afb5c7feb41926b5f68c9"
+    }
+  ]
+}

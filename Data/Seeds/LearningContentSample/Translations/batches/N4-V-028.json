@@ -3,20 +3,21 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 参る tại https://www.bunka.go.jp/seisaku/kokugo_nihongo/kokugo_shisaku/keigo/chapter2/detail.html. Bổ sung câu minh họa tự soạn cho 参る ở nghĩa khiêm nhường và 味噌 ở nghĩa thực phẩm."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "7e5b1397b9",
       "Fields": {
-        "Meaning": "Hầu hết, gần như",
+        "Meaning": "Hầu hết, gần như, hầu như không khi có phủ định",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "ほとんど（ほとんど）có nghĩa là hầu hết, gần như.",
+        "Explanation": "Chỉ phần lớn hoặc mức gần hoàn toàn. Đi với phủ định để diễn tả «hầu như không».",
         "UsageNotes": null
       },
       "Examples": {
-        "78867": "Công việc chuẩn bị gần như chưa đâu vào đâu.",
+        "78867": "Hầu như chưa chuẩn bị được gì.",
         "225344": "Kate hầu như không nói được tiếng Trung."
       },
       "SourceHash": "da711e75e557e45fe4bde5f12a3377d4dc572196475c446513643d3d7491031c"
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Bản dịch, dịch thuật",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "翻訳（ほんやく）có nghĩa là bản dịch, dịch thuật.",
+        "Explanation": "Chỉ việc dịch nội dung từ ngôn ngữ này sang ngôn ngữ khác, thường là văn bản. Dịch trực tiếp lời nói thường dùng 通訳.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,12 +58,12 @@
       "Fields": {
         "Meaning": "Đi, đến (khiêm nhường), chịu thua, mê mẩn",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "Khiêm nhường ngữ của 行く và 来る. Hai câu ví dụ lần lượt dùng nghĩa mê mẩn và chịu thua.",
-        "UsageNotes": null
+        "Explanation": "Trong lời nói trang trọng, 参る là dạng khiêm nhường nhóm II của đi hoặc đến. Ở ngữ cảnh thông thường, cũng có thể nói chịu thua, bó tay hoặc mê mẩn.",
+        "UsageNotes": "Ví dụ cách dùng khiêm nhường: 明日そちらへ参ります。 – Ngày mai tôi sẽ đến chỗ anh/chị ạ."
       },
       "Examples": {
         "215613": "Joe mê cô gái đó lắm.",
-        "230429": "Tôi chịu thua trước vấn đề đó."
+        "230429": "Tôi bó tay với vấn đề đó rồi."
       },
       "SourceHash": "359bf0ed36d50825e9a267160720263a35b063b9caed090acaa841df9bb0c4d5"
     },
@@ -107,7 +108,7 @@
       },
       "Examples": {
         "195599": "Hãy để tôi nói trước đã.",
-        "197862": "Trước tiên, hãy uống một ngụm bari."
+        "197862": "Trước tiên, xin uống một ngụm dung dịch bari."
       },
       "SourceHash": "88f8be8d4cb6a629c364595f7edf1f0c3638fb16aed29fe12cba4901436b450b"
     },
@@ -122,7 +123,7 @@
       },
       "Examples": {
         "173494": "Bạn dùng trà hay cà phê?",
-        "197448": "Quầy buffet, hay căng tin, nằm ở toa số 9."
+        "197448": "Quầy ăn, hay quầy cà phê, nằm ở toa số 9."
       },
       "SourceHash": "d3cc33b62b5ae73ddb157a7709603240a89cc446ead49584cbe42f6cb7cef794"
     },
@@ -132,12 +133,12 @@
       "Fields": {
         "Meaning": "Mắc lỗi, nhầm",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "間違える（まちがえる）có nghĩa là mắc lỗi, nhầm.",
+        "Explanation": "Dùng khi phạm lỗi hoặc nhầm thứ này với thứ khác. AをBと間違える nghĩa là nhầm A là B.",
         "UsageNotes": null
       },
       "Examples": {
         "182560": "Làm gì vội quá thì dễ mắc lỗi đấy.",
-        "2975855": "Bạn nhầm bơ thực vật với bơ à?"
+        "2975855": "Bạn tưởng bơ thực vật là bơ sữa à?"
       },
       "SourceHash": "46465ac3c1dce715598b269f9c4bbd21a2f5f4f4b68f22e45c95d99e9f6ed7ec"
     },
@@ -145,9 +146,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "675232ef05",
       "Fields": {
-        "Meaning": "Kịp giờ",
+        "Meaning": "Kịp giờ, đủ dùng",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "間に合う（まにあう）có nghĩa là kịp giờ.",
+        "Explanation": "Chỉ việc kịp giờ hẹn, chuyến xe hoặc hạn chót. Cũng có thể nói thứ đang có đủ dùng trong hoàn cảnh đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -175,9 +176,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b7644eb3fc",
       "Fields": {
-        "Meaning": "Đi vòng, quay, qua mốc giờ",
+        "Meaning": "Quay, đi vòng, vượt qua một mốc giờ",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "回る（まわる）có nghĩa là đi vòng, quay, qua mốc giờ.",
+        "Explanation": "Có thể tả chuyển động xoay hoặc vòng sang chỗ khác. Khi đi với mốc giờ và を, như お昼を回る, từ này chỉ thời gian đã qua mốc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Nhìn thấy, trông có vẻ",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "見える（みえる）có nghĩa là nhìn thấy, trông có vẻ.",
+        "Explanation": "Chỉ thứ nằm trong tầm nhìn hoặc trông có vẻ thế nào. 相手が見える là có thể nhìn thấy người đối diện. 元気に見える là trông có vẻ khỏe.",
         "UsageNotes": null
       },
       "Examples": {
@@ -250,10 +251,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "fcf790e186",
       "Fields": {
-        "Meaning": "Tương miso, điểm hay",
+        "Meaning": "Tương miso, điểm hay hoặc mấu chốt",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "味噌 thường chỉ tương đậu lên men. Trong câu ví dụ, từ này chỉ điểm hay hoặc nét đáng chú ý.",
-        "UsageNotes": null
+        "Explanation": "Nghĩa chính là tương lên men dùng trong ẩm thực Nhật. Trong lối nói bóng, từ này có thể chỉ nét đáng chú ý hay điểm hay của một việc.",
+        "UsageNotes": "Câu nguồn dùng nghĩa bóng. Ví dụ nghĩa thực phẩm: 味噌でスープを作ります。 – Tôi nấu súp bằng tương miso."
       },
       "Examples": {
         "76728": "Điểm hay của từ điển điện tử này là dễ mang theo."
@@ -266,8 +267,8 @@
       "Fields": {
         "Meaning": "Được tìm thấy, tìm ra",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "見つかる（みつかる）có nghĩa là được tìm thấy, tìm ra.",
-        "UsageNotes": null
+        "Explanation": "Dùng khi người, đồ vật hoặc công việc được tìm thấy. Đối tượng được tìm thấy thường là chủ ngữ với が.",
+        "UsageNotes": "見つける là hành động tìm thấy thứ gì. 見つかる tập trung vào kết quả thứ đó được tìm ra."
       },
       "Examples": {
         "123691": "Thứ giống vậy có thể tìm thấy ở bất cứ đâu.",
@@ -282,7 +283,7 @@
         "Meaning": "Tìm thấy, phát hiện",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
         "Explanation": "見つける（みつける）có nghĩa là tìm thấy, phát hiện.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng ～を見つける để nói tìm thấy một thứ. Dùng ～が見つかる khi nói thứ đó được tìm thấy."
       },
       "Examples": {
         "75128": "Tôi vừa tìm được một thứ hay lắm!",
@@ -295,8 +296,8 @@
       "ExternalId": "eb7247f404",
       "Fields": {
         "Meaning": "Mọi người, tất cả",
-        "PartOfSpeech": "Danh từ, Đại từ, phó từ",
-        "Explanation": "皆（みな）có nghĩa là mọi người, tất cả.",
+        "PartOfSpeech": "Danh từ, đại từ, phó từ",
+        "Explanation": "Chỉ mọi người hoặc toàn bộ thành viên trong một nhóm. 皆で nghĩa là cả nhóm cùng làm gì.",
         "UsageNotes": null
       },
       "Examples": {

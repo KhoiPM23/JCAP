@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 次第 tại https://www.jstage.jst.go.jp/article/bunken/68/12/68_46/_pdf/-char/en#page=2 và したがって tại https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/series/21/pdf/kokugo_series_021_07.pdf#page=11. Bổ sung ví dụ song ngữ cho liên từ したがって và cho 自殺 trong ngữ cảnh phòng ngừa. Mục không có câu ví dụ từ nguồn: 自殺."
   ],
   "Entries": [
     {
@@ -12,8 +13,8 @@
       "Fields": {
         "Meaning": "Tự sát",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "自殺（じさつ）có nghĩa là tự sát.",
-        "UsageNotes": null
+        "Explanation": "Danh từ chỉ việc tự sát. Cụm 自殺予防 hay 自殺を防ぐ dùng khi nói về công tác phòng ngừa tự sát.",
+        "UsageNotes": "Ví dụ bổ sung: 地域では、自殺を防ぐための相談窓口を設けている。 → Địa phương mở đầu mối tư vấn để phòng ngừa tự sát."
       },
       "Examples": {},
       "SourceHash": "4f7934dcdb65404b01040c72868dd103e83a2c84cf21aff2daa75e738e943bc9"
@@ -24,7 +25,7 @@
       "Fields": {
         "Meaning": "Sự thật, sự việc có thật",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "事実（じじつ）có nghĩa là sự thật, sự việc có thật.",
+        "Explanation": "Chỉ điều đã thực sự xảy ra hoặc đúng với thực tế. 事実を確認する là xác minh sự thật.",
         "UsageNotes": null
       },
       "Examples": {
@@ -39,7 +40,7 @@
       "Fields": {
         "Meaning": "Chi tiêu, khoản chi",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "支出（ししゅつ）có nghĩa là chi tiêu, khoản chi.",
+        "Explanation": "Chỉ số tiền đã chi hoặc việc chi tiền. 収入 là thu nhập, còn 支出 là khoản chi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -52,13 +53,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "fbf3bca708",
       "Fields": {
-        "Meaning": "Hoàn cảnh, tình hình",
+        "Meaning": "Hoàn cảnh, tình hình, lý do riêng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "事情（じじょう）có nghĩa là hoàn cảnh, tình hình.",
+        "Explanation": "Chỉ tình hình hay nguyên do đằng sau một sự việc. 事情があって thường được dùng khi muốn nói có lý do riêng mà chưa nêu cụ thể.",
         "UsageNotes": null
       },
       "Examples": {
-        "92675": "Cô ấy tận dụng mọi tình huống.",
+        "92675": "Cô ấy tận dụng mọi tình thế.",
         "102156": "Anh ấy am hiểu tình hình Trung Quốc."
       },
       "SourceHash": "70092fa6543c9a3cb230d8765baa11e8653cda429bcd67e195e212d5da342bcd"
@@ -69,11 +70,11 @@
       "Fields": {
         "Meaning": "Nhà thơ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "詩人（しじん）có nghĩa là nhà thơ.",
+        "Explanation": "Chỉ người sáng tác thơ. 詩 là tác phẩm thơ và 詩人 là nhà thơ.",
         "UsageNotes": null
       },
       "Examples": {
-        "88035": "Cô ấy không phải nhà thơ xuất sắc gì.",
+        "88035": "Cô ấy không phải là nhà thơ giỏi gì mấy.",
         "90699": "Cô ấy vừa là học giả vừa là nhà thơ."
       },
       "SourceHash": "0a83844fb7ff120590a6a82bfdacfdc705d00a668a9410fa829c3b1053de7043"
@@ -84,7 +85,7 @@
       "Fields": {
         "Meaning": "Chính mình, bản thân",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "自身（じしん）có nghĩa là chính mình, bản thân.",
+        "Explanation": "Đứng sau đại từ hoặc tên người để nhấn mạnh chính người đó. 自分自身 nghĩa là bản thân mình.",
         "UsageNotes": null
       },
       "Examples": {
@@ -97,9 +98,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0983432238",
       "Fields": {
-        "Meaning": "Chìm, lặn",
+        "Meaning": "Chìm, lặn, trở nên buồn bã",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "沈む（しずむ）có nghĩa là chìm, lặn.",
+        "Explanation": "Chỉ vật chìm xuống hoặc mặt trời lặn. Với 気持ち hoặc 気分, từ này có nghĩa là trở nên buồn bã.",
         "UsageNotes": null
       },
       "Examples": {
@@ -113,8 +114,8 @@
       "ExternalId": "6b381a57b1",
       "Fields": {
         "Meaning": "Tự nhiên, thiên nhiên",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "自然（しぜん）có nghĩa là tự nhiên, thiên nhiên.",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な",
+        "Explanation": "Là danh từ khi chỉ thiên nhiên. Với cách dùng như 自然な反応, từ này miêu tả một phản ứng tự nhiên hoặc tự phát.",
         "UsageNotes": null
       },
       "Examples": {
@@ -129,7 +130,7 @@
       "Fields": {
         "Meaning": "Tư tưởng, hệ tư tưởng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "思想（しそう）có nghĩa là tư tưởng, hệ tư tưởng.",
+        "Explanation": "Chỉ quan điểm hoặc hệ thống tư tưởng về xã hội, triết học hay một vấn đề lớn. Từ này thường có phạm vi rộng hơn một suy nghĩ thoáng qua.",
         "UsageNotes": null
       },
       "Examples": {
@@ -144,7 +145,7 @@
       "Fields": {
         "Meaning": "Lưỡi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "舌（した）có nghĩa là lưỡi.",
+        "Explanation": "Chỉ cơ quan trong miệng dùng để nếm, nói và nuốt. 舌をやけどする là bị bỏng lưỡi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -157,9 +158,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "a8dbeaa8a0",
       "Fields": {
-        "Meaning": "Ngay khi, tùy vào, đầu đuôi sự việc",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "Sau gốc ます, 次第 chỉ việc làm ngay khi điều kiện xảy ra. Trong こういう次第だ, từ này chỉ đầu đuôi sự việc.",
+        "Meaning": "Thứ tự, đầu đuôi sự việc, ngay khi, tùy vào",
+        "PartOfSpeech": "Danh từ, thành tố hậu tố",
+        "Explanation": "Là danh từ chỉ trình tự hoặc đầu đuôi sự việc. Sau thân động từ dạng ます, 次第 chỉ hành động sẽ thực hiện ngay khi việc trước xảy ra. Danh từ + 次第で có nghĩa là tùy vào điều đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -174,7 +175,7 @@
       "Fields": {
         "Meaning": "Tình hình, tình thế",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "事態（じたい）có nghĩa là tình hình, tình thế.",
+        "Explanation": "Chỉ tình thế đang diễn ra, thường dùng khi tình hình đòi hỏi phải xử lý. 事態が好転する là tình hình chuyển biến tốt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -187,9 +188,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "658adc9590",
       "Fields": {
-        "Meaning": "Tuân theo, làm theo",
+        "Meaning": "Tuân theo, làm theo, đi theo",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "従う（したがう）có nghĩa là tuân theo, làm theo.",
+        "Explanation": "Dùng với に để nêu quy tắc, chỉ dẫn hoặc người mà mình đi theo hay nghe lời.",
         "UsageNotes": null
       },
       "Examples": {
@@ -204,8 +205,8 @@
       "Fields": {
         "Meaning": "Do đó, vì vậy",
         "PartOfSpeech": "Liên từ",
-        "Explanation": "したがって đứng đầu câu nghĩa là do đó. Hai câu nguồn dùng にしたがって, nghĩa là theo hoặc tùy theo.",
-        "UsageNotes": null
+        "Explanation": "Dùng để dẫn ra kết luận từ câu trước, tương đương do đó. Hai ví dụ nguồn dùng ～にしたがって, nghĩa là theo hoặc tùy theo.",
+        "UsageNotes": "Ví dụ đúng theo liên từ: 電車が運休しています。したがって、到着が遅れます。 → Tàu đang ngừng chạy. Vì vậy, tôi sẽ đến muộn."
       },
       "Examples": {
         "145460": "Chúng tôi thi đấu theo luật mới.",
@@ -219,7 +220,7 @@
       "Fields": {
         "Meaning": "Thân thiết, gần gũi",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "親しい（したしい）có nghĩa là thân thiết, gần gũi.",
+        "Explanation": "Tả mối quan hệ gần gũi, thân thiết. 親しい友人 là bạn thân.",
         "UsageNotes": null
       },
       "Examples": {
@@ -234,7 +235,7 @@
       "Fields": {
         "Meaning": "Chất lượng, tính chất",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "質（しつ）có nghĩa là chất lượng, tính chất.",
+        "Explanation": "Đọc しつ khi nói về chất lượng, bản chất hoặc tính chất. 質が高い nghĩa là có chất lượng cao.",
         "UsageNotes": null
       },
       "Examples": {
@@ -248,13 +249,13 @@
       "ExternalId": "758bbc40fb",
       "Fields": {
         "Meaning": "Thất nghiệp, mất việc",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "失業（しつぎょう）có nghĩa là thất nghiệp, mất việc.",
+        "PartOfSpeech": "Danh từ, động từ với する",
+        "Explanation": "Chỉ tình trạng không có việc làm hoặc việc bị mất việc. 失業率 là tỷ lệ thất nghiệp.",
         "UsageNotes": null
       },
       "Examples": {
         "149613": "Sau khi mất việc, anh ấy gặp nhiều khó khăn.",
-        "220608": "Vùng này hầu như không có thất nghiệp."
+        "220608": "Ở khu vực này hầu như không có tình trạng thất nghiệp."
       },
       "SourceHash": "b0b4d6925ceb60c80f04c62da21d78186555958015f020b5932a9a70f14e9fa3"
     },
@@ -264,7 +265,7 @@
       "Fields": {
         "Meaning": "Thí nghiệm, thử nghiệm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "実験（じっけん）có nghĩa là thí nghiệm, thử nghiệm.",
+        "Explanation": "Chỉ việc thử nghiệm có điều kiện để kiểm tra giả thuyết, tìm quy luật hoặc xem kết quả.",
         "UsageNotes": null
       },
       "Examples": {
@@ -279,7 +280,7 @@
       "Fields": {
         "Meaning": "Hiện thực hóa, thành hiện thực",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "実現（じつげん）có nghĩa là hiện thực hóa, thành hiện thực.",
+        "Explanation": "Chỉ một ý tưởng hoặc mục tiêu trở thành hiện thực. ～が実現する nêu việc thành hiện thực, còn ～を実現する nêu điều được hiện thực hóa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -294,7 +295,7 @@
       "Fields": {
         "Meaning": "Thực hiện, thi hành",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "実行（じっこう）có nghĩa là thực hiện, thi hành.",
+        "Explanation": "Chỉ hành động đưa kế hoạch vào thực tế hoặc chạy một chương trình. 計画を実行する là thực hiện kế hoạch.",
         "UsageNotes": null
       },
       "Examples": {

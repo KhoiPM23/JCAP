@@ -7,7 +7,8 @@
     "上げる: nghĩa tiếng Anh của nguồn chỉ có 'to give', nhưng hai ví dụ diễn đạt giơ lên và tăng lên. Bổ sung các nghĩa này, không đổi câu nguồn. Đối chiếu https://kotobank.jp/word/上げる-423839 .",
     "あそこ: câu 2733322 dùng cách nói tránh chỉ vùng kín khi nói với bác sĩ. Dịch theo ngữ cảnh và ghi chú cách dùng; không dịch máy móc thành địa điểm ở xa.",
     "会われました trong câu 194412 được hiểu là cách nói kính trọng; 青い trong câu 226939 mang nghĩa non nớt. Không dịch theo nghĩa màu sắc.",
-    "Đối chiếu nghĩa bóng 青い: https://www.kanjipedia.jp/kotoba/0003866600 ; nghĩa địa điểm あそこ: https://www.kanjipedia.jp/kotoba/0005803100 ."
+    "Đối chiếu nghĩa bóng 青い: https://www.kanjipedia.jp/kotoba/0003866600 ; nghĩa địa điểm あそこ: https://www.kanjipedia.jp/kotoba/0005803100 .",
+    "Rà soát lần hai lô N5-V-001: đối chiếu 20 từ và 40 câu Nhật theo ID nguồn. Giữ nhãn danh từ cho 青 và 赤, bổ sung cách dùng với の theo mã adj-no: https://www.edrdg.org/wiki/Updated_editorial_policy.html ."
   ],
   "Entries": [
     {
@@ -30,12 +31,12 @@
       "ExternalId": "ebec658463",
       "Fields": {
         "Meaning": "Màu xanh lam; đèn xanh trong tín hiệu giao thông",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "青 là tên gọi màu xanh lam. Trong cách nói về đèn giao thông, 青 chỉ đèn xanh cho phép đi. Có thể dùng 青のシャツ để nói chiếc áo màu xanh.",
+        "PartOfSpeech": "Danh từ (có thể dùng với の)",
+        "Explanation": "青 là tên gọi màu xanh lam. Khi nói về đèn giao thông, 青 chỉ đèn xanh cho phép đi. Trong 青のシャツ, 青 đi với の để bổ nghĩa cho シャツ (áo sơ mi màu xanh lam).",
         "UsageNotes": "Phân biệt danh từ 青 với tính từ 青い. 青 trong đèn giao thông không cần dịch thành xanh lam."
       },
       "Examples": {
-        "145720": "Đèn tín hiệu chuyển sang xanh rồi kìa.",
+        "145720": "Đèn giao thông chuyển xanh rồi kìa.",
         "187219": "Đồng phục đi học mùa hè có họa tiết ca rô trắng và xanh lam."
       },
       "SourceHash": "d46e6696af288605882837ab25c71a4649d3392d91aca75d2ed83d398bf99045"
@@ -60,7 +61,7 @@
       "ExternalId": "2dacb910b2",
       "Fields": {
         "Meaning": "Màu đỏ",
-        "PartOfSpeech": "Danh từ",
+        "PartOfSpeech": "Danh từ (có thể dùng với の)",
         "Explanation": "赤 là tên gọi màu đỏ. Từ này có thể đứng trong các từ ghép như 赤インク (mực đỏ), 赤レンガ (gạch đỏ), hoặc dùng với の để bổ nghĩa cho danh từ.",
         "UsageNotes": "Khi dùng tính từ để tả trực tiếp một vật có màu đỏ, dùng 赤い, như 赤い花 (hoa màu đỏ)."
       },
@@ -77,7 +78,7 @@
         "Meaning": "Đỏ; có màu đỏ",
         "PartOfSpeech": "Tính từ đuôi い",
         "Explanation": "赤い dùng để miêu tả vật có màu đỏ và đứng trực tiếp trước danh từ, chẳng hạn 赤いスカート là chân váy đỏ. Khi làm vị ngữ có thể nói 花が赤いです (hoa có màu đỏ).",
-        "UsageNotes": null
+        "UsageNotes": "Dạng phủ định là 赤くない (không đỏ). Dạng quá khứ 赤かった diễn tả vật có màu đỏ tại thời điểm được nói đến trong quá khứ."
       },
       "Examples": {
         "88306": "Cô ấy mặc một chiếc chân váy đỏ.",
@@ -119,7 +120,7 @@
       "SourceKey": "openjlpt",
       "ExternalId": "fc3bc1e6f1",
       "Fields": {
-        "Meaning": "Mở; trở nên mở",
+        "Meaning": "Mở ra (cửa, cửa sổ, v.v.)",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
         "Explanation": "開く với cách đọc あく diễn tả cửa, cửa sổ hoặc vật tương tự mở ra. Vật mở ra thường đi với が, như ドアが開く (cửa mở ra).",
         "UsageNotes": "Phân biệt 開く（あく）với 開ける（あける）: ドアが開く nói cửa mở ra; ドアを開ける nói ai đó mở cửa. Chữ 開く còn có cách đọc ひらく trong những cách dùng khác."
@@ -149,10 +150,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "9661cbac61",
       "Fields": {
-        "Meaning": "Nâng lên; giơ lên; tăng lên; cho, tặng",
+        "Meaning": "Cho, tặng; giơ, nâng lên; tăng (mức độ, tốc độ)",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "上げる diễn tả việc đưa một vật lên cao hoặc làm một mức độ tăng lên, như 手を上げる (giơ tay) và スピードを上げる (tăng tốc). Với nghĩa cho, tặng một vật cho người khác, thường viết bằng hiragana là あげる.",
-        "UsageNotes": "Hai câu ví dụ của mục này minh họa nghĩa giơ lên và tăng lên. Không dùng nghĩa cho, tặng để dịch mọi trường hợp 上げる."
+        "Explanation": "Ở nghĩa cho, tặng, từ này thường viết là あげる, như 友だちに本をあげる (tặng bạn một quyển sách). 上げる còn chỉ việc chủ động nâng vật lên hoặc tăng một mức độ, như 手を上げる (giơ tay) và スピードを上げる (tăng tốc).",
+        "UsageNotes": "Phân biệt スピードを上げる (ai đó tăng tốc) với スピードが上がる (tốc độ tăng)."
       },
       "Examples": {
         "113352": "Anh ấy tăng tốc.",
@@ -166,11 +167,11 @@
       "Fields": {
         "Meaning": "Buổi sáng",
         "PartOfSpeech": "Danh từ, có thể dùng chỉ thời gian",
-        "Explanation": "朝 chỉ buổi sáng. Có thể dùng 朝に để chỉ thời điểm hoặc 朝の đứng trước danh từ, như 朝のラッシュ (giờ cao điểm buổi sáng).",
-        "UsageNotes": null
+        "Explanation": "朝 chỉ buổi sáng. Có thể dùng trực tiếp làm mốc thời gian, như 朝出かける (ra ngoài vào buổi sáng), hoặc dùng 朝の trước danh từ, như 朝のラッシュ (giờ cao điểm buổi sáng).",
+        "UsageNotes": "朝ごはん là bữa sáng. Khi chỉ muốn nói thời điểm buổi sáng, dùng 朝."
       },
       "Examples": {
-        "126237": "Lúc này đang là cao điểm của đợt đông đúc buổi sáng.",
+        "126237": "Giờ cao điểm buổi sáng đang vào lúc đông nhất.",
         "215640": "George đã ăn nhiều phô mai vào buổi sáng."
       },
       "SourceHash": "b7f03cee509d4cf13ce124deac2885f38e682bc340de238560ea7983fec5eba1"
@@ -211,12 +212,12 @@
       "Fields": {
         "Meaning": "Chân; bàn chân",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "足 có thể chỉ bàn chân hoặc chân nói chung, tùy ngữ cảnh. 足がしびれる nghĩa là chân bị tê; 足がすくむ diễn tả chân cứng đờ, không bước nổi vì sợ.",
+        "Explanation": "足 có thể chỉ bàn chân hoặc cả chân, tùy ngữ cảnh. 足がしびれる nghĩa là chân bị tê. 足がすくむ chỉ cảm giác chân cứng lại vì sợ, đến mức không bước nổi.",
         "UsageNotes": null
       },
       "Examples": {
         "195414": "Chân tôi lại bị tê rồi.",
-        "196726": "Nhìn thấy con rắn, tôi sợ đến cứng cả chân."
+        "196726": "Thấy con rắn, tôi sợ đến mức chân cứng đờ, không bước nổi."
       },
       "SourceHash": "fa1437fccd0fcfd54b86be9433615d18251891bc2142ee0154a3d69ca39e528b"
     },
@@ -302,7 +303,7 @@
         "Meaning": "Mới",
         "PartOfSpeech": "Tính từ đuôi い",
         "Explanation": "新しい tả một thứ mới có, mới được làm ra hoặc mới xuất hiện. Đứng trực tiếp trước danh từ, như 新しい車 (xe mới) và 新しい店 (cửa hàng mới).",
-        "UsageNotes": null
+        "UsageNotes": "Dạng phủ định của 新しい là 新しくない (không mới). 古い (cũ) là từ trái nghĩa thường gặp."
       },
       "Examples": {
         "141560": "Thầy/cô rất thích chiếc xe mới.",

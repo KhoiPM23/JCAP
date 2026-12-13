@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 留守 tại https://kotobank.jp/word/留守-660592 và 沸く tại https://kotobank.jp/word/沸く-664873."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Bị bẩn, bị ô nhiễm",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "汚れる（よごれる）có nghĩa là bị bẩn, bị ô nhiễm.",
+        "Explanation": "Chỉ đồ vật bị bẩn hoặc không khí, nước bị ô nhiễm. 汚す dùng khi nói ai hoặc thứ gì làm bẩn vật khác.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,11 +28,11 @@
       "Fields": {
         "Meaning": "Chuẩn bị bài trước",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "予習（よしゅう）có nghĩa là chuẩn bị bài trước.",
+        "Explanation": "Chỉ việc xem và chuẩn bị bài trước khi học trên lớp. 復習 là ôn lại sau khi học.",
         "UsageNotes": null
       },
       "Examples": {
-        "79019": "Bạn nên bắt đầu chuẩn bị bài đi.",
+        "79019": "Bạn nên bắt đầu xem trước bài đi.",
         "176829": "Bạn nên xem bài trước khi lên lớp."
       },
       "SourceHash": "da0cb21ed5810300cef81bec531ccfb75b019b9514eba5e5a04658ab4d08cb03"
@@ -42,12 +43,12 @@
       "Fields": {
         "Meaning": "Dự định, lịch trình",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "予定（よてい）có nghĩa là dự định, lịch trình.",
+        "Explanation": "Chỉ kế hoạch hoặc lịch đã định. ～する予定だ có thể dịch là «dự định làm …» hoặc «theo lịch sẽ …».",
         "UsageNotes": null
       },
       "Examples": {
         "78630": "Tôi dự định lên đường sang châu Âu vào tuần tới.",
-        "161907": "Tôi định gặp Bob lúc sáu giờ."
+        "161907": "Tôi đã định gặp Bob lúc sáu giờ."
       },
       "SourceHash": "23ed1abd55a13492631e768979db2bcaa49091cffa0b3f24928d8ae5f03d835b"
     },
@@ -61,7 +62,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "175265": "Con chó vừa thấy tôi đã chạy lại gần.",
+        "175265": "Vừa thấy tôi, con chó đã chạy lại chỗ tôi.",
         "202805": "Bạn có muốn ghé qua một lát không?"
       },
       "SourceHash": "0ba4c23122c3041bc72b701b029a36ce4351473128d9e9f7fd5296ac4152184a"
@@ -71,8 +72,8 @@
       "ExternalId": "82b0bf966f",
       "Fields": {
         "Meaning": "Vui mừng, vui lòng",
-        "PartOfSpeech": "Động từ nhóm 1",
-        "Explanation": "喜ぶ（よろこぶ）có nghĩa là vui mừng, vui lòng.",
+        "PartOfSpeech": "Động từ nhóm 1, tự động từ hoặc tha động từ",
+        "Explanation": "Diễn tả cảm giác vui mừng. Dạng 喜んで trước động từ có thể mang nghĩa «vui lòng» hoặc «sẵn lòng».",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Được, ổn (lịch sự)",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "よろしい（よろしい）có nghĩa là được, ổn (lịch sự).",
+        "Explanation": "Dạng lịch sự của いい (được, ổn). ～てもよろしいですか là mẫu lịch sự để xin phép.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,12 +133,12 @@
       "Fields": {
         "Meaning": "Cả hai, hai bên",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "両方（りょうほう）có nghĩa là cả hai, hai bên.",
+        "Explanation": "Chỉ cả hai thứ, người hoặc phía. 両方とも nhấn mạnh cả hai đều có chung một đặc điểm.",
         "UsageNotes": null
       },
       "Examples": {
         "77975": "Không thể làm sao cho cả hai bên đều có lợi.",
-        "221299": "Đôi găng tay này không đủ cả hai chiếc."
+        "221299": "Đôi găng này thiếu mất một chiếc."
       },
       "SourceHash": "56713f6c4b5fbaa74ec76fbd051b084138a30a4010f0f85555a414ddd279408c"
     },
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Nhà trọ kiểu Nhật",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "旅館（りょかん）có nghĩa là nhà trọ kiểu Nhật.",
+        "Explanation": "Chỉ nhà trọ hoặc khách sạn theo phong cách Nhật Bản. Thường gặp trong ngữ cảnh đặt phòng và du lịch.",
         "UsageNotes": null
       },
       "Examples": {
@@ -160,10 +161,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0989d94de1",
       "Fields": {
-        "Meaning": "Vắng nhà, trông nhà",
+        "Meaning": "Sự vắng nhà, đi vắng, việc trông nhà khi chủ vắng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "留守（るす）có nghĩa là vắng nhà, trông nhà.",
-        "UsageNotes": null
+        "Explanation": "留守にする nghĩa là đi vắng. 留守を頼む nghĩa là nhờ ai trông nhà khi mình vắng mặt.",
+        "UsageNotes": "留守番 là việc hoặc người ở lại trông nhà."
       },
       "Examples": {
         "186954": "Cả nhà tôi sẽ đi vắng một tuần.",
@@ -175,9 +176,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "8ff4f12975",
       "Fields": {
-        "Meaning": "Điều hòa làm mát",
+        "Meaning": "Việc làm mát, điều hòa làm mát",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "冷房（れいぼう）có nghĩa là điều hòa làm mát.",
+        "Explanation": "Chỉ việc hoặc thiết bị làm mát không gian trong nhà. 冷房をつける nghĩa là bật chế độ làm mát. 暖房 dùng để sưởi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Quầy tính tiền, máy tính tiền",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "レジ（レジ）có nghĩa là quầy tính tiền, máy tính tiền.",
+        "Explanation": "Chỉ máy tính tiền hoặc quầy thanh toán nơi đặt máy. レジで払う nghĩa là trả tiền tại quầy.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Báo cáo, bài báo cáo",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "レポート（レポート）có nghĩa là báo cáo, bài báo cáo.",
+        "Explanation": "Chỉ bài báo cáo, bản tường trình hoặc bài viết phải nộp. レポートを提出する nghĩa là nộp báo cáo.",
         "UsageNotes": null
       },
       "Examples": {
@@ -241,7 +242,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "179918": "Chúng tôi sẽ sớm liên lạc với bạn.",
+        "179918": "Chúng tôi sẽ sớm liên lạc với anh/chị.",
         "224384": "Khi đến đây nhớ liên lạc với tôi nhé."
       },
       "SourceHash": "da52b3d66367748f3c4499ef18305333d6d41731f8702661cc58dfe03d46e069"
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Máy hoặc chương trình xử lý văn bản",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ワープロ（ワープロ）có nghĩa là máy hoặc chương trình xử lý văn bản.",
+        "Explanation": "Dạng rút gọn của ワードプロセッサー. Các ví dụ nói về máy soạn thảo văn bản chuyên dụng. Tùy ngữ cảnh, từ này cũng có thể nói đến chương trình xử lý văn bản.",
         "UsageNotes": null
       },
       "Examples": {
@@ -268,11 +269,11 @@
         "Meaning": "Đun sôi, đun nóng",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
         "Explanation": "沸かす（わかす）có nghĩa là đun sôi, đun nóng.",
-        "UsageNotes": null
+        "UsageNotes": "沸かす có tác nhân đun nước. 沸く là nước tự sôi."
       },
       "Examples": {
         "216402": "Jessie đang đun nước để pha cà phê.",
-        "226794": "Hãy đun một ít nước."
+        "226794": "Xin đun sôi một ít nước."
       },
       "SourceHash": "31009c1066215479541ceb9ff4820bec4d0cc79e3d6f1321ac238cce03088c25"
     },
@@ -302,7 +303,7 @@
       },
       "Examples": {
         "79471": "Nước trong ấm đang sôi.",
-        "168382": "Các ngành công nghiệp của thành phố đều phấn khởi trước đà kinh tế khởi sắc."
+        "168382": "Các ngành kinh tế của thành phố đều sôi động nhờ kinh tế khởi sắc."
       },
       "SourceHash": "1c4a6fd3189c8a7c6a2fd82e95e8901061a3f935df2a1030c7dce811b9319a5e"
     }

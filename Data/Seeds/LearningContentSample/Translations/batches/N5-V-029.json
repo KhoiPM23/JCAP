@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu 20 từ và 40 câu theo bản Nhật. Dùng lại ba câu đã dịch."
+    "Đối chiếu 20 từ và 40 câu theo bản Nhật. Dùng lại ba câu đã dịch.",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -11,8 +12,8 @@
       "ExternalId": "6a39701228",
       "Fields": {
         "Meaning": "Đợi, chờ",
-        "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "待つ（まつ）diễn tả việc đợi người, vật hoặc sự kiện. Thể て là 待って.",
+        "PartOfSpeech": "Động từ nhóm 1, tự động từ hoặc tha động từ",
+        "Explanation": "待つ（まつ）diễn tả việc chờ đợi. Có thể nói 電車を待つ (chờ tàu) khi nêu thứ đang chờ, hoặc 少し待つ (chờ một lát). Thể て là 待って.",
         "UsageNotes": "待っていてもらえますか là cách nhờ ai đợi."
       },
       "Examples": {
@@ -136,7 +137,7 @@
         "UsageNotes": "Khi nói về tiền, 右から左へと出る có thể hàm ý tiền vừa vào đã ra."
       },
       "Examples": {
-        "122093": "Tiền vừa vào tay tôi đã tiêu hết ngay.",
+        "122093": "Tiền vừa vào túi đã ra ngay.",
         "230059": "Tiếng Ả Rập được viết từ phải sang trái."
       },
       "SourceHash": "2b3a0d3cd905a15a793d45d95475ae85a95c2daa0d8aed7c24f70f2d633eb9a0"
@@ -272,7 +273,7 @@
       },
       "Examples": {
         "75145": "Mọi người nhớ giữ phép lịch sự trên mạng nhé.",
-        "195074": "Mọi người giữ yên giúp tôi nhé."
+        "195074": "Mọi người đừng cử động nhé."
       },
       "SourceHash": "4d39dd33a9b211c67ccddc771556401bf62925880a2c1846bc3ba4dc868f9f4c"
     },

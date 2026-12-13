@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Phân biệt 商人 và 承認 cùng âm. Đối chiếu 上達 theo https://kotobank.jp/word/上達-532474."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Một chút, đôi chút",
         "PartOfSpeech": "Phó từ, Danh từ",
-        "Explanation": "少々（しょうしょう）có nghĩa là một chút, đôi chút.",
+        "Explanation": "Chỉ một lượng nhỏ hoặc mức độ nhẹ. 少々お待ちください là cách nói lịch sự khi nhờ người khác đợi một lát.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Triệu chứng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "症状（しょうじょう）có nghĩa là triệu chứng.",
+        "Explanation": "Chỉ dấu hiệu hoặc biểu hiện của bệnh. 症状が出る là xuất hiện triệu chứng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Phát sinh, nảy sinh",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "生じる（しょうじる）có nghĩa là phát sinh, nảy sinh.",
+        "Explanation": "Chỉ việc một hiện tượng hoặc vấn đề phát sinh. Dùng ～から生じる khi muốn nêu nguyên nhân.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,12 +58,12 @@
       "Fields": {
         "Meaning": "Trạng thái, tình trạng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "状態（じょうたい）có nghĩa là trạng thái, tình trạng.",
+        "Explanation": "Chỉ tình trạng cụ thể của người, vật hoặc hệ thống tại một thời điểm. ～の状態にある là đang ở trong trạng thái nào đó.",
         "UsageNotes": null
       },
       "Examples": {
         "210883": "Căn nhà cũ đó ở trong tình trạng tồi tệ.",
-        "212109": "Căn nhà đó không còn tốt lắm."
+        "212109": "Căn nhà đó không ở tình trạng tốt lắm."
       },
       "SourceHash": "d10932ad9d62e83f3bc00fe194eacfeaf6b65d39a7b02db76ddc211cf7173db1"
     },
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Tiến bộ, khá lên",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "上達（じょうたつ）có nghĩa là tiến bộ, khá lên.",
+        "Explanation": "Chỉ sự tiến bộ về một kỹ năng, như ngoại ngữ, âm nhạc hoặc thể thao. ～が上達する nêu kỹ năng đang được cải thiện.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Lời nói đùa, chuyện đùa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "冗談（じょうだん）có nghĩa là lời nói đùa, chuyện đùa.",
+        "Explanation": "Chỉ lời nói hoặc câu chuyện nhằm gây cười. 冗談を言う là nói đùa, còn 冗談じゃない tùy ngữ cảnh có thể bày tỏ phản đối.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Hảo hạng, chất lượng cao",
         "PartOfSpeech": "Bổ nghĩa với の, tính từ đuôi な, Danh từ",
-        "Explanation": "上等（じょうとう）có nghĩa là hảo hạng, chất lượng cao.",
+        "Explanation": "Dùng để đánh giá một món đồ có chất lượng tốt hoặc thuộc hạng cao. Trong lời nói thân mật, 上等だ cũng có thể biểu thị thấy đủ tốt hoặc chấp nhận.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Va chạm, xung đột",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "衝突（しょうとつ）có nghĩa là va chạm, xung đột.",
+        "Explanation": "Chỉ vật va đập vào nhau hoặc hai bên xung đột về quan điểm, quyền lợi. ～に衝突する nêu vật hoặc bên bị va chạm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Thương nhân, người buôn bán",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "商人（しょうにん）có nghĩa là thương nhân, người buôn bán.",
+        "Explanation": "Chỉ người kiếm sống bằng việc mua bán hàng hóa. 承認（しょうにん）cùng âm nhưng chỉ việc công nhận hoặc phê duyệt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Phê duyệt, công nhận",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "承認（しょうにん）có nghĩa là phê duyệt, công nhận.",
+        "Explanation": "Chỉ việc chính thức đồng ý hoặc công nhận tính hợp lệ, thường do người hay tổ chức có thẩm quyền thực hiện.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,11 +163,11 @@
       "Fields": {
         "Meaning": "Cậu bé, thiếu niên",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "少年（しょうねん）có nghĩa là cậu bé, thiếu niên.",
+        "Explanation": "Chỉ cậu bé hoặc nam thiếu niên. 少女 là từ tương ứng khi nói về bé gái hoặc thiếu nữ.",
         "UsageNotes": null
       },
       "Examples": {
-        "85913": "Cậu bé mệt đang ngủ say.",
+        "85913": "Cậu bé mệt lả đang ngủ say.",
         "146513": "Cậu bé khắc tên mình lên cây."
       },
       "SourceHash": "165b57f4d5e14680930ef543d83a855c07b1fa34756ea3fc0ec3ebab59f6a7e8"
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Buôn bán, việc kinh doanh",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "商売（しょうばい）có nghĩa là buôn bán, việc kinh doanh.",
+        "Explanation": "Chỉ hoạt động buôn bán hoặc việc kinh doanh để kiếm sống. 商売がうまくいく là kinh doanh thuận lợi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,11 +193,11 @@
       "Fields": {
         "Meaning": "Tiêu thụ, tiêu dùng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "消費（しょうひ）có nghĩa là tiêu thụ, tiêu dùng.",
+        "Explanation": "Chỉ việc sử dụng hết hoặc sử dụng dần tài nguyên, nhiên liệu, hàng hóa. 消費が伸びる là mức tiêu dùng tăng.",
         "UsageNotes": null
       },
       "Examples": {
-        "146413": "Mức tiêu dùng có lẽ chỉ tăng nhẹ.",
+        "146413": "Mức tiêu dùng có lẽ chỉ nhích lên đôi chút.",
         "209556": "Xe đó tiêu thụ nhiều nhiên liệu."
       },
       "SourceHash": "2aa2666fca85f312dd950729047b0648db71495a11f636fff99600139ebd9033"
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Hàng hóa, sản phẩm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "商品（しょうひん）có nghĩa là hàng hóa, sản phẩm.",
+        "Explanation": "Chỉ mặt hàng hoặc sản phẩm được đưa ra bán. 商品を予約する là đặt trước hàng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -220,13 +221,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "9d02c51185",
       "Fields": {
-        "Meaning": "Chữa cháy, cứu hỏa",
+        "Meaning": "Chữa cháy, cứu hỏa, lực lượng cứu hỏa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "消防（しょうぼう）có nghĩa là chữa cháy, cứu hỏa.",
+        "Explanation": "Chỉ công tác phòng cháy, chữa cháy hoặc tổ chức thực hiện công tác này. 消防署 là trạm hoặc cơ quan cứu hỏa.",
         "UsageNotes": null
       },
       "Examples": {
-        "120412": "Theo anh ấy, lính cứu hỏa hoặc bận tối mắt, hoặc chẳng có việc gì."
+        "120412": "Anh ấy nói công việc cứu hỏa hoặc bận tối mắt, hoặc chẳng có việc gì."
       },
       "SourceHash": "b1f07332e1cf5eefcdb779b347a57eeb09cbc402bb4aa5f8ccd4facf2c12052d"
     },
@@ -234,9 +235,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "59d3bcdf1e",
       "Fields": {
-        "Meaning": "Thông tin",
+        "Meaning": "Thông tin, tin tức, tin tình báo",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "情報（じょうほう）có nghĩa là thông tin.",
+        "Explanation": "Chỉ dữ liệu hoặc tin tức được thu thập và truyền đạt. Với ngữ cảnh quân sự hoặc tình báo, có thể dịch là tin tình báo.",
         "UsageNotes": null
       },
       "Examples": {
@@ -251,7 +252,7 @@
       "Fields": {
         "Meaning": "Chứng minh, chứng nhận",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "証明（しょうめい）có nghĩa là chứng minh, chứng nhận.",
+        "Explanation": "Chỉ việc đưa bằng chứng để xác nhận điều gì là đúng, hoặc cấp xác nhận chính thức. 証明書 là giấy chứng nhận.",
         "UsageNotes": null
       },
       "Examples": {
@@ -266,7 +267,7 @@
       "Fields": {
         "Meaning": "Nữ hoàng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "女王（じょおう）có nghĩa là nữ hoàng.",
+        "Explanation": "Chỉ nữ quân chủ, cũng có thể dùng trong nghĩa bóng cho người hoặc nhân vật nữ nổi bật nhất trong một lĩnh vực. 王妃 là vợ của nhà vua.",
         "UsageNotes": null
       },
       "Examples": {
@@ -281,7 +282,7 @@
       "Fields": {
         "Meaning": "Việc làm, chức vụ",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "職（しょく）có nghĩa là việc làm, chức vụ.",
+        "Explanation": "Chỉ việc làm hoặc vị trí công việc một người đang giữ. 職を失う là mất việc và 職探し là tìm việc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -296,11 +297,11 @@
       "Fields": {
         "Meaning": "Nghề nghiệp",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "職業（しょくぎょう）có nghĩa là nghề nghiệp.",
+        "Explanation": "Chỉ nghề hay loại công việc một người làm để sinh sống. 職業を選ぶ là chọn nghề.",
         "UsageNotes": null
       },
       "Examples": {
-        "84970": "Nhiều nghề hiện mở cửa cho phụ nữ.",
+        "84970": "Có nhiều ngành nghề mở cửa cho phụ nữ.",
         "204939": "Đó là nghề do chính anh ấy chọn."
       },
       "SourceHash": "bfaaf9871321bb16935d2bf3eaa4d013d194a16c93679bccf7825bcdc4c4d75f"

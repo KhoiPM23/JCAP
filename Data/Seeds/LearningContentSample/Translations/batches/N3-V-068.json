@@ -4,7 +4,8 @@
   "Level": "N3",
   "ReviewNotes": [
     "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
-    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: ae29f467bd, 526233614e."
+    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: ae29f467bd, 526233614e.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Bổ sung ví dụ cho ピン và tiền tố 不. 表 và 便 đã được hiệu đính ở đợt trước. Mục không có câu ví dụ từ nguồn: ピン, 不."
   ],
   "Entries": [
     {
@@ -13,12 +14,12 @@
       "Fields": {
         "Meaning": "Bí mật",
         "PartOfSpeech": "Danh từ, tính từ đuôi な, bổ nghĩa với の",
-        "Explanation": "秘密（ひみつ）có nghĩa là bí mật.",
+        "Explanation": "Chỉ điều được giữ kín hoặc chưa được tiết lộ. 秘密を守る là giữ bí mật.",
         "UsageNotes": null
       },
       "Examples": {
         "85852": "Sớm muộn gì bí mật cũng lộ.",
-        "153352": "Tôi lấy lòng cô ấy và khéo léo hỏi ra bí mật."
+        "153352": "Tôi lấy lòng cô ấy rồi khéo léo dò ra bí mật."
       },
       "SourceHash": "3e72247720e6324daa4006fe60307a1e238efd41b31a1bd255591aa432060e26"
     },
@@ -26,9 +27,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "233a387b5d",
       "Fields": {
-        "Meaning": "Tinh tế, khó nói, chưa chắc",
+        "Meaning": "Tinh vi, khó nhận ra, khó nói, chưa chắc",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "微妙（びみょう）có nghĩa là tinh tế, khó nói, chưa chắc.",
+        "Explanation": "Chỉ sự khác biệt tinh tế hoặc tình thế khó đánh giá. ～かどうかは微妙だ nghĩa là còn khó nói có xảy ra hay không.",
         "UsageNotes": null
       },
       "Examples": {
@@ -43,12 +44,12 @@
       "Fields": {
         "Meaning": "Dây, dây buộc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "紐（ひも）có nghĩa là dây, dây buộc.",
+        "Explanation": "Chỉ dây mảnh dùng để buộc, như 靴紐 là dây giày. Dây thừng to thường gọi là 縄 hoặc ロープ.",
         "UsageNotes": null
       },
       "Examples": {
         "157512": "Tôi tháo dây giày.",
-        "195964": "Kìa, dây giày bạn tuột rồi."
+        "195964": "Kìa, dây giày bạn bị tuột rồi."
       },
       "SourceHash": "0a59b7b3681707ce8bb03eec425093a7205410c393aa0e18601d4b0ba826befe"
     },
@@ -73,7 +74,7 @@
       "Fields": {
         "Meaning": "Chi phí",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "費用（ひよう）có nghĩa là chi phí.",
+        "Explanation": "Chỉ tiền cần dùng để thực hiện việc gì. 費用を負担する là chịu chi phí.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,12 +88,12 @@
       "ExternalId": "38664919d1",
       "Fields": {
         "Meaning": "Giây",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "秒（びょう）có nghĩa là giây.",
+        "PartOfSpeech": "Danh từ, đơn vị đo thời gian",
+        "Explanation": "Chỉ giây, bằng một phần sáu mươi của phút. Sau số, ５秒 là năm giây.",
         "UsageNotes": null
       },
       "Examples": {
-        "161969": "Tôi lỡ tàu chỉ vì chậm 30 giây.",
+        "161969": "Tôi lỡ tàu vì chậm đúng 30 giây.",
         "163496": "Đồng hồ của tôi chạy nhanh năm giây mỗi ngày."
       },
       "SourceHash": "a0024402c62fae47304d8c958dc12c862b44b572809d0a1dac17772ded35cfa0"
@@ -103,7 +104,7 @@
       "Fields": {
         "Meaning": "Đánh giá, ghi nhận",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "評価（ひょうか）có nghĩa là đánh giá, ghi nhận.",
+        "Explanation": "Chỉ việc đánh giá giá trị, năng lực hoặc kết quả, hoặc ghi nhận đóng góp của ai đó. 評価が高い là được đánh giá cao.",
         "UsageNotes": null
       },
       "Examples": {
@@ -118,7 +119,7 @@
       "Fields": {
         "Meaning": "Biểu đạt, cách diễn đạt",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "表現（ひょうげん）có nghĩa là biểu đạt, cách diễn đạt.",
+        "Explanation": "Chỉ việc diễn đạt qua lời nói, chữ viết, hình ảnh hoặc động tác. Biểu thức dùng để thể hiện một điều cũng có thể gọi là 表現.",
         "UsageNotes": null
       },
       "Examples": {
@@ -133,11 +134,11 @@
       "Fields": {
         "Meaning": "Vẻ mặt, nét mặt",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "表情（ひょうじょう）có nghĩa là vẻ mặt, nét mặt.",
+        "Explanation": "Chỉ nét mặt biểu lộ cảm xúc, chẳng hạn 笑顔 hoặc vẻ buồn. ～の表情をする là có vẻ mặt như thế nào.",
         "UsageNotes": null
       },
       "Examples": {
-        "87166": "Cô ấy trông buồn.",
+        "87166": "Cô ấy có nét mặt buồn buồn.",
         "116408": "Tôi thấy vẻ mặt anh ấy chợt chuyển sang giận dữ."
       },
       "SourceHash": "eafb1d10e7d41ea8035d29b94f610b7c9527544d1e5c9eab4c54ee3a3b719151"
@@ -148,7 +149,7 @@
       "Fields": {
         "Meaning": "Bình đẳng",
         "PartOfSpeech": "Danh từ, tính từ đuôi な, bổ nghĩa với の",
-        "Explanation": "平等（びょうどう）có nghĩa là bình đẳng.",
+        "Explanation": "Chỉ đối xử hoặc có quyền như nhau, không thiên vị giữa những người hoặc nhóm đang xét.",
         "UsageNotes": null
       },
       "Examples": {
@@ -161,14 +162,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "32b3f86071",
       "Fields": {
-        "Meaning": "Danh tiếng, tiếng tăm",
+        "Meaning": "Danh tiếng, tiếng tăm, lời nhận xét chung",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "評判（ひょうばん）có nghĩa là danh tiếng, tiếng tăm.",
+        "Explanation": "Chỉ cách công chúng nhìn nhận một người, sản phẩm hay tổ chức. 評判が悪い là có tiếng xấu.",
         "UsageNotes": null
       },
       "Examples": {
         "215000": "Vụ bê bối làm tổn hại danh tiếng của công ty.",
-        "219785": "Cuốn sách này sẽ giúp bạn khá nổi tiếng."
+        "219785": "Cuốn sách này sẽ giúp bạn được khá nhiều người biết tới."
       },
       "SourceHash": "6062175993581b79405729ef1a4b9e5035e3b96d3127a0b9157f0781feeeab3b"
     },
@@ -178,7 +179,7 @@
       "Fields": {
         "Meaning": "Bề mặt",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "表面（ひょうめん）có nghĩa là bề mặt.",
+        "Explanation": "Chỉ lớp ngoài của một vật hay bề mặt vật lý. Trong nghĩa bóng, 表面上 là xét bề ngoài.",
         "UsageNotes": null
       },
       "Examples": {
@@ -193,11 +194,11 @@
       "Fields": {
         "Meaning": "Lan rộng, mở rộng",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "広がる（ひろがる）có nghĩa là lan rộng, mở rộng.",
+        "Explanation": "Chỉ một vùng, vết hoặc thông tin tự lan rộng ra. 広げる là chủ động làm cho nó rộng hơn.",
         "UsageNotes": null
       },
       "Examples": {
-        "189649": "Nhờ mưa, đám cháy không lan rộng.",
+        "189649": "Nhờ có mưa nên đám cháy đã không lan rộng.",
         "228076": "Tin đồn lan ra khắp nơi."
       },
       "SourceHash": "13faf512b366614d2a4140020809f9b3852f5dc42a6b1d0c2bf6b098aa305d58"
@@ -208,7 +209,7 @@
       "Fields": {
         "Meaning": "Chai, lọ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "瓶（びん）có nghĩa là chai, lọ.",
+        "Explanation": "Chỉ chai hoặc lọ, nhất là loại bằng thủy tinh. 瓶のふた là nắp chai hoặc lọ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -236,10 +237,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "18ce3e646d",
       "Fields": {
-        "Meaning": "Ghim, chốt",
+        "Meaning": "Ghim, chốt, kẹp nhỏ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ピン（ピン）có nghĩa là ghim, chốt.",
-        "UsageNotes": null
+        "Explanation": "Chỉ vật nhỏ dùng để ghim hoặc cố định. ヘアピン là kẹp tóc. Trong thể thao và kỹ thuật, từ này có các nghĩa chuyên biệt khác.",
+        "UsageNotes": "Ví dụ bổ sung: 地図をピンで壁に留めた。 → Tôi dùng ghim cố định tấm bản đồ lên tường."
       },
       "Examples": {},
       "SourceHash": "2fe78be146b6db7f22f0eda320ee048489d5bce2de476b81eb72a6cd275d6ab5"
@@ -250,8 +251,8 @@
       "Fields": {
         "Meaning": "Bất, không (tiền tố phủ định)",
         "PartOfSpeech": "Tiền tố",
-        "Explanation": "不（ふ）có nghĩa là bất, không (tiền tố phủ định).",
-        "UsageNotes": null
+        "Explanation": "Tiền tố phủ định đứng trước thành phần khác trong từ ghép Hán–Nhật. Tùy từ có thể dịch là không, bất hoặc thiếu.",
+        "UsageNotes": "Ví dụ bổ sung: この装置は停電時には使用不可能です。 → Thiết bị này không thể sử dụng khi mất điện."
       },
       "Examples": {},
       "SourceHash": "57880b6f861936062f2c7eb8370bea6f63b204e29a71b397a8c3d99990851d6a"
@@ -262,7 +263,7 @@
       "Fields": {
         "Meaning": "Lo lắng, bất an",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "不安（ふあん）có nghĩa là lo lắng, bất an.",
+        "Explanation": "Chỉ cảm giác lo lắng vì không biết điều gì sẽ xảy ra hoặc cảm thấy thiếu an toàn. 不安になる là trở nên lo lắng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -277,7 +278,7 @@
       "Fields": {
         "Meaning": "Phong cảnh",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "風景（ふうけい）có nghĩa là phong cảnh.",
+        "Explanation": "Chỉ cảnh vật nhìn thấy ở một nơi. Có thể là cảnh thiên nhiên, phố xá hoặc cảnh sinh hoạt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -292,12 +293,12 @@
       "Fields": {
         "Meaning": "Vợ chồng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "夫婦（ふうふ）có nghĩa là vợ chồng.",
+        "Explanation": "Chỉ hai người đã kết hôn và được xét như một cặp. ご夫婦 là cách gọi lịch sự.",
         "UsageNotes": null
       },
       "Examples": {
         "180462": "Tên cướp nhốt hai vợ chồng trong tầng hầm.",
-        "217025": "Mời anh chị cùng đến."
+        "217025": "Kính mời hai vợ chồng anh/chị cùng đến."
       },
       "SourceHash": "65c7cf403f3ccc5851d7fd610ae0a7db7c5c8129979aa4f25fe27d30b43007cd"
     }

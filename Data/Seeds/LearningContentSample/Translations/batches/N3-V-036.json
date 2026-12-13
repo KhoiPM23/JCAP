@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Phân biệt cách dùng 重大, 重要 và 主要. Đối chiếu nghĩa của 主婦 theo https://kotobank.jp/word/主婦-529270."
   ],
   "Entries": [
     {
@@ -12,12 +13,12 @@
       "Fields": {
         "Meaning": "Ùn tắc, tắc nghẽn",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "渋滞（じゅうたい）có nghĩa là ùn tắc, tắc nghẽn.",
+        "Explanation": "Chỉ tình trạng xe cộ di chuyển chậm hoặc ùn lại vì quá đông. 渋滞にはまる là mắc kẹt vì tắc đường.",
         "UsageNotes": null
       },
       "Examples": {
         "147991": "Tôi đến muộn vì tắc đường.",
-        "173191": "Hàng nghìn xe làm tắc nghẽn đường cao tốc."
+        "173191": "Đường cao tốc bị ùn tắc vì có hàng nghìn xe."
       },
       "SourceHash": "68f2a40649c9812b96431634728927eff6f330f1b786ca9409b8e45f2d3ecd07"
     },
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Quan trọng, nghiêm trọng",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "重大（じゅうだい）có nghĩa là quan trọng, nghiêm trọng.",
+        "Explanation": "Chỉ việc có tầm quan trọng lớn hoặc hậu quả nghiêm trọng. 重大な発見 là phát hiện quan trọng, còn 重大な事故 là tai nạn nghiêm trọng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,12 +43,12 @@
       "Fields": {
         "Meaning": "Nhà ở",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "住宅（じゅうたく）có nghĩa là nhà ở.",
+        "Explanation": "Chỉ nhà hoặc công trình để ở. 木造住宅 là nhà gỗ. 住宅事情 nói đến tình hình nhà ở.",
         "UsageNotes": null
       },
       "Examples": {
-        "148084": "Tình hình nhà ở có vẻ không khả quan chút nào.",
-        "200816": "Nếu được chọn, tôi muốn sống trong nhà gỗ."
+        "148084": "Tình hình nhà ở có vẻ chẳng mấy sáng sủa.",
+        "200816": "Nếu phải chọn thì tôi muốn sống trong một căn nhà gỗ."
       },
       "SourceHash": "99fb038e6f5c2a4c11a741adcbbea85cdf706eee7c3c1703ef351acc9822bc82"
     },
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Tập thể, nhóm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "集団（しゅうだん）có nghĩa là tập thể, nhóm.",
+        "Explanation": "Chỉ nhiều người hoặc vật tập hợp thành một nhóm. 集団で nghĩa là theo nhóm hoặc theo đoàn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Tập trung",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "集中（しゅうちゅう）có nghĩa là tập trung.",
+        "Explanation": "Chỉ việc dồn sự chú ý vào một việc hoặc việc người, vật tập trung ở một nơi. ～に集中する có thể dùng cho cả hai nghĩa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,12 +88,12 @@
       "Fields": {
         "Meaning": "Thu nhập",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "収入（しゅうにゅう）có nghĩa là thu nhập.",
+        "Explanation": "Chỉ tiền nhận được từ lương, kinh doanh hoặc nguồn khác. 収入 là tiền thu vào, còn 支出 là tiền chi ra.",
         "UsageNotes": null
       },
       "Examples": {
         "118899": "Ngoài lương, anh ấy còn có chút thu nhập khác.",
-        "148276": "Đừng sống vượt quá thu nhập."
+        "148276": "Đừng chi tiêu vượt quá thu nhập."
       },
       "SourceHash": "bc46e1890857416d66fe2d06d4abca08efb2a9b2eed45ff66062ee9a56a9cb68"
     },
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Cư dân",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "住民（じゅうみん）có nghĩa là cư dân.",
+        "Explanation": "Chỉ người sinh sống trong một địa phương hoặc khu vực. 住民の意見 là ý kiến của cư dân.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Quan trọng",
         "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "重要（じゅうよう）có nghĩa là quan trọng.",
+        "Explanation": "Diễn tả tính quan trọng hoặc thiết yếu của một điều. 重要な点 là điểm quan trọng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Sửa chữa",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "修理（しゅうり）có nghĩa là sửa chữa.",
+        "Explanation": "Chỉ việc sửa đồ hoặc thiết bị đã hỏng để dùng lại được. 車を修理する là sửa ô tô.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,11 +148,11 @@
       "Fields": {
         "Meaning": "Chủ nghĩa, nguyên tắc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "主義（しゅぎ）có nghĩa là chủ nghĩa, nguyên tắc.",
+        "Explanation": "Chỉ nguyên tắc một người kiên trì giữ hoặc học thuyết trong những từ như 民主主義, chủ nghĩa dân chủ.",
         "UsageNotes": null
       },
       "Examples": {
-        "104522": "Anh ấy không từ bỏ nguyên tắc của mình.",
+        "104522": "Anh ấy không chịu thay đổi nguyên tắc của mình.",
         "205124": "Điều đó trái với nguyên tắc của tôi."
       },
       "SourceHash": "ee70fba2a1ec89a93439c48683245022e26f60da1999021b62d4603a8ed5e130"
@@ -162,12 +163,12 @@
       "Fields": {
         "Meaning": "Lưu trú, nghỉ qua đêm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "宿泊（しゅくはく）có nghĩa là lưu trú, nghỉ qua đêm.",
+        "Explanation": "Chỉ việc nghỉ lại một hoặc nhiều đêm tại nơi ở tạm như khách sạn. 宿泊先 là nơi lưu trú.",
         "UsageNotes": null
       },
       "Examples": {
         "110940": "Anh ấy gọi điện đến khách sạn để đặt chỗ nghỉ.",
-        "235023": "Tôi muốn đặt chỗ nghỉ cho sáu người."
+        "235023": "Tôi muốn xin chỗ nghỉ qua đêm cho sáu người."
       },
       "SourceHash": "73e83d0d54a205a8cd49b4a175acb35f5d29fe84e15f0736acaabe42ef9e41fd"
     },
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Phẫu thuật",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "手術（しゅじゅつ）có nghĩa là phẫu thuật.",
+        "Explanation": "Chỉ ca phẫu thuật. 手術を受ける là trải qua phẫu thuật, còn 手術をする có thể là thực hiện phẫu thuật hoặc, với chủ thể là bệnh nhân, đi phẫu thuật.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Thủ tướng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "首相（しゅしょう）có nghĩa là thủ tướng.",
+        "Explanation": "Chỉ người đứng đầu chính phủ trong những nước có chức thủ tướng. Trong tiếng Nhật, 首相 thường dùng để gọi tắt 内閣総理大臣 khi nói về Nhật Bản.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,12 +208,12 @@
       "Fields": {
         "Meaning": "Phương tiện, biện pháp",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "手段（しゅだん）có nghĩa là phương tiện, biện pháp.",
+        "Explanation": "Chỉ cách thức hoặc phương tiện dùng để đạt mục đích. 交通手段 là phương tiện đi lại.",
         "UsageNotes": null
       },
       "Examples": {
         "140864": "Vẫn còn biện pháp chưa được thử.",
-        "170798": "Máy bay là phương tiện đi lại nhanh nhất."
+        "170798": "Máy bay là phương tiện nhanh nhất khi cần đi gấp."
       },
       "SourceHash": "d5ad2302aafc770b13b0e130494761bb05894f653bad961906fe0e00275acd63"
     },
@@ -220,9 +221,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "21f9e28b1c",
       "Fields": {
-        "Meaning": "Khẳng định, chủ trương, yêu sách",
+        "Meaning": "Khẳng định, lập luận, chủ trương, ý kiến",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "主張（しゅちょう）có nghĩa là khẳng định, chủ trương, yêu sách.",
+        "Explanation": "Chỉ sự bày tỏ rõ hoặc bảo vệ một lập trường, quyền hay quan điểm. 権利を主張する là khẳng định quyền của mình.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Quê quán, xuất thân",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "出身（しゅっしん）có nghĩa là quê quán, xuất thân.",
+        "Explanation": "Chỉ nơi một người đến từ hoặc cơ sở đào tạo mà người đó từng theo học. ～出身です thường dùng khi giới thiệu quê quán.",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,12 +253,12 @@
       "Fields": {
         "Meaning": "Xuất bản",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "出版（しゅっぱん）có nghĩa là xuất bản.",
+        "Explanation": "Chỉ việc phát hành sách hoặc ấn phẩm để công chúng đọc. 出版の自由 là quyền tự do xuất bản.",
         "UsageNotes": null
       },
       "Examples": {
         "142387": "Ngày xưa không có tự do xuất bản.",
-        "202670": "Cuối cùng cuốn sách đó cũng được xuất bản."
+        "202670": "Cuối cùng cũng xuất bản được cuốn sách đó."
       },
       "SourceHash": "e718d50505da5f1742641f56feec4fbd000e889b5f444d5d44b81a4046210d1a"
     },
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Thủ đô",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "首都（しゅと）có nghĩa là thủ đô.",
+        "Explanation": "Chỉ thành phố giữ vai trò trung tâm chính trị của một quốc gia.",
         "UsageNotes": null
       },
       "Examples": {
@@ -280,9 +281,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d312849382",
       "Fields": {
-        "Meaning": "Người nội trợ, bà nội trợ",
+        "Meaning": "Người phụ nữ quán xuyến việc nhà, bà nội trợ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "主婦（しゅふ）có nghĩa là người nội trợ, bà nội trợ.",
+        "Explanation": "Theo cách dùng thông thường, chỉ người phụ nữ đảm nhiệm việc quản lý sinh hoạt trong gia đình. Từ đồng âm 主夫 chỉ nam giới đảm nhiệm vai trò tương tự.",
         "UsageNotes": null
       },
       "Examples": {
@@ -297,12 +298,12 @@
       "Fields": {
         "Meaning": "Chính, chủ yếu",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "主要（しゅよう）có nghĩa là chính, chủ yếu.",
+        "Explanation": "Bổ nghĩa cho thành phần chính hoặc quan trọng nhất trong một tập hợp, như 主要作物 là cây trồng chủ lực.",
         "UsageNotes": null
       },
       "Examples": {
         "85172": "Nghèo đói vẫn là một nguyên nhân chính dẫn đến tội phạm.",
-        "122595": "Lúa là cây trồng chính ở Nhật Bản."
+        "122595": "Lúa là cây trồng chủ lực của Nhật Bản."
       },
       "SourceHash": "3043c31a86eb463e3775d1b1562b033476acc66374a469217ea296f4459d4445"
     }

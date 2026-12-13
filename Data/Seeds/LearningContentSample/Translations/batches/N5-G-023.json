@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn.",
+    "Rà soát lần hai 5 mục và 10 ví dụ Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -13,7 +14,7 @@
         "Meaning": "B hơn A về một đặc điểm",
         "Formation": "A ＋ より ＋ B ＋ のほうが ＋ tính từ\nB ＋ のほうが ＋ A ＋ より ＋ tính từ",
         "Explanation": "より đánh dấu mốc so sánh A. のほうが nêu phía B là phía nổi trội về đặc điểm được nói đến.",
-        "UsageNotes": null
+        "UsageNotes": "Đổi các đối tượng gắn với より và のほうが sẽ đảo chiều so sánh. Khi muốn nêu mức cao nhất trong một nhóm, có thể dùng 一番."
       },
       "Examples": {
         "yori-hou-ga:example:1": "Tàu điện nhanh hơn xe buýt.",
@@ -28,7 +29,7 @@
         "Meaning": "Cách chia động từ nhóm 2",
         "Formation": "Gốc động từ ＋ る／ない／た／ます",
         "Explanation": "Với động từ nhóm 2, bỏ る cuối để lấy gốc rồi thêm đuôi cần dùng. 見る thành 見ます, còn 食べる thành 食べませんでした ở phủ định quá khứ lịch sự.",
-        "UsageNotes": null
+        "UsageNotes": "Không phải động từ nào kết thúc bằng る cũng thuộc nhóm 2. Chẳng hạn, 帰る và 入る thuộc nhóm 1. Với 食べる, chỉ bỏ る: 食べる → 食べない."
       },
       "Examples": {
         "ru-verbs:example:1": "Tôi xem ti vi mỗi tối.",
@@ -40,10 +41,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "wo",
       "Fields": {
-        "Meaning": "Đánh dấu tân ngữ hoặc nơi đi qua",
+        "Meaning": "Đánh dấu tân ngữ, nơi đi qua hoặc nơi rời đi",
         "Formation": "Danh từ ＋ を ＋ tha động từ\nNơi chốn ＋ を ＋ động từ di chuyển",
-        "Explanation": "を có thể đánh dấu vật chịu tác động hoặc nơi đi qua khi di chuyển. Trợ từ を thường đọc là お.",
-        "UsageNotes": null
+        "Explanation": "を đánh dấu vật chịu tác động, như 新聞を読む (đọc báo). Với một số động từ di chuyển, nó đánh dấu nơi đi qua hoặc nơi rời đi, như 公園を散歩する (đi dạo trong công viên) và 家を出る (ra khỏi nhà).",
+        "UsageNotes": "Trợ từ này viết là を và thường đọc là お. Phân biệt ドアを開ける (mở cửa) với ドアが開く (cửa mở ra)."
       },
       "Examples": {
         "wo:example:1": "Sáng nào tôi cũng đọc báo.",
@@ -58,7 +59,7 @@
         "Meaning": "Xin cho tôi một thứ",
         "Formation": "Danh từ ＋ をください",
         "Explanation": "Dùng をください khi xin, gọi món hoặc mua thứ gì. Danh từ trước を nêu thứ muốn nhận.",
-        "UsageNotes": null
+        "UsageNotes": "Có thể thêm số lượng, như 切符を二枚ください (cho tôi hai vé). Khi nhờ người nghe làm việc gì, dùng động từ thể て ＋ ください, như 待ってください (vui lòng đợi)."
       },
       "Examples": {
         "wo-kudasai:example:1": "Xin lỗi, cho tôi xin nước với ạ.",
@@ -73,7 +74,7 @@
         "Meaning": "Giải thích, nêu bối cảnh hoặc hỏi lý do",
         "Formation": "Động từ hoặc tính từ đuôi い thể thông thường ＋ んです／のです\nDanh từ hoặc gốc tính từ đuôi な ＋ なんです／なのです",
         "Explanation": "Mẫu này đưa thêm lời giải thích hoặc bối cảnh. Trong câu hỏi, nó có thể đề nghị người nghe giải thích tình huống.",
-        "UsageNotes": null
+        "UsageNotes": "んです là dạng rút gọn thường dùng trong hội thoại của のです. Sau danh từ hoặc tính từ đuôi な ở dạng khẳng định hiện tại, giữ な, như 病気なんです (tôi đang bị bệnh)."
       },
       "Examples": {
         "ndesu:example:1": "Tại sao anh/chị đến muộn ạ?",

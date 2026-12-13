@@ -1,0 +1,86 @@
+{
+  "Status": "reviewed-by-agent",
+  "Kind": "Vocabularies",
+  "Level": "N3",
+  "PreviouslyLocalized": true,
+  "ReviewNotes": [
+    "Rà soát lần hai 5 từ và 10 câu ví dụ đã có bản dịch trong seed ban đầu. Đối chiếu nghĩa với OpenJLPT và bản dịch với câu tiếng Nhật gốc."
+  ],
+  "Entries": [
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "999fa2ee16",
+      "Fields": {
+        "Meaning": "Xác nhận, kiểm tra để biết chắc",
+        "PartOfSpeech": "Danh từ, động từ với する, tha động từ",
+        "Explanation": "Kiểm tra lại một thông tin hoặc tình trạng để biết chắc. Dùng ～を確認する với đối tượng cần kiểm tra, chẳng hạn 予約を確認する (xác nhận đặt chỗ) hoặc 時間を確認する (kiểm tra giờ).",
+        "UsageNotes": "確認する có thể chỉ việc nhìn lại để biết chắc thông tin, như 時計を確認する (xem lại đồng hồ)."
+      },
+      "Examples": {
+        "76068": "Nhìn đồng hồ thì vừa đúng 21 giờ.",
+        "78975": "Việc đặt chỗ đã được xác nhận."
+      },
+      "SourceHash": "3b94800f74597628a1d839964d5061daebbcf5b8c40061d86da10ee814f2e715"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "c8ca17553a",
+      "Fields": {
+        "Meaning": "Môi trường, điều kiện xung quanh",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "Chỉ các điều kiện tự nhiên, xã hội hoặc vật chất ảnh hưởng đến con người hay sinh vật. 自然環境 là môi trường tự nhiên; 職場環境 là môi trường làm việc.",
+        "UsageNotes": "環境に慣れる nghĩa là quen với môi trường. 環境問題 thường chỉ các vấn đề về môi trường tự nhiên."
+      },
+      "Examples": {
+        "103825": "Anh ấy nhanh chóng thích nghi với môi trường mới.",
+        "183897": "Những biến đổi của môi trường đã dẫn đến sự xuất hiện của loài mới."
+      },
+      "SourceHash": "17af0432380a6587dccac13800ea852f136671218ea9381cae047b60a07ee074"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "8a5bd5d9d1",
+      "Fields": {
+        "Meaning": "Quản lý, trông nom, kiểm soát",
+        "PartOfSpeech": "Danh từ, động từ với する, tha động từ",
+        "Explanation": "Theo dõi, tổ chức hoặc duy trì một đối tượng trong tình trạng phù hợp. Dùng cho tài sản, công việc hoặc tình trạng cá nhân, như 財産管理 (quản lý tài sản) và 健康管理 (chăm sóc, theo dõi sức khỏe).",
+        "UsageNotes": "～の管理を任せる nghĩa là giao việc quản lý thứ gì cho ai."
+      },
+      "Examples": {
+        "118595": "Tôi đã giao cho anh ấy việc quản lý tài sản.",
+        "210750": "Công viên đó do thành phố quản lý."
+      },
+      "SourceHash": "ef35fcf4cb001e0aedf62ae68318810ea6376527c8103b41234a2cb05087c496"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "23ba87bda6",
+      "Fields": {
+        "Meaning": "Hợp tác, góp sức, hỗ trợ",
+        "PartOfSpeech": "Danh từ, động từ với する, tự động từ",
+        "Explanation": "Cùng góp sức để hoàn thành một việc, hoặc hỗ trợ một hoạt động. Dùng ～と協力する khi nêu người cùng hợp tác và ～に協力する khi nêu việc mình hỗ trợ.",
+        "UsageNotes": "ご協力をお願いします là cách lịch sự để đề nghị người khác phối hợp."
+      },
+      "Examples": {
+        "97296": "Họ mong bạn hợp tác.",
+        "97330": "Họ đã hợp sức hoàn thành bức tranh đó."
+      },
+      "SourceHash": "51ac1541c24a7dd9e7f08b5a7319158d7375b1c40e5145531854a6409788d1ad"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "ce2ba9fec2",
+      "Fields": {
+        "Meaning": "Tham gia, tham dự",
+        "PartOfSpeech": "Danh từ, động từ với する, tự động từ",
+        "Explanation": "Góp mặt hoặc cùng thực hiện một hoạt động có tổ chức, chẳng hạn cuộc họp, sự kiện hay cuộc thi. Sự kiện đi với に, như 会議に参加する (tham dự cuộc họp).",
+        "UsageNotes": "参加者 là người tham gia; 参加費 là phí tham dự."
+      },
+      "Examples": {
+        "87076": "Cô ấy đã tham gia một cuộc thi sắc đẹp.",
+        "232117": "Bạn có tham gia thi đấu không?"
+      },
+      "SourceHash": "198c7272787221f5448770971d80625e2f95999366e9a6d27c68409a14b03aac"
+    }
+  ]
+}
