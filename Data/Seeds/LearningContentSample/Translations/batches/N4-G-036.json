@@ -3,7 +3,9 @@
   "Level": "N4",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nội dung tiếng Việt, cấu trúc hoặc từ loại, ghi chú và toàn bộ câu ví dụ. Đối chiếu ように祈る và ように言う tại https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201310.html và ようにする tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00105/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu ように chỉ mục tiêu, lời dặn và lời mong ước với Japan Foundation tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00057/ja/render.do."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "you-ni-te-hoshii",
       "Fields": {
         "Meaning": "Muốn ai làm gì để đạt một kết quả",
-        "Formation": "Động từ thể từ điển hoặc ない ＋ ように、động từ thể て ＋ ほしい",
-        "Explanation": "Vế ように nêu mục đích, còn てほしい nêu hành động muốn người khác thực hiện.",
-        "UsageNotes": null
+        "Formation": "Trạng thái hoặc kết quả mong muốn ＋ ように ＋ động từ thể て ＋ ほしい\nCó thể nêu người được mong thực hiện bằng に",
+        "Explanation": "Vế ように nêu kết quả muốn đạt hoặc điều muốn tránh. Vế ～てほしい nói việc người nói mong người khác làm.",
+        "UsageNotes": "Trước ように thường là mục tiêu hoặc kết quả như 間に合うように (để kịp giờ) hay 遅れないように (để khỏi muộn). ～てほしい nói việc mình mong người khác làm. Để nói mong họ đừng làm gì, dùng ～ないでほしい."
       },
       "Examples": {
         "you-ni-te-hoshii:example:1": "Tôi muốn công viên được dọn sạch để trẻ em yên tâm vui chơi.",
@@ -26,9 +28,9 @@
       "ExternalId": "you-ni-iu",
       "Fields": {
         "Meaning": "Dặn, bảo ai làm gì",
-        "Formation": "Người nghe ＋ に ＋ động từ thể từ điển hoặc ない ＋ ように言う",
-        "Explanation": "Thuật lại lời yêu cầu hoặc dặn dò. ように言われる nghĩa là được hoặc bị dặn.",
-        "UsageNotes": null
+        "Formation": "Người nhận lời dặn ＋ に ＋ động từ thể từ điển hoặc ない ＋ ように言う\nNgười đưa lời dặn ＋ に ＋ động từ ＋ ように言われる",
+        "Explanation": "Thuật lại yêu cầu hoặc lời dặn theo cách gián tiếp. Trong dạng bị động, に chỉ người đã dặn.",
+        "UsageNotes": "Dặn đừng làm thì dùng thể ない, như 遅れないように言う (dặn đừng đến muộn). Có thể dùng ～ように頼む hoặc ～ように伝える để nhờ hay chuyển lời. Nếu nhắc nguyên văn lời nói, đặt lời đó trong 「…」 rồi dùng と言う."
       },
       "Examples": {
         "you-ni-iu:example:1": "Giáo viên dặn học sinh luyện kanji mỗi ngày.",
@@ -41,13 +43,13 @@
       "ExternalId": "you-ni-inoru",
       "Fields": {
         "Meaning": "Cầu mong, mong sao",
-        "Formation": "Động từ thể từ điển hoặc ない ＋ ように祈る／ように願う",
-        "Explanation": "Nêu điều hy vọng sẽ thành hiện thực.",
-        "UsageNotes": null
+        "Formation": "Mệnh đề chỉ điều mong muốn, thường có động từ thể khả năng, thể từ điển hoặc thể ない ＋ ように祈る／ように願う",
+        "Explanation": "Nêu điều người nói cầu mong sẽ thành hiện thực. 祈る có sắc thái cầu nguyện hoặc cầu mong, còn 願う diễn tả mong ước.",
+        "UsageNotes": "Thường cầu mong một kết quả khó tự quyết định, như 合格できるように祈る (cầu mong thi đỗ). Khi chúc trực tiếp, có thể lược 祈る và kết câu bằng ～ますように, như 早くよくなりますように (mong bạn mau khỏe)."
       },
       "Examples": {
         "you-ni-inoru:example:1": "Tôi cầu mong gia đình luôn khỏe mạnh.",
-        "you-ni-inoru:example:2": "Tôi mong đội mình thắng trận ngày mai."
+        "you-ni-inoru:example:2": "Tôi mong sẽ thắng trận đấu ngày mai."
       },
       "SourceHash": "2fd21b1943cca5848bdac533dd91f6d2d94338ced47b3254f3ab784cc334366a"
     },
@@ -56,9 +58,9 @@
       "ExternalId": "you-ni-suru",
       "Fields": {
         "Meaning": "Cố gắng làm, chú ý để",
-        "Formation": "Động từ thể từ điển hoặc ない ＋ ようにする",
-        "Explanation": "Diễn tả việc chủ động chú ý hoặc xây dựng thói quen. ようにしている nói về nỗ lực đang duy trì.",
-        "UsageNotes": null
+        "Formation": "Động từ thể từ điển hoặc thể ない ＋ ようにする／ようにしている",
+        "Explanation": "Diễn tả nỗ lực chủ động làm hoặc tránh một việc. ～ようにしている nói điều đang cố duy trì như một thói quen.",
+        "UsageNotes": "～ようにする nói nỗ lực của chủ thể. ～ようになる nói sự thay đổi đã hoặc sẽ hình thành."
       },
       "Examples": {
         "you-ni-suru:example:1": "Vì sức khỏe, tôi cố gắng không ăn quá nhiều đồ ngọt.",
@@ -72,8 +74,8 @@
       "Fields": {
         "Meaning": "Dự định, theo lịch sẽ",
         "Formation": "Động từ thể từ điển hoặc ない ＋ 予定だ／danh từ ＋ の予定だ",
-        "Explanation": "Nêu kế hoạch hoặc lịch trình đã được sắp xếp.",
-        "UsageNotes": null
+        "Explanation": "Nêu kế hoạch hoặc lịch trình dự kiến. Chủ thể có thể là một người dự định làm việc gì hoặc một sự kiện đã được xếp lịch.",
+        "UsageNotes": "～ようと思う thường nói ý định cá nhân. ～予定だ có thể dùng cho cả lịch trình như giờ bắt đầu một cuộc họp."
       },
       "Examples": {
         "yotei-da:example:1": "Tháng sau tôi dự định đi du lịch Kyoto.",

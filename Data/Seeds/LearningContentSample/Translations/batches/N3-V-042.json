@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 勧める và 進める theo https://www.kanjipedia.jp/sakuin/doukunigi/items/0003800500, cách đọc 正（せい）tại https://kotobank.jp/jeword/正 và 背（せい）tại https://opac.ryukoku.ac.jp/iwjs0005opc/bdyview.do?bodyid=BD00000588. Bổ sung ví dụ theo cách đọc của mục từ. Mục không có câu ví dụ từ nguồn: 背."
   ],
   "Entries": [
     {
@@ -12,12 +13,12 @@
       "Fields": {
         "Meaning": "Trải qua, dành thời gian",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "過ごす（すごす）có nghĩa là trải qua, dành thời gian.",
+        "Explanation": "Dùng với thời gian, ngày lễ hoặc hoàn cảnh để nói mình trải qua khoảng thời gian đó như thế nào. お元気でお過ごしですか là lời hỏi thăm sức khỏe lịch sự.",
         "UsageNotes": null
       },
       "Examples": {
-        "227186": "Tôi hy vọng anh chị vẫn khỏe.",
-        "229408": "Bạn có một mùa Giáng sinh vui vẻ không?"
+        "227186": "Tôi mong anh/chị vẫn khỏe.",
+        "229408": "Bạn đón Giáng sinh vui chứ?"
       },
       "SourceHash": "5e1f7448b156dcbb38b7558696e4623e45d28ab95b36e4f5ec89e6c86bd666c5"
     },
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Cơ bắp, đường gân, cốt truyện, nguồn tin",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "筋（すじ）có nghĩa là cơ bắp, đường gân, cốt truyện, nguồn tin.",
+        "Explanation": "Chỉ gân, thớ hoặc đường dài hẹp. Theo nghĩa bóng, 物語の筋 là cốt truyện, còn 別の筋から聞く là nghe từ một nguồn khác.",
         "UsageNotes": null
       },
       "Examples": {
@@ -40,9 +41,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "5a0ee38ab2",
       "Fields": {
-        "Meaning": "Khuyên, đề nghị",
+        "Meaning": "Khuyên, khuyến khích, mời dùng",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "勧める（すすめる）có nghĩa là khuyên, đề nghị.",
+        "Explanation": "Dùng khi khuyên ai làm một việc hoặc mời ai dùng thứ gì, như お茶を勧める. 薦める thường dùng khi giới thiệu người hay món đồ phù hợp, còn 進める chỉ làm cho sự việc tiến lên.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,12 +58,12 @@
       "Fields": {
         "Meaning": "Tiến hành, thúc đẩy",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "進める（すすめる）có nghĩa là tiến hành, thúc đẩy.",
+        "Explanation": "Chỉ chủ động đưa công việc hoặc kế hoạch tiến lên. 進む là tự tiến triển, còn 進める có thể dùng với đối tượng đi cùng を.",
         "UsageNotes": null
       },
       "Examples": {
         "211238": "Kế hoạch đang được tiến hành.",
-        "221779": "Hãy tiếp tục đẩy nhanh công việc này."
+        "221779": "Hãy đẩy nhanh công việc này."
       },
       "SourceHash": "46b689cb9438cf0e7cf36c15335b813e9746dd8411db52f494b599ebc17a428a"
     },
@@ -72,12 +73,12 @@
       "Fields": {
         "Meaning": "Ngôi sao, người nổi tiếng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "スター（スター）có nghĩa là ngôi sao, người nổi tiếng.",
+        "Explanation": "Chỉ người nổi tiếng hoặc nổi bật trong nghệ thuật, thể thao hay lĩnh vực khác. 映画スター là ngôi sao điện ảnh.",
         "UsageNotes": null
       },
       "Examples": {
         "89935": "Cuối cùng cô ấy trở thành ngôi sao điện ảnh.",
-        "214687": "Cầu thủ bóng chày nổi tiếng thường được xin chữ ký."
+        "214687": "Các ngôi sao bóng chày thường được xin chữ ký."
       },
       "SourceHash": "282106cd5197644198c269297b9c096fae9d64e9992359ead478969695942142"
     },
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Phong cách, kiểu dáng, vóc dáng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "スタイル（スタイル）có nghĩa là phong cách, kiểu dáng, vóc dáng.",
+        "Explanation": "Chỉ phong cách, kiểu dáng hoặc vóc dáng. Trong 車のスタイル, từ này chỉ kiểu dáng ô tô. Với スタイルがいい, nó thường nói về vóc dáng đẹp.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Quầy, trạm, chân đỡ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "スタンド（スタンド）có nghĩa là quầy, trạm, chân đỡ.",
+        "Explanation": "Tùy ngữ cảnh, từ này có thể chỉ chân đỡ, quầy hoặc trạm. スタンド đứng riêng trong lời nói về xe thường là trạm xăng, còn 電気スタンド là đèn bàn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Đau đầu, cơn đau đầu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "頭痛（ずつう）có nghĩa là đau đầu, cơn đau đầu.",
+        "Explanation": "Chỉ triệu chứng đau đầu. 頭痛がする có nghĩa là thấy đau đầu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Suốt, liên tục, hơn hẳn",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "ずっと（ずっと）có nghĩa là suốt, liên tục, hơn hẳn.",
+        "Explanation": "Chỉ sự kéo dài liên tục trong thời gian. Trong mẫu Aよりずっと…, từ này nhấn mạnh mức độ hơn hẳn so với A.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Đẹp, tuyệt, dễ mến",
         "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "すてき（すてき）có nghĩa là đẹp, tuyệt, dễ mến.",
+        "Explanation": "Dùng để khen người, vật, nơi chốn hoặc trải nghiệm là đẹp, dễ mến hoặc tuyệt vời. Cũng có thể viết là 素敵.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Đã, rồi",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "既に（すでに）có nghĩa là đã, rồi.",
+        "Explanation": "Cho biết một việc đã xảy ra hoặc một trạng thái đã có từ trước thời điểm đang nói. Thường gặp trong văn viết và lời nói trang trọng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Tức là, nói cách khác",
         "PartOfSpeech": "Liên từ",
-        "Explanation": "すなわち（すなわち）có nghĩa là tức là, nói cách khác.",
+        "Explanation": "Dùng để diễn đạt lại, giải thích cụ thể hơn hoặc cho biết hai cách nói chỉ cùng một điều.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Bài phát biểu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "スピーチ（スピーチ）có nghĩa là bài phát biểu.",
+        "Explanation": "Chỉ bài nói trước người nghe, chẳng hạn trong buổi lễ hay một sự kiện. スピーチを頼む là nhờ ai phát biểu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -206,8 +207,8 @@
       "ExternalId": "1dbd5b263b",
       "Fields": {
         "Meaning": "Tất cả, toàn bộ",
-        "PartOfSpeech": "Phó từ",
-        "Explanation": "全て（すべて）có nghĩa là tất cả, toàn bộ.",
+        "PartOfSpeech": "Danh từ, phó từ",
+        "Explanation": "Chỉ toàn bộ người, vật hoặc điều đã được nêu. 全ての～ là tất cả ～, còn 全て送った nghĩa là đã gửi hết.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Làm xong, hoàn tất",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "済ませる（すませる）có nghĩa là làm xong, hoàn tất.",
+        "Explanation": "Chỉ chủ động làm cho một việc xong, như ăn xong, làm xong bài tập hoặc thanh toán xong. 済む chỉ trạng thái việc đã xong.",
         "UsageNotes": null
       },
       "Examples": {
@@ -235,9 +236,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "5ddec3e77f",
       "Fields": {
-        "Meaning": "Sắc, nhạy bén, dữ dội",
+        "Meaning": "Sắc, nhạy bén, nhói",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "鋭い（するどい）có nghĩa là sắc, nhạy bén, dữ dội.",
+        "Explanation": "Chỉ cạnh hoặc mũi sắc, giác quan hay nhận xét nhạy bén, hoặc cảm giác đau đột ngột và nhói.",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Do, tại, lỗi của",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "せい（せい）có nghĩa là do, tại, lỗi của.",
+        "Explanation": "Dùng trong ～のせいで hoặc ～のせいだ để quy nguyên nhân, thường là nguyên nhân của kết quả xấu. Cách dùng này có thể hàm ý trách móc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -266,8 +267,8 @@
       "ExternalId": "cde24ec2dd",
       "Fields": {
         "Meaning": "Bản tính, tính chất, giới tính",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "性（せい）có nghĩa là bản tính, tính chất, giới tính.",
+        "PartOfSpeech": "Danh từ, hậu tố",
+        "Explanation": "Chỉ giới tính hoặc tính chất. Dùng như hậu tố trong các từ như 安全性 để nói về một đặc tính của sự vật.",
         "UsageNotes": null
       },
       "Examples": {
@@ -280,10 +281,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "735842741b",
       "Fields": {
-        "Meaning": "Sự đúng đắn, chính, chính thức",
-        "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "Hai câu nguồn dùng 正しい (đúng) và 正す (sửa cho đúng), đều là từ cùng gốc với 正.",
-        "UsageNotes": null
+        "Meaning": "Sự đúng đắn, chính thức, dương (trong toán)",
+        "PartOfSpeech": "Danh từ, tiền tố",
+        "Explanation": "Đọc せい trong các từ như 正会員, hội viên chính thức, và 正の数, số dương. Hai ví dụ nguồn dùng 正しい và 正す, là hai từ cùng chữ Hán.",
+        "UsageNotes": "Ví dụ đúng theo cách đọc せい: ゼロより大きい数は正の数だ。 → Số lớn hơn 0 là số dương."
       },
       "Examples": {
         "117575": "Mọi điều anh ấy nói đều đúng.",
@@ -295,10 +296,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e7e5bb3758",
       "Fields": {
-        "Meaning": "Lưng, chiều cao",
+        "Meaning": "Chiều cao, tầm vóc (đọc せい)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "背 có thể chỉ lưng hoặc chiều cao. 背が高い nghĩa là cao, còn 背を向ける là quay lưng.",
-        "UsageNotes": null
+        "Explanation": "Đọc せい khi nói về chiều cao trong những cụm như 背比べ. Khi chỉ phần lưng, chữ này thường đọc せ, như 背を向ける là quay lưng.",
+        "UsageNotes": "Ví dụ bổ sung: 兄弟で背比べをした。 → Anh em tôi đứng so chiều cao với nhau."
       },
       "Examples": {},
       "SourceHash": "0f46babe95a25244ff820594537ba509526cce36f6f1fb4badf651a04df00faa"

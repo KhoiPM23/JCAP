@@ -3,20 +3,22 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
       "SourceKey": "nihongo-mono",
       "ExternalId": "seizei",
       "Fields": {
-        "Meaning": "Nhiều nhất, cùng lắm",
-        "Formation": "せいぜい ＋ số lượng hoặc mức độ",
-        "Explanation": "Đặt giới hạn trên theo ước tính của người nói.",
-        "UsageNotes": null
+        "Meaning": "Nhiều nhất, cùng lắm, hết mức",
+        "Formation": "せいぜい ＋ cụm chỉ lượng, thời gian hoặc mức độ\nせいぜい ＋ động từ chỉ nỗ lực",
+        "Explanation": "Đặt mức cao nhất hoặc mức tốt nhất mà người nói nghĩ có thể đạt được trong hoàn cảnh đó. Trước động từ chỉ nỗ lực, có thể mang nghĩa «hết sức», đôi khi nghe mỉa mai.",
+        "UsageNotes": "Khi nói về lượng, せいぜい thường hàm ý mức cao nhất cũng chỉ đến đó. Trước lời động viên như せいぜい頑張って, sắc thái tùy quan hệ và giọng nói, đôi khi nghe mỉa mai."
       },
       "Examples": {
-        "seizei:example:1": "Công việc này mà làm gấp thì chắc sẽ xong trong vòng một tuần là cùng.",
+        "seizei:example:1": "Dù làm gấp thì chắc cũng phải mất khoảng một tuần mới xong việc này.",
         "seizei:example:2": "Dù đi du lịch được trong kỳ nghỉ hè thì cũng chỉ hai, ba chuyến là cùng."
       },
       "SourceHash": "eed30cc2e944d686e446ff6471edbc39bf728d4f8a6bb719ae8e205d777fd6f7"
@@ -26,9 +28,9 @@
       "ExternalId": "sei-de",
       "Fields": {
         "Meaning": "Do, tại, vì… mà",
-        "Formation": "Danh từ ＋ のせいで／mệnh đề bổ nghĩa ＋ せいで",
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường ＋ せいで\nTính từ đuôi な ＋ なせいで／danh từ ＋ のせいで",
         "Explanation": "Quy một kết quả không mong muốn cho nguyên nhân ở trước.",
-        "UsageNotes": null
+        "UsageNotes": "Có thể mang sắc thái đổ lỗi khi nguyên nhân là một người hoặc hành động của họ. Khi nói về một nguyên nhân khách quan như mưa lớn, có thể dịch đơn giản là «do»."
       },
       "Examples": {
         "sei-de:example:1": "Vì tối qua thức khuya nên sáng nay tôi đau đầu.",
@@ -40,10 +42,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "sekkaku",
       "Fields": {
-        "Meaning": "Đã cất công, đúng dịp quý",
+        "Meaning": "Đã cất công, hiếm hoi mới có dịp",
         "Formation": "せっかく ＋ mệnh đề／せっかくの ＋ danh từ",
         "Explanation": "Nhấn mạnh công sức hoặc cơ hội đáng quý, thường kèm lời tận dụng cơ hội hay tiếc nuối.",
-        "UsageNotes": null
+        "UsageNotes": "せっかく～のだから thường dẫn đến lời đề nghị tận dụng cơ hội. せっかく～のに thường bày tỏ tiếc nuối vì công sức hoặc cơ hội không đem lại kết quả mong đợi."
       },
       "Examples": {
         "sekkaku:example:1": "Đã cất công đến Kyoto rồi thì mình đi thăm các chùa nhé.",
@@ -57,8 +59,8 @@
       "Fields": {
         "Meaning": "Đối tượng trước, đối tượng sau",
         "Formation": "Nêu A và B, rồi dùng 前者／後者 ＋ は／のほうが",
-        "Explanation": "前者 thay cho A, còn 後者 thay cho B theo thứ tự đã nêu.",
-        "UsageNotes": null
+        "Explanation": "Sau khi nêu hai đối tượng, dùng 前者 để chỉ đối tượng được nêu trước và 後者 để chỉ đối tượng được nêu sau. Thường gặp trong văn viết hoặc khi trình bày so sánh.",
+        "UsageNotes": "前者（ぜんしゃ） và 後者（こうしゃ） dùng để nhắc lại hai đối tượng theo thứ tự đã nêu. Nếu đoạn có nhiều đối tượng, gọi tên cụ thể sẽ rõ nghĩa hơn."
       },
       "Examples": {
         "zensha-kousha:example:1": "Giữa chó và mèo, tôi nghĩ chó dễ chăm hơn.",
@@ -71,13 +73,13 @@
       "ExternalId": "sou-suru-to",
       "Fields": {
         "Meaning": "Làm vậy thì, khi đó",
-        "Formation": "Câu hướng dẫn ＋ そうすると ＋ kết quả",
-        "Explanation": "Chỉ kết quả có thể xảy ra khi làm theo bước vừa nêu.",
-        "UsageNotes": null
+        "Formation": "Câu nêu hành động hoặc điều kiện。そうすると、＋ hệ quả",
+        "Explanation": "Lấy tình huống vừa nêu làm điều kiện rồi nói điều sẽ xảy ra khi làm theo hoặc khi điều kiện đó đúng.",
+        "UsageNotes": "そう trong そうすると chỉ lại cách làm hoặc điều kiện vừa nói, nên có thể dịch «làm vậy thì» hoặc «nếu thế thì». Khi kể một việc phát sinh ngay sau việc trước, すると thường tự nhiên."
       },
       "Examples": {
         "sou-suru-to:example:1": "Hãy tập thể dục mỗi ngày. Làm vậy thì cơ thể sẽ khỏe hơn.",
-        "sou-suru-to:example:2": "Bỏ tiền vào đây. Khi đó vé sẽ chạy ra."
+        "sou-suru-to:example:2": "Bỏ tiền vào đây thì vé sẽ nhả ra."
       },
       "SourceHash": "c7059798e2fff1e27d97bbfd1933073372329dcabb93082af78fc5ef5469d3a5"
     }

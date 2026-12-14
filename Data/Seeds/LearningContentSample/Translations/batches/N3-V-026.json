@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Làm rõ các mục đồng âm 効果, 硬貨 và 高価. Giữ chữ あび trong bản dịch câu nguồn vì câu đứng riêng chưa đủ ngữ cảnh để diễn giải."
   ],
   "Entries": [
     {
@@ -12,12 +13,12 @@
       "Fields": {
         "Meaning": "Đậm, đặc, dày",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "濃い（こい）có nghĩa là đậm, đặc, dày.",
+        "Explanation": "Miêu tả màu hoặc vị đậm, dung dịch đặc hoặc vật chất có mật độ cao, như 濃い霧 là sương mù dày. Từ đối nghĩa thường gặp là 薄い.",
         "UsageNotes": null
       },
       "Examples": {
-        "199263": "Vì sao cà phê đậm lại ngon hơn?",
-        "224910": "Anh chị muốn uống cà phê thế nào? Cà phê đen pha đậm nhé?"
+        "199263": "Vì sao người ta thích cà phê pha đậm?",
+        "224910": "Anh/chị muốn cà phê pha thế nào? Cà phê đen pha đậm được không ạ?"
       },
       "SourceHash": "1ff80b24fae0e25c6d75c465d1731111535c7c8ec57c5e258324e3be1991d9b0"
     },
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Tình yêu đôi lứa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "恋（こい）có nghĩa là tình yêu đôi lứa.",
+        "Explanation": "Chỉ tình cảm yêu đương hoặc một mối tình. 片思いの恋 là tình đơn phương, 恋に落ちる là phải lòng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Người yêu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "恋人（こいびと）có nghĩa là người yêu.",
+        "Explanation": "Chỉ người có quan hệ yêu đương với mình. Từ này có thể dùng cho người yêu ở bất kỳ giới tính nào.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,11 +58,11 @@
       "Fields": {
         "Meaning": "May mắn, vận may",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "幸運（こううん）có nghĩa là may mắn, vận may.",
+        "Explanation": "Chỉ vận may hoặc việc tình cờ gặp điều thuận lợi. 幸運にも thường đứng đầu câu và có nghĩa là may mắn thay.",
         "UsageNotes": null
       },
       "Examples": {
-        "157157": "May mà tôi kiếm được chỗ ngồi tốt.",
+        "157157": "May mà tôi kiếm được một chỗ ngồi tốt.",
         "157158": "May mắn là tôi tìm được một công việc tốt."
       },
       "SourceHash": "7baec0142a7ca3c64b60736246cae2c95695678db0e77efc5cd335736ec49a46"
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Buổi thuyết trình, diễn thuyết",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "講演（こうえん）có nghĩa là buổi thuyết trình, diễn thuyết.",
+        "Explanation": "Chỉ buổi nói chuyện trước thính giả, thường về một chủ đề cụ thể. 講演を聞く là nghe diễn thuyết.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Hiệu quả, tác dụng",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "効果（こうか）có nghĩa là hiệu quả, tác dụng.",
+        "Explanation": "Chỉ tác dụng hoặc thay đổi do một biện pháp, thuốc hay hành động tạo ra. 効果が見込める là có thể kỳ vọng đạt hiệu quả.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,11 +103,11 @@
       "Fields": {
         "Meaning": "Tiền xu, đồng xu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "硬貨（こうか）có nghĩa là tiền xu, đồng xu.",
+        "Explanation": "Chỉ đồng tiền đúc bằng kim loại. 紙幣 là tiền giấy, còn 硬貨 là tiền xu.",
         "UsageNotes": null
       },
       "Examples": {
-        "173513": "Vì trên đồng xu có ghi “abi” đấy.",
+        "173513": "Vì trên đồng xu có chữ “あび” đấy.",
         "217908": "Những đồng xu này gần như không có giá trị."
       },
       "SourceHash": "d27996668a25dc35d544af774b6020ae65fa9be7de7da76f7ee9bc95d463120b"
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Đắt tiền, giá cao",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "高価（こうか）có nghĩa là đắt tiền, giá cao.",
+        "Explanation": "Chỉ món đồ có giá cao. 高価な本 là một cuốn sách đắt tiền, còn 高価すぎる là đắt quá mức.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Sang trọng, lộng lẫy",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "豪華（ごうか）có nghĩa là sang trọng, lộng lẫy.",
+        "Explanation": "Miêu tả vẻ lộng lẫy, sang trọng hoặc được chuẩn bị công phu. 豪華なホテル là khách sạn sang trọng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,11 +148,11 @@
       "Fields": {
         "Meaning": "Đỗ, đạt yêu cầu",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "合格（ごうかく）có nghĩa là đỗ, đạt yêu cầu.",
+        "Explanation": "Chỉ việc thi đỗ hoặc đạt tiêu chuẩn trong một bài kiểm tra. Nội dung được vượt qua thường đi với に, như 試験に合格する.",
         "UsageNotes": null
       },
       "Examples": {
-        "145268": "Chiếc xe mới đã vượt qua bài kiểm tra.",
+        "145268": "Chiếc xe mới được kiểm tra và đã đạt yêu cầu.",
         "163796": "Anh tôi không thi đỗ."
       },
       "SourceHash": "cb8c96a84181a88042360b51c99b90349ddade1bcbd84f4f477dc54e2bc5fdd2"
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Trao đổi, đổi, thay",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "交換（こうかん）có nghĩa là trao đổi, đổi, thay.",
+        "Explanation": "Chỉ việc trao đổi hai thứ hoặc thay thứ đang dùng bằng cái khác. 席を交換する là đổi chỗ cho nhau.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Hàng không",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "航空（こうくう）có nghĩa là hàng không.",
+        "Explanation": "Chỉ ngành hàng không hoặc hoạt động vận tải bằng đường không. Trong tên hãng, 航空 thường tương ứng với hãng hàng không.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Cảnh tượng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "光景（こうけい）có nghĩa là cảnh tượng.",
+        "Explanation": "Chỉ cảnh tượng người nói nhìn thấy và có thể nhớ hoặc phản ứng trước nó. 光景を目にする là trông thấy một cảnh tượng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,11 +208,11 @@
       "Fields": {
         "Meaning": "Tổng cộng, cộng lại",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "合計（ごうけい）có nghĩa là tổng cộng, cộng lại.",
+        "Explanation": "Chỉ tổng số sau khi cộng hoặc hành động cộng nhiều số lại. 合計が合わない là tổng không khớp.",
         "UsageNotes": null
       },
       "Examples": {
-        "204741": "Cộng các số đó lại không ra đúng tổng.",
+        "204741": "Cộng các số đó lại thì tổng không khớp.",
         "220959": "Hãy cộng dãy số này lại."
       },
       "SourceHash": "62c42f92d4f9cbb113ea22b8046a9f6d91bd2fab426d4ea4450d09e639accb45"
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Tấn công, công kích",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "攻撃（こうげき）có nghĩa là tấn công, công kích.",
+        "Explanation": "Chỉ hành động tấn công. Trong nghĩa bóng, dùng khi công kích bằng lời nói hoặc phê phán gay gắt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Đóng góp, cống hiến",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "貢献（こうけん）có nghĩa là đóng góp, cống hiến.",
+        "Explanation": "Chỉ việc góp sức, đóng góp vào kết quả chung. Điều hoặc nơi nhận đóng góp thường đi với に, như 会社に貢献する.",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Quảng cáo",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "広告（こうこく）có nghĩa là quảng cáo.",
+        "Explanation": "Chỉ thông tin quảng bá sản phẩm, dịch vụ hoặc thông báo được đăng để nhiều người biết. 広告を出す là đăng quảng cáo.",
         "UsageNotes": null
       },
       "Examples": {
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Giao du, hẹn hò",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "交際（こうさい）có nghĩa là giao du, hẹn hò.",
+        "Explanation": "Chỉ việc giao du hoặc duy trì quan hệ với người khác. Trong ngữ cảnh tình cảm, ～と交際する có nghĩa là hẹn hò với ai.",
         "UsageNotes": null
       },
       "Examples": {
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Cái sau, bên được nhắc sau",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "後者（こうしゃ）có nghĩa là cái sau, bên được nhắc sau.",
+        "Explanation": "Chỉ người hoặc điều thứ hai trong hai đối tượng vừa nhắc. 前者 chỉ người hoặc điều được nhắc trước.",
         "UsageNotes": null
       },
       "Examples": {
@@ -295,9 +296,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "009cdbf36f",
       "Fields": {
-        "Meaning": "Cấu thành, bố cục",
+        "Meaning": "Cấu thành, thành phần, bố cục",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "構成（こうせい）có nghĩa là cấu thành, bố cục.",
+        "Explanation": "Chỉ thành phần hoặc cách sắp xếp của một tổng thể. ～から構成されている nghĩa là được cấu thành từ những thành phần nào.",
         "UsageNotes": null
       },
       "Examples": {

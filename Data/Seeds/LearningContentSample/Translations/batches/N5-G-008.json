@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật."
+    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật.",
+    "Rà soát lần hai 5 mẫu và 10 ví dụ Nhật theo dữ liệu nguồn. Đối chiếu たい／たがる và だけ／しか tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00029/ja/render.do và https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents_m/explanation/095.html ."
   ],
   "Entries": [
     {
@@ -13,7 +14,7 @@
         "Meaning": "Là, ở trạng thái được nêu",
         "Formation": "Danh từ hoặc gốc tính từ đuôi な ＋ だ／です",
         "Explanation": "Đặt だ hoặc です sau danh từ hay tính từ đuôi な để kết thúc vị ngữ khẳng định. だ thuộc thể thông thường, です thuộc thể lịch sự.",
-        "UsageNotes": "Với tính từ đuôi い, có thể thêm です để lịch sự mà không thêm だ."
+        "UsageNotes": "Với tính từ đuôi い, thể thông thường kết thúc bằng chính tính từ, như 高い. Thêm です để nói lịch sự, như 高いです. Trong câu hỏi thân mật như 元気？, だ thường được lược."
       },
       "Examples": {
         "da-desu:example:1": "Tôi là sinh viên.",
@@ -26,9 +27,9 @@
       "ExternalId": "tai",
       "Fields": {
         "Meaning": "Muốn làm gì",
-        "Formation": "Động từ bỏ ます ＋ たい",
+        "Formation": "Gốc của thể ます (bỏ ます) ＋ たい",
         "Explanation": "Thêm たい vào gốc động từ trước ます để nói muốn làm gì. Với đối tượng của hành động, có thể gặp cả が và を.",
-        "UsageNotes": "たい chia như tính từ đuôi い. Để nói muốn có một vật, thường dùng ほしい."
+        "UsageNotes": "たい chia như tính từ đuôi い, như たくない và たかった. Có thể hỏi người nghe muốn làm gì bằng たいですか. Khi mô tả dấu hiệu cho thấy người khác muốn làm gì, thường dùng たがっている."
       },
       "Examples": {
         "tai:example:1": "Tôi muốn ăn đồ ngọt.",
@@ -43,7 +44,7 @@
         "Meaning": "Nhiều, rất nhiều",
         "Formation": "たくさん ＋ động từ\nたくさんの ＋ danh từ",
         "Explanation": "たくさん có thể bổ nghĩa cho động từ để chỉ số lượng nhiều hoặc đứng trước danh từ với の.",
-        "UsageNotes": null
+        "UsageNotes": "Trước danh từ dùng たくさんの, như たくさんの人 (nhiều người). Trong 人がたくさんいる, たくさん đứng sau 人が. たくさん nói về số lượng, còn とても thường nhấn mạnh mức độ."
       },
       "Examples": {
         "takusan:example:1": "Có nhiều trẻ em trong công viên.",
@@ -58,7 +59,7 @@
         "Meaning": "Chỉ, chỉ có",
         "Formation": "Danh từ, động từ dạng từ điển hoặc số lượng ＋ だけ",
         "Explanation": "Đặt だけ sau thứ được giới hạn. 水だけ nghĩa là chỉ nước, còn 一つだけ nghĩa là chỉ một cái.",
-        "UsageNotes": null
+        "UsageNotes": "Với を hoặc が, có thể lược trợ từ khi đã có だけ, như 水だけ飲む (chỉ uống nước). だけ dùng được với động từ khẳng định. しか cũng mang nghĩa ‘chỉ’ và đi với vị ngữ phủ định, như 水しか飲まない."
       },
       "Examples": {
         "dake:example:1": "Tôi chỉ uống nước.",
@@ -73,7 +74,7 @@
         "Meaning": "Đã từng làm gì",
         "Formation": "Động từ thể た ＋ ことがある／あります",
         "Explanation": "Dùng mẫu này để nói từng có trải nghiệm làm việc gì. Dạng phủ định 〜たことがない nói chưa từng trải qua.",
-        "UsageNotes": "一度も đi với phủ định để nhấn mạnh chưa từng dù chỉ một lần."
+        "UsageNotes": "Một động từ thể た trước ことがある nói về trải nghiệm. Động từ dạng từ điển trước ことがある nói về việc đôi khi xảy ra. 一度も đi với phủ định để nhấn mạnh chưa từng dù chỉ một lần."
       },
       "Examples": {
         "ta-koto-ga-aru:example:1": "Tôi đã từng ăn sushi.",

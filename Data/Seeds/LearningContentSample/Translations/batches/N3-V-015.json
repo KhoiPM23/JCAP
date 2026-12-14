@@ -3,16 +3,17 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Bổ sung cách dùng 活用, 必ずしも, かもしれない và các nghĩa của 株. đối chiếu 悲しむ với ví dụ dùng を tại https://kotobank.jp/jeword/悲しむ・哀しむ."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "70a5d45f7c",
       "Fields": {
-        "Meaning": "Vận dụng, tận dụng, chia từ",
+        "Meaning": "Vận dụng, tận dụng, biến đổi hình thái của từ",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "活用（かつよう）có nghĩa là vận dụng, tận dụng, chia từ.",
+        "Explanation": "Chỉ việc tận dụng kiến thức, tài nguyên hoặc cơ hội. Trong ngữ pháp tiếng Nhật, 活用 chỉ sự biến đổi hình thái của động từ và tính từ, như 食べる → 食べた.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,11 +28,11 @@
       "Fields": {
         "Meaning": "Buồn, đau buồn, thương tiếc",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "悲しむ（かなしむ）có nghĩa là buồn, đau buồn, thương tiếc.",
+        "Explanation": "Chỉ cảm giác đau buồn hoặc thương tiếc. Có thể nêu nguyên nhân, đối tượng với を, như 友人の死を悲しむ, đau buồn trước cái chết của bạn.",
         "UsageNotes": null
       },
       "Examples": {
-        "85943": "Hãy để cô ấy yên khi đang buồn.",
+        "85943": "Hãy để cô ấy yên khi cô ấy đang buồn.",
         "85944": "Có gì đâu mà phải buồn."
       },
       "SourceHash": "f3d112ccb6cf11dda34fc846c54d8dbbbdfcc05f763cd52e0bd1d5c85bf1b09b"
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Không nhất thiết, chưa chắc",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "必ずしも（かならずしも）có nghĩa là không nhất thiết, chưa chắc.",
+        "Explanation": "Đi cùng phủ định hoặc một lối nói có ý phủ định, như ～ない và ～とは限らない, để diễn đạt rằng điều đó chưa chắc đúng hoặc không đúng trong mọi trường hợp.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,12 +73,12 @@
       "Fields": {
         "Meaning": "Tiền",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "金（かね）có nghĩa là tiền.",
+        "Explanation": "Đọc かね khi chỉ tiền. Trong một số ngữ cảnh như 金の指輪, chữ 金 đọc きん và chỉ vàng.",
         "UsageNotes": null
       },
       "Examples": {
         "82995": "Mẹ chia tiền cho các con.",
-        "95037": "Tôi bị cô ấy lừa giao số tiền đó."
+        "95037": "Tôi bị cô ấy lừa đưa số tiền đó."
       },
       "SourceHash": "29023f58b880541cab6ef328d8634ef4c8f8ea53f7ff9dbfde7a2e814daf7070"
     },
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Có thể, khả thi",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "可能（かのう）có nghĩa là có thể, khả thi.",
+        "Explanation": "Chỉ việc có khả năng thực hiện hoặc xảy ra trong điều kiện nhất định. 実現が可能だ là có thể thực hiện được, còn 可能な方法 là phương án khả thi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -115,9 +116,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "562f63004e",
       "Fields": {
-        "Meaning": "Cổ phiếu, gốc cây, uy tín",
+        "Meaning": "Cổ phiếu, gốc cây, uy tín, đơn vị đếm cổ phiếu",
         "PartOfSpeech": "Danh từ, trợ số từ",
-        "Explanation": "株（かぶ）có nghĩa là cổ phiếu, gốc cây, uy tín.",
+        "Explanation": "Trong tài chính, 株 chỉ cổ phiếu và cũng là đơn vị đếm cổ phiếu, như 三株. Từ này còn chỉ gốc cây. 株が上がる có thể nói về giá cổ phiếu hoặc uy tín tăng tùy ngữ cảnh.",
         "UsageNotes": null
       },
       "Examples": {
@@ -151,7 +152,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "101391": "Anh ấy không chịu được nóng.",
+        "101391": "Anh ấy không chịu nổi cái nóng.",
         "222583": "Tôi chịu không nổi cái lạnh này."
       },
       "SourceHash": "37c9d329a61427ee973e4ec2d1d2889f2282b22bd241f3f95d10bf0e495f6537"
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Thần, Chúa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "神（かみ）có nghĩa là thần, Chúa.",
+        "Explanation": "Chỉ một vị thần hoặc thần linh nói chung. Trong ngữ cảnh độc thần, có thể dịch là Chúa hoặc Thượng Đế.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Có lẽ, có thể",
         "PartOfSpeech": "Cụm từ",
-        "Explanation": "かもしれない（かもしれない）có nghĩa là có lẽ, có thể.",
+        "Explanation": "Đứng sau dạng thông thường để nêu một khả năng chưa chắc chắn. Với danh từ và tính từ đuôi な ở dạng khẳng định hiện tại, đặt trực tiếp sau từ đó, như 雨かもしれない hoặc 静かかもしれない.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Thứ Ba",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "火曜（かよう）có nghĩa là thứ Ba.",
+        "Explanation": "Dạng rút gọn của 火曜日（かようび）, thứ Ba. Thường dùng khi nói lịch hoặc ghi ngày trong tuần.",
         "UsageNotes": null
       },
       "Examples": {
@@ -256,7 +257,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "196121": "Bình gần cạn nên phải đổ thêm xăng.",
+        "196121": "Bình xăng gần cạn nên phải đổ thêm xăng.",
         "207209": "Hóa ra chiếc hộp trống rỗng."
       },
       "SourceHash": "4d05133d0483b34bd4ea342f847fce7b802c3ed36576e44867e38d07ebc80f19"
@@ -271,7 +272,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "98045": "Họ trêu Jack về kiểu cắt tóc của cậu ấy.",
+        "98045": "Họ trêu Jack về kiểu tóc của cậu ấy.",
         "156648": "Tôi đã cắt tóc ở tiệm."
       },
       "SourceHash": "d6ba090d1ca752fe264c001f1cf3ee248f081cb588b26926722590060ccae593"
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Sông",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "河（かわ）có nghĩa là sông.",
+        "Explanation": "Chỉ sông, cùng cách đọc かわ với 川. 川 là cách viết thường gặp khi nói về sông nói chung. 革（かわ）nghĩa là da thuộc.",
         "UsageNotes": null
       },
       "Examples": {

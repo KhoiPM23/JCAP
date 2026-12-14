@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 食料 và 食糧 theo https://salon.mainichi-kotoba.jp/archives/78264 và cách đọc 印 theo https://kotobank.jp/word/印-32766."
   ],
   "Entries": [
     {
@@ -12,11 +13,11 @@
       "Fields": {
         "Meaning": "Bàn ăn",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "食卓（しょくたく）có nghĩa là bàn ăn.",
+        "Explanation": "Chỉ bàn dùng để ăn. 食卓を囲む là cùng ngồi quanh bàn ăn.",
         "UsageNotes": null
       },
       "Examples": {
-        "87875": "Cô ấy dọn bàn chuẩn bị ăn sáng.",
+        "87875": "Cô ấy dọn bàn cho bữa sáng.",
         "88601": "Cô ấy bày thức ăn lên bàn."
       },
       "SourceHash": "02991a9b72afe405122ffb15c0d992614031a2a5aba6dd0a4c6a99c446ef7301"
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Thực phẩm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "食品（しょくひん）có nghĩa là thực phẩm.",
+        "Explanation": "Chỉ thực phẩm, nhất là khi nói về hàng hóa, thành phần hoặc an toàn thực phẩm. 加工食品 là thực phẩm chế biến.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Thực vật, cây cối",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "植物（しょくぶつ）có nghĩa là thực vật, cây cối.",
+        "Explanation": "Chỉ giới thực vật hoặc một cá thể như cây, hoa hay cỏ. 植物を育てる là trồng và chăm cây.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Thức ăn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "食物（しょくもつ）có nghĩa là thức ăn.",
+        "Explanation": "Chỉ thức ăn nói chung, nhất là khi nói về thứ con người hoặc động vật ăn để sống.",
         "UsageNotes": null
       },
       "Examples": {
@@ -70,14 +71,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "009a4011b8",
       "Fields": {
-        "Meaning": "Cảm giác thèm ăn, khẩu vị",
+        "Meaning": "Cảm giác thèm ăn, sự ngon miệng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "食欲（しょくよく）có nghĩa là cảm giác thèm ăn, khẩu vị.",
+        "Explanation": "Chỉ mức độ muốn ăn. 食欲がない có nghĩa là không muốn ăn hoặc không thấy ngon miệng.",
         "UsageNotes": null
       },
       "Examples": {
         "109785": "Anh ấy ít thấy thèm ăn vì thiếu vận động.",
-        "170622": "Dạo này tôi không thấy ngon miệng."
+        "170622": "Dạo này tôi không thấy muốn ăn."
       },
       "SourceHash": "fa86124a09e6c601504761df473b105c4bd2c7f579c465d6b9a05a284a0a8a75"
     },
@@ -85,10 +86,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "c4b2e7a3a3",
       "Fields": {
-        "Meaning": "Thực phẩm, nguồn thức ăn",
+        "Meaning": "Thực phẩm, thức ăn, nguồn cung thực phẩm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "食料（しょくりょう）có nghĩa là thực phẩm, nguồn thức ăn.",
-        "UsageNotes": null
+        "Explanation": "Chỉ thức ăn nói chung hoặc nguồn cung thực phẩm, bao gồm ngũ cốc, thịt, rau và các nhóm khác. 食料品 là mặt hàng thực phẩm.",
+        "UsageNotes": "食料 và 食糧 đôi khi cùng xuất hiện trong những cụm như 食料不足 và 食糧不足."
       },
       "Examples": {
         "98043": "Họ không kiếm đủ thức ăn.",
@@ -100,9 +101,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "49b450eac3",
       "Fields": {
-        "Meaning": "Lương thực",
+        "Meaning": "Lương thực, lương thực dự trữ hoặc cấp phát",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "食糧（しょくりょう）có nghĩa là lương thực.",
+        "Explanation": "Thường chỉ nguồn lương thực, nhất là ngũ cốc làm lương thực chính. Trong ngữ cảnh cứu trợ hoặc dự trữ, từ này có thể dùng theo nghĩa rộng hơn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,11 +118,11 @@
       "Fields": {
         "Meaning": "Phòng làm việc, phòng đọc sách",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "書斎（しょさい）có nghĩa là phòng làm việc, phòng đọc sách.",
+        "Explanation": "Chỉ phòng riêng dùng để đọc, viết hoặc làm việc, thường là một phòng trong nhà.",
         "UsageNotes": null
       },
       "Examples": {
-        "170376": "Sau khi vợ tôi đi ngủ, tôi làm việc trong phòng riêng.",
+        "170376": "Sau khi vợ tôi đi ngủ, tôi vào phòng riêng làm việc.",
         "223480": "Cánh cửa này dẫn vào phòng làm việc."
       },
       "SourceHash": "4a8918128c285179b854868f6d7429b1a73f43e463f4a2326bda7dc01d4df1d3"
@@ -130,9 +131,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0596cdc023",
       "Fields": {
-        "Meaning": "Nữ giới, học sinh nữ",
+        "Meaning": "Nữ giới, nữ sinh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "女子（じょし）có nghĩa là nữ giới, học sinh nữ.",
+        "Explanation": "Chỉ người nữ trong ngữ cảnh phân nhóm, như ở trường học hoặc thể thao. 女子学生 là nữ sinh viên.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Trợ lý, phụ tá",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "助手（じょしゅ）có nghĩa là trợ lý, phụ tá.",
+        "Explanation": "Chỉ người hỗ trợ cho người phụ trách trong công việc, giảng dạy hoặc nghiên cứu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Dần dần",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "徐々に（じょじょに）có nghĩa là dần dần.",
+        "Explanation": "Chỉ sự thay đổi diễn ra từng bước theo thời gian. 徐々に増える nghĩa là tăng dần.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,11 +178,11 @@
       "Fields": {
         "Meaning": "Chữ ký, ký tên",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "署名（しょめい）có nghĩa là chữ ký, ký tên.",
+        "Explanation": "Chỉ chữ ký hoặc việc ký tên để xác nhận. 署名を集める là thu thập chữ ký.",
         "UsageNotes": null
       },
       "Examples": {
-        "104266": "Anh ấy đi quanh khu phố để xin chữ ký.",
+        "104266": "Anh ấy đi quanh khu phố để thu thập chữ ký.",
         "221344": "Bức thư này không có chữ ký."
       },
       "SourceHash": "997d71207c74e01c08962b127632ba957072bf0cbeba364bdbacf1a79d2704ea"
@@ -192,11 +193,11 @@
       "Fields": {
         "Meaning": "Sách, sách vở",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "書物（しょもつ）có nghĩa là sách, sách vở.",
+        "Explanation": "Từ mang sắc thái trang trọng để chỉ sách hoặc sách vở.",
         "UsageNotes": null
       },
       "Examples": {
-        "97911": "Họ đem cuốn sách đó ra phơi nắng.",
+        "97911": "Họ đem cuốn sách đó ra nắng.",
         "166735": "Chúng ta có thể tìm thấy niềm vui từ sách."
       },
       "SourceHash": "618e94a1bd78698978f11bce7ef04934a1bb275e2622f57935ef051690e58a31"
@@ -207,12 +208,12 @@
       "Fields": {
         "Meaning": "Nữ diễn viên",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "女優（じょゆう）có nghĩa là nữ diễn viên.",
+        "Explanation": "Chỉ người nữ làm nghề diễn xuất. 俳優 là cách gọi chung cho diễn viên.",
         "UsageNotes": null
       },
       "Examples": {
         "147225": "Nữ diễn viên ngã ngửa khỏi sân khấu.",
-        "209324": "Nữ diễn viên ấy nói hỏng lời thoại."
+        "209324": "Nữ diễn viên ấy đã làm hỏng lời thoại."
       },
       "SourceHash": "18cd264ad785086984802e636ae66ee2d98e9c185869296a225fd77ebb128e3e"
     },
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Xử lý, giải quyết",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "処理（しょり）có nghĩa là xử lý, giải quyết.",
+        "Explanation": "Chỉ việc xử lý công việc, dữ liệu, đồ vật hoặc vấn đề. Tùy đối tượng, có thể dịch là giải quyết, xử lý hoặc loại bỏ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,12 +238,12 @@
       "Fields": {
         "Meaning": "Giấy tờ, hồ sơ, tài liệu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "書類（しょるい）có nghĩa là giấy tờ, hồ sơ, tài liệu.",
+        "Explanation": "Chỉ giấy tờ hoặc hồ sơ dùng cho công việc, thủ tục hoặc lưu trữ.",
         "UsageNotes": null
       },
       "Examples": {
         "112674": "Anh ấy ở vị trí có thể xem tài liệu đó.",
-        "221314": "Tôi muốn đưa bức thư này vào hồ sơ."
+        "221314": "Tôi muốn nhờ lưu bức thư này vào hồ sơ."
       },
       "SourceHash": "c7e8bfdffd95e60781088028599888eac8af21e2dff68f6b338f67f228e2ae6b"
     },
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Tin, thông báo",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "知らせ（しらせ）có nghĩa là tin, thông báo.",
+        "Explanation": "Chỉ tin hoặc thông báo được truyền đến người nhận. 知らせを受ける là nhận được tin.",
         "UsageNotes": null
       },
       "Examples": {
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Mông, phần sau",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "尻（しり）có nghĩa là mông, phần sau.",
+        "Explanation": "Chỉ mông hoặc phần cuối, phần sau của vật. Trong câu 尻を追いかける, từ này nằm trong lối nói hình ảnh chỉ việc đeo đuổi ai.",
         "UsageNotes": null
       },
       "Examples": {
@@ -280,14 +281,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "365fe85edb",
       "Fields": {
-        "Meaning": "Dấu, ký hiệu",
+        "Meaning": "Dấu, ký hiệu, dấu hiệu nhận biết",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "印（しるし）có nghĩa là dấu, ký hiệu.",
+        "Explanation": "Đọc しるし khi chỉ dấu giúp nhận ra một vật hoặc truyền một ý nghĩa. 印をつける là đánh dấu. Khi đọc いん, chữ này có thể chỉ con dấu hoặc dấu đóng.",
         "UsageNotes": null
       },
       "Examples": {
         "121325": "Hãy đánh dấu những từ không phát âm được.",
-        "222944": "Ký hiệu này là gì?"
+        "222944": "Đây là ký hiệu gì vậy?"
       },
       "SourceHash": "d0462deb609f7883cf0ddd60c33d53d09c572084314a12ec732927ba300bd431"
     },
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Lâu đài, thành",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "城（しろ）có nghĩa là lâu đài, thành.",
+        "Explanation": "Chỉ thành hoặc lâu đài, thường là công trình có phòng thủ. 古城 là thành cổ hoặc lâu đài cổ.",
         "UsageNotes": null
       },
       "Examples": {

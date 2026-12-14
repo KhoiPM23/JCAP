@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật."
+    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật.",
+    "Rà soát lần hai 5 mẫu và 10 ví dụ Nhật theo dữ liệu nguồn. Đối chiếu mục đích trong つもり và các trạng thái てある／ている với https://www.irodori.jpf.go.jp/assets/data/elementary02/pdf/Z_L18.pdf#page=17 , https://www.kyozai.jpf.go.jp/kyozai/material/BTS00124/ja/render.do và https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201312.html ."
   ],
   "Entries": [
     {
@@ -13,7 +14,7 @@
         "Meaning": "Định làm, định không làm",
         "Formation": "Động từ dạng từ điển hoặc thể ない ＋ つもりだ／です",
         "Explanation": "Dùng つもり để nêu dự định. Dạng từ điển trước つもり nêu việc định làm, còn thể ない nêu việc định không làm.",
-        "UsageNotes": null
+        "UsageNotes": "つもり nêu ý định của người làm việc đó. 〜ようと思う thường dùng khi nói mình đang tính làm gì, còn 予定 nêu lịch hoặc kế hoạch đã sắp xếp."
       },
       "Examples": {
         "tsumori:example:1": "Tôi định về nước vào kỳ nghỉ hè.",
@@ -28,7 +29,7 @@
         "Meaning": "Nối hành động bằng thể て",
         "Formation": "Động từ A thể て ＋ động từ B",
         "Explanation": "Thể て có thể nối các hành động theo trình tự hoặc cho biết cách thực hiện hành động sau. Động từ cuối thường thể hiện thời và mức độ lịch sự của câu.",
-        "UsageNotes": null
+        "UsageNotes": "Thể て thay đổi theo nhóm và đuôi động từ, như 書く → 書いて, 飲む → 飲んで, 待つ → 待って. Viết 朝起きて、顔を洗いました thì cả hai hành động đều được kể trong quá khứ."
       },
       "Examples": {
         "te-form:example:1": "Buổi sáng tôi thức dậy rồi rửa mặt.",
@@ -41,8 +42,8 @@
       "ExternalId": "de",
       "Fields": {
         "Meaning": "Ở, tại, bằng",
-        "Formation": "Danh từ chỉ địa điểm hoặc phương tiện ＋ で ＋ động từ",
-        "Explanation": "で đánh dấu nơi diễn ra hành động hoặc phương tiện, dụng cụ dùng để làm việc đó. 公園で là ở công viên khi nói về một hoạt động, còn ペンで là bằng bút.",
+        "Formation": "Danh từ chỉ địa điểm, phương tiện, dụng cụ hoặc vật liệu ＋ で ＋ động từ",
+        "Explanation": "で đánh dấu nơi diễn ra hành động, như 公園で遊ぶ (chơi ở công viên). で cũng chỉ phương tiện, dụng cụ hoặc vật liệu, như バスで行く (đi xe buýt), ペンで書く (viết bằng bút) và 木で作る (làm bằng gỗ).",
         "UsageNotes": "Với vị trí tồn tại trong mẫu ある hoặc いる, thường dùng に."
       },
       "Examples": {
@@ -58,11 +59,11 @@
         "Meaning": "Trạng thái còn lại sau khi đã làm gì",
         "Formation": "Tha động từ thể て ＋ ある",
         "Explanation": "Mẫu này diễn tả kết quả còn thấy được sau khi ai đó chủ ý làm một việc. Vật ở trạng thái đó thường đi với が, như 花が飾ってある.",
-        "UsageNotes": "Dạng lịch sự là 〜てあります."
+        "UsageNotes": "Dạng lịch sự là 〜てあります. 窓が開けてある cho thấy ai đó đã mở cửa sổ và để như vậy. 窓が開いている nêu trạng thái cửa sổ đang mở."
       },
       "Examples": {
-        "te-aru:example:1": "Trên bàn có hoa được bày sẵn.",
-        "te-aru:example:2": "Tên đã được viết trên bảng đen."
+        "te-aru:example:1": "Hoa đã được bày sẵn trên bàn.",
+        "te-aru:example:2": "Tên đã được ghi sẵn trên bảng đen."
       },
       "SourceHash": "d08a2e5378569a37574bf4d0bad69626cf3e5c4daf90b0c236a0f4267d869c25"
     },
@@ -73,7 +74,7 @@
         "Meaning": "Đang làm, đang ở một trạng thái",
         "Formation": "Động từ thể て ＋ いる／います",
         "Explanation": "Mẫu này có thể chỉ hành động đang diễn ra hoặc trạng thái còn tiếp tục sau khi một thay đổi xảy ra. 聞いている có thể nghĩa là đang nghe, còn 結婚している nghĩa là đã kết hôn và đang trong quan hệ hôn nhân.",
-        "UsageNotes": null
+        "UsageNotes": "Một số động từ diễn tả trạng thái, như 知っている (biết) và 住んでいる (sống ở). Trong hội thoại thân mật, có thể lược い: 食べている → 食べてる, 読んでいる → 読んでる."
       },
       "Examples": {
         "te-iru:example:1": "Bây giờ tôi đang nghe nhạc.",

@@ -3,20 +3,22 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu だけでなく…も với Japan Foundation tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00003/ja/render.do."
   ],
   "Entries": [
     {
       "SourceKey": "nihongo-mono",
       "ExternalId": "dai-ichi",
       "Fields": {
-        "Meaning": "Trên hết, quan trọng nhất",
+        "Meaning": "Trước hết, trên hết, quan trọng nhất",
         "Formation": "第一に ＋ nhận định／danh từ ＋ が第一だ",
-        "Explanation": "Đặt một điều ở ưu tiên cao nhất hoặc dùng để nêu ý đầu tiên.",
-        "UsageNotes": null
+        "Explanation": "第一に có thể mở đầu ý thứ nhất trong danh sách hoặc nêu tiêu chí cần xét trước. ～が第一だ đặt điều được nêu làm ưu tiên hàng đầu.",
+        "UsageNotes": "第一に có thể mở đầu ý thứ nhất hoặc nêu việc cần xét trước. ～が第一だ đặt một điều lên ưu tiên cao nhất. Trong 第一課, 第一 chỉ số thứ tự: bài thứ nhất."
       },
       "Examples": {
-        "dai-ichi:example:1": "Khi đi du lịch, nên ưu tiên an toàn trước hết.",
+        "dai-ichi:example:1": "Khi đi du lịch, nên đặt an toàn lên hàng đầu.",
         "dai-ichi:example:2": "Sức khỏe là quan trọng nhất."
       },
       "SourceHash": "c80c50aa4670ce25118b0fa9b118d3a105b7990b51ba1ca7fbc673d6ace029d1"
@@ -28,11 +30,11 @@
         "Meaning": "Chỉ đúng, chỉ có mỗi",
         "Formation": "Danh từ hoặc số lượng ＋ だけしか ＋ vị ngữ phủ định",
         "Explanation": "Kết hợp だけ và しか để nhấn mạnh phạm vi hay số lượng rất giới hạn.",
-        "UsageNotes": null
+        "UsageNotes": "Vị ngữ tiếng Nhật đi ở dạng phủ định như ない hoặc ていない. Bản dịch tiếng Việt thường dùng «chỉ còn» hoặc «chỉ có»."
       },
       "Examples": {
         "dake-shika:example:1": "Trong ví chỉ còn đúng 100 yên.",
-        "dake-shika:example:2": "Cửa hàng này chỉ bày bán quần áo cũ."
+        "dake-shika:example:2": "Cửa hàng này chỉ có mỗi quần áo cũ."
       },
       "SourceHash": "1e7a134c0bd323bbd37d484fe2cd20583b933ff50b71737fc58a0a0fbbaaeeca"
     },
@@ -41,13 +43,13 @@
       "ExternalId": "dake-de-nakute-mo",
       "Fields": {
         "Meaning": "Không chỉ A mà còn B",
-        "Formation": "A ＋ だけでなく（て）、B ＋ も",
-        "Explanation": "Mở rộng nhận định sang một đối tượng hoặc đặc điểm khác.",
-        "UsageNotes": null
+        "Formation": "Danh từ hoặc mệnh đề bổ nghĩa ＋ だけでなく（て）、B ＋ も\nTính từ đuôi な ＋ なだけでなく（て）、B ＋ も",
+        "Explanation": "Thêm đối tượng hoặc đặc điểm thứ hai vào điều vừa nêu. Trợ từ も đánh dấu đối tượng hoặc đặc điểm được thêm.",
+        "UsageNotes": "Đặt も ở thành phần bổ sung, như 英語だけでなく中国語も話せる (nói được tiếng Anh và cả tiếng Trung). Nếu thành phần đó có に, có thể dùng にも."
       },
       "Examples": {
         "dake-de-nakute-mo:example:1": "Anh ấy nói được cả tiếng Anh lẫn tiếng Trung.",
-        "dake-de-nakute-mo:example:2": "Thị trấn này có cảnh đẹp và đồ ăn cũng ngon."
+        "dake-de-nakute-mo:example:2": "Thị trấn này không chỉ có cảnh đẹp mà đồ ăn cũng ngon."
       },
       "SourceHash": "730bedceb15f101be75e51cde12ea2c1ae58e4dd656423ee8be7dc80a2bb039a"
     },
@@ -58,7 +60,7 @@
         "Meaning": "Quả thật, đúng là",
         "Formation": "確かに ＋ nhận định",
         "Explanation": "Xác nhận một điểm đúng. Có thể đi với が để nêu ý tiếp theo.",
-        "UsageNotes": null
+        "UsageNotes": "確かに có thể đứng một mình để xác nhận chắc chắn. Khi dùng 確かに～が, người nói thừa nhận ý đầu rồi bổ sung một nhận xét."
       },
       "Examples": {
         "tashika-ni:example:1": "Quả thật lời anh ấy nói cũng có lý.",
@@ -72,8 +74,8 @@
       "Fields": {
         "Meaning": "Ngay lập tức",
         "Formation": "直ちに ＋ động từ",
-        "Explanation": "Chỉ hành động thực hiện ngay, thường trong thông báo hoặc chỉ dẫn trang trọng.",
-        "UsageNotes": null
+        "Explanation": "Nhấn mạnh việc phải làm ngay hoặc sự việc xảy ra ngay sau khi có điều kiện. Hay gặp trong thông báo, quy định và chỉ dẫn trang trọng.",
+        "UsageNotes": "Dùng 直ちに trong thông báo hoặc chỉ dẫn cần thực hiện ngay. Trong hội thoại hằng ngày, すぐに là cách nói thông dụng hơn."
       },
       "Examples": {
         "tadachi-ni:example:1": "Nếu xảy ra động đất, hãy dập lửa ngay.",

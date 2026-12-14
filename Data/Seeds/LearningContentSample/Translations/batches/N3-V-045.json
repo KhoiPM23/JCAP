@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 相当 theo https://kotobank.jp/word/相当-552955. Làm rõ phạm vi so sánh cho 象 theo https://nationalzoo.si.edu/animals/asian-elephant."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Tất cả mọi người",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "全員（ぜんいん）có nghĩa là tất cả mọi người.",
+        "Explanation": "Chỉ tất cả thành viên của nhóm đã được nhắc tới. クラス全員 là cả lớp, không bỏ ai.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Chuyên ngành, học chuyên ngành",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "専攻（せんこう）có nghĩa là chuyên ngành, học chuyên ngành.",
+        "Explanation": "Chỉ ngành học chính hoặc việc chọn một ngành làm chuyên môn. ～を専攻する là học chuyên ngành gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,11 +43,11 @@
       "Fields": {
         "Meaning": "Toàn quốc, cả nước",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "全国（ぜんこく）có nghĩa là toàn quốc, cả nước.",
+        "Explanation": "Chỉ cả nước hoặc phạm vi trên toàn quốc. 全国大会 là giải đấu hoặc đại hội toàn quốc.",
         "UsageNotes": null
       },
       "Examples": {
-        "168220": "Các chi nhánh trải khắp cả nước.",
+        "168220": "Các chi nhánh có mặt trên khắp cả nước.",
         "206782": "Tin đó lan khắp cả nước."
       },
       "SourceHash": "07293ca57e646ad2c32b9f46feb246faafeba24c3e78300fa25060898653dbc5"
@@ -57,11 +58,11 @@
       "Fields": {
         "Meaning": "Hôm nọ, mới đây",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "先日（せんじつ）có nghĩa là hôm nọ, mới đây.",
+        "Explanation": "Chỉ một ngày gần đây trong quá khứ, thường là cách nói lịch sự về việc diễn ra hôm nọ.",
         "UsageNotes": null
       },
       "Examples": {
-        "88232": "Cô ấy mới mua nhà hôm nọ.",
+        "88232": "Hôm nọ cô ấy mua một căn nhà mới.",
         "141455": "Hôm nọ tôi dự buổi họp lớp tiểu học."
       },
       "SourceHash": "560d9d9d49146ca357a1f937620485b3291f2a2a7a3f09b676acfc8b2f4913b7"
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Cái trước, bên được nhắc trước",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "前者（ぜんしゃ）có nghĩa là cái trước, bên được nhắc trước.",
+        "Explanation": "Chỉ người hoặc điều được nhắc đầu tiên trong hai đối tượng. 後者 chỉ đối tượng được nhắc sau.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Vận động viên, cầu thủ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "選手（せんしゅ）có nghĩa là vận động viên, cầu thủ.",
+        "Explanation": "Chỉ người tham gia thi đấu. Tùy môn, có thể dịch là vận động viên, cầu thủ hoặc tay vợt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,12 +103,12 @@
       "Fields": {
         "Meaning": "Tiến lên, tiến triển",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "前進（ぜんしん）có nghĩa là tiến lên, tiến triển.",
+        "Explanation": "Chỉ tiến lên phía trước hoặc tiến triển trong công việc và đàm phán. 後退 là lùi lại hoặc tụt lùi.",
         "UsageNotes": null
       },
       "Examples": {
         "102975": "Anh ấy quyết định không tiến cũng không lùi.",
-        "140942": "Không tiến lên thì dễ dẫn đến tụt lùi."
+        "140942": "Không tiến lên thì sẽ dẫn đến tụt lùi."
       },
       "SourceHash": "32d7e3ec587167bc28607d74043bd5ff496000cc5c60156772b076cbfbb359f0"
     },
@@ -117,12 +118,12 @@
       "Fields": {
         "Meaning": "Trung tâm, vị trí giữa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Ngoài nghĩa trung tâm, trong bóng chày từ này chỉ vị trí giữa sân ngoài hoặc cầu thủ giữ vị trí đó.",
+        "Explanation": "Chỉ trung tâm hoặc vị trí ở giữa. Trong bóng chày, từ này là vị trí giữa sân ngoài hoặc chỉ cầu thủ giữ vị trí đó.",
         "UsageNotes": null
       },
       "Examples": {
         "184324": "Trung tâm sinh viên là chỗ thích hợp để trò chuyện.",
-        "211424": "Cầu thủ giữ vị trí giữa sân ngoài đã đổi vị trí phòng thủ để đối phó tay đánh mạnh đó."
+        "211424": "Cầu thủ giữa sân ngoài đã đổi vị trí phòng thủ để chuẩn bị đối phó với tay đánh bóng mạnh đó."
       },
       "SourceHash": "ce8ba25ba744977c5ce220f9e2e0431a6f80bbb8b4fd4428cf8bdb3c281a987f"
     },
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Toàn bộ, tổng thể",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の, phó từ",
-        "Explanation": "全体（ぜんたい）có nghĩa là toàn bộ, tổng thể.",
+        "Explanation": "Chỉ một sự vật xét như một tổng thể. 全体を見渡す là nhìn bao quát toàn bộ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,11 +148,11 @@
       "Fields": {
         "Meaning": "Lựa chọn",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "選択（せんたく）có nghĩa là lựa chọn.",
+        "Explanation": "Chỉ hành động chọn giữa các phương án hoặc lựa chọn đã có. 選択肢 là phương án để lựa chọn.",
         "UsageNotes": null
       },
       "Examples": {
-        "144025": "Điều khó trong cuộc sống là phải lựa chọn.",
+        "144025": "Điều khó trong đời là phải đưa ra lựa chọn.",
         "165376": "Chúng tôi đang đứng trước một lựa chọn khó khăn."
       },
       "SourceHash": "93085d2c24db208b2cff6029a32ef592ee48b9b7a68f3de0cde35b6a73d657f9"
@@ -162,8 +163,8 @@
       "Fields": {
         "Meaning": "Voi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "象（ぞう）có nghĩa là voi.",
-        "UsageNotes": null
+        "Explanation": "Chỉ voi. Trong từ ghép như アフリカゾウ, ゾウ là thành phần chỉ loài voi.",
+        "UsageNotes": "Câu nguồn không nêu phạm vi so sánh về kích thước. Ví dụ rõ phạm vi: ゾウは現存する陸上動物の中で最も大きい。 → Voi là động vật lớn nhất trong số các loài sống trên cạn hiện nay."
       },
       "Examples": {
         "146308": "Voi lớn hơn mọi loài động vật khác.",
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Tiếng ồn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "騒音（そうおん）có nghĩa là tiếng ồn.",
+        "Explanation": "Chỉ tiếng ồn gây khó chịu hoặc làm ảnh hưởng đến sinh hoạt. 騒音に慣れる là quen với tiếng ồn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Tăng, gia tăng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "増加（ぞうか）có nghĩa là tăng, gia tăng.",
+        "Explanation": "Chỉ số lượng hoặc mức độ tăng lên. ～が増加する là tự tăng, còn ～を増加させる là làm tăng một con số hoặc mức độ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,12 +208,12 @@
       "Fields": {
         "Meaning": "Thao tác, vận hành",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "操作（そうさ）có nghĩa là thao tác, vận hành.",
+        "Explanation": "Chỉ điều khiển thiết bị, thao tác trên giao diện hoặc, theo nghĩa bóng, can thiệp để chi phối kết quả.",
         "UsageNotes": null
       },
       "Examples": {
         "208359": "Thao tác đó hoàn toàn không nguy hiểm.",
-        "223731": "Máy tính này khó sử dụng."
+        "223731": "Máy tính này khó thao tác."
       },
       "SourceHash": "532f09fc37d1e9b1d236d122b5237c62826dbaa3e258c57523d18507d491e1ec"
     },
@@ -222,11 +223,11 @@
       "Fields": {
         "Meaning": "Tưởng tượng, hình dung",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "想像（そうぞう）có nghĩa là tưởng tượng, hình dung.",
+        "Explanation": "Chỉ việc hình dung điều chưa thấy hoặc chưa biết. 想像もつかない là không thể hình dung nổi.",
         "UsageNotes": null
       },
       "Examples": {
-        "147179": "Đừng tự ý tưởng tượng như thế.",
+        "147179": "Đừng tự suy diễn như thế.",
         "233745": "Bạn không thể tưởng tượng nổi, đúng không?"
       },
       "SourceHash": "ab40eaeb448b1f8df4508f44c7f67ef996886f334d1a6857d954caba4688ff7e"
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Thừa kế",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "相続（そうぞく）có nghĩa là thừa kế.",
+        "Explanation": "Chỉ việc tiếp nhận tài sản hoặc quyền theo thừa kế. 相続人 là người thừa kế.",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Thiết bị, bộ phận máy",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "装置（そうち）có nghĩa là thiết bị, bộ phận máy.",
+        "Explanation": "Chỉ thiết bị hoặc bộ phận có chức năng cụ thể. 発電装置 là thiết bị phát điện.",
         "UsageNotes": null
       },
       "Examples": {
@@ -266,12 +267,12 @@
       "ExternalId": "814b2c6fa4",
       "Fields": {
         "Meaning": "Khá, đáng kể, tương đương",
-        "PartOfSpeech": "Tính từ đuôi な, bổ nghĩa với の",
-        "Explanation": "相当（そうとう）có nghĩa là khá, đáng kể, tương đương.",
+        "PartOfSpeech": "Danh từ, phó từ, động từ với する, tính từ đuôi な",
+        "Explanation": "Khi là phó từ, 相当 nghĩa là khá nhiều hoặc đáng kể. ～に相当する nghĩa là tương đương với. Trong 相当な理由, từ này có thể chỉ lý do thích đáng.",
         "UsageNotes": null
       },
       "Examples": {
-        "208938": "Khu đó giờ xây dựng khá dày đặc.",
+        "208938": "Giờ khu đó có nhà cửa chen chúc khá dày.",
         "210823": "Bạn có biết từ tiếng Pháp nào tương đương với từ đó không?"
       },
       "SourceHash": "5476a79765c37ea8a36282437205f557c9d218223467feb6f40916d6cd18d30d"
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Tốc độ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "速度（そくど）có nghĩa là tốc độ.",
+        "Explanation": "Chỉ tốc độ chuyển động hoặc tốc độ diễn ra của một quá trình. 一定の速度 là tốc độ không đổi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Đáy, đế",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "底（そこ）có nghĩa là đáy, đế.",
+        "Explanation": "Chỉ phần thấp nhất hoặc mặt dưới của một vật, như đáy chai hay đế giày. Theo nghĩa bóng, 心の底 là đáy lòng.",
         "UsageNotes": null
       },
       "Examples": {

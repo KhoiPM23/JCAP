@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 贈る／送る và 収める／納める tại https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf#page=40."
   ],
   "Entries": [
     {
@@ -12,8 +13,8 @@
       "Fields": {
         "Meaning": "Tuổi già, sự già đi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "老い chỉ tuổi già hoặc sự già đi. Câu nguồn dùng động từ 老いる (già đi).",
-        "UsageNotes": null
+        "Explanation": "Chỉ tuổi già hoặc sự già đi. 老いを感じる nghĩa là cảm thấy mình đang già đi.",
+        "UsageNotes": "Câu nguồn dùng động từ 老いる (già đi). Ví dụ với danh từ: 老いを感じるようになった。 – Tôi bắt đầu cảm thấy mình đang già đi."
       },
       "Examples": {
         "146487": "Tuổi trẻ qua mau, học vấn khó thành."
@@ -26,7 +27,7 @@
       "Fields": {
         "Meaning": "Đuổi kịp, bắt kịp",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "追い付く（おいつく）có nghĩa là đuổi kịp, bắt kịp.",
+        "Explanation": "Cũng viết 追いつく. Chỉ việc đuổi kịp người, xe hoặc mức độ. Đối tượng được đuổi kịp thường đi với に.",
         "UsageNotes": null
       },
       "Examples": {
@@ -56,7 +57,7 @@
       "Fields": {
         "Meaning": "Đuổi theo, theo đuổi",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "追う（おう）có nghĩa là đuổi theo, theo đuổi.",
+        "Explanation": "Dùng khi đuổi theo người, theo đuổi một mục tiêu hoặc bị công việc, thời gian thúc ép. 時間に追われる là bị thời gian thúc ép.",
         "UsageNotes": null
       },
       "Examples": {
@@ -101,7 +102,7 @@
       "Fields": {
         "Meaning": "Đáp ứng, hưởng ứng, tùy theo",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "応じる（おうじる）có nghĩa là đáp ứng, hưởng ứng, tùy theo.",
+        "Explanation": "Chỉ việc đáp lại yêu cầu hoặc thay đổi theo một điều kiện. 要求に応じる là đáp ứng yêu cầu, còn 収入に応じて là tùy theo thu nhập.",
         "UsageNotes": null
       },
       "Examples": {
@@ -116,7 +117,7 @@
       "Fields": {
         "Meaning": "Băng qua, vượt ngang",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "横断（おうだん）có nghĩa là băng qua, vượt ngang.",
+        "Explanation": "Diễn tả băng ngang đường hay vượt qua một vùng từ bên này sang bên kia. Nơi băng qua thường đi với を.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
         "Meaning": "Hoàn thành, kết thúc",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
         "Explanation": "終える（おえる）có nghĩa là hoàn thành, kết thúc.",
-        "UsageNotes": null
+        "UsageNotes": "終える nhấn mạnh chủ thể hoàn tất một việc, như 仕事を終える. 終わる có thể nói bản thân việc đó kết thúc, như 仕事が終わる."
       },
       "Examples": {
         "96069": "Họ hoàn tất kế hoạch đúng như dự kiến.",
@@ -146,7 +147,7 @@
       "Fields": {
         "Meaning": "Rất, hết sức, đáng kể",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "大いに（おおいに）có nghĩa là rất, hết sức, đáng kể.",
+        "Explanation": "Phó từ nhấn mức độ cao hoặc mức gia tăng lớn. Có thể dịch là «rất» hoặc «đáng kể» tùy vị ngữ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -165,8 +166,8 @@
         "UsageNotes": null
       },
       "Examples": {
-        "183410": "Bàn phủ đầy bụi.",
-        "210453": "Đỉnh núi đó phủ tuyết."
+        "183410": "Chiếc bàn phủ đầy bụi.",
+        "210453": "Đỉnh núi đó phủ đầy tuyết."
       },
       "SourceHash": "2c06f16a41f68b040e2de96d88a68259328835850da6c41350fe0fccc5a32875"
     },
@@ -175,12 +176,12 @@
       "ExternalId": "b4340dadc2",
       "Fields": {
         "Meaning": "Áo khoác ngoài, vượt mức",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "オーバー（オーバー）có nghĩa là áo khoác ngoài, vượt mức.",
+        "PartOfSpeech": "Danh từ, động từ với する",
+        "Explanation": "Có thể là cách gọi áo khoác ngoài hoặc nói vượt một giới hạn. 重量オーバー là quá giới hạn cân nặng.",
         "UsageNotes": null
       },
       "Examples": {
-        "223329": "Chiếc túi này vượt quá giới hạn cân nặng 4 kg.",
+        "223329": "Chiếc túi này nặng hơn mức cho phép 4 kg.",
         "232792": "Bạn định không mặc áo khoác ngoài à?"
       },
       "SourceHash": "bc871a18944c122445716a1f050e6440f5232976d009d7cb8e4f7eae4fe63bf6"
@@ -191,7 +192,7 @@
       "Fields": {
         "Meaning": "Chủ nhà cho thuê",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "大家（おおや）có nghĩa là chủ nhà cho thuê.",
+        "Explanation": "Đọc おおや khi chỉ chủ nhà cho thuê. Cùng chữ 大家 đọc たいか khi chỉ một bậc thầy hay tên tuổi lớn trong một lĩnh vực.",
         "UsageNotes": null
       },
       "Examples": {
@@ -225,7 +226,7 @@
       },
       "Examples": {
         "127289": "Một dòng biển ấm chảy ngoài khơi Shikoku.",
-        "207488": "Hòn đảo đó cách bờ một dặm."
+        "207488": "Hòn đảo nằm ngoài khơi, cách bờ một dặm."
       },
       "SourceHash": "1c876aa5b70f6b1a310a71fbf733ca6f37f3bff4fd41731186f0bc4735c5f695"
     },
@@ -235,7 +236,7 @@
       "Fields": {
         "Meaning": "Phía trong, sâu bên trong",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "奥（おく）có nghĩa là phía trong, sâu bên trong.",
+        "Explanation": "Chỉ phần trong sâu so với mặt ngoài hoặc lối vào. Có thể dùng theo nghĩa bóng, như 心の奥 (sâu trong lòng).",
         "UsageNotes": null
       },
       "Examples": {
@@ -250,7 +251,7 @@
       "Fields": {
         "Meaning": "Tặng, trao tặng",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "贈る（おくる）có nghĩa là tặng, trao tặng.",
+        "Explanation": "Dùng khi trao quà, phần thưởng hoặc danh hiệu. Cùng âm おくる, 送る thường dùng khi gửi vật hoặc đưa tiễn người.",
         "UsageNotes": null
       },
       "Examples": {
@@ -266,7 +267,7 @@
         "Meaning": "Xảy ra, phát sinh",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
         "Explanation": "起こる（おこる）có nghĩa là xảy ra, phát sinh.",
-        "UsageNotes": null
+        "UsageNotes": "起こる là xảy ra. 怒る cũng đọc おこる nhưng nghĩa là nổi giận hoặc trách mắng."
       },
       "Examples": {
         "109455": "Anh ấy lo không biết chuyện gì sẽ xảy ra.",
@@ -278,9 +279,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "125a8eb816",
       "Fields": {
-        "Meaning": "Còn nhỏ, non nớt",
+        "Meaning": "Còn rất nhỏ, non nớt",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "幼い（おさない）có nghĩa là còn nhỏ, non nớt.",
+        "Explanation": "Có thể chỉ trẻ còn nhỏ hoặc nói suy nghĩ, cách làm còn non nớt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -293,10 +294,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e5d795cde2",
       "Fields": {
-        "Meaning": "Thu được, đạt được, thu vào",
+        "Meaning": "Thu vào, đạt được, ghi lại",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "収める（おさめる）có nghĩa là thu được, đạt được, thu vào.",
-        "UsageNotes": null
+        "Explanation": "Dùng khi thu hoặc cất vào một chỗ, đạt kết quả, hay ghi lại hình ảnh. 成功を収める là đạt thành công, カメラに収める là ghi hình.",
+        "UsageNotes": "Nghĩa nộp thuế hoặc giao hàng thường viết 納める."
       },
       "Examples": {
         "112431": "Anh ấy ghi lại phong cảnh đẹp ấy bằng máy ảnh.",

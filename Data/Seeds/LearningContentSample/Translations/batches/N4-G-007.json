@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu kính ngữ tại https://www.bunka.go.jp/seisaku/kokugo_nihongo/kokugo_shisaku/keigo/chapter4/detail.html và cách đọc khoảng lặp おきに tại https://www.rn-ac.jp/blog/000933.html."
   ],
   "Entries": [
     {
@@ -11,13 +12,13 @@
       "ExternalId": "o-suru",
       "Fields": {
         "Meaning": "Làm gì cho người khác (khiêm nhường)",
-        "Formation": "お ＋ gốc ます ＋ する／ご ＋ danh từ Hán Nhật chỉ hành động ＋ する",
-        "Explanation": "Nói khiêm nhường về hành động của mình hoặc phía mình có liên quan đến người được tôn trọng.",
-        "UsageNotes": null
+        "Formation": "お ＋ động từ thể ます bỏ ます ＋ する\nご ＋ danh từ Hán Nhật chỉ hành động ＋ する",
+        "Explanation": "Dạng khiêm nhường nhóm I. Dùng khi hành động của mình hoặc phía mình hướng đến người được tôn trọng, như mang hành lý giúp khách hoặc đưa họ tới ga.",
+        "UsageNotes": "Khi muốn nói về hành động của người được tôn trọng, có thể dùng お／ご～になる nếu động từ phù hợp."
       },
       "Examples": {
         "o-suru:example:1": "Để tôi xách hành lý giúp quý khách ạ.",
-        "o-suru:example:2": "Tôi sẽ lái xe đưa anh chị đến ga ạ."
+        "o-suru:example:2": "Tôi sẽ lái xe đưa anh/chị đến ga ạ."
       },
       "SourceHash": "4617e67d733bb45cbd4e0a9c723e2a9fec1393aec6897be058d8419aa2dd46d7"
     },
@@ -26,9 +27,9 @@
       "ExternalId": "o-ni-naru",
       "Fields": {
         "Meaning": "Làm gì (kính ngữ)",
-        "Formation": "お ＋ gốc ます ＋ になる／ご ＋ danh từ Hán Nhật chỉ hành động ＋ になる",
+        "Formation": "お ＋ động từ thể ます bỏ ます ＋ になる\nご ＋ danh từ Hán Nhật chỉ hành động ＋ になる",
         "Explanation": "Nâng mức tôn trọng khi nói về hành động của người khác. Một số động từ thường dùng dạng kính ngữ riêng.",
-        "UsageNotes": null
+        "UsageNotes": "Một số động từ có dạng tôn kính riêng, như 見る → ご覧になる và 言う → おっしゃる. Tránh thêm ～られる vào mẫu お～になる vì dễ tạo kính ngữ kép."
       },
       "Examples": {
         "o-ni-naru:example:1": "Giám đốc đã về rồi ạ.",
@@ -40,13 +41,13 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "oki-ni",
       "Fields": {
-        "Meaning": "Cách một khoảng, cứ cách…",
+        "Meaning": "Cứ cách một khoảng, lặp theo khoảng cách",
         "Formation": "Khoảng thời gian hoặc khoảng cách ＋ おきに",
-        "Explanation": "Đặt các lần xảy ra cách nhau theo đơn vị nêu ra. 10分おきに là cứ 10 phút một lần, còn 1日おきに thường hiểu là cách một ngày, tức hai ngày một lần.",
-        "UsageNotes": null
+        "Explanation": "Cho biết các lần lặp cách nhau. Cách hiểu tùy đơn vị. 10分おきに là cứ 10 phút một lần. 1日おきに thường là bỏ cách một ngày giữa hai lần, tức hai ngày một lần.",
+        "UsageNotes": "Khi muốn nói «mỗi ngày một lần», có thể dùng １日ごとに. Khi cần tránh hiểu nhầm, nêu tần suất rõ ràng như ２日に１回."
       },
       "Examples": {
-        "oki-ni:example:1": "Chuyến tàu này cứ 10 phút lại đến một chuyến.",
+        "oki-ni:example:1": "Cứ 10 phút lại có một chuyến tàu.",
         "oki-ni:example:2": "Tôi tưới hoa hai ngày một lần."
       },
       "SourceHash": "4ba9eaa92ac475d39a9da6ce246c5007916db6483daba02905ce5b8f9bb2c61e"
@@ -56,9 +57,9 @@
       "ExternalId": "kai",
       "Fields": {
         "Meaning": "Có… không? (thân mật)",
-        "Formation": "Câu hỏi có hoặc không ＋ かい／mệnh đề ＋ のかい",
+        "Formation": "Vị ngữ thể thường ＋ かい\nDanh từ hoặc tính từ な ở dạng hiện tại khẳng định: bỏ だ ＋ かい\nMệnh đề ＋ のかい",
         "Explanation": "Trợ từ cuối câu dùng trong giao tiếp thân mật, thường gặp khi hỏi người ngang hàng hoặc nhỏ tuổi hơn.",
-        "UsageNotes": null
+        "UsageNotes": "Thường mang sắc thái thân mật. Tùy người nói và tình huống, có thể nghe như lối nói của nam giới hoặc người lớn tuổi."
       },
       "Examples": {
         "kai:example:1": "Cậu khỏe không?",
@@ -71,9 +72,9 @@
       "ExternalId": "kakaru",
       "Fields": {
         "Meaning": "Mất thời gian, tốn tiền",
-        "Formation": "Khoảng thời gian hoặc chi phí ＋ かかる",
+        "Formation": "Số lượng thời gian hoặc tiền ＋ かかる\n時間・お金 ＋ が ＋ かかる",
         "Explanation": "Cho biết thời gian hay tiền bạc cần cho một việc. Có thể dùng が sau danh từ chỉ nguồn lực, như お金がかかる.",
-        "UsageNotes": null
+        "UsageNotes": "Có thể nêu công việc bằng ～には, như 引っ越しにはお金がかかる (chuyển nhà tốn tiền)."
       },
       "Examples": {
         "kakaru:example:1": "Đi bộ đến ga mất 20 phút.",

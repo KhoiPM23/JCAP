@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 từ và 39 câu theo bản Nhật. Mục バス có một câu nguồn.",
-    "Dùng lại bản dịch các câu 198453, 122091 và 173570."
+    "Dùng lại bản dịch các câu 198453, 122091 và 173570.",
+    "Rà soát lần hai 20 mục và 39 ví dụ tiếng Nhật theo dữ liệu nguồn. Thống nhất bản dịch câu 198453 ở hai mục パーティー và いつ."
   ],
   "Entries": [
     {
@@ -18,7 +19,7 @@
       },
       "Examples": {
         "198449": "Buổi tiệc có vui không?",
-        "198453": "Mình tổ chức tiệc khi nào nhỉ."
+        "198453": "Mình tổ chức tiệc khi nào nhỉ?"
       },
       "SourceHash": "e57af6292183bbcf82fdad257632e0eb05b873a8769e61252705eba7f73db628"
     },
@@ -153,7 +154,7 @@
       },
       "Examples": {
         "172848": "Buổi hòa nhạc sắp bắt đầu rồi.",
-        "184419": "Trường bắt đầu vào học lúc tám giờ rưỡi phải không?"
+        "184419": "Giờ học bắt đầu lúc tám giờ rưỡi phải không?"
       },
       "SourceHash": "5575521c44b84258f3a1ca8876b709d027c9cf3ff08f965aa54f1b87af77512a"
     },
@@ -198,7 +199,7 @@
       },
       "Examples": {
         "147522": "Rất vui được gặp bạn, Ken.",
-        "198254": "Rất vui được gặp bà, bà Jones."
+        "198254": "Rất vui được gặp bà Jones."
       },
       "SourceHash": "bd378299451e9bcf080f61b01e6dd2e5fa45b8a9fece3d263aff056edf260c36"
     },
@@ -242,7 +243,7 @@
       },
       "Examples": {
         "198015": "Bơ được làm từ sữa.",
-        "223336": "Tôi dùng bánh mì với bơ này được không ạ?"
+        "223336": "Tôi dùng bánh mì phết bơ này được không ạ?"
       },
       "SourceHash": "2549afb6b97c33c4eccd7e3e34eeb90196ca0e0d38959ab2aeff3aa6ac8b0113"
     },

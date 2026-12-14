@@ -3,20 +3,21 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 率 và hai nghĩa của ロケット theo https://kotobank.jp/word/率-554569 và https://kotobank.jp/word/ろけっと-1609565; câu biên soạn được ghi trong Ghi chú. Mục không có câu ví dụ từ nguồn: ロケット."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "50c0503d3d",
       "Fields": {
-        "Meaning": "Tỷ lệ, suất",
+        "Meaning": "Tỷ lệ, tỷ suất",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "率（りつ）có nghĩa là tỷ lệ, suất.",
+        "Explanation": "Biểu thị phần hoặc mức biến động so với một tổng hoặc mốc so sánh, thường tính theo phần trăm. Hay đứng sau danh từ trong các từ như 成長率 (tỷ lệ tăng trưởng) và 正解率 (tỷ lệ trả lời đúng).",
         "UsageNotes": null
       },
       "Examples": {
-        "103206": "Anh ấy đề xuất cách nâng tỷ lệ sản xuất.",
+        "103206": "Anh ấy đề xuất một cách cải thiện tỷ lệ sản xuất.",
         "122602": "Tốc độ tăng GNP thực tế của Nhật Bản là 5%."
       },
       "SourceHash": "ad0da1967c0d7ef744447252bf07c94f59191d84718052eea63c3eb10211a5ee"
@@ -27,12 +28,12 @@
       "Fields": {
         "Meaning": "Du học",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "留学（りゅうがく）có nghĩa là du học.",
+        "Explanation": "Sang nước khác để học trong một khoảng thời gian. 留学する là đi du học, còn 留学先 là nơi hoặc trường sẽ theo học ở nước ngoài.",
         "UsageNotes": null
       },
       "Examples": {
         "152328": "Tôi bàn với bố mẹ về việc đi du học.",
-        "156198": "Tôi định tự lo để đi du học."
+        "156198": "Tôi định tự lo liệu để đi du học."
       },
       "SourceHash": "7b792b5f4ca7ebf8ceb2428ccb942e78431a17b5833b0317851e0e3a8d70402c"
     },
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Thịnh hành, mốt, lan rộng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "流行（りゅうこう）có nghĩa là thịnh hành, mốt, lan rộng.",
+        "Explanation": "Chỉ một kiểu ăn mặc, trào lưu đang được ưa chuộng hoặc sự lây lan của bệnh. 流行の服 là quần áo hợp mốt; インフルエンザが流行する là cúm đang lây lan.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,12 +58,12 @@
       "Fields": {
         "Meaning": "Lượng, số lượng",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "量（りょう）có nghĩa là lượng, số lượng.",
+        "Explanation": "Chỉ số lượng, khối lượng hoặc dung tích tùy vào thứ được đo. 水の量 là lượng nước, còn 量より質 là coi trọng chất lượng hơn số lượng.",
         "UsageNotes": null
       },
       "Examples": {
         "93030": "Cô ấy uống một lượng rượu khá lớn.",
-        "149540": "Số lượng thậm chí còn quan trọng hơn chất lượng."
+        "149540": "Số lượng mới là điều quan trọng hơn chất lượng."
       },
       "SourceHash": "a88d503e2b4078bbc3eee2ade340eccac9ab731cabbe486dcf97ae94b934a356"
     },
@@ -72,11 +73,11 @@
       "Fields": {
         "Meaning": "Đổi tiền",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "両替（りょうがえ）có nghĩa là đổi tiền.",
+        "Explanation": "Đổi từ loại tiền này sang loại khác hoặc đổi mệnh giá, chẳng hạn đổi tờ tiền lớn lấy tiền lẻ. Ở mẫu AをBに両替する, B là loại tiền muốn nhận.",
         "UsageNotes": null
       },
       "Examples": {
-        "196811": "Tôi muốn đổi peso ạ.",
+        "196811": "Tôi muốn đổi tiền peso ạ.",
         "217679": "Xin đổi số tiền này sang đô la."
       },
       "SourceHash": "87c8bd4aa0a12ad066db6530de6e7634d070f08ae1b1e33f49560fc3efea3502"
@@ -87,11 +88,11 @@
       "Fields": {
         "Meaning": "Phí, giá cước",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "料金（りょうきん）có nghĩa là phí, giá cước.",
+        "Explanation": "Khoản tiền phải trả để sử dụng dịch vụ hoặc cơ sở. Ví dụ, 利用料金 là phí sử dụng và 乗車料金 là giá vé đi xe hoặc tàu.",
         "UsageNotes": null
       },
       "Examples": {
-        "77961": "Xin thanh toán phí cho nhân viên thu ngân.",
+        "77961": "Vui lòng thanh toán tại quầy thu ngân.",
         "200418": "Phí khoảng bao nhiêu?"
       },
       "SourceHash": "9533182317ddfb24c8c108ae35389b893f9dc22913e24637210aa49311b29ad4"
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Ví dụ, trường hợp, tiền lệ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "例（れい）có nghĩa là ví dụ, trường hợp, tiền lệ.",
+        "Explanation": "Chỉ trường hợp cụ thể đưa ra để minh họa hoặc một tiền lệ. 例を挙げる là nêu ví dụ; 例のない chỉ điều chưa từng có.",
         "UsageNotes": null
       },
       "Examples": {
@@ -115,9 +116,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "1dbd51644b",
       "Fields": {
-        "Meaning": "Lời cảm ơn, lễ",
+        "Meaning": "Lời cảm ơn, lễ nghi, cái cúi chào",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "礼（れい）có nghĩa là lời cảm ơn, lễ.",
+        "Explanation": "礼を述べる là bày tỏ lời cảm ơn, còn 一礼する là cúi chào một lần. Chữ 礼 chỉ lời cảm ơn hoặc lễ nghi, đọc giống chữ 例 có nghĩa là ví dụ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -130,9 +131,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "4caf52bf1b",
       "Fields": {
-        "Meaning": "Lễ phép, phép lịch sự",
+        "Meaning": "Phép lịch sự, lễ nghi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "礼儀（れいぎ）có nghĩa là lễ phép, phép lịch sự.",
+        "Explanation": "Chỉ cách cư xử đúng mực trong giao tiếp. 礼儀正しい dùng để khen một người lịch sự, biết giữ lễ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,12 +148,12 @@
       "Fields": {
         "Meaning": "Bình tĩnh, điềm tĩnh",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "冷静（れいせい）có nghĩa là bình tĩnh, điềm tĩnh.",
+        "Explanation": "Giữ được bình tĩnh để suy xét hoặc hành động trước tình huống bất ngờ. 冷静な判断 là sự đánh giá tỉnh táo; 冷静に考える là bình tĩnh suy nghĩ.",
         "UsageNotes": null
       },
       "Examples": {
         "87939": "Cô ấy bình tĩnh đón nhận tin ấy.",
-        "177501": "Bạn nên hành động bình tĩnh hơn."
+        "177501": "Bạn nên bình tĩnh hơn khi hành động."
       },
       "SourceHash": "e1d8d406f5ee0f9c6b7202b146253243a64620775987c2e6854b386980e4b2df"
     },
@@ -160,9 +161,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "bf2843b87f",
       "Fields": {
-        "Meaning": "Hàng, dãy",
+        "Meaning": "Hàng, dãy, hàng chờ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "列（れつ）có nghĩa là hàng, dãy.",
+        "Explanation": "Chỉ người hay vật xếp thành hàng, hoặc các giá trị nối tiếp nhau thành dãy. 列に並ぶ là đứng vào hàng; 数字の列 là một dãy số.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,11 +178,11 @@
       "Fields": {
         "Meaning": "Đoàn tàu, tàu hỏa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "列車（れっしゃ）có nghĩa là đoàn tàu, tàu hỏa.",
+        "Explanation": "Chỉ đoàn tàu chạy trên đường sắt như 普通列車 (tàu thường) hay 貨物列車 (tàu hàng). ～行き ghi điểm đến, chẳng hạn 東京行き là đi Tokyo.",
         "UsageNotes": null
       },
       "Examples": {
-        "77503": "Hãy tra xem tàu đến lúc mấy giờ.",
+        "77503": "Thử xem tàu đến lúc mấy giờ nhé.",
         "219159": "Tàu này đi Tokyo."
       },
       "SourceHash": "913c9b2bfb7fbbe5df029742617e8839d8e91b9ef239e625e2b41f3d94f4d168"
@@ -192,12 +193,12 @@
       "Fields": {
         "Meaning": "Liên tưởng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "連想（れんそう）có nghĩa là liên tưởng.",
+        "Explanation": "Từ một hình ảnh hoặc ý nghĩ mà nghĩ đến điều khác có liên hệ. AからBを連想する là từ A mà liên tưởng đến B; AはBを連想させる là A gợi người ta nghĩ đến B.",
         "UsageNotes": null
       },
       "Examples": {
-        "77800": "Màu xanh lá gợi liên tưởng đến cỏ.",
-        "187255": "Nhắc đến mùa hè bạn nghĩ đến gì?"
+        "77800": "Màu xanh lá gợi người ta nghĩ đến cỏ.",
+        "187255": "Nhắc đến mùa hè, bạn nghĩ đến điều gì?"
       },
       "SourceHash": "8dc042196c9db8c5be32cf45b8e538e90684c56ac105894b78f0b7ad285aa7d4"
     },
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Liên tiếp, liên tục",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "連続（れんぞく）có nghĩa là liên tiếp, liên tục.",
+        "Explanation": "Diễn tả việc xảy ra nhiều lần liền nhau hoặc một trạng thái kéo dài không gián đoạn. 三日連続 là ba ngày liền; 失敗の連続 là liên tiếp gặp thất bại.",
         "UsageNotes": null
       },
       "Examples": {
@@ -220,14 +221,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0c914e9a90",
       "Fields": {
-        "Meaning": "Người cao tuổi, ông lão",
+        "Meaning": "Người cao tuổi, người già",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "老人（ろうじん）có nghĩa là người cao tuổi, ông lão.",
+        "Explanation": "Chỉ người đã cao tuổi, dùng cho mọi giới. Trong giao tiếp, お年寄り thường là cách gọi nhẹ nhàng hơn.",
         "UsageNotes": null
       },
       "Examples": {
-        "77273": "Ông lão kể chuyện thú vị cho bọn trẻ.",
-        "230415": "Ông lão đó kén ăn."
+        "77273": "Người cao tuổi ấy kể cho các em nhỏ một câu chuyện thú vị.",
+        "230415": "Cụ ấy kén ăn."
       },
       "SourceHash": "621dea1b19974afdf567c168727ebf6d4b935d4c480302f7ba3725d321716e69"
     },
@@ -237,11 +238,11 @@
       "Fields": {
         "Meaning": "Lao động",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "労働（ろうどう）có nghĩa là lao động.",
+        "Explanation": "Hoạt động lao động thể chất hoặc trí óc. Thường xuất hiện trong các cách nói như 労働時間 (giờ làm việc) hoặc 日雇い労働 (lao động công nhật).",
         "UsageNotes": null
       },
       "Examples": {
-        "98884": "Anh ấy không nhận được tiền công nào.",
+        "98884": "Anh ấy chẳng nhận được đồng tiền công nào cho công việc đó.",
         "194900": "Tôi không thể làm công nhật nặng nhọc như trước nữa."
       },
       "SourceHash": "e9374274dc27152fa624063b8053bf824ce3caadf04d40ddb2dca9369a215509"
@@ -250,10 +251,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "cd42c9314f",
       "Fields": {
-        "Meaning": "Tên lửa",
+        "Meaning": "Tên lửa, mặt dây chuyền có ngăn đựng ảnh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ロケット（ロケット）có nghĩa là tên lửa.",
-        "UsageNotes": null
+        "Explanation": "Có hai nghĩa theo ngữ cảnh. ロケット chỉ tên lửa trong bối cảnh vũ trụ hoặc kỹ thuật, và cũng có thể chỉ mặt dây chuyền mở ra để đựng ảnh.",
+        "UsageNotes": "Ví dụ biên soạn: 宇宙博物館でロケットの模型を見た。 — Tôi thấy mô hình tên lửa ở bảo tàng vũ trụ.\n彼女はロケットに家族の写真を入れた。 — Cô ấy đặt ảnh gia đình vào mặt dây chuyền có ngăn."
       },
       "Examples": {},
       "SourceHash": "9d1b4538db83ffce5c69fc9679de60bd5f9442e256f00352ad1a509118bbd002"
@@ -264,12 +265,12 @@
       "Fields": {
         "Meaning": "Bàn luận, luận bàn",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "論じる（ろんじる）có nghĩa là bàn luận, luận bàn.",
+        "Explanation": "Trình bày hoặc xem xét một vấn đề bằng lập luận, thường dùng trong văn viết hoặc thảo luận nghiêm túc. Dùng ～を論じる hoặc ～について論じる để nêu chủ đề.",
         "UsageNotes": null
       },
       "Examples": {
         "159831": "Tôi không muốn bàn về vấn đề đó.",
-        "206364": "Họ tự do bàn luận về vấn đề đó."
+        "206364": "Họ thoải mái bàn luận về vấn đề đó."
       },
       "SourceHash": "0f7fea7ca842dd22cb353ccff50b32e2fd6f24aaa605fc2660089fad7040a2c1"
     },
@@ -277,14 +278,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3a7b01e5d4",
       "Fields": {
-        "Meaning": "Tranh luận, cuộc tranh luận",
+        "Meaning": "Cuộc tranh cãi, tranh luận gay gắt",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "論争（ろんそう）có nghĩa là tranh luận, cuộc tranh luận.",
+        "Explanation": "Chỉ sự tranh luận giữa các bên có quan điểm đối lập. 論争を呼ぶ là làm dấy lên tranh cãi; 論争になる là trở thành đề tài tranh cãi.",
         "UsageNotes": null
       },
       "Examples": {
-        "98861": "Anh ấy sẽ nêu ra những chuyện cần tranh luận.",
-        "206467": "Vấn đề đó gây ra nhiều cuộc tranh luận."
+        "98861": "Có lẽ anh ấy sẽ đưa ra những vấn đề để tranh luận.",
+        "206467": "Vấn đề đó làm dấy lên nhiều tranh cãi."
       },
       "SourceHash": "94507b6c62a8887925c6c8d00af9f4783b2a8c54b14be8d9bbed8251d3ee417b"
     },
@@ -292,14 +293,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "60bb4e1af0",
       "Fields": {
-        "Meaning": "Luận văn, bài nghiên cứu",
+        "Meaning": "Luận văn, bài báo khoa học, bài nghiên cứu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "論文（ろんぶん）có nghĩa là luận văn, bài nghiên cứu.",
+        "Explanation": "Bài viết trình bày kết quả nghiên cứu hoặc lập luận học thuật. 卒業論文 là luận văn tốt nghiệp, còn 研究論文 là bài nghiên cứu.",
         "UsageNotes": null
       },
       "Examples": {
         "112366": "Anh ấy viết một bài nghiên cứu về vấn đề đó.",
-        "152245": "Tôi đã viết bản nháp đầu tiên của luận văn."
+        "152245": "Tôi đã viết bản thảo đầu tiên của luận văn."
       },
       "SourceHash": "006a096f1f6b98f03395402da1373ee0646bf1af4c5a702b48a233ceb2c121c8"
     }

@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Làm rõ thời hạn 正午までに và hai dạng 奨学金 theo https://www.jasso.go.jp/shogakukin/about/."
   ],
   "Entries": [
     {
@@ -12,12 +13,12 @@
       "Fields": {
         "Meaning": "Nhu cầu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "需要（じゅよう）có nghĩa là nhu cầu.",
+        "Explanation": "Chỉ nhu cầu về sản phẩm hoặc dịch vụ, nhất là trong kinh tế. 需要が高い nghĩa là có nhu cầu cao.",
         "UsageNotes": null
       },
       "Examples": {
         "148313": "Nhu cầu tăng thì giá tăng theo.",
-        "218977": "Những mặt hàng này có nhu cầu cao không?"
+        "218977": "Nhu cầu đối với những mặt hàng này có cao không?"
       },
       "SourceHash": "0542369ce025abba87328a9d4b803c0e180fb38ade790e3afc83141d06871f7c"
     },
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Loại, chủng loại",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "種類（しゅるい）có nghĩa là loại, chủng loại.",
+        "Explanation": "Chỉ loại hoặc nhóm được phân theo điểm chung. どんな種類の～ là loại ～ nào.",
         "UsageNotes": null
       },
       "Examples": {
@@ -40,9 +41,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "46735bd09f",
       "Fields": {
-        "Meaning": "Thứ tự",
+        "Meaning": "Thứ tự, lượt",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "順（じゅん）có nghĩa là thứ tự.",
+        "Explanation": "Chỉ trình tự sắp xếp. Khi bổ sung sau tiêu chí, như アルファベット順, từ này có nghĩa là theo thứ tự bảng chữ cái.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Khoảnh khắc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "瞬間（しゅんかん）có nghĩa là khoảnh khắc.",
+        "Explanation": "Chỉ khoảng thời gian rất ngắn hoặc đúng lúc một việc xảy ra. ～した瞬間 là đúng khoảnh khắc vừa làm việc gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Thuận lợi, suôn sẻ",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "順調（じゅんちょう）có nghĩa là thuận lợi, suôn sẻ.",
+        "Explanation": "Diễn tả công việc hoặc tiến độ đang diễn ra thuận lợi. 順調に進む là tiến triển suôn sẻ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Thứ tự, lượt",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "順番（じゅんばん）có nghĩa là thứ tự, lượt.",
+        "Explanation": "Chỉ thứ tự làm việc hoặc lượt của từng người. ～の順番です là đến lượt người nào đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -101,8 +102,8 @@
       "ExternalId": "96bec84032",
       "Fields": {
         "Meaning": "Nhỏ, cỡ nhỏ",
-        "PartOfSpeech": "Danh từ, danh từ dùng làm tiền tố",
-        "Explanation": "小（しょう）có nghĩa là nhỏ, cỡ nhỏ.",
+        "PartOfSpeech": "Danh từ, tiền tố",
+        "Explanation": "Chỉ cỡ nhỏ khi phân loại theo kích thước. Làm tiền tố trong các từ như 小規模, quy mô nhỏ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -115,8 +116,8 @@
       "ExternalId": "85d4d0e2b9",
       "Fields": {
         "Meaning": "Chương",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "章（しょう）có nghĩa là chương.",
+        "PartOfSpeech": "Danh từ, trợ số từ chỉ chương",
+        "Explanation": "Chỉ chương trong sách, bài viết hoặc tài liệu. 第１章 là chương một.",
         "UsageNotes": null
       },
       "Examples": {
@@ -131,7 +132,7 @@
       "Fields": {
         "Meaning": "Giải thưởng, phần thưởng",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "賞（しょう）có nghĩa là giải thưởng, phần thưởng.",
+        "Explanation": "Chỉ giải hoặc phần thưởng được trao cho thành tích. 賞を取る là đoạt giải.",
         "UsageNotes": null
       },
       "Examples": {
@@ -146,7 +147,7 @@
       "Fields": {
         "Meaning": "Sử dụng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "使用（しよう）có nghĩa là sử dụng.",
+        "Explanation": "Chỉ việc dùng một công cụ, vật hoặc địa điểm cho mục đích cụ thể. 使用中 nghĩa là đang sử dụng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -159,14 +160,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "2897f44098",
       "Fields": {
-        "Meaning": "Trở ngại, chướng ngại, khuyết tật",
+        "Meaning": "Trở ngại, khuyết tật, sự cố",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "障害（しょうがい）có nghĩa là trở ngại, chướng ngại, khuyết tật.",
+        "Explanation": "Có thể chỉ thứ cản trở tiến trình, khuyết tật về thể chất hoặc tinh thần, hay sự cố kỹ thuật như 通信障害.",
         "UsageNotes": null
       },
       "Examples": {
         "85168": "Nghèo khó không cản trở việc sống hạnh phúc.",
-        "102584": "Anh ấy đang đối mặt với nhiều trở ngại."
+        "102584": "Anh ấy phải đối mặt với nhiều trở ngại."
       },
       "SourceHash": "4fe931ceaecdcfa37a5b020fa71bf9baa6c931eda5c20637f6c61412c7a6d559"
     },
@@ -174,9 +175,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d0cc9588b9",
       "Fields": {
-        "Meaning": "Học bổng",
+        "Meaning": "Học bổng, khoản hỗ trợ học tập",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "奨学金（しょうがくきん）có nghĩa là học bổng.",
+        "Explanation": "Chỉ khoản hỗ trợ cho việc học. Tại Nhật có cả 給付型 là dạng cấp không hoàn lại và 貸与型 là dạng cho vay phải hoàn trả.",
         "UsageNotes": null
       },
       "Examples": {
@@ -191,7 +192,7 @@
       "Fields": {
         "Meaning": "Hành khách",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "乗客（じょうきゃく）có nghĩa là hành khách.",
+        "Explanation": "Chỉ người đi trên phương tiện như tàu, xe, máy bay. 乗客が乗り込む là hành khách lên phương tiện.",
         "UsageNotes": null
       },
       "Examples": {
@@ -206,7 +207,7 @@
       "Fields": {
         "Meaning": "Lên Tokyo",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "上京（じょうきょう）có nghĩa là lên Tokyo.",
+        "Explanation": "Chỉ đi từ nơi khác lên Tokyo, thường để học, làm việc hoặc giải quyết công việc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -221,7 +222,7 @@
       "Fields": {
         "Meaning": "Tình hình, hoàn cảnh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "状況（じょうきょう）có nghĩa là tình hình, hoàn cảnh.",
+        "Explanation": "Chỉ tổng thể hoàn cảnh và diễn biến của sự việc tại một thời điểm. Dùng được cả khi nói về một tình huống cụ thể hoặc bối cảnh chung.",
         "UsageNotes": null
       },
       "Examples": {
@@ -236,11 +237,11 @@
       "Fields": {
         "Meaning": "Điều kiện, điều khoản",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "条件（じょうけん）có nghĩa là điều kiện, điều khoản.",
+        "Explanation": "Chỉ yêu cầu cần đáp ứng hoặc điều khoản do các bên đặt ra. 条件を受け入れる là chấp nhận điều kiện.",
         "UsageNotes": null
       },
       "Examples": {
-        "113801": "Anh ấy chấp nhận chịu đựng trong điều kiện này.",
+        "113801": "Anh ấy đành chấp nhận những điều kiện này.",
         "213478": "Chúng tôi sẽ chấp nhận điều kiện của bên bạn."
       },
       "SourceHash": "fa746ecf695b8008a7ee7bac435a74b4f0b70a523754ab435687b86e31905644"
@@ -249,14 +250,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "12c19005ea",
       "Fields": {
-        "Meaning": "Chính ngọ, 12 giờ trưa",
+        "Meaning": "Đúng 12 giờ trưa, giữa trưa",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "正午（しょうご）có nghĩa là chính ngọ, 12 giờ trưa.",
+        "Explanation": "Chỉ mốc đúng 12 giờ trưa. ～まで là đến mốc đó, còn ～までに đặt mốc chót để hoàn thành việc gì.",
         "UsageNotes": null
       },
       "Examples": {
         "103308": "Có lẽ anh ấy sẽ ở đây đến 12 giờ trưa.",
-        "142945": "Bạn có thể làm xong trước 12 giờ trưa không?"
+        "142945": "Bạn có thể làm xong việc đó chậm nhất là 12 giờ trưa không?"
       },
       "SourceHash": "b331a307b431a33563c3e013b071ad3ce2398a4a52d507af7974eefefdf890db"
     },
@@ -266,7 +267,7 @@
       "Fields": {
         "Meaning": "Trung thực, thành thật",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "正直（しょうじき）có nghĩa là trung thực, thành thật.",
+        "Explanation": "Miêu tả người nói thật, sống trung thực hoặc cách nói thẳng thắn. 正直に言うと nghĩa là nói thật thì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -279,9 +280,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "2932bfdf1f",
       "Fields": {
-        "Meaning": "Kiến thức phổ thông, hiểu biết thông thường",
+        "Meaning": "Hiểu biết thông thường, lẽ thường",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "常識（じょうしき）có nghĩa là kiến thức phổ thông, hiểu biết thông thường.",
+        "Explanation": "Chỉ điều đa số người trong một xã hội biết hoặc mặc nhiên xem là hợp lý. 常識が欠けている là thiếu hiểu biết thông thường.",
         "UsageNotes": null
       },
       "Examples": {
@@ -296,7 +297,7 @@
       "Fields": {
         "Meaning": "Bé gái, thiếu nữ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "少女（しょうじょ）có nghĩa là bé gái, thiếu nữ.",
+        "Explanation": "Chỉ bé gái hoặc thiếu nữ, thường dùng khi miêu tả nhân vật hoặc trong văn viết.",
         "UsageNotes": null
       },
       "Examples": {

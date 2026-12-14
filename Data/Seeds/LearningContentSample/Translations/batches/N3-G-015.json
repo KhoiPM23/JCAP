@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -13,10 +15,10 @@
         "Meaning": "Đã, từ trước rồi",
         "Formation": "すでに ＋ vị ngữ",
         "Explanation": "Nêu việc đã hoàn thành hoặc trạng thái đã có ở mốc đang nói đến.",
-        "UsageNotes": null
+        "UsageNotes": "Hay gặp trong văn viết hoặc lời nói trang trọng. Có thể dùng với mốc quá khứ, chẳng hạn 着いたとき kết hợp với 帰っていた để nói người khác đã về trước lúc mình đến."
       },
       "Examples": {
-        "sude-ni:example:1": "Khi tôi đến thì họ đã về rồi.",
+        "sude-ni:example:1": "Lúc tôi đến thì họ đã về rồi.",
         "sude-ni:example:2": "Tôi đã biết tin đó từ trước."
       },
       "SourceHash": "2bb82a39c333c51bb257737993e44cb4c34b9cff2e3c27fbc62f321697d41c4a"
@@ -27,8 +29,8 @@
       "Fields": {
         "Meaning": "Tức là, cụ thể là",
         "Formation": "A、すなわち B",
-        "Explanation": "Giải thích lại hoặc xác định cụ thể điều vừa nêu.",
-        "UsageNotes": null
+        "Explanation": "Nối hai cách gọi hoặc hai cách diễn đạt cùng chỉ một nội dung, với vế sau nói lại rõ hoặc cụ thể hơn. Thường gặp trong định nghĩa và văn viết.",
+        "UsageNotes": "Hay gặp trong định nghĩa và văn viết khi cần gọi tên hoặc diễn đạt lại cho chính xác. Trong lời nói hằng ngày, つまり thường dùng để chốt ý với nghĩa «tức là» hoặc «tóm lại»."
       },
       "Examples": {
         "sunawachi:example:1": "Ông ấy là anh trai của bố tôi, tức là bác tôi.",
@@ -40,13 +42,13 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "zuni",
       "Fields": {
-        "Meaning": "Không làm mà, không cần làm rồi",
-        "Formation": "Gốc phủ định ＋ ずに (する → せずに)",
-        "Explanation": "Cho biết một hành động diễn ra mà thiếu hành động đi kèm. Gần nghĩa với ないで.",
-        "UsageNotes": null
+        "Meaning": "Không làm X mà làm Y, làm Y mà không làm X",
+        "Formation": "Động từ thể ない bỏ ない ＋ ずに\nする → せずに",
+        "Explanation": "Nói hành động chính diễn ra trong khi một việc khác bị bỏ qua hoặc không được thực hiện. Gần nghĩa với ないで, thường gặp trong văn viết.",
+        "UsageNotes": "する đổi thành せずに, như 連絡せずに出かけた (đi ra ngoài mà không báo). Dạng ～ずに thường gặp trong văn viết. ～ないで thông dụng hơn trong hội thoại."
       },
       "Examples": {
-        "zuni:example:1": "Tôi ra khỏi nhà không mang ô nên bị mắc mưa.",
+        "zuni:example:1": "Tôi ra khỏi nhà mà không mang ô, rồi bị mắc mưa.",
         "zuni:example:2": "Tôi trả lời mà không suy nghĩ kỹ, sau đó gặp rắc rối."
       },
       "SourceHash": "f4b700291da3f598e276754871fd874603418512745a38a59f107edea6db6cfe"
@@ -56,9 +58,9 @@
       "ExternalId": "zuni-wa-irarenai",
       "Fields": {
         "Meaning": "Không thể không, không kìm được",
-        "Formation": "Gốc phủ định ＋ ずにはいられない (する → せずにはいられない)",
+        "Formation": "Động từ thể ない bỏ ない ＋ ずにはいられない\nする → せずにはいられない",
         "Explanation": "Diễn tả cảm xúc hoặc thôi thúc mạnh đến mức không thể kiềm chế.",
-        "UsageNotes": null
+        "UsageNotes": "Chỉ việc khó kiềm chế vì cảm xúc hoặc thôi thúc trong lòng. Dạng ずにはいられなかった kể lại phản ứng như vậy trong quá khứ."
       },
       "Examples": {
         "zuni-wa-irarenai:example:1": "Đến cuối phim đó, tôi không cầm được nước mắt.",
@@ -70,14 +72,14 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "suru-to",
       "Fields": {
-        "Meaning": "Thế rồi, ngay sau đó",
+        "Meaning": "Thế rồi, ngay sau đó, nếu vậy thì",
         "Formation": "Câu nêu sự việc ＋ すると ＋ sự việc tiếp theo",
-        "Explanation": "Dẫn vào kết quả hoặc điều vừa xuất hiện ngay sau hành động ở câu trước.",
-        "UsageNotes": null
+        "Explanation": "Trong đoạn kể chuyện, すると dẫn vào một việc xảy ra hoặc được phát hiện ngay sau việc trước. Trong hội thoại, nó cũng có thể mở đầu một suy luận từ điều vừa nghe.",
+        "UsageNotes": "Trong lời kể, すると thường đưa vào một việc phát sinh hoặc được nhận ra ngay sau việc trước. そうすると thường lấy cách làm hay tình huống vừa nhắc làm điều kiện để nêu kết quả."
       },
       "Examples": {
         "suru-to:example:1": "Tôi bấm nút. Ngay sau đó đèn tắt.",
-        "suru-to:example:2": "Tôi mở cửa sổ. Thế rồi một luồng gió lạnh ùa vào."
+        "suru-to:example:2": "Tôi vừa mở cửa sổ thì một luồng gió lạnh ùa vào."
       },
       "SourceHash": "2e02e12fc21119df2e0d9d35d79fa6fb93af227ac73adad7196ebb5519c56b15"
     }

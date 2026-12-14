@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu cách đọc おる tại https://kotobank.jp/word/居る-436525 và 音 đọc おん hoặc おと tại https://kotobank.jp/word/音-40693. Mục không có câu ví dụ từ nguồn: カード."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Việc bơi, cách bơi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "泳ぎ（およぎ）có nghĩa là việc bơi, cách bơi.",
+        "Explanation": "Chỉ việc bơi hoặc cách một người bơi. 泳ぎを習う là học bơi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,11 +28,11 @@
       "Fields": {
         "Meaning": "Khoảng, xấp xỉ",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "およそ（およそ）có nghĩa là khoảng, xấp xỉ.",
+        "Explanation": "Thường chỉ số lượng hoặc thời gian ước chừng. Có thể dùng cùng どのくらい để hỏi một con số gần đúng.",
         "UsageNotes": null
       },
       "Examples": {
-        "161266": "Tôi ở đây khoảng ba tuần.",
+        "161266": "Tôi đã ở đây khoảng ba tuần.",
         "227476": "Nó đáng giá khoảng bao nhiêu?"
       },
       "SourceHash": "dec422911c4a152b604954ff9d434d5d2e4555a45b7247f3c2c8a2de3b8dcbb4"
@@ -42,12 +43,12 @@
       "Fields": {
         "Meaning": "Gây ra, tác động đến",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "及ぼす（およぼす）có nghĩa là gây ra, tác động đến.",
+        "Explanation": "Dùng khi gây tác động, ảnh hưởng hoặc thiệt hại lên ai hay vật gì. 影響を及ぼす là gây ảnh hưởng.",
         "UsageNotes": null
       },
       "Examples": {
         "125891": "Mưa kéo dài gây hại cho cây cối.",
-        "233662": "Tôi chưa bao giờ nghĩ mình sẽ gây thiệt hại cho bạn."
+        "233662": "Tôi chưa từng nghĩ mình sẽ gây thiệt hại cho anh/chị."
       },
       "SourceHash": "cc46518c8bc6bf0bf63e920c41b5cee55dd018a89be3a2ee679bf38733671fba"
     },
@@ -55,14 +56,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "cf3cbde2a8",
       "Fields": {
-        "Meaning": "Ở, có mặt (người hoặc động vật)",
+        "Meaning": "Ở, có mặt (đọc おる)",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "いる chỉ sự hiện diện của người hoặc động vật. Hai câu nguồn dùng おる, dạng khiêm nhường hoặc cách nói theo vùng của いる.",
-        "UsageNotes": null
+        "Explanation": "Đọc おる, là động từ nhóm 1 chỉ sự hiện diện của người hoặc động vật. Trong lối nói trang trọng, おります có thể dùng để nói về mình hoặc người phía mình.",
+        "UsageNotes": "～ております là cách nói trang trọng tương đương ～ています. Ở một số vùng, おる cũng được dùng trong lời nói thông thường."
       },
       "Examples": {
         "157713": "Tôi không thể không nói ra những nghi ngờ của mình.",
-        "227760": "Nhờ anh chị quan tâm, tôi vẫn khỏe ạ."
+        "227760": "Nhờ anh/chị quan tâm, tôi vẫn khỏe ạ."
       },
       "SourceHash": "d21e7974936a66c1e73387271020b501a050c8dd48ff00cb50577c74a3282e7d"
     },
@@ -70,13 +71,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "23538b01de",
       "Fields": {
-        "Meaning": "Đưa xuống, cho xuống xe",
+        "Meaning": "Hạ xuống, dỡ xuống, cho xuống xe",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "降ろす（おろす）có nghĩa là đưa xuống, cho xuống xe.",
+        "Explanation": "Dùng khi đưa người hoặc đồ từ trên xuống, hoặc cho khách xuống phương tiện. 車を降りる là tự xuống xe, còn 人を降ろす là cho người đó xuống xe.",
         "UsageNotes": null
       },
       "Examples": {
-        "224036": "Xin cho tôi xuống quanh đây.",
+        "224036": "Xin cho tôi xuống ở chỗ gần đây.",
         "230827": "Xin cho tôi xuống ngay trước đèn giao thông kia."
       },
       "SourceHash": "116e80a3e3ededd634b917341d3b70b216be4a3caab701a780560842025c7356"
@@ -87,11 +88,11 @@
       "Fields": {
         "Meaning": "Ơn, ân nghĩa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "恩（おん）có nghĩa là ơn, ân nghĩa.",
+        "Explanation": "Chỉ ân nghĩa hoặc sự giúp đỡ mà mình mang ơn. 恩を返す là đền ơn, 恩を仇で返す là lấy oán báo ơn.",
         "UsageNotes": null
       },
       "Examples": {
-        "80757": "Còn sống ngày nào tôi sẽ không quên ơn anh chị ngày đó.",
+        "80757": "Còn sống ngày nào, tôi sẽ không quên ơn anh/chị ngày đó.",
         "226934": "Cậu lấy oán báo ơn rồi đấy."
       },
       "SourceHash": "b2b4dbbf6017dab3d44259cc75c78be082d18fed80e89883dd808788a5fd5d27"
@@ -100,10 +101,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "26e15c1ade",
       "Fields": {
-        "Meaning": "Âm thanh, tiếng",
+        "Meaning": "Âm thanh, âm (đọc おん)",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "音（おん）có nghĩa là âm thanh, tiếng.",
-        "UsageNotes": null
+        "Explanation": "Cách đọc おん thường gặp trong từ ghép về âm thanh, phát âm hoặc âm nhạc, như 発音 (phát âm) và 高音 (âm cao).",
+        "UsageNotes": "Hai câu nguồn dùng 音 đọc おと, nghĩa là tiếng hay âm thanh nghe được. Ví dụ với おん: 発音を練習します。 – Tôi luyện phát âm."
       },
       "Examples": {
         "188309": "Bạn vặn nhỏ tiếng giúp tôi được không?",
@@ -116,8 +117,8 @@
       "ExternalId": "d171dfcac5",
       "Fields": {
         "Meaning": "Ấm áp, ôn hòa",
-        "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "温暖（おんだん）có nghĩa là ấm áp, ôn hòa.",
+        "PartOfSpeech": "Tính từ đuôi な, danh từ",
+        "Explanation": "Tả khí hậu hoặc thời tiết ấm áp, nhìn chung không quá lạnh.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,11 +148,11 @@
       "Fields": {
         "Meaning": "Được phép, mức đạt",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "可（か）có nghĩa là được phép, mức đạt.",
+        "Explanation": "Sau một quy định, 可 chỉ điều được phép, như 持ち込み可 (được mang vào). Khi nói điểm, 可 có thể là mức đạt.",
         "UsageNotes": null
       },
       "Examples": {
-        "143557": "Tôi vừa đủ đạt môn toán.",
+        "143557": "Tôi xoay xở đủ điểm qua môn toán.",
         "221703": "Kỳ thi này được phép mang từ điển vào."
       },
       "SourceHash": "d0135dd2c69fc416d04ed5e92211d835d52cd1051776252439cac6aa96715fd2"
@@ -160,9 +161,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "dd3e8e77f0",
       "Fields": {
-        "Meaning": "Bài học, đơn vị đếm bài",
-        "PartOfSpeech": "Trợ số từ",
-        "Explanation": "課（か）có nghĩa là bài học, đơn vị đếm bài.",
+        "Meaning": "Bài hoặc mục trong sách, đơn vị phòng ban",
+        "PartOfSpeech": "Danh từ, trợ số từ, hậu tố",
+        "Explanation": "Trong sách, 課 đếm hoặc chỉ một bài, như 第１０課. Trong tổ chức, ～課 có thể chỉ một phòng hoặc bộ phận.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Ô tô, xe hơi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "カー（カー）có nghĩa là ô tô, xe hơi.",
+        "Explanation": "Từ mượn chỉ ô tô, thường gặp trong từ ghép như カーマニア (người mê xe) hoặc レンタカー (xe thuê).",
         "UsageNotes": null
       },
       "Examples": {
@@ -190,10 +191,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "c139bcdcb4",
       "Fields": {
-        "Meaning": "Thẻ",
+        "Meaning": "Thẻ, tấm thẻ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "カード（カード）có nghĩa là thẻ.",
-        "UsageNotes": null
+        "Explanation": "Chỉ nhiều loại thẻ, như thẻ ngân hàng, thẻ thành viên hoặc thẻ chơi. Tên loại thẻ thường đứng trước カード.",
+        "UsageNotes": "Ví dụ minh họa: カードで払えますか。 – Tôi thanh toán bằng thẻ được không?"
       },
       "Examples": {},
       "SourceHash": "094f583e8cd529053def0e4504b4b4c31e8dfac39359dc9b11c5e21521d667b2"
@@ -204,7 +205,7 @@
       "Fields": {
         "Meaning": "Hội, buổi họp, buổi gặp",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "会（かい）có nghĩa là hội, buổi họp, buổi gặp.",
+        "Explanation": "Chỉ buổi gặp hoặc hội, nhóm có chung mục đích. Tùy từ đứng trước, ～会 có thể là một buổi họp hay một tổ chức.",
         "UsageNotes": null
       },
       "Examples": {
@@ -220,7 +221,7 @@
         "Meaning": "Lần, lượt",
         "PartOfSpeech": "Trợ số từ",
         "Explanation": "回（かい）có nghĩa là lần, lượt.",
-        "UsageNotes": null
+        "UsageNotes": "Trong hai câu ví dụ, 回 đứng sau số và đọc かい. Câu hỏi 何回 nghĩa là bao nhiêu lần."
       },
       "Examples": {
         "86649": "Cô ấy đi xem phim mỗi tuần một lần.",
@@ -234,7 +235,7 @@
       "Fields": {
         "Meaning": "Tác hại, tổn hại",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "害（がい）có nghĩa là tác hại, tổn hại.",
+        "Explanation": "Chỉ điều gây hại hoặc hậu quả xấu. ～に害を及ぼす nghĩa là gây hại cho ai hay thứ gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -269,7 +270,7 @@
       },
       "Examples": {
         "203801": "Có nhiều bức tranh treo trong cửa hàng đó.",
-        "211702": "Tôi thấy bức tranh đó thú vị khi xem."
+        "211702": "Tôi xem bức tranh đó và thấy khá thú vị."
       },
       "SourceHash": "f2f723629a58d3a5ad7f847159e2508fb5beb3d331c74c3bed7e375cc01a2276"
     },
@@ -279,12 +280,12 @@
       "Fields": {
         "Meaning": "Nước ngoài, hải ngoại",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "海外（かいがい）có nghĩa là nước ngoài, hải ngoại.",
+        "Explanation": "Chỉ các nước hay nơi ở ngoài nước mình. 海外に行く là đi nước ngoài, 海外で勉強する là học ở nước ngoài.",
         "UsageNotes": null
       },
       "Examples": {
         "109014": "Anh ấy quyết định học ở nước ngoài.",
-        "177613": "Bạn thường ra nước ngoài bao lâu một lần?"
+        "177613": "Bạn thường đi nước ngoài bao lâu một lần?"
       },
       "SourceHash": "317980389241d76cb006d58b0895a569cc53d654302a7a458b70bf03754516cb"
     },
@@ -293,12 +294,12 @@
       "ExternalId": "45f44c2449",
       "Fields": {
         "Meaning": "Thanh toán, kế toán, sổ sách",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "会計（かいけい）có nghĩa là thanh toán, kế toán, sổ sách.",
+        "PartOfSpeech": "Danh từ, động từ với する, bổ nghĩa với の",
+        "Explanation": "Có thể chỉ việc thanh toán, công việc kế toán hoặc sổ sách tài chính. お会計をお願いします là cách yêu cầu tính tiền.",
         "UsageNotes": null
       },
       "Examples": {
-        "185326": "Nhân viên kế toán phát hiện sổ quỹ bị thiếu tiền.",
+        "185326": "Người phụ trách kế toán phát hiện quỹ bị thiếu tiền.",
         "203012": "Tôi muốn trả phòng, xin tính tiền giúp tôi."
       },
       "SourceHash": "38536c5c0949a6ea5f9f48928fcd83f215053294aacdc5b5bbf98d7f0cde66e0"

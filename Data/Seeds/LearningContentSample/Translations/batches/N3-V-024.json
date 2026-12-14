@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu cách dùng 結果 theo https://kotobank.jp/word/結果-59536. Bổ sung ví dụ song ngữ cho ケース và けち. Mục không có câu ví dụ từ nguồn: ケース, けち."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Qua, đi qua, thông qua",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "経由（けいゆ）có nghĩa là qua, đi qua, thông qua.",
+        "Explanation": "Dùng với địa điểm trung chuyển, phương tiện hoặc kênh trung gian. A経由で và Aを経由して đều có thể diễn đạt việc đi hoặc gửi qua A.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,8 +28,8 @@
       "Fields": {
         "Meaning": "Trường hợp, hộp đựng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ケース（ケース）có nghĩa là trường hợp, hộp đựng.",
-        "UsageNotes": null
+        "Explanation": "Có thể chỉ một trường hợp cụ thể hoặc vật đựng, vỏ bảo vệ. Chẳng hạn スマホケース là ốp điện thoại.",
+        "UsageNotes": "Ví dụ bổ sung: このケースでは、もう一度確認が必要です。 → Trong trường hợp này, cần kiểm tra lại một lần nữa.\nカメラをケースに入れた。 → Tôi cất máy ảnh vào hộp."
       },
       "Examples": {},
       "SourceHash": "5f8bc0e6ef0ae2c4d59ba9574f977be3198db08f19946ccf454bb3c59e2f4518"
@@ -39,7 +40,7 @@
       "Fields": {
         "Meaning": "Trò chơi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ゲーム（ゲーム）có nghĩa là trò chơi.",
+        "Explanation": "Chỉ trò chơi hoặc ván đấu. ゲームをする là chơi trò chơi, trong nhiều ngữ cảnh thường nói đến trò chơi điện tử.",
         "UsageNotes": null
       },
       "Examples": {
@@ -54,7 +55,7 @@
       "Fields": {
         "Meaning": "Chấn thương, bị thương",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "怪我（けが）có nghĩa là chấn thương, bị thương.",
+        "Explanation": "Chỉ thương tích thể chất hoặc việc bị thương. Có thể viết 怪我, けが hoặc ケガ. けがをする là bị thương.",
         "UsageNotes": null
       },
       "Examples": {
@@ -69,12 +70,12 @@
       "Fields": {
         "Meaning": "Vở kịch",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "劇（げき）có nghĩa là vở kịch.",
+        "Explanation": "Chỉ tác phẩm kịch hoặc vở diễn. 劇を上演する nghĩa là trình diễn một vở kịch.",
         "UsageNotes": null
       },
       "Examples": {
         "175997": "Vở kịch bắt đầu đúng giờ.",
-        "211163": "Vở kịch đó hoàn toàn không phải là một thất bại."
+        "211163": "Vở kịch đó tuyệt nhiên không phải một thất bại."
       },
       "SourceHash": "1cbd71cab92b7d2e22c7428787af344871542d333ccbd3fb0acbc2e5e70cfd1f"
     },
@@ -84,12 +85,12 @@
       "Fields": {
         "Meaning": "Nhà hát",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "劇場（げきじょう）có nghĩa là nhà hát.",
+        "Explanation": "Chỉ nơi có sân khấu để tổ chức biểu diễn. 劇 là vở kịch, còn 劇場 là nơi công diễn.",
         "UsageNotes": null
       },
       "Examples": {
         "141837": "Thứ Bảy tuần trước bạn có ở nhà hát không?",
-        "216883": "Nào, đến nhà hát rồi."
+        "216883": "Đến nhà hát rồi đấy."
       },
       "SourceHash": "3a5741ad89fc60307bed2bb88ff04c9a3f6de5d29e53c2c1343bc101b10fa378"
     },
@@ -97,13 +98,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b76277df15",
       "Fields": {
-        "Meaning": "Trang điểm",
+        "Meaning": "Trang điểm, lớp trang điểm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "化粧（けしょう）có nghĩa là trang điểm.",
+        "Explanation": "Chỉ việc trang điểm khuôn mặt hoặc lớp trang điểm đã được đánh. 化粧をする là trang điểm.",
         "UsageNotes": null
       },
       "Examples": {
-        "93324": "Cô ấy lúc nào cũng trang điểm khéo.",
+        "93324": "Cô ấy lúc nào cũng trang điểm rất khéo.",
         "224122": "Khuôn mặt trang điểm đậm trông khác thường."
       },
       "SourceHash": "c6644f60b329bcaa194947c94f57695f1a1fffa75aea81db861a4c54351eb9d1"
@@ -112,10 +113,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3480dbdcdb",
       "Fields": {
-        "Meaning": "Keo kiệt, người keo kiệt",
+        "Meaning": "Keo kiệt, tính keo kiệt, người keo kiệt",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "けち（けち）có nghĩa là keo kiệt, người keo kiệt.",
-        "UsageNotes": null
+        "Explanation": "Tả người quá dè sẻn và không muốn bỏ tiền hoặc công sức. けちな人 là người keo kiệt.",
+        "UsageNotes": "Ví dụ bổ sung: 彼はけちで、プレゼントにもお金をかけない。 → Anh ấy keo kiệt, đến quà tặng cũng chẳng muốn chi tiền."
       },
       "Examples": {},
       "SourceHash": "2bc3a4aa75fda82c0556c932f00fd70f51a9cfc6a3b41349da2d714f844ecfa8"
@@ -126,7 +127,7 @@
       "Fields": {
         "Meaning": "Kết quả, hệ quả",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "結果（けっか）có nghĩa là kết quả, hệ quả.",
+        "Explanation": "Chỉ điều xảy ra do một hành động hoặc sự việc. Mẫu ～した結果 nối hành động với kết quả phát sinh. Trong cách dùng thông thường, gặp 結果が出る hoặc 結果を出す.",
         "UsageNotes": null
       },
       "Examples": {
@@ -141,12 +142,12 @@
       "Fields": {
         "Meaning": "Khiếm khuyết, lỗi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "欠陥（けっかん）có nghĩa là khiếm khuyết, lỗi.",
+        "Explanation": "Chỉ lỗi hoặc nguyên nhân làm sản phẩm, thiết kế hay hệ thống không đạt yêu cầu. 設計上の欠陥 là lỗi về thiết kế.",
         "UsageNotes": null
       },
       "Examples": {
         "220928": "Cơ chế này đầy khiếm khuyết.",
-        "223714": "Hệ thống này có khiếm khuyết rõ ràng."
+        "223714": "Hệ thống này có một khiếm khuyết rõ ràng."
       },
       "SourceHash": "a002f779afd049ffd023dafa7cf23af579d7c2bf819e54eb14597990ee0a5ed6"
     },
@@ -156,7 +157,7 @@
       "Fields": {
         "Meaning": "Rốt cuộc, cuối cùng",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "結局（けっきょく）có nghĩa là rốt cuộc, cuối cùng.",
+        "Explanation": "Đặt trước kết quả cuối cùng sau một quá trình hoặc một loạt sự việc. Có thể dùng khi kết quả khác điều người nói mong đợi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -171,7 +172,7 @@
       "Fields": {
         "Meaning": "Quyết tâm, quyết định dứt khoát",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "決心（けっしん）có nghĩa là quyết tâm, quyết định dứt khoát.",
+        "Explanation": "Diễn tả quyết tâm sau khi tự đi đến một quyết định. ～しようと決心する là quyết tâm làm việc gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -186,7 +187,7 @@
       "Fields": {
         "Meaning": "Vắng mặt, nghỉ học",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "欠席（けっせき）có nghĩa là vắng mặt, nghỉ học.",
+        "Explanation": "Chỉ việc vắng mặt tại một buổi học, cuộc họp hoặc sự kiện. 学校を欠席する là nghỉ học hoặc vắng mặt ở trường.",
         "UsageNotes": null
       },
       "Examples": {
@@ -201,7 +202,7 @@
       "Fields": {
         "Meaning": "Quyết định, ấn định",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "決定（けってい）có nghĩa là quyết định, ấn định.",
+        "Explanation": "Chỉ việc chốt hoặc ấn định một phương án, ngày giờ hay địa điểm. 日程を決定する nghĩa là ấn định lịch trình.",
         "UsageNotes": null
       },
       "Examples": {
@@ -216,12 +217,12 @@
       "Fields": {
         "Meaning": "Khuyết điểm, điểm yếu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "欠点（けってん）có nghĩa là khuyết điểm, điểm yếu.",
+        "Explanation": "Chỉ điểm còn yếu của một người hoặc một vật. Từ này dùng được cả khi nói về tính cách lẫn những bất tiện của một phương án.",
         "UsageNotes": null
       },
       "Examples": {
         "86948": "Cô ấy chỉ chăm chăm tìm lỗi của chồng.",
-        "175954": "Anh ấy có khuyết điểm nhưng tôi vẫn thích."
+        "175954": "Anh ấy có khuyết điểm, nhưng tôi vẫn thích anh ấy."
       },
       "SourceHash": "aea10e6416e86e57cd6dc8436d371038bda073ba25af0fe1f29de1ca59ba9892"
     },
@@ -231,7 +232,7 @@
       "Fields": {
         "Meaning": "Thứ Hai",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "月曜（げつよう）có nghĩa là thứ Hai.",
+        "Explanation": "Dạng rút gọn của 月曜日（げつようび）, thứ Hai. Thường gặp trong lịch và cách nói về ngày trong tuần.",
         "UsageNotes": null
       },
       "Examples": {
@@ -246,7 +247,7 @@
       "Fields": {
         "Meaning": "Kết luận",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "結論（けつろん）có nghĩa là kết luận.",
+        "Explanation": "Chỉ nhận định cuối cùng sau khi xem xét hoặc thảo luận. 結論を出す là đưa ra kết luận, còn 結論に達する là đi đến kết luận.",
         "UsageNotes": null
       },
       "Examples": {
@@ -261,7 +262,7 @@
       "Fields": {
         "Meaning": "Khói",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "煙（けむり）có nghĩa là khói.",
+        "Explanation": "Chỉ khói bốc ra từ lửa, vật đang cháy hoặc thuốc lá. 煙の臭い là mùi khói.",
         "UsageNotes": null
       },
       "Examples": {
@@ -276,12 +277,12 @@
       "Fields": {
         "Meaning": "Vé, phiếu",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "券（けん）có nghĩa là vé, phiếu.",
+        "Explanation": "Chỉ vé hoặc giấy có giá trị sử dụng. Dùng ở cuối từ ghép như 入場券 là vé vào cửa, 商品券 là phiếu mua hàng.",
         "UsageNotes": null
       },
       "Examples": {
-        "175426": "Tôi sẽ lo vé cho.",
-        "222131": "Vé này có hiệu lực hai tuần."
+        "175426": "Tôi sẽ lo sẵn vé.",
+        "222131": "Vé này có giá trị trong hai tuần."
       },
       "SourceHash": "8b8cae927182d5baffb574daacb10cef07d42ea08f28ae34718de58886732592"
     },
@@ -291,11 +292,11 @@
       "Fields": {
         "Meaning": "Tỉnh",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "県（けん）có nghĩa là tỉnh.",
+        "Explanation": "Chỉ một đơn vị hành chính cấp tỉnh ở Nhật Bản. Sau địa danh, như 長野県, 県 tương đương với tỉnh Nagano.",
         "UsageNotes": null
       },
       "Examples": {
-        "74900": "Vẫn chưa giải quyết xong à? Tỉnh hay chính quyền trung ương chịu trách nhiệm?",
+        "74900": "Vẫn chưa giải quyết xong à? Chính quyền tỉnh hay chính quyền trung ương chịu trách nhiệm?",
         "202943": "Hoa tulip là loài hoa biểu trưng của tỉnh chúng tôi."
       },
       "SourceHash": "cfbd767e21f9d95d0d6e01f6f2eedae8db72e178f8c3da8d12e1f066a2fa2db6"

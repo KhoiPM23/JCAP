@@ -1,0 +1,99 @@
+{
+  "Status": "reviewed-by-agent",
+  "Kind": "Vocabularies",
+  "Level": "N5",
+  "PreviouslyLocalized": true,
+  "ReviewNotes": [
+    "Rà soát các bản dịch N5 thuộc bộ mẫu và bản Việt hóa đầu tiên. Hai ví dụ do JCAP biên soạn trong localize-n5-food-permission.sql cũng đã được đọc lại.",
+    "Đối chiếu いただきます theo tài liệu Bộ Nông Lâm Ngư nghiệp Nhật Bản và デジタル大辞泉: https://www.maff.go.jp/j/keikaku/syokubunka/syokuiku/pdf/sry.pdf#page=13 và https://kotobank.jp/word/頂く-432989 ."
+  ],
+  "Entries": [
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "e0bcec9bd9",
+      "Fields": {
+        "Meaning": "Uống",
+        "PartOfSpeech": "Động từ nhóm 1; tha động từ",
+        "Explanation": "Chỉ hành động uống chất lỏng. Đồ uống thường đi với を. Dạng て là 飲んで và dạng quá khứ là 飲んだ.",
+        "UsageNotes": "Thuốc uống cũng thường dùng 飲む, như 薬を飲む."
+      },
+      "Examples": {
+        "172829": "Ngay bây giờ tôi rất muốn uống nước cola.",
+        "224842": "Đã uống hết chỗ nước cola rồi à?"
+      },
+      "SourceHash": "db2a3bae575e43467499fd29415a80c6946656de08580583f1923424adda4876"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "098e9e7e67",
+      "Fields": {
+        "Meaning": "Bánh mì",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "パン là tên chung cho bánh mì và nhiều loại bánh làm từ bột nhào theo kiểu bánh mì. 食パン（しょくパン）chỉ loại bánh mì ổ thường được cắt lát.",
+        "UsageNotes": null
+      },
+      "Examples": {},
+      "SourceHash": "1e0c803c45ac22e2c7a6f313899e8bad39731123eb95a1d942db7ebe9a406eef"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "246b5ae84d",
+      "Fields": {
+        "Meaning": "Bữa tối; cơm tối",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "晩ご飯 là cách gọi thông dụng trong giao tiếp hằng ngày. 夕食（ゆうしょく）cũng có nghĩa là bữa tối và thường gặp trong văn viết hoặc cách nói trang trọng hơn.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "121185": "Bố ơi, đến giờ ăn tối rồi.",
+        "227833": "Cảm ơn vì bữa tối ngon miệng."
+      },
+      "SourceHash": "aa5beb9c9268136da16484fcbf8652ffb0a9a5bf9ba229ad3e4efc9385ce7a9c"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "0b492c3209",
+      "Fields": {
+        "Meaning": "Bữa trưa; cơm trưa",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "昼ご飯 là cách gọi bữa trưa trong giao tiếp. Trong lời rủ đi ăn, 昼ご飯を食べに行く nghĩa là đi ăn trưa.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "126420": "Mình ra ngoài ăn trưa nhé?",
+        "172658": "Đừng ra ngoài bây giờ nhé. Sắp ăn trưa rồi."
+      },
+      "SourceHash": "4adcc043089736e84de5c213f29143301cadbbb58a36cb7575a5ebe89a8e6be8"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "936289666e",
+      "Fields": {
+        "Meaning": "Rau; rau củ",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "野菜 chỉ rau củ nói chung, bao gồm nhiều loại như rau lá và củ dùng để chế biến thức ăn. Trong cách gọi thông thường, trái cây thuộc nhóm 果物.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "79599": "Hãy ăn nhiều rau củ.",
+        "207603": "Cửa hàng đó bán rau củ."
+      },
+      "SourceHash": "9dfe9020b064213d8cefcecbbbb9a91a47df469c0d2a4d142f371afa4d80af20"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "31893e4378",
+      "Fields": {
+        "Meaning": "Nhà hàng",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "レストラン chỉ nơi phục vụ bữa ăn. Khi nói ăn ở nhà hàng, dùng レストランで食べる; khi nói đi tới nhà hàng, dùng レストランに行く.",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "223009": "Cà ri ở nhà hàng này ngon đấy.",
+        "231226": "Nhà hàng kia phục vụ tốt."
+      },
+      "SourceHash": "5091e5fb24ad570a0bb711383b2797ef8ef6d292059d24833bb9da87d05643af"
+    }
+  ]
+}

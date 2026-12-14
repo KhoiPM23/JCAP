@@ -3,7 +3,9 @@
   "Level": "N3",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "kiri",
       "Fields": {
         "Meaning": "Chỉ, kể từ đó không còn",
-        "Formation": "Số lượng ＋ きり／động từ thể た ＋ きり",
-        "Explanation": "Sau thể た, nêu việc xảy ra một lần rồi không lặp lại hoặc trạng thái tiếp diễn từ đó.",
-        "UsageNotes": null
+        "Formation": "Cụm chỉ số lượng ＋ きり\nĐộng từ thể た ＋ きり",
+        "Explanation": "Sau cụm số lượng, きり nhấn mạnh «chỉ», như 二人きり (chỉ có hai người). Sau thể た, nó nêu việc đã xảy ra rồi tình trạng giữ nguyên hoặc không có hành động tiếp theo.",
+        "UsageNotes": "寝たきり là cách nói đã nằm một chỗ kéo dài vì sức khỏe hoặc khả năng vận động."
       },
       "Examples": {
         "kiri:example:1": "Tôi chỉ gặp anh ấy một lần và từ đó chưa gặp lại.",
@@ -28,11 +30,11 @@
         "Meaning": "Làm hết, làm đến cùng",
         "Formation": "Gốc ます ＋ 切る",
         "Explanation": "Nhấn mạnh hành động được thực hiện trọn vẹn hoặc đến giới hạn.",
-        "UsageNotes": null
+        "UsageNotes": "使い切る là dùng hết, 走り切る là chạy đến hết chặng, còn 疲れ切る là mệt lả. Dạng ghép chia như động từ 切る."
       },
       "Examples": {
         "kiru:example:1": "Cả nhà tôi ăn hết chỗ thức ăn đã mua.",
-        "kiru:example:2": "Tôi đã chạy hết quãng đường marathon dài."
+        "kiru:example:2": "Tôi đã chạy trọn quãng đường marathon."
       },
       "SourceHash": "bdbe5c024cca5069a864c0696969ac698f195ea2ad24c0c35cea912f366983b5"
     },
@@ -43,11 +45,11 @@
         "Meaning": "Không thể làm hết",
         "Formation": "Gốc ます ＋ 切れない",
         "Explanation": "Dạng phủ định khả năng của hậu tố 切る, dùng khi số lượng hoặc mức độ vượt quá khả năng làm hết.",
-        "UsageNotes": null
+        "UsageNotes": "Thường gặp trong ～切れないほど để nói số lượng nhiều đến mức không thể làm xuể."
       },
       "Examples": {
         "kirenai:example:1": "Đồ ăn nhiều quá, tôi không thể ăn hết.",
-        "kirenai:example:2": "Trên trời có vô số ngôi sao, không thể đếm hết."
+        "kirenai:example:2": "Trên trời có thể thấy nhiều sao đến mức đếm không xuể."
       },
       "SourceHash": "da694e2719f6bca9ba7cbb0cea845ab0fd712ea3660d722f5865237a9fed635e"
     },
@@ -56,13 +58,13 @@
       "ExternalId": "kuse-ni",
       "Fields": {
         "Meaning": "Vậy mà, dù… vẫn (trách móc)",
-        "Formation": "Mệnh đề bổ nghĩa ＋ くせに",
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường ＋ くせに\nTính từ đuôi な ＋ な ＋ くせに／danh từ ＋ の ＋ くせに",
         "Explanation": "Nêu điều trái với kỳ vọng kèm thái độ chê trách hoặc coi thường.",
-        "UsageNotes": null
+        "UsageNotes": "Thường dùng khi hai vế nói về cùng một người hoặc đối tượng. Vì sắc thái trách móc khá mạnh, cần cân nhắc khi nói trực tiếp với người khác."
       },
       "Examples": {
-        "kuse-ni:example:1": "Biết rõ vậy mà anh ấy chẳng nói cho tôi gì cả.",
-        "kuse-ni:example:2": "Bản thân chẳng chịu làm mà chỉ biết phàn nàn."
+        "kuse-ni:example:1": "Anh ấy biết rõ mà chẳng chịu nói cho tôi biết gì cả.",
+        "kuse-ni:example:2": "Bản thân chẳng chịu làm mà cứ phàn nàn mãi."
       },
       "SourceHash": "6f20738a0f9e208528a76a81b3536e0aefe8da83f4d977c0e45d266951ec60cd"
     },
@@ -71,9 +73,9 @@
       "ExternalId": "kurai-gurai",
       "Fields": {
         "Meaning": "Khoảng, đến mức",
-        "Formation": "Số lượng ＋ くらい／ぐらい hoặc mệnh đề bổ nghĩa ＋ くらい／ぐらい",
-        "Explanation": "Dùng để ước lượng số lượng hoặc nêu một tình huống minh họa mức độ.",
-        "UsageNotes": null
+        "Formation": "Số lượng hoặc cụm chỉ thời gian ＋ くらい／ぐらい\nĐộng từ thể thường hoặc mệnh đề chỉ mức độ ＋ くらい／ぐらい",
+        "Explanation": "Sau số lượng, mẫu cho một con số xấp xỉ. Sau mệnh đề, mẫu minh họa mức độ bằng một hành động hoặc tình huống cụ thể. くらい và ぐらい đều dùng được trong hai cách này.",
+        "UsageNotes": "Có thể dùng くらい hoặc ぐらい trong cả hai nghĩa. 十分ぐらい là khoảng mười phút. 立てないくらい疲れた là mệt đến mức không đứng nổi, dùng tình huống để minh họa mức độ."
       },
       "Examples": {
         "kurai-gurai:example:1": "Đi bộ đến ga mất khoảng 15 phút.",

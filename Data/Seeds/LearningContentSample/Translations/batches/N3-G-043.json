@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ nội dung nguồn, diễn đạt lại theo ngữ cảnh Nhật."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "hodo-nai",
       "Fields": {
         "Meaning": "Không… bằng, không… như",
-        "Formation": "Mốc so sánh ＋ ほど ＋ vị ngữ phủ định",
-        "Explanation": "Cho biết mức độ thực tế thấp hơn mốc được nêu.",
-        "UsageNotes": null
+        "Formation": "Danh từ hoặc mệnh đề nêu mốc so sánh ＋ ほど ＋ vị ngữ phủ định",
+        "Explanation": "Đặt sự vật, thời điểm hoặc kỳ vọng làm mốc. Vị ngữ phủ định cho biết mức độ thực tế thấp hơn mốc đó.",
+        "UsageNotes": "Trong A は B ほど～ない, B là mốc, còn A có mức độ thấp hơn. Nghĩa «không… bằng» được thể hiện bởi vị ngữ phủ định."
       },
       "Examples": {
         "hodo-nai:example:1": "Mùa hè năm nay không nóng bằng năm ngoái.",
@@ -26,13 +28,13 @@
       "ExternalId": "masaka",
       "Fields": {
         "Meaning": "Không ngờ, không thể nào",
-        "Formation": "まさか ＋ mệnh đề (thường có とは／なんて)",
-        "Explanation": "Diễn tả sự ngạc nhiên trước điều rất khó tin hoặc ngoài dự đoán.",
-        "UsageNotes": null
+        "Formation": "まさか ＋ mệnh đề (thường đi với とは／なんて hoặc dạng phủ định)\nまさか！ có thể đứng riêng",
+        "Explanation": "Diễn tả ngạc nhiên khi sự việc xảy ra ngoài dự đoán, hoặc sự hoài nghi rằng một điều khó có thể là thật.",
+        "UsageNotes": "まさか thường đi với とは hoặc なんて khi người nói ngạc nhiên. Nếu đứng một mình, まさか！ có thể dịch «Không thể nào!» hoặc «Thật sao?»."
       },
       "Examples": {
-        "masaka:example:1": "Tôi chưa từng nghĩ thủ phạm lại là anh ấy.",
-        "masaka:example:2": "Không ngờ lại gặp bạn ở chỗ này, tôi bất ngờ thật."
+        "masaka:example:1": "Tôi không ngờ thủ phạm lại là anh ấy.",
+        "masaka:example:2": "Thật bất ngờ khi gặp bạn ở chỗ này."
       },
       "SourceHash": "3de2bb32bef72d45b64abfdc9e19a68db93ca9a5e306bad73d8c5809d8577d0c"
     },
@@ -41,13 +43,13 @@
       "ExternalId": "mata-mo",
       "Fields": {
         "Meaning": "Ngoài ra còn, đồng thời cũng",
-        "Formation": "Ý trước ＋ また ＋ thành phần bổ sung ＋ も",
+        "Formation": "Ý trước、また ＋ ý bổ sung, thường có も",
         "Explanation": "Bổ sung vai trò, tính chất hoặc lợi ích song song với ý trước.",
-        "UsageNotes": null
+        "UsageNotes": "Trong ～であり、また～でもある, người nói bổ sung một vai trò hoặc đặc điểm khác của cùng đối tượng."
       },
       "Examples": {
         "mata-mo:example:1": "Ông ấy là bác sĩ và cũng là nhà văn.",
-        "mata-mo:example:2": "Suối nước nóng này tốt cho cơ thể, lại còn giúp thư giãn."
+        "mata-mo:example:2": "Tắm suối nước nóng ở đây vừa tốt cho sức khỏe, vừa giúp thư giãn."
       },
       "SourceHash": "faa0de8d7994837e7ac406ecc4f359683a7234a66da6c60840b4d1fd3f0f8d3a"
     },
@@ -58,7 +60,7 @@
         "Meaning": "Hoàn toàn không, chẳng… chút nào",
         "Formation": "全く ＋ vị ngữ phủ định",
         "Explanation": "Nhấn mạnh sự phủ định ở mức hoàn toàn.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng với phủ định để nói hoàn toàn không có, không hiểu hoặc không còn chút nào. 全く分からない có thể dịch «chẳng hiểu gì cả»."
       },
       "Examples": {
         "mattaku-nai:example:1": "Tôi hoàn toàn không hiểu anh ấy đang nói gì.",
@@ -71,12 +73,12 @@
       "ExternalId": "maru-de",
       "Fields": {
         "Meaning": "Cứ như, y như",
-        "Formation": "まるで ＋ mệnh đề hoặc danh từ ＋ ようだ／みたいだ (và các dạng bổ nghĩa)",
-        "Explanation": "So sánh cảm giác hay dáng vẻ với một hình ảnh để nhấn mạnh sự giống nhau.",
-        "UsageNotes": null
+        "Formation": "まるで ＋ mệnh đề ＋ ようだ／ように／ような\nまるで ＋ danh từ ＋ のようだ／のように／のような hoặc みたいだ／みたいに／みたいな",
+        "Explanation": "Dựng một hình ảnh so sánh để nhấn mạnh mức độ giống nhau trong cách nhìn, cảm giác hoặc hành vi. みたい thường gặp trong hội thoại.",
+        "UsageNotes": "Khi so sánh, thường đi với ようだ hoặc みたい. Với phủ định, như まるで分からない, nó có nghĩa «hoàn toàn không». まるで違う nghĩa là «khác hẳn»."
       },
       "Examples": {
-        "maru-de:example:1": "Phòng cô ấy sạch đẹp như cửa hàng vậy.",
+        "maru-de:example:1": "Phòng cô ấy sạch đẹp cứ như một cửa hàng vậy.",
         "maru-de:example:2": "Đứa bé đó nói năng cứ như người lớn."
       },
       "SourceHash": "46e90109e79cee1a26851f624d43cb5f6ca63e3305ca30ac00e2f957a9f1e33f"

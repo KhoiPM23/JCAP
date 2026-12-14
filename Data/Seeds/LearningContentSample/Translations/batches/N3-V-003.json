@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu あるいは tại https://kotobank.jp/word/或いは-428402 và あまり／あんまり tại https://kotobank.jp/word/余り-427212. Mục không có câu ví dụ từ nguồn: いえ."
   ],
   "Entries": [
     {
@@ -12,12 +13,12 @@
       "Fields": {
         "Meaning": "Một … nào đó",
         "PartOfSpeech": "Từ bổ nghĩa trực tiếp cho danh từ",
-        "Explanation": "或（ある）có nghĩa là một … nào đó.",
+        "Explanation": "Thường viết ある và đứng trước danh từ để nói «một … nào đó», không nêu cụ thể. ある日 là một ngày nọ.",
         "UsageNotes": null
       },
       "Examples": {
         "229774": "Một buổi chiều muộn, có một người đàn ông đến.",
-        "229895": "Tôi sắp gặp một sinh viên."
+        "229895": "Tôi sắp gặp một sinh viên nào đó."
       },
       "SourceHash": "088a93ef2de6c7ea17feb9b9f3584a77d6c444f17ad1a9143d8ad5e19354dd81"
     },
@@ -26,8 +27,8 @@
       "ExternalId": "61f7afccc0",
       "Fields": {
         "Meaning": "Hoặc, cũng có thể",
-        "PartOfSpeech": "Phó từ",
-        "Explanation": "あるいは（あるいは）có nghĩa là hoặc, cũng có thể.",
+        "PartOfSpeech": "Liên từ, phó từ",
+        "Explanation": "Là liên từ khi nối các lựa chọn, nghĩa là «hoặc». Là phó từ khi nêu khả năng, nghĩa là «cũng có thể».",
         "UsageNotes": null
       },
       "Examples": {
@@ -61,7 +62,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "144039": "Cuộc đời tựa như một chút bọt nước.",
+        "144039": "Cuộc đời tựa như một thoáng bọt nước.",
         "225679": "Sóng vỡ tung tạo thành bọt."
       },
       "SourceHash": "2b06ddaf9b84af4d574dfa23b5f0b47b2ab2ca8c5655077123ae0e6a852d64c8"
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Ghép, điều chỉnh cho khớp, gộp",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "合わせる（あわせる）có nghĩa là ghép, điều chỉnh cho khớp, gộp.",
+        "Explanation": "Dùng khi ghép, gộp hoặc điều chỉnh thứ này theo thứ khác. 合わせて trước số lượng có thể dịch là «gộp lại» hoặc «tổng cộng».",
         "UsageNotes": null
       },
       "Examples": {
@@ -86,8 +87,8 @@
       "ExternalId": "e9d213fb20",
       "Fields": {
         "Meaning": "Đáng thương, lòng thương xót",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "哀れ（あわれ）có nghĩa là đáng thương, lòng thương xót.",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な",
+        "Explanation": "Có thể chỉ lòng thương xót hoặc tình cảnh khiến người ta thấy tội nghiệp. 哀れに見える nghĩa là trông tội nghiệp.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Ổn định, thăng bằng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "安定（あんてい）có nghĩa là ổn định, thăng bằng.",
+        "Explanation": "Chỉ trạng thái ổn định hoặc giữ được cân bằng. Khi nói về tư thế hay chuyển động, có thể dịch là «thăng bằng».",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Đến mức ấy, đến thế",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "あんなに（あんなに）có nghĩa là đến mức ấy, đến thế.",
+        "Explanation": "Nhấn một mức độ đã thấy hoặc được nhắc lại. あんなに早く là sớm đến thế.",
         "UsageNotes": null
       },
       "Examples": {
@@ -160,10 +161,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3f1fbec85e",
       "Fields": {
-        "Meaning": "Không… lắm, quá, hơn một chút",
+        "Meaning": "Không… lắm, quá mức (thân mật)",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "あんまり là cách nói thân mật của あまり. Sau số lượng, あまり chỉ phần dư, như １か月あまり là hơn một tháng.",
-        "UsageNotes": null
+        "Explanation": "あんまり là cách nói thân mật của あまり. Với phủ định, nó nghĩa là «không… lắm». Trong câu như それはあんまりだ, từ này nghĩa là «thế thì quá lắm».",
+        "UsageNotes": "Hai câu nguồn đều viết あまり. Trong câu １か月あまり, あまり đứng sau số lượng và nghĩa là «hơn một tháng». Ví dụ nói thân mật: あんまり気にしないで。 – Đừng bận tâm quá."
       },
       "Examples": {
         "4956": "Tôi từng ở Nagoya hơn một tháng.",
@@ -207,8 +208,8 @@
       "Fields": {
         "Meaning": "Không, không phải vậy",
         "PartOfSpeech": "Thán từ",
-        "Explanation": "いえ（いえ）có nghĩa là không, không phải vậy.",
-        "UsageNotes": null
+        "Explanation": "Lời đáp phủ định, thường dùng để đính chính hoặc từ chối. So với いいえ, いえ ngắn hơn.",
+        "UsageNotes": "Ví dụ minh họa: いえ、私は学生ではありません。 – Không, tôi không phải là sinh viên."
       },
       "Examples": {},
       "SourceHash": "c920e49bf1d4a8eee9e664ecf63ff5fcbc1063ea7ffb007ea15d2c6374dd3673"
@@ -218,8 +219,8 @@
       "ExternalId": "a812d7a958",
       "Fields": {
         "Meaning": "Bất ngờ, ngoài dự đoán",
-        "PartOfSpeech": "Tính từ đuôi な, phó từ có thể đi với と, danh từ",
-        "Explanation": "意外（いがい）có nghĩa là bất ngờ, ngoài dự đoán.",
+        "PartOfSpeech": "Tính từ đuôi な, danh từ, có thể dùng với に hoặc と",
+        "Explanation": "Chỉ điều bất ngờ so với dự đoán. 意外にやさしい và 意外とやさしい có thể dịch là «dễ hơn tưởng».",
         "UsageNotes": null
       },
       "Examples": {
@@ -232,14 +233,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "2c62d0aba0",
       "Fields": {
-        "Meaning": "Việc đi, chuyến đi, đi đến",
-        "PartOfSpeech": "Danh từ",
+        "Meaning": "Chuyến đi, chiều đi, đi đến",
+        "PartOfSpeech": "Danh từ, hậu tố",
         "Explanation": "Sau địa danh, 行き đọc là ゆき hoặc いき để chỉ hướng đến, như 小田原行き.",
         "UsageNotes": null
       },
       "Examples": {
         "146908": "Tàu nào đi Odawara vậy?",
-        "156443": "Tôi phải hoãn việc đi nha sĩ."
+        "156443": "Tôi phải hoãn việc đi khám nha sĩ."
       },
       "SourceHash": "d810eec71c10fc4c18aecce8be3e2e4775f3fe973eaa74d1d79f5ddfc8e1b5fe"
     },
@@ -268,7 +269,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "143307": "Bạn đang bị cuốn theo đà đấy.",
+        "143307": "Bạn đang bị cuốn theo tình thế đấy.",
         "230064": "Cơn bão đã yếu đi."
       },
       "SourceHash": "8b5ed6e342403781515800a9c047ece358db0c7aa815ca8831add705dcb86c1b"
@@ -293,8 +294,8 @@
       "ExternalId": "140d8ab306",
       "Fields": {
         "Meaning": "Không được, không ổn",
-        "PartOfSpeech": "Cụm từ, Tính từ đuôi い",
-        "Explanation": "Có thể chỉ điều không được phép. Sau なければ, mẫu なければいけない nghĩa là phải làm.",
+        "PartOfSpeech": "Cụm từ, tính từ đuôi い",
+        "Explanation": "Dùng để đánh giá một việc là không ổn. ～てはいけない là không được làm, còn ～なければいけない là phải làm.",
         "UsageNotes": null
       },
       "Examples": {

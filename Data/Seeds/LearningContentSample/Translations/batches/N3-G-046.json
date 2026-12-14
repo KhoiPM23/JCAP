@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu ものだ với Japan Foundation tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00021/ja/render.do và ようがない tại https://bunpro.jp/grammar_points/%E3%82%88%E3%81%86%E3%81%8C%E3%81%AA%E3%81%84%E3%83%BB%E3%82%88%E3%81%86%E3%82%82%E3%81%AA%E3%81%84.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ nội dung nguồn, diễn đạt lại theo ngữ cảnh Nhật."
   ],
   "Entries": [
     {
@@ -11,13 +13,13 @@
       "ExternalId": "mono-da",
       "Fields": {
         "Meaning": "Vốn thường, lẽ thường là",
-        "Formation": "Động từ thể từ điển ＋ ものだ",
-        "Explanation": "Khái quát điều thường xảy ra hoặc được xem là tự nhiên.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường ＋ ものだ\nTính từ đuôi な dạng な ＋ ものだ",
+        "Explanation": "Nêu điều người nói xem là lẽ thường hoặc vốn hay xảy ra. Thường dùng khi nhận xét chung về tính cách, hành vi hoặc kinh nghiệm của con người.",
+        "UsageNotes": "Mẫu này nêu lẽ thường hoặc nhận xét khái quát. ～たものだ dùng để hồi tưởng thói quen, còn ～ものだから dùng để đưa ra lý do."
       },
       "Examples": {
         "mono-da:example:1": "Có tuổi rồi, người ta thường thấy nhớ chuyện xưa.",
-        "mono-da:example:2": "Trẻ con vốn hay chơi đùa đầy sức sống."
+        "mono-da:example:2": "Trẻ con thì vốn hay chạy nhảy, vui chơi."
       },
       "SourceHash": "c502e2fe3136fb1ae34f8a3dc5659c7cafb7ecb7f9b4a4931b559d836a5d59a7"
     },
@@ -26,9 +28,9 @@
       "ExternalId": "you-ga-nai",
       "Fields": {
         "Meaning": "Không có cách nào làm",
-        "Formation": "Gốc ます ＋ ようがない",
-        "Explanation": "Nêu rằng thiếu phương tiện, điều kiện hoặc cách thực hiện.",
-        "UsageNotes": null
+        "Formation": "Gốc ます ＋ ようがない／ようもない",
+        "Explanation": "Nói rằng không có phương pháp hay điều kiện để làm một việc. 送りようがない là không có cách nào gửi; 直しようがない là không còn cách sửa.",
+        "UsageNotes": "Với động từ dạng danh từ ＋ する, có thể dùng danh từ ＋ のしようがない, như 連絡のしようがない."
       },
       "Examples": {
         "you-ga-nai:example:1": "Không biết địa chỉ nên tôi chẳng có cách nào gửi thư.",
@@ -41,12 +43,12 @@
       "ExternalId": "you-to-shita-ga",
       "Fields": {
         "Meaning": "Định… nhưng, đã cố… nhưng",
-        "Formation": "Động từ thể ý hướng ＋ としたが",
-        "Explanation": "Nêu ý định hoặc nỗ lực thực hiện ngay trước trở ngại.",
-        "UsageNotes": null
+        "Formation": "Động từ thể ý hướng ＋ としたが／としたけれど、＋ vế nêu trở ngại",
+        "Explanation": "Nói chủ thể đã định bắt đầu hoặc thử làm một việc, nhưng sau đó gặp trở ngại. Ý định và kết quả thực tế thường khác nhau.",
+        "UsageNotes": "Dùng thể ý hướng, như 出よう hoặc 言おう. Vế sau が thường nêu điều làm gián đoạn hoặc cản trở việc chủ thể định làm."
       },
       "Examples": {
-        "you-to-shita-ga:example:1": "Tôi định lên tàu thì cửa đóng ngay trước mắt.",
+        "you-to-shita-ga:example:1": "Tôi vừa định lên tàu thì cửa đóng lại ngay trước mắt.",
         "you-to-shita-ga:example:2": "Tôi định nói thật với anh ấy nhưng không đủ can đảm."
       },
       "SourceHash": "19f53dcd069cbcd012c5b5ae0a28b191edd8caab06a61f26a41881791d49519b"
@@ -57,8 +59,8 @@
       "Fields": {
         "Meaning": "Không chịu, không định làm",
         "Formation": "Động từ thể ý hướng ＋ としない",
-        "Explanation": "Cho thấy một người không có ý thực hiện hoặc không chịu thử làm.",
-        "UsageNotes": null
+        "Explanation": "Dùng khi quan sát thấy ai đó không có ý định hoặc không chịu thử thực hiện hành động. としなかった nêu sự không sẵn lòng trong quá khứ.",
+        "UsageNotes": "Dùng thể ý hướng, như 食べよう hoặc 聞こう. So với câu phủ định thường, cách nói này nhấn vào việc chủ thể không chịu thử hoặc không có ý làm."
       },
       "Examples": {
         "you-to-shinai:example:1": "Đứa trẻ không chịu ăn rau.",
@@ -72,8 +74,8 @@
       "Fields": {
         "Meaning": "Định làm, đang cố, sắp làm",
         "Formation": "Động từ thể ý hướng ＋ とする",
-        "Explanation": "Chỉ nỗ lực bắt đầu hoặc thời điểm ngay trước khi hành động xảy ra.",
-        "UsageNotes": null
+        "Explanation": "Với hành động có chủ ý, mẫu nói về việc định làm hoặc đang cố làm. Với một sự kiện, mẫu cũng có thể chỉ thời điểm nó sắp bắt đầu.",
+        "UsageNotes": "～ようとしている thường tả nỗ lực đang diễn ra hoặc một việc sắp xảy ra. ～ようとしたとき chỉ đúng lúc vừa định làm."
       },
       "Examples": {
         "you-to-suru:example:1": "Em bé đang cố đứng dậy.",

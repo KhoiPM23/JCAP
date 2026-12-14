@@ -3,17 +3,19 @@
   "Level": "N3",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu こそ tại https://bunpro.jp/ja/grammar_points/258.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
       "SourceKey": "nihongo-mono",
       "ExternalId": "kekka",
       "Fields": {
-        "Meaning": "Kết quả là, sau khi",
+        "Meaning": "Kết quả của…, sau khi… thì…",
         "Formation": "Động từ thể た ＋ 結果／danh từ ＋ の結果",
-        "Explanation": "Dẫn từ hành động hoặc quá trình đến kết quả thu được.",
-        "UsageNotes": null
+        "Explanation": "Nêu kết quả có được từ một hành động hoặc quá trình đã diễn ra. Vế đầu có thể là việc đã làm để cân nhắc, thử nghiệm hoặc tìm ra kết luận.",
+        "UsageNotes": "Sau động từ dùng thể た, như 調べた結果 (kết quả sau khi tìm hiểu). Sau danh từ thêm の, như 検査の結果. ～た後で chủ yếu nêu thứ tự thời gian, còn 結果 nhấn vào kết quả thu được."
       },
       "Examples": {
         "kekka:example:1": "Sau khi suy nghĩ kỹ, tôi quyết định đi du học.",
@@ -28,11 +30,11 @@
         "Meaning": "Cuối cùng, rốt cuộc",
         "Formation": "結局 ＋ mệnh đề kết quả",
         "Explanation": "Nêu kết quả sau một quá trình, cân nhắc hoặc chờ đợi.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng khi nhìn lại quá trình rồi nêu việc thực tế đã xảy ra, thường sau nhiều cân nhắc hoặc trái với điều từng mong đợi."
       },
       "Examples": {
-        "kekkyoku:example:1": "Tôi suy nghĩ đủ điều nhưng cuối cùng quyết định không đi.",
-        "kekkyoku:example:2": "Mọi người đã chờ, nhưng rốt cuộc anh ấy không đến."
+        "kekkyoku:example:1": "Tôi đã cân nhắc đủ điều, nhưng cuối cùng quyết định không đi.",
+        "kekkyoku:example:2": "Cả nhóm đã đợi, nhưng rốt cuộc anh ấy không đến."
       },
       "SourceHash": "522d19644570010ce1b86715eb16693a5f6b1fb8bb5e5ac947033c2d4149ef3d"
     },
@@ -43,7 +45,7 @@
         "Meaning": "Nhất quyết không, tuyệt đối không",
         "Formation": "決して ＋ vị ngữ phủ định",
         "Explanation": "Nhấn mạnh lời cam kết, sự phủ nhận hoặc nhận định phủ định.",
-        "UsageNotes": null
+        "UsageNotes": "Có thể đi với ない, ません hay cấu trúc phủ định như ではない. Trong lời hứa, thường dịch tự nhiên là «nhất định không»."
       },
       "Examples": {
         "kesshite-nai:example:1": "Tôi nhất định sẽ không quên lời hứa này.",
@@ -56,12 +58,12 @@
       "ExternalId": "koso",
       "Fields": {
         "Meaning": "Chính, lần này nhất định",
-        "Formation": "Từ hoặc cụm cần nhấn mạnh ＋ こそ",
-        "Explanation": "Đặt trọng tâm vào đối tượng hoặc thời điểm. こちらこそ đáp lại rằng chính mình mới là người nên nói lời đó.",
-        "UsageNotes": null
+        "Formation": "Danh từ, cụm danh từ hoặc từ chỉ thời điểm ＋ こそ\nMệnh đề lý do kết thúc bằng から ＋ こそ",
+        "Explanation": "Đặt trọng tâm vào điều ngay trước こそ. 今度こそ thể hiện quyết tâm «lần này nhất định», còn こちらこそ đáp lại rằng mình mới là người nên nói lời đó.",
+        "UsageNotes": "Trọng tâm rơi vào thành phần ngay trước こそ. 今度こそ nhấn «lần này», còn こちらこそ khi đáp lời cảm ơn mang ý «chính tôi mới phải cảm ơn» hoặc «tôi cũng vậy»."
       },
       "Examples": {
-        "koso:example:1": "Năm nay tôi nhất định muốn đỗ kỳ thi năng lực tiếng Nhật.",
+        "koso:example:1": "Năm nay, tôi muốn thi đỗ kỳ thi năng lực tiếng Nhật cho bằng được.",
         "koso:example:2": "“Cảm ơn bạn đã giúp.” “Chính tôi mới phải cảm ơn.”"
       },
       "SourceHash": "f391a96c13da7851329e88949057684eb82dff156f438b8ac4b743b5d520ff80"
@@ -71,13 +73,13 @@
       "ExternalId": "koto-ka",
       "Fields": {
         "Meaning": "Biết bao, đến nhường nào",
-        "Formation": "どんなに／どれほど ＋ mệnh đề thể thường ＋ ことか",
-        "Explanation": "Câu cảm thán nhấn mạnh mức độ cảm xúc hoặc thời gian mong đợi.",
-        "UsageNotes": null
+        "Formation": "どんなに／どれほど／なんと ＋ mệnh đề thể thường ＋ ことか",
+        "Explanation": "Câu cảm thán diễn tả mức độ rất lớn của cảm xúc, trạng thái hoặc sự mong đợi. か ở đây tạo sắc thái cảm thán.",
+        "UsageNotes": "Khi đi với どんなに hoặc どれほど, câu thường là lời cảm thán. Ví dụ, どんなにうれしかったことか nghĩa là «tôi đã vui biết bao!» và thường được nói với giọng bộc lộ cảm xúc."
       },
       "Examples": {
         "koto-ka:example:1": "Khi nghe tin thi đỗ, tôi vui biết bao!",
-        "koto-ka:example:2": "Tôi đã mong chờ ngày này biết bao!"
+        "koto-ka:example:2": "Tôi đã mong đợi ngày này biết bao!"
       },
       "SourceHash": "fa9ab3b690ea9b2dac306d049539b25467d706e04fc2eec976a0562e211b73ce"
     }

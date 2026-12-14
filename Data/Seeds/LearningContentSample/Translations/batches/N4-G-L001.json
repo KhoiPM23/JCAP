@@ -1,0 +1,41 @@
+{
+  "Status": "reviewed-by-agent",
+  "Kind": "Grammars",
+  "Level": "N4",
+  "PreviouslyLocalized": true,
+  "ReviewNotes": [
+    "Rà soát lần hai nội dung tiếng Việt, cấu trúc hoặc từ loại, ghi chú và toàn bộ câu ví dụ. Rà bộ seed ban đầu và đối chiếu ～ようになる tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00086/ja/render.do."
+  ],
+  "Entries": [
+    {
+      "SourceKey": "nihongo-mono",
+      "ExternalId": "koto-ga-aru",
+      "Fields": {
+        "Meaning": "Có lúc…, thỉnh thoảng…",
+        "Formation": "Động từ thể từ điển hoặc thể ない ＋ ことがある",
+        "Explanation": "Nói một việc đôi khi xảy ra, hoặc có lúc một việc không xảy ra. Có thể đi cùng たまに hoặc ときどき để nhấn tần suất.",
+        "UsageNotes": "Động từ thể từ điển hoặc thể ない＋ことがある nói một tình huống thỉnh thoảng xảy ra. Động từ thể た＋ことがある nói về trải nghiệm đã từng có."
+      },
+      "Examples": {
+        "koto-ga-aru:example:1": "Có những buổi sáng tôi không kịp ăn vì thiếu thời gian.",
+        "koto-ga-aru:example:2": "Con đường này thỉnh thoảng rất đông xe."
+      },
+      "SourceHash": "ec2f8a35257f8242fec7644139c87364d7216a3fe99bf161808dac37293ff07b"
+    },
+    {
+      "SourceKey": "nihongo-mono",
+      "ExternalId": "you-ni-naru",
+      "Fields": {
+        "Meaning": "Bắt đầu có thói quen, đã có thể làm",
+        "Formation": "Động từ thể từ điển ＋ ようになる\nĐộng từ thể khả năng ＋ ようになる",
+        "Explanation": "Nêu sự thay đổi về thói quen, điều kiện hoặc khả năng. Dạng khả năng＋ようになる diễn tả trước đây chưa làm được, giờ đã làm được.",
+        "UsageNotes": "～ようにする nói nỗ lực chủ động. ～ようになる nói sự thay đổi hình thành. Khi một thói quen hoặc khả năng trước đó mất đi, thường dùng ～なくなる."
+      },
+      "Examples": {
+        "you-ni-naru:example:1": "Sau khi tập luyện, tôi đã biết đi xe đạp.",
+        "you-ni-naru:example:2": "Gần đây tôi đã ăn được cả món cay."
+      },
+      "SourceHash": "ad6ce8d0562ea0ff82d929fac1fe02a3b73659d9c8ca866386e00e5aba9c8241"
+    }
+  ]
+}

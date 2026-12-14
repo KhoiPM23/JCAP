@@ -4,7 +4,8 @@
   "Level": "N3",
   "ReviewNotes": [
     "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
-    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: f0070e59ed."
+    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: f0070e59ed.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Phân biệt sắc thái của そっと, そっくり, そのまま và các cách nối ý với そして, それでも, それと, それとも. Mục そこで đã được hiệu đính trước."
   ],
   "Entries": [
     {
@@ -26,9 +27,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "98a2034477",
       "Fields": {
-        "Meaning": "Tổ chức, cơ cấu",
+        "Meaning": "Tổ chức, cơ cấu, mô (sinh học)",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "組織（そしき）có nghĩa là tổ chức, cơ cấu.",
+        "Explanation": "Chỉ tổ chức, cách một hệ thống được sắp xếp hoặc mô sinh học. 組織する là tập hợp người và thành lập một tổ chức.",
         "UsageNotes": null
       },
       "Examples": {
@@ -43,7 +44,7 @@
       "Fields": {
         "Meaning": "Và, rồi",
         "PartOfSpeech": "Liên từ",
-        "Explanation": "そして（そして）có nghĩa là và, rồi.",
+        "Explanation": "Dùng để nối thêm ý, hoặc chuyển sang sự việc kế tiếp trong lời kể. Có thể dịch là và, rồi hoặc sau đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -56,13 +57,13 @@
       "ExternalId": "fb77f8ffbb",
       "Fields": {
         "Meaning": "Rót, dồn, chiếu",
-        "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "注ぐ（そそぐ）có nghĩa là rót, dồn, chiếu.",
+        "PartOfSpeech": "Động từ nhóm 1, tự động từ và tha động từ",
+        "Explanation": "Dùng khi rót chất lỏng hoặc dồn sức lực, sự chú ý vào việc gì. Khi ánh nắng làm chủ ngữ như 日光が注ぐ, nghĩa là ánh sáng chiếu xuống hoặc chiếu vào.",
         "UsageNotes": null
       },
       "Examples": {
         "99299": "Anh ấy dốc hết sức giúp bạn.",
-        "206987": "Ánh nắng chiếu rực rỡ vào phòng."
+        "206987": "Ánh nắng chiếu rực rỡ vào căn phòng."
       },
       "SourceHash": "0f42aefcf4d0d836a44eba16ae261d20f65483406d6ab1f22f67ae221335d736"
     },
@@ -72,12 +73,12 @@
       "Fields": {
         "Meaning": "Lớn lên, được nuôi dạy",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "育つ（そだつ）có nghĩa là lớn lên, được nuôi dạy.",
+        "Explanation": "Tự động từ chỉ quá trình người, cây cối hoặc động vật lớn lên. 育てる là nuôi hoặc chăm cho lớn.",
         "UsageNotes": null
       },
       "Examples": {
         "110470": "Hẳn anh ấy lớn lên trong một gia đình tốt.",
-        "168502": "Trẻ con cứ lớn lên dù không có ai kèm cặp."
+        "168502": "Trẻ con dù để tự nhiên thì cũng lớn lên."
       },
       "SourceHash": "5dec838f3bc0c4b2bc551fae33cd9f0a2c8c45ddeb2a52b3f959718ab1705b37"
     },
@@ -86,12 +87,12 @@
       "ExternalId": "1bc27bd981",
       "Fields": {
         "Meaning": "Giống hệt, toàn bộ",
-        "PartOfSpeech": "Phó từ",
-        "Explanation": "そっくり（そっくり）có nghĩa là giống hệt, toàn bộ.",
+        "PartOfSpeech": "Phó từ, tính từ đuôi な",
+        "Explanation": "Mẫu ～にそっくりだ nghĩa là giống hệt ai hoặc thứ gì. Khi bổ nghĩa cho hành động, そっくり có thể chỉ làm với toàn bộ hoặc giữ nguyên toàn bộ.",
         "UsageNotes": null
       },
       "Examples": {
-        "176435": "Kế hoạch được thông qua toàn bộ.",
+        "176435": "Kế hoạch được thông qua nguyên vẹn.",
         "232776": "Bạn giống hệt mẹ bạn nhỉ."
       },
       "SourceHash": "439dfcf567cfbd445680569e4793f1ac9d56d02ac941d244415275041d682ef8"
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Nhẹ nhàng, lặng lẽ",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "そっと（そっと）có nghĩa là nhẹ nhàng, lặng lẽ.",
+        "Explanation": "Tả hành động làm nhẹ tay, không gây tiếng động hoặc cố để người khác không chú ý. そっとしておく là để yên.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,11 +118,11 @@
       "Fields": {
         "Meaning": "Tay áo",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "袖（そで）có nghĩa là tay áo.",
+        "Explanation": "Chỉ phần tay áo. 長袖 là áo dài tay, còn 半袖 là áo ngắn tay.",
         "UsageNotes": null
       },
       "Examples": {
-        "84424": "Bố làm rách tay áo một đường dài.",
+        "84424": "Bố làm tay áo rách một đường dài.",
         "214071": "Tay áo len bắt đầu bung chỉ."
       },
       "SourceHash": "0576a760017987023b3b20642250ac6f5e6b2d4744cf3580c7e17e1724f0f007"
@@ -130,9 +131,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0d7bfd0602",
       "Fields": {
-        "Meaning": "Trang bị, chuẩn bị sẵn",
-        "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "備える（そなえる）có nghĩa là trang bị, chuẩn bị sẵn.",
+        "Meaning": "Trang bị, có sẵn, chuẩn bị đề phòng",
+        "PartOfSpeech": "Động từ nhóm 2, tự động từ và tha động từ",
+        "Explanation": "～を備える chỉ trang bị hoặc có sẵn thứ gì. ～に備える là chuẩn bị trước cho một tình huống, như thiên tai.",
         "UsageNotes": null
       },
       "Examples": {
@@ -145,13 +146,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "5315a22cf3",
       "Fields": {
-        "Meaning": "Chẳng bao lâu nữa, một lúc nào đó",
+        "Meaning": "Một lúc nào đó, chẳng bao lâu nữa, trong số đó",
         "PartOfSpeech": "Cụm từ, phó từ",
-        "Explanation": "そのうち（そのうち）có nghĩa là chẳng bao lâu nữa, một lúc nào đó.",
+        "Explanation": "Dùng để nói một việc sẽ xảy ra vào thời điểm tương lai chưa xác định. Khi theo sau là số lượng, như そのうちの二人, có thể chỉ một phần trong nhóm vừa nêu.",
         "UsageNotes": null
       },
       "Examples": {
-        "113217": "Có lẽ lát nữa anh ấy sẽ đến.",
+        "113217": "Có lẽ một lúc nữa anh ấy sẽ đến.",
         "213376": "Tôi mong một ngày nào đó chúng ta có thể làm việc cùng nhau."
       },
       "SourceHash": "b5d003e4e8da8d86c89c6a7a32966f174f1639397b1b3fce56052b473558697e"
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Cứ thế, giữ nguyên",
         "PartOfSpeech": "Phó từ, bổ nghĩa với の, Danh từ",
-        "Explanation": "そのまま（そのまま）có nghĩa là cứ thế, giữ nguyên.",
+        "Explanation": "Chỉ giữ nguyên hiện trạng hoặc tiếp tục ngay từ trạng thái đang có. ～をそのままにする là để nguyên một thứ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Ghế sofa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ソファー（ソファー）có nghĩa là ghế sofa.",
+        "Explanation": "Chỉ ghế dài có đệm tựa. Trong tiếng Nhật, ソファ và ソファー cùng được dùng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -190,9 +191,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "8aabac557b",
       "Fields": {
-        "Meaning": "Sơ sài, tồi tàn, thiếu trân trọng",
+        "Meaning": "Thô sơ, tồi tàn, cẩu thả khi sử dụng",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "粗末（そまつ）có nghĩa là sơ sài, tồi tàn, thiếu trân trọng.",
+        "Explanation": "Tả đồ vật thô sơ hoặc có chất lượng kém. ～を粗末に扱う là đối xử hoặc sử dụng một thứ thiếu trân trọng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Mỗi, riêng từng người hoặc từng thứ",
         "PartOfSpeech": "Phó từ, Danh từ, bổ nghĩa với の",
-        "Explanation": "それぞれ（それぞれ）có nghĩa là mỗi, riêng từng người hoặc từng thứ.",
+        "Explanation": "Chỉ mỗi người hoặc mỗi vật trong một nhóm được xét riêng. それぞれの～ là ～ của từng người hoặc từng phần.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Dù vậy, thế mà",
         "PartOfSpeech": "Liên từ",
-        "Explanation": "それでも（それでも）có nghĩa là dù vậy, thế mà.",
+        "Explanation": "Nối sang kết quả hoặc nhận xét vẫn đúng dù có điều kiện hay trở ngại vừa nêu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,11 +238,11 @@
       "Fields": {
         "Meaning": "Và còn, thêm nữa",
         "PartOfSpeech": "Liên từ",
-        "Explanation": "それと（それと）có nghĩa là và còn, thêm nữa.",
+        "Explanation": "Liên từ dùng khi bổ sung một ý hoặc mục nữa trong hội thoại. Tùy câu có thể dịch là với lại hoặc ngoài ra.",
         "UsageNotes": null
       },
       "Examples": {
-        "531277": "Với lại, nếu tôi là người đồng tính thì có gì sai?"
+        "531277": "Với lại, nếu tôi là người đồng tính thì có bị coi là có tội không?"
       },
       "SourceHash": "2f9395f01b2c7ec5684a8f85529fccaaa7f50f00bd432e799609d13ebfa7898a"
     },
@@ -251,12 +252,12 @@
       "Fields": {
         "Meaning": "Hay là, hoặc là",
         "PartOfSpeech": "Liên từ",
-        "Explanation": "それとも（それとも）có nghĩa là hay là, hoặc là.",
+        "Explanation": "Dùng để nêu phương án thứ hai trong câu hỏi lựa chọn, tương đương hay là.",
         "UsageNotes": null
       },
       "Examples": {
         "229730": "Kia là xe buýt hay ô tô?",
-        "11459441": "Tom có làm hay không?"
+        "11459441": "Tom sẽ làm hay sẽ không làm?"
       },
       "SourceHash": "adcb59f8d8ed79f2a074c247b987396e78a61d052ffdcaa53e5fe5d8cd476369"
     },
@@ -266,11 +267,11 @@
       "Fields": {
         "Meaning": "Thiệt, lỗ, bất lợi",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "損（そん）có nghĩa là thiệt, lỗ, bất lợi.",
+        "Explanation": "Chỉ khoản lỗ hoặc tình thế bị thiệt. 損をする là chịu thiệt hoặc bị lỗ.",
         "UsageNotes": null
       },
       "Examples": {
-        "172686": "Thời nay, thật thà đôi khi lại chịu thiệt.",
+        "172686": "Thời nay, người thật thà lại chịu thiệt.",
         "173181": "Kỳ vọng quá cao có khi lại chịu thiệt."
       },
       "SourceHash": "f88923f8c6b97e712c9900153c1f59236acb8b40e2e19b7e9f549a6bb71c33a6"
@@ -281,7 +282,7 @@
       "Fields": {
         "Meaning": "Thiệt hại, tổn thất",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "損害（そんがい）có nghĩa là thiệt hại, tổn thất.",
+        "Explanation": "Chỉ thiệt hại hoặc tổn thất do một sự việc gây ra, chẳng hạn tổn thất tài sản. 損害を受ける là chịu thiệt hại.",
         "UsageNotes": null
       },
       "Examples": {
@@ -296,7 +297,7 @@
       "Fields": {
         "Meaning": "Tôn kính, kính trọng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "尊敬（そんけい）có nghĩa là tôn kính, kính trọng.",
+        "Explanation": "Chỉ sự kính trọng đối với người khác vì phẩm chất, năng lực hoặc hành động của họ. 尊敬される là được kính trọng.",
         "UsageNotes": null
       },
       "Examples": {

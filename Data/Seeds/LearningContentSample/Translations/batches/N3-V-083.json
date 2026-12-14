@@ -3,7 +3,8 @@
   "Level": "N3",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu các cách dùng của 僅か theo https://kotobank.jp/word/僅か-602241; câu biên soạn được ghi trong Ghi chú. Mục không có câu ví dụ từ nguồn: 悪口."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Vòng, vành, nhóm gắn kết",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "輪（わ）có nghĩa là vòng, vành, nhóm gắn kết.",
+        "Explanation": "Chỉ vật hình vòng, hình do người hoặc vật xếp thành, hay một nhóm gắn kết theo nghĩa bóng. 輪になる là tạo thành một vòng; 家族の輪 là vòng tay gia đình.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Rượu vang",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ワイン（ワイン）có nghĩa là rượu vang.",
+        "Explanation": "Chỉ rượu vang, thường làm từ nho. 赤ワイン là vang đỏ, 白ワイン là vang trắng và グラスにワインを注ぐ là rót rượu vang vào ly.",
         "UsageNotes": null
       },
       "Examples": {
@@ -40,9 +41,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b1861d938a",
       "Fields": {
-        "Meaning": "Ích kỷ, tùy ý, đỏng đảnh",
-        "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "わがまま（わがまま）có nghĩa là ích kỷ, tùy ý, đỏng đảnh.",
+        "Meaning": "Ích kỷ, chỉ muốn theo ý mình",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な",
+        "Explanation": "Mô tả người đòi làm theo ý mình hoặc hành vi đặt ý muốn của mình lên trước người khác. わがままを言う là đòi theo ý mình; わがままな子 là đứa trẻ hay đòi theo ý mình.",
         "UsageNotes": null
       },
       "Examples": {
@@ -55,9 +56,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "31f9300fb0",
       "Fields": {
-        "Meaning": "Chia tay, ly biệt",
+        "Meaning": "Sự chia tay, sự từ biệt",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "別れ（わかれ）có nghĩa là chia tay, ly biệt.",
+        "Explanation": "Chỉ lúc hoặc việc rời nhau, có thể vì tạm biệt hay chấm dứt mối quan hệ. 別れのあいさつ là lời chào từ biệt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -70,9 +71,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "037c2ecb86",
       "Fields": {
-        "Meaning": "Bên cạnh, dưới cánh tay",
+        "Meaning": "Bên cạnh, mạn bên, dưới cánh tay",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "脇（わき）có nghĩa là bên cạnh, dưới cánh tay.",
+        "Explanation": "Chỉ phía bên của một vật, chỗ ngay cạnh hoặc chỗ dưới cánh tay. 道の脇 là bên đường; 脇に抱える là kẹp vật dưới cánh tay.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,12 +88,12 @@
       "Fields": {
         "Meaning": "Chia, tách, phân biệt",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "分ける（わける）có nghĩa là chia, tách, phân biệt.",
+        "Explanation": "Chia một thứ thành nhiều phần, phân cho nhiều người hoặc tách theo từng nhóm. AとBを分ける là phân riêng hoặc phân biệt A với B tùy ngữ cảnh.",
         "UsageNotes": null
       },
       "Examples": {
         "82995": "Mẹ chia tiền cho các con.",
-        "176861": "Bạn không phân biệt được mơ và thực sao?"
+        "176861": "Bạn không phân biệt được giấc mơ với thực tế sao?"
       },
       "SourceHash": "67e9ae096fabde6a3ebeab4f505b810f23d9300414aee32812e3139a8165bf8b"
     },
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Cố ý",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "わざと（わざと）có nghĩa là cố ý.",
+        "Explanation": "Đặt trước hành động để nói rằng ai đó chủ động làm việc ấy. わざと待たせる là cố tình để người khác chờ; thường hàm ý trách móc khi hành động gây phiền.",
         "UsageNotes": null
       },
       "Examples": {
@@ -116,8 +117,8 @@
       "ExternalId": "b87cfb16ef",
       "Fields": {
         "Meaning": "Chỉ, rất ít",
-        "PartOfSpeech": "Tính từ đuôi な, bổ nghĩa với の",
-        "Explanation": "僅か（わずか）có nghĩa là chỉ, rất ít.",
+        "PartOfSpeech": "Phó từ, tính từ đuôi な, bổ nghĩa với の",
+        "Explanation": "Nhấn mạnh lượng hoặc mức độ rất nhỏ. わずか一週間 là chỉ một tuần, わずかな差 là chênh lệch nhỏ, còn わずかに動く là nhúc nhích nhẹ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -130,13 +131,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e7eeb8eff1",
       "Fields": {
-        "Meaning": "Chủ đề, đề tài được bàn tán",
+        "Meaning": "Đề tài, chuyện được bàn luận",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "話題（わだい）có nghĩa là chủ đề, đề tài được bàn tán.",
+        "Explanation": "Chỉ điều người ta đang nói đến hoặc đang chú ý. 話題になる là trở thành đề tài bàn luận; 話題の人 là người đang thu hút sự chú ý.",
         "UsageNotes": null
       },
       "Examples": {
-        "92490": "Cô ấy trở thành người được bàn tán ở nước đó.",
+        "92490": "Cô ấy trở thành tâm điểm bàn luận ở nước đó.",
         "206007": "Chủ đề đó đáng để thảo luận."
       },
       "SourceHash": "66a9e0af582688d66ee2805d49583817444b8fba358f596ada1b520bcb24b0d4"
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Tiếng cười, nụ cười",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "笑い（わらい）có nghĩa là tiếng cười, nụ cười.",
+        "Explanation": "Danh từ của 笑う, chỉ hành động, âm thanh hoặc vẻ mặt khi cười. 笑いをこらえる là cố nhịn cười; ぎこちない笑い là nụ cười gượng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -160,10 +161,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "733619e0ef",
       "Fields": {
-        "Meaning": "Chia, đập vỡ",
+        "Meaning": "Làm vỡ, chia, pha loãng",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "割る（わる）có nghĩa là chia, đập vỡ.",
-        "UsageNotes": null
+        "Explanation": "Dùng cho việc làm vỡ vật như 皿を割る, phép chia như 10を2で割る hoặc pha đồ uống như 酒を水で割る.",
+        "UsageNotes": "割る là tha động từ, chỉ việc ai đó làm vỡ vật. 割れる là tự động từ, chỉ vật bị vỡ."
       },
       "Examples": {
         "140413": "Hãy cho tôi xem hòn đá đã làm vỡ kính cửa sổ.",
@@ -177,8 +178,8 @@
       "Fields": {
         "Meaning": "Lời nói xấu, lời xúc phạm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "悪口（わるくち）có nghĩa là lời nói xấu, lời xúc phạm.",
-        "UsageNotes": null
+        "Explanation": "Chỉ lời chê bai, nói xấu hoặc xúc phạm người khác. 悪口 thường dùng với 言う và người bị nói xấu có thể đi với の.",
+        "UsageNotes": "Ví dụ biên soạn: 人の悪口を言わないようにしている。 — Tôi cố tránh nói xấu người khác."
       },
       "Examples": {},
       "SourceHash": "bd849f8b3b636d126f16958de3044ea5c4d4f0060227211ee42fb3a60abee240"
@@ -189,7 +190,7 @@
       "Fields": {
         "Meaning": "Chúng tôi, chúng ta",
         "PartOfSpeech": "Đại từ",
-        "Explanation": "我々（われわれ）có nghĩa là chúng tôi, chúng ta.",
+        "Explanation": "Đại từ ngôi thứ nhất số nhiều, thường gặp trong văn viết, phát biểu hoặc lời nói đại diện cho một nhóm. Dịch là «chúng ta» nếu gồm người nghe và «chúng tôi» nếu chỉ nhóm của người nói.",
         "UsageNotes": null
       },
       "Examples": {
@@ -204,12 +205,12 @@
       "Fields": {
         "Meaning": "Vịnh",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "湾（わん）có nghĩa là vịnh.",
+        "Explanation": "Vùng biển ăn sâu vào đất liền. Cũng đứng sau địa danh để gọi tên vịnh, như 東京湾 (vịnh Tokyo).",
         "UsageNotes": null
       },
       "Examples": {
-        "141363": "Con sông chảy từ núi xuống rồi đổ vào vịnh.",
-        "167070": "Từ nhà chúng tôi có thể nhìn xuống vịnh."
+        "141363": "Con sông từ trên núi chảy xuống rồi đổ vào vịnh.",
+        "167070": "Từ nhà chúng tôi có thể nhìn xuống vịnh bên dưới."
       },
       "SourceHash": "69b195b28b0b83f2b784b412d0503561d1267fde2c05ee01e3923d5b5b3e285d"
     }

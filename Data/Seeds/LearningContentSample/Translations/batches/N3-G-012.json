@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu さえ và さえ〜ば tại https://bunpro.jp/grammar_points/%E3%81%95%E3%81%88 và https://cdn.bunpro.jp/grammar_points/%E3%81%95%E3%81%88-%E3%81%B0.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu 最中に tại https://jn1et.com/saityuuni/."
   ],
   "Entries": [
     {
@@ -12,11 +14,11 @@
       "Fields": {
         "Meaning": "Đấy, mà (thân mật)",
         "Formation": "Mệnh đề thể thường ＋ さ ở cuối câu",
-        "Explanation": "Đưa ra nhận định với giọng thân mật, nhẹ hoặc tự tin.",
-        "UsageNotes": null
+        "Explanation": "Đặt ở cuối câu để khẳng định hoặc trấn an với giọng thân mật, tự nhiên. Sắc thái cụ thể phụ thuộc vào giọng nói và mối quan hệ giữa hai người.",
+        "UsageNotes": "さ ở cuối câu có thể tạo giọng khẳng định nhẹ nhàng hoặc thản nhiên, như 簡単さ (dễ ấy mà). Thường gặp trong lời nói thân mật. さあ ở đầu câu thường dùng để rủ hoặc thúc giục."
       },
       "Examples": {
-        "sa-casual-yo:example:1": "Đừng lo mà, chắc sẽ suôn sẻ thôi.",
+        "sa-casual-yo:example:1": "Không có gì phải lo đâu, chắc sẽ suôn sẻ thôi.",
         "sa-casual-yo:example:2": "Chuyện đó dễ ấy mà."
       },
       "SourceHash": "3e0bf8bf68c03bc3f0230ddcc179c74fa518a2642e430797058f7abb88b1004d"
@@ -27,12 +29,12 @@
       "Fields": {
         "Meaning": "Đúng giữa lúc",
         "Formation": "Danh từ ＋ の最中に／động từ thể ている ＋ 最中に",
-        "Explanation": "Nhấn mạnh một việc xen vào khi việc khác đang diễn ra.",
-        "UsageNotes": null
+        "Explanation": "Đặt một biến cố vào đúng lúc hoạt động khác đang diễn ra. Hai cách nối thường gặp là 食事の最中に (đúng giữa lúc ăn) và 話している最中に (đúng lúc đang nói).",
+        "UsageNotes": "Dùng để nhấn một hoạt động đang diễn ra đúng lúc việc khác xen vào. Với danh từ, thêm の, như 会議の最中に (đúng giữa cuộc họp)."
       },
       "Examples": {
         "saichuu-ni:example:1": "Đúng lúc đang ăn thì có điện thoại gọi đến.",
-        "saichuu-ni:example:2": "Đang nói chuyện thì đèn đột nhiên tắt."
+        "saichuu-ni:example:2": "Đúng lúc đang nói chuyện thì đèn đột nhiên tắt."
       },
       "SourceHash": "715236ffd1d8ddd827f9eda5c73e579626b73e1b89ac35333d8ead8da58bb0b7"
     },
@@ -43,11 +45,11 @@
         "Meaning": "Khi, vào dịp",
         "Formation": "Danh từ ＋ の際に／động từ thể từ điển hoặc thể た ＋ 際に",
         "Explanation": "Nêu thời điểm hay dịp xảy ra việc, thường trong văn phong trang trọng.",
-        "UsageNotes": null
+        "UsageNotes": "Hay gặp trong thông báo, hướng dẫn hoặc lời nói lịch sự về một dịp hay thủ tục. とき là cách nói thông dụng hơn trong hội thoại hằng ngày."
       },
       "Examples": {
         "sai-ni:example:1": "Khi đăng ký, cần có giấy tờ tùy thân.",
-        "sai-ni:example:2": "Tôi gặp bạn cũ nhân dịp đi công tác ở Tokyo."
+        "sai-ni:example:2": "Khi đi công tác ở Tokyo, tôi gặp một người bạn cũ."
       },
       "SourceHash": "0c1340548847510585c782a44c7b062fb263468d86688ac0cba9b9fc277b6c51"
     },
@@ -56,9 +58,9 @@
       "ExternalId": "sae",
       "Fields": {
         "Meaning": "Ngay cả, đến cả",
-        "Formation": "Danh từ ＋ さえ／でさえ",
-        "Explanation": "Nêu trường hợp tối thiểu hoặc gây bất ngờ. Với phủ định, có thể dịch là đến cả… cũng không.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ さえ／でさえ／にさえ",
+        "Explanation": "Nêu trường hợp nổi bật mà người nghe có thể ít ngờ tới, hoặc nêu điều tối thiểu để nhấn mạnh mức độ. Với phủ định, thường dịch «đến cả… cũng không».",
+        "UsageNotes": "で hoặc に có thể được giữ lại trước さえ tùy quan hệ ngữ pháp, như 子どもでさえ và 本人にさえ."
       },
       "Examples": {
         "sae:example:1": "Chuyện đó ngay cả trẻ con cũng biết.",
@@ -72,11 +74,11 @@
       "Fields": {
         "Meaning": "Chỉ cần X thì",
         "Formation": "Danh từ ＋ さえ ＋ điều kiện thể ば／gốc ます ＋ さえすれば",
-        "Explanation": "Đặt X làm điều kiện đủ trong nhận định, kể cả khi cả nhận định sau đó bị phủ định.",
-        "UsageNotes": null
+        "Explanation": "Nêu một điều được xem là đủ để dẫn đến kết quả. Cả nhận định về điều kiện đủ này có thể nằm trong một cấu trúc phủ định, chẳng hạn ～というわけではない.",
+        "UsageNotes": "Với động từ, gắn vào gốc ます, như 見さえすれば (chỉ cần xem). さえ đứng riêng có thể nhấn một trường hợp với nghĩa «ngay cả». Khi kết hợp với điều kiện ば, nó nêu điều được xem là đủ."
       },
       "Examples": {
-        "sae-ba:example:1": "Có tiền cũng chưa chắc mua được mọi thứ.",
+        "sae-ba:example:1": "Chỉ có tiền thôi cũng chưa chắc mua được mọi thứ.",
         "sae-ba:example:2": "Chỉ cần nhấn nút này là máy chạy."
       },
       "SourceHash": "65c614938efd91e54b3de97de1f8fb9c2ae9f313692f09d34a78de06cc01957d"

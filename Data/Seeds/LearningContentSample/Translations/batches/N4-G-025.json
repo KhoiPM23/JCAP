@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Làm rõ cách nối với と trước động từ chỉ suy nghĩ, tường thuật hoặc nhận định.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "to-ittemo-ii",
       "Fields": {
         "Meaning": "Có thể nói rằng",
-        "Formation": "Thể thông thường ＋ と言ってもいい",
-        "Explanation": "Đưa ra một nhận định mà người nói xem là hợp lý, với sắc thái dè dặt.",
-        "UsageNotes": null
+        "Formation": "Nhận định thể thường ＋ と言ってもいい\nDanh từ hoặc tính từ な ở hiện tại khẳng định giữ だ",
+        "Explanation": "Nêu cách đánh giá người nói cho là hợp lý. Thêm でしょう để giảm mức khẳng định.",
+        "UsageNotes": "Mẫu cho biết một cách nhận xét là có cơ sở hoặc chấp nhận được. Khi bỏ いい, ～と言っても mang nghĩa nhượng bộ «nói là… nhưng…»."
       },
       "Examples": {
         "to-ittemo-ii:example:1": "Có thể nói tiếng Nhật của tôi đã khá lên nhiều.",
@@ -26,12 +28,12 @@
       "ExternalId": "to-iwarete-iru",
       "Fields": {
         "Meaning": "Người ta nói rằng, được cho là",
-        "Formation": "Thể thông thường ＋ と言われている",
-        "Explanation": "Thuật lại nhận định hoặc lời truyền được biết đến rộng rãi.",
-        "UsageNotes": null
+        "Formation": "Mệnh đề thể thường ＋ と言われている／と言われています",
+        "Explanation": "Thuật lại nhận định được lưu truyền hoặc nhắc đến, thường không nêu cụ thể người phát biểu.",
+        "UsageNotes": "Thường dùng cho nhận định lưu truyền hoặc danh tiếng chung mà không chỉ rõ người nói. Nếu nhắc lời một người cụ thể, có thể nói ～と言っていた. ～と考えられている hay gặp khi thuật lại một cách lý giải hay đánh giá."
       },
       "Examples": {
-        "to-iwarete-iru:example:1": "Người ta nói trà tốt cho cơ thể.",
+        "to-iwarete-iru:example:1": "Người ta nói trà tốt cho sức khỏe.",
         "to-iwarete-iru:example:2": "Cây cầu này được cho là đã xây hơn một trăm năm trước."
       },
       "SourceHash": "9763e9cd2c72f2dd9df66543697ff7ab4fbf35190de9c8a82c534c2dd6b3981f"
@@ -43,7 +45,7 @@
         "Meaning": "Tôi nghĩ rằng",
         "Formation": "Thể thông thường ＋ と思う (danh từ và tính từ な dùng だ)",
         "Explanation": "Nêu ý kiến hoặc suy đoán của người nói.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng だ trước と思う với danh từ hoặc tính từ な ở dạng hiện tại khẳng định, như 便利だと思う. Giữ dạng quá khứ hoặc phủ định khi cần."
       },
       "Examples": {
         "to-omou:example:1": "Tôi nghĩ bộ phim này thú vị.",
@@ -56,9 +58,9 @@
       "ExternalId": "toka-toka",
       "Fields": {
         "Meaning": "Chẳng hạn như A, B",
-        "Formation": "A ＋ とか ＋ B ＋ とか",
-        "Explanation": "Liệt kê vài ví dụ đại diện. Danh sách có thể còn những mục khác.",
-        "UsageNotes": null
+        "Formation": "A ＋ とか ＋ B ＋ とか\nCó thể thêm trợ từ như を hoặc が sau cả nhóm",
+        "Explanation": "Liệt kê vài ví dụ tiêu biểu, thường trong hội thoại. Cả nhóm có thể làm thành phần trong câu, như ～とかをします hoặc ～とかが好きです.",
+        "UsageNotes": "とか thường dùng trong hội thoại để liệt kê một số ví dụ. Trong văn viết trung tính có thể dùng や hoặc など. Dùng と khi muốn kể chính xác các mục trong danh sách."
       },
       "Examples": {
         "toka-toka:example:1": "Cuối tuần tôi làm những việc như dọn dẹp và đi mua sắm.",
@@ -71,12 +73,12 @@
       "ExternalId": "to-kangaerarete-iru",
       "Fields": {
         "Meaning": "Được cho là, được nhận định là",
-        "Formation": "Thể thông thường ＋ と考えられている",
-        "Explanation": "Trình bày nhận định phổ biến, thường gặp trong văn giải thích hoặc nghiên cứu.",
-        "UsageNotes": null
+        "Formation": "Nhận định thể thường ＋ と考えられている／と考えられています",
+        "Explanation": "Trình bày điều được nhận định hoặc suy luận theo cách không nêu rõ người đưa ra đánh giá. Thường gặp trong văn giải thích hoặc nghiên cứu.",
+        "UsageNotes": "と考えられている nhấn vào nhận định. と言われている nhấn vào điều được nói hoặc lưu truyền."
       },
       "Examples": {
-        "to-kangaerarete-iru:example:1": "Tập tục này được cho là bắt đầu từ thời Edo.",
+        "to-kangaerarete-iru:example:1": "Tập tục này được cho là đã bắt đầu từ thời Edo.",
         "to-kangaerarete-iru:example:2": "Tập thể dục được cho là tốt cho sức khỏe."
       },
       "SourceHash": "4192f709a506b0e608a7926dd8a88b166d4c963e8e860b4e2a4299440c3167de"

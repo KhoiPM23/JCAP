@@ -4,7 +4,8 @@
   "Level": "N4",
   "ReviewNotes": [
     "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
-    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: ced135c81e."
+    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: ced135c81e.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu cách viết 尋ねる／訪ねる và 建てる／立てる tại https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf."
   ],
   "Entries": [
     {
@@ -13,8 +14,8 @@
       "Fields": {
         "Meaning": "Khá, đáng kể, nhiều",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "Ở đây đọc だいぶ và chỉ mức độ đáng kể.",
-        "UsageNotes": null
+        "Explanation": "Ở đây đọc là だいぶ, dùng để chỉ mức độ thay đổi khá lớn, như だいぶよくなった (đã khá hơn nhiều).",
+        "UsageNotes": "Khi là tên địa danh Ōita, 大分 đọc là おおいた."
       },
       "Examples": {
         "203904": "Tôi đã đỡ đau nhiều rồi.",
@@ -71,9 +72,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "2b610cb1a7",
       "Fields": {
-        "Meaning": "Chắc chắn, xác thực",
-        "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "確か（たしか）có nghĩa là chắc chắn, xác thực.",
+        "Meaning": "Chắc chắn, xác thực, nếu nhớ không nhầm",
+        "PartOfSpeech": "Tính từ đuôi な, phó từ",
+        "Explanation": "Dùng để khẳng định một điều chắc chắn. Khi dùng như phó từ lúc nhớ lại, 確か có thể dịch là «nếu tôi nhớ không nhầm».",
         "UsageNotes": null
       },
       "Examples": {
@@ -88,7 +89,7 @@
       "Fields": {
         "Meaning": "Cộng, thêm",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "足す（たす）có nghĩa là cộng, thêm.",
+        "Explanation": "Dùng cho phép cộng hoặc thêm thứ gì vào một lượng có sẵn. 水を足す là thêm nước.",
         "UsageNotes": null
       },
       "Examples": {
@@ -104,7 +105,7 @@
         "Meaning": "Hỏi",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
         "Explanation": "尋ねる（たずねる）có nghĩa là hỏi.",
-        "UsageNotes": null
+        "UsageNotes": "Cả 尋ねる và 訪ねる đều đọc là たずねる. 尋ねる là hỏi, chẳng hạn hỏi đường. 訪ねる là đến thăm hoặc ghé tới."
       },
       "Examples": {
         "175140": "Một người lạ hỏi đường đến ga.",
@@ -119,7 +120,7 @@
         "Meaning": "Đến thăm",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
         "Explanation": "訪ねる（たずねる）có nghĩa là đến thăm.",
-        "UsageNotes": null
+        "UsageNotes": "訪ねる có nghĩa là đến thăm. Khi muốn hỏi ai đó, dùng từ cùng âm 尋ねる."
       },
       "Examples": {
         "147822": "Trong lúc tôi ra ngoài có người đến thăm.",
@@ -164,7 +165,7 @@
         "Meaning": "Xây, dựng công trình",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
         "Explanation": "建てる（たてる）có nghĩa là xây, dựng công trình.",
-        "UsageNotes": null
+        "UsageNotes": "建てる thường dùng khi xây nhà hoặc công trình. Với nghĩa dựng lên, gây tiếng động hay lập kế hoạch, dùng 立てる."
       },
       "Examples": {
         "204608": "Phải mất nhiều năm mới xây xong cái đó.",
@@ -176,10 +177,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "cad7f1010a",
       "Fields": {
-        "Meaning": "Dựng, làm phát sinh",
+        "Meaning": "Dựng đứng, làm phát sinh, lập ra",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "立てる（たてる）có nghĩa là dựng, làm phát sinh.",
-        "UsageNotes": null
+        "Explanation": "Dùng để dựng vật đứng lên hoặc tạo ra một thứ gì, như 音を立てる (gây tiếng động) và 計画を立てる (lập kế hoạch).",
+        "UsageNotes": "Khi nói xây một công trình, thường dùng 建てる."
       },
       "Examples": {
         "143888": "Không được gây tiếng động trong thư viện.",
@@ -223,7 +224,7 @@
       "Fields": {
         "Meaning": "Niềm vui, điều mong đợi",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "楽しみ（たのしみ）có nghĩa là niềm vui, điều mong đợi.",
+        "Explanation": "Chỉ niềm vui hoặc điều mình trông đợi. ～を楽しみにする là mong chờ điều gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -243,7 +244,7 @@
       },
       "Examples": {
         "146622": "Các cậu bé đều thích thú khi trượt tuyết.",
-        "225442": "Thầy Gray không thấy vui với công việc của mình."
+        "225442": "Thầy Gray không thấy hứng thú với công việc của mình."
       },
       "SourceHash": "cb36dab90177d63b0d62b0919093a61aa57c07589894d5af1646a849d54a2384"
     },
@@ -268,8 +269,8 @@
       "Fields": {
         "Meaning": "Để, vì, cho",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "為（ため）có nghĩa là để, vì, cho.",
-        "UsageNotes": null
+        "Explanation": "ため thường kết hợp với に. ～するために có thể chỉ mục đích, còn ～のために có thể nói làm vì ai hoặc vì điều gì.",
+        "UsageNotes": "Trong ngữ cảnh khác, ～ために cũng có thể nêu nguyên nhân, như 雨のために中止になった (bị hủy vì mưa)."
       },
       "Examples": {
         "205610": "Là để nghe giọng con rõ hơn đấy.",

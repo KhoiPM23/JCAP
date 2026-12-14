@@ -3,20 +3,21 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Làm rõ cách dùng 半ば, 納得, なぜなら, 生 và nhóm nghĩa của 流れる. Một số câu không có chủ thể hoặc dùng thành ngữ được dịch theo ngữ cảnh."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "5564da9929",
       "Fields": {
-        "Meaning": "Giữa, một nửa",
-        "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "半ば（なかば）có nghĩa là giữa, một nửa.",
+        "Meaning": "Giữa, một nửa, phần nào",
+        "PartOfSpeech": "Danh từ, phó từ, hậu tố",
+        "Explanation": "Chỉ phần giữa của thời kỳ, độ tuổi hoặc giai đoạn. ４０代半ば là tầm giữa độ tuổi bốn mươi. Cũng có thể chỉ khoảng một nửa hoặc đã phần nào đạt được.",
         "UsageNotes": null
       },
       "Examples": {
-        "93529": "Cô ấy tái hôn khi khoảng 45 tuổi.",
+        "93529": "Cô ấy tái hôn khi ngoài bốn mươi, vào khoảng 45 tuổi.",
         "168954": "Khởi đầu tốt coi như đã thành công một nửa."
       },
       "SourceHash": "1e5afb15a354bf3e88f0031a398b649d7a482a28f44dc346c32311aa4613ffcb"
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Bạn, đồng đội, người cùng nhóm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "仲間（なかま）có nghĩa là bạn, đồng đội, người cùng nhóm.",
+        "Explanation": "Chỉ người cùng nhóm, cùng hoạt động hoặc chia sẻ một sở thích. 釣り仲間 là bạn cùng đi câu cá.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,11 +43,11 @@
       "Fields": {
         "Meaning": "Tầm nhìn, quang cảnh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "眺め（ながめ）có nghĩa là tầm nhìn, quang cảnh.",
+        "Explanation": "Chỉ phong cảnh nhìn từ một vị trí nhất định. 眺めのよい部屋 là phòng có tầm nhìn ra cảnh đẹp.",
         "UsageNotes": null
       },
       "Examples": {
-        "126084": "Cho tôi phòng có tầm nhìn đẹp ạ.",
+        "126084": "Cho tôi một phòng có tầm nhìn đẹp ạ.",
         "220063": "Quang cảnh nhìn từ phòng này thật tuyệt."
       },
       "SourceHash": "eb183655c0d502cff0d038a03f5d7a326a404279d8777631a87abebee85b0398"
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Ngắm, nhìn",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "眺める（ながめる）có nghĩa là ngắm, nhìn.",
+        "Explanation": "Chỉ nhìn chăm chú hoặc ngắm một đối tượng trong một khoảng thời gian. Cảnh hoặc vật được ngắm đi với を.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,12 +73,12 @@
       "Fields": {
         "Meaning": "Dòng chảy, diễn biến",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "流れ（ながれ）có nghĩa là dòng chảy, diễn biến.",
+        "Explanation": "Chỉ dòng nước hoặc chiều chuyển động. Theo nghĩa bóng, 話の流れ là mạch hoặc diễn biến của câu chuyện.",
         "UsageNotes": null
       },
       "Examples": {
         "78261": "Dòng nước chảy vào ao.",
-        "121434": "Chiếc thuyền trắng trôi theo dòng nước."
+        "121434": "Chiếc thuyền trắng xuôi theo dòng nước."
       },
       "SourceHash": "83607ecbdb2a5d6cd6df07156ed6bcca76ee48fe5d2be8c20d06f34f40543e81"
     },
@@ -87,11 +88,11 @@
       "Fields": {
         "Meaning": "Chảy, trôi, được phát",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "流れる（ながれる）có nghĩa là chảy, trôi, được phát.",
+        "Explanation": "Chỉ nước chảy, vật trôi hoặc âm thanh được phát ra. 流す là tha động từ tương ứng khi chủ động làm cho thứ gì chảy hoặc phát.",
         "UsageNotes": null
       },
       "Examples": {
-        "124072": "Thời ấy nước sạch còn chảy trong con sông này.",
+        "124072": "Thời đó, con sông này vẫn còn có nước sạch chảy qua.",
         "212837": "Tin đó vừa được phát trên radio."
       },
       "SourceHash": "faae46a1922dd0809a6b569648d73167e0fc4de237ecf196638eae149590b5f4"
@@ -102,12 +103,12 @@
       "Fields": {
         "Meaning": "Không có, không kèm",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "無し（なし）có nghĩa là không có, không kèm.",
+        "Explanation": "Chỉ sự vắng mặt hay không có một thứ. ～なしで nghĩa là làm gì mà không có ～.",
         "UsageNotes": null
       },
       "Examples": {
-        "80927": "Không có tin tức tức là vẫn bình an.",
-        "192872": "Cuối cùng tôi và người đó không còn nợ nần gì nhau."
+        "80927": "Không có tin tức thì cũng là tin bình an.",
+        "192872": "Cuối cùng tôi và người đó đã hết nợ nần nhau."
       },
       "SourceHash": "7275c893de75f50e53ffe81b58b483fd63fc0686e59db8014862aceb55126028"
     },
@@ -117,12 +118,12 @@
       "Fields": {
         "Meaning": "Bởi vì",
         "PartOfSpeech": "Liên từ",
-        "Explanation": "なぜなら（なぜなら）có nghĩa là bởi vì.",
+        "Explanation": "Đứng đầu câu để dẫn lý do của điều vừa nêu. Thường gặp trong mẫu なぜなら～からだ hoặc なぜなら～からです.",
         "UsageNotes": null
       },
       "Examples": {
         "199223": "Vì anh ấy đã mời tôi.",
-        "199225": "Bởi vì tôi là phóng viên báo chí."
+        "199225": "Bởi vì tôi từng là phóng viên."
       },
       "SourceHash": "5004a6078ad234cd2b293f8d072b7d5a915c6190200d9a6de9cf6abd6f197160"
     },
@@ -132,11 +133,11 @@
       "Fields": {
         "Meaning": "Bí ẩn, câu đố",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "謎（なぞ）có nghĩa là bí ẩn, câu đố.",
+        "Explanation": "Chỉ điều bí ẩn chưa giải thích được hoặc câu đố cần giải. 謎を解く là giải câu đố hoặc làm sáng tỏ bí ẩn.",
         "UsageNotes": null
       },
       "Examples": {
-        "120756": "Việc anh ấy bỏ việc vẫn là một bí ẩn.",
+        "120756": "Lý do anh ấy nghỉ việc vẫn là một bí ẩn.",
         "223417": "Bạn nghĩ ra đáp án cho câu đố này không?"
       },
       "SourceHash": "ec18b50dd578d9f4649756b0caf8cb4f1aba0763435025f6d96a8a8cd25d4e24"
@@ -147,11 +148,11 @@
       "Fields": {
         "Meaning": "Hiểu ra, chấp nhận, thấy thuyết phục",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "納得（なっとく）có nghĩa là hiểu ra, chấp nhận, thấy thuyết phục.",
+        "Explanation": "Chỉ việc hiểu và chấp nhận lời giải thích, kết quả hay quan điểm vì thấy có lý. 納得できない là chưa thấy thuyết phục.",
         "UsageNotes": null
       },
       "Examples": {
-        "87486": "Cô ấy tin rằng anh ấy trung thực.",
+        "87486": "Cô ấy đã tin rằng anh ấy là người trung thực.",
         "236543": "“Ra vậy.” Cuối cùng Willie cũng hiểu."
       },
       "SourceHash": "5bb0864b77568f2d88d5e2e3ef623b9cea8c22ca717beca34485db30ec4499d2"
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Cái gì, gì",
         "PartOfSpeech": "Đại từ",
-        "Explanation": "何（なに）có nghĩa là cái gì, gì.",
+        "Explanation": "Dùng để hỏi sự vật, hành động hoặc nội dung. 何 đọc なに trong 何を và thường đọc なん trước です hoặc trợ số từ như 何時（なんじ）.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,12 +178,12 @@
       "Fields": {
         "Meaning": "Cái gì đó, điều gì đó",
         "PartOfSpeech": "Đại từ",
-        "Explanation": "何か（なにか）có nghĩa là cái gì đó, điều gì đó.",
+        "Explanation": "Chỉ điều, vật hoặc lý do chưa xác định. Trong câu hỏi, 何か～ありますか có nghĩa là có điều gì không?",
         "UsageNotes": null
       },
       "Examples": {
         "90940": "Cô ấy bỏ việc vì một lý do nào đó.",
-        "224252": "Đến đây có gì bị bỏ sót không?"
+        "224252": "Tính đến đây, có điều gì bị bỏ sót không?"
       },
       "SourceHash": "460076bbdc3a2bdd6d894d92c43ab02be5f9dc55010e9a7e97014fb8f4edc710"
     },
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Không có gì, chẳng… gì",
         "PartOfSpeech": "Cụm từ",
-        "Explanation": "なにも（なにも）có nghĩa là không có gì, chẳng… gì.",
+        "Explanation": "Với động từ phủ định, nghĩa là chẳng có hoặc chẳng làm gì. Đứng trước lời phản bác như 何も～なくても, có thể mang nghĩa đâu cần phải.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Nồi, món lẩu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "鍋（なべ）có nghĩa là nồi, món lẩu.",
+        "Explanation": "Chỉ nồi dùng để nấu, hoặc món nấu và ăn chung trong nồi như món lẩu. Trong câu nguồn, 手のないナベ là nồi không có quai.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,8 +223,8 @@
       "Fields": {
         "Meaning": "Sống, tươi, nguyên, trực tiếp",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "生（なま）có nghĩa là sống, tươi, nguyên, trực tiếp.",
-        "UsageNotes": null
+        "Explanation": "Đọc なま khi nói đồ chưa nấu hay chưa chế biến, hoặc nội dung truyền trực tiếp. Trong tiếng lóng, 生で có thể mang nghĩa không có lớp bảo vệ tùy ngữ cảnh.",
+        "UsageNotes": "Ví dụ bổ sung: 試合は生で放送されます。 → Trận đấu sẽ được phát sóng trực tiếp."
       },
       "Examples": {
         "74282": "Dùng bao cao su đúng là làm giảm cảm giác, nên nếu được thì tôi muốn quan hệ không dùng bao.",
@@ -236,8 +237,8 @@
       "ExternalId": "6e5fe06358",
       "Fields": {
         "Meaning": "Lười, sao nhãng",
-        "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "怠ける（なまける）có nghĩa là lười, sao nhãng.",
+        "PartOfSpeech": "Động từ nhóm 2, tự động từ và tha động từ",
+        "Explanation": "Chỉ lười làm việc hoặc xao nhãng điều phải làm. ～を怠ける nêu việc bị xao nhãng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Sóng, làn sóng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "波（なみ）có nghĩa là sóng, làn sóng.",
+        "Explanation": "Chỉ sóng nước. Nghĩa mở rộng là làn sóng, biến động hoặc đợt biến đổi của âm thanh, cảm xúc hay tình hình.",
         "UsageNotes": null
       },
       "Examples": {
@@ -267,11 +268,11 @@
       "Fields": {
         "Meaning": "Nước mắt",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "涙（なみだ）có nghĩa là nước mắt.",
+        "Explanation": "Chỉ nước mắt. 涙を流す là rơi nước mắt, còn 涙が出る là nước mắt trào ra.",
         "UsageNotes": null
       },
       "Examples": {
-        "209393": "Nước mắt trào ra từ mắt cô bé.",
+        "209393": "Cô bé trào nước mắt.",
         "235388": "Hai giọt nước mắt lăn xuống má cô ấy."
       },
       "SourceHash": "85554bc637691aa134fb0587abc97e8a1adfd60b431d10f54813b05f6d9aff31"
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Lo lắng, khổ sở",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "悩む（なやむ）có nghĩa là lo lắng, khổ sở.",
+        "Explanation": "Chỉ băn khoăn kéo dài hoặc khổ sở vì một vấn đề. Nguyên nhân thường đi với に, như ～に悩む.",
         "UsageNotes": null
       },
       "Examples": {
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Dây thừng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "縄（なわ）có nghĩa là dây thừng.",
+        "Explanation": "Chỉ dây thừng hoặc dây bện dùng để buộc. 縄で là dùng dây thừng.",
         "UsageNotes": null
       },
       "Examples": {

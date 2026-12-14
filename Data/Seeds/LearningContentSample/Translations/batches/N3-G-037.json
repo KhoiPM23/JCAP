@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu には với Japan Foundation tại https://marugoto.jpf.go.jp/assets/docs/teacher/resource/intermediate2/intermediate2_teaching_topic.pdf#page=71 và によって tại https://jn1et.com/niyotte/.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu に反して tại https://jn1et.com/nihannsite/."
   ],
   "Entries": [
     {
@@ -13,10 +15,10 @@
         "Meaning": "Quen với, dần thích nghi",
         "Formation": "Danh từ ＋ に慣れる／động từ thể từ điển ＋ のに慣れる",
         "Explanation": "Đánh dấu đối tượng hoặc hoạt động mà chủ thể đang tập làm quen.",
-        "UsageNotes": null
+        "UsageNotes": "Trong ～のに慣れる, の danh từ hóa hoạt động, còn に đánh dấu điều đang tập quen. ～に慣れてきた diễn tả việc đã dần quen hơn."
       },
       "Examples": {
-        "ni-nareru:example:1": "Tôi dần quen với cuộc sống ở thị trấn này.",
+        "ni-nareru:example:1": "Tôi đã dần quen với cuộc sống ở thị trấn này.",
         "ni-nareru:example:2": "Tôi vẫn chưa quen dùng máy tính mới."
       },
       "SourceHash": "5ce537df60c5e498baba868f096e8564a7817022f2352d5356af16faaadeb037"
@@ -25,14 +27,14 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "ni-wa",
       "Fields": {
-        "Meaning": "Để làm được thì",
+        "Meaning": "Để…, muốn… thì",
         "Formation": "Động từ thể từ điển ＋ には ＋ điều kiện hoặc cách làm",
-        "Explanation": "Nêu điều kiện hoặc cách thực hiện để đạt mục tiêu nêu trước.",
-        "UsageNotes": null
+        "Explanation": "Đưa mục tiêu lên đầu rồi nêu điều kiện, yêu cầu hoặc cách đạt mục tiêu. Vế sau thường có mẫu chỉ sự cần thiết hoặc lời khuyên.",
+        "UsageNotes": "Dùng thể từ điển, như 合格するには (muốn thi đỗ thì…). Vế sau nêu điều kiện hoặc cách để đạt mục tiêu. ～ために thường nêu mục đích của một hành động cụ thể."
       },
       "Examples": {
         "ni-wa:example:1": "Muốn kịp tàu thì phải đi ngay bây giờ.",
-        "ni-wa:example:2": "Để nhớ kanji, nên viết đi viết lại nhiều lần."
+        "ni-wa:example:2": "Muốn nhớ kanji thì nên viết đi viết lại nhiều lần."
       },
       "SourceHash": "c3a14d0d077f0f88eae8da973754ae34fbf08899b6101775b494256858928881"
     },
@@ -41,9 +43,9 @@
       "ExternalId": "ni-hanshite",
       "Fields": {
         "Meaning": "Trái với, ngược với",
-        "Formation": "Danh từ ＋ に反して",
-        "Explanation": "Chỉ kết quả trái với dự đoán, nguyện vọng hoặc chuẩn mực.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ に反して\nDanh từ ＋ に反する ＋ danh từ khác",
+        "Explanation": "Nói một diễn biến trái với dự đoán hoặc nguyện vọng, hay một hành vi đi ngược chuẩn mực. 予想に反して là «trái với dự đoán». 規則に反する là «vi phạm quy định».",
+        "UsageNotes": "Danh từ trước に反して có thể là 予想 (dự đoán), 期待 (kỳ vọng) hoặc 規則 (quy định). Trước danh từ chỉ kết quả hay hành vi, dùng に反する, như 予想に反する結果 (kết quả trái dự đoán)."
       },
       "Examples": {
         "ni-hanshite:example:1": "Trái với dự đoán, trận đấu kết thúc dễ dàng.",
@@ -56,12 +58,12 @@
       "ExternalId": "ni-motozuite",
       "Fields": {
         "Meaning": "Dựa trên, căn cứ vào",
-        "Formation": "Danh từ ＋ に基づいて",
-        "Explanation": "Nêu dữ liệu, sự kiện hoặc nguyên tắc được dùng làm căn cứ.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ に基づいて\nDanh từ ＋ に基づく／に基づいた ＋ danh từ khác",
+        "Explanation": "Nêu sự kiện, dữ liệu hoặc nguyên tắc làm căn cứ cho quyết định, sản phẩm hay tác phẩm. Cũng có thể gặp dạng に基づいている khi nói một tác phẩm dựa trên điều gì.",
+        "UsageNotes": "Đánh dấu căn cứ bằng に, như データに基づいて (dựa trên dữ liệu). Khi chỉ dẫn tên nguồn để thuật lại thông tin, dùng によると, như 報告書によると (theo báo cáo)."
       },
       "Examples": {
-        "ni-motozuite:example:1": "Chúng tôi tạo sản phẩm mới dựa trên kết quả khảo sát.",
+        "ni-motozuite:example:1": "Chúng tôi đã phát triển một sản phẩm mới dựa trên kết quả khảo sát.",
         "ni-motozuite:example:2": "Bộ phim này dựa trên một vụ việc có thật."
       },
       "SourceHash": "17b001d74602850d3207098dc4ac87a91bbcab949a4afff0472e96846ab53045"
@@ -71,9 +73,9 @@
       "ExternalId": "ni-yotte",
       "Fields": {
         "Meaning": "Tùy theo, do, bằng, bởi",
-        "Formation": "Danh từ ＋ によって／による ＋ danh từ",
-        "Explanation": "Tùy ngữ cảnh, nêu tiêu chí làm thay đổi kết quả, nguyên nhân, phương tiện hoặc tác nhân.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ によって ＋ mệnh đề\nDanh từ ＋ による ＋ danh từ khác",
+        "Explanation": "Tùy câu, mẫu nêu yếu tố làm kết quả thay đổi, nguyên nhân, phương tiện hoặc tác nhân trong câu bị động.",
+        "UsageNotes": "Ví dụ, 国によって違う là khác nhau tùy quốc gia. Cụm 地震による被害 là thiệt hại do động đất."
       },
       "Examples": {
         "ni-yotte:example:1": "Tập quán khác nhau tùy quốc gia.",

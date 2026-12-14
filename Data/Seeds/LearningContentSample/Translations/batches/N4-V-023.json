@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu なさる tại https://www.bunka.go.jp/seisaku/kokugo_nihongo/kokugo_shisaku/keigo/chapter2/detail.html."
   ],
   "Entries": [
     {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Biến mất, hết",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "無くなる（なくなる）có nghĩa là biến mất, hết.",
+        "Explanation": "Chỉ đồ vật biến mất hoặc tiền, thời gian hay vật liệu dần hết. Cùng âm なくなる nhưng khi nói người qua đời, viết 亡くなる.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,8 +73,8 @@
       "Fields": {
         "Meaning": "Làm (kính ngữ)",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "なさる（なさる）có nghĩa là làm (kính ngữ).",
-        "UsageNotes": null
+        "Explanation": "Dạng tôn kính của する (làm), dùng để nói về hành động của người được tôn trọng.",
+        "UsageNotes": "Dạng với ます là なさいます. ごゆっくりなさってください là lời mời người nghe cứ thong thả hoặc tự nhiên."
       },
       "Examples": {
         "201333": "Xin cứ tự nhiên ạ.",
@@ -100,14 +101,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "626ae1ff39",
       "Fields": {
-        "Meaning": "Cố gắng hết mức có thể",
+        "Meaning": "Hết mức có thể, nếu có thể thì",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "なるべく（なるべく）có nghĩa là cố gắng hết mức có thể.",
+        "Explanation": "Diễn tả cố gắng đạt một mức mong muốn trong điều kiện cho phép.",
         "UsageNotes": null
       },
       "Examples": {
         "199061": "Càng rẻ càng tốt ạ.",
-        "199062": "Anh/chị có thể cố nói chậm một chút được không?"
+        "199062": "Anh/chị có thể nói chậm nhất có thể được không ạ?"
       },
       "SourceHash": "a78cd14798cb446d6b713271c5c768724acdb7c8a1439a668f34c092466b7095"
     },
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Ra vậy, hiểu rồi",
         "PartOfSpeech": "Thán từ, phó từ",
-        "Explanation": "なるほど（なるほど）có nghĩa là ra vậy, hiểu rồi.",
+        "Explanation": "Dùng khi vừa hiểu ra điều người khác nói hoặc thấy lời giải thích có lý.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
         "Meaning": "Quen, thích nghi",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
         "Explanation": "慣れる（なれる）có nghĩa là quen, thích nghi.",
-        "UsageNotes": null
+        "UsageNotes": "Đối tượng hoặc việc đã quen thường đi với に, như 新しい環境に慣れる (quen với môi trường mới)."
       },
       "Examples": {
         "126161": "Tôi quen với việc dậy sớm rồi.",
@@ -146,7 +147,7 @@
       "Fields": {
         "Meaning": "Mùi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "におい（におい）có nghĩa là mùi.",
+        "Explanation": "Chỉ mùi nói chung. Có thể viết 匂い hoặc 臭い. 臭い thường gặp khi nói mùi khó chịu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -176,7 +177,7 @@
       "Fields": {
         "Meaning": "Có hai tầng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "二階建て（にかいだて）có nghĩa là có hai tầng.",
+        "Explanation": "Chỉ công trình có hai tầng. 二階建ての家 nghĩa là nhà hai tầng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -190,7 +191,7 @@
       "Fields": {
         "Meaning": "Chạy trốn, thoát",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "逃げる（にげる）có nghĩa là chạy trốn, thoát.",
+        "Explanation": "Chỉ việc chạy thoát khỏi một nơi hoặc trốn tránh một tình huống. 現実から逃げる là trốn tránh thực tế.",
         "UsageNotes": null
       },
       "Examples": {
@@ -220,7 +221,7 @@
       "Fields": {
         "Meaning": "Nhập viện, nằm viện",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "入院（にゅういん）có nghĩa là nhập viện, nằm viện.",
+        "Explanation": "Chỉ việc nhập viện hoặc thời gian nằm viện. 退院 là xuất viện.",
         "UsageNotes": null
       },
       "Examples": {
@@ -250,7 +251,7 @@
       "Fields": {
         "Meaning": "Giống",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "似る（にる）có nghĩa là giống.",
+        "Explanation": "Dùng để nói người hoặc vật này giống người hoặc vật khác. 人に似ている là giống một người nào đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -284,7 +285,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "124148": "Tôi không thể chấp nhận mất số tiền đã bị lấy trộm.",
+        "124148": "Tôi vẫn chưa thể chấp nhận chuyện mất số tiền bị lấy trộm.",
         "215074": "Hình như chiếc va li đã bị lấy trộm."
       },
       "SourceHash": "d631ab9b6c2d41000ab13f7595d2b6b422fcbd53c912ad4a57ae406d322c85ec"
@@ -295,11 +296,11 @@
       "Fields": {
         "Meaning": "Sơn, bôi, phết",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "塗る（ぬる）có nghĩa là sơn, bôi, phết.",
+        "Explanation": "Dùng khi phủ một chất lên bề mặt, như sơn cửa, bôi thuốc hoặc phết bơ.",
         "UsageNotes": null
       },
       "Examples": {
-        "158042": "Tôi đã nhờ người sơn nhà.",
+        "158042": "Tôi đã nhờ người sơn nhà cho mình.",
         "215528": "John đang sơn cửa."
       },
       "SourceHash": "a8a380921cfb148fd4a42a365a429ce59cf6795182f7d1b05e9d547a8f6471dc"

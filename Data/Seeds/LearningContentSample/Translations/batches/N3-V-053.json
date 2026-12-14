@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 捕まる và 掴まる tại https://kotobank.jp/word/捕まる-570868, 就く và 付ける theo https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf#page=44."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Đỉnh",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "頂上（ちょうじょう）có nghĩa là đỉnh.",
+        "Explanation": "Chỉ điểm cao nhất của núi. Theo nghĩa bóng có thể nói về đỉnh cao về thành tích hoặc địa vị.",
         "UsageNotes": null
       },
       "Examples": {
@@ -25,9 +26,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3ce84453e7",
       "Fields": {
-        "Meaning": "Cho tôi, xin nhận",
-        "PartOfSpeech": "Cụm từ",
-        "Explanation": "ちょうだい（ちょうだい）có nghĩa là cho tôi, xin nhận.",
+        "Meaning": "Cho mình, làm giúp mình, xin nhận",
+        "PartOfSpeech": "Cụm từ, danh từ, động từ với する",
+        "Explanation": "Dùng sau danh từ chỉ vật hoặc sau động từ dạng て để nhờ ai làm gì trong hội thoại. 頂戴する là cách nói khiêm nhường chỉ nhận hoặc xin nhận.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,11 +43,11 @@
       "Fields": {
         "Meaning": "Tiết kiệm, tiền tiết kiệm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "貯金（ちょきん）có nghĩa là tiết kiệm, tiền tiết kiệm.",
+        "Explanation": "Chỉ việc để dành tiền hoặc khoản tiền đã để dành. 貯金する thường gắn với số tiền hoặc việc gửi dành dụm.",
         "UsageNotes": null
       },
       "Examples": {
-        "93098": "Cô ấy tiết kiệm được nhiều tiền.",
+        "93098": "Cô ấy đã để dành được nhiều tiền.",
         "99839": "Anh ấy để dành mười đô la mỗi tuần."
       },
       "SourceHash": "c0bbfca123bdeebcc88dace61e8710bf62d240e84b820758230ef183d827d8ce"
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Trực tiếp",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ, bổ nghĩa với の, phó từ",
-        "Explanation": "直接（ちょくせつ）có nghĩa là trực tiếp.",
+        "Explanation": "Chỉ trao đổi hoặc hành động đi thẳng đến đối tượng mà không qua trung gian. 直接に và 直接 đều có thể làm trạng ngữ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Tác giả",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "著者（ちょしゃ）có nghĩa là tác giả.",
+        "Explanation": "Chỉ người viết một cuốn sách hoặc công trình. ～の著者 là tác giả của tác phẩm đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,11 +88,11 @@
       "Fields": {
         "Meaning": "Bụi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "塵（ちり）có nghĩa là bụi.",
+        "Explanation": "Chỉ hạt bụi hoặc thứ vụn nhỏ. Tục ngữ 塵も積もれば山となる nói rằng nhiều phần nhỏ góp lại sẽ thành lớn.",
         "UsageNotes": null
       },
       "Examples": {
-        "143903": "Bụi tích lâu ngày cũng thành núi.",
+        "143903": "Bụi góp dần cũng thành núi.",
         "235683": "Một năm trôi qua, thi thể ông ấy hóa thành bụi."
       },
       "SourceHash": "e11635ad6ca6ca48a01c333ae57bf87e1969c172e7e38fbda7df1234cababcc0"
@@ -102,11 +103,11 @@
       "Fields": {
         "Meaning": "Cuối cùng, rốt cuộc",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "遂に（ついに）có nghĩa là cuối cùng, rốt cuộc.",
+        "Explanation": "Chỉ một kết quả đến sau thời gian chờ đợi, nỗ lực hoặc nhiều diễn biến. Dùng được với kết quả tốt lẫn xấu.",
         "UsageNotes": null
       },
       "Examples": {
-        "111891": "Cuối cùng ông ấy từ chức hiệu trưởng trường đại học.",
+        "111891": "Cuối cùng, ông ấy từ chức hiệu trưởng đại học.",
         "111909": "Cuối cùng anh ấy tìm ra cách làm."
       },
       "SourceHash": "092686b7814c134d7f1acaf888a1ce97238c8b4a9a1fd737ed0d9fc9dc5f056d"
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Đi qua, thông qua",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "通過（つうか）có nghĩa là đi qua, thông qua.",
+        "Explanation": "Chỉ đi qua một điểm mà không dừng, hoặc vượt qua một bước xét duyệt. 法案が議会を通過する là dự luật được nghị viện thông qua.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Đi học, đi đến trường",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "通学（つうがく）có nghĩa là đi học, đi đến trường.",
+        "Explanation": "Chỉ việc di chuyển từ nhà đến trường, thường là đi học theo lịch. バス通学 là đi học bằng xe buýt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,11 +148,11 @@
       "Fields": {
         "Meaning": "Lưu thông, qua lại",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "通行（つうこう）có nghĩa là lưu thông, qua lại.",
+        "Explanation": "Chỉ việc đi lại hoặc lưu thông trên đường. 通行止め nghĩa là cấm hoặc chặn lưu thông.",
         "UsageNotes": null
       },
       "Examples": {
-        "224289": "Xe lớn bị cấm lưu thông ở đây.",
+        "224289": "Ở đây cấm xe cỡ lớn lưu thông.",
         "230246": "Ở Mỹ, xe chạy bên phải đường."
       },
       "SourceHash": "c12b755c54b762b42d3e15c4a95920bcfb2fea4ce6ddbb920872717b1979fe0e"
@@ -160,13 +161,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "855d156059",
       "Fields": {
-        "Meaning": "Thông, kết nối, am hiểu",
+        "Meaning": "Thông, dẫn đến, hiểu được, am hiểu",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "通じる（つうじる）có nghĩa là thông, kết nối, am hiểu.",
+        "Explanation": "Có thể chỉ đường dẫn đến nơi khác, cuộc gọi kết nối được, hoặc ý nói được hiểu. ～に通じている còn có nghĩa là am hiểu một lĩnh vực.",
         "UsageNotes": null
       },
       "Examples": {
-        "87767": "Vừa nối máy được, cô ấy đã bắt đầu nói.",
+        "87767": "Vừa được nối máy, cô ấy đã bắt đầu nói.",
         "108949": "Anh ấy am hiểu tình hình nước ngoài."
       },
       "SourceHash": "4d76a7ab63929294a639bbb387547983b9689f3e3258badbac71c24eeff79cbe"
@@ -177,12 +178,12 @@
       "Fields": {
         "Meaning": "Liên lạc, truyền tin",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "通信（つうしん）có nghĩa là liên lạc, truyền tin.",
+        "Explanation": "Chỉ việc truyền và nhận tin qua thư, vô tuyến hoặc mạng. 通信が絶える là mất liên lạc.",
         "UsageNotes": null
       },
       "Examples": {
         "115376": "Anh ấy gửi tin qua vô tuyến.",
-        "137801": "Bão làm gián đoạn liên lạc với đất liền."
+        "137801": "Bão làm mất liên lạc với đất liền."
       },
       "SourceHash": "5c32152e829bb9533aae808e7167dbfb403bc9a948af4bf01607e8d3e689752b"
     },
@@ -190,13 +191,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "2ddd05a675",
       "Fields": {
-        "Meaning": "Bám vào, bị bắt",
+        "Meaning": "Bị bắt, bị giữ lại, bám vào (つかまる)",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "捕まる（つかまる）có nghĩa là bám vào, bị bắt.",
+        "Explanation": "Với chữ 捕まる, nghĩa thường gặp là bị bắt hoặc bị giữ lại. Khi chỉ bám lấy một vật để giữ người, thường viết つかまる hoặc 掴まる.",
         "UsageNotes": null
       },
       "Examples": {
-        "113351": "Anh ấy bị bắt vì chạy quá tốc độ.",
+        "113351": "Anh ấy bị cảnh sát giữ lại vì chạy quá tốc độ.",
         "192278": "Hãy bám chắc vào dây."
       },
       "SourceHash": "dc4cfce087c82614e9b0eabdde21a98170e0116d30833861c4b95fcc282e4639"
@@ -207,12 +208,12 @@
       "Fields": {
         "Meaning": "Nắm, chộp, nắm bắt",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "掴む（つかむ）có nghĩa là nắm, chộp, nắm bắt.",
+        "Explanation": "Chỉ nắm một vật bằng tay hoặc nắm bắt thông tin, cơ hội. 腕を掴む là nắm lấy cánh tay.",
         "UsageNotes": null
       },
       "Examples": {
         "109858": "Anh ấy nắm được một sợi dây nên thoát nạn.",
-        "216017": "Jim chộp lấy tay Julie."
+        "216017": "Jim chộp lấy cánh tay Julie."
       },
       "SourceHash": "6bdb076c5579d27a067dedfe7a8a75b5282bff8605faf8d1c4c2f28edbdaa68c"
     },
@@ -222,12 +223,12 @@
       "Fields": {
         "Meaning": "Sự mệt mỏi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "疲れ（つかれ）có nghĩa là sự mệt mỏi.",
+        "Explanation": "Chỉ trạng thái mệt mỏi sau hoạt động hoặc căng thẳng. Câu có 疲れすぎて dùng động từ 疲れる, nghĩa là mệt quá.",
         "UsageNotes": null
       },
       "Examples": {
         "93344": "Cô ấy cảm thấy hơi mệt.",
-        "162127": "Tôi mệt quá, không thể leo nổi."
+        "162127": "Tôi mệt quá, leo không nổi."
       },
       "SourceHash": "602a5841f81cddae3f5c95a70e0ba314c327ed721b2a8707c6be7986451c8bfc"
     },
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Giao thiệp, mối quan hệ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "付き合い（つきあい）có nghĩa là giao thiệp, mối quan hệ.",
+        "Explanation": "Chỉ quá trình giao thiệp hoặc mối quan hệ do thường xuyên qua lại. 長年の付き合い là mối quen biết nhiều năm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -251,8 +252,8 @@
       "ExternalId": "9edfc06f0c",
       "Fields": {
         "Meaning": "Lần lượt, liên tiếp",
-        "PartOfSpeech": "Phó từ, phó từ có thể đi với と, danh từ",
-        "Explanation": "次々（つぎつぎ）có nghĩa là lần lượt, liên tiếp.",
+        "PartOfSpeech": "Danh từ, phó từ, có thể đi với と hoặc に",
+        "Explanation": "Chỉ nhiều người hoặc việc nối tiếp nhau. 次々と出発する là nối tiếp nhau lên đường.",
         "UsageNotes": null
       },
       "Examples": {
@@ -265,9 +266,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d5a89e32c4",
       "Fields": {
-        "Meaning": "Đảm nhận, bắt đầu lên đường",
+        "Meaning": "Đảm nhiệm, nhận việc, lên đường",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "就く（つく）có nghĩa là đảm nhận, bắt đầu lên đường.",
+        "Explanation": "職に就く là nhận việc hoặc có việc. Trong 家路につく, つく là bắt đầu lên đường về nhà. ～に着く dùng khi nói đến nơi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Gắn, đặt, ghi",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "付ける（つける）có nghĩa là gắn, đặt, ghi.",
+        "Explanation": "Chỉ gắn thêm hoặc ghi một thứ vào thứ khác. 値を付ける là định giá và 日記を付ける là ghi nhật ký.",
         "UsageNotes": null
       },
       "Examples": {
@@ -297,12 +298,12 @@
       "Fields": {
         "Meaning": "Đất",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "土（つち）có nghĩa là đất.",
+        "Explanation": "Chỉ đất nói chung hoặc lớp đất dùng để trồng trọt. 土をかぶせる là phủ đất lên một vật.",
         "UsageNotes": null
       },
       "Examples": {
         "148478": "Hãy phủ một ít đất lên hạt giống.",
-        "518854": "Anh ấy tưới nước lên đất."
+        "518854": "Anh ấy tưới nước cho đất."
       },
       "SourceHash": "c4768026e71abc71b2f6e8c75da0f35ca38240fc1c0957234166e7545b8f9756"
     }

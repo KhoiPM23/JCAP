@@ -3,21 +3,22 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Phân biệt 街 và 町 cùng đọc まち. Làm rõ cách dùng danh từ và động từ với する của マスター."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "363e985c77",
       "Fields": {
-        "Meaning": "Thành thạo, làm chủ",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "マスター（マスター）có nghĩa là thành thạo, làm chủ.",
+        "Meaning": "Làm chủ, thành thạo, chủ quán",
+        "PartOfSpeech": "Danh từ, động từ với する",
+        "Explanation": "マスターする là nắm vững kỹ năng hoặc kiến thức. Dùng đứng riêng trong một số ngữ cảnh, từ này chỉ chủ quán hay người quản lý quán.",
         "UsageNotes": null
       },
       "Examples": {
         "189091": "Thành thạo tiếng Anh rất khó.",
-        "236128": "Khó mà thành thạo trong một, hai năm."
+        "236128": "Khó mà nắm vững trong vòng một, hai năm."
       },
       "SourceHash": "4eaec4a2c1fa0aefff3632a96058bdc9e1eda4f1e621f6aea9a40f188c02f76f"
     },
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Càng ngày càng",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "ますます（ますます）có nghĩa là càng ngày càng.",
+        "Explanation": "Chỉ mức độ ngày càng tăng so với trước. ますます好きになる là ngày càng thích hơn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Phố, thành phố",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "街 gợi đến phố xá hoặc khu đô thị. Câu đầu viết 町, chỉ thị trấn.",
+        "Explanation": "Chỉ phố xá hoặc khu vực đô thị. Câu nguồn đầu viết 町, thường chỉ thị trấn hoặc khu phố. Hai chữ cùng đọc まち.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Lỗi, sai sót, sự nhầm lẫn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "間違い（まちがい）có nghĩa là lỗi, sai sót, sự nhầm lẫn.",
+        "Explanation": "Danh từ của 間違う, chỉ lỗi sai hoặc điều bị nhầm. 間違いだらけ là đầy lỗi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -70,9 +71,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3f423a01da",
       "Fields": {
-        "Meaning": "Cây thông",
+        "Meaning": "Cây thông, hạng cao nhất trong bộ 松竹梅",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "松（まつ）có nghĩa là cây thông.",
+        "Explanation": "Thông thường chỉ cây thông. Khi dùng bộ 松・竹・梅 để phân hạng, 松 thường là hạng cao nhất.",
         "UsageNotes": null
       },
       "Examples": {
@@ -85,9 +86,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ec9831dc0c",
       "Fields": {
-        "Meaning": "Đỏ rực, hoàn toàn (khi nói dối)",
+        "Meaning": "Đỏ rực, đỏ bừng, hoàn toàn bịa đặt (trong thành ngữ)",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "真っ赤（まっか）có nghĩa là đỏ rực, hoàn toàn (khi nói dối).",
+        "Explanation": "Tả màu đỏ đậm. Trong 真っ赤なうそ, màu đỏ mang nghĩa bóng để nhấn mạnh lời nói dối trắng trợn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Hoàn toàn, chẳng… chút nào",
         "PartOfSpeech": "Phó từ, bổ nghĩa với の",
-        "Explanation": "全く（まったく）có nghĩa là hoàn toàn, chẳng… chút nào.",
+        "Explanation": "Dùng để nhấn mạnh mức hoàn toàn. Với phủ định, ～ない diễn tả không hề hoặc chẳng chút nào.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,12 +118,12 @@
       "Fields": {
         "Meaning": "Lễ hội",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "祭（まつり）có nghĩa là lễ hội.",
+        "Explanation": "Chỉ lễ hội, thường viết 祭り khi đứng riêng. 大学祭 là lễ hội trường đại học.",
         "UsageNotes": null
       },
       "Examples": {
-        "160417": "Tôi muốn xem lễ hội đó.",
-        "208243": "Trường đại học nhộn nhịp vì lễ hội của trường."
+        "160417": "Tôi muốn xem lễ hội đó ạ.",
+        "208243": "Ngôi trường nhộn nhịp vì đang tổ chức lễ hội."
       },
       "SourceHash": "f217cce5158b55dcf03feefda5de0ea2fc5f0007f9efc5794cd94800976ba33a"
     },
@@ -132,11 +133,11 @@
       "Fields": {
         "Meaning": "Học, học hỏi",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "学ぶ（まなぶ）có nghĩa là học, học hỏi.",
+        "Explanation": "Chỉ tiếp thu tri thức, kỹ năng hoặc bài học từ kinh nghiệm. ～から学ぶ là học hỏi từ ～.",
         "UsageNotes": null
       },
       "Examples": {
-        "96775": "Họ sẵn lòng học tiếng Anh.",
+        "96775": "Họ sẵn lòng chủ động học tiếng Anh.",
         "229183": "Ở tuổi nào cũng có điều để học."
       },
       "SourceHash": "46fb63b932688ccd4f1376e3adce5b3ccea67b819af30f8b5fdce339fadeae5a"
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Bắt chước, hành vi",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "真似（まね）có nghĩa là bắt chước, hành vi.",
+        "Explanation": "Chỉ bắt chước lời nói, dáng vẻ hoặc hành động. ～な真似をする cũng có thể mang nghĩa cư xử theo kiểu như thế.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Mời, dẫn đến",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "招く（まねく）có nghĩa là mời, dẫn đến.",
+        "Explanation": "Chỉ mời người đến. Theo nghĩa bóng, ～を招く là dẫn đến một hậu quả, như 怒りを招く là khiến ai nổi giận.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Mẹ, má",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ママ（ママ）có nghĩa là mẹ, má.",
+        "Explanation": "Cách gọi thân mật dành cho mẹ. Có thể dịch là mẹ hoặc má tùy giọng và vùng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,11 +193,11 @@
       "Fields": {
         "Meaning": "Hạt đậu, hạt",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "豆（まめ）có nghĩa là hạt đậu, hạt.",
+        "Explanation": "Chỉ hạt đậu, và dùng trong tên một số hạt như カカオ豆, hạt ca cao.",
         "UsageNotes": null
       },
       "Examples": {
-        "189917": "Một hạt đậu mắc vào lỗ mũi bên phải của tôi.",
+        "189917": "Một hạt đậu đã lọt vào lỗ mũi bên phải của tôi.",
         "202874": "Sô-cô-la được làm từ hạt ca cao."
       },
       "SourceHash": "867f6240138a16feeb27df77414aa23e781d248d65b63175cb7a5c8cf2e22fb3"
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Bảo vệ, tuân thủ, giữ",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "守る（まもる）có nghĩa là bảo vệ, tuân thủ, giữ.",
+        "Explanation": "Chỉ bảo vệ, gìn giữ hoặc tuân thủ. 約束を守る là giữ lời và 規則を守る là tuân thủ quy định.",
         "UsageNotes": null
       },
       "Examples": {
@@ -221,8 +222,8 @@
       "ExternalId": "070c3ea238",
       "Fields": {
         "Meaning": "Hình tròn, trọn",
-        "PartOfSpeech": "Hậu tố",
-        "Explanation": "丸（まる）có nghĩa là hình tròn, trọn.",
+        "PartOfSpeech": "Danh từ, thành tố đứng trước hoặc sau",
+        "Explanation": "Chỉ hình tròn. Trước một số chỉ thời lượng, 丸 nghĩa là trọn hoặc đủ, như 丸一日 là trọn một ngày.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Cứ như, hoàn toàn",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "まるで（まるで）có nghĩa là cứ như, hoàn toàn.",
+        "Explanation": "Dùng trong ～ようだ để ví như một điều gì đó. Trước câu phủ định, có thể nhấn mạnh hoàn toàn không.",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Xoay, chuyển",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "回す（まわす）có nghĩa là xoay, chuyển.",
+        "Explanation": "Chỉ làm cho vật quay hoặc cho thiết bị hoạt động. Trong 電話を回す, từ này nghĩa là chuyển cuộc gọi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Xung quanh, vòng quanh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "回り（まわり）có nghĩa là xung quanh, vòng quanh.",
+        "Explanation": "Chỉ vùng xung quanh hoặc đường đi vòng quanh. Trong cách viết, 周り thường được dùng để nói về không gian xung quanh.",
         "UsageNotes": null
       },
       "Examples": {
@@ -282,11 +283,11 @@
       "Fields": {
         "Meaning": "Nếu chẳng may",
         "PartOfSpeech": "Phó từ, bổ nghĩa với の",
-        "Explanation": "万一（まんいち）có nghĩa là nếu chẳng may.",
+        "Explanation": "Dùng để nêu tình huống tuy ít khả năng nhưng vẫn phải tính đến. 万一の場合 là trong trường hợp bất trắc.",
         "UsageNotes": null
       },
       "Examples": {
-        "81134": "Nếu chẳng may anh ấy đến đây, tôi sẽ báo ngay.",
+        "81134": "Nếu anh ấy có đến đây, tôi sẽ báo ngay.",
         "81180": "Tiết kiệm để phòng bất trắc là điều khôn ngoan."
       },
       "SourceHash": "24acfb79039c301633d2d4a11c4ae835fa0054cff44d66b7d24605c7229c069d"
@@ -296,13 +297,13 @@
       "ExternalId": "a4f0b205a3",
       "Fields": {
         "Meaning": "Hài lòng, thỏa mãn, đầy đủ",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "満足（まんぞく）có nghĩa là hài lòng, thỏa mãn, đầy đủ.",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な, động từ với する",
+        "Explanation": "Chỉ cảm giác hài lòng vì đáp ứng được mong muốn. 満足に có thể chỉ sự đầy đủ, như không được cho ăn đầy đủ trong câu nguồn.",
         "UsageNotes": null
       },
       "Examples": {
         "76864": "Người ấy lúc nào cũng cáu bẩn, có vẻ còn không được cho ăn đầy đủ.",
-        "101854": "Anh ấy cố làm chủ lao động hài lòng."
+        "101854": "Anh ấy cố làm người thuê mình hài lòng."
       },
       "SourceHash": "e2aaf7185e11d131da2d379ad3af3160d43681114b5db44c16c9ac2c2d8885b3"
     }

@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Phân biệt 減る và 減らす, 変化 và 変更, cùng hai cách đọc thường gặp của 方."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Câu văn, văn chương",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "文 có thể chỉ câu văn hoặc văn chương. 文は武に勝る đối chiếu văn với võ.",
+        "Explanation": "Chỉ một câu trong ngữ pháp hoặc văn chương khi đối chiếu với võ. 文の初め là đầu câu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Bầu không khí",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "雰囲気（ふんいき）có nghĩa là bầu không khí.",
+        "Explanation": "Chỉ bầu không khí, cảm giác chung của một nơi, nhóm người hoặc sự kiện. Cách đọc là ふんいき.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,12 +43,12 @@
       "Fields": {
         "Meaning": "Phân tích",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "分析（ぶんせき）có nghĩa là phân tích.",
+        "Explanation": "Chỉ tách đối tượng ra thành các phần để xem xét, hoặc dùng dữ liệu để tìm đặc điểm và nguyên nhân.",
         "UsageNotes": null
       },
       "Examples": {
         "161645": "Tôi hoàn toàn đồng ý với phân tích của bạn.",
-        "219923": "Phân tích này sử dụng cách tiếp cận sau."
+        "219923": "Trong phân tích này, người ta đã dùng cách tiếp cận sau."
       },
       "SourceHash": "76de3d84b9f0fdf9942421d36b39f79d24caa2a1ff4f079ed2daeb1e5dcbfeda"
     },
@@ -57,11 +58,11 @@
       "Fields": {
         "Meaning": "Nền văn minh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "文明（ぶんめい）có nghĩa là nền văn minh.",
+        "Explanation": "Chỉ nền văn minh hoặc trình độ phát triển về kỹ thuật và đời sống xã hội. Câu nguồn về thế kỷ XIX thể hiện quan điểm của người viết.",
         "UsageNotes": null
       },
       "Examples": {
-        "210615": "Nền văn minh của đất nước đó đã phát triển.",
+        "210615": "Nền văn minh của quốc gia đó đã tiến bộ.",
         "235867": "Thế kỷ 19 là thời đại của nền văn minh người da trắng."
       },
       "SourceHash": "1a841eccf613dac6016210cfbbf5113a2b7850ef14127cb6a34cbe05176182c5"
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Lĩnh vực",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "分野（ぶんや）có nghĩa là lĩnh vực.",
+        "Explanation": "Chỉ phạm vi chuyên môn, nghiên cứu hay hoạt động. 生物学の分野 là lĩnh vực sinh học.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Tường, hàng rào",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "塀（へい）có nghĩa là tường, hàng rào.",
+        "Explanation": "Chỉ tường hoặc hàng rào bao quanh một khu đất, thường dùng để ngăn cách bên trong và bên ngoài.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Trung bình",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "平均（へいきん）có nghĩa là trung bình.",
+        "Explanation": "Chỉ giá trị trung bình của nhiều số, hoặc mức dùng làm mốc so sánh. 平均以上 nghĩa là trên mức trung bình.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Hòa bình",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "平和（へいわ）có nghĩa là hòa bình.",
+        "Explanation": "Chỉ tình trạng hòa bình hoặc sự yên ổn giữa người với người. 平和のシンボル là biểu tượng hòa bình.",
         "UsageNotes": null
       },
       "Examples": {
@@ -130,9 +131,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "91695e543a",
       "Fields": {
-        "Meaning": "Riêng, không đặc biệt",
+        "Meaning": "Riêng ra, không có gì đặc biệt (với phủ định)",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "別に（べつに）có nghĩa là riêng, không đặc biệt.",
+        "Explanation": "Trong ソースを別にください, nghĩa là để riêng. Với câu phủ định như 別に気にしない, từ này giảm mức độ, nghĩa là cũng chẳng để tâm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Giảm, làm bớt",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "減らす（へらす）có nghĩa là giảm, làm bớt.",
+        "Explanation": "Chỉ chủ động giảm số lượng, thời gian hoặc khối lượng. ～を減らす nêu điều được giảm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Giảm, bớt đi",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "減る（へる）có nghĩa là giảm, bớt đi.",
+        "Explanation": "Chỉ số lượng hoặc mức độ tự giảm. ～が減る nêu điều giảm xuống.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Thắt lưng, dây đai",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ベルト（ベルト）có nghĩa là thắt lưng, dây đai.",
+        "Explanation": "Chỉ thắt lưng hoặc dây đai. 安全ベルト trong ví dụ là dây an toàn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -190,9 +191,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "eac8dadcd3",
       "Fields": {
-        "Meaning": "Thay đổi, biến đổi",
+        "Meaning": "Sự thay đổi, biến đổi, biến đổi hình thái",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "変化（へんか）có nghĩa là thay đổi, biến đổi.",
+        "Explanation": "Chỉ hiện tượng hoặc tính chất thay đổi. Trong ngữ cảnh động từ, 変化 chỉ các dạng biến đổi của từ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,12 +208,12 @@
       "Fields": {
         "Meaning": "Sơn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ペンキ（ペンキ）có nghĩa là sơn.",
+        "Explanation": "Chỉ sơn dùng để sơn bề mặt như tường, gỗ, kim loại. ペンキがはげる là sơn bong.",
         "UsageNotes": null
       },
       "Examples": {
         "146603": "Áo cậu bé có vết sơn.",
-        "189614": "Sơn bong do dính mưa."
+        "189614": "Lớp sơn bị mưa làm bong tróc."
       },
       "SourceHash": "0f3e029ad2723f75564288756116bf2c59f348297191e4c6bd25a34cfb76f0ba"
     },
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Thay đổi, điều chỉnh",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "変更（へんこう）có nghĩa là thay đổi, điều chỉnh.",
+        "Explanation": "Chỉ chủ động sửa kế hoạch, quy định hoặc nội dung đã định. 変更する thường có đối tượng đi với を.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Ghế băng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ベンチ（ベンチ）có nghĩa là ghế băng.",
+        "Explanation": "Chỉ ghế băng cho nhiều người ngồi. Trong thể thao, ベンチ cũng có thể chỉ khu vực ghế dự bị.",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Cơm hộp",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "弁当（べんとう）có nghĩa là cơm hộp.",
+        "Explanation": "Chỉ bữa ăn được chuẩn bị trong hộp để mang đi. Trong tiếng Việt thường dịch là cơm hộp hoặc đồ ăn mang theo.",
         "UsageNotes": null
       },
       "Examples": {
@@ -265,9 +266,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "9dda296d47",
       "Fields": {
-        "Meaning": "Phía, bên, cách",
+        "Meaning": "Phía, bên, phương án so sánh (đọc ほう)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Đọc ほう khi nêu một phía hoặc lựa chọn để so sánh, như ジョンの方が. Cách đọc かた có thể chỉ người một cách lịch sự hoặc chỉ cách làm.",
+        "Explanation": "Đọc ほう khi nêu hướng hoặc một phía trong so sánh, như ～の方が. Đọc かた trong những cụm chỉ cách làm như 読み方, cách đọc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Luật, pháp luật",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "法（ほう）có nghĩa là luật, pháp luật.",
+        "Explanation": "Chỉ luật hoặc pháp luật. Khi đứng sau tên lĩnh vực, ～法 có thể chỉ một đạo luật cụ thể, như 労働法 là luật lao động.",
         "UsageNotes": null
       },
       "Examples": {
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Gậy, thanh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "棒（ぼう）có nghĩa là gậy, thanh.",
+        "Explanation": "Chỉ thanh, que hoặc gậy có hình dài. Tùy chất liệu có thể nói 木の棒, que gỗ, hoặc 鉄の棒, thanh sắt.",
         "UsageNotes": null
       },
       "Examples": {

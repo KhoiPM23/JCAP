@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 từ và 40 câu theo bản Nhật.",
-    "Giữ bản dịch đã có cho sáu câu xuất hiện ở lô trước."
+    "Giữ bản dịch đã có cho sáu câu xuất hiện ở lô trước.",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -228,7 +229,7 @@
       },
       "Examples": {
         "219777": "Cuốn này với cuốn kia, cuốn nào dễ đọc hơn?",
-        "10472406": "Tom với Mary thì ai cũng có lỗi cả."
+        "10472406": "Tom với Mary thì cũng chẳng ai hơn ai."
       },
       "SourceHash": "d589467ebf78c471ced416cf571e9ad9a701acd98f8e95e2c7ef702f1b7da926"
     },

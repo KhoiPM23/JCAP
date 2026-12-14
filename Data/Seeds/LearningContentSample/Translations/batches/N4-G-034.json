@@ -3,7 +3,9 @@
   "Level": "N4",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nội dung tiếng Việt, cấu trúc hoặc từ loại, ghi chú và toàn bộ câu ví dụ. Đối chiếu ～まま tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00025/ja/render.do và làm rõ cách chia thể mệnh lệnh.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu まま và cách dùng chỉ sự giống nhau của みたいな／みたいに với tài liệu Japan Foundation tại https://www.kyozai.jpf.go.jp/kyozai/grammar/text/kanalist/ja/render.do."
   ],
   "Entries": [
     {
@@ -11,13 +13,13 @@
       "ExternalId": "mama",
       "Fields": {
         "Meaning": "Giữ nguyên, cứ để vậy",
-        "Formation": "Động từ thể た hoặc ない／danh từ ＋ の ＋ まま",
-        "Explanation": "Trạng thái ban đầu vẫn tiếp tục khi việc khác diễn ra. Có thể thêm で sau まま.",
-        "UsageNotes": null
+        "Formation": "Động từ thể た hoặc thể ない ＋ まま\nDanh từ ＋ のまま／tính từ い ＋ まま／gốc tính từ な ＋ なまま\nCó thể thêm で sau まま",
+        "Explanation": "Diễn tả trạng thái giữ nguyên khi một việc khác diễn ra. 開けたまま nói cửa đã mở và vẫn để như vậy.",
+        "UsageNotes": "靴をはいたまま入る nghĩa là bước vào khi vẫn mang giày. まま nói một trạng thái được giữ nguyên trong lúc làm việc khác. ながら thường nói hai hành động diễn ra cùng lúc."
       },
       "Examples": {
         "mama:example:1": "Tôi lỡ ra ngoài mà vẫn để cửa sổ mở.",
-        "mama:example:2": "Đừng cứ đứng mà ăn."
+        "mama:example:2": "Xin đừng đứng mà ăn."
       },
       "SourceHash": "fa28da50dedc1cef132156e09c3b453c4800d03943c4cf4efda778e35402fe3e"
     },
@@ -26,9 +28,9 @@
       "ExternalId": "mieru",
       "Fields": {
         "Meaning": "Nhìn thấy, hiện ra trong tầm mắt",
-        "Formation": "Nơi quan sát ＋ から ＋ vật nhìn thấy ＋ が見える",
-        "Explanation": "Nêu thứ nằm trong tầm nhìn ở một vị trí hoặc điều kiện nhất định.",
-        "UsageNotes": null
+        "Formation": "Vật nhìn thấy ＋ が見える\nVị trí quan sát ＋ から ＋ vật nhìn thấy ＋ が見える",
+        "Explanation": "Cho biết một vật nằm trong tầm nhìn, thường tùy vị trí, ánh sáng hoặc thời tiết.",
+        "UsageNotes": "見える nói vật có thể lọt vào tầm nhìn. 見られる có thể nói người xem có cơ hội hoặc điều kiện để xem."
       },
       "Examples": {
         "mieru:example:1": "Từ đây có thể nhìn thấy biển.",
@@ -41,9 +43,9 @@
       "ExternalId": "mitai-da",
       "Fields": {
         "Meaning": "Có vẻ, hình như",
-        "Formation": "Thể thông thường ＋ みたいだ (danh từ và tính từ な bỏ だ)",
-        "Explanation": "Nêu suy đoán trong lời nói thân mật, thường dựa trên dấu hiệu người nói nhận thấy.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ い thể thường ＋ みたいだ\nDanh từ hoặc gốc tính từ な ở hiện tại khẳng định ＋ みたいだ",
+        "Explanation": "Nêu suy đoán hoặc ấn tượng trong lời nói thân mật. Trong câu về ngoài trời, áo khoác của mọi người là dấu hiệu để đoán trời lạnh.",
+        "UsageNotes": "ようだ hoặc ようです có thể phù hợp trong hoàn cảnh cần dùng lối nói trung tính hoặc trang trọng hơn."
       },
       "Examples": {
         "mitai-da:example:1": "Hình như bên ngoài lạnh. Ai cũng mặc áo khoác.",
@@ -56,9 +58,9 @@
       "ExternalId": "mitai-na",
       "Fields": {
         "Meaning": "Như, giống như (thân mật)",
-        "Formation": "Danh từ ＋ みたいに ＋ vị ngữ／みたいな ＋ danh từ",
-        "Explanation": "みたいに bổ nghĩa vị ngữ, còn みたいな bổ nghĩa danh từ.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ みたいに ＋ động từ hoặc tính từ\nDanh từ ＋ みたいな ＋ danh từ",
+        "Explanation": "Nêu sự giống nhau bằng lối nói thân mật. みたいに bổ nghĩa cách làm hoặc đặc điểm, còn みたいな đứng trước danh từ.",
+        "UsageNotes": "Dùng みたいな trước danh từ, như 子供みたいな話し方 (cách nói như trẻ con). Dùng みたいに trước động từ, như 子供みたいに話す. Dạng cuối câu みたいだ có thể diễn tả sự giống nhau hoặc một phỏng đoán."
       },
       "Examples": {
         "mitai-na:example:1": "Cô ấy hát hay như ca sĩ.",
@@ -71,9 +73,9 @@
       "ExternalId": "meirei-kei",
       "Fields": {
         "Meaning": "Thể mệnh lệnh",
-        "Formation": "Nhóm 1: đổi âm cuối sang hàng え／nhóm 2: bỏ る ＋ ろ／する → しろ／来る → 来い",
+        "Formation": "Nhóm 1: đổi âm cuối sang âm có nguyên âm e, như 頑張る → 頑張れ\nNhóm 2: bỏ る ＋ ろ, như 逃げる → 逃げろ\nする → しろ／来る（くる） → 来い（こい）",
         "Explanation": "Ra lệnh trực tiếp. Dạng này cũng dùng khi cổ vũ hoặc cảnh báo khẩn cấp.",
-        "UsageNotes": null
+        "UsageNotes": "Thể này mạnh, thường gặp trong cổ vũ, cảnh báo, mệnh lệnh trực tiếp hoặc lời thoại. Có thể dùng ～てください để yêu cầu lịch sự hơn."
       },
       "Examples": {
         "meirei-kei:example:1": "Cố lên! Chỉ còn một chút nữa thôi.",

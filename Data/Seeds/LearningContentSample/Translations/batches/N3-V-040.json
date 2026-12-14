@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Phân biệt 慎重 và 身長 cùng âm, đồng thời giải thích cách dùng 上達 và 進歩."
   ],
   "Entries": [
     {
@@ -12,11 +13,11 @@
       "Fields": {
         "Meaning": "Học tiếp, lên bậc học cao hơn",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "進学（しんがく）có nghĩa là học tiếp, lên bậc học cao hơn.",
+        "Explanation": "Chỉ việc tiếp tục vào một cấp học sau khi hoàn thành cấp trước. Nơi học tiếp đi với に, như 大学に進学する.",
         "UsageNotes": null
       },
       "Examples": {
-        "102433": "Có lẽ anh ấy sẽ không học tiếp lên cao học.",
+        "102433": "Có lẽ anh ấy sẽ không học tiếp ở bậc sau đại học.",
         "235250": "Có tới 40% học sinh học tiếp lên đại học."
       },
       "SourceHash": "fa64cad9570282a86f62347297fe7491de7c321205c9d3267ad8b942a589724d"
@@ -25,9 +26,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "6366942bd5",
       "Fields": {
-        "Meaning": "Dây thần kinh, sự căng thẳng, độ nhạy",
+        "Meaning": "Dây thần kinh, thần kinh, sự nhạy cảm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "神経（しんけい）có nghĩa là dây thần kinh, sự căng thẳng, độ nhạy.",
+        "Explanation": "Chỉ hệ thần kinh hoặc dây thần kinh. Trong nghĩa bóng, từ này liên quan đến sự nhạy cảm, căng thẳng hoặc trạng thái dễ kích động.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,12 +43,12 @@
       "Fields": {
         "Meaning": "Nghiêm túc",
         "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "真剣（しんけん）có nghĩa là nghiêm túc.",
+        "Explanation": "Miêu tả thái độ nghiêm túc hoặc tập trung thật lòng. 真剣に考える là suy nghĩ nghiêm túc.",
         "UsageNotes": null
       },
       "Examples": {
         "159807": "Tôi đã không suy nghĩ nghiêm túc về vấn đề đó.",
-        "215635": "George không nghiêm túc học hành."
+        "215635": "George học hành không nghiêm túc."
       },
       "SourceHash": "81b9d9c19d9ff1b007935bfaf1a92403adf5f6217aa0440f05d6e621346f2074"
     },
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Đức tin, tín ngưỡng, theo đạo",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "信仰（しんこう）có nghĩa là đức tin, tín ngưỡng, theo đạo.",
+        "Explanation": "Chỉ niềm tin tôn giáo hoặc việc theo một tôn giáo. 信仰の自由 là quyền tự do tín ngưỡng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,12 +73,12 @@
       "Fields": {
         "Meaning": "Tín hiệu, đèn giao thông",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "信号（しんごう）có nghĩa là tín hiệu, đèn giao thông.",
+        "Explanation": "Chỉ tín hiệu, tín hiệu giao thông hoặc đèn giao thông. 青信号 là đèn xanh.",
         "UsageNotes": null
       },
       "Examples": {
         "145719": "Hãy đợi đến khi đèn chuyển xanh.",
-        "145720": "Đèn tín hiệu chuyển sang xanh rồi kìa."
+        "145720": "Đèn giao thông chuyển xanh rồi kìa."
       },
       "SourceHash": "8e82920085dd8bc0ed21dc71d8a2d70063a8c078b0e01f2803832234305cc08b"
     },
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Nhân tạo, do con người làm ra",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "人工（じんこう）có nghĩa là nhân tạo, do con người làm ra.",
+        "Explanation": "Chỉ thứ do con người tạo ra hoặc tác động, đối lập với thứ có trong tự nhiên. 人工湖 là hồ nhân tạo.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,11 +103,11 @@
       "Fields": {
         "Meaning": "Nghiêm trọng, trầm trọng",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "深刻（しんこく）có nghĩa là nghiêm trọng, trầm trọng.",
+        "Explanation": "Miêu tả vấn đề hoặc tình huống có hậu quả nghiêm trọng. 深刻な問題 là một vấn đề nghiêm trọng.",
         "UsageNotes": null
       },
       "Examples": {
-        "100328": "Anh ấy xem thất bại đó là chuyện rất nghiêm trọng.",
+        "100328": "Anh ấy coi thất bại đó là chuyện hệ trọng.",
         "150759": "Tình hình rất nghiêm trọng."
       },
       "SourceHash": "5a33ff7b876bdae48fe416847633a36814e6b9abc7eeb4e39c0fdc0dfe0ed362"
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Khám bệnh",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "診察（しんさつ）có nghĩa là khám bệnh.",
+        "Explanation": "Chỉ việc bác sĩ hỏi, xem xét hoặc thăm khám để đánh giá tình trạng bệnh nhân. 診察時間 là giờ khám.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,11 +133,11 @@
       "Fields": {
         "Meaning": "Chủng tộc",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "人種（じんしゅ）có nghĩa là chủng tộc.",
+        "Explanation": "Chỉ nhóm người được gọi theo cách phân loại chủng tộc trong ngữ cảnh xã hội hoặc lịch sử. 人種差別 là phân biệt chủng tộc.",
         "UsageNotes": null
       },
       "Examples": {
-        "96769": "Họ vận động vì bình đẳng chủng tộc.",
+        "96769": "Họ vận động cho sự bình đẳng giữa các chủng tộc.",
         "143444": "Trên thế giới có nhiều chủng tộc."
       },
       "SourceHash": "cd490318e575aa0b4fcdee1bdeb7deeaebb2b5280efe7a06bd210af55afea081"
@@ -147,12 +148,12 @@
       "Fields": {
         "Meaning": "Tin, tin tưởng",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "信じる（しんじる）có nghĩa là tin, tin tưởng.",
+        "Explanation": "Dùng với người hoặc điều mình tin là thật. ～を信じる là tin ai hoặc điều gì, còn ～と信じる nêu nội dung được tin.",
         "UsageNotes": null
       },
       "Examples": {
         "96574": "Họ tin rằng Trái Đất phẳng.",
-        "226003": "Tôi nghĩ chắc chắn anh ấy sẽ tin bạn."
+        "226003": "Tôi nghĩ anh ấy sẽ tin bạn thôi."
       },
       "SourceHash": "55a885974743ac51ccf17b8b63ecb290d218d3f65d89aca38654d4ee0c34cc22"
     },
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Cuộc đời, đời người",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "人生（じんせい）có nghĩa là cuộc đời, đời người.",
+        "Explanation": "Chỉ cuộc đời theo trải nghiệm và hành trình sống của một người. 人生の大半 là phần lớn cuộc đời.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,12 +178,12 @@
       "Fields": {
         "Meaning": "Họ hàng, bà con",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "親戚（しんせき）có nghĩa là họ hàng, bà con.",
+        "Explanation": "Chỉ người có quan hệ họ hàng. Nghĩa bóng có thể dùng cho hai loài hoặc nhóm có quan hệ gần.",
         "UsageNotes": null
       },
       "Examples": {
         "197225": "Philip và Tom là họ hàng.",
-        "225802": "Dưa chuột có họ với dưa hấu."
+        "225802": "Dưa chuột và dưa hấu có họ với nhau."
       },
       "SourceHash": "403e3bb96a28ecd851b45bc216906ad954c14d8086230b69ac1fbd50ca19a82d"
     },
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Tươi, mới mẻ",
         "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "新鮮（しんせん）có nghĩa là tươi, mới mẻ.",
+        "Explanation": "Tả thực phẩm còn tươi hoặc cảm giác mới mẻ trước cách làm, ý tưởng hay trải nghiệm. 新鮮な魚 là cá tươi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,11 +208,11 @@
       "Fields": {
         "Meaning": "Tim, trái tim",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "心臓（しんぞう）có nghĩa là tim, trái tim.",
+        "Explanation": "Chỉ cơ quan tim. 心臓が動く trong ngữ cảnh này là tim đập.",
         "UsageNotes": null
       },
       "Examples": {
-        "145559": "Tim đập chậm.",
+        "145559": "Tim đang đập chậm.",
         "188752": "Khói có thể không tốt cho tim anh ấy."
       },
       "SourceHash": "1b16091ebfa04f56d380163bcf35d10e06411edebb3abbc00783a91f12c948b9"
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Cơ thể, thân thể",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "身体（しんたい）có nghĩa là cơ thể, thân thể.",
+        "Explanation": "Chỉ cơ thể hoặc thân thể. 身体を大事にする là chăm sóc cơ thể và giữ gìn sức khỏe.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Thận trọng, cẩn trọng",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "慎重（しんちょう）có nghĩa là thận trọng, cẩn trọng.",
+        "Explanation": "Tả thái độ cân nhắc kỹ trước khi hành động hoặc quyết định. 慎重に làm phó từ với nghĩa một cách thận trọng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Chiều cao",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "身長（しんちょう）có nghĩa là chiều cao.",
+        "Explanation": "Chỉ chiều cao của một người. 身長を測る là đo chiều cao.",
         "UsageNotes": null
       },
       "Examples": {
@@ -265,13 +266,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "f805c3046f",
       "Fields": {
-        "Meaning": "Trọng tài, sự phán xét",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "審判（しんぱん）có nghĩa là trọng tài, sự phán xét.",
+        "Meaning": "Trọng tài, việc phân xử, sự phán xét",
+        "PartOfSpeech": "Danh từ, động từ với する",
+        "Explanation": "Trong thể thao, có thể chỉ trọng tài hoặc việc làm trọng tài. Trong ngữ cảnh khác, có thể chỉ việc phân xử hay phán xét.",
         "UsageNotes": null
       },
       "Examples": {
-        "95758": "Chỉ còn thừa mình cậu ấy, vậy để cậu ấy làm trọng tài.",
+        "95758": "Chỉ còn mình cậu ấy chưa có vai, vậy để cậu ấy làm trọng tài.",
         "145617": "Trọng tài thổi còi kết thúc trận đấu."
       },
       "SourceHash": "118e8fffcc73eec17187586b52a4641c421c2c990bd1dd51bf4eda32ea9c7d22"
@@ -280,13 +281,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "fbaf566aaa",
       "Fields": {
-        "Meaning": "Nhân vật, con người",
+        "Meaning": "Nhân vật, con người, người có vai trò đáng kể",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "人物（じんぶつ）có nghĩa là nhân vật, con người.",
+        "Explanation": "Chỉ một người xét về tính cách, phẩm chất hoặc vai trò. Trong truyện hay phim, 登場人物 là nhân vật xuất hiện trong tác phẩm.",
         "UsageNotes": null
       },
       "Examples": {
-        "102474": "Có lẽ anh ấy chẳng trở thành nhân vật lớn được đâu.",
+        "102474": "Anh ấy khó trở thành người có tầm ảnh hưởng nhỉ.",
         "230735": "Bạn cho tôi biết người đó là người thế nào được không?"
       },
       "SourceHash": "7c74079e14e42541c5713346e53423d4315372460fb77b8240b3a56f1dfd9394"
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Tiến bộ, phát triển",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "進歩（しんぽ）có nghĩa là tiến bộ, phát triển.",
+        "Explanation": "Chỉ sự tiến bộ so với trước, dùng được cho kỹ năng cá nhân và cho những lĩnh vực như khoa học, công nghệ. 上達 thường tập trung vào một kỹ năng cụ thể.",
         "UsageNotes": null
       },
       "Examples": {

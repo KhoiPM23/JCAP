@@ -3,7 +3,9 @@
   "Level": "N4",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nội dung tiếng Việt, cấu trúc hoặc từ loại, ghi chú và toàn bộ câu ví dụ. Đối chiếu hạn chót ～までに tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00033/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -12,11 +14,11 @@
       "Fields": {
         "Meaning": "Hầu hết, gần như, hầu như không",
         "Formation": "ほとんど ＋ vị ngữ／ほとんどの ＋ danh từ",
-        "Explanation": "Chỉ phần rất lớn hoặc mức gần hoàn tất. Với phủ định, chỉ mức rất thấp.",
-        "UsageNotes": null
+        "Explanation": "Chỉ phần rất lớn hoặc mức gần hoàn tất. ほとんどの人 là «hầu hết mọi người». ほとんど＋phủ định diễn tả «hầu như không».",
+        "UsageNotes": "ほとんど食べた nói rằng đã ăn gần hết, còn ほとんど食べない nghĩa là hầu như không ăn. Khi bổ nghĩa trực tiếp cho danh từ, thêm の, như ほとんどの人 (hầu hết mọi người)."
       },
       "Examples": {
-        "hotondo:example:1": "Tôi gần làm xong bài tập rồi.",
+        "hotondo:example:1": "Tôi đã làm gần xong bài tập rồi.",
         "hotondo:example:2": "Tôi hầu như không uống rượu."
       },
       "SourceHash": "9854fb2df2f7517a13126d0730f2c08d11e516fa17022f3065e00bf9306dd919"
@@ -26,9 +28,9 @@
       "ExternalId": "mai-no-you-ni",
       "Fields": {
         "Meaning": "Gần như mỗi",
-        "Formation": "毎 ＋ đơn vị thời gian ＋ のように",
+        "Formation": "毎 ＋ đơn vị thời gian ＋ のように ＋ vị ngữ",
         "Explanation": "Nêu tần suất rất gần mức mỗi ngày, mỗi tuần hoặc chu kỳ tương tự.",
-        "UsageNotes": null
+        "UsageNotes": "毎日のように nhấn rằng việc ấy xảy ra gần như ngày nào cũng có. 毎日 nêu việc xảy ra mỗi ngày."
       },
       "Examples": {
         "mai-no-you-ni:example:1": "Anh ấy gần như ngày nào cũng ăn ngoài.",
@@ -42,8 +44,8 @@
       "Fields": {
         "Meaning": "Hoặc",
         "Formation": "A ＋ または ＋ B",
-        "Explanation": "Nêu các phương án lựa chọn, thường gặp trong văn viết hoặc hướng dẫn.",
-        "UsageNotes": null
+        "Explanation": "Nêu hai phương án lựa chọn. Thường gặp trong thông báo, biểu mẫu hoặc hướng dẫn.",
+        "UsageNotes": "Trong lời hỏi thân mật, có thể dùng mẫu hỏi lựa chọn như AかBか."
       },
       "Examples": {
         "matawa:example:1": "Xin viết bằng bút mực hoặc bút chì.",
@@ -56,9 +58,9 @@
       "ExternalId": "ma",
       "Fields": {
         "Meaning": "Hoàn toàn, đậm, ngay chính",
-        "Formation": "真っ ＋ từ chỉ màu sắc hoặc trạng thái",
-        "Explanation": "Tiền tố tăng mức độ trong những từ cố định như 真っ暗 và 真っ赤.",
-        "UsageNotes": null
+        "Formation": "真っ ＋ thành phần tạo từ cố định, như 真っ暗／真っ赤／真っ直ぐ",
+        "Explanation": "Tiền tố tăng mức độ hoặc chỉ vị trí, hướng chính xác. Cách dịch tùy từ, như 真っ暗 (tối om), 真っ赤 (đỏ rực), 真っ直ぐ (thẳng tắp).",
+        "UsageNotes": "Chỉ dùng với các cách kết hợp quen thuộc, không ghép tùy ý với mọi từ chỉ màu sắc hay trạng thái."
       },
       "Examples": {
         "ma:example:1": "Phòng tối om, tôi chẳng nhìn thấy gì.",
@@ -71,9 +73,9 @@
       "ExternalId": "made-ni",
       "Fields": {
         "Meaning": "Chậm nhất vào, trước khi",
-        "Formation": "Mốc thời gian hoặc động từ thể từ điển ＋ までに",
+        "Formation": "Mốc thời gian ＋ までに ＋ việc cần hoàn tất\nĐộng từ thể từ điển ＋ までに ＋ việc cần hoàn tất",
         "Explanation": "Nêu hạn mà một hành động cần được thực hiện.",
-        "UsageNotes": null
+        "UsageNotes": "までに đặt hạn chót, như 金曜日までに出す. まで nói sự việc tiếp diễn đến mốc, như 金曜日まで待つ."
       },
       "Examples": {
         "made-ni:example:1": "Xin nộp báo cáo chậm nhất vào thứ Sáu.",

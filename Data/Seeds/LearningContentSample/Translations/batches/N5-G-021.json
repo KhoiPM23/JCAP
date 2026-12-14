@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn.",
+    "Rà soát lần hai 5 mục và 10 ví dụ Nhật theo dữ liệu nguồn. Đối chiếu まで và までに tại https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/200911.html ."
   ],
   "Entries": [
     {
@@ -11,9 +12,9 @@
       "ExternalId": "masu",
       "Fields": {
         "Meaning": "Đuôi động từ lịch sự",
-        "Formation": "Động từ bỏ ます ＋ ます／ません／ました／ませんでした",
+        "Formation": "Gốc của thể ます ＋ ます／ません／ました／ませんでした",
         "Explanation": "Các đuôi này lần lượt biểu thị khẳng định phi quá khứ, phủ định phi quá khứ, khẳng định quá khứ và phủ định quá khứ ở thể lịch sự.",
-        "UsageNotes": null
+        "UsageNotes": "Thêm đuôi vào gốc của động từ, như 飲む → 飲みます. Các dạng này giữ sắc thái lịch sự; trong giao tiếp thân mật thường dùng thể thông thường."
       },
       "Examples": {
         "masu:example:1": "Sáng nào tôi cũng uống cà phê.",
@@ -26,12 +27,12 @@
       "ExternalId": "masen-ka",
       "Fields": {
         "Meaning": "Anh/chị có muốn cùng làm không",
-        "Formation": "Động từ bỏ ます ＋ ませんか",
+        "Formation": "Gốc của thể ます (bỏ ます) ＋ ませんか",
         "Explanation": "Dùng ませんか để mời hoặc đề nghị một cách lịch sự, cho người nghe cơ hội quyết định.",
-        "UsageNotes": null
+        "UsageNotes": "Trong mẫu này, câu hỏi có đuôi ません là lời mời. So với ましょう, ませんか hỏi ý người nghe và để họ dễ từ chối hơn."
       },
       "Examples": {
-        "masen-ka:example:1": "Cuối tuần mình đi xem phim nhé?",
+        "masen-ka:example:1": "Cuối tuần bạn có muốn đi xem phim cùng tôi không?",
         "masen-ka:example:2": "Anh/chị có muốn uống trà không?"
       },
       "SourceHash": "0b02f4fc4392813db07659cd1ca0a38e08aad186bd9648cea473dd66533ea399"
@@ -43,7 +44,7 @@
         "Meaning": "Vẫn, chưa",
         "Formation": "まだ ＋ câu khẳng định hoặc phủ định",
         "Explanation": "Với khẳng định, まだ thường chỉ trạng thái còn tiếp diễn. Với phủ định, nó có thể cho biết điều mong đợi chưa xảy ra.",
-        "UsageNotes": null
+        "UsageNotes": "まだです có thể dùng để đáp ‘chưa’. まだ nói về tình trạng vẫn tiếp diễn hoặc việc chưa xảy ra; もう có thể báo rằng việc đã xảy ra hoặc tình trạng đã thay đổi."
       },
       "Examples": {
         "mada:example:1": "Mẹ tôi vẫn đang ngủ.",
@@ -58,7 +59,7 @@
         "Meaning": "Vẫn chưa làm gì",
         "Formation": "まだ ＋ động từ thể て ＋ いません",
         "Explanation": "Dùng mẫu này để nói đến thời điểm đang xét, một việc chưa được thực hiện. まだ cũng có thể đứng sau tân ngữ như trong câu đầu.",
-        "UsageNotes": null
+        "UsageNotes": "〜ていません trong mẫu này cho biết việc vẫn chưa làm đến thời điểm nói. 〜ませんでした chỉ nói việc đã không xảy ra trong quá khứ. Trong hội thoại thân mật, có thể nói まだ食べてない (vẫn chưa ăn)."
       },
       "Examples": {
         "mada-te-imasen:example:1": "Tôi vẫn chưa ăn trưa.",
@@ -73,7 +74,7 @@
         "Meaning": "Đến, cho đến",
         "Formation": "Mốc thời gian hoặc địa điểm ＋ まで\nĐộng từ dạng từ điển ＋ まで",
         "Explanation": "まで đánh dấu điểm kết thúc về thời gian hoặc không gian. Một hành động cũng có thể làm mốc kết thúc.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng まで khi một hoạt động kéo dài đến mốc, như 五時まで働く (làm đến năm giờ). Dùng までに cho hạn chót, như 五時までに出す (nộp chậm nhất lúc năm giờ). Có thể ghép から…まで để nêu khoảng từ đâu đến đâu."
       },
       "Examples": {
         "made:example:1": "Hôm qua tôi làm việc đến mười giờ tối.",

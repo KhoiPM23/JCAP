@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu もっとも trong vai trò liên từ tại https://kotobank.jp/word/%E5%B0%A4%E3%82%82-645898.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ nội dung nguồn, diễn đạt lại theo ngữ cảnh Nhật."
   ],
   "Entries": [
     {
@@ -12,12 +14,12 @@
       "Fields": {
         "Meaning": "Vừa… vừa…, cũng… cũng…",
         "Formation": "A ＋ も ＋ vị ngữ thể ば、B ＋ も ＋ vị ngữ",
-        "Explanation": "Liệt kê hai đặc điểm cùng có hoặc cùng thiếu. ば ở đây nối hai ý song song.",
-        "UsageNotes": null
+        "Explanation": "Đặt hai nhận định song song để nói cả hai cùng đúng. Ở đây ば nối hai ý liệt kê, như 多ければ～安い hoặc なければ～ない.",
+        "UsageNotes": "Chia vị ngữ thứ nhất ở thể ば, như 多ければ hoặc なければ. Khi cả hai vế đều phủ định, có thể dịch «cả… lẫn… đều không»."
       },
       "Examples": {
-        "mo-ba-mo:example:1": "Cửa hàng này vừa có nhiều mặt hàng vừa bán giá rẻ.",
-        "mo-ba-mo:example:2": "Giờ tôi vừa không có tiền, vừa không có thời gian."
+        "mo-ba-mo:example:1": "Cửa hàng này vừa nhiều mặt hàng, giá lại rẻ.",
+        "mo-ba-mo:example:2": "Bây giờ tôi vừa không có tiền, vừa không có thời gian."
       },
       "SourceHash": "2c5b25a21c64e7e582fd3c3e68017266bd60b769a9e8a852d49c439f17d5fb7f"
     },
@@ -28,10 +30,10 @@
         "Meaning": "Có lẽ, biết đâu",
         "Formation": "もしかしたら ＋ mệnh đề ＋ かもしれない",
         "Explanation": "Nêu một khả năng mà người nói chưa chắc chắn.",
-        "UsageNotes": null
+        "UsageNotes": "Thường đi với かもしれない để thể hiện suy đoán còn bỏ ngỏ. Khi dịch có thể dùng một cụm như «có lẽ» hoặc «biết đâu»."
       },
       "Examples": {
-        "moshika-shitara:example:1": "Có lẽ anh ấy đã về đến nhà rồi.",
+        "moshika-shitara:example:1": "Có lẽ anh ấy đã về nhà rồi.",
         "moshika-shitara:example:2": "Biết đâu ngày mai có tuyết."
       },
       "SourceHash": "303ef6ef93a4a19b6d0ce3cccbab12e5806edd8c8386a404d5a7f7831547bf00"
@@ -41,13 +43,13 @@
       "ExternalId": "moshimo-tara",
       "Fields": {
         "Meaning": "Nếu, giả sử",
-        "Formation": "もしも ＋ mệnh đề điều kiện dạng たら",
-        "Explanation": "Nhấn mạnh tình huống giả định trước khi nêu kết quả, mong muốn hoặc lời nhờ.",
-        "UsageNotes": null
+        "Formation": "もしも ＋ mệnh đề điều kiện dạng たら、＋ kết quả, mong muốn hoặc lời nhờ",
+        "Explanation": "Nêu rõ vế đầu là một tình huống giả định. Vế sau cho biết điều sẽ làm, sẽ xảy ra hoặc điều người nói muốn trong trường hợp đó.",
+        "UsageNotes": "たら đánh dấu điều kiện còn もしも làm giả định nổi bật hơn. もしも cũng có thể đi với なら hoặc ば."
       },
       "Examples": {
         "moshimo-tara:example:1": "Nếu trúng xổ số, tôi muốn đi du lịch vòng quanh thế giới.",
-        "moshimo-tara:example:2": "Nếu có chuyện gì khó khăn thì cứ liên lạc với tôi bất cứ lúc nào."
+        "moshimo-tara:example:2": "Nếu gặp khó khăn gì, cứ liên lạc với tôi bất cứ lúc nào."
       },
       "SourceHash": "bf51c8bc8c73da99c2b72eaf76cb565a5bf81a0cd1423ff8d6511104a337ba75"
     },
@@ -56,13 +58,13 @@
       "ExternalId": "motto-mo",
       "Fields": {
         "Meaning": "Tuy nhiên, có điều",
-        "Formation": "Nhận định。もっとも、ý bổ sung",
-        "Explanation": "Bổ sung một ngoại lệ hoặc giới hạn cho nhận định vừa nêu.",
-        "UsageNotes": null
+        "Formation": "Nhận định。もっとも、＋ ý bổ sung (có thể kết bằng が／けれど)",
+        "Explanation": "Nêu thêm ngoại lệ hoặc giới hạn để điều chỉnh ấn tượng về nhận định trước đó. Thường có thể dịch «có điều» hoặc «tuy nhiên».",
+        "UsageNotes": "Trong mẫu này, もっとも nối câu để thêm ngoại lệ hoặc giới hạn. 最も cũng đọc là もっとも nhưng có nghĩa là «nhất»."
       },
       "Examples": {
-        "motto-mo:example:1": "Anh ấy đến phòng tập mỗi ngày. Có điều nghe nói cân nặng vẫn chưa thay đổi.",
-        "motto-mo:example:2": "Cửa hàng này vừa rẻ vừa ngon. Có điều lúc nào cũng đông."
+        "motto-mo:example:1": "Anh ấy đến phòng tập mỗi ngày. Có điều nghe nói cân nặng của anh ấy vẫn chưa thay đổi.",
+        "motto-mo:example:2": "Quán này vừa rẻ vừa ngon. Có điều lúc nào cũng đông."
       },
       "SourceHash": "73e495e05cd9e1ff398435c08a5f1acf516b678ca6bcbde0ae0d58bc4f14753d"
     },
@@ -72,12 +74,12 @@
       "Fields": {
         "Meaning": "Vì… mà, tại… mà",
         "Formation": "Mệnh đề ＋ もの／もん (danh từ và tính từ な thường dùng だ)",
-        "Explanation": "Nêu lý do mang tính cá nhân, đôi khi có sắc thái phân trần. もん thân mật hơn.",
-        "UsageNotes": null
+        "Explanation": "Đặt ở cuối vế để nêu lý do mang tính cá nhân, đôi khi như lời phân trần. もん là dạng thân mật của もの và có thể đi cùng だって.",
+        "UsageNotes": "Vì mang sắc thái thân mật và dễ có giọng phân trần, mẫu thường dùng trong hội thoại. Cách nói だって～だもん có thể dịch «tại… mà»."
       },
       "Examples": {
         "mono-mon:example:1": "“Sao không ăn?” “Tại con no rồi mà.”",
-        "mono-mon:example:2": "Con đâu còn nhỏ nữa, con tự đi được mà."
+        "mono-mon:example:2": "Con đâu còn là trẻ con nữa, con có thể đi một mình mà."
       },
       "SourceHash": "b2110ce73721fc02355e383f5f74c05d379d24fd84ceb54ce11d510c076ce06d"
     }

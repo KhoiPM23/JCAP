@@ -7,7 +7,8 @@
     "Câu 217779 chứa dạng thân mật あっち, được nguồn gắn với cả あちら và あっち. Giữ cùng bản dịch cho cùng câu và giải thích biến thể.",
     "Câu 236207 có từ ダックスフント・ソーセージ khá ít gặp. Giữ tên Dachshund trong bản dịch, không thay nội dung hoặc tự tạo câu nguồn mới.",
     "厚い: ví dụ dùng danh từ 厚さ; 甘い: ví dụ 194851 nói sự nuông chiều; không dịch máy móc cả hai thành tính chất vật lý.",
-    "ある: giải thích rõ cây cối cũng dùng ある, tránh diễn giải rằng chỉ mọi thứ không có sự sống mới dùng được."
+    "ある: giải thích rõ cây cối cũng dùng ある, tránh diễn giải rằng chỉ mọi thứ không có sự sống mới dùng được.",
+    "Rà soát lần hai lô N5-V-002 theo dữ liệu OpenJLPT và các câu gốc Tatoeba. Đối chiếu 厚い với https://www.kanjipedia.jp/kotoba/0002204900 và https://www2.ninjal.ac.jp/dictionaries/IPALBA/kaikubun_BA.html, 浴びる với https://kotobank.jp/word/浴びる-426435."
   ],
   "Entries": [
     {
@@ -16,12 +17,12 @@
       "Fields": {
         "Meaning": "Phía kia; đằng kia; bên kia",
         "PartOfSpeech": "Đại từ chỉ phương hướng, nơi chốn",
-        "Explanation": "あちら chỉ hướng hoặc nơi xa cả người nói và người nghe, có sắc thái lịch sự hơn あっち. Cũng có thể dùng lịch sự khi chỉ một người, như あちらの方 (vị kia).",
+        "Explanation": "あちら là cách nói lịch sự để chỉ hướng hoặc nơi ở xa cả người nói lẫn người nghe. あちらへ nghĩa là về phía đằng kia. あちらの方 có thể dùng để chỉ vị kia một cách lịch sự.",
         "UsageNotes": "あっち là dạng thân mật, xuất hiện trong câu ví dụ đầu. Khi chỉ một vật ở xa, dùng あれ; khi đặt trước danh từ chỉ vật, dùng あの."
       },
       "Examples": {
         "217779": "Cuốn sách bên này dễ hơn cuốn sách bên kia.",
-        "234350": "Khi đến bên đó, hãy viết thư cho tôi nhé."
+        "234350": "Khi đến nơi đó, hãy gửi thư cho tôi nhé."
       },
       "SourceHash": "87ccc5dd77bff6501af4224db14a03df9c6d82771fae1b4d74a45592445f0cbe"
     },
@@ -29,9 +30,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "9949d87445",
       "Fields": {
-        "Meaning": "Dày; sâu đậm, hậu hĩnh hoặc nồng hậu tùy ngữ cảnh",
+        "Meaning": "Dày; sâu đậm, nồng hậu (tình cảm, sự đối đãi)",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "厚い thường tả vật có độ dày lớn, như 厚い本 (cuốn sách dày). 厚さ là danh từ chỉ độ dày. Trong những cụm như 情が厚い hoặc 手厚い, chữ 厚 diễn đạt tình cảm sâu đậm hay sự đối đãi chu đáo.",
+        "Explanation": "厚い tả độ dày của vật, như 厚い本 (cuốn sách dày). 厚さ là danh từ chỉ độ dày. Trong 人情に厚い, từ này tả người sống tình nghĩa. Trong 信頼が厚い, nó diễn tả việc được tin cậy nhiều.",
         "UsageNotes": "厚い (dày), 暑い (nóng về thời tiết) và 熱い (nóng về nhiệt độ của vật) đều đọc là あつい nhưng khác nghĩa và chữ viết."
       },
       "Examples": {
@@ -59,9 +60,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "a379d413fd",
       "Fields": {
-        "Meaning": "Nóng; có nhiệt độ cao khi chạm hoặc dùng",
+        "Meaning": "Nóng (đồ vật, thức ăn hoặc đồ uống)",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "熱い dùng cho vật, thức ăn hoặc đồ uống có nhiệt độ cao, như 熱いコーヒー (cà phê nóng). Cũng có thể dùng theo nghĩa bóng để tả cảm xúc mãnh liệt.",
+        "Explanation": "熱い dùng khi một vật có nhiệt độ cao đến mức cảm thấy nóng khi chạm, ăn hoặc uống, như 熱いコーヒー (cà phê nóng). Từ này cũng có thể tả cảm xúc mãnh liệt.",
         "UsageNotes": "Không dùng 熱い thay cho 暑い khi chỉ nói trời nóng."
       },
       "Examples": {
@@ -90,12 +91,12 @@
       "ExternalId": "4f134c9b38",
       "Fields": {
         "Meaning": "Sau; sau đó",
-        "PartOfSpeech": "Danh từ",
+        "PartOfSpeech": "Danh từ (có thể dùng với の)",
         "Explanation": "後 với cách đọc あと chỉ thời điểm hoặc thứ tự sau một việc, một vật. Dùng danh từ ＋ の後 để nói sau…, như 食事の後 (sau bữa ăn). 後で nghĩa là lát nữa hoặc sau đó.",
         "UsageNotes": "Chữ 後 có nhiều cách đọc tùy từ. Mục này dùng あと; 後ろ đọc うしろ và thường chỉ phía sau trong không gian."
       },
       "Examples": {
-        "189518": "Sau cơn mưa trời lại sáng.",
+        "189518": "Sau mưa trời sẽ quang.",
         "229928": "Trong bảng chữ cái, B đứng sau A."
       },
       "SourceHash": "eb8ded45e10e0efedd7726d963ddbe110e0de82cdf260cac39be9839e822c5af"
@@ -137,11 +138,11 @@
         "Meaning": "Chị gái của mình",
         "PartOfSpeech": "Danh từ",
         "Explanation": "姉 dùng khi nói về chị gái của mình với người ngoài gia đình. Khi gọi chị hoặc nói lịch sự về chị gái của người khác, thường dùng お姉さん（おねえさん）.",
-        "UsageNotes": null
+        "UsageNotes": "姉が二人います nghĩa là tôi có hai chị gái. お姉ちゃん là cách gọi chị thân mật trong gia đình."
       },
       "Examples": {
         "141894": "Tháng trước, chị gái tôi sinh một bé trai nặng 6 pao.",
-        "168901": "Chị gái tôi là quần giúp tôi."
+        "168901": "Chị gái tôi ủi quần giúp tôi."
       },
       "SourceHash": "cf2c2cdf73cb5d9a72de17f985f98aef84206dd1bc7124b2bbd41ac6c4698bb9"
     },
@@ -179,9 +180,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "a5aceb6426",
       "Fields": {
-        "Meaning": "Tắm; hứng, đón lên người",
+        "Meaning": "Tắm vòi sen; hứng, đón (nước, ánh nắng)",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "あびる thường viết là 浴びる. シャワーを浴びる nghĩa là tắm vòi sen. Từ này cũng dùng khi cơ thể đón nhận ánh nắng, nước hoặc một tác động khác từ bên ngoài.",
+        "Explanation": "あびる thường viết là 浴びる. シャワーを浴びる nghĩa là tắm vòi sen. Tùy đối tượng đi cùng, cũng có thể dịch là hứng nước, đón ánh nắng hoặc hứng chịu một tác động.",
         "UsageNotes": "Chất hoặc tác động đón nhận thường đi với を, như 日光を浴びる (đón ánh nắng). Tắm bồn thường nói お風呂に入る."
       },
       "Examples": {
@@ -241,11 +242,11 @@
       "Fields": {
         "Meaning": "Kẹo",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "飴 chỉ kẹo, thường là loại kẹo dùng để ngậm. Có thể dùng 飴を一つ để nói một viên kẹo và 飴をなめる để nói ngậm kẹo.",
+        "Explanation": "飴 chỉ kẹo, thường là kẹo cứng để ngậm. 飴を一つ nghĩa là một viên kẹo và 飴をなめる nghĩa là ngậm kẹo.",
         "UsageNotes": "飴 (kẹo) và 雨 (mưa) cùng được viết bằng kana là あめ nhưng khác chữ Kanji và có thể khác trọng âm tùy phương ngữ."
       },
       "Examples": {
-        "139909": "Con trai tôi lấy một viên kẹo trong hộp.",
+        "139909": "Con trai tôi lấy một viên kẹo ra khỏi hộp.",
         "229358": "Nếu con ngoan thì sẽ được cho kẹo nhé."
       },
       "SourceHash": "3e803a47bfba639fec34554085f7e6a944f238a9ae6336749119aceede47865f"
@@ -301,12 +302,12 @@
       "Fields": {
         "Meaning": "Có; tồn tại (đồ vật, cây cối, sự việc)",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ; phủ định bất quy tắc",
-        "Explanation": "ある diễn tả sự tồn tại của đồ vật, cây cối hoặc sự việc, và cũng có thể diễn tả có hoặc sở hữu một thứ. Ví dụ 本がある (có sách), 木がある (có cây), 予定がある (có kế hoạch). Dạng lịch sự là あります.",
+        "Explanation": "ある diễn tả sự tồn tại của đồ vật, cây cối hoặc sự việc. Tùy ngữ cảnh, từ này cũng có thể nói ai đó có một thứ. Ví dụ 本がある (có sách), 木がある (có cây), 予定がある (có kế hoạch). Dạng lịch sự là あります.",
         "UsageNotes": "Người và động vật thường dùng いる. Dạng phủ định thông thường của ある là ない, không phải あらない; dạng lịch sự là ありません hoặc ないです."
       },
       "Examples": {
         "77204": "Nếu có chuyện muốn nói thì hãy gọi điện cho tôi.",
-        "80097": "Cây cối hầu như không có, mà nếu có thì cũng rất ít."
+        "80097": "Cây cối, nếu có, thì cũng chỉ lác đác."
       },
       "SourceHash": "18119f5428b2532452dd37caffd1d6bcd985c9a3dd91cad9a037a6bfcd2b30e4"
     }

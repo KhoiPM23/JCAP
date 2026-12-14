@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 怒る https://kotobank.jp/word/怒る-431055 và おっしゃる https://www.bunka.go.jp/seisaku/kokugo_nihongo/kokugo_shisaku/keigo/chapter2/detail.html."
   ],
   "Entries": [
     {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Giận, nổi giận, mắng",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "怒る（おこる）có nghĩa là giận, nổi giận, mắng.",
+        "Explanation": "Có thể chỉ việc nổi giận hoặc trách mắng ai vì một hành vi. Trong 怒られる, người được nhắc đến là người bị mắng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -73,7 +74,7 @@
         "Meaning": "Con gái của người khác (lịch sự), cô gái trẻ",
         "PartOfSpeech": "Danh từ",
         "Explanation": "お嬢さん（おじょうさん）có nghĩa là con gái của người khác (lịch sự), cô gái trẻ.",
-        "UsageNotes": null
+        "UsageNotes": "Thường dùng khi nói lịch sự về con gái của người khác. Tùy ngữ cảnh cũng có thể dùng để gọi một cô gái trẻ."
       },
       "Examples": {
         "227017": "Nghe nói con gái anh/chị đã đỗ kỳ thi nhỉ?",
@@ -102,8 +103,8 @@
       "Fields": {
         "Meaning": "Rơi, rớt, trượt, ngừng hoạt động",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "落ちる（おちる）có nghĩa là rơi, rớt, trượt, ngừng hoạt động.",
-        "UsageNotes": null
+        "Explanation": "Nghĩa cơ bản là rơi xuống. 試験に落ちる là thi trượt. Trong ngữ cảnh công nghệ, サーバーが落ちる là máy chủ bị sập.",
+        "UsageNotes": "落ちる mô tả sự việc tự xảy ra. 落とす nói người hoặc tác nhân làm thứ gì rơi."
       },
       "Examples": {
         "83323": "Không học thì sẽ trượt kỳ thi đấy.",
@@ -117,8 +118,8 @@
       "Fields": {
         "Meaning": "Nói (kính ngữ)",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "おっしゃる（おっしゃる）có nghĩa là nói (kính ngữ).",
-        "UsageNotes": null
+        "Explanation": "Dạng tôn kính của 言う (nói). Ví dụ おっしゃるとおり nghĩa là «đúng như anh/chị nói».",
+        "UsageNotes": "Dạng với ます là おっしゃいます."
       },
       "Examples": {
         "232385": "Mọi điều anh/chị nói trong email đều có lý, trừ vấn đề giá cả.",
@@ -145,14 +146,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "f2c38f9517",
       "Fields": {
-        "Meaning": "Tiền thối lại, tiền trả lại",
+        "Meaning": "Tiền thừa, tiền trả lại",
         "PartOfSpeech": "Danh từ",
         "Explanation": "Khoản tiền người bán trả lại khi khách đưa nhiều hơn giá phải trả.",
         "UsageNotes": null
       },
       "Examples": {
-        "230565": "Cửa hàng đó đã gian lận tiền thối lại của tôi.",
-        "235837": "Trả một đô la thì có tiền thối lại không?"
+        "230565": "Tôi bị cửa hàng đó trả thiếu tiền thừa.",
+        "235837": "Trả một đô la thì có được trả lại tiền thừa không?"
       },
       "SourceHash": "d2c93131d1cf199a73fad4b2f78f5b5ef96e251814d4c8f9a941e904decd35d5"
     },
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Làm rơi, bỏ khỏi",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "Cách viết thường gặp là 落とす. リストから落とす nghĩa là loại khỏi danh sách.",
+        "Explanation": "Cách viết thường gặp là 落とす. コップを落とす là làm rơi cốc. リストから落とす là loại khỏi danh sách.",
         "UsageNotes": null
       },
       "Examples": {
@@ -241,7 +242,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "160417": "Tôi muốn xem lễ hội đó.",
+        "160417": "Tôi muốn xem lễ hội đó ạ.",
         "9393012": "Tôi ăn tôm hùm tại lễ hội."
       },
       "SourceHash": "751f30f4eaa03cdb53d6b118d0890ec951920d16dd6b01eb88135a10c4d0a679"
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Việc thăm hỏi người ốm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "お見舞い（おみまい）có nghĩa là việc thăm hỏi người ốm.",
+        "Explanation": "Trong cách dùng phổ biến, お見舞い là việc thăm hỏi người bị ốm. お見舞いに行く nghĩa là đi thăm người ốm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -283,7 +284,7 @@
         "Meaning": "Nhớ ra, nhớ lại",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
         "Explanation": "思い出す（おもいだす）có nghĩa là nhớ ra, nhớ lại.",
-        "UsageNotes": null
+        "UsageNotes": "思い出す diễn tả việc nhớ lại điều đã biết. 覚える có thể diễn tả việc học hoặc ghi nhớ để biết."
       },
       "Examples": {
         "159953": "Tôi không nhớ ra tên địa danh đó.",
@@ -297,11 +298,11 @@
       "Fields": {
         "Meaning": "Nghĩ, cho rằng, định",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "思う（おもう）có nghĩa là nghĩ, cho rằng, định.",
+        "Explanation": "Dùng để nói suy nghĩ, nhận định hoặc ý định. ～と思う thường dẫn nội dung suy nghĩ. ～ようかと思う diễn tả ý định đang cân nhắc.",
         "UsageNotes": null
       },
       "Examples": {
-        "143025": "Tôi nghĩ trời sẽ quang đấy.",
+        "143025": "Tôi nghĩ trời sẽ nắng đấy.",
         "155732": "Tôi đang tính mua ô tô mới."
       },
       "SourceHash": "5eb5e6d72490be149ee840cc5179079100cd5842bbfaae9573b49466397b7303"

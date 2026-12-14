@@ -3,7 +3,8 @@
   "Level": "N3",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nội dung tiếng Việt, cấu trúc hoặc từ loại, ghi chú và toàn bộ câu ví dụ. Đối chiếu 愛する https://kotobank.jp/word/愛する-421431, 生憎 https://kotobank.jp/word/生憎-421700, 明ける https://kotobank.jp/word/明ける-423836 và 預ける https://kotobank.jp/word/預ける-424841."
   ],
   "Entries": [
     {
@@ -12,12 +13,12 @@
       "Fields": {
         "Meaning": "Tình yêu",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "愛（あい）có nghĩa là tình yêu.",
+        "Explanation": "Chỉ tình yêu hoặc lòng yêu thương với người, vật hay điều mình trân trọng. Có thể gặp trong ～への愛 (tình yêu dành cho …).",
         "UsageNotes": null
       },
       "Examples": {
         "98814": "Tình yêu dành cho anh ấy đã nguội lạnh.",
-        "191561": "Yêu là thấy cô ấy cả trong giấc mơ."
+        "191561": "Yêu là gặp cô ấy ngay cả trong giấc mơ."
       },
       "SourceHash": "6360bc1e083a5d0b0ef57eed16f29fe711ef1ae5fbd9f18e70547e8447335ef7"
     },
@@ -25,14 +26,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d2ac37bee3",
       "Fields": {
-        "Meaning": "Lời chào, lời phát biểu chào mừng",
+        "Meaning": "Lời chào, lời phát biểu chào hỏi",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "挨拶（あいさつ）có nghĩa là lời chào, lời phát biểu chào mừng.",
+        "Explanation": "Có thể là lời chào thông thường hoặc đôi lời phát biểu đầu buổi. 挨拶をする là chào hỏi, còn 挨拶を申し上げる là cách nói trang trọng.",
         "UsageNotes": null
       },
       "Examples": {
         "91815": "Cô ấy mỉm cười chào.",
-        "221092": "Cho phép tôi nói đôi lời chào nhân dịp này."
+        "221092": "Xin phép được nói đôi lời chào nhân dịp này."
       },
       "SourceHash": "74cfcb77604070c1025bbe25bd2e1a47c20d3ed81937a2c1cdb93fe4247bb6d5"
     },
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Tình cảm, tình thương",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "愛情（あいじょう）có nghĩa là tình cảm, tình thương.",
+        "Explanation": "Chỉ tình cảm yêu thương dành cho ai đó, như tình thương dành cho trẻ em hoặc tình cảm giữa người thân.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,12 +58,12 @@
       "Fields": {
         "Meaning": "Tín hiệu, hiệu lệnh",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "合図（あいず）có nghĩa là tín hiệu, hiệu lệnh.",
+        "Explanation": "Chỉ dấu hiệu người khác dựa vào để bắt đầu, dừng lại hoặc thực hiện việc gì. 合図をする là ra hiệu.",
         "UsageNotes": null
       },
       "Examples": {
         "105995": "Anh ấy ra hiệu cho tôi chạy trốn.",
-        "214957": "Hãy ra hiệu bắt đầu ngay."
+        "214957": "Hãy ra hiệu cho bắt đầu ngay."
       },
       "SourceHash": "b7e7d49fb73fef807176f8a3016c6ec87dc64ce11b5131bf96bed2d49f88042b"
     },
@@ -86,12 +87,12 @@
       "ExternalId": "41df1c11e3",
       "Fields": {
         "Meaning": "Yêu, yêu mến",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "愛する（あいする）có nghĩa là yêu, yêu mến.",
+        "PartOfSpeech": "Động từ nhóm 3, tha động từ",
+        "Explanation": "Nói tình yêu sâu sắc dành cho người khác hoặc sự yêu mến, gắn bó với điều gì, như 学問を愛する.",
         "UsageNotes": null
       },
       "Examples": {
-        "90684": "Cô ấy có lòng yêu thích học thuật.",
+        "90684": "Cô ấy có niềm yêu thích việc học hỏi và nghiên cứu.",
         "192159": "Romeo là người Juliet yêu."
       },
       "SourceHash": "5efc14ee283e33a8bce4d7eb47a47067a627522ad4c09936678bceb1492719db"
@@ -100,9 +101,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "cab1bc201f",
       "Fields": {
-        "Meaning": "Đối tác, bạn cùng, người đối diện",
+        "Meaning": "Người đối diện, bạn cùng, đối tác, đối thủ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "相手（あいて）có nghĩa là đối tác, bạn cùng, người đối diện.",
+        "Explanation": "Chỉ người ở phía còn lại trong một tương tác. ダンスの相手 là bạn nhảy. 試合の相手 là đối thủ trong trận đấu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -116,13 +117,13 @@
       "ExternalId": "3c8f324542",
       "Fields": {
         "Meaning": "Tiếc là, thật không may",
-        "PartOfSpeech": "Tính từ đuôi な, phó từ, Danh từ, bổ nghĩa với の",
-        "Explanation": "あいにく（あいにく）có nghĩa là tiếc là, thật không may.",
+        "PartOfSpeech": "Tính từ đuôi な, phó từ",
+        "Explanation": "Diễn tả việc diễn ra không thuận lợi hoặc trái mong đợi. あいにくですが thường dùng để mở đầu lời báo tin không thuận tiện một cách lịch sự.",
         "UsageNotes": null
       },
       "Examples": {
-        "234565": "Tiếc là tôi không có tiền mang theo.",
-        "234573": "Tiếc là ông ấy đang ra ngoài."
+        "234565": "Tiếc là tôi không mang theo tiền.",
+        "234573": "Tiếc là ông ấy đang đi vắng."
       },
       "SourceHash": "3f183c8978d268d75a90360b0100c414249db30207045fd462a861ce355b5070"
     },
@@ -145,13 +146,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "cf63ac57d2",
       "Fields": {
-        "Meaning": "Bị loại, ngoài vạch",
+        "Meaning": "Bị loại, ra ngoài đường biên",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "アウト（アウト）có nghĩa là bị loại, ngoài vạch.",
+        "Explanation": "Trong bóng chày, アウトになる là bị loại khỏi lượt chơi. Trong môn có đường biên, インかアウトか là bóng trong hay ngoài.",
         "UsageNotes": null
       },
       "Examples": {
-        "138024": "Thường rất khó xác định bóng rơi trong hay ngoài vạch.",
+        "138024": "Thường rất khó xác định bóng đánh ra nằm trong hay ngoài đường biên.",
         "170450": "Người đánh bóng đầu tiên bị loại."
       },
       "SourceHash": "5343902c558c76a18a844dc8cd409cd232b0e082e16d790eb6c435f82caeda50"
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Ánh sáng, đèn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "明かり（あかり）có nghĩa là ánh sáng, đèn.",
+        "Explanation": "Ánh sáng chiếu ra từ đèn hoặc nguồn sáng khác. 明かりをつける thường dịch là bật đèn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -175,10 +176,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "03e5958da6",
       "Fields": {
-        "Meaning": "Chỗ trống, suất trống",
+        "Meaning": "Khoảng trống, chỗ hoặc suất trống, thời gian rảnh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "空き（あき）có nghĩa là chỗ trống, suất trống.",
-        "UsageNotes": null
+        "Explanation": "Chỉ chỗ đang bỏ trống hoặc suất chưa có người đăng ký. Với lịch, 空き có thể chỉ khoảng thời gian còn rảnh.",
+        "UsageNotes": "Vị trí tuyển dụng, chỗ đỗ xe, chỗ hẹn và khoảng cách giữa các chữ đều có thể dùng 空き tùy ngữ cảnh."
       },
       "Examples": {
         "150736": "Hãy viết các chữ cách nhau rộng hơn.",
@@ -193,7 +194,7 @@
         "Meaning": "Rõ ràng, hiển nhiên",
         "PartOfSpeech": "Tính từ đuôi な",
         "Explanation": "明らか（あきらか）có nghĩa là rõ ràng, hiển nhiên.",
-        "UsageNotes": null
+        "UsageNotes": "～ことは明らかだ có nghĩa «rõ ràng là …». 明らかに đứng trước vị ngữ nghĩa là một cách rõ ràng."
       },
       "Examples": {
         "120860": "Rõ ràng là anh ấy đã làm việc đó.",
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Từ bỏ, thôi hy vọng",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "諦める（あきらめる）có nghĩa là từ bỏ, thôi hy vọng.",
+        "Explanation": "Diễn tả việc từ bỏ ý định, mong muốn hoặc hy vọng sau khi thấy khó đạt được.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Chán, hết hứng",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "飽きる（あきる）có nghĩa là chán, hết hứng.",
+        "Explanation": "Diễn tả việc chán một thứ hay một hoạt động, thường vì đã tiếp xúc hoặc làm nhiều. Dùng ～に飽きる, như テレビを見るのに飽きる (chán xem ti vi).",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,12 +238,12 @@
       "Fields": {
         "Meaning": "Bắt tay",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "握手（あくしゅ）có nghĩa là bắt tay.",
+        "Explanation": "Chỉ việc hoặc cái bắt tay. Có thể dùng 人と握手する để nói bắt tay với ai.",
         "UsageNotes": null
       },
       "Examples": {
         "99319": "Anh ấy bắt tay với bạn.",
-        "110202": "Anh ấy chìa tay ra muốn bắt tay tôi."
+        "110202": "Anh ấy chìa tay ra để bắt tay tôi."
       },
       "SourceHash": "731b3c6fcf4bbe0c5cd6deb80f62621f0ee92f4eb56cd470018212392c06269a"
     },
@@ -265,14 +266,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "5b9f9fdc86",
       "Fields": {
-        "Meaning": "Rạng sáng, kết thúc một giai đoạn",
+        "Meaning": "Trời sáng, sang năm mới, hết một giai đoạn",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "明ける（あける）có nghĩa là rạng sáng, kết thúc một giai đoạn.",
-        "UsageNotes": null
+        "Explanation": "Chỉ một khoảng thời gian chấm dứt và chuyển sang thời điểm tiếp theo. 夜が明ける là trời sáng, 年が明ける là sang năm mới, 梅雨が明ける là mùa mưa kết thúc.",
+        "UsageNotes": "Động từ cùng âm 開ける nghĩa là mở, chẳng hạn mở cửa."
       },
       "Examples": {
         "79759": "Trời sáng.",
-        "79771": "Trời vừa sắp hửng sáng."
+        "79771": "Trời sắp hửng sáng."
       },
       "SourceHash": "972623b61111dd2944d416ee2355d61f0884a9d0d6101905f7d82d7287a09008"
     },
@@ -282,8 +283,8 @@
       "Fields": {
         "Meaning": "Gửi, giao cho giữ",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "預ける（あずける）có nghĩa là gửi, giao cho giữ.",
-        "UsageNotes": null
+        "Explanation": "Đem tiền, đồ vật hoặc người giao cho nơi hay người khác trông giữ. 銀行にお金を預ける là gửi tiền vào ngân hàng.",
+        "UsageNotes": "預ける nói từ phía người gửi. 預かる nói từ phía người nhận giữ."
       },
       "Examples": {
         "179589": "Hãy gửi số tiền đó vào ngân hàng.",
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Mồ hôi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "汗（あせ）có nghĩa là mồ hôi.",
+        "Explanation": "Chỉ mồ hôi. 汗をかく nghĩa là đổ mồ hôi, còn 汗を拭く nghĩa là lau mồ hôi.",
         "UsageNotes": null
       },
       "Examples": {

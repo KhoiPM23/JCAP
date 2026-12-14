@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu 間に tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00065/ja/render.do. Làm rõ mốc bao gồm của 以下.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu 後で với Japan Foundation tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00129/ja/render.do."
   ],
   "Entries": [
     {
@@ -11,12 +13,12 @@
       "ExternalId": "aida-ni",
       "Fields": {
         "Meaning": "Trong lúc, vào một thời điểm trong khoảng",
-        "Formation": "Danh từ ＋ の ＋ 間に／mệnh đề bổ nghĩa ＋ 間に",
-        "Explanation": "Cho biết một việc diễn ra vào một thời điểm hoặc được hoàn thành trong khoảng đã nêu.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ の ＋ 間（あいだ）に\nMệnh đề chỉ thời gian ＋ 間（あいだ）に",
+        "Explanation": "Đặt một sự việc hoặc hành động có giới hạn vào trong khoảng thời gian đã nêu. Chẳng hạn, người nói tranh thủ dọn phòng trong lúc mẹ đi vắng.",
+        "UsageNotes": "～間 có thể nói việc kéo dài hoặc lặp xuyên suốt khoảng thời gian. ～間に đặt trọng tâm vào việc xảy ra hoặc được thực hiện trong khoảng đó."
       },
       "Examples": {
-        "aida-ni:example:1": "Trong giờ nghỉ trưa, tôi đã đi mua vài thứ.",
+        "aida-ni:example:1": "Trong giờ nghỉ trưa, tôi đã tranh thủ đi mua vài thứ.",
         "aida-ni:example:2": "Tôi dọn phòng trong lúc mẹ đi vắng."
       },
       "SourceHash": "021658e0d212ad904217ba69c4d432c243abaaa8d72d2b370d91836ccf6c7e24"
@@ -26,9 +28,9 @@
       "ExternalId": "ato-de",
       "Fields": {
         "Meaning": "Sau khi, sau đó",
-        "Formation": "Động từ thể た ＋ 後で／danh từ ＋ の ＋ 後で",
-        "Explanation": "Đặt hành động hoặc mốc làm trước trước 後で, rồi nêu việc diễn ra sau.",
-        "UsageNotes": null
+        "Formation": "Động từ thể た ＋ 後（あと）で\nDanh từ ＋ の ＋ 後（あと）で",
+        "Explanation": "Nêu việc xảy ra sau một hành động hoặc mốc. 後で cũng có thể đứng một mình, nghĩa là «lát nữa» hoặc «sau đó».",
+        "UsageNotes": "Dùng động từ thể た trước 後で ngay cả khi nói về kế hoạch tương lai, như 帰った後で連絡します (về rồi tôi sẽ liên lạc). ～てから thường làm nổi bật việc sau chỉ diễn ra khi việc trước đã xong."
       },
       "Examples": {
         "ato-de:example:1": "Làm bài tập xong, tôi sẽ xem ti vi một lát.",
@@ -42,8 +44,8 @@
       "Fields": {
         "Meaning": "Không… lắm, không… nhiều",
         "Formation": "あまり ＋ vị ngữ phủ định",
-        "Explanation": "Giảm mức độ của đặc điểm hoặc tần suất của hành động được nói đến.",
-        "UsageNotes": null
+        "Explanation": "Dùng với phủ định để nói một đặc điểm có mức độ thấp hoặc một việc ít xảy ra. Đặt あまり trước phần mang nghĩa phủ định.",
+        "UsageNotes": "Trong mẫu này, あまり đi với phủ định để tạo nghĩa «không… lắm» hoặc «không… nhiều». 全然～ない phủ định mạnh hơn, còn mẫu ～あまり dùng để nói một trạng thái quá mức."
       },
       "Examples": {
         "amari-nai:example:1": "Phim này không hay lắm.",
@@ -58,7 +60,7 @@
         "Meaning": "Trở xuống, nhỏ hơn hoặc bằng",
         "Formation": "Số lượng hoặc mốc ＋ 以下",
         "Explanation": "Chỉ phạm vi bằng hoặc thấp hơn mốc đã nêu, bao gồm chính mốc đó.",
-        "UsageNotes": null
+        "UsageNotes": "12歳以下 bao gồm cả trẻ đúng 12 tuổi. 12歳未満 chỉ trẻ chưa đủ 12 tuổi."
       },
       "Examples": {
         "ika:example:1": "Tất cả mặt hàng trong cửa hàng này đều có giá từ 1.000 yên trở xuống.",
@@ -73,7 +75,7 @@
         "Meaning": "Ngoài, ngoại trừ",
         "Formation": "Danh từ ＋ 以外",
         "Explanation": "Loại đối tượng đứng trước 以外 ra khỏi phạm vi đang nói đến.",
-        "UsageNotes": null
+        "UsageNotes": "Có thể đi với は để nêu những gì thuộc phạm vi còn lại, hoặc với だれも＋phủ định để nói «ngoài ai đó ra, không ai …»."
       },
       "Examples": {
         "igai:example:1": "Trừ thứ Tư, tôi đều ở nhà.",

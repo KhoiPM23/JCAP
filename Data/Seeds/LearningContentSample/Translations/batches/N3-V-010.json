@@ -3,16 +3,17 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Kiểm tra sắc thái của おまえ, cách dùng khiêm nhường của お目に掛かる và nghĩa đuối nước trong hai câu nguồn của 溺れる."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "1d8d5ad8d9",
       "Fields": {
-        "Meaning": "Trò chuyện, nói nhiều",
+        "Meaning": "Trò chuyện, chuyện phiếm, người nói nhiều",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "おしゃべり（おしゃべり）có nghĩa là trò chuyện, nói nhiều.",
+        "Explanation": "Có thể chỉ việc trò chuyện hoặc người hay nói. おしゃべりする là trò chuyện.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,11 +28,11 @@
       "Fields": {
         "Meaning": "Ô nhiễm, nhiễm bẩn",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "汚染（おせん）có nghĩa là ô nhiễm, nhiễm bẩn.",
+        "Explanation": "Chỉ tình trạng bị nhiễm chất bẩn hoặc gây ô nhiễm. 水質汚染 là ô nhiễm nguồn nước.",
         "UsageNotes": null
       },
       "Examples": {
-        "137588": "Ngay cả tầng khí quyển phía trên cũng bị ô nhiễm.",
+        "137588": "Ngay cả những tầng cao của khí quyển cũng bị ô nhiễm.",
         "188566": "Ô nhiễm đang làm hại Trái Đất."
       },
       "SourceHash": "8f52c4d689c9743351117974adebc94e959fc67c8e034a21b8b89e1ca17e846a"
@@ -43,7 +44,7 @@
         "Meaning": "Có lẽ, nhiều khả năng",
         "PartOfSpeech": "Phó từ",
         "Explanation": "おそらく（おそらく）có nghĩa là có lẽ, nhiều khả năng.",
-        "UsageNotes": null
+        "UsageNotes": "Thường đi với dự đoán, chẳng hạn おそらく～だろう, để nói một việc có khả năng xảy ra."
       },
       "Examples": {
         "79123": "Có lẽ đến chiều tối trời sẽ mưa.",
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Sợ, e ngại",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "恐れる（おそれる）có nghĩa là sợ, e ngại.",
+        "Explanation": "Dùng khi sợ hoặc e ngại một người, sự vật hay khả năng xảy ra điều không mong muốn. Có thể đi với danh từ＋を hoặc mệnh đề＋のを.",
         "UsageNotes": null
       },
       "Examples": {
@@ -77,7 +78,7 @@
       },
       "Examples": {
         "108366": "Anh ấy mắc một căn bệnh đáng sợ.",
-        "206253": "Thời tiết lúc bão thật đáng sợ."
+        "206253": "Thời tiết trong cơn bão thật đáng sợ."
       },
       "SourceHash": "329895dc6621784fbd86a656ef72385a921094a23cdb08587a3293fa071dc254"
     },
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Lẫn nhau, cả hai bên",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の, phó từ",
-        "Explanation": "お互い（おたがい）có nghĩa là lẫn nhau, cả hai bên.",
+        "Explanation": "Chỉ hai phía hoặc các bên đối với nhau. お互いに làm rõ nghĩa «lẫn nhau» trong câu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Êm ả, điềm tĩnh, ôn hòa",
         "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "穏やか（おだやか）có nghĩa là êm ả, điềm tĩnh, ôn hòa.",
+        "Explanation": "Tả biển, thời tiết yên ả hoặc tính cách và tâm trạng điềm tĩnh, ôn hòa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Kém hơn, thua kém",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "劣る（おとる）có nghĩa là kém hơn, thua kém.",
+        "Explanation": "Chỉ việc thua kém về một mặt. Mốc so sánh thường đi với より hoặc に, tùy cấu trúc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,8 +148,8 @@
       "Fields": {
         "Meaning": "Quỷ, người đuổi trong trò chơi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "鬼（おに）có nghĩa là quỷ, người đuổi trong trò chơi.",
-        "UsageNotes": null
+        "Explanation": "Chỉ quỷ hoặc yêu quái trong truyện. Trong trò đuổi bắt, 鬼 là người phải đuổi và bắt những người còn lại.",
+        "UsageNotes": "渡る世間に鬼はなし là câu tục ngữ nói trên đời vẫn có người tử tế, giúp đỡ mình."
       },
       "Examples": {
         "124610": "Ở đời đâu phải ai cũng xấu bụng.",
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Đai, thắt lưng, dải",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "帯 là đai, thường dùng với kimono. Thành ngữ 帯に短し、襷に長し chỉ thứ không phù hợp cho cả hai mục đích.",
+        "Explanation": "Chỉ đai lưng, nhất là đai dùng với kimono. Trong từ ghép, 帯 cũng có thể chỉ dải hoặc vùng, như 熱帯 (vùng nhiệt đới).",
         "UsageNotes": null
       },
       "Examples": {
@@ -181,7 +182,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "226820": "Hãy quay lại trước buổi trưa.",
+        "226820": "Hãy quay lại chậm nhất vào buổi trưa.",
         "226821": "Bạn có nhớ lần bạn đãi tôi bữa trưa không?"
       },
       "SourceHash": "f017513d0b21151e04fbae33eac68da9b3d57b355c7aa5fc9cd711277fc1f6a6"
@@ -207,8 +208,8 @@
       "Fields": {
         "Meaning": "Đuối nước, đắm chìm",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "溺れる（おぼれる）có nghĩa là đuối nước, đắm chìm.",
-        "UsageNotes": null
+        "Explanation": "Chỉ tình trạng bị đuối nước. Theo nghĩa bóng, có thể nói chìm đắm vào một việc đến mức khó dứt ra.",
+        "UsageNotes": "溺れ死ぬ chỉ việc chết đuối. 溺れる mô tả tình trạng đuối nước, chưa nhất thiết nói đến kết quả tử vong."
       },
       "Examples": {
         "90622": "Cô ấy suýt bị đuối nước.",
@@ -220,14 +221,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e931649d18",
       "Fields": {
-        "Meaning": "Mày, cậu (cách gọi trực tiếp)",
+        "Meaning": "Mày, cậu, ngươi (thân mật hoặc suồng sã)",
         "PartOfSpeech": "Đại từ",
-        "Explanation": "おまえ（おまえ）có nghĩa là mày, cậu (cách gọi trực tiếp).",
+        "Explanation": "Đại từ ngôi thứ hai. Có thể nghe thân mật giữa người rất quen, nhưng dễ gây cảm giác thô hoặc bề trên trong tình huống khác.",
         "UsageNotes": null
       },
       "Examples": {
         "172190": "Lần này ta sẽ bỏ qua việc ngươi làm.",
-        "226919": "Ta sẽ gả con gái cho ngươi."
+        "226919": "Ta sẽ gả con gái ta cho ngươi."
       },
       "SourceHash": "5ff1ecba113589d6ba810810282005aaac775a156ab2c6686629e62ce5ea9129"
     },
@@ -238,10 +239,10 @@
         "Meaning": "Chúc mừng",
         "PartOfSpeech": "Thán từ",
         "Explanation": "おめでとう（おめでとう）có nghĩa là chúc mừng.",
-        "UsageNotes": null
+        "UsageNotes": "おめでとうございます là cách nói lịch sự. 明けましておめでとうございます là lời chúc đầu năm mới."
       },
       "Examples": {
-        "225482": "Chúc mừng Giáng sinh.",
+        "225482": "Chúc Giáng sinh vui vẻ.",
         "347403": "Chúc mừng năm mới."
       },
       "SourceHash": "370c181b9a609be82f4fb00b7dea730fa305ec67e495bc9c456539310700009a"
@@ -251,13 +252,13 @@
       "ExternalId": "34dcc65202",
       "Fields": {
         "Meaning": "Được gặp (khiêm nhường)",
-        "PartOfSpeech": "Động từ nhóm 1",
-        "Explanation": "お目に掛かる（おめにかかる）có nghĩa là được gặp (khiêm nhường).",
+        "PartOfSpeech": "Cụm động từ nhóm 1",
+        "Explanation": "Cách nói khiêm nhường của 会う khi nói được gặp người mà mình muốn bày tỏ sự tôn trọng.",
         "UsageNotes": null
       },
       "Examples": {
-        "179919": "Có lẽ tôi sẽ sớm được gặp anh chị.",
-        "186895": "Vợ tôi cũng rất mong được gặp anh chị."
+        "179919": "Có lẽ tôi sẽ sớm có dịp gặp anh/chị.",
+        "186895": "Vợ tôi cũng rất mong được gặp anh/chị."
       },
       "SourceHash": "d5f7fa5b0116dbd26c44a1eea98d6791d2cd87d6b3e2d06f8ea99e060bf84b7e"
     },
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Kỷ niệm, hồi ức",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "思い出（おもいで）có nghĩa là kỷ niệm, hồi ức.",
+        "Explanation": "Chỉ kỷ niệm hoặc điều nhớ về quá khứ. いい思い出 là kỷ niệm đẹp, còn 思い出の人 là người chỉ còn trong hồi ức.",
         "UsageNotes": null
       },
       "Examples": {
@@ -286,7 +287,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "122248": "Người Nhật chủ yếu ăn cơm.",
+        "122248": "Người Nhật lấy cơm làm thức ăn chính.",
         "214521": "Mưa ở Tây Ban Nha chủ yếu rơi trên đồng bằng."
       },
       "SourceHash": "71fc1c530a52103786480be0c850dab0dd1897c3084cbf9109769075eef681bf"
@@ -297,12 +298,12 @@
       "Fields": {
         "Meaning": "Bất giác, không kìm được",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "思わず（おもわず）có nghĩa là bất giác, không kìm được.",
+        "Explanation": "Dùng cho phản ứng diễn ra bất giác hoặc trước khi kịp suy nghĩ. 思わず笑う là bất giác bật cười.",
         "UsageNotes": null
       },
       "Examples": {
         "106493": "Anh ấy bất giác bật cười.",
-        "118841": "Tôi cứ vô thức bị anh ấy thuyết phục."
+        "118841": "Tôi bị anh ấy thuyết phục lúc nào không hay."
       },
       "SourceHash": "a5328d609d880a98830eb1533b55d70b3ad25d83b20ef2de85680e5935e8f225"
     }

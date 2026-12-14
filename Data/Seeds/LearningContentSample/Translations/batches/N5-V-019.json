@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 từ và 40 câu theo bản Nhật.",
-    "Câu 201736 là câu trần thuật trong bản Nhật. Mục 手 giải thích nghĩa quai và cách làm trong hai câu nguồn."
+    "Câu 201736 là câu trần thuật trong bản Nhật. Mục 手 giải thích nghĩa quai và cách làm trong hai câu nguồn.",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo dữ liệu nguồn. Đối chiếu 勤める và 務める theo bảng phân biệt từ đồng âm của Cơ quan Văn hóa Nhật Bản tại https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/shoiinkai/iinkai_03/pdf/shiryo_3.pdf ."
   ],
   "Entries": [
     {
@@ -78,7 +79,7 @@
       },
       "Examples": {
         "202836": "Xem tấm bản đồ này một chút đi.",
-        "220672": "Hãy nhìn tấm bản đồ nước Mỹ lớn này."
+        "220672": "Hãy nhìn tấm bản đồ khổ lớn này về nước Mỹ."
       },
       "SourceHash": "03da5bacc6cfafff0ae4ec28b681eb28057fcdca48f19711e283014f45ea5dad"
     },
@@ -163,7 +164,7 @@
       "Fields": {
         "Meaning": "Tiếp theo, lần sau",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "次（つぎ）chỉ thứ hoặc lần tiếp theo. 次は có thể mở đầu câu nói về lần sau.",
+        "Explanation": "次（つぎ）chỉ thứ hoặc lần tiếp theo. 次の電車 là chuyến tàu tiếp theo, còn 次は có thể mở đầu câu nói về lần sau.",
         "UsageNotes": null
       },
       "Examples": {
@@ -198,7 +199,7 @@
       },
       "Examples": {
         "183446": "Trên bàn không có lấy một cây bút.",
-        "183454": "Bụi đã tích tụ trên mặt bàn."
+        "183454": "Bụi đã bám trên mặt bàn."
       },
       "SourceHash": "f626d699a8e6eb056295e2a826c5421b748e6ed9563ff011f2aff74e6a7e9273"
     },
@@ -239,7 +240,7 @@
         "Meaning": "Làm việc tại, làm cho",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
         "Explanation": "勤める（つとめる）diễn tả việc làm cho một cơ quan hoặc tổ chức. Nơi làm việc thường đi với に, như 銀行に勤める.",
-        "UsageNotes": null
+        "UsageNotes": "勤める nói về nơi làm việc, như 会社に勤める (làm việc tại một công ty). 務める cũng đọc là つとめる và thường dùng khi đảm nhiệm một vai trò, như 司会を務める (làm người dẫn chương trình)."
       },
       "Examples": {
         "84602": "Bố tôi làm việc tại một ngân hàng.",

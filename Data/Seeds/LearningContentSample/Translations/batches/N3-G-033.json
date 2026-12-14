@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,12 +13,12 @@
       "ExternalId": "nai-koto-wa-nai",
       "Fields": {
         "Meaning": "Không hẳn là không, vẫn có thể",
-        "Formation": "Động từ thể ない ＋ ことはない",
-        "Explanation": "Phủ định hai lần để thừa nhận có khả năng hoặc đôi khi có làm, với sắc thái dè dặt.",
-        "UsageNotes": null
+        "Formation": "Động từ thể ない ＋ ことはない\nTính từ đuôi い dạng くない ＋ ことはない",
+        "Explanation": "Dùng hai lần phủ định để dè dặt thừa nhận một điều, như vẫn có làm hoặc vẫn có khả năng trong một số điều kiện.",
+        "UsageNotes": "Hai lần phủ định tạo lời thừa nhận dè dặt. 食べないことはない có thể dịch «thì cũng có ăn». Khi không có phủ định thứ nhất, 謝ることはない có thể mang nghĩa «không cần xin lỗi»."
       },
       "Examples": {
-        "nai-koto-wa-nai:example:1": "Tôi cũng ăn được đồ cay, chỉ là không thích lắm.",
+        "nai-koto-wa-nai:example:1": "Đồ cay thì tôi vẫn ăn, chỉ là không thích lắm.",
         "nai-koto-wa-nai:example:2": "Nếu nhanh lên thì vẫn có thể kịp chuyến tàu cuối."
       },
       "SourceHash": "ddb0a8b0042fbdfabb2a24a13c40802d4d11559917f33f773daa19d449644b72"
@@ -27,12 +29,12 @@
       "Fields": {
         "Meaning": "Khá, mãi không",
         "Formation": "なかなか ＋ vị ngữ khẳng định hoặc phủ định",
-        "Explanation": "Với khẳng định, chỉ mức độ khá cao. Với phủ định, nhấn mạnh việc mãi chưa xảy ra hoặc khó thực hiện.",
-        "UsageNotes": null
+        "Explanation": "Với khẳng định, なかなか đánh giá mức độ khá cao, đôi khi hơn mong đợi. Với phủ định, nó nhấn mạnh việc chậm xảy ra hoặc khó đạt được.",
+        "UsageNotes": "なかなか来ない nghĩa là «mãi chưa đến». Trong câu khẳng định như なかなかおいしい, mẫu có thể bộc lộ lời khen nhẹ hoặc cho thấy người nói thấy tốt hơn dự đoán."
       },
       "Examples": {
         "nakanaka:example:1": "Ramen ở quán này khá ngon.",
-        "nakanaka:example:2": "Xe buýt mãi chưa đến, tôi sắp muộn mất."
+        "nakanaka:example:2": "Xe buýt mãi chưa tới. Có lẽ tôi sẽ đến muộn mất."
       },
       "SourceHash": "524ca744713b300ace31b89392904586e136abfa87c5d2babb10070854329312"
     },
@@ -41,9 +43,9 @@
       "ExternalId": "nagara-mo",
       "Fields": {
         "Meaning": "Mặc dù… vẫn",
-        "Formation": "Gốc ます hoặc dạng bổ nghĩa phù hợp ＋ ながらも",
-        "Explanation": "Nêu điều vẫn đúng dù có hoàn cảnh trái với kỳ vọng.",
-        "UsageNotes": null
+        "Formation": "Gốc ます của động từ, tính từ đuôi い, gốc tính từ đuôi な hoặc danh từ ＋ ながらも",
+        "Explanation": "Nêu một điều đáng lẽ dễ cản trở hoặc mâu thuẫn với kết quả, rồi cho biết điều ở vế sau vẫn đúng. Thường dịch là «tuy… nhưng vẫn…».",
+        "UsageNotes": "ながらも báo rằng vế sau đi ngược điều người ta thường chờ đợi từ vế trước. ～ながら trong 食べながら話す có cách dùng khác: hai việc ăn và nói diễn ra cùng lúc."
       },
       "Examples": {
         "nagara-mo:example:1": "Dù nói là bận, anh ấy vẫn luôn giúp tôi.",
@@ -56,9 +58,9 @@
       "ExternalId": "nazenara",
       "Fields": {
         "Meaning": "Lý do là, bởi vì",
-        "Formation": "Nhận định。なぜなら、lý do ＋ からだ／からです",
+        "Formation": "Nhận định。なぜなら（ば）、＋ lý do ＋ からだ／からです",
         "Explanation": "Giải thích lý do cho nhận định vừa nêu.",
-        "UsageNotes": null
+        "UsageNotes": "なぜなら dẫn vào nguyên nhân của điều vừa nói. Khi dịch có thể tách thành hai câu bằng «lý do là» hoặc gộp bằng «vì»."
       },
       "Examples": {
         "nazenara:example:1": "Hôm nay tôi về sớm vì là sinh nhật mẹ tôi.",
@@ -71,12 +73,12 @@
       "ExternalId": "nanka-nante",
       "Fields": {
         "Meaning": "Những thứ như, chuyện… cơ đấy",
-        "Formation": "Danh từ ＋ なんか／danh từ hoặc mệnh đề ＋ なんて",
-        "Explanation": "なんか có thể hạ nhẹ giá trị của đối tượng. なんて cũng dùng để bộc lộ ngạc nhiên trước sự việc.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ なんか／なんて\nMệnh đề thể thường ＋ なんて",
+        "Explanation": "Sau danh từ, hai dạng có thể nêu ví dụ, xem nhẹ hoặc tự hạ mình tùy ngữ cảnh. Sau mệnh đề, なんて thường thể hiện ngạc nhiên, khó tin hoặc một cảm xúc mạnh.",
+        "UsageNotes": "なんか và なんて có thể tỏ thái độ xem nhẹ tùy lời nói và ngữ điệu. Khi chỉ nêu ví dụ một cách trung tính, など thường phù hợp hơn."
       },
       "Examples": {
-        "nanka-nante:example:1": "Tôi chẳng hứng thú gì với mấy môn thể thao.",
+        "nanka-nante:example:1": "Mấy môn thể thao ấy, tôi chẳng hứng thú chút nào.",
         "nanka-nante:example:2": "Không thể tin được là bạn lại thua."
       },
       "SourceHash": "c1fe5b4f29a2338a4432c64010787da5b243864c0f9a9c3c1090952d24230a80"

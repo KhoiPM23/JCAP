@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -12,12 +14,12 @@
       "Fields": {
         "Meaning": "Một lát, một thời gian",
         "Formation": "しばらく ＋ động từ",
-        "Explanation": "Chỉ một khoảng thời gian không nêu rõ độ dài.",
-        "UsageNotes": null
+        "Explanation": "Chỉ một quãng thời gian có độ dài tùy tình huống. Trong lời yêu cầu chờ thường dịch «một lát». Với một việc lâu chưa làm, có thể dịch «đã một thời gian».",
+        "UsageNotes": "しばらくお待ちください thường là «xin chờ một lát». しばらく会っていない có thể là «đã một thời gian chưa gặp». Độ dài cụ thể tùy ngữ cảnh."
       },
       "Examples": {
         "shibaraku:example:1": "Xin chờ một lát. Tôi sẽ quay lại ngay.",
-        "shibaraku:example:2": "Từ khi chuyển nhà, đã một thời gian tôi chưa gặp bạn bè."
+        "shibaraku:example:2": "Từ khi chuyển nhà đến giờ, tôi vẫn chưa gặp lại bạn bè."
       },
       "SourceHash": "6abe493ec64d769bc1f4a57e4a82ab136787ba79055d6dd02419db2fc9f43cde"
     },
@@ -26,9 +28,9 @@
       "ExternalId": "joshi-no",
       "Fields": {
         "Meaning": "Trợ từ đi với の trước danh từ",
-        "Formation": "Danh từ ＋ からの／での／との… ＋ danh từ",
-        "Explanation": "Giữ quan hệ như nguồn gửi, nơi diễn ra hoặc người liên quan khi bổ nghĩa cho danh từ.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ からの／での／との／への／までの ＋ danh từ",
+        "Explanation": "Dùng の để nối một cụm có trợ từ với danh từ được bổ nghĩa. Trợ từ vẫn đánh dấu nguồn, nơi diễn ra, đối tượng liên quan hoặc điểm đến.",
+        "UsageNotes": "友達からのメール là email do bạn gửi. 東京での生活 là cuộc sống ở Tokyo. Chỉ dùng mẫu này với những trợ từ kết hợp được với の, như các dạng trong công thức."
       },
       "Examples": {
         "joshi-no:example:1": "Đọc email của bạn gửi, tôi thấy vui.",
@@ -41,12 +43,12 @@
       "ExternalId": "sugata",
       "Fields": {
         "Meaning": "Dáng vẻ, hình ảnh khi làm hoặc mặc gì",
-        "Formation": "Danh từ ＋ の姿／mệnh đề bổ nghĩa ＋ 姿／tên trang phục ＋ 姿",
-        "Explanation": "Nêu hình ảnh có thể nhìn thấy của một người hoặc nhóm người.",
-        "UsageNotes": null
+        "Formation": "Động từ thể thường ＋ 姿\nDanh từ ＋ の姿／tên trang phục ＋ 姿",
+        "Explanation": "Chỉ diện mạo hoặc hình ảnh nhìn thấy của ai đó. 遊ぶ姿 gợi hình ảnh khi đang chơi, còn 着物姿 là dáng vẻ khi mặc kimono.",
+        "UsageNotes": "姿 nhấn vào dáng vẻ hoặc hình ảnh nhìn thấy của một người, như 子供が遊ぶ姿 (hình ảnh trẻ em đang chơi). 様子 có thể nói rộng hơn về tình trạng, còn 見た目 chỉ vẻ bề ngoài."
       },
       "Examples": {
-        "sugata:example:1": "Tôi thấy vui khi nhìn lũ trẻ chơi đùa đầy sức sống.",
+        "sugata:example:1": "Nhìn lũ trẻ vui chơi đầy sức sống, tôi thấy vui.",
         "sugata:example:2": "Cô ấy mặc kimono trông rất đẹp."
       },
       "SourceHash": "2ab6b746fdb38fb17a755059ad323cff19e262e3ed544ed8bbb5d8673988e787"
@@ -57,11 +59,11 @@
       "Fields": {
         "Meaning": "Mỗi, từng, mỗi lần một ít",
         "Formation": "Số lượng hoặc 少し ＋ ずつ",
-        "Explanation": "Chỉ phần phân đều hoặc lượng tăng thêm qua từng lần.",
-        "UsageNotes": null
+        "Explanation": "Phân cùng một lượng cho mỗi người hoặc mỗi lượt, như 二つずつ (mỗi người hoặc mỗi lượt hai cái). 少しずつ chỉ sự tích lũy hoặc thay đổi từng chút một.",
+        "UsageNotes": "Trước ずつ cần có từ chỉ lượng như 一つ (một cái), 少し (một ít) hoặc 千円 (1.000 yên). Chẳng hạn, 一人に千円ずつ là chia cho mỗi người 1.000 yên."
       },
       "Examples": {
-        "zutsu:example:1": "Tôi phát cho mỗi đứa trẻ hai cái bánh.",
+        "zutsu:example:1": "Tôi chia bánh kẹo cho lũ trẻ, mỗi em hai cái.",
         "zutsu:example:2": "Mỗi ngày tôi học thêm một ít kanji."
       },
       "SourceHash": "65051920f54eb8e3be046d0b412820bf335cb82badf126bd91d4f0c4262db249"
@@ -71,9 +73,9 @@
       "ExternalId": "zutto-comparison",
       "Fields": {
         "Meaning": "Hơn hẳn, hơn nhiều",
-        "Formation": "Mốc so sánh ＋ より ＋ ずっと ＋ đặc điểm",
+        "Formation": "Mốc so sánh ＋ より、＋ ずっと ＋ từ chỉ đặc điểm hoặc mức độ\nずっと ＋ từ chỉ đặc điểm hoặc mức độ khi mốc so sánh đã rõ",
         "Explanation": "Nhấn mạnh khoảng cách lớn giữa hai đối tượng được so sánh.",
-        "UsageNotes": null
+        "UsageNotes": "Trong so sánh, ずっと diễn tả chênh lệch về mức độ. Khi nói về thời gian, cùng từ đó có thể mang nghĩa «suốt» hoặc «liên tục»."
       },
       "Examples": {
         "zutto-comparison:example:1": "Máy tính mới nhanh hơn máy cũ nhiều.",

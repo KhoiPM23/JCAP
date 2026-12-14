@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Làm rõ cách dùng 向く và 向ける, phân biệt cách đọc めん và わた của 綿, ghi chú mẫu めったに～ない."
   ],
   "Entries": [
     {
@@ -11,12 +12,12 @@
       "ExternalId": "98c8318e58",
       "Fields": {
         "Meaning": "Hướng về, phù hợp",
-        "PartOfSpeech": "Động từ nhóm 1",
-        "Explanation": "向く（むく）có nghĩa là hướng về, phù hợp.",
+        "PartOfSpeech": "Động từ nhóm 1, tự động từ và tha động từ",
+        "Explanation": "Chỉ quay về một hướng hoặc phù hợp với một mục đích. ～に向かない nghĩa là không thích hợp với ～.",
         "UsageNotes": null
       },
       "Examples": {
-        "202689": "Chân tôi cứ tự nhiên bước về phía đó.",
+        "202689": "Tôi cứ vô thức bước về phía đó.",
         "220907": "Vải này không hợp để may quần áo."
       },
       "SourceHash": "6853bda71d7e698c9f2014cf444757e4616e3988f68ed29e51021e1f71f3a2a4"
@@ -25,9 +26,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b8dac563a6",
       "Fields": {
-        "Meaning": "Hướng, chĩa về",
+        "Meaning": "Hướng, quay về phía, hướng đến",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "向ける（むける）có nghĩa là hướng, chĩa về.",
+        "Explanation": "Chỉ làm cho một người hay vật hướng về một phía. ～に向けて cũng dùng để nêu đích đến hoặc mục tiêu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,11 +43,11 @@
       "Fields": {
         "Meaning": "Phớt lờ, bỏ qua",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "無視（むし）có nghĩa là phớt lờ, bỏ qua.",
+        "Explanation": "Chỉ cố tình không để ý hoặc không xem xét điều gì. 無視する thường mạnh hơn việc tình cờ bỏ sót.",
         "UsageNotes": null
       },
       "Examples": {
-        "113332": "Anh ấy phớt lờ tất cả đơn đăng ký.",
+        "113332": "Anh ấy phớt lờ tất cả các đơn đăng ký.",
         "176196": "Tôi nghĩ cảnh sát sẽ phớt lờ bạn."
       },
       "SourceHash": "657b5a2090a5c2f6b6b0e22ae260b3a1765fef897f054cf5a6ffc9aed8936434"
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Răng sâu, sâu răng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "虫歯（むしば）có nghĩa là răng sâu, sâu răng.",
+        "Explanation": "Chỉ bệnh sâu răng hoặc chiếc răng đã bị sâu. 虫歯になる là bị sâu răng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -70,14 +71,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "060e802c68",
       "Fields": {
-        "Meaning": "Thà, đúng hơn là",
+        "Meaning": "Đúng hơn là, trái lại, thích hơn",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "寧ろ（むしろ）có nghĩa là thà, đúng hơn là.",
+        "Explanation": "Dùng khi chọn phương án này hơn phương án kia hoặc đính chính cách hiểu trước. Thường viết bằng kana là むしろ.",
         "UsageNotes": null
       },
       "Examples": {
-        "162309": "Tôi thích uống cà phê hơn.",
-        "171717": "Hôm nay tôi thà không ra ngoài."
+        "162309": "Tôi muốn uống cà phê hơn.",
+        "171717": "Hôm nay tôi lại không muốn ra ngoài."
       },
       "SourceHash": "6cd124a477d155477b4da0348d95e87b696114d9e2d9b273836f9007ed5e1794"
     },
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Buộc, nối, kết",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "結ぶ（むすぶ）có nghĩa là buộc, nối, kết.",
+        "Explanation": "Chỉ buộc dây, nối địa điểm hoặc thiết lập quan hệ. 契約を結ぶ là ký kết hợp đồng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Vô ích, lãng phí",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "無駄（むだ）có nghĩa là vô ích, lãng phí.",
+        "Explanation": "Chỉ việc không mang lại kết quả hoặc tiêu phí thời gian, tiền bạc hay công sức. ～を無駄にする là làm lãng phí ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,12 +118,12 @@
       "Fields": {
         "Meaning": "Say mê, mải mê",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "夢中（むちゅう）có nghĩa là say mê, mải mê.",
+        "Explanation": "Chỉ trạng thái mải mê đến mức khó để ý chuyện khác. ～に夢中だ là rất mê điều gì.",
         "UsageNotes": null
       },
       "Examples": {
         "91119": "Cô ấy say mê quần vợt suốt ngày.",
-        "162377": "Tôi vui đến mê mẩn."
+        "162377": "Tôi vui đến quên hết mọi thứ."
       },
       "SourceHash": "36ee6286e31cfb0bf6625843ed305e86d6a8bb25161e8fadc57dc91d163ae646"
     },
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Ngực, lòng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "胸（むね）có nghĩa là ngực, lòng.",
+        "Explanation": "Chỉ ngực hoặc nội tâm. 胸がどきどきする diễn tả tim đập mạnh vì hồi hộp, lo lắng hoặc vui mừng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Miễn phí",
         "PartOfSpeech": "Bổ nghĩa với の, Danh từ",
-        "Explanation": "無料（むりょう）có nghĩa là miễn phí.",
+        "Explanation": "Chỉ không phải trả tiền. 無料のサービス là dịch vụ miễn phí.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Mầm, chồi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "芽（め）có nghĩa là mầm, chồi.",
+        "Explanation": "Chỉ mầm từ hạt hoặc chồi trên cây. 芽を出す là nhú mầm hoặc đâm chồi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,11 +178,11 @@
       "Fields": {
         "Meaning": "Rõ ràng, rành mạch",
         "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "明確（めいかく）có nghĩa là rõ ràng, rành mạch.",
+        "Explanation": "Tả nội dung rõ, ranh giới rõ hoặc lời giải thích dễ xác định. 明確に説明する là trình bày rành mạch.",
         "UsageNotes": null
       },
       "Examples": {
-        "150806": "Hãy trình bày rõ ràng chỉ những gì đúng sự thật.",
+        "150806": "Chỉ trình bày sự thật, và trình bày thật rõ ràng.",
         "222012": "Bạn định nghĩa từ này rõ ràng được không?"
       },
       "SourceHash": "e02dd8314d79e33d538777aeed4ad3c4bde121306f64b874c66aea2ca003dfd5"
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Ra lệnh, chỉ thị",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "命じる（めいじる）có nghĩa là ra lệnh, chỉ thị.",
+        "Explanation": "Chỉ ra lệnh cho ai làm việc gì hoặc bổ nhiệm ai vào vị trí. ～ように命じる là ra lệnh làm gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Bậc thầy, người rất giỏi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "名人（めいじん）có nghĩa là bậc thầy, người rất giỏi.",
+        "Explanation": "Chỉ bậc thầy hoặc người rất giỏi một kỹ năng. 料理の名人 là người nấu ăn rất giỏi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Mệnh lệnh, ra lệnh",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "命令（めいれい）có nghĩa là mệnh lệnh, ra lệnh.",
+        "Explanation": "Chỉ mệnh lệnh từ người có thẩm quyền. Trong tin học, có thể chỉ lệnh mà hệ thống phải thực hiện.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,11 +238,11 @@
       "Fields": {
         "Meaning": "Sự phiền hà, làm phiền",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "迷惑（めいわく）có nghĩa là sự phiền hà, làm phiền.",
+        "Explanation": "Chỉ sự phiền hà gây cho người khác. 迷惑をかける là làm phiền và 迷惑になる là trở thành điều gây phiền.",
         "UsageNotes": null
       },
       "Examples": {
-        "80226": "Hãy cố đừng làm phiền người khác.",
+        "80226": "Hãy chú ý để đừng làm phiền người khác.",
         "144578": "Anh ấy nói to dù biết làm phiền người khác."
       },
       "SourceHash": "0cd59e5e780ad9134dc56d7fbc57f583f14b51871c304b02aece357cb8978582"
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Cơm, bữa ăn (suồng sã)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "飯（めし）có nghĩa là cơm, bữa ăn (suồng sã).",
+        "Explanation": "Cách nói suồng sã chỉ cơm hoặc bữa ăn. 飯抜き là bỏ bữa hoặc không được ăn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Hiếm khi",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "滅多に（めったに）có nghĩa là hiếm khi.",
+        "Explanation": "Thường đi với phủ định để diễn tả việc hiếm khi xảy ra. めったに～ない nghĩa là rất ít khi ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -282,11 +283,11 @@
       "Fields": {
         "Meaning": "Ghi chú, ghi chép",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "メモ（メモ）có nghĩa là ghi chú, ghi chép.",
+        "Explanation": "Chỉ ghi chú ngắn hoặc hành động ghi lại thông tin. メモを取る là ghi chép.",
         "UsageNotes": null
       },
       "Examples": {
-        "114596": "Anh ấy luôn nhìn ghi chú khi nói.",
+        "114596": "Anh ấy luôn xem ghi chú trong lúc nói.",
         "162971": "Bạn đã ghi lại số điện thoại của tôi chưa?"
       },
       "SourceHash": "fea722195b9c649ea17a3bb375f72fd22a9f6bd413e910105dc9ab7014746edf"
@@ -297,12 +298,12 @@
       "Fields": {
         "Meaning": "Bông, vải cotton",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "綿（めん）có nghĩa là bông, vải cotton.",
+        "Explanation": "Đọc めん khi chỉ sợi bông hoặc vải cotton. Đọc わた khi nói về bông xốp dùng để nhồi hoặc lót.",
         "UsageNotes": null
       },
       "Examples": {
         "146221": "Nó được làm từ vải cotton chất lượng cao.",
-        "219459": "Áo cotton này giặt rất dễ sạch."
+        "219459": "Áo cotton này giặt dễ sạch."
       },
       "SourceHash": "7c4b3a2dd27f4a3f046f7385024ec6724cfe54637b6fedb26ab1675068799718"
     }

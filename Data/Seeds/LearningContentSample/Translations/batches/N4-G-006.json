@@ -3,17 +3,19 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu thể ý hướng tại https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/065.html và いたす tại https://www.bunka.go.jp/seisaku/kokugo_nihongo/kokugo_shisaku/keigo/chapter2/detail.html.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu いたす với hướng dẫn kính ngữ của Cục Văn hóa Nhật Bản tại https://www.bunka.go.jp/seisaku/kokugo_nihongo/kokugo_shisaku/keigo/chapter2/detail.html."
   ],
   "Entries": [
     {
       "SourceKey": "nihongo-mono",
       "ExternalId": "ikou-kei",
       "Fields": {
-        "Meaning": "Cùng làm nhé, mình sẽ làm",
-        "Formation": "Nhóm 1 chuyển âm cuối sang hàng お ＋ う／nhóm 2 bỏ る ＋ よう／する → しよう／来る → 来よう",
-        "Explanation": "Thể ý hướng diễn tả dự định của người nói hoặc lời rủ cùng làm, tùy ngữ cảnh.",
-        "UsageNotes": null
+        "Meaning": "Thể ý hướng dùng để rủ hoặc nêu ý định",
+        "Formation": "Nhóm 1: âm cuối chuyển sang âm có nguyên âm o cùng hàng rồi thêm う, như 書く → 書こう\nNhóm 2: bỏ る rồi thêm よう, như 食べる → 食べよう\nする → しよう／来る（くる） → 来よう（こよう）",
+        "Explanation": "Ở cuối câu, thể này có thể dùng để rủ người khác cùng làm hoặc diễn đạt quyết định của người nói. Sắc thái tùy vào chủ thể và ngữ cảnh.",
+        "UsageNotes": "～ようと思う nêu ý định của người nói. ～ましょう thường phù hợp hơn khi rủ ai đó trong hoàn cảnh lịch sự."
       },
       "Examples": {
         "ikou-kei:example:1": "Mệt rồi, nghỉ một chút đi.",
@@ -28,7 +30,7 @@
         "Meaning": "Trở lên, lớn hơn hoặc bằng",
         "Formation": "Số lượng hoặc mốc ＋ 以上",
         "Explanation": "Chỉ phạm vi bằng hoặc cao hơn mốc đã nêu, bao gồm chính mốc đó.",
-        "UsageNotes": null
+        "UsageNotes": "18歳以上 bao gồm cả người đúng 18 tuổi. Khi cần nói lớn hơn 18 mà loại mốc 18, có thể dùng 18歳を超える."
       },
       "Examples": {
         "ijou:example:1": "Những ai từ 18 tuổi trở lên, xin ghi tên vào đây.",
@@ -41,12 +43,12 @@
       "ExternalId": "itasu",
       "Fields": {
         "Meaning": "Làm (khiêm nhường, lịch sự)",
-        "Formation": "する → いたす／danh từ chỉ hành động ＋ いたす／お・ご ＋ từ chỉ hành động ＋ いたす",
-        "Explanation": "Dùng khi nói một cách khiêm nhường hoặc trang trọng về hành động của mình hay phía mình. いたします là dạng lịch sự.",
-        "UsageNotes": null
+        "Formation": "する → いたす／いたします\nDanh từ đi với する ＋ いたす\nお ＋ động từ thể ます bỏ ます ＋ いたす／ご ＋ danh từ Hán Nhật chỉ hành động ＋ いたす",
+        "Explanation": "いたす là dạng khiêm nhường nhóm II của する, dùng khi nói trang trọng về hành động của mình hoặc phía mình. Nếu có お／ご, mẫu này cũng thể hiện sự tôn trọng với người mà hành động hướng đến.",
+        "UsageNotes": "いたします thường dùng khi nói trang trọng về việc mình hoặc phía mình làm, chẳng hạn trong công việc hoặc phục vụ khách. Để tôn kính hành động của người đối diện, có thể dùng なさる. Trong nói chuyện thân mật, dùng する."
       },
       "Examples": {
-        "itasu:example:1": "Ở quầy lễ tân, tôi sẽ hướng dẫn quý khách.",
+        "itasu:example:1": "Tôi sẽ hướng dẫn quý khách ở quầy lễ tân ạ.",
         "itasu:example:2": "Tôi sẽ gửi giấy tờ vào ngày mai ạ."
       },
       "SourceHash": "651c50e99a847e22108eba2d74ef1f8364bdd11a643f0bae2c5e9ddf81514bd9"
@@ -58,7 +60,7 @@
         "Meaning": "Ở, đến, đi (kính ngữ)",
         "Formation": "いる／来る／行く → いらっしゃる",
         "Explanation": "Dùng để nói về sự hiện diện hoặc di chuyển của người cần bày tỏ sự tôn trọng. Dạng lịch sự là いらっしゃいます.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng cho người mà người nói muốn thể hiện sự tôn trọng. Khi nói hành động đi hoặc đến của phía mình một cách trang trọng, thường gặp 参ります."
       },
       "Examples": {
         "irassharu:example:1": "Thầy đang ở trong lớp ạ.",
@@ -71,9 +73,9 @@
       "ExternalId": "o-kudasai-honorific",
       "Fields": {
         "Meaning": "Xin vui lòng làm gì",
-        "Formation": "お ＋ gốc ます ＋ ください／ご ＋ danh từ Hán Nhật chỉ hành động ＋ ください",
+        "Formation": "お ＋ động từ thể ます bỏ ます ＋ ください\nご ＋ danh từ Hán Nhật chỉ hành động ＋ ください",
         "Explanation": "Mẫu yêu cầu lịch sự thường gặp trong hướng dẫn hoặc khi phục vụ. Tiền tố phụ thuộc vào cách dùng của từng từ.",
-        "UsageNotes": null
+        "UsageNotes": "Thường dùng お với từ Nhật và ご với từ Hán Nhật, nhưng phải theo cách kết hợp quen dùng của từng từ."
       },
       "Examples": {
         "o-kudasai-honorific:example:1": "Xin vui lòng đợi một chút.",

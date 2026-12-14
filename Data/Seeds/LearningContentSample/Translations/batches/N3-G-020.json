@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu ため（に） chỉ nguyên nhân tại https://jn1et.com/tameni/.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu ために và ように chỉ mục đích với Japan Foundation tại https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201310.html."
   ],
   "Entries": [
     {
@@ -12,8 +14,8 @@
       "Fields": {
         "Meaning": "Mỗi khi, mỗi lần",
         "Formation": "Động từ thể từ điển ＋ たびに／danh từ ＋ のたびに",
-        "Explanation": "Việc ở vế sau xảy ra mỗi lần có dịp hoặc hành động nêu trước.",
-        "UsageNotes": null
+        "Explanation": "Nêu sự việc lặp lại đều đặn mỗi lần có dịp hoặc hành động ở vế trước. Ví dụ, 会うたびに nghĩa là mỗi lần gặp nhau.",
+        "UsageNotes": "Dùng thể từ điển, như 会うたびに (mỗi lần gặp), hoặc danh từ thêm の, như 旅行のたびに (mỗi chuyến đi). ～たとたん nhấn một thời điểm đột ngột, còn ～たびに nhấn sự lặp lại."
       },
       "Examples": {
         "tabi-ni:example:1": "Mỗi lần gặp nhau, cô ấy lại kể tôi nghe một chuyện mới.",
@@ -26,9 +28,9 @@
       "ExternalId": "tame-ni",
       "Fields": {
         "Meaning": "Vì, do",
-        "Formation": "Mệnh đề bổ nghĩa ＋ ために／danh từ ＋ のために",
-        "Explanation": "Nêu nguyên nhân của một kết quả đã xảy ra, thường trong văn viết hoặc thông báo.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường ＋ ため（に）\nTính từ đuôi な ＋ なため（に）／danh từ ＋ のため（に）",
+        "Explanation": "Nêu nguyên nhân dẫn đến một kết quả hoặc tình trạng thực tế. Thường gặp trong thông báo và văn viết, đặc biệt khi kết quả gây trở ngại.",
+        "UsageNotes": "Trong thông báo, có thể gặp dạng lược に, như 事故のため. Khi dịch thường dùng «do» hoặc «vì»."
       },
       "Examples": {
         "tame-ni:example:1": "Do mưa lớn, nước sông dâng lên.",
@@ -41,9 +43,9 @@
       "ExternalId": "tame-ni-purpose",
       "Fields": {
         "Meaning": "Để, vì lợi ích của",
-        "Formation": "Động từ thể từ điển ＋ ために／danh từ ＋ のために",
-        "Explanation": "Nêu mục đích của hành động hoặc người được hưởng lợi.",
-        "UsageNotes": null
+        "Formation": "Động từ thể từ điển ＋ ため（に）\nDanh từ ＋ のため（に）",
+        "Explanation": "Nêu mục đích mà chủ thể hướng tới bằng hành động có chủ ý. Sau danh từ, mẫu cũng có thể nêu người hoặc đối tượng được hưởng lợi.",
+        "UsageNotes": "ために thường nêu mục đích mà chủ thể chủ động hướng tới, như 合格するために (để thi đỗ). Nếu mục đích được diễn đạt bằng khả năng hoặc kết quả mong muốn, ように thường phù hợp, như 合格できるように (để có thể thi đỗ)."
       },
       "Examples": {
         "tame-ni-purpose:example:1": "Tôi luyện tập mỗi ngày để nói tiếng Nhật giỏi hơn.",
@@ -56,13 +58,13 @@
       "ExternalId": "ta-mono-da",
       "Fields": {
         "Meaning": "Hồi đó thường, từng hay",
-        "Formation": "Động từ thể た ＋ ものだ",
-        "Explanation": "Hồi tưởng về hành động thường lặp lại trong quá khứ.",
-        "UsageNotes": null
+        "Formation": "Động từ thể た ＋ ものだ／ものだった",
+        "Explanation": "Nhắc lại hành động hoặc thói quen từng lặp đi lặp lại trong quá khứ, thường với giọng hồi tưởng.",
+        "UsageNotes": "Động từ thể た là dấu hiệu của nghĩa hồi tưởng thói quen, như よく泳いだものだ (hồi đó thường bơi). Để kể một lần xảy ra cụ thể, thường chỉ cần thể quá khứ."
       },
       "Examples": {
         "ta-mono-da:example:1": "Hồi nhỏ tôi thường bơi ở con sông này.",
-        "ta-mono-da:example:2": "Thời sinh viên, tôi thường trò chuyện với bạn bè đến sáng."
+        "ta-mono-da:example:2": "Thời sinh viên, tôi hay ngồi trò chuyện với bạn bè tới sáng."
       },
       "SourceHash": "568677c99a4d15a938eac8eb68ae53b4bb84f08213a03ce5c2da3c063ce24c31"
     },
@@ -71,12 +73,12 @@
       "ExternalId": "darake",
       "Fields": {
         "Meaning": "Đầy, dính đầy",
-        "Formation": "Danh từ ＋ だらけ",
-        "Explanation": "Chỉ thứ xuất hiện rất nhiều hoặc phủ khắp, thường là thứ không mong muốn.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ だらけ\nDanh từ ＋ だらけの ＋ danh từ",
+        "Explanation": "Chỉ một thứ bị phủ hoặc chứa đầy thứ khác, thường gây khó chịu hoặc bị xem là khuyết điểm. 泥だらけ là lấm đầy bùn, 間違いだらけ là đầy lỗi.",
+        "UsageNotes": "Thường dùng cho điều gây khó chịu hoặc khuyết điểm, như 傷だらけ (đầy vết xước). Thêm の trước danh từ, chẳng hạn 傷だらけの車. Khi chỉ nói một nơi đầy đồ hoặc đầy người, có thể dùng ～でいっぱい."
       },
       "Examples": {
-        "darake:example:1": "Bọn trẻ chơi đến mức người dính đầy bùn.",
+        "darake:example:1": "Lũ trẻ chơi đùa, người lấm đầy bùn.",
         "darake:example:2": "Bài báo cáo của anh ấy đầy lỗi."
       },
       "SourceHash": "6922db93cd1a171b00c78a1b9e19989823aa238b264d28ac64c2b3bae100f18f"

@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu じっと theo https://kotobank.jp/word/じっと-3211890, cách đọc 品 theo https://www.kanjipedia.jp/kanji/0005973600 và しまう bổ trợ theo https://ir.library.osaka-u.ac.jp/repo/ouka/all/88190/. Bổ sung ví dụ song ngữ cho cách viết じっと."
   ],
   "Entries": [
     {
@@ -11,8 +12,8 @@
       "ExternalId": "5782695fa6",
       "Fields": {
         "Meaning": "Thực tế, trên thực tế",
-        "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "実際（じっさい）có nghĩa là thực tế, trên thực tế.",
+        "PartOfSpeech": "Danh từ, phó từ, bổ nghĩa với の",
+        "Explanation": "Chỉ tình hình có thật hoặc sự việc đúng trong thực tế. 実際の状況 là tình hình thực tế, còn 実際に見た là đã thực sự nhìn thấy.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Thực thi, triển khai",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "実施（じっし）có nghĩa là thực thi, triển khai.",
+        "Explanation": "Chỉ việc tổ chức thực hiện một kế hoạch, khảo sát hoặc biện pháp đã định. 試験を実施する là tổ chức kỳ thi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -41,12 +42,12 @@
       "ExternalId": "622adb5718",
       "Fields": {
         "Meaning": "Yên, chăm chú, kiên nhẫn",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "じっと（じっと）có nghĩa là yên, chăm chú, kiên nhẫn.",
-        "UsageNotes": null
+        "PartOfSpeech": "Phó từ, động từ với する",
+        "Explanation": "Chỉ việc giữ yên, nhìn chăm chú hoặc kiên nhẫn chịu đựng. Câu nguồn viết じーと để kéo dài âm trong lời kể.",
+        "UsageNotes": "Ví dụ bổ sung: 猫は窓の外をじっと見ていた。 → Con mèo chăm chú nhìn ra ngoài cửa sổ."
       },
       "Examples": {
-        "147049": "Vì không bán được lấy tiền, ngôi nhà nhỏ cứ ở yên đó và tiếp tục nhìn ngắm."
+        "147049": "Vì không thể bán lấy tiền, ngôi nhà nhỏ cứ đứng yên đó và tiếp tục nhìn ngắm."
       },
       "SourceHash": "f7fd341b1bb532b2440e0dcfa19951bad1b3c3c3cbfcea0fb84bce6b0c8be16a"
     },
@@ -56,7 +57,7 @@
       "Fields": {
         "Meaning": "Thật sự, quả thật",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "実に（じつに）có nghĩa là thật sự, quả thật.",
+        "Explanation": "Nhấn mạnh lời nhận xét hoặc số lượng theo nghĩa quả thật, thật sự. 実に多い là thật sự nhiều.",
         "UsageNotes": null
       },
       "Examples": {
@@ -71,7 +72,7 @@
       "Fields": {
         "Meaning": "Thật ra, thực ra",
         "PartOfSpeech": "Cụm từ, phó từ",
-        "Explanation": "実は（じつは）có nghĩa là thật ra, thực ra.",
+        "Explanation": "Thường đứng đầu câu để tiết lộ tình hình thật, đính chính điều đã hiểu hoặc mở đầu lời tâm sự.",
         "UsageNotes": null
       },
       "Examples": {
@@ -86,7 +87,7 @@
       "Fields": {
         "Meaning": "Thất vọng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "失望（しつぼう）có nghĩa là thất vọng.",
+        "Explanation": "Chỉ sự thất vọng khi kết quả hoặc người khác không đáp ứng kỳ vọng. ～に失望する là thất vọng về điều gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -101,12 +102,12 @@
       "Fields": {
         "Meaning": "Chi nhánh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "支店（してん）có nghĩa là chi nhánh.",
+        "Explanation": "Chỉ cơ sở trực thuộc của một công ty, ngân hàng hoặc cửa hàng. 本店 là cửa hàng hay trụ sở chính.",
         "UsageNotes": null
       },
       "Examples": {
         "145396": "Chi nhánh mới sẽ mở cửa ở Chicago vào tháng sau.",
-        "211772": "Công ty đó có chi nhánh tại tất cả các thành phố lớn."
+        "211772": "Công ty đó có chi nhánh ở mọi thành phố lớn."
       },
       "SourceHash": "0e0774bd1a3ffd6545a3c4e27392abdab923024dd493f4f4064de0822808a849"
     },
@@ -116,7 +117,7 @@
       "Fields": {
         "Meaning": "Hướng dẫn, chỉ đạo, huấn luyện",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "指導（しどう）có nghĩa là hướng dẫn, chỉ đạo, huấn luyện.",
+        "Explanation": "Chỉ việc hướng dẫn, đào tạo hoặc dẫn dắt người khác. 学習指導 là hướng dẫn học tập.",
         "UsageNotes": null
       },
       "Examples": {
@@ -131,7 +132,7 @@
       "Fields": {
         "Meaning": "Tự động",
         "PartOfSpeech": "Bổ nghĩa với の, Danh từ",
-        "Explanation": "自動（じどう）có nghĩa là tự động.",
+        "Explanation": "Chỉ hoạt động diễn ra tự động hoặc do thiết bị tự thực hiện. Thường đứng đầu từ ghép, như 自動ドア là cửa tự động.",
         "UsageNotes": null
       },
       "Examples": {
@@ -144,13 +145,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "63d9f749c6",
       "Fields": {
-        "Meaning": "Món đồ, mặt hàng, phẩm chất",
+        "Meaning": "Món đồ, mặt hàng, loại món ăn (khi đếm)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "品（しな）có nghĩa là món đồ, mặt hàng, phẩm chất.",
+        "Explanation": "Đọc しな khi chỉ đồ vật hoặc mặt hàng. Trong cách nói 一品（ひとしな）, từ này có thể dùng để đếm món. Đọc ひん trong 品がある khi nói về vẻ thanh lịch.",
         "UsageNotes": null
       },
       "Examples": {
-        "217799": "Đây là những món hàng được chọn sẵn để khách xem thử.",
+        "217799": "Những món hàng này được lựa sẵn để khách xem và quyết định mua.",
         "224668": "Hàng mua ở đây được giao miễn phí."
       },
       "SourceHash": "c0e528ebbe276785f4cb95ab0c74cdff425aa6c9ca4be934db2f0cd24ff2d0c5"
@@ -161,7 +162,7 @@
       "Fields": {
         "Meaning": "Cai trị, chi phối, bao trùm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "支配（しはい）có nghĩa là cai trị, chi phối, bao trùm.",
+        "Explanation": "Chỉ việc nắm quyền cai trị hoặc kiểm soát, chi phối. Cũng có thể nói một cảm giác hay trạng thái bao trùm nơi nào đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -174,9 +175,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "2bd8c47394",
       "Fields": {
-        "Meaning": "Kịch, vở diễn",
+        "Meaning": "Kịch, vở diễn, việc giả vờ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "芝居（しばい）có nghĩa là kịch, vở diễn.",
+        "Explanation": "Chỉ kịch sân khấu hoặc việc diễn. Trong nghĩa bóng, 芝居をする có thể chỉ việc giả vờ để người khác tin.",
         "UsageNotes": null
       },
       "Examples": {
@@ -191,7 +192,7 @@
       "Fields": {
         "Meaning": "Thường, nhiều lần",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "しばしば（しばしば）có nghĩa là thường, nhiều lần.",
+        "Explanation": "Chỉ việc xảy ra thường xuyên hoặc lặp lại nhiều lần. Thiên về văn viết hơn cách nói よく.",
         "UsageNotes": null
       },
       "Examples": {
@@ -206,7 +207,7 @@
       "Fields": {
         "Meaning": "Bãi cỏ, thảm cỏ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "芝生（しばふ）có nghĩa là bãi cỏ, thảm cỏ.",
+        "Explanation": "Chỉ cỏ được trồng làm thảm hoặc khoảng đất phủ cỏ. 芝生の上 là trên thảm cỏ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -221,7 +222,7 @@
       "Fields": {
         "Meaning": "Thanh toán, khoản chi trả",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "支払（しはらい）có nghĩa là thanh toán, khoản chi trả.",
+        "Explanation": "Danh từ chỉ việc hoặc khoản thanh toán. Có thể viết 支払い khi đứng riêng, và 支払 trong từ ghép như 支払方法.",
         "UsageNotes": null
       },
       "Examples": {
@@ -236,7 +237,7 @@
       "Fields": {
         "Meaning": "Trả, thanh toán",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "支払う（しはらう）có nghĩa là trả, thanh toán.",
+        "Explanation": "Động từ chỉ việc trả tiền hoặc thanh toán một khoản phải trả. Khoản tiền đi với を, như 料金を支払う.",
         "UsageNotes": null
       },
       "Examples": {
@@ -251,12 +252,12 @@
       "Fields": {
         "Meaning": "Tử vong, qua đời",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "死亡（しぼう）có nghĩa là tử vong, qua đời.",
+        "Explanation": "Từ mang sắc thái trang trọng chỉ việc tử vong, thường dùng trong thông báo, báo chí và thống kê.",
         "UsageNotes": null
       },
       "Examples": {
         "100071": "Anh ấy nhận được điện báo rằng mẹ mình đã qua đời.",
-        "168118": "Dân số đang giảm dần do số người tử vong."
+        "168118": "Dân số đang giảm dần do số người qua đời."
       },
       "SourceHash": "ba8ed627f5b67563897962c63b9767a3af834714e23e084fc6be9263ad054ebf"
     },
@@ -266,11 +267,11 @@
       "Fields": {
         "Meaning": "Vốn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "資本（しほん）có nghĩa là vốn.",
+        "Explanation": "Chỉ tiền hoặc tài sản dùng để sản xuất, kinh doanh. 資本を集める là huy động vốn.",
         "UsageNotes": null
       },
       "Examples": {
-        "98627": "Họ có đủ vốn để xây nhà máy tiếp theo.",
+        "98627": "Họ có đủ vốn để xây thêm một nhà máy.",
         "103802": "Anh ấy cần vốn để bắt đầu kinh doanh."
       },
       "SourceHash": "072c6135db0829d2d28c3ebaed13b87f199762b29a508b0f83a630bff456d835"
@@ -281,12 +282,12 @@
       "Fields": {
         "Meaning": "Chị em gái",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "しまい（しまい）có nghĩa là chị em gái.",
+        "Explanation": "Khi viết 姉妹 và đọc しまい, từ này chỉ chị em gái. しまい viết 終い có nghĩa là sự kết thúc.",
         "UsageNotes": null
       },
       "Examples": {
         "117217": "Hai chị em gái của anh ấy đều đẹp.",
-        "168884": "Hai chị em cãi nhau hăng lắm."
+        "168884": "Hai chị em cãi nhau dữ dội."
       },
       "SourceHash": "2f62e0e12bee1608d5838f261816643fa76d16b3c6dfd75402ae93fe467b9302"
     },
@@ -294,9 +295,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e0d7c68759",
       "Fields": {
-        "Meaning": "Cất đi, thu dọn",
-        "PartOfSpeech": "Động từ nhóm 1",
-        "Explanation": "しまう（しまう）có nghĩa là cất đi, thu dọn.",
+        "Meaning": "Cất đi, kết thúc, làm xong hoặc lỡ làm",
+        "PartOfSpeech": "Động từ nhóm 1, động từ bổ trợ",
+        "Explanation": "Là động từ chính khi nói cất đồ hoặc kết thúc việc gì. Sau dạng て hoặc で, しまう có thể nhấn mạnh việc đã làm xong hoặc thể hiện tiếc nuối về điều đã xảy ra.",
         "UsageNotes": null
       },
       "Examples": {

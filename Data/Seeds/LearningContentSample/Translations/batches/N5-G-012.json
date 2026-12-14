@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật."
+    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật.",
+    "Rà soát lần hai 5 mẫu và 10 ví dụ Nhật theo dữ liệu nguồn. Đối chiếu mệnh đề với とき theo https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/093.html ."
   ],
   "Entries": [
     {
@@ -13,7 +14,7 @@
         "Meaning": "Tại sao, vì sao",
         "Formation": "どうして ＋ câu hỏi",
         "Explanation": "どうして hỏi lý do của một việc. Có thể dùng với 〜か, 〜のですか hoặc 〜の？ tùy mức độ lịch sự.",
-        "UsageNotes": null
+        "UsageNotes": "どうして hỏi nguyên nhân trong mẫu này; câu trả lời thường nêu lý do bằng から hoặc ので. Khi cần hỏi phương pháp, dùng どうやって."
       },
       "Examples": {
         "doushite:example:1": "Tại sao anh/chị đến muộn?",
@@ -26,13 +27,13 @@
       "ExternalId": "verb-non-past",
       "Fields": {
         "Meaning": "Dạng phi quá khứ của động từ",
-        "Formation": "Thể thông thường khẳng định: động từ dạng từ điển\nThể lịch sự khẳng định: động từ bỏ ます ＋ ます",
+        "Formation": "Thể thông thường khẳng định: động từ dạng từ điển\nThể lịch sự khẳng định: gốc động từ ＋ ます, như 飲む → 飲みます",
         "Explanation": "Dạng phi quá khứ có thể nói về thói quen, sự việc hiện tại hoặc việc sẽ xảy ra. Các từ chỉ thời gian như 毎朝 và 明日 giúp xác định cách hiểu.",
-        "UsageNotes": "Hai câu nguồn dùng dạng lịch sự 〜ます."
+        "UsageNotes": "Cùng một dạng phi quá khứ dùng được cho thói quen và sự việc sắp tới. 毎朝 chỉ thói quen trong câu đầu; 明日 cho biết câu thứ hai nói về tương lai."
       },
       "Examples": {
         "verb-non-past:example:1": "Sáng nào tôi cũng uống cà phê.",
-        "verb-non-past:example:2": "Ngày mai tôi sẽ gặp bạn."
+        "verb-non-past:example:2": "Ngày mai tôi sẽ gặp một người bạn."
       },
       "SourceHash": "a7d198028659ba1f04daa5f453b6a78f2ca0c108976fe139af7d5665bc4c1b3d"
     },
@@ -43,7 +44,7 @@
         "Meaning": "Dùng mệnh đề động từ bổ nghĩa cho danh từ",
         "Formation": "Mệnh đề có động từ thể thông thường ＋ danh từ",
         "Explanation": "Đặt mệnh đề ngay trước danh từ cần bổ nghĩa. 母が作った料理 nghĩa là món ăn mẹ nấu. Động từ trong mệnh đề có thể ở hiện tại, quá khứ hoặc phủ định tùy ý.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng thể thông thường trong mệnh đề, như 食べる人 (người ăn). Đặt mệnh đề trực tiếp trước danh từ; cách nối này khác với mẫu danh từ ＋ の ＋ danh từ."
       },
       "Examples": {
         "verb-noun:example:1": "Đây là món mẹ tôi nấu.",
@@ -58,11 +59,11 @@
         "Meaning": "Bằng cách nào, làm thế nào",
         "Formation": "どうやって ＋ câu hỏi về hành động",
         "Explanation": "どうやって hỏi về phương pháp hoặc phương tiện. Có thể dùng để hỏi đi bằng gì hoặc làm một món, một vật như thế nào.",
-        "UsageNotes": null
+        "UsageNotes": "どうやって hỏi cách thực hiện việc gì; どうして hỏi lý do. Khi hỏi tình trạng hoặc nhận xét, có thể dùng どう, như どうでしたか (thế nào rồi?)."
       },
       "Examples": {
         "douyatte:example:1": "Đi đến ga bằng cách nào ạ?",
-        "douyatte:example:2": "Cái này làm thế nào ạ?"
+        "douyatte:example:2": "Làm cái này bằng cách nào ạ?"
       },
       "SourceHash": "750d442b0572245215ec0b52a6df312192242746630689073029d89e6fb5c9d0"
     },
@@ -73,7 +74,7 @@
         "Meaning": "Khi, lúc",
         "Formation": "Động từ hoặc tính từ đuôi い thể thông thường ＋ とき\nTính từ đuôi な ＋ な ＋ とき\nDanh từ ＋ の ＋ とき",
         "Explanation": "とき nêu thời điểm hoặc hoàn cảnh của sự việc chính. 子供のとき là khi còn nhỏ, còn 暇なとき là khi rảnh.",
-        "UsageNotes": null
+        "UsageNotes": "Chọn dạng động từ theo thời điểm của việc chính. 出かけるとき nói về lúc chuẩn bị ra ngoài; 帰ったとき nói về lúc đã về."
       },
       "Examples": {
         "toki:example:1": "Hồi nhỏ tôi sống ở vùng quê.",

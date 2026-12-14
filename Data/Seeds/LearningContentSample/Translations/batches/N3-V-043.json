@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Làm rõ các nghĩa và cách kết hợp của 請求, 成人, 精々 và 贅沢, đồng thời rà cách dịch câu mô tả thời gian hoa anh đào nở."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Thuế",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "税（ぜい）có nghĩa là thuế.",
+        "Explanation": "Chỉ thuế do nhà nước hoặc địa phương thu. Đứng cuối từ như 所得税, từ này chỉ một loại thuế cụ thể.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,12 +28,12 @@
       "Fields": {
         "Meaning": "Tính cách",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "性格（せいかく）có nghĩa là tính cách.",
+        "Explanation": "Chỉ đặc điểm tính tình của một người. Với sự vật, từ này cũng có thể chỉ bản chất hoặc đặc trưng.",
         "UsageNotes": null
       },
       "Examples": {
         "88408": "Tính cô ấy giống hệt bố.",
-        "234596": "Cậu ấy cũng có tính khá xuề xòa nhỉ."
+        "234596": "Cậu ấy cũng khá xuề xòa nhỉ."
       },
       "SourceHash": "dc1c3a297784cc0c427c0f1d8ffe0b14ce0e45b824ca3ce31d7b04b659abe135"
     },
@@ -42,11 +43,11 @@
       "Fields": {
         "Meaning": "Chính xác",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "正確（せいかく）có nghĩa là chính xác.",
+        "Explanation": "Miêu tả thông tin, phép đo hay hành động đúng và ít sai lệch. 正確に写す là chép lại một cách chính xác.",
         "UsageNotes": null
       },
       "Examples": {
-        "99284": "Anh ấy chép lại chính xác ghi chép của bạn.",
+        "99284": "Anh ấy chép lại chính xác nội dung trong vở của bạn mình.",
         "221623": "Đồng hồ này chạy đúng giờ."
       },
       "SourceHash": "80e1a5f4f6185d6b03704be8c5acb38a8b1f99c6d793c1c3a8d4c02d6b8e45cd"
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Thế kỷ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "世紀（せいき）có nghĩa là thế kỷ.",
+        "Explanation": "Chỉ một giai đoạn một trăm năm. １９世紀 là thế kỷ XIX.",
         "UsageNotes": null
       },
       "Examples": {
@@ -70,9 +71,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0196b60080",
       "Fields": {
-        "Meaning": "Yêu cầu, đòi thanh toán",
+        "Meaning": "Yêu cầu chính thức, đòi thanh toán, yêu cầu hoàn tiền",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "請求（せいきゅう）có nghĩa là yêu cầu, đòi thanh toán.",
+        "Explanation": "Dùng khi yêu cầu bên khác trả tiền, hoàn trả chi phí, cấp tài liệu hoặc thực hiện điều mình có quyền yêu cầu. 請求書 là hóa đơn hoặc giấy yêu cầu thanh toán.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,11 +88,11 @@
       "Fields": {
         "Meaning": "Tiền thuế",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "税金（ぜいきん）có nghĩa là tiền thuế.",
+        "Explanation": "Chỉ khoản tiền thuế phải nộp. 税金がかかる là phải chịu thuế.",
         "UsageNotes": null
       },
       "Examples": {
-        "145362": "Rượu vang bị đánh thêm một loại thuế mới.",
+        "145362": "Một loại thuế mới được áp lên rượu vang.",
         "199378": "Những mặt hàng nào phải chịu thuế?"
       },
       "SourceHash": "e5518fc4bb8aba8f71762cf67b6404a7d9d546a6818c621b16e5d430ebfe279f"
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Sạch sẽ, vệ sinh",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "清潔（せいけつ）có nghĩa là sạch sẽ, vệ sinh.",
+        "Explanation": "Miêu tả người, vật hoặc nơi ở sạch và hợp vệ sinh. ～を清潔にする là giữ cho một thứ sạch sẽ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Giới hạn, hạn chế",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "制限（せいげん）có nghĩa là giới hạn, hạn chế.",
+        "Explanation": "Chỉ việc đặt mức giới hạn về số lượng, tốc độ hoặc phạm vi. 制限速度 là tốc độ tối đa được phép.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Thành công",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "成功（せいこう）có nghĩa là thành công.",
+        "Explanation": "Chỉ việc đạt kết quả mong muốn. ～に成功する là thành công trong việc gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Chính thức",
         "PartOfSpeech": "Tính từ đuôi な, bổ nghĩa với の, Danh từ",
-        "Explanation": "正式（せいしき）có nghĩa là chính thức.",
+        "Explanation": "Chỉ điều được xác lập hoặc tiến hành theo thủ tục chính thức. 正式な手続き là thủ tục chính thức.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,12 +163,12 @@
       "Fields": {
         "Meaning": "Tinh thần, tâm trí",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "精神（せいしん）có nghĩa là tinh thần, tâm trí.",
+        "Explanation": "Chỉ đời sống tinh thần, tâm trí hoặc tinh thần của một tập thể. Nghĩa cụ thể phụ thuộc vào cụm từ đi kèm.",
         "UsageNotes": null
       },
       "Examples": {
         "123374": "Đọc sách giúp nuôi dưỡng tinh thần.",
-        "142666": "Nên phát triển tinh thần cùng với thể chất."
+        "142666": "Nên rèn luyện cả tinh thần lẫn thể chất."
       },
       "SourceHash": "48c45ce2783f4572f36a9d0cf47e4e53fb44e653b8a1f6dba825c93f611b68eb"
     },
@@ -176,13 +177,13 @@
       "ExternalId": "c7d468b06d",
       "Fields": {
         "Meaning": "Người trưởng thành, đến tuổi trưởng thành",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "成人（せいじん）có nghĩa là người trưởng thành, đến tuổi trưởng thành.",
+        "PartOfSpeech": "Danh từ, động từ với する",
+        "Explanation": "Chỉ người đã đến tuổi trưởng thành hoặc việc bước vào tuổi trưởng thành. 成人向け nghĩa là dành cho người trưởng thành.",
         "UsageNotes": null
       },
       "Examples": {
         "212251": "Chỉ người trưởng thành mới được xem phim đó.",
-        "216620": "Sandra lớn lên thành một cô gái xinh đẹp."
+        "216620": "Sandra lớn lên thành một phụ nữ xinh đẹp."
       },
       "SourceHash": "d896d3acef7899979867b2523d3ecb2fc1b8f5ca822590e96d537bd1aca9d913"
     },
@@ -190,13 +191,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "df6d75a59e",
       "Fields": {
-        "Meaning": "Tối đa, hết mức có thể",
+        "Meaning": "Cùng lắm, nhiều nhất, hết mức có thể",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "精々（せいぜい）có nghĩa là tối đa, hết mức có thể.",
+        "Explanation": "Dùng để nêu giới hạn trên của số lượng hoặc diễn tả cố dùng hết khả năng có thể. Sắc thái phụ thuộc câu và quan hệ giữa người nói, người nghe.",
         "UsageNotes": null
       },
       "Examples": {
-        "169577": "Hoa anh đào chỉ nở vài ngày, nhiều nhất là một tuần.",
+        "169577": "Hoa anh đào chỉ giữ được vài ngày, cùng lắm là một tuần.",
         "180098": "Họ tận dụng căn phòng chật sao cho rộng rãi nhất có thể."
       },
       "SourceHash": "676c128828a4bc4fe4402ae66199c8493ecd0a69a5431838facf86dbb4b650f8"
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Thành tích, điểm số",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "成績（せいせき）có nghĩa là thành tích, điểm số.",
+        "Explanation": "Chỉ kết quả học tập, thi đấu hoặc công việc. Trong nhà trường, 成績 thường được dịch là điểm số hay thành tích học tập.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Chế tạo, sản xuất",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "製造（せいぞう）có nghĩa là chế tạo, sản xuất.",
+        "Explanation": "Chỉ quá trình sản xuất hoặc chế tạo một sản phẩm. 製造する là sản xuất, còn 製品 là sản phẩm đã được làm ra.",
         "UsageNotes": null
       },
       "Examples": {
@@ -236,8 +237,8 @@
       "ExternalId": "81009f3e01",
       "Fields": {
         "Meaning": "Xa xỉ, xa hoa",
-        "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "贅沢（ぜいたく）có nghĩa là xa xỉ, xa hoa.",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な, động từ với する",
+        "Explanation": "Miêu tả lối sống hoặc món đồ tốn kém, vượt nhu cầu thông thường. 贅沢をする là hưởng thụ hoặc chi tiêu xa xỉ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Lớn lên, phát triển",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "成長（せいちょう）có nghĩa là lớn lên, phát triển.",
+        "Explanation": "Chỉ người hoặc sinh vật lớn lên. Nghĩa mở rộng là phát triển về kỹ năng, năng lực hoặc quy mô kinh tế.",
         "UsageNotes": null
       },
       "Examples": {
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Chế độ, thể chế",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "制度（せいど）có nghĩa là chế độ, thể chế.",
+        "Explanation": "Chỉ hệ thống quy tắc hoặc cơ chế được thiết lập trong một tổ chức, lĩnh vực hay xã hội. 教育制度 là hệ thống giáo dục.",
         "UsageNotes": null
       },
       "Examples": {
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Thanh niên, người trẻ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "青年（せいねん）có nghĩa là thanh niên, người trẻ.",
+        "Explanation": "Chỉ người ở độ tuổi thanh niên. Trong nhiều ngữ cảnh miêu tả một cá nhân, như hai câu nguồn, thường chỉ nam thanh niên.",
         "UsageNotes": null
       },
       "Examples": {
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Sản phẩm, thành phẩm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "製品（せいひん）có nghĩa là sản phẩm, thành phẩm.",
+        "Explanation": "Chỉ sản phẩm đã được sản xuất hoặc gia công. 商品 nhấn vào vai trò hàng hóa đem bán, còn 製品 nhấn vào sản phẩm được làm ra.",
         "UsageNotes": null
       },
       "Examples": {

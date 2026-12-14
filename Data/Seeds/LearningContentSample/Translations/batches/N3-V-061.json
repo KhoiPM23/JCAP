@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu にっこり tại https://www.tjf.or.jp/hidamari/4_mondou/mondou16.htm, cách đọc 日本 tại https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b171570.htm và trợ từ ね theo https://www.li.ocha.ac.jp/ug/global/mrs/kaja41.pdf#page=5. Thêm ví dụ cho ね cuối câu, phân biệt với 値."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Tại sao, bằng gì",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "何で（なんで）có nghĩa là tại sao, bằng gì.",
+        "Explanation": "Cách hỏi lý do thân mật, tương đương sao hoặc tại sao. Trong câu hỏi về phương tiện, 何で có thể nghĩa là bằng gì, thường cũng đọc なにで.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Bất cứ thứ gì, mọi thứ",
         "PartOfSpeech": "Cụm từ",
-        "Explanation": "何でも（なんでも）có nghĩa là bất cứ thứ gì, mọi thứ.",
+        "Explanation": "Chỉ bất cứ thứ gì hoặc mọi điều thuộc phạm vi đang nói. Có thể dùng với đồ vật, câu hỏi hoặc việc làm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -41,8 +42,8 @@
       "ExternalId": "39dd361425",
       "Fields": {
         "Meaning": "Bằng cách nào đó, xoay xở",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "何とか（なんとか）có nghĩa là bằng cách nào đó, xoay xở.",
+        "PartOfSpeech": "Phó từ, dùng trong 何とかする",
+        "Explanation": "Chỉ xoay xở bằng một cách nào đó. 何とかなる diễn tả niềm tin rằng rồi sẽ có cách, còn 何とかする là tự tìm cách xử lý.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Hợp, trông hợp",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "似合う（にあう）có nghĩa là hợp, trông hợp.",
+        "Explanation": "Chỉ một vật, màu sắc hoặc kiểu dáng trông hợp với người. Người mặc hoặc dùng đi với に.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Không giỏi, ngại, không ưa",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "苦手（にがて）có nghĩa là không giỏi, ngại, không ưa.",
+        "Explanation": "Chỉ điều mình làm không tốt, e ngại hoặc không ưa. ～が苦手だ thường nói về môn học, kỹ năng, món ăn hoặc kiểu tình huống.",
         "UsageNotes": null
       },
       "Examples": {
@@ -85,9 +86,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d0ffc4ad62",
       "Fields": {
-        "Meaning": "Nắm chặt, cầm, lái",
+        "Meaning": "Nắm chặt, cầm nắm, nắm quyền, nặn sushi",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "握る（にぎる）có nghĩa là nắm chặt, cầm, lái.",
+        "Explanation": "Chỉ nắm chặt bằng tay. Theo ngữ cảnh có thể là nắm quyền, cầm lái hoặc nặn sushi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -101,13 +102,13 @@
       "ExternalId": "b115c24eac",
       "Fields": {
         "Meaning": "Ngày, Chủ nhật (viết tắt)",
-        "PartOfSpeech": "Hậu tố",
-        "Explanation": "日（にち）có nghĩa là ngày, Chủ nhật (viết tắt).",
+        "PartOfSpeech": "Hậu tố, trợ số từ",
+        "Explanation": "Đếm ngày hoặc ghi ngày trong tháng, như ２、３日 đọc にさんにち là hai, ba ngày. Trong lịch ghi 土日月, 日 là viết tắt của 日曜.",
         "UsageNotes": null
       },
       "Examples": {
         "74691": "Mở cửa thứ Bảy, Chủ nhật và thứ Hai từ 10 giờ 30 sáng đến 4 giờ chiều.",
-        "207988": "Hai, ba ngày sau tin đó mới đến."
+        "207988": "Phải hai, ba ngày sau tin đó mới đến."
       },
       "SourceHash": "162a2365b23366faa67ededef1656538add026a0e58e34257b4440a75f6da777"
     },
@@ -117,12 +118,12 @@
       "Fields": {
         "Meaning": "Hằng ngày, thường ngày",
         "PartOfSpeech": "Bổ nghĩa với の, Danh từ, phó từ",
-        "Explanation": "日常（にちじょう）có nghĩa là hằng ngày, thường ngày.",
+        "Explanation": "Chỉ sinh hoạt thông thường, diễn ra mỗi ngày. 日常生活 là đời sống hằng ngày.",
         "UsageNotes": null
       },
       "Examples": {
         "122859": "Tập thể dục hằng ngày có lợi cho bạn.",
-        "165597": "Chúng ta biết các sự kiện thường ngày qua báo chí."
+        "165597": "Chúng ta biết những chuyện xảy ra hằng ngày qua báo chí."
       },
       "SourceHash": "d8ff8da8bdbf1ab96275bbb3c03f4bc3528e6a8056a27970ff9f442d0b1c3417"
     },
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Chủ nhật",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "日曜（にちよう）có nghĩa là chủ nhật.",
+        "Explanation": "Dạng rút gọn của 日曜日, Chủ nhật. Thường gặp trong lịch và hội thoại.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,11 +148,11 @@
       "Fields": {
         "Meaning": "Ánh nắng, ánh sáng mặt trời",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "日光（にっこう）có nghĩa là ánh nắng, ánh sáng mặt trời.",
+        "Explanation": "Chỉ ánh sáng mặt trời. 日光に当てる là đặt vật ở nơi có nắng chiếu vào.",
         "UsageNotes": null
       },
       "Examples": {
-        "97911": "Họ đem cuốn sách đó ra phơi nắng.",
+        "97911": "Họ đem cuốn sách đó ra nắng.",
         "220019": "Phòng này ít có ánh nắng chiếu vào."
       },
       "SourceHash": "b155b76a8b0722ba2088e8194764e3663ad9f9c0025584d268f9a88355d3de4b"
@@ -160,9 +161,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "fca12641c2",
       "Fields": {
-        "Meaning": "Mỉm cười, cười tươi",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "にっこり（にっこり）có nghĩa là mỉm cười, cười tươi.",
+        "Meaning": "Mỉm cười, cười tươi (cách cười)",
+        "PartOfSpeech": "Phó từ, có thể đi với と, dùng trong にっこりする",
+        "Explanation": "Miêu tả nụ cười nhẹ hoặc vui vẻ. Hai cách にっこり笑う và にっこりと笑う đều dùng được.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,12 +178,12 @@
       "Fields": {
         "Meaning": "Ban ngày, Nhật–Trung",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "Có thể chỉ ban ngày hoặc Nhật Bản và Trung Quốc tùy ngữ cảnh.",
+        "Explanation": "Có thể chỉ khoảng thời gian ban ngày. Trong 日中合弁 hoặc 日中関係, cùng cách đọc にっちゅう chỉ Nhật Bản và Trung Quốc.",
         "UsageNotes": null
       },
       "Examples": {
         "76285": "Công ty được điều hành dưới hình thức liên doanh Nhật–Trung.",
-        "118382": "Dì anh ấy chăm chó giúp anh ấy vào ban ngày."
+        "118382": "Ban ngày, một người cô của anh ấy chăm chó giúp anh ấy."
       },
       "SourceHash": "39012561214ba3855bd8748eb6d69d95e47ee0289ba7a8ae3e1d56deca34af71"
     },
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Nhật Bản",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "日本（にっぽん）có nghĩa là nhật Bản.",
+        "Explanation": "Tên nước Nhật Bản. Chữ 日本 đều có thể đọc にっぽん hoặc にほん trong cách gọi thông thường.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Vào cửa, vào địa điểm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "入場（にゅうじょう）có nghĩa là vào cửa, vào địa điểm.",
+        "Explanation": "Chỉ việc vào cửa hoặc đi vào địa điểm tổ chức sự kiện. 入場券 là vé vào cửa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -220,13 +221,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "81d5a1e831",
       "Fields": {
-        "Meaning": "Sự nổi tiếng, được ưa chuộng",
+        "Meaning": "Sự nổi tiếng, mức độ được ưa chuộng",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "人気（にんき）có nghĩa là sự nổi tiếng, được ưa chuộng.",
+        "Explanation": "Đọc にんき khi nói về sự ưa chuộng của công chúng. 人気がある là được ưa chuộng. Cách đọc ひとけ chỉ dấu hiệu có người hiện diện.",
         "UsageNotes": null
       },
       "Examples": {
-        "111740": "Không rõ vì sao anh ấy không được ưa chuộng.",
+        "111740": "Không rõ vì sao anh ấy không được nhiều người yêu mến.",
         "144224": "Cô ấy trở nên tự phụ sau khi nổi tiếng."
       },
       "SourceHash": "f65508345553a4e1621d35cd8482ccf65407f165bed155b4795d5d9098dd7c78"
@@ -237,8 +238,8 @@
       "Fields": {
         "Meaning": "Con người, loài người",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "人間（にんげん）có nghĩa là con người, loài người.",
-        "UsageNotes": null
+        "Explanation": "Chỉ con người xét như loài người hoặc như một cá nhân. 人間として là với tư cách một con người.",
+        "UsageNotes": "Câu nguồn về tiếng cười phản ánh một cách nói khái quát."
       },
       "Examples": {
         "103566": "Anh ấy là người có nhân cách tốt.",
@@ -251,8 +252,8 @@
       "ExternalId": "d40e2575e0",
       "Fields": {
         "Meaning": "Rút, bỏ qua, làm đến cùng",
-        "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "抜く（ぬく）có nghĩa là rút, bỏ qua, làm đến cùng.",
+        "PartOfSpeech": "Động từ nhóm 1, tha động từ, động từ bổ trợ",
+        "Explanation": "Chỉ rút một vật ra hoặc bỏ qua một phần, như 朝食を抜く là bỏ bữa sáng. Sau thân động từ, ～抜く nhấn mạnh làm đến cùng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Rụng, tuột, thoát ra",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "抜ける（ぬける）có nghĩa là rụng, tuột, thoát ra.",
+        "Explanation": "Chỉ rời khỏi vị trí, rụng, thoát ra hoặc bị bỏ sót. Trong 頭から抜けない, từ này miêu tả điều cứ ở mãi trong đầu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -282,11 +283,11 @@
       "Fields": {
         "Meaning": "Vải",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "布（ぬの）có nghĩa là vải.",
+        "Explanation": "Chỉ vải hoặc một tấm vải dùng để phủ, lau hay may. 布を広げる là trải vải ra.",
         "UsageNotes": null
       },
       "Examples": {
-        "220078": "So với giá thì tấm vải này có chất lượng tốt.",
+        "220078": "Tấm vải này có chất lượng tốt so với giá.",
         "225371": "Kate trải vải lên bàn."
       },
       "SourceHash": "3221e80ed1cff40a58ddf604f30a602a8ba9daf4a72fbf3494a3e2500984231b"
@@ -295,10 +296,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "20b5089feb",
       "Fields": {
-        "Meaning": "Nhé, nhỉ, này",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "Trợ từ cuối câu hoặc tiếng gọi để thu hút sự chú ý. Câu đầu dùng từ đồng âm 値, nghĩa là giá.",
-        "UsageNotes": null
+        "Meaning": "Nhé, nhỉ, này (trong hội thoại)",
+        "PartOfSpeech": "Trợ từ cuối câu, thán từ",
+        "Explanation": "Ở cuối câu, ね mời người nghe xác nhận, đồng tình hoặc cùng chia sẻ cảm nhận. Ở đầu lời nói, ね hoặc ねぇ có thể là tiếng gọi. Câu nguồn về bức tranh dùng 値（ね）, danh từ chỉ giá.",
+        "UsageNotes": "Ví dụ cho trợ từ cuối câu: 今日は暖かいですね。 → Hôm nay ấm nhỉ."
       },
       "Examples": {
         "113046": "Anh ấy định giá bức tranh đó rất cao.",

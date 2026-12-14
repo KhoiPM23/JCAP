@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 mục và 38 câu nguồn. Mục どう không có câu nguồn.",
-    "Câu 230516 dùng できている theo nghĩa quan hệ tình cảm. Đối chiếu Digital Daijisen tại https://kotobank.jp/word/%E5%87%BA%E6%9D%A5%E3%82%8B-575490"
+    "Câu 230516 dùng できている theo nghĩa quan hệ tình cảm. Đối chiếu Digital Daijisen tại https://kotobank.jp/word/%E5%87%BA%E6%9D%A5%E3%82%8B-575490",
+    "Rà soát lần hai 20 mục và 38 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -117,8 +118,8 @@
       "ExternalId": "90e9410bff",
       "Fields": {
         "Meaning": "Bài kiểm tra, phép thử",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "テスト có thể chỉ bài kiểm tra hoặc việc thử xem thứ gì hoạt động ra sao. Hai câu nguồn nói về bài kiểm tra.",
+        "PartOfSpeech": "Danh từ, động từ với する",
+        "Explanation": "テスト có thể chỉ bài kiểm tra hoặc phép thử. Dùng テストする để nói kiểm tra hoặc thử, như 機械をテストする (chạy thử máy). Hai câu ví dụ dùng nghĩa bài kiểm tra.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,8 +238,8 @@
       "ExternalId": "3c039918ba",
       "Fields": {
         "Meaning": "Điện thoại, cuộc gọi",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "電話（でんわ）chỉ điện thoại hoặc cuộc gọi. 電話をかける là gọi điện, còn 電話に出る là bắt máy.",
+        "PartOfSpeech": "Danh từ, động từ với する",
+        "Explanation": "電話（でんわ）chỉ điện thoại hoặc cuộc gọi. 電話する và 電話をかける đều có nghĩa là gọi điện, còn 電話に出る là bắt máy.",
         "UsageNotes": null
       },
       "Examples": {

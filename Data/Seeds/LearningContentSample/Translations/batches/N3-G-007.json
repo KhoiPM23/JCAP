@@ -3,7 +3,9 @@
   "Level": "N3",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu からこそ tại https://cdn.bunpro.jp/grammar_points/%E3%81%8B%E3%82%89%E3%81%93%E3%81%9D.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "kara-koso",
       "Fields": {
         "Meaning": "Chính vì… nên",
-        "Formation": "Mệnh đề thể thường ＋ からこそ",
+        "Formation": "Mệnh đề thể thường ＋ からこそ\nDanh từ hoặc tính từ đuôi な ở dạng khẳng định hiện tại ＋ だからこそ",
         "Explanation": "Nhấn mạnh rằng lý do được nêu là yếu tố quyết định.",
-        "UsageNotes": null
+        "UsageNotes": "Có thể đưa kết quả lên trước và kết câu bằng ～からこそだ để nhấn mạnh lý do."
       },
       "Examples": {
         "kara-koso:example:1": "Chính vì có gia đình nên tôi mới cố gắng được mỗi ngày.",
@@ -26,13 +28,13 @@
       "ExternalId": "kawari-ni",
       "Fields": {
         "Meaning": "Thay cho, đổi lại",
-        "Formation": "Danh từ ＋ の代わりに／mệnh đề bổ nghĩa ＋ 代わりに",
-        "Explanation": "Diễn tả việc thay người hay hành động, hoặc làm một việc để đổi lấy việc khác.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ の代わりに\nĐộng từ thể thường ＋ 代わりに",
+        "Explanation": "Dùng khi thay thế người, vật hay hành động, hoặc khi bù lại bằng một hành động khác.",
+        "UsageNotes": "Sau danh từ dùng の, như 私の代わりに (thay tôi). バターの代わりに油を使う nói về việc thay thế. 手伝う代わりに có thể mở đầu một điều kiện trao đổi, như «đổi lại việc giúp đỡ thì…»."
       },
       "Examples": {
         "kawari-ni:example:1": "Hôm nay tôi dự họp thay bố.",
-        "kawari-ni:example:2": "Bạn giúp tôi thì đổi lại tôi sẽ mời bạn ăn tối."
+        "kawari-ni:example:2": "Nếu bạn giúp tôi thì tôi sẽ mời bạn ăn tối để đáp lại."
       },
       "SourceHash": "18c2d0ac254206adc708c04d8ac00b93b4840bbd3e7dd906868e13b287480548"
     },
@@ -41,9 +43,9 @@
       "ExternalId": "kangaerarenai",
       "Fields": {
         "Meaning": "Không thể tưởng tượng, khó tin",
-        "Formation": "Danh từ hoặc mệnh đề danh từ hóa ＋ は／が ＋ 考えられない",
-        "Explanation": "Nói điều vượt ngoài khả năng hình dung hoặc khó chấp nhận là có thật.",
-        "UsageNotes": null
+        "Formation": "Danh từ hoặc mệnh đề thể thường ＋ なんて考えられない\nDanh từ hoặc cụm danh từ hóa ＋ は／が ＋ 考えられない",
+        "Explanation": "Dạng phủ định khả năng của 考える dùng như một phản ứng mạnh khi người nói khó hình dung một điều hoặc khó tin nó có thật. なんて làm nổi bật điều khiến người nói bất ngờ.",
+        "UsageNotes": "Mẫu ～なんて考えられない thường bộc lộ phản ứng «không thể tưởng tượng nổi» hoặc «khó tin». Khi dịch, tập trung vào nhận định của người nói về tình huống vừa nhắc."
       },
       "Examples": {
         "kangaerarenai:example:1": "Giờ tôi không thể tưởng tượng cuộc sống thiếu điện thoại thông minh.",
@@ -56,9 +58,9 @@
       "ExternalId": "kankei-ga-aru",
       "Fields": {
         "Meaning": "Có liên quan",
-        "Formation": "A ＋ は ＋ B ＋ と関係がある／関係がない",
+        "Formation": "A は B と関係がある／関係がない\nB に関係がある／関係がない",
         "Explanation": "Nêu mối liên hệ giữa hai sự việc hoặc đối tượng. Phủ định dùng 関係がない.",
-        "UsageNotes": null
+        "UsageNotes": "Có thể thêm tính từ vào trước 関係 để nêu mức độ, như 深い関係がある (có liên hệ mật thiết)."
       },
       "Examples": {
         "kankei-ga-aru:example:1": "Vấn đề đó không liên quan đến tôi.",
@@ -72,12 +74,12 @@
       "Fields": {
         "Meaning": "Hơi, có dấu hiệu",
         "Formation": "Gốc ます hoặc danh từ ＋ 気味（ぎみ）",
-        "Explanation": "Chỉ dấu hiệu nhẹ hoặc một xu hướng mới xuất hiện, thường là điều khiến người nói lưu ý.",
-        "UsageNotes": null
+        "Explanation": "Chỉ tình trạng nhẹ hoặc xu hướng ở mức nhẹ, thường là điều bất lợi như 疲れ気味 (hơi mệt) hay 風邪気味 (hơi có triệu chứng cảm). Có thể nói tình trạng đang thấy ngay lúc này.",
+        "UsageNotes": "気味 nói dấu hiệu ở mức nhẹ, thường là điều bất lợi. Ví dụ, 風邪気味 là có vẻ hơi bị cảm, còn 遅れ気味 nói tiến độ đang hơi chậm so với dự kiến."
       },
       "Examples": {
         "gimi:example:1": "Tôi hơi mệt nên hôm nay sẽ đi ngủ sớm.",
-        "gimi:example:2": "Gần đây tôi có dấu hiệu tăng cân nên thấy lo."
+        "gimi:example:2": "Gần đây tôi có vẻ hơi tăng cân nên thấy lo."
       },
       "SourceHash": "017ea6acb1b58456fd9215c82259b2af3238c16c8b769a18f11c675e357ad971"
     }

@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 từ và 38 câu theo bản Nhật. Mục どれ không có câu nguồn.",
-    "Câu 201917 dùng lại bản dịch ở mục 外."
+    "Câu 201917 dùng lại bản dịch ở mục 外.",
+    "Rà soát lần hai 20 mục và 38 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -14,7 +15,7 @@
         "Meaning": "Dừng, dừng lại",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
         "Explanation": "止まる dùng khi xe hoặc vật đang chuyển động dừng lại.",
-        "UsageNotes": "止める là tha động từ, nghĩa là làm cho dừng."
+        "UsageNotes": "止める là tha động từ, nghĩa là làm cho dừng. 泊まる cũng đọc là とまる và có nghĩa là ở lại qua đêm."
       },
       "Examples": {
         "202936": "Đúng lúc đó xe buýt dừng lại.",
@@ -179,7 +180,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "155413": "Tôi đã tìm thấy cuốn sách làm mất hôm trước.",
+        "155413": "Tôi đã tìm lại được cuốn sách mình làm mất hôm trước.",
         "158950": "Tôi lỡ làm mất bút rồi."
       },
       "SourceHash": "a68f945fb61c65428dcbecc7f1858790c4c0851d1ee5904ec1cd7ef21b0029e6"
@@ -239,7 +240,7 @@
         "UsageNotes": "Hai câu nguồn dùng など để nhấn mạnh trong ngữ cảnh phủ định."
       },
       "Examples": {
-        "198659": "Chẳng tìm thấy chút hơi ấm nào ở đâu cả.",
+        "198659": "Tìm khắp nơi cũng chẳng thấy chút hơi ấm nào.",
         "222937": "Mưa thế này thì chuyện ra ngoài là không thể."
       },
       "SourceHash": "ff2e4c8530ff9a10b5853af9ba8316b5ae4a1128c3219aad21a7f9ee45485805"
@@ -255,7 +256,7 @@
       },
       "Examples": {
         "126933": "Trên Trái Đất có bảy châu lục.",
-        "235014": "Bảy biển là những biển nào?"
+        "235014": "Cụm “bảy vùng biển” chỉ những vùng biển nào?"
       },
       "SourceHash": "3e7a4e2c324c55c41188f10efdeb3501f40705c4d13d108a00974727f19e1801"
     },

@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 越える và 超える theo https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf#page=42, 呼吸 theo https://kotobank.jp/word/呼吸-63654. Bổ sung ví dụ song ngữ cho コード và ゴール. Mục không có câu ví dụ từ nguồn: コード, ゴール."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Tốc độ cao",
         "PartOfSpeech": "Tính từ đuôi な, bổ nghĩa với の, Danh từ",
-        "Explanation": "高速（こうそく）có nghĩa là tốc độ cao.",
+        "Explanation": "Chỉ tốc độ cao hoặc hoạt động diễn ra ở tốc độ cao. 高速で走る là chạy nhanh, 高速道路 là đường cao tốc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,12 +28,12 @@
       "Fields": {
         "Meaning": "Hành động, cách cư xử",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "行動（こうどう）có nghĩa là hành động, cách cư xử.",
+        "Explanation": "Chỉ hành động cụ thể hoặc cách một người xử sự. 行動する là hành động hoặc bắt tay làm việc.",
         "UsageNotes": null
       },
       "Examples": {
         "168033": "Tôi chịu toàn bộ trách nhiệm về hành động này.",
-        "177244": "Bạn bảo chúng tôi hành động như thế."
+        "177244": "Bạn bảo chúng tôi hành động như vậy."
       },
       "SourceHash": "0a7ed6d8e388df5b41cebd321d4d9409bd062c7327dfe569e58ddd97e5cb6cb2"
     },
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Cướp, kẻ cướp, vụ cướp",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "強盗（ごうとう）có nghĩa là cướp, kẻ cướp, vụ cướp.",
+        "Explanation": "Có thể chỉ vụ cướp hoặc người thực hiện vụ cướp, tùy câu. 強盗事件 là vụ án cướp.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,12 +58,12 @@
       "Fields": {
         "Meaning": "Nhà máy, xưởng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "工場（こうば）có nghĩa là nhà máy, xưởng.",
+        "Explanation": "Với cách đọc こうば, từ này thường gợi đến xưởng sản xuất hoặc nơi gia công. 工場 cũng thường đọc こうじょう, cách gọi chung cho nhà máy hoặc cơ sở sản xuất.",
         "UsageNotes": null
       },
       "Examples": {
         "162902": "Bố và anh tôi làm việc ở nhà máy này.",
-        "173736": "Nhà máy không muốn nhận anh ấy."
+        "173736": "Nhà máy không muốn tuyển anh ấy."
       },
       "SourceHash": "9d6adeea345f7e86708e2d4509a450f86d1575b1b0b8ee324ee7b8d2ee279395"
     },
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Hạnh phúc",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "幸福（こうふく）có nghĩa là hạnh phúc.",
+        "Explanation": "Chỉ cảm giác hoặc tình trạng hạnh phúc. 幸福な生活 là cuộc sống hạnh phúc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -86,8 +87,8 @@
       "ExternalId": "41ad5f20ad",
       "Fields": {
         "Meaning": "Công bằng, không thiên vị",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "公平（こうへい）có nghĩa là công bằng, không thiên vị.",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な",
+        "Explanation": "Miêu tả cách đối xử không thiên vị và áp dụng tiêu chuẩn nhất quán. 公平に扱う là đối xử công bằng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Ứng viên, người hoặc phương án được đề cử",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "候補（こうほ）có nghĩa là ứng viên, người hoặc phương án được đề cử.",
+        "Explanation": "Chỉ người hoặc phương án đang được xem xét hay đề cử. 市長候補 là ứng viên cho chức thị trưởng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Cân nhắc, tính đến",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "考慮（こうりょ）có nghĩa là cân nhắc, tính đến.",
+        "Explanation": "Chỉ việc cân nhắc một yếu tố trước khi quyết định. ～を考慮に入れる là tính đến một yếu tố.",
         "UsageNotes": null
       },
       "Examples": {
@@ -130,9 +131,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "5dbb5639ea",
       "Fields": {
-        "Meaning": "Vượt qua, băng qua",
+        "Meaning": "Vượt qua, băng qua, vượt giới hạn",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "越える（こえる）có nghĩa là vượt qua, băng qua.",
+        "Explanation": "Thường dùng khi vượt qua đường biên, núi hoặc chướng ngại. 超える thường dùng khi vượt quá một mức hoặc tiêu chuẩn. Với ranh giới trừu tượng như 限界, có thể gặp cả hai cách viết.",
         "UsageNotes": null
       },
       "Examples": {
@@ -145,9 +146,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "c1f6a386a7",
       "Fields": {
-        "Meaning": "Huấn luyện viên",
+        "Meaning": "Huấn luyện viên, huấn luyện",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "コーチ（コーチ）có nghĩa là huấn luyện viên.",
+        "Explanation": "Là danh từ chỉ người hướng dẫn kỹ thuật hoặc chiến thuật. コーチする là huấn luyện hoặc hướng dẫn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,8 +163,8 @@
       "Fields": {
         "Meaning": "Mã, dây điện, hợp âm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "コード（コード）có nghĩa là mã, dây điện, hợp âm.",
-        "UsageNotes": null
+        "Explanation": "Các từ mượn khác nhau cùng viết là コード. Có thể chỉ mã từ code, dây từ cord hoặc hợp âm từ chord.",
+        "UsageNotes": "Ví dụ bổ sung: 画面に表示されたコードを入力してください。 → Hãy nhập mã hiển thị trên màn hình.\n電源コードを抜いてください。 → Hãy rút dây nguồn.\nギターでこのコードを弾く。 → Tôi chơi hợp âm này trên đàn ghi-ta."
       },
       "Examples": {},
       "SourceHash": "cb3a9e54985be87507cea95e520db4fec46b5c4ec76495405a9da728c983d0ea"
@@ -174,7 +175,7 @@
       "Fields": {
         "Meaning": "Băng, nước đá",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "氷（こおり）có nghĩa là băng, nước đá.",
+        "Explanation": "Chỉ nước ở thể rắn, như đá viên hoặc băng bao phủ mặt nước. 氷が張る là có một lớp băng đóng trên bề mặt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -189,7 +190,7 @@
       "Fields": {
         "Meaning": "Đóng băng, đông cứng",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "凍る（こおる）có nghĩa là đóng băng, đông cứng.",
+        "Explanation": "Chỉ nước hoặc chất lỏng đóng băng, hoặc một vật đông cứng vì lạnh. 凍っている diễn tả trạng thái đã đông và vẫn còn đông.",
         "UsageNotes": null
       },
       "Examples": {
@@ -202,10 +203,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "4f77e1d360",
       "Fields": {
-        "Meaning": "Đích, khung thành, bàn thắng",
+        "Meaning": "Đích, mục tiêu, khung thành, bàn thắng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "ゴール（ゴール）có nghĩa là đích, khung thành, bàn thắng.",
-        "UsageNotes": null
+        "Explanation": "Chỉ đích đến, mục tiêu hoặc khung thành và bàn thắng trong thể thao. ゴールする thường có nghĩa là về đích hoặc ghi bàn tùy môn.",
+        "UsageNotes": "Ví dụ bổ sung: 二人はほぼ同時にゴールした。 → Hai người về đích gần như cùng lúc.\n試合終了の直前にゴールを決めた。 → Một bàn thắng được ghi ngay trước khi trận đấu kết thúc."
       },
       "Examples": {},
       "SourceHash": "66df57b33efd4a34dd8e08449fc4d62f1c0704e0c93404bf3832e8f024fb0e12"
@@ -216,7 +217,7 @@
       "Fields": {
         "Meaning": "Hiểu lầm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "誤解（ごかい）có nghĩa là hiểu lầm.",
+        "Explanation": "Chỉ việc hiểu sai ý người khác hoặc hiểu sai một tình huống. 誤解を解く là giải tỏa hiểu lầm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -229,9 +230,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "76f3332f8f",
       "Fields": {
-        "Meaning": "Việc học ngoại ngữ, khả năng ngoại ngữ",
+        "Meaning": "Việc học ngoại ngữ, ngoại ngữ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "語学（ごがく）có nghĩa là việc học ngoại ngữ, khả năng ngoại ngữ.",
+        "Explanation": "Chỉ việc học ngoại ngữ hoặc lĩnh vực ngoại ngữ nói chung. 語学の能力 là khả năng ngoại ngữ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -244,14 +245,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "f9c7285539",
       "Fields": {
-        "Meaning": "Hơi thở, hô hấp, nhịp",
+        "Meaning": "Hơi thở, hô hấp, nhịp phối hợp, cách làm cho đúng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "Ngoài hơi thở, 呼吸 có thể chỉ nhịp hoặc cách phối hợp để thực hiện một việc.",
+        "Explanation": "Ngoài việc hít thở, từ này có thể chỉ nhịp phối hợp giữa người với người hoặc cách thực hiện một việc cho đúng. 呼吸を飲み込む là nắm được cách làm.",
         "UsageNotes": null
       },
       "Examples": {
         "107541": "Anh ấy thấy khó thở.",
-        "189164": "Tôi mãi chưa nắm được cái nhịp của phát âm tiếng Anh."
+        "189164": "Tôi mãi vẫn chưa nắm được cách phát âm tiếng Anh cho đúng."
       },
       "SourceHash": "aa859bb78ad05d315233ffbf2367635ee2d57737c973fe79807141715d22a8ec"
     },
@@ -261,7 +262,7 @@
       "Fields": {
         "Meaning": "Quê hương, quê nhà",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "故郷（こきょう）có nghĩa là quê hương, quê nhà.",
+        "Explanation": "Chỉ nơi mình sinh ra, lớn lên hoặc gắn bó như quê nhà. 故郷に帰る là trở về quê.",
         "UsageNotes": null
       },
       "Examples": {
@@ -276,7 +277,7 @@
       "Fields": {
         "Meaning": "Rất, hết sức",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "極（ごく）có nghĩa là rất, hết sức.",
+        "Explanation": "Đứng trước từ chỉ mức độ hoặc tính chất để nhấn mạnh là rất, hết sức. Trong hai câu ví dụ, ごく bổ nghĩa cho 小さな và ささいな.",
         "UsageNotes": null
       },
       "Examples": {
@@ -289,9 +290,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "cd17a14f44",
       "Fields": {
-        "Meaning": "Quốc ngữ, môn tiếng Nhật",
+        "Meaning": "Ngôn ngữ quốc gia, môn tiếng Nhật ở Nhật Bản",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Trong trường học Nhật Bản, 国語 là môn tiếng Nhật dành cho người học trong hệ phổ thông.",
+        "Explanation": "Chỉ ngôn ngữ của một quốc gia. Trong nhà trường Nhật Bản, 国語 là môn học về tiếng Nhật và văn học dành cho học sinh phổ thông.",
         "UsageNotes": null
       },
       "Examples": {

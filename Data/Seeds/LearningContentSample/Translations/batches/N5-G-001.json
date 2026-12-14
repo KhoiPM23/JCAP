@@ -7,7 +7,8 @@
     "あげる: bổ sung trường hợp người thứ ba cho người thứ ba, tránh quy tắc sai rằng người cho luôn phải là người nói.",
     "一番: không lặp lại khẳng định quá tuyệt đối trong nguồn rằng chỉ được dùng khi có ít nhất ba đối tượng. Phần giải thích tập trung vào mức cao nhất trong phạm vi so sánh.",
     "いつも: không dịch câu ghi chú nguồn thành 今日 tương đương 'lần này'; 今日 là hôm nay, không phải từ thay thế chung cho 今度.",
-    "Đối chiếu hướng cho/nhận của あげる với NINJAL: https://www2.ninjal.ac.jp/verbhandbook/headwords/あげる.html ."
+    "Đối chiếu hướng cho/nhận của あげる với NINJAL: https://www2.ninjal.ac.jp/verbhandbook/headwords/あげる.html .",
+    "Rà soát lần hai 5 mục và 10 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -50,7 +51,7 @@
         "UsageNotes": "Khi tính từ な bổ nghĩa cho danh từ phía sau, vẫn cần な, như 一番静かな部屋 (căn phòng yên tĩnh nhất). Khi so sánh trực tiếp hai lựa chọn, có thể dùng AよりBのほうが… hoặc AとBと、どちらが… ."
       },
       "Examples": {
-        "ichiban:example:1": "Ở cửa hàng này, chiếc bánh này ngon nhất.",
+        "ichiban:example:1": "Chiếc bánh này ngon nhất cửa hàng.",
         "ichiban:example:2": "Núi Phú Sĩ là ngọn núi cao nhất Nhật Bản."
       },
       "SourceHash": "a83ffdcc2e89b2c90667bd3bca0d99173af81451e1def05e92127e37440d8538"
@@ -80,7 +81,7 @@
         "UsageNotes": "いつも không chỉ một lần cụ thể. 今度 có thể chỉ lần này hoặc lần tới tùy ngữ cảnh; 今日 có nghĩa là hôm nay. Không dùng các từ đó thay cho いつも khi muốn nói về thói quen."
       },
       "Examples": {
-        "itsumo:example:1": "Chị gái tôi lúc nào cũng tràn đầy sức sống.",
+        "itsumo:example:1": "Chị tôi lúc nào cũng khỏe khoắn.",
         "itsumo:example:2": "Tôi luôn đi học bằng xe buýt."
       },
       "SourceHash": "964a8396c9f8691e84199e0f353bfab1c1959219e12e2d01f6fa499b70bfba52"

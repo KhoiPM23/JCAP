@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 mục và 39 câu nguồn. しょうゆ có một câu.",
-    "Dùng lại bản dịch câu 172985 từ mục 黒."
+    "Dùng lại bản dịch câu 172985 từ mục 黒.",
+    "Rà soát lần hai 20 mục và 39 ví dụ tiếng Nhật theo dữ liệu nguồn. Đối chiếu từ loại của 授業 và 丈夫 theo デジタル大辞泉: https://kotobank.jp/word/授業-77577 và https://kotobank.jp/word/丈夫-533120 ."
   ],
   "Entries": [
     {
@@ -72,8 +73,8 @@
       "ExternalId": "5bae559507",
       "Fields": {
         "Meaning": "Tiết học, buổi học, giờ học",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "授業（じゅぎょう）chỉ giờ dạy và học. 授業の終わり là cuối buổi học, còn 授業をさぼる là trốn học.",
+        "PartOfSpeech": "Danh từ, động từ với する",
+        "Explanation": "授業（じゅぎょう）chỉ giờ dạy và học. 授業する nói về việc đứng lớp của người dạy. 授業をさぼる là trốn buổi học.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "ExternalId": "50525927ee",
       "Fields": {
         "Meaning": "Bền, chắc, khỏe mạnh",
-        "PartOfSpeech": "Tính từ đuôi な, danh từ",
+        "PartOfSpeech": "Tính từ đuôi な",
         "Explanation": "丈夫（じょうぶ）tả vật chắc bền hoặc người có thể chất khỏe mạnh. 丈夫なロープ là dây thừng chắc.",
         "UsageNotes": null
       },
@@ -152,7 +153,7 @@
       },
       "Examples": {
         "145790": "Nhà ăn mở cửa lúc mấy giờ?",
-        "145792": "Nhà ăn phục vụ theo hình thức tự phục vụ."
+        "145792": "Nhà ăn đó theo hình thức tự phục vụ."
       },
       "SourceHash": "07fa4358587aebbf46baef70448d09c3052a6ca62ca9cc5342b296cde1a4f295"
     },
@@ -280,9 +281,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ce75057c4c",
       "Fields": {
-        "Meaning": "Ngay, lập tức, chẳng bao lâu",
+        "Meaning": "Ngay, lập tức; chẳng bao lâu; ngay sát",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "すぐ chỉ việc xảy ra ngay hoặc sau một khoảng ngắn. すぐわかる nghĩa là nhận ra ngay, còn 雨がすぐあがる là mưa sắp tạnh.",
+        "Explanation": "すぐ chỉ việc xảy ra ngay hoặc sau một khoảng ngắn, như すぐに帰る (về ngay). Khi nói về vị trí, すぐそば nghĩa là ngay sát, ngay bên cạnh.",
         "UsageNotes": null
       },
       "Examples": {

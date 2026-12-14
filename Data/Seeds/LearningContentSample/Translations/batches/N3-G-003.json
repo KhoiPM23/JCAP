@@ -3,17 +3,19 @@
   "Level": "N3",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu 一方で tại https://yatomonkey-nihongo.com/entry/jlpt-n3-44.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
       "SourceKey": "nihongo-mono",
       "ExternalId": "ichido-ni",
       "Fields": {
-        "Meaning": "Cùng lúc, trong một lần",
+        "Meaning": "Cùng một lúc, trong một lượt",
         "Formation": "一度に ＋ động từ",
-        "Explanation": "Gộp nhiều việc hoặc nhiều đối tượng vào một lần thực hiện.",
-        "UsageNotes": null
+        "Explanation": "Gộp nhiều việc hoặc nhiều đối tượng vào cùng một lượt. 一度に料理を運ぶ có thể là mang nhiều món ra cùng một lượt.",
+        "UsageNotes": "一度に nhấn mạnh nhiều việc được làm trong cùng một lượt. 一気に nhấn mạnh việc diễn ra liền một mạch. Nếu chỉ đếm «một lần», có thể dùng 一度."
       },
       "Examples": {
         "ichido-ni:example:1": "Xin đừng giao nhiều việc đến thế cùng một lúc.",
@@ -26,9 +28,9 @@
       "ExternalId": "ittai",
       "Fields": {
         "Meaning": "Rốt cuộc, thế nào mà",
-        "Formation": "一体 ＋ câu hỏi có từ để hỏi",
+        "Formation": "一体 ＋ câu hỏi có từ để hỏi như 何／誰／どこ／どうして",
         "Explanation": "Nhấn mạnh sự băn khoăn, ngạc nhiên hoặc sốt ruột trong câu hỏi.",
-        "UsageNotes": null
+        "UsageNotes": "Dịch tùy ngữ cảnh. 一体どこ có thể là «rốt cuộc ở đâu», còn 一体なぜ có thể là «tại sao lại…»."
       },
       "Examples": {
         "ittai:example:1": "Rốt cuộc vì sao lại thành ra thế này?",
@@ -43,7 +45,7 @@
         "Meaning": "Cứ ngày càng, tiếp tục theo một chiều",
         "Formation": "Động từ thể từ điển ＋ 一方だ",
         "Explanation": "Diễn tả một sự thay đổi tiếp tục theo cùng một hướng.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng với động từ chỉ biến đổi có thể tiếp tục tăng, giảm hoặc tiến triển, chẳng hạn 増える và 悪くなる. Thường dùng cho xu hướng đáng lo."
       },
       "Examples": {
         "ippou-da:example:1": "Gần đây giá cả cứ tăng mãi.",
@@ -56,13 +58,13 @@
       "ExternalId": "ippou-de",
       "Fields": {
         "Meaning": "Trong khi, mặt khác",
-        "Formation": "Mệnh đề bổ nghĩa ＋ 一方で",
-        "Explanation": "Đặt cạnh hai mặt khác nhau của một việc hoặc đối chiếu hai chủ thể.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường ＋ 一方（で）\nTính từ đuôi な ＋ な／である ＋ 一方（で）\nDanh từ ＋ である ＋ 一方（で）",
+        "Explanation": "Đặt hai sự thật cạnh nhau để chỉ hai mặt của cùng một việc hoặc sự khác biệt giữa hai đối tượng.",
+        "UsageNotes": "一方で đặt hai sự thật cạnh nhau để đối chiếu, như công việc vất vả nhưng đáng làm. Động từ thể từ điển ＋ 一方だ nói một xu hướng cứ tiếp diễn theo một hướng."
       },
       "Examples": {
-        "ippou-de:example:1": "Anh trai vui vẻ, trong khi em trai rất trầm.",
-        "ippou-de:example:2": "Công việc này vất vả nhưng cũng đáng làm."
+        "ippou-de:example:1": "Anh trai thì vui vẻ, còn em trai rất trầm tính.",
+        "ippou-de:example:2": "Công việc này vất vả nhưng cũng đáng công sức bỏ ra."
       },
       "SourceHash": "8d070fb9a7d2e9d629140a1f04dda1cbd56870e4239a3ab2636e0dc2528ce0e0"
     },
@@ -70,10 +72,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "ue-de",
       "Fields": {
-        "Meaning": "Sau khi đã, trong quá trình",
-        "Formation": "Động từ thể た ＋ 上で／động từ thể từ điển ＋ 上で",
-        "Explanation": "Dạng た nêu bước cần làm trước. Dạng từ điển có thể nêu phạm vi hay điều quan trọng khi thực hiện một việc.",
-        "UsageNotes": null
+        "Meaning": "Sau khi đã, khi làm, để làm",
+        "Formation": "Động từ thể た ＋ 上で／danh từ chỉ hành động ＋ の上で\nĐộng từ thể từ điển ＋ 上で",
+        "Explanation": "Dạng thể た hoặc danh từ chỉ hành động nêu bước cần làm trước khi thực hiện việc tiếp theo. Dạng thể từ điển nêu phạm vi hoặc điều quan trọng để thực hiện một việc.",
+        "UsageNotes": "確認した上で là sau khi đã kiểm tra. 学ぶ上で大切だ là quan trọng đối với việc học."
       },
       "Examples": {
         "ue-de:example:1": "Tôi sẽ trả lời sau khi bàn kỹ với gia đình.",

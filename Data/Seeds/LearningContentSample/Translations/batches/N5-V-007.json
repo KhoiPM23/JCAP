@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Rà soát 20 mục và 40 câu ví dụ theo nguyên bản Nhật.",
-    "Hai câu dưới mục 伯母さん dùng chữ 叔母さん. Ghi chú cách dùng từng chữ dựa trên Digital Daijisen: https://kotobank.jp/word/%E4%BC%AF%E6%AF%8D-453869"
+    "Hai câu dưới mục 伯母さん dùng chữ 叔母さん. Ghi chú cách dùng từng chữ dựa trên Digital Daijisen: https://kotobank.jp/word/%E4%BC%AF%E6%AF%8D-453869",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo bản ghi nguồn."
   ],
   "Entries": [
     {
@@ -48,7 +49,7 @@
       },
       "Examples": {
         "76824": "Chào buổi sáng. Tôi xới cơm cho bạn nhé?",
-        "193149": "Chào Tom, buổi sáng tốt lành!"
+        "193149": "Chào buổi sáng, Tom!"
       },
       "SourceHash": "89a42adfd95ca9b05cfc3484e735070ec1f04a3dc0a4c36bfe71281cc104e647"
     },
@@ -302,7 +303,7 @@
         "UsageNotes": "１日おきに nghĩa là cách một ngày, tức hai ngày một lần."
       },
       "Examples": {
-        "216415": "Jane đã ra ngoài mua đồ.",
+        "216415": "Jane đang ở ngoài mua đồ.",
         "235706": "Tôi đi mua đồ cách ngày."
       },
       "SourceHash": "a65d116572d8559ca3389da6011872d3b610671831300c490f9d90380063f7e4"

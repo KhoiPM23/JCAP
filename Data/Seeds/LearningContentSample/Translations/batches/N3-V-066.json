@@ -3,16 +3,17 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Phân biệt 張る và 貼る theo https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/shoiinkai/iinkai_07/pdf/shiryo_2.pdf#page=26. Bổ sung ví dụ cho バン. Mục không có câu ví dụ từ nguồn: バン."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "a38cde5655",
       "Fields": {
-        "Meaning": "Lược bỏ, tiết kiệm công",
+        "Meaning": "Lược bỏ, giảm bớt",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "省く（はぶく）có nghĩa là lược bỏ, tiết kiệm công.",
+        "Explanation": "Chỉ bỏ phần không cần thiết hoặc cắt bớt công sức, thời gian. 手間を省く là giảm công phải bỏ ra.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,12 +28,12 @@
       "Fields": {
         "Meaning": "Cảnh, tình huống",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "場面（ばめん）có nghĩa là cảnh, tình huống.",
+        "Explanation": "Chỉ cảnh trong phim, vở diễn, truyện hoặc tình huống cụ thể trong đời sống.",
         "UsageNotes": null
       },
       "Examples": {
         "154810": "Tôi đặc biệt thích cảnh này.",
-        "214090": "Họ chiếu cảnh đó ở chế độ quay chậm."
+        "214090": "Họ chiếu cảnh đó bằng hiệu ứng quay chậm."
       },
       "SourceHash": "74a923a756d23050e68c3396ca945c26266d8a662019dbaa1e3a507249239a3a"
     },
@@ -42,11 +43,11 @@
       "Fields": {
         "Meaning": "Cánh đồng, bãi đất",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "原（はら）có nghĩa là cánh đồng, bãi đất.",
+        "Explanation": "Chỉ vùng đất trống hoặc rộng và khá bằng phẳng. Trong 草原, chữ 原 là phần chỉ đồng cỏ.",
         "UsageNotes": null
       },
       "Examples": {
-        "152060": "Bãi đất nơi chúng tôi thường chơi bóng chày giờ đã chật kín nhà."
+        "152060": "Bãi đất từng là chỗ chúng tôi hay chơi bóng chày giờ đã chật kín nhà cửa."
       },
       "SourceHash": "202ee06197161821f73248ada6d013869a310604a408ea587929ecce55b67966"
     },
@@ -56,7 +57,7 @@
       "Fields": {
         "Meaning": "Bụng, ý nghĩ trong lòng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "腹（はら）có nghĩa là bụng, ý nghĩ trong lòng.",
+        "Explanation": "Chỉ bụng, thường gặp trong lời nói đời thường. Trong thành ngữ, có thể chỉ suy nghĩ hoặc ý định giấu trong lòng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -69,9 +70,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3e3a15d22b",
       "Fields": {
-        "Meaning": "Kim, lưỡi câu",
+        "Meaning": "Kim, kim đồng hồ, lưỡi câu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "針（はり）có nghĩa là kim, lưỡi câu.",
+        "Explanation": "Chỉ vật mảnh có đầu nhọn hoặc bộ phận hình kim. Trong ngữ cảnh câu cá, 針 thường chỉ lưỡi câu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -85,8 +86,8 @@
       "ExternalId": "c5af695d0b",
       "Fields": {
         "Meaning": "Căng, giăng, dựng",
-        "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "張る（はる）có nghĩa là căng, giăng, dựng.",
+        "PartOfSpeech": "Động từ nhóm 1, tự động từ và tha động từ",
+        "Explanation": "Chỉ căng dây, giăng bạt hoặc dựng lều. Khi vật tự căng lên, từ này dùng như tự động từ. Với nghĩa dán giấy hay dán nhãn, thường dùng chữ 貼る.",
         "UsageNotes": null
       },
       "Examples": {
@@ -99,10 +100,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "cb012edb7f",
       "Fields": {
-        "Meaning": "Xe van, tiếng đùng",
+        "Meaning": "Xe van, tiếng đùng hoặc rầm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "バン（バン）có nghĩa là xe van, tiếng đùng.",
-        "UsageNotes": null
+        "Explanation": "Có thể chỉ xe van chở người hoặc hàng. Dùng như từ tượng thanh, バン hoặc バンと mô tả tiếng va đập lớn.",
+        "UsageNotes": "Ví dụ bổ sung: 白いバンで荷物を運ぶ。 → Chở hàng bằng xe van màu trắng.\nドアがバンと閉まった。 → Cánh cửa sập lại đánh rầm."
       },
       "Examples": {},
       "SourceHash": "74114cacd92363fe63b5393ca588fdffec2d328cea4c38962da3c4991722e2e2"
@@ -113,7 +114,7 @@
       "Fields": {
         "Meaning": "Lượt, số thứ tự",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "番（ばん）có nghĩa là lượt, số thứ tự.",
+        "Explanation": "Đứng sau số để xếp thứ tự như １０番ホーム. Khi đứng riêng, 番 có thể chỉ lượt hoặc phiên trực.",
         "UsageNotes": null
       },
       "Examples": {
@@ -128,11 +129,11 @@
       "Fields": {
         "Meaning": "Phạm vi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "範囲（はんい）có nghĩa là phạm vi.",
+        "Explanation": "Chỉ phạm vi hoặc giới hạn mà một việc được phép thực hiện. ～の範囲で nghĩa là trong phạm vi ～.",
         "UsageNotes": null
       },
       "Examples": {
-        "149809": "Hãy sống trong phạm vi thu nhập của mình.",
+        "149809": "Hãy chi tiêu trong giới hạn thu nhập của mình.",
         "204735": "Phạm vi và hình dạng của chúng chưa rõ."
       },
       "SourceHash": "5193c01f35759b2fd263602f0862b52454d9f2709a7c6d8ab58151333c9d1bd9"
@@ -143,7 +144,7 @@
       "Fields": {
         "Meaning": "Chống đối, phản kháng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "反抗（はんこう）có nghĩa là chống đối, phản kháng.",
+        "Explanation": "Chỉ việc chống đối người có quyền hoặc quy tắc đang được áp đặt. ～に反抗する là phản kháng lại ai hoặc điều gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -156,14 +157,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "5c93fedd45",
       "Fields": {
-        "Meaning": "Tội phạm, hành vi phạm tội",
+        "Meaning": "Tội ác, hành vi phạm tội, tội phạm (hiện tượng)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "犯罪（はんざい）có nghĩa là tội phạm, hành vi phạm tội.",
+        "Explanation": "Chỉ hành vi phạm tội hoặc hiện tượng tội phạm. Người gây án thường gọi là 犯人.",
         "UsageNotes": null
       },
       "Examples": {
         "85173": "Nghèo đói thường là nguyên nhân dẫn đến tội phạm.",
-        "141259": "Chiến tranh là tội ác chống lại loài người."
+        "141259": "Chiến tranh là một tội ác đối với nhân loại."
       },
       "SourceHash": "8db12b740b42c814245635082f2f5890997c1ddb46944d83ec242159ba84315c"
     },
@@ -173,12 +174,12 @@
       "Fields": {
         "Meaning": "Đẹp trai",
         "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "ハンサム（ハンサム）có nghĩa là đẹp trai.",
+        "Explanation": "Từ mượn chỉ vẻ ngoài đẹp trai, thường dùng cho nam giới. ハンサムな人 là người đẹp trai.",
         "UsageNotes": null
       },
       "Examples": {
         "87220": "Cô ấy nói anh ấy đẹp trai.",
-        "231277": "Nhìn cậu con trai đẹp trai kia kìa."
+        "231277": "Nhìn cậu bé đẹp trai kia kìa."
       },
       "SourceHash": "ceb358e3a8e566840212f06682757829f7d420a2c20baeeed904c32d4e2a4ddd"
     },
@@ -186,9 +187,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3b88931b34",
       "Fields": {
-        "Meaning": "Phán đoán, đánh giá",
+        "Meaning": "Phán đoán, đánh giá, đưa ra nhận định",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "判断（はんだん）có nghĩa là phán đoán, đánh giá.",
+        "Explanation": "Chỉ xem xét thông tin rồi đánh giá hoặc quyết định. ～から判断する là nhận định dựa vào ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -203,7 +204,7 @@
       "Fields": {
         "Meaning": "Thủ phạm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "犯人（はんにん）có nghĩa là thủ phạm.",
+        "Explanation": "Chỉ người thực hiện hành vi phạm tội hoặc bị xem là thủ phạm trong câu chuyện. 犯人が捕まる là thủ phạm bị bắt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -216,9 +217,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "f568334fa2",
       "Fields": {
-        "Meaning": "Bán hàng, kinh doanh",
+        "Meaning": "Việc bán, bán hàng, cung cấp để bán",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "販売（はんばい）có nghĩa là bán hàng, kinh doanh.",
+        "Explanation": "Chỉ việc bán sản phẩm hay dịch vụ. 販売する là bán, còn 販売中 là đang mở bán.",
         "UsageNotes": null
       },
       "Examples": {
@@ -231,14 +232,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "de6ed799d8",
       "Fields": {
-        "Meaning": "Đèn, ánh đèn",
+        "Meaning": "Ánh đèn, ngọn đèn (đọc ひ)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "灯（ひ）có nghĩa là đèn, ánh đèn.",
+        "Explanation": "Chỉ ánh sáng hoặc ngọn đèn đang thắp. 灯がともる là đèn sáng lên hoặc có ánh đèn.",
         "UsageNotes": null
       },
       "Examples": {
         "140398": "Có ánh đèn bên cửa sổ.",
-        "226242": "Bướm đêm tụ quanh đèn."
+        "226242": "Bướm đêm tụ về phía ánh đèn."
       },
       "SourceHash": "827de84ec42437e1984ead60bfdad79b7dbf76f26c8ead74bb155787cfb25ba9"
     },
@@ -248,7 +249,7 @@
       "Fields": {
         "Meaning": "Bia",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ビール（ビール）có nghĩa là bia.",
+        "Explanation": "Chỉ bia. アルコール分 là tỷ lệ cồn có trong đồ uống.",
         "UsageNotes": null
       },
       "Examples": {
@@ -262,12 +263,12 @@
       "Fields": {
         "Meaning": "Thiệt hại, tổn thất",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "被害（ひがい）có nghĩa là thiệt hại, tổn thất.",
+        "Explanation": "Chỉ thiệt hại do sự cố, thiên tai hay tội phạm gây ra. 被害を受ける là chịu thiệt hại.",
         "UsageNotes": null
       },
       "Examples": {
         "137777": "Bão gây thiệt hại lớn.",
-        "137781": "Bão gây thiệt hại lớn cho mùa màng."
+        "137781": "Cơn bão gây thiệt hại lớn cho cây trồng."
       },
       "SourceHash": "727de9de98967bfefd53ec11efdc46d0b6019d3287fbc9ffd4ae5a448c3091e4"
     },
@@ -277,7 +278,7 @@
       "Fields": {
         "Meaning": "So sánh",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "比較（ひかく）có nghĩa là so sánh.",
+        "Explanation": "Chỉ đặt hai hay nhiều đối tượng cạnh nhau để xem điểm giống và khác. AをBと比較する là so sánh A với B.",
         "UsageNotes": null
       },
       "Examples": {
@@ -292,7 +293,7 @@
       "Fields": {
         "Meaning": "Cán, đâm phải bằng xe",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "轢く（ひく）có nghĩa là cán, đâm phải bằng xe.",
+        "Explanation": "Chỉ xe đâm phải hoặc cán người, động vật. Trong kiểu bị động, 車にひかれる là bị xe đâm hoặc cán tùy tình huống.",
         "UsageNotes": null
       },
       "Examples": {

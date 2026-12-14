@@ -4,7 +4,8 @@
   "Level": "N3",
   "ReviewNotes": [
     "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
-    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: 524a699a99."
+    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: 524a699a99.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Bổ sung ví dụ cho ほぼ, 濠, 間 và マイク. Đối chiếu まあ theo phân tích tại https://koara.lib.keio.ac.jp/xoonips/modules/xoonips/download.php/AN00072643-01210002-0128.pdf?file_id=165334#page=2 và 濠 tại https://kotobank.jp/ejword/moat. Mục không có câu ví dụ từ nguồn: ほぼ, 濠."
   ],
   "Entries": [
     {
@@ -13,7 +14,7 @@
       "Fields": {
         "Meaning": "Má",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "頬（ほほ）có nghĩa là má.",
+        "Explanation": "Chỉ má, phần bên mặt. Có thể đọc ほほ hoặc ほお tùy cách nói.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,8 +28,8 @@
       "Fields": {
         "Meaning": "Gần như, xấp xỉ",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "ほぼ（ほぼ）có nghĩa là gần như, xấp xỉ.",
-        "UsageNotes": null
+        "Explanation": "Chỉ mức gần đúng một con số hoặc gần như trọn một tổng thể. ほぼ全員 là gần như tất cả mọi người.",
+        "UsageNotes": "Ví dụ bổ sung: 準備はほぼ終わった。 → Việc chuẩn bị gần như xong rồi."
       },
       "Examples": {},
       "SourceHash": "ec5b72cb800237f6ac1da8492bf9d01f48c51d052306a0295359142f1aa9718a"
@@ -39,12 +40,12 @@
       "Fields": {
         "Meaning": "Mỉm cười",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "微笑む（ほほえむ）có nghĩa là mỉm cười.",
+        "Explanation": "Chỉ nở nụ cười nhẹ. ～に微笑む là mỉm cười với ai hoặc hướng về ai.",
         "UsageNotes": null
       },
       "Examples": {
         "87104": "Cô ấy mỉm cười đón tôi.",
-        "155516": "Thấy em bé là tôi không nhịn được cười."
+        "155516": "Cứ thấy em bé là tôi lại bất giác mỉm cười."
       },
       "SourceHash": "58820802d869e3a30ef908c09273bce7aa280ea2c7c8ffac0d056edfc384ce1d"
     },
@@ -54,8 +55,8 @@
       "Fields": {
         "Meaning": "Hào, hào nước",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "濠（ほり）có nghĩa là hào, hào nước.",
-        "UsageNotes": null
+        "Explanation": "Chỉ hào nước, thường bao quanh thành hoặc cung điện. Có thể gặp cách viết 堀 khi nói về hào nói chung.",
+        "UsageNotes": "Ví dụ bổ sung: 城の周りには深い濠がある。 → Xung quanh tòa thành có một hào nước sâu."
       },
       "Examples": {},
       "SourceHash": "fde52f6571fd17fad6df67a4cff71bffe4081de2bf755498a6d1d5ea43cd3cca"
@@ -66,11 +67,11 @@
       "Fields": {
         "Meaning": "Chính người đó, đương sự",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "本人（ほんにん）có nghĩa là chính người đó, đương sự.",
+        "Explanation": "Chỉ chính người đang được nói đến, tức đương sự. 本人確認 là xác minh danh tính của chính người đó.",
         "UsageNotes": null
       },
       "Examples": {
-        "137840": "Xin chính anh chị đến thay vì cử người đại diện.",
+        "137840": "Xin anh/chị đích thân đến. Vui lòng đừng cử người đại diện.",
         "231389": "Chính bạn phải nói với cô ấy."
       },
       "SourceHash": "5c3e7958666a287e09cf21ac3aa3981a79f010c65bc6635af6a01aba0e81b649"
@@ -79,9 +80,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3067b8986a",
       "Fields": {
-        "Meaning": "Đồ thật, hàng thật",
+        "Meaning": "Đồ thật, hàng thật, thật sự",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "本物（ほんもの）có nghĩa là đồ thật, hàng thật.",
+        "Explanation": "Chỉ vật thật, hàng chính hiệu hoặc đối tượng thực tế thay cho bản sao và đồ chơi. 本物のダイヤ là kim cương thật.",
         "UsageNotes": null
       },
       "Examples": {
@@ -95,8 +96,8 @@
       "ExternalId": "20410e72ff",
       "Fields": {
         "Meaning": "Lơ đãng, mơ hồ",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "ぼんやり（ぼんやり）có nghĩa là lơ đãng, mơ hồ.",
+        "PartOfSpeech": "Phó từ, có thể đi với と, dùng trong ぼんやりする",
+        "Explanation": "Có thể chỉ hình ảnh, ánh sáng mờ hoặc trạng thái không tập trung. ぼんやりした明かり là ánh đèn lờ mờ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -109,10 +110,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "8421f715e7",
       "Fields": {
-        "Meaning": "Khoảng, lúc, thời gian giữa hai việc",
+        "Meaning": "Khoảng, quãng ngắt, lúc, gian phòng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "鬼の居ぬ間に洗濯 là thành ngữ nói việc tranh thủ thư giãn khi người khiến mình dè chừng đi vắng.",
-        "UsageNotes": null
+        "Explanation": "Đọc ま khi chỉ khoảng trống, quãng ngắt hoặc gian phòng. Một số cụm cố định dùng 間 để chỉ lúc xảy ra việc, như 鬼の居ぬ間に洗濯.",
+        "UsageNotes": "Ví dụ bổ sung: 彼女は少し間をおいて答えた。 → Cô ấy ngừng một lát rồi trả lời."
       },
       "Examples": {
         "182946": "Tranh thủ giặt giũ lúc quỷ đi vắng."
@@ -124,8 +125,8 @@
       "ExternalId": "440279fbf1",
       "Fields": {
         "Meaning": "Ồ, thôi nào, cũng tạm",
-        "PartOfSpeech": "Phó từ",
-        "Explanation": "まあ（まあ）có nghĩa là ồ, thôi nào, cũng tạm.",
+        "PartOfSpeech": "Thán từ, phó từ",
+        "Explanation": "Đứng đầu câu để biểu lộ ngạc nhiên, trấn an hoặc làm dịu lời nói. Trong まあまあ hoặc まあいい, có thể biểu thị mức tạm được.",
         "UsageNotes": null
       },
       "Examples": {
@@ -140,7 +141,7 @@
       "Fields": {
         "Meaning": "Chợ, thị trường",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "マーケット（マーケット）có nghĩa là chợ, thị trường.",
+        "Explanation": "Có thể chỉ chợ, cửa hàng hoặc thị trường kinh doanh theo ngữ cảnh. Trong スーパー・マーケット, là siêu thị.",
         "UsageNotes": null
       },
       "Examples": {
@@ -153,10 +154,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "97ddf0dc45",
       "Fields": {
-        "Meaning": "Micrô",
+        "Meaning": "Micrô, micro",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Thường là dạng rút gọn của マイクロホン (micrô). Câu thứ hai dùng tên riêng Mike.",
-        "UsageNotes": null
+        "Explanation": "Thường là dạng rút gọn của マイクロホン. Câu nguồn thứ hai dùng マイク để phiên âm tên riêng Mike.",
+        "UsageNotes": "Ví dụ bổ sung: マイクで名前を呼んだ。 → Người ta gọi tên qua micrô."
       },
       "Examples": {
         "75173": "Chẳng hiểu sao lúc nãy mic không hoạt động.",
@@ -170,7 +171,7 @@
       "Fields": {
         "Meaning": "Trẻ đi lạc, người đi lạc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "迷子（まいご）có nghĩa là trẻ đi lạc, người đi lạc.",
+        "Explanation": "Chỉ người bị lạc, thường là trẻ em. 迷子になる là đi lạc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -183,14 +184,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "da87fe49d1",
       "Fields": {
-        "Meaning": "Giao phó, để tùy",
+        "Meaning": "Giao phó, để cho ai quyết định",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "任せる（まかせる）có nghĩa là giao phó, để tùy.",
+        "Explanation": "Chỉ để người khác đảm nhiệm hoặc quyết định. ～に任せる nêu người hoặc cách thức được giao phó.",
         "UsageNotes": null
       },
       "Examples": {
         "170519": "Tôi giao cho anh ấy quyết định cuối cùng.",
-        "217085": "Xin để anh chị tự tưởng tượng."
+        "217085": "Xin để anh/chị tự hình dung."
       },
       "SourceHash": "ea3473afdc6504aa9ed6cad2af10109966e97947a8a79072f6fd4e89ce077e00"
     },
@@ -198,14 +199,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b08a90a19e",
       "Fields": {
-        "Meaning": "Màn, sự kết thúc",
+        "Meaning": "Màn sân khấu, hồi, sự kết thúc",
         "PartOfSpeech": "Danh từ, trợ số từ",
-        "Explanation": "幕（まく）có nghĩa là màn, sự kết thúc.",
+        "Explanation": "Chỉ màn sân khấu hoặc hồi của vở diễn. Khi nói ～で幕となる, chỉ sự việc kết thúc bằng một hoạt động nào đó.",
         "UsageNotes": null
       },
       "Examples": {
         "188249": "Buổi hòa nhạc kết thúc bằng quốc ca.",
-        "212886": "Lúc đó màn đang từ từ mở."
+        "212886": "Lúc ấy màn vừa bắt đầu mở."
       },
       "SourceHash": "07f3ee603008bece86a65627a97319e3d5726a73ade34174987062c36d486ba8"
     },
@@ -215,7 +216,7 @@
       "Fields": {
         "Meaning": "Thua, thất bại",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "負け（まけ）có nghĩa là thua, thất bại.",
+        "Explanation": "Danh từ từ 負ける, chỉ sự thua cuộc hoặc thất bại. 負けを認める là nhận thua.",
         "UsageNotes": null
       },
       "Examples": {
@@ -228,13 +229,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e008354e7b",
       "Fields": {
-        "Meaning": "Cháu",
+        "Meaning": "Cháu (con của con mình)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "孫（まご）có nghĩa là cháu.",
+        "Explanation": "Chỉ cháu trong quan hệ ông bà và cháu. Không dùng để gọi con của anh, chị hoặc em.",
         "UsageNotes": null
       },
       "Examples": {
-        "102662": "Ông ấy hết mực yêu thương cháu.",
+        "102662": "Ông ấy rất mực yêu thương cháu mình.",
         "139615": "Bà ấy lúc nào cũng vui khi ở bên cháu."
       },
       "SourceHash": "f87cf22364d1cb7bdf3ff8f324ff4225704f34ab2d88f0d0ebf56ea62d9688a9"
@@ -258,13 +259,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "379f6158b5",
       "Fields": {
-        "Meaning": "Đúng lúc, chính xác",
+        "Meaning": "Chính là, quả đúng là, đúng lúc",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "まさに（まさに）có nghĩa là đúng lúc, chính xác.",
+        "Explanation": "Dùng để nhấn mạnh sự trùng khớp hoặc mức độ chính xác. ～するところだった nêu việc vừa sắp xảy ra.",
         "UsageNotes": null
       },
       "Examples": {
-        "86169": "Cô ấy đang đúng lúc chuẩn bị lên đường.",
+        "86169": "Cô ấy đang sắp lên đường.",
         "233082": "Tôi vừa định ra ngoài thì bạn gọi."
       },
       "SourceHash": "ba03afbc5535c54603d3c1c508a697c8a2c829c2eb71130937035c7ced8205ab"
@@ -274,8 +275,8 @@
       "ExternalId": "6a1d67f659",
       "Fields": {
         "Meaning": "Tăng, làm tăng",
-        "PartOfSpeech": "Động từ nhóm 1",
-        "Explanation": "増す（ます）có nghĩa là tăng, làm tăng.",
+        "PartOfSpeech": "Động từ nhóm 1, tự động từ và tha động từ",
+        "Explanation": "Chỉ mức độ tăng lên hoặc làm tăng một cảm giác, lợi ích. 不安が増す là nỗi lo tăng, còn 楽しみを増す là tăng niềm vui.",
         "UsageNotes": null
       },
       "Examples": {
@@ -290,7 +291,7 @@
       "Fields": {
         "Meaning": "Nghèo, thiếu thốn",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "貧しい（まずしい）có nghĩa là nghèo, thiếu thốn.",
+        "Explanation": "Miêu tả thiếu thốn về kinh tế, tài nguyên hoặc đời sống tinh thần. 貧しい人 là người nghèo.",
         "UsageNotes": null
       },
       "Examples": {

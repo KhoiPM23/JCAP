@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Phân biệt 尤も và 最も tại https://kotobank.jp/word/尤も-645898, đối chiếu 基 và 元 theo https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf#page=30. Bổ sung câu dùng đúng chữ 基 và 素."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Mặt, mặt nạ, bề mặt",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "面（めん）có nghĩa là mặt, mặt nạ, bề mặt.",
+        "Explanation": "Chỉ mặt, mặt nạ hoặc một mặt của vật. Trong 面と向かい合う, chữ 面 nói đến việc đối diện trực tiếp.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Giấy phép, bằng lái",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "免許（めんきょ）có nghĩa là giấy phép, bằng lái.",
+        "Explanation": "Chỉ giấy phép hoặc bằng do cơ quan có thẩm quyền cấp. Khi nói 免許を取る trong ngữ cảnh lái xe, thường là lấy bằng lái.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Sự phiền phức, việc chăm nom",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "面倒（めんどう）có nghĩa là sự phiền phức, việc chăm nom.",
+        "Explanation": "Chỉ sự rắc rối hoặc việc chăm sóc tùy cụm. 面倒をかける là gây phiền, 面倒を見る là chăm nom.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Thành viên",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "メンバー（メンバー）có nghĩa là thành viên.",
+        "Explanation": "Chỉ người thuộc một câu lạc bộ, nhóm hoặc đội. ～のメンバー là thành viên của ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,12 +73,12 @@
       "Fields": {
         "Meaning": "Đăng ký, nộp đơn",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "申し込む（もうしこむ）có nghĩa là đăng ký, nộp đơn.",
+        "Explanation": "Chỉ đăng ký hoặc nộp đơn xin tham gia, mua dịch vụ hoặc ứng tuyển. Nơi tiếp nhận thường đi với に.",
         "UsageNotes": null
       },
       "Examples": {
         "113053": "Anh ấy nộp đơn xin việc vào công ty đó.",
-        "232870": "Bạn nên nộp đơn xin việc đó."
+        "232870": "Bạn nên nộp đơn ứng tuyển vào vị trí đó."
       },
       "SourceHash": "cbc466d0f7eb6a2544ac5b0366f11bb8a390986b7f0fe903f88b848dc9ec5e11"
     },
@@ -86,12 +87,12 @@
       "ExternalId": "b687c34ed5",
       "Fields": {
         "Meaning": "Lời thanh minh, lời xin lỗi",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "申し訳（もうしわけ）có nghĩa là lời thanh minh, lời xin lỗi.",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "Chỉ lời giải thích hoặc lời xin lỗi. 申し訳ありません là công thức xin lỗi trang trọng.",
         "UsageNotes": null
       },
       "Examples": {
-        "145042": "Rất tiếc, hết chỗ rồi ạ.",
+        "145042": "Xin lỗi anh/chị, bên tôi đã hết chỗ ạ.",
         "183737": "Tôi thành thật xin lỗi vì đã mắc lỗi."
       },
       "SourceHash": "24591604a443d070c5d67884f8402ebe6801f8cbfe251be6bdc4fd539e1aaf3b"
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Chăn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "毛布（もうふ）có nghĩa là chăn.",
+        "Explanation": "Chỉ chăn dùng để giữ ấm. 毛布を畳む là gấp chăn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Cháy, bốc cháy",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "燃える（もえる）có nghĩa là cháy, bốc cháy.",
+        "Explanation": "Chỉ vật tự cháy hoặc bốc cháy. Nghĩa bóng có thể chỉ cảm xúc hoặc nhiệt huyết bùng lên.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Mục đích",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "目的（もくてき）có nghĩa là mục đích.",
+        "Explanation": "Chỉ lý do hoặc điều một người muốn đạt thông qua hành động. ～を目的とする là lấy ～ làm mục đích.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Mục tiêu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "目標（もくひょう）có nghĩa là mục tiêu.",
+        "Explanation": "Chỉ đích nhắm hoặc kết quả cần đạt, thường có thể xác định được. 目標に達する là đạt mục tiêu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Thứ Năm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "木曜（もくよう）có nghĩa là thứ Năm.",
+        "Explanation": "Dạng rút gọn của 木曜日, thứ Năm. Thường dùng khi nói hoặc ghi lịch.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Chữ, ký tự",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "文字（もじ）có nghĩa là chữ, ký tự.",
+        "Explanation": "Chỉ chữ viết hoặc ký tự. Với máy tính, 文字を打つ là gõ chữ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Nếu, giả sử",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "もしも（もしも）có nghĩa là nếu, giả sử.",
+        "Explanation": "Dùng ở đầu mệnh đề để nhấn mạnh tình huống giả định. Thường đi với ～なら, ～たら hoặc ～ならば.",
         "UsageNotes": null
       },
       "Examples": {
@@ -205,9 +206,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "1210c0bf0b",
       "Fields": {
-        "Meaning": "Nhấc lên, nâng lên",
+        "Meaning": "Nhấc lên, nâng lên, tâng bốc",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "持ち上げる（もちあげる）có nghĩa là nhấc lên, nâng lên.",
+        "Explanation": "Chỉ nâng một người hoặc vật lên. Dùng với lời khen quá mức, có thể mang nghĩa tâng bốc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Dùng, sử dụng",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "用いる（もちいる）có nghĩa là dùng, sử dụng.",
+        "Explanation": "Chỉ sử dụng công cụ, phương pháp hoặc từ ngữ. Thường có sắc thái văn viết hơn 使う.",
         "UsageNotes": null
       },
       "Examples": {
@@ -235,9 +236,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "779c980843",
       "Fields": {
-        "Meaning": "Hợp lý, có lý, cũng phải",
-        "PartOfSpeech": "Liên từ",
-        "Explanation": "Trong hai câu ví dụ, từ này nghĩa là hợp lý hoặc dễ hiểu. Khác với 最も, từ cùng cách đọc nghĩa là nhất.",
+        "Meaning": "Có lý, cũng phải, tuy vậy",
+        "PartOfSpeech": "Tính từ đuôi な, liên từ",
+        "Explanation": "Trong ～のも尤もだ, nghĩa là điều đó dễ hiểu hoặc có lý. Đứng đầu câu, もっとも có thể thêm một điều kiện hay ý dè dặt. 最も cùng âm nghĩa là nhất.",
         "UsageNotes": null
       },
       "Examples": {
@@ -250,10 +251,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0f4b2590f6",
       "Fields": {
-        "Meaning": "Nền tảng, cơ sở, nguyên nhân",
+        "Meaning": "Nền tảng, cơ sở, căn cứ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "基 chỉ nền tảng. Câu nguồn viết もと bằng kana và dùng nghĩa nguyên nhân.",
-        "UsageNotes": null
+        "Explanation": "Dùng 基 khi nói căn cứ để làm hoặc đánh giá một việc. Câu nguồn về quá lao dùng もと với nghĩa nguyên nhân, còn câu kia viết 元 chỉ trạng thái ban đầu.",
+        "UsageNotes": "Ví dụ đúng theo mục từ: 調査結果を基に計画を立てた。 → Tôi lập kế hoạch dựa trên kết quả khảo sát."
       },
       "Examples": {
         "193096": "Việc đã làm rồi thì không thể đảo ngược.",
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Gốc, ban đầu, nguyên nhân",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "元 chỉ gốc, nguồn hoặc trạng thái ban đầu. Trong câu về làm việc quá sức, もと chỉ nguyên nhân.",
+        "Explanation": "Chỉ nguồn gốc, tình trạng ban đầu hoặc cái gây ra một việc. 元に戻る là trở về trạng thái ban đầu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -280,10 +281,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "aa6e296421",
       "Fields": {
-        "Meaning": "Chất gốc, trạng thái nguyên sơ",
+        "Meaning": "Nguyên liệu nền, chất gốc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "素 chỉ chất gốc hoặc trạng thái chưa qua xử lý. Câu về làm việc quá sức viết もと bằng kana với nghĩa nguyên nhân, thường viết 元.",
-        "UsageNotes": null
+        "Explanation": "Đọc もと khi chỉ nguyên liệu hoặc hỗn hợp làm nền, như スープの素. Hai ví dụ nguồn dùng もと chỉ nguyên nhân và 元 chỉ trạng thái ban đầu.",
+        "UsageNotes": "Ví dụ đúng theo mục từ: お湯にスープの素を入れた。 → Tôi cho cốt súp vào nước nóng."
       },
       "Examples": {
         "193096": "Việc đã làm rồi thì không thể đảo ngược.",
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Đưa trở lại, trả về",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "戻す（もどす）có nghĩa là đưa trở lại, trả về.",
+        "Explanation": "Chỉ chủ động đưa người, vật hoặc trạng thái trở về như trước. 戻る là tự động từ chỉ tự trở về.",
         "UsageNotes": null
       },
       "Examples": {

@@ -1,0 +1,86 @@
+{
+  "Status": "reviewed-by-agent",
+  "Kind": "Vocabularies",
+  "Level": "N4",
+  "PreviouslyLocalized": true,
+  "ReviewNotes": [
+    "Rà soát 5 mục từ vựng và 10 câu ví dụ ở bộ seed ban đầu. Đối chiếu 会議 tại https://kotobank.jp/word/会議-42216 và 必要 tại https://mmsrv.ninjal.ac.jp/kamus/data/item970.html ."
+  ],
+  "Entries": [
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "ae8ce3986c",
+      "Fields": {
+        "Meaning": "Đến muộn; bị chậm; trễ",
+        "PartOfSpeech": "Động từ nhóm 2; tự động từ",
+        "Explanation": "Diễn tả người, phương tiện hoặc công việc bị muộn so với giờ dự kiến. Sự kiện hoặc phương tiện bị lỡ thường được đánh dấu bằng に, như 会議に遅れる.",
+        "UsageNotes": "遅れる mô tả người hoặc phương tiện bị muộn. 遅らせる diễn tả việc làm chậm lại hoặc lùi thời điểm đã định."
+      },
+      "Examples": {
+        "124786": "Chuyến tàu đã trễ gần một giờ.",
+        "175601": "Vào thứ Hai, xe buýt thường đến muộn."
+      },
+      "SourceHash": "1da999306fc67367a7675956d98ac188152984fc41858c66061d950f836b25b6"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "83af91b7eb",
+      "Fields": {
+        "Meaning": "Cuộc họp; hội nghị",
+        "PartOfSpeech": "Danh từ, động từ với する",
+        "Explanation": "Buổi tập hợp để trao đổi, thảo luận hoặc đưa ra quyết định. Có thể dùng trong 会議に出る (tham dự cuộc họp) và 会議を開く (tổ chức cuộc họp).",
+        "UsageNotes": null
+      },
+      "Examples": {
+        "185354": "Hội nghị đang dần đi đến hồi kết.",
+        "185390": "Anh ấy có đến dự cuộc họp không?"
+      },
+      "SourceHash": "9feaae6cc5d06b0ccd72e395955b6f646dd132cecbdbeeb4aa8b4c5433bcd45f"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "6ce523bcb6",
+      "Fields": {
+        "Meaning": "Sự chuẩn bị; chuẩn bị",
+        "PartOfSpeech": "Danh từ, động từ với する, tha động từ",
+        "Explanation": "Việc sắp xếp hoặc làm những điều cần thiết trước khi bắt đầu một hoạt động. Dùng với する để diễn tả hành động, như 旅行の準備をする.",
+        "UsageNotes": "準備ができる nghĩa là đã sẵn sàng hoặc đã chuẩn bị xong."
+      },
+      "Examples": {
+        "82958": "Mẹ đã chuẩn bị bữa trưa cho tôi.",
+        "147589": "Đợi tôi một lát cho đến khi chuẩn bị xong nhé."
+      },
+      "SourceHash": "6f8c000ad7b197a6216c690b5dfb245e8326527693f05078b94add07e3d0c1c0"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "6907fc706d",
+      "Fields": {
+        "Meaning": "Cần thiết",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な",
+        "Explanation": "Chỉ điều cần có hoặc cần phải làm. 必要な＋danh từ chỉ thứ cần thiết. Động từ thể từ điển＋必要がある hoặc 必要はない diễn tả có hoặc không cần làm việc đó.",
+        "UsageNotes": "必要なら có nghĩa là «nếu cần». Trong 必要がある, 必要 đóng vai trò danh từ."
+      },
+      "Examples": {
+        "85449": "Nếu cần, tôi sẽ đến ngay.",
+        "150948": "Bạn không cần đến nha sĩ đâu."
+      },
+      "SourceHash": "3664db8505dc87de16ebc48c490420d41e669c79002455499c205950f7c8b288"
+    },
+    {
+      "SourceKey": "openjlpt",
+      "ExternalId": "ed37fe04b5",
+      "Fields": {
+        "Meaning": "Sự đặt trước; đặt chỗ",
+        "PartOfSpeech": "Danh từ, động từ với する, tha động từ",
+        "Explanation": "Việc giữ trước chỗ, phòng, vé hoặc một khung giờ sử dụng dịch vụ. Dùng 予約する hoặc 予約をする để diễn tả hành động đặt trước.",
+        "UsageNotes": "ホテルの予約 là việc đặt phòng khách sạn. 予約してある nói việc đặt chỗ đã được thực hiện."
+      },
+      "Examples": {
+        "140958": "Phải đặt chỗ trước.",
+        "236436": "“Bạn đã đặt phòng khách sạn chưa?” “Xin lỗi, tôi vẫn chưa đặt.”"
+      },
+      "SourceHash": "c729b2fa6e17d53681226b0198609eed56f5afa3db10a3627294290def821bc0"
+    }
+  ]
+}

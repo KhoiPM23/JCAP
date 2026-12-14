@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu ぴったり tại https://kotobank.jp/word/ぴったり-3216959 và câu 一人一人 tại https://tatoeba.org/en/sentences/show/194689. Ghi chú phạm vi kỷ lục của Lindbergh theo https://airandspace.si.edu/collection-objects/ryan-nyp-spirit-st-louis-charles-lindbergh/nasm_A19280021000."
   ],
   "Entries": [
     {
@@ -12,12 +13,12 @@
       "Fields": {
         "Meaning": "Đi dã ngoại, buổi dã ngoại",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ピクニック（ピクニック）có nghĩa là đi dã ngoại, buổi dã ngoại.",
+        "Explanation": "Chỉ chuyến dã ngoại, thường đi chơi hoặc ăn uống ngoài trời. ピクニックに行く là đi dã ngoại.",
         "UsageNotes": null
       },
       "Examples": {
         "166227": "Chúng tôi rất thích đi dã ngoại.",
-        "228962": "Bạn đi dã ngoại cùng chúng tôi nhé?"
+        "228962": "Bạn có muốn đi dã ngoại cùng chúng tôi không?"
       },
       "SourceHash": "c3742ea1c6aae649ee1dfd29297c83da9bb68291b7190b79f5ae1f48a36df019"
     },
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Bi kịch",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "悲劇（ひげき）có nghĩa là bi kịch.",
+        "Explanation": "Chỉ bi kịch trong nghệ thuật hoặc một sự việc đau thương trong đời. 悲劇的な出来事 là biến cố bi thảm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,11 +43,11 @@
       "Fields": {
         "Meaning": "Bay, chuyến bay",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "飛行（ひこう）có nghĩa là bay, chuyến bay.",
-        "UsageNotes": null
+        "Explanation": "Chỉ việc bay hoặc hành trình bay. 横断飛行 là chuyến bay vượt qua biển, lục địa hay khu vực rộng.",
+        "UsageNotes": "Câu nguồn nói Lindbergh là người đầu tiên bay qua Đại Tây Dương. Kỷ lục cụ thể của ông là chuyến bay một mình, không dừng qua Đại Tây Dương."
       },
       "Examples": {
-        "88740": "Cô ấy rất lo lắng về chuyến bay đầu tiên.",
+        "88740": "Cô ấy rất hồi hộp trước chuyến bay đầu tiên.",
         "192423": "Lindbergh là người đầu tiên bay qua Đại Tây Dương."
       },
       "SourceHash": "2bbef1f83564ca320af9f79431f65ffd237e5d723da4324258e88dc994e365c0"
@@ -55,14 +56,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "908a7a4f49",
       "Fields": {
-        "Meaning": "Đầu gối, lòng khi ngồi",
+        "Meaning": "Đầu gối, đùi khi đang ngồi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "膝（ひざ）có nghĩa là đầu gối, lòng khi ngồi.",
+        "Explanation": "Chỉ khớp gối. Trong 膝の上, thường chỉ phần đùi có thể đặt đồ lên khi ngồi.",
         "UsageNotes": null
       },
       "Examples": {
         "85500": "Hãy trải khăn ăn lên đùi.",
-        "153104": "Tôi thích váy dài tới đầu gối."
+        "153104": "Tôi thích váy dài đến đầu gối."
       },
       "SourceHash": "b6ba1c0d300ed7a0d671269e18fd6ce02875a68b816fcfc1371a83e153073924"
     },
@@ -70,9 +71,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b0073ea226",
       "Fields": {
-        "Meaning": "Khẩn cấp, bất thường",
-        "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "Trong 非常の場合 và 非常ボタン, từ này chỉ tình huống khẩn cấp. Dạng 非常に có nghĩa là rất.",
+        "Meaning": "Khẩn cấp, bất thường, rất (非常に)",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な, dùng trong 非常に",
+        "Explanation": "Trong 非常ボタン hay 非常の場合, chỉ tình trạng khẩn cấp. 非常に đứng trước tính từ hoặc động từ để nhấn mạnh mức độ cao.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Người phụ nữ đẹp, mỹ nhân",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "美人（びじん）có nghĩa là người phụ nữ đẹp, mỹ nhân.",
+        "Explanation": "Chỉ người có vẻ đẹp, thông thường dùng để nói về phụ nữ. 美人で有名だ nghĩa là nổi tiếng vì xinh đẹp.",
         "UsageNotes": null
       },
       "Examples": {
@@ -101,8 +102,8 @@
       "ExternalId": "44862c8e57",
       "Fields": {
         "Meaning": "Giật mình, ngạc nhiên",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "びっくり（びっくり）có nghĩa là giật mình, ngạc nhiên.",
+        "PartOfSpeech": "Phó từ, có thể đi với と, động từ với する",
+        "Explanation": "Chỉ giật mình vì việc đột ngột hoặc ngạc nhiên trước điều không ngờ. びっくりさせる là làm ai ngạc nhiên.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Ngày tháng, ngày ghi trên giấy tờ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "日付（ひづけ）có nghĩa là ngày tháng, ngày ghi trên giấy tờ.",
+        "Explanation": "Chỉ ngày được ghi trên thư từ, biểu mẫu hoặc một tài liệu. 日付を入れる là điền ngày tháng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -130,9 +131,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b52e17197f",
       "Fields": {
-        "Meaning": "Hết sức, liều mình",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "必死（ひっし）có nghĩa là hết sức, liều mình.",
+        "Meaning": "Hết sức, dốc hết sức, cuống cuồng",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な",
+        "Explanation": "Trong 必死だ và 必死になって, chỉ nỗ lực hết sức hoặc làm trong tâm thế cuống quýt, tuyệt vọng. Có thể dùng cả khi không gặp nguy hiểm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -146,8 +147,8 @@
       "ExternalId": "1bd65d97c5",
       "Fields": {
         "Meaning": "Vừa khít, sát, đúng",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "ぴったり（ぴったり）có nghĩa là vừa khít, sát, đúng.",
+        "PartOfSpeech": "Phó từ, có thể đi với と, dùng trong ぴったりする",
+        "Explanation": "Chỉ vừa khít, áp sát hoặc trùng đúng về thời gian, kích thước hay số lượng. 時間ぴったり là đúng giờ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -160,14 +161,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b94c212dad",
       "Fields": {
-        "Meaning": "Kéo, lôi",
+        "Meaning": "Kéo, lôi, kéo giãn",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "引っ張る（ひっぱる）có nghĩa là kéo, lôi.",
+        "Explanation": "Chỉ dùng lực kéo về phía mình hoặc làm vật giãn ra. Có thể dùng theo nghĩa dẫn dắt hay kéo dài một việc.",
         "UsageNotes": null
       },
       "Examples": {
         "82777": "Người mẹ kéo con trai đứng dậy.",
-        "220910": "Loại vải này kéo nhẹ là giãn."
+        "220910": "Loại vải này cứ kéo là giãn ngay."
       },
       "SourceHash": "c1af78d5667cc3f44b268db7d873f870430148aeab94e7570e37c8b3d437e97a"
     },
@@ -175,9 +176,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0422a82e00",
       "Fields": {
-        "Meaning": "Phủ nhận, bác bỏ",
+        "Meaning": "Phủ định, phủ nhận, bác bỏ",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "否定（ひてい）có nghĩa là phủ nhận, bác bỏ.",
+        "Explanation": "Chỉ nói một nhận định là sai hoặc phủ nhận hành động. Trong ngữ pháp, 否定 là dạng hoặc ý phủ định.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Video, đầu máy video",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ビデオ（ビデオ）có nghĩa là video, đầu máy video.",
+        "Explanation": "Có thể chỉ video, băng hình hoặc đầu máy video tùy ngữ cảnh. Câu trả tiền thành nhiều đợt nói đến thiết bị.",
         "UsageNotes": null
       },
       "Examples": {
@@ -206,12 +207,12 @@
       "ExternalId": "df6f68109a",
       "Fields": {
         "Meaning": "Một lời, một câu",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "一言（ひとこと）có nghĩa là một lời, một câu.",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "Chỉ một lời hoặc một câu ngắn. 一言も～ない diễn tả không nói hoặc không đáp một lời nào.",
         "UsageNotes": null
       },
       "Examples": {
-        "106023": "Anh ấy tốt bụng cho tôi một lời khuyên.",
+        "106023": "Anh ấy tử tế cho tôi một lời khuyên.",
         "106152": "Anh ấy không đáp tôi một lời."
       },
       "SourceHash": "c9d1dcfe2afa002268709dbbf44e63684ad99f5813686b4dd02e9c359ed9c75f"
@@ -222,11 +223,11 @@
       "Fields": {
         "Meaning": "Đám đông, chỗ đông người",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "人込み（ひとごみ）có nghĩa là đám đông, chỗ đông người.",
+        "Explanation": "Chỉ đám đông hoặc nơi có nhiều người chen nhau. Cũng thường viết 人混み.",
         "UsageNotes": null
       },
       "Examples": {
-        "103559": "Anh ấy lạc mất bạn trong đám đông.",
+        "103559": "Anh ấy không còn thấy bạn mình giữa đám đông.",
         "155659": "Tôi chen qua đám đông để tiến lên."
       },
       "SourceHash": "042941d888603f9235f6968f89db9eb334b5b8688d265c0db7ace44c0ba68e92"
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Bằng, tương đương",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "等しい（ひとしい）có nghĩa là bằng, tương đương.",
+        "Explanation": "Chỉ bằng nhau về lượng, giá trị hoặc mức độ. Mẫu AはBに等しい nghĩa là A bằng B.",
         "UsageNotes": null
       },
       "Examples": {
@@ -250,10 +251,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "5cc54de84b",
       "Fields": {
-        "Meaning": "Một mình, một người",
+        "Meaning": "Một mình, lẻ loi (viết 独り)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "独り thường nhấn mạnh việc ở một mình. Câu thứ hai dùng 一人も với phủ định để nói không có một ai.",
-        "UsageNotes": null
+        "Explanation": "独り thường nhấn mạnh việc ở một mình. Hai ví dụ nguồn viết 一人, trong đó có thể chỉ số lượng một người hoặc không một ai trong câu phủ định.",
+        "UsageNotes": "Ví dụ đúng theo cách viết 独り: 彼女は独りで帰った。 → Cô ấy một mình đi về."
       },
       "Examples": {
         "158458": "Tôi có một em trai.",
@@ -267,12 +268,12 @@
       "Fields": {
         "Meaning": "Từng người, mỗi người",
         "PartOfSpeech": "Phó từ, Danh từ",
-        "Explanation": "一人一人（ひとりひとり）có nghĩa là từng người, mỗi người.",
+        "Explanation": "Chỉ xét từng người riêng trong một nhóm. Có thể viết 一人ひとり.",
         "UsageNotes": null
       },
       "Examples": {
         "102750": "Ông ấy cho mỗi người con trai một ít tiền.",
-        "194689": "Người hầu gái lớn tiếng tiếp từng vị khách."
+        "194689": "Cô hầu lớn tiếng thông báo tên từng vị khách."
       },
       "SourceHash": "1707dd321ba176759d223b32b6de6581c07a62b9fe8177fe00bdf83e1c0fac85"
     },
@@ -280,9 +281,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d7032c88c5",
       "Fields": {
-        "Meaning": "Chỉ trích, phê phán",
+        "Meaning": "Phê phán, chỉ trích, đánh giá có phân tích",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "批判（ひはん）có nghĩa là chỉ trích, phê phán.",
+        "Explanation": "Chỉ xem xét một ý kiến hoặc hành động, thường để chỉ ra vấn đề hay điểm chưa hợp lý. 批判を受ける là bị phê phán.",
         "UsageNotes": null
       },
       "Examples": {
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Phê bình, nhận xét",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "批評（ひひょう）có nghĩa là phê bình, nhận xét.",
+        "Explanation": "Chỉ nhận xét hoặc đánh giá tác phẩm, bài viết hay biểu diễn. Có thể nêu cả ưu điểm lẫn điểm cần cải thiện.",
         "UsageNotes": null
       },
       "Examples": {

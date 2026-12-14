@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật."
+    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật.",
+    "Rà soát lần hai 5 mẫu và 10 ví dụ Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -13,7 +14,7 @@
         "Meaning": "Sau khi làm xong A thì làm B",
         "Formation": "Động từ A thể て ＋ から ＋ mệnh đề B",
         "Explanation": "〜てから cho biết việc B xảy ra sau khi việc A đã diễn ra hoặc hoàn tất. Mẫu này nhấn mạnh thứ tự.",
-        "UsageNotes": null
+        "UsageNotes": "Trong mẫu này, から đứng sau thể て để nêu thứ tự. Thời của cả câu được thể hiện ở động từ cuối. Khi から đứng sau mệnh đề nêu nguyên nhân, nó có nghĩa là ‘vì’."
       },
       "Examples": {
         "te-kara:example:1": "Tôi rửa tay rồi mới ăn trưa.",
@@ -26,9 +27,9 @@
       "ExternalId": "deshou",
       "Fields": {
         "Meaning": "Có lẽ, chắc là, phải không ạ",
-        "Formation": "Danh từ, gốc tính từ đuôi な hoặc mệnh đề thể thông thường ＋ でしょう",
+        "Formation": "Danh từ hoặc gốc tính từ đuôi な ＋ でしょう\nĐộng từ hoặc tính từ đuôi い ở thể thông thường ＋ でしょう",
         "Explanation": "でしょう là cách nói lịch sự để phỏng đoán. Với ngữ điệu hỏi, nó có thể tìm sự đồng tình hoặc xác nhận.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng 学生でしょう để nói ‘có lẽ là sinh viên’. Ngữ điệu xuống thường thể hiện phỏng đoán, còn ngữ điệu lên có thể hỏi người nghe xác nhận."
       },
       "Examples": {
         "deshou:example:1": "Ngày mai có lẽ trời sẽ quang.",
@@ -43,7 +44,7 @@
         "Meaning": "Nhưng, tuy vậy",
         "Formation": "Câu trước。 ＋ でも、 ＋ câu sau",
         "Explanation": "でも nối một câu với ý tương phản hoặc hạn chế ý ở câu trước. Cách này thường gặp trong hội thoại.",
-        "UsageNotes": null
+        "UsageNotes": "Mục này dùng でも để mở đầu câu tương phản. でも gắn sau danh từ có thể mang nghĩa khác, như ‘ngay cả’ hoặc ‘chẳng hạn’. Trong văn viết trang trọng, có thể dùng しかし."
       },
       "Examples": {
         "demo:example:1": "Đắt nhỉ. Nhưng đẹp lắm.",
@@ -58,7 +59,7 @@
         "Meaning": "Và (nối danh từ)",
         "Formation": "Danh từ A ＋ と ＋ danh từ B",
         "Explanation": "と nối các danh từ thành một danh sách gồm những mục được nêu. Có thể dùng tiếp と để thêm mục.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng と để nối các danh từ được liệt kê. Dùng や khi chỉ muốn kể một số mục tiêu biểu."
       },
       "Examples": {
         "to-and:example:1": "Tôi đã mua bánh mì và sữa.",
@@ -73,10 +74,10 @@
         "Meaning": "Với, cùng với",
         "Formation": "Người ＋ と ＋ động từ\nNgười ＋ と一緒に ＋ động từ",
         "Explanation": "と đánh dấu người cùng tham gia hành động. Có thể thêm 一緒に để nhấn mạnh việc làm cùng nhau.",
-        "UsageNotes": null
+        "UsageNotes": "と ở đây đánh dấu người cùng tham gia. Để chỉ công cụ hoặc phương tiện, dùng で, như ペンで書く (viết bằng bút)."
       },
       "Examples": {
-        "to-with:example:1": "Tôi đã xem phim cùng bạn.",
+        "to-with:example:1": "Tôi đã xem phim với một người bạn.",
         "to-with:example:2": "Tôi sẽ đi du lịch cùng gia đình."
       },
       "SourceHash": "3baf092d4cf2c851db642943a3363cc6d0a3eea75c01d0a2f7786c8ad07e32d8"

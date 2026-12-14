@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Bổ sung ví dụ cho トラック và トン. Đối chiếu từ loại của とんでもない theo https://kotobank.jp/word/とんでもない-344924. Mục không có câu ví dụ từ nguồn: トラック, トン."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Hổ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "虎（とら）có nghĩa là hổ.",
+        "Explanation": "Chỉ loài hổ. Cách đọc とら cũng thường viết bằng katakana là トラ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -25,14 +26,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "87d53d42f3",
       "Fields": {
-        "Meaning": "Lái xe đi chơi",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "ドライブ（ドライブ）có nghĩa là lái xe đi chơi.",
+        "Meaning": "Lái xe đi chơi, chuyến đi bằng ô tô",
+        "PartOfSpeech": "Danh từ, động từ với する",
+        "Explanation": "Chỉ việc lái ô tô như một chuyến đi chơi. ドライブに行く là đi chơi bằng ô tô.",
         "UsageNotes": null
       },
       "Examples": {
         "155733": "Tôi rất thích lái xe trên đường cao tốc mới.",
-        "199759": "Đi lái xe chơi nhé?"
+        "199759": "Mình lái xe đi chơi nhé?"
       },
       "SourceHash": "80f6ac133d57c6d3cdf059ba947fa1db97661d576c17ee13ee8aafee3a1a551f"
     },
@@ -42,8 +43,8 @@
       "Fields": {
         "Meaning": "Xe tải, đường chạy, rãnh âm thanh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "トラック（トラック）có nghĩa là xe tải, đường chạy, rãnh âm thanh.",
-        "UsageNotes": null
+        "Explanation": "Có thể là từ mượn truck chỉ xe tải hoặc track chỉ đường chạy, đường ghi âm hay một bản ghi.",
+        "UsageNotes": "Ví dụ bổ sung: トラックで荷物を運ぶ。 → Chở hàng bằng xe tải.\n選手たちはトラックを一周した。 → Các vận động viên chạy một vòng đường chạy."
       },
       "Examples": {},
       "SourceHash": "fcf7afc99b19a2a378633a98d320b83f65224a78b412bfa45bb87e96db199493"
@@ -52,14 +53,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "bcadb9720d",
       "Fields": {
-        "Meaning": "Phim truyền hình, kịch",
+        "Meaning": "Phim truyền hình, kịch, câu chuyện kịch tính",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ドラマ（ドラマ）có nghĩa là phim truyền hình, kịch.",
+        "Explanation": "Trong đời sống thường chỉ phim truyền hình có cốt truyện. Nghĩa bóng chỉ câu chuyện hay cuộc đời có nhiều diễn biến kịch tính.",
         "UsageNotes": null
       },
       "Examples": {
-        "75464": "Mùa thu này tôi xem nhiều phim truyền hình một cách khác thường.",
-        "199079": "Cuộc đời Napoleon là một vở kịch đặc sắc."
+        "75464": "Mùa thu này tôi xem phim truyền hình nhiều hơn hẳn mọi khi.",
+        "199079": "Cuộc đời Napoléon là một câu chuyện đầy kịch tính."
       },
       "SourceHash": "19e27dc358d56a9c31581ded49d4e69b59271413b542d8744cc85569ae01483a"
     },
@@ -69,7 +70,7 @@
       "Fields": {
         "Meaning": "Bài Tây, bộ bài",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "トランプ（トランプ）có nghĩa là bài Tây, bộ bài.",
+        "Explanation": "Chỉ bộ bài Tây hoặc trò chơi dùng bộ bài đó. トランプをする là chơi bài Tây.",
         "UsageNotes": null
       },
       "Examples": {
@@ -84,12 +85,12 @@
       "Fields": {
         "Meaning": "Nhấc lên, đề cập, thu giữ",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "取り上げる（とりあげる）có nghĩa là nhấc lên, đề cập, thu giữ.",
+        "Explanation": "Chỉ nhấc vật lên, thu giữ một thứ hoặc đưa một chủ đề ra thảo luận hay đưa tin. 事件を取り上げる là đề cập hoặc đưa tin về vụ việc.",
         "UsageNotes": null
       },
       "Examples": {
         "93024": "Cô ấy nhấc chiếc bình thủy tinh lên.",
-        "140800": "Tất cả các báo đều đưa tin đậm về vụ việc đó."
+        "140800": "Tất cả các tờ báo đều đưa tin nổi bật về vụ việc đó."
       },
       "SourceHash": "9ffefed324075b37020ec839e7d5e9b4ba4f4e2dbaf672f5157809070a2a705c"
     },
@@ -99,7 +100,7 @@
       "Fields": {
         "Meaning": "Nỗ lực, cố gắng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "努力（どりょく）có nghĩa là nỗ lực, cố gắng.",
+        "Explanation": "Chỉ công sức bỏ ra để thực hiện một mục tiêu. ～しようと努力する là nỗ lực làm gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -114,7 +115,7 @@
       "Fields": {
         "Meaning": "Váy, đầm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ドレス（ドレス）có nghĩa là váy, đầm.",
+        "Explanation": "Chỉ đầm hoặc váy liền, thường gặp khi nói về trang phục dự tiệc, biểu diễn hoặc lễ cưới.",
         "UsageNotes": null
       },
       "Examples": {
@@ -127,14 +128,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "58c5df73fd",
       "Fields": {
-        "Meaning": "Rời ra, lấy được",
+        "Meaning": "Bong ra, rời ra, thu được, lấy được",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "取れる（とれる）có nghĩa là rời ra, lấy được.",
+        "Explanation": "Chỉ thứ đang gắn bị bong hoặc tuột, hoặc thứ có thể thu được. 免許が取れる là lấy được giấy phép, bằng lái tùy ngữ cảnh.",
         "UsageNotes": null
       },
       "Examples": {
         "193057": "Cuối cùng tôi cũng lấy được bằng lái.",
-        "227468": "Có thể lấy dầu từ quả ô liu."
+        "227468": "Có thể chiết dầu từ quả ô liu."
       },
       "SourceHash": "528d0534f2b6e7ef8c8449e1c7063e153a00361246c09e398f9d4ceba395543e"
     },
@@ -144,11 +145,11 @@
       "Fields": {
         "Meaning": "Bùn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "泥（どろ）có nghĩa là bùn.",
+        "Explanation": "Chỉ bùn, đất ướt nhão. 泥を落とす là gạt hoặc rửa bùn đi.",
         "UsageNotes": null
       },
       "Examples": {
-        "111106": "Anh ấy cạo bùn khỏi ủng.",
+        "111106": "Anh ấy cạo sạch bùn bám trên đôi ủng.",
         "179258": "Hãy gạt bùn khỏi giày."
       },
       "SourceHash": "5f02b4de1d56b993c0196bd6e6e8717966f9a0f20f436bc28e18e552c3e5b932"
@@ -158,9 +159,9 @@
       "ExternalId": "6556dc10d1",
       "Fields": {
         "Meaning": "Tấn (đơn vị khối lượng)",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "トン（トン）có nghĩa là tấn (đơn vị khối lượng).",
-        "UsageNotes": null
+        "PartOfSpeech": "Danh từ, đơn vị đo",
+        "Explanation": "Đơn vị đo khối lượng. Trong hệ mét, một tấn bằng 1.000 kg.",
+        "UsageNotes": "Ví dụ bổ sung: この荷物は約二トンある。 → Lô hàng này nặng khoảng hai tấn."
       },
       "Examples": {},
       "SourceHash": "bfdf9afe7bce35a234012cade07070fe678ade44f055a996fae3cc345471f830"
@@ -169,9 +170,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "43bc725de0",
       "Fields": {
-        "Meaning": "Không đời nào, vô lý, quá mức",
-        "PartOfSpeech": "Thán từ",
-        "Explanation": "とんでもない（とんでもない）có nghĩa là không đời nào, vô lý, quá mức.",
+        "Meaning": "Vô lý, khó tin, quá mức, không đời nào",
+        "PartOfSpeech": "Tính từ đuôi い, thán từ",
+        "Explanation": "Dùng để miêu tả điều rất khác thường hoặc phản bác mạnh điều vừa được nói. Khi thốt riêng, thường có nghĩa là không đời nào.",
         "UsageNotes": null
       },
       "Examples": {
@@ -186,7 +187,7 @@
       "Fields": {
         "Meaning": "Thế nào, loại nào, bất kỳ",
         "PartOfSpeech": "Từ bổ nghĩa trực tiếp cho danh từ",
-        "Explanation": "どんな（どんな）có nghĩa là thế nào, loại nào, bất kỳ.",
+        "Explanation": "Đứng trước danh từ để hỏi thuộc loại nào hoặc có đặc điểm gì. Trong mẫu どんな～にも, có thể dịch là bất cứ ～ nào.",
         "UsageNotes": null
       },
       "Examples": {
@@ -201,7 +202,7 @@
       "Fields": {
         "Meaning": "Đến mức nào, dù… đến đâu",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "どんなに（どんなに）có nghĩa là đến mức nào, dù… đến đâu.",
+        "Explanation": "Hỏi hoặc nhấn mạnh mức độ. Mẫu どんなに～ても nghĩa là dù có ～ đến mức nào.",
         "UsageNotes": null
       },
       "Examples": {
@@ -216,7 +217,7 @@
       "Fields": {
         "Meaning": "Đường hầm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "トンネル（トンネル）có nghĩa là đường hầm.",
+        "Explanation": "Chỉ đường hầm cho tàu, xe hoặc người đi. トンネルを通り抜ける là đi xuyên qua đường hầm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -231,7 +232,7 @@
       "Fields": {
         "Meaning": "Tên, danh tiếng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "名（な）có nghĩa là tên, danh tiếng.",
+        "Explanation": "Chỉ tên hoặc danh tiếng. 名を挙げる trong ngữ cảnh nghề nghiệp là làm nên tên tuổi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -246,11 +247,11 @@
       "Fields": {
         "Meaning": "Nội dung, thành phần",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "内容（ないよう）có nghĩa là nội dung, thành phần.",
+        "Explanation": "Chỉ những gì có trong văn bản, bài nói, chương trình hoặc một phần ăn. ランチの内容 là các món có trong bữa trưa.",
         "UsageNotes": null
       },
       "Examples": {
-        "77930": "Cho tôi xem món ăn gồm những gì được không?",
+        "77930": "Cho tôi xem phần ăn gồm những món gì được không ạ?",
         "81469": "Bữa trưa hôm nay có những món gì?"
       },
       "SourceHash": "d6a648a6c6f95d2c0ee34d5974f21dce8b919f8445a430b1933d42ed5c8965a7"
@@ -259,9 +260,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d811ee3160",
       "Fields": {
-        "Meaning": "Hơn nữa, vẫn, còn",
-        "PartOfSpeech": "Phó từ",
-        "Explanation": "なお（なお）có nghĩa là hơn nữa, vẫn, còn.",
+        "Meaning": "Vẫn, còn, hơn nữa",
+        "PartOfSpeech": "Phó từ, dùng như liên từ",
+        "Explanation": "Diễn tả sự tiếp diễn hoặc nhấn mạnh mức độ tăng thêm. Đứng đầu câu trong thông báo, なお còn có thể mở ra thông tin bổ sung.",
         "UsageNotes": null
       },
       "Examples": {
@@ -276,11 +277,11 @@
       "Fields": {
         "Meaning": "Quan hệ, mức độ thân thiết",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "仲（なか）có nghĩa là quan hệ, mức độ thân thiết.",
+        "Explanation": "Chỉ mối quan hệ giữa người với người và mức độ thân thiết. 仲がよい là có quan hệ tốt.",
         "UsageNotes": null
       },
       "Examples": {
-        "86438": "Tôi với cô ấy chỉ quen biết nhau thôi.",
+        "86438": "Tôi và cô ấy chỉ là người quen, chưa đến mức bạn bè.",
         "154354": "Tôi và anh ấy thân đến mức thường qua thăm nhau."
       },
       "SourceHash": "7fe0a775a76a9951eb482bb4a6227d0bd506058142b3911456e6a3ef3f015688"
@@ -289,9 +290,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "8a2b4c5ed1",
       "Fields": {
-        "Meaning": "Cho chảy, cuốn trôi, phát",
+        "Meaning": "Cho chảy, làm trôi, rơi lệ, phát",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "流す（ながす）có nghĩa là cho chảy, cuốn trôi, phát.",
+        "Explanation": "Là tha động từ chỉ làm cho chất lỏng chảy, để nước mắt rơi hoặc phát âm thanh. 流される nghĩa là bị cuốn đi.",
         "UsageNotes": null
       },
       "Examples": {

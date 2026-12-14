@@ -4,7 +4,8 @@
   "Level": "N3",
   "ReviewNotes": [
     "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
-    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: c2946190ea."
+    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: c2946190ea.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Phân biệt 勤め và 務め theo https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf#page=44, và 梅雨 theo https://www.data.jma.go.jp/shimonoseki/shosai/html/baiu.html. Mục 出（で）đã được hiệu đính trước."
   ],
   "Entries": [
     {
@@ -13,7 +14,7 @@
       "Fields": {
         "Meaning": "Phần tiếp theo, kéo dài liên tục",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "続き（つづき）có nghĩa là phần tiếp theo, kéo dài liên tục.",
+        "Explanation": "Chỉ phần tiếp theo của câu chuyện hoặc việc đang làm. Trong 日照り続き, thành tố ～続き chỉ việc cùng một tình trạng kéo dài.",
         "UsageNotes": null
       },
       "Examples": {
@@ -28,12 +29,12 @@
       "Fields": {
         "Meaning": "Gói, bọc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "包み（つつみ）có nghĩa là gói, bọc.",
+        "Explanation": "Danh từ chỉ vật được gói hoặc gói đồ mang theo. 小脇に抱える là kẹp dưới cánh tay.",
         "UsageNotes": null
       },
       "Examples": {
         "100061": "Anh ấy kẹp gói đồ dưới cánh tay.",
-        "173339": "Người bán hàng rong cõng một bọc lớn."
+        "173339": "Người bán hàng rong vác một bọc đồ lớn trên lưng."
       },
       "SourceHash": "41ffb05a8f267569c888568f3d990cf6a0926082b954a16d7b5d55005ac62f28"
     },
@@ -43,7 +44,7 @@
       "Fields": {
         "Meaning": "Công việc, nơi làm việc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "勤め（つとめ）có nghĩa là công việc, nơi làm việc.",
+        "Explanation": "Chỉ việc làm, nơi làm việc hoặc thời gian làm ở một nơi. お勤めはどちらですか là cách hỏi lịch sự về nơi làm việc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -58,8 +59,8 @@
       "Fields": {
         "Meaning": "Nhiệm vụ, bổn phận",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "務め chỉ bổn phận. Câu đầu dùng 勤め để hỏi nơi làm việc.",
-        "UsageNotes": null
+        "Explanation": "Chỉ việc phải làm vì vai trò hoặc bổn phận. Câu nguồn hỏi nơi làm việc dùng chữ 勤め, còn câu về học tập dùng đúng 務め.",
+        "UsageNotes": "Ví dụ bổ sung: 約束を守るのは私の務めです。 → Giữ lời hứa là bổn phận của tôi."
       },
       "Examples": {
         "83312": "Học tập là bổn phận của học sinh.",
@@ -73,12 +74,12 @@
       "Fields": {
         "Meaning": "Nối, buộc, chuyển máy",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "繋ぐ（つなぐ）có nghĩa là nối, buộc, chuyển máy.",
+        "Explanation": "Chỉ buộc, nối vật hoặc kết nối người với người. 電話をつなぐ là nối máy điện thoại.",
         "UsageNotes": null
       },
       "Examples": {
         "157281": "Tôi đã buộc chó vào cây trong vườn.",
-        "214304": "Xin nối máy cho tôi gặp ông Smith."
+        "214304": "Xin nối máy cho tôi với ông Smith."
       },
       "SourceHash": "55b5c0d486e50bfb89e5b052b60997ca6c3e18c38883e15ebd8b0030c77a7b40"
     },
@@ -88,7 +89,7 @@
       "Fields": {
         "Meaning": "Luôn luôn, thường xuyên",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "常に（つねに）có nghĩa là luôn luôn, thường xuyên.",
+        "Explanation": "Chỉ trạng thái hoặc hành động lúc nào cũng diễn ra. 常に thường trang trọng hơn いつも.",
         "UsageNotes": null
       },
       "Examples": {
@@ -101,9 +102,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "778765a79e",
       "Fields": {
-        "Meaning": "Góc, sừng",
+        "Meaning": "Sừng, râu ốc sên (đọc つの)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "角（つの）có nghĩa là góc, sừng.",
+        "Explanation": "Đọc つの khi chỉ sừng, hoặc cách gọi râu ốc sên trong câu nguồn. Khi chỉ góc hay góc phố, chữ 角 thường đọc かく hoặc かど.",
         "UsageNotes": null
       },
       "Examples": {
@@ -118,7 +119,7 @@
       "Fields": {
         "Meaning": "Cánh, sải cánh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "翼（つばさ）có nghĩa là cánh, sải cánh.",
+        "Explanation": "Chỉ cánh chim, động vật hoặc máy bay. Khi nói độ dài đo từ đầu cánh này đến đầu cánh kia, tiếng Việt dùng sải cánh.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,8 +133,8 @@
       "ExternalId": "9a7106c569",
       "Fields": {
         "Meaning": "Tóm lại, nói cách khác",
-        "PartOfSpeech": "Phó từ",
-        "Explanation": "つまり（つまり）có nghĩa là tóm lại, nói cách khác.",
+        "PartOfSpeech": "Phó từ, dùng như liên từ",
+        "Explanation": "Dùng để tóm tắt hoặc diễn đạt lại điều vừa nói. Có thể dịch là tóm lại hay nói cách khác.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,12 +148,12 @@
       "ExternalId": "fc43373a26",
       "Fields": {
         "Meaning": "Tội, lỗi",
-        "PartOfSpeech": "Danh từ, tính từ đuôi な, bổ nghĩa với の",
-        "Explanation": "罪（つみ）có nghĩa là tội, lỗi.",
+        "PartOfSpeech": "Danh từ",
+        "Explanation": "Chỉ tội phạm phải, tội lỗi hoặc điều đáng trách. 罪を犯す là phạm tội.",
         "UsageNotes": null
       },
       "Examples": {
-        "106850": "Cảm giác tội lỗi của anh ấy dần biến mất.",
+        "106850": "Anh ấy dần không còn cảm thấy tội lỗi.",
         "197360": "Bill không phạm tội đó."
       },
       "SourceHash": "4d59c87a2afe10ad9026c849074995a839164854ce9c30300dc544ad4b4dd8f7"
@@ -161,14 +162,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "236e0b11a0",
       "Fields": {
-        "Meaning": "Nhét, lấp, thu hẹp",
+        "Meaning": "Xếp vào cho đầy, thu hẹp, làm rõ chi tiết",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "詰める（つめる）có nghĩa là nhét, lấp, thu hẹp.",
+        "Explanation": "Chỉ xếp đồ vào chỗ chứa, thu nhỏ hoặc rút ngắn. Khi nói kế hoạch, 詳細を詰める là làm rõ các chi tiết.",
         "UsageNotes": null
       },
       "Examples": {
         "204694": "Hãy xếp những thứ đó vào hộp.",
-        "223238": "Anh chị bóp nhỏ chiếc áo này giúp tôi được không?"
+        "223238": "Anh/chị có thể sửa cho chiếc áo này ôm hơn được không ạ?"
       },
       "SourceHash": "10c87bcd186f44b4f2a203032c43c3c96d92c579f1e324a43d853797e7c0f86d"
     },
@@ -178,12 +179,12 @@
       "Fields": {
         "Meaning": "Tích tụ, chất đống",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "積もる（つもる）có nghĩa là tích tụ, chất đống.",
+        "Explanation": "Tự động từ chỉ tuyết, bụi hoặc vật nhỏ tự chất lại thành lớp hay đống. 積む là chủ động chất đồ lên.",
         "UsageNotes": null
       },
       "Examples": {
         "141976": "Tuyết phủ khắp nơi.",
-        "143903": "Bụi tích lâu ngày cũng thành núi."
+        "143903": "Bụi góp dần cũng thành núi."
       },
       "SourceHash": "6be8c2ab1f9b0e61690f4a13a77bf138e282a98b0ac337e963b4404c8b241d56"
     },
@@ -191,9 +192,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "33f0992c39",
       "Fields": {
-        "Meaning": "Mùa mưa",
+        "Meaning": "Mùa mưa đầu hè, mưa trong mùa đó",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "梅雨（つゆ）có nghĩa là mùa mưa.",
+        "Explanation": "Chỉ mùa mưa đầu hè ở Nhật Bản và một số vùng Đông Á, hoặc mưa trong mùa này. Có thể đọc つゆ hoặc ばいう.",
         "UsageNotes": null
       },
       "Examples": {
@@ -208,12 +209,12 @@
       "Fields": {
         "Meaning": "Đau khổ, khổ sở, khó chịu",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "Đọc つらい khi nói về nỗi đau hay khó khăn. Đọc からい khi nói vị cay.",
+        "Explanation": "Đọc つらい khi nói về đau đớn về thể chất, tinh thần hoặc một việc khó chịu đựng. Đọc からい khi nói vị cay.",
         "UsageNotes": null
       },
       "Examples": {
         "74243": "Sảy thai là một trải nghiệm rất đau lòng.",
-        "184039": "Trời lạnh, buổi sáng dậy thật khó."
+        "184039": "Vào những buổi sáng lạnh, dậy thật khó."
       },
       "SourceHash": "25b9f942510237538d2a14a9105cc07ba452c678e6d06ae3ed2c57c0dce37d9d"
     },
@@ -223,11 +224,11 @@
       "Fields": {
         "Meaning": "Câu cá, tiền thối",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "釣（つり）có nghĩa là câu cá, tiền thối.",
+        "Explanation": "Thường viết 釣り khi nói câu cá. お釣り là tiền thừa trả lại khi thanh toán.",
         "UsageNotes": null
       },
       "Examples": {
-        "202519": "Không cần trả lại tiền thừa đâu.",
+        "202519": "Không cần thối tiền đâu.",
         "231718": "Bạn muốn đi câu cá."
       },
       "SourceHash": "da77cc6b0a6c0867711d0e1260b3fa100cb44f594f506df6635d5e8aa8e76ad9"
@@ -236,13 +237,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "7433983c57",
       "Fields": {
-        "Meaning": "Người đi cùng, đưa đi",
+        "Meaning": "Người đi cùng, bạn đồng hành",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "連れ（つれ）có nghĩa là người đi cùng, đưa đi.",
+        "Explanation": "Danh từ 連れ chỉ người đi cùng. Câu nguồn có お連れする dùng động từ 連れる theo lối khiêm nhường, mang nghĩa đưa hoặc dẫn ai đi.",
         "UsageNotes": null
       },
       "Examples": {
-        "162410": "Bạn đồng hành của tôi nói rằng mệt đến mức đi bộ còn không nổi, nói gì đến chạy.",
+        "162410": "Người đi cùng tôi nói rằng mệt đến mức đi bộ còn không nổi, nói gì đến chạy.",
         "188859": "Để tôi đưa anh chị đến ga ạ."
       },
       "SourceHash": "d40011af236a72d8f2b3cd3d9a34915a6e5efb60714da883083396095faf9c8f"
@@ -268,11 +269,11 @@
       "Fields": {
         "Meaning": "Cuộc gặp, sự gặp gỡ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "出会い（であい）có nghĩa là cuộc gặp, sự gặp gỡ.",
+        "Explanation": "Chỉ cuộc gặp hoặc việc gặp được người, vật hay điều có ý nghĩa. Có thể là gặp tình cờ hoặc gặp lần đầu.",
         "UsageNotes": null
       },
       "Examples": {
-        "95117": "Từ đó tôi bắt đầu gặp gỡ cô ấy.",
+        "95117": "Đó là khởi đầu cho cuộc gặp gỡ giữa tôi và cô ấy.",
         "166942": "Cuộc gặp của chúng tôi hoàn toàn tình cờ."
       },
       "SourceHash": "eb3a1c86ae1a775e863fc2b8f1d72091cd1d3250b7a10ce2a03161ceb833cd02"
@@ -283,7 +284,7 @@
       "Fields": {
         "Meaning": "Gặp, tình cờ gặp",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "出会う（であう）có nghĩa là gặp, tình cờ gặp.",
+        "Explanation": "Chỉ gặp tình cờ hoặc gặp được ai, điều gì. Dùng với ～に hoặc ～と khi nêu đối tượng gặp.",
         "UsageNotes": null
       },
       "Examples": {
@@ -298,12 +299,12 @@
       "Fields": {
         "Meaning": "Đề xuất, kiến nghị",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "提案（ていあん）có nghĩa là đề xuất, kiến nghị.",
+        "Explanation": "Chỉ đưa ra một phương án, ý kiến hoặc kế hoạch để người khác cân nhắc. 提案に同意する là đồng ý với đề xuất.",
         "UsageNotes": null
       },
       "Examples": {
         "92341": "Cô ấy không đồng ý với đề xuất đó.",
-        "162974": "Anh chị có thể chấp thuận đề xuất của tôi không?"
+        "162974": "Anh/chị có thể chấp thuận đề xuất của tôi không?"
       },
       "SourceHash": "cd60be5b509cff8d0e53b69903d6e26af51377d6325f3ceb0008a23a0dc1e5db"
     }

@@ -3,17 +3,19 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
       "SourceKey": "nihongo-mono",
       "ExternalId": "te-wa-ikenai-kara",
       "Fields": {
-        "Meaning": "Để tránh, vì không được để…",
+        "Meaning": "Vì không được…, để tránh…, kẻo…",
         "Formation": "Động từ thể て ＋ はいけないから",
-        "Explanation": "Nêu điều cần tránh làm lý do cho hành động phòng ngừa ở vế sau.",
-        "UsageNotes": null
+        "Explanation": "Nêu điều bị cấm hoặc hậu quả cần tránh làm lý do cho việc phòng ngừa ở vế sau. Nếu câu nói về hậu quả ngoài ý muốn, có thể dịch tự nhiên bằng «để khỏi» hoặc «kẻo».",
+        "UsageNotes": "～てはいけない chỉ điều không được làm hoặc không nên để xảy ra. から biến điều đó thành lý do cho bước phòng ngừa ở vế sau."
       },
       "Examples": {
         "te-wa-ikenai-kara:example:1": "Hôm nay tôi đeo khẩu trang để tránh lây cảm cho người khác.",
@@ -28,7 +30,7 @@
         "Meaning": "Suốt ngày chỉ làm",
         "Formation": "Động từ thể て ＋ ばかりいる",
         "Explanation": "Nhấn mạnh một việc lặp đi lặp lại và thường thể hiện sự không hài lòng.",
-        "UsageNotes": null
+        "UsageNotes": "Dạng ばかりいる chia theo いる, như ばかりいた để kể việc trong quá khứ và ばかりいて để nối vế sau."
       },
       "Examples": {
         "te-bakari-iru:example:1": "Em trai tôi suốt ngày chơi, chẳng làm bài tập gì cả.",
@@ -42,12 +44,12 @@
       "Fields": {
         "Meaning": "Chỉ sau khi… mới",
         "Formation": "Động từ thể て ＋ 初めて",
-        "Explanation": "Nêu trải nghiệm khiến người nói lần đầu nhận ra hoặc làm được điều gì.",
-        "UsageNotes": null
+        "Explanation": "Nêu hành động hoặc trải nghiệm mà phải đến sau đó một nhận thức, kỹ năng hoặc kết quả mới xuất hiện. Ví dụ, ～て初めて分かった là «đến khi… mới hiểu».",
+        "UsageNotes": "初めて ở đây nghĩa là «chỉ đến lúc đó mới…». Sau mẫu thường là động từ chỉ nhận thức như 分かる hoặc 気づく. Vế trước thường kể trải nghiệm dẫn đến nhận thức ấy."
       },
       "Examples": {
         "te-hajimete:example:1": "Đến khi sống một mình, tôi mới hiểu công ơn cha mẹ.",
-        "te-hajimete:example:2": "Chỉ sau khi bị ốm, tôi mới nhận ra sức khỏe quan trọng thế nào."
+        "te-hajimete:example:2": "Đến khi bị ốm, tôi mới nhận ra sức khỏe quan trọng thế nào."
       },
       "SourceHash": "4997a885c370031e6d327b061350ae5dbd7e06d17b0272b96ceed644292980e0"
     },
@@ -56,9 +58,9 @@
       "ExternalId": "dewa-nakute",
       "Fields": {
         "Meaning": "Không phải A mà là B",
-        "Formation": "A ＋ ではなくて／じゃなくて、B",
-        "Explanation": "Sửa hoặc thay cách xác định A bằng B. じゃなくて là dạng thân mật.",
-        "UsageNotes": null
+        "Formation": "A là danh từ, cụm danh từ hoặc gốc tính từ đuôi な ＋ ではなくて／じゃなくて、B",
+        "Explanation": "Phủ định cách gọi hoặc đặc điểm A rồi đưa ra thông tin B để làm rõ. じゃなくて là cách nói thân mật, thường gặp khi đính chính.",
+        "UsageNotes": "じゃなくて là dạng thân mật của ではなくて. Muốn đính chính cả một hành động hoặc sự việc, có thể danh từ hóa mệnh đề bằng の trước ではなくて, như 行くのではなくて… (không phải đi mà…)."
       },
       "Examples": {
         "dewa-nakute:example:1": "Bài kiểm tra vào ngày kia, không phải ngày mai đâu.",
@@ -71,9 +73,9 @@
       "ExternalId": "temo-nakutemo",
       "Fields": {
         "Meaning": "Dù có hay không",
-        "Formation": "Động từ thể て ＋ も ＋ cùng động từ dạng なくても",
-        "Explanation": "Nêu hai khả năng đối lập cùng dẫn đến một kết quả.",
-        "UsageNotes": null
+        "Formation": "Động từ thể て ＋ も ＋ cùng động từ dạng なくても\nTính từ đuôi い: ～くても～くなくても\nDanh từ hoặc tính từ đuôi な: ～でも～でなくても",
+        "Explanation": "Nêu cả khả năng khẳng định lẫn phủ định của cùng một điều, rồi cho biết kết quả vẫn giữ nguyên ở cả hai trường hợp.",
+        "UsageNotes": "Lặp lại cùng một vị ngữ ở dạng khẳng định và phủ định, như 行っても行かなくても (dù đi hay không). Với danh từ hoặc tính từ đuôi な, dùng ～でも～でなくても."
       },
       "Examples": {
         "temo-nakutemo:example:1": "Dù trời có mưa hay không, trận đấu vẫn diễn ra.",

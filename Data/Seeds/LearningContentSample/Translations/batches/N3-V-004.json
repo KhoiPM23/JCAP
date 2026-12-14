@@ -4,7 +4,8 @@
   "Level": "N3",
   "ReviewNotes": [
     "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
-    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: b974c316fc."
+    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: b974c316fc.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 意志 tại https://kotobank.jp/word/意志-30440, cách đọc 抱く tại https://kotobank.jp/word/抱く-432913 và 市場 tại https://kotobank.jp/word/市場-31361. Mục không có câu ví dụ từ nguồn: 抱く."
   ],
   "Entries": [
     {
@@ -13,8 +14,8 @@
       "Fields": {
         "Meaning": "Ý chí, quyết tâm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "意志（いし）có nghĩa là ý chí, quyết tâm.",
-        "UsageNotes": null
+        "Explanation": "Chỉ ý chí, quyết tâm hoặc ý định thực hiện việc gì. 強い意志 nghĩa là ý chí mạnh.",
+        "UsageNotes": "意志 thường nhấn vào ý chí hoặc ý định hành động. 意思 thường nói điều một người nghĩ, muốn hoặc đồng ý."
       },
       "Examples": {
         "156183": "Tôi hoàn toàn không có ý định từ chức.",
@@ -28,12 +29,12 @@
       "Fields": {
         "Meaning": "Ý định, ý muốn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "意思（いし）có nghĩa là ý định, ý muốn.",
+        "Explanation": "Chỉ ý muốn hoặc suy nghĩ có thể truyền đạt hay bày tỏ. 意思を示す là bày tỏ ý định hoặc lập trường.",
         "UsageNotes": null
       },
       "Examples": {
         "144288": "Con người truyền đạt ý nghĩ cho nhau bằng lời nói.",
-        "198771": "Người đó mỉm cười để tỏ ý tán thành."
+        "198771": "Người đó cười nhếch mép để tỏ ý tán thành."
       },
       "SourceHash": "53b476ec8e3928bd4cae4b9aeee97b1765f0d2de2767db217b54aec0084a9a87"
     },
@@ -58,11 +59,11 @@
       "Fields": {
         "Meaning": "Duy trì, bảo dưỡng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "維持（いじ）có nghĩa là duy trì, bảo dưỡng.",
+        "Explanation": "Chỉ việc giữ một trạng thái hoặc duy trì hoạt động của thứ gì. Có thể dùng cho trật tự, chất lượng hoặc việc giữ cho xe tiếp tục sử dụng được.",
         "UsageNotes": null
       },
       "Examples": {
-        "148981": "Duy trì một chiếc ô tô rất tốn kém.",
+        "148981": "Việc duy trì và bảo dưỡng một chiếc ô tô rất tốn kém.",
         "221429": "Chi phí bảo dưỡng chiếc xe này khá cao."
       },
       "SourceHash": "9c6c612fd47b47c35b071139339760ba5bd91c54c47d9c18010177b554987c3e"
@@ -73,7 +74,7 @@
       "Fields": {
         "Meaning": "Ý thức, sự để tâm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "意識（いしき）có nghĩa là ý thức, sự để tâm.",
+        "Explanation": "Chỉ trạng thái tỉnh táo hoặc sự nhận thức, chú ý đến một điều. 意識を取り戻す là tỉnh lại, còn ～を意識する là để ý hoặc có chủ đích hướng tới điều đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -101,13 +102,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b5fcd0d05f",
       "Fields": {
-        "Meaning": "Suối, nguồn",
+        "Meaning": "Mạch nước, suối, nguồn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "泉（いずみ）có nghĩa là suối, nguồn.",
+        "Explanation": "Chỉ nước phun hoặc chảy lên từ lòng đất. Cũng dùng theo nghĩa bóng, như 知識の泉 (nguồn tri thức).",
         "UsageNotes": null
       },
       "Examples": {
-        "141228": "Suối phun nước nóng lên cao khoảng 170 feet.",
+        "141228": "Mạch nước phun nước nóng lên cao khoảng 170 feet.",
         "208023": "Có thể ví ông ấy như một nguồn tri thức."
       },
       "SourceHash": "f0af324821046887caea447ffdc4a75bda3b204c8fb3de039eaa75426e673d77"
@@ -131,10 +132,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "c42fa0cf5f",
       "Fields": {
-        "Meaning": "Trước đây, trước mốc",
-        "PartOfSpeech": "Hậu tố",
-        "Explanation": "以前（いぜん）có nghĩa là trước đây, trước mốc.",
-        "UsageNotes": null
+        "Meaning": "Trước đây, trước mốc, vào mốc hoặc sớm hơn",
+        "PartOfSpeech": "Danh từ, hậu tố",
+        "Explanation": "以前 đứng riêng có thể nghĩa là «trước đây». Sau mốc thời gian, có thể chỉ vào mốc đó hoặc sớm hơn, tùy ngữ cảnh.",
+        "UsageNotes": "以前の彼女 nói về con người cô ấy trước đây. 以前ほど～ない nghĩa là không … bằng trước."
       },
       "Examples": {
         "91347": "Cô ấy không còn như trước nữa.",
@@ -176,10 +177,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "97600f5aa8",
       "Fields": {
-        "Meaning": "Ôm, bế, ấp ủ",
+        "Meaning": "Ôm, ẵm, ấp ủ hoặc mang trong lòng",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "Đọc だく khi nói ôm hoặc bế. Cách đọc いだく thường gặp khi nói ấp ủ hy vọng, hoài bão hoặc cảm xúc.",
-        "UsageNotes": null
+        "Explanation": "Với cách đọc いだく, thường nói việc ôm ấp suy nghĩ, hy vọng hay cảm xúc. Cách đọc だく thường gặp khi nói ôm hoặc bế bằng tay.",
+        "UsageNotes": "Ví dụ minh họa: 彼は将来に希望を抱いている。 – Anh ấy ấp ủ hy vọng vào tương lai."
       },
       "Examples": {},
       "SourceHash": "9502ce0a0cd680803775ea4f1e395cfc3754ae5be45bf443e28f9133436e9745"
@@ -188,9 +189,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "5d347b309a",
       "Fields": {
-        "Meaning": "Trò nghịch, tinh nghịch",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "いたずら（いたずら）có nghĩa là trò nghịch, tinh nghịch.",
+        "Meaning": "Trò nghịch, nghịch ngợm",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な, động từ với する",
+        "Explanation": "Chỉ trò nghịch hoặc hành động trêu chọc. いたずらな子 là đứa trẻ nghịch ngợm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -220,11 +221,11 @@
       "Fields": {
         "Meaning": "Đến, đi tới, dẫn đến",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "至る（いたる）có nghĩa là đến, đi tới, dẫn đến.",
+        "Explanation": "Chỉ việc đi đến một nơi hay đạt đến một kết quả. Động từ＋に至る nhấn kết quả hình thành sau một quá trình.",
         "UsageNotes": null
       },
       "Examples": {
-        "210813": "Từ đó dần có nghĩa rộng.",
+        "210813": "Từ ấy dần được dùng với nghĩa rộng hơn.",
         "220303": "Con đường này dẫn đến công viên."
       },
       "SourceHash": "b46d665f028d27130b1a6703f0eb50e3e5d4a990dda3fa24a2233e5486e9bb51"
@@ -235,8 +236,8 @@
       "Fields": {
         "Meaning": "Chợ, phiên chợ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "いち（いち）có nghĩa là chợ, phiên chợ.",
-        "UsageNotes": null
+        "Explanation": "いち với nghĩa phiên chợ có thể viết 市. 市が立つ nói chợ tổ chức hoặc bắt đầu họp.",
+        "UsageNotes": "Cùng chữ 市 đọc し khi chỉ thành phố, như 市役所."
       },
       "Examples": {
         "147363": "Ba người phụ nữ và một con ngỗng cũng đủ thành một phiên chợ.",
@@ -264,8 +265,8 @@
       "ExternalId": "ec2ddaa910",
       "Fields": {
         "Meaning": "Một thời gian, chốc lát",
-        "PartOfSpeech": "Phó từ, Danh từ, bổ nghĩa với の",
-        "Explanation": "一時（いちじ）có nghĩa là một thời gian, chốc lát.",
+        "PartOfSpeech": "Phó từ, danh từ, bổ nghĩa với の",
+        "Explanation": "Đọc いちじ khi chỉ một giai đoạn tạm thời hoặc một lúc. 一時的 là tạm thời.",
         "UsageNotes": null
       },
       "Examples": {
@@ -293,9 +294,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "56d7bebebd",
       "Fields": {
-        "Meaning": "Thị trường, chợ",
+        "Meaning": "Chợ, chợ đầu mối, khu chợ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "市場（いちば）có nghĩa là thị trường, chợ.",
+        "Explanation": "Mục này đọc いちば, chỉ nơi mua bán thực tế. Khi nói thị trường theo nghĩa kinh tế, 市場 thường đọc しじょう.",
         "UsageNotes": null
       },
       "Examples": {

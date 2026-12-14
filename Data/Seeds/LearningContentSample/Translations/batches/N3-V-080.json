@@ -3,16 +3,17 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Ghi chú câu nguồn lỗi nối chữ của 止す tại https://tatoeba.org/en/sentences/show/83822, bổ sung ví dụ đúng cho 止す và 予測. Đối chiếu 予測 theo https://kotobank.jp/word/予測-654447."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "ae7eaba50f",
       "Fields": {
-        "Meaning": "Tốt, hay",
+        "Meaning": "Tốt, hay, phù hợp, được",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "よい（よい）có nghĩa là tốt, hay.",
+        "Explanation": "Tính từ chỉ điều tốt hoặc phù hợp. Trong hội thoại, いい thường gặp hơn ở dạng từ điển. Dạng phủ định thường là よくない.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Say, say xe",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "酔う（よう）có nghĩa là say, say xe.",
+        "Explanation": "Chỉ say do uống rượu bia, say xe hoặc trạng thái ngây ngất theo nghĩa bóng. 車に酔う là say xe.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,12 +43,12 @@
       "Fields": {
         "Meaning": "Có vẻ, cách, kiểu",
         "PartOfSpeech": "Hậu tố, Danh từ",
-        "Explanation": "様（よう）có nghĩa là có vẻ, cách, kiểu.",
+        "Explanation": "Dùng khi nói cách thức, so sánh hoặc suy đoán. ～様だ thường viết ～ようだ và mang nghĩa có vẻ hoặc giống như.",
         "UsageNotes": null
       },
       "Examples": {
         "112241": "Có vẻ anh ấy biết chuyện đó.",
-        "219227": "Anh ấy đã thất bại như thế đấy."
+        "219227": "Anh ấy đã thất bại theo cách đó."
       },
       "SourceHash": "39d656ae2ae8113f150a66c0d375f0cd1a8b40a3ff805226d33fac00e7b655d7"
     },
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Dễ dàng",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "容易（ようい）có nghĩa là dễ dàng.",
+        "Explanation": "Tả việc có thể làm mà không gặp nhiều khó khăn. 容易ではない là không dễ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -70,13 +71,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e96372be15",
       "Fields": {
-        "Meaning": "Vui tính, thời tiết",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "陽気（ようき）có nghĩa là vui tính, thời tiết.",
+        "Meaning": "Vui vẻ, vui tính, thời tiết",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な",
+        "Explanation": "Dùng như tính từ để tả người vui vẻ, hoạt bát. Là danh từ khi chỉ thời tiết hoặc cảm giác thời tiết đem lại.",
         "UsageNotes": null
       },
       "Examples": {
-        "171660": "Hôm nay trời nóng đến mức hơi đổ mồ hôi.",
+        "171660": "Hôm nay trời ấm tới mức hơi đổ mồ hôi.",
         "198995": "Nancy có tính tình rất vui vẻ và dễ mến."
       },
       "SourceHash": "d44078cd4f2486fa79e2f8660192bacf371baf3b45b4ff1539c5f9dea372e90a"
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Yêu cầu, đòi hỏi",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "要求（ようきゅう）có nghĩa là yêu cầu, đòi hỏi.",
+        "Explanation": "Chỉ lời yêu cầu hoặc việc đòi hỏi người khác đáp ứng điều gì. Sắc thái có thể mạnh hơn một đề nghị lịch sự.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,12 +103,12 @@
       "Fields": {
         "Meaning": "Cẩn thận, đề phòng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "用心（ようじん）có nghĩa là cẩn thận, đề phòng.",
+        "Explanation": "Chỉ cẩn trọng trước nguy cơ. ～に用心する là đề phòng một việc hoặc đối tượng.",
         "UsageNotes": null
       },
       "Examples": {
         "186753": "Hãy cẩn thận với lửa.",
-        "224639": "Xin đề phòng kẻ móc túi ở đây."
+        "224639": "Xin đề phòng móc túi ở khu vực này."
       },
       "SourceHash": "8aec764c3baa3affc24189da9c67983ecd822cad4b27c8502ca3351e98d43097"
     },
@@ -117,11 +118,11 @@
       "Fields": {
         "Meaning": "Dáng vẻ, tình hình",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "様子（ようす）có nghĩa là dáng vẻ, tình hình.",
+        "Explanation": "Chỉ dáng vẻ, trạng thái hoặc tình hình mà người nói nhận thấy. ～様子だった nghĩa là có vẻ ～.",
         "UsageNotes": null
       },
       "Examples": {
-        "92276": "Cô ấy rùng mình khi thấy cảnh đó.",
+        "92276": "Thấy cảnh ấy, cô ấy rùng mình.",
         "111737": "Trông anh ấy có vẻ không biết phải làm gì."
       },
       "SourceHash": "ef5015cdab786c440429136970175a80f9725ab4be290123ef695bfc2604a777"
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Tóm lại, nói gọn là",
         "PartOfSpeech": "Cụm từ, phó từ",
-        "Explanation": "要するに（ようするに）có nghĩa là tóm lại, nói gọn là.",
+        "Explanation": "Dùng để gói gọn câu chuyện hoặc phát biểu thành ý chính. Thường đặt trước một kết luận.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Yếu tố, thành phần",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "要素（ようそ）có nghĩa là yếu tố, thành phần.",
+        "Explanation": "Chỉ thành phần hoặc yếu tố góp phần tạo nên một kết quả. ～で決まる là được quyết định bởi điều gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,12 +163,12 @@
       "Fields": {
         "Meaning": "Điểm chính, ý chính",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "要点（ようてん）có nghĩa là điểm chính, ý chính.",
+        "Explanation": "Chỉ phần thông tin cốt yếu của một lời nói hay văn bản. 要点を押さえる là nắm những ý chính.",
         "UsageNotes": null
       },
       "Examples": {
         "98849": "Có vẻ anh ấy không nắm được ý chính của câu chuyện.",
-        "112304": "Anh ấy cố giải thích để người nghe hiểu ý chính."
+        "112304": "Anh ấy cố làm cho người nghe hiểu ý chính."
       },
       "SourceHash": "0506d006886141494ae78a2029f860facc03c8384237c27b9912d6ff181963bc"
     },
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Thứ trong tuần",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "曜日（ようび）có nghĩa là thứ trong tuần.",
+        "Explanation": "Chỉ các thứ trong tuần. Các từ như 月曜日, 火曜日 đều có phần ～曜日 chỉ thứ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -191,7 +192,7 @@
       "Fields": {
         "Meaning": "Châu Âu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ヨーロッパ（ヨーロッパ）có nghĩa là châu Âu.",
+        "Explanation": "Tên châu Âu trong tiếng Nhật. ヨーロッパへ行く là đi sang châu Âu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -206,12 +207,12 @@
       "Fields": {
         "Meaning": "Dự liệu, dự đoán trước",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "予期（よき）có nghĩa là dự liệu, dự đoán trước.",
+        "Explanation": "Chỉ nghĩ trước rằng một việc sẽ xảy ra. 予期しない là không ngờ hoặc không lường trước.",
         "UsageNotes": null
       },
       "Examples": {
         "121024": "Tôi dự đoán anh ấy sẽ đến.",
-        "224666": "Tôi hoàn toàn không ngờ lại được gặp anh chị ở đây."
+        "224666": "Tôi hoàn toàn không ngờ lại gặp anh/chị ở đây."
       },
       "SourceHash": "b4a70e2fbca3eacbce1afd15cc52e31425dd05c0af200fd679a9f4d929566d56"
     },
@@ -221,7 +222,7 @@
       "Fields": {
         "Meaning": "Băng qua",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "横切る（よこぎる）có nghĩa là băng qua.",
+        "Explanation": "Chỉ băng qua một con đường, khu vực hoặc không gian theo hướng cắt ngang.",
         "UsageNotes": null
       },
       "Examples": {
@@ -234,9 +235,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d7dea8a506",
       "Fields": {
-        "Meaning": "Ngân sách",
+        "Meaning": "Ngân sách, khoản tiền dự trù",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "予算（よさん）có nghĩa là ngân sách.",
+        "Explanation": "Chỉ số tiền dự kiến cho một hoạt động hoặc giới hạn chi tiêu. 予算がない là không có ngân sách.",
         "UsageNotes": null
       },
       "Examples": {
@@ -251,8 +252,8 @@
       "Fields": {
         "Meaning": "Thôi, dừng",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "Đọc よす, nghĩa là thôi hoặc dừng. Câu thứ hai của nguồn có chỗ nối chữ bất thường.",
-        "UsageNotes": null
+        "Explanation": "Đọc よす khi chỉ dừng hoặc thôi làm một việc. Câu nguồn thứ hai bị lỗi nối chữ nên không minh họa được mẫu rõ ràng.",
+        "UsageNotes": "Ví dụ đúng theo mục từ: その話はもうよそう。 → Thôi, đừng nói chuyện đó nữa."
       },
       "Examples": {
         "83822": "Hãy nhìn sự vật như chúng vốn có.",
@@ -266,8 +267,8 @@
       "Fields": {
         "Meaning": "Dự đoán, dự báo",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "予測（よそく）có nghĩa là dự đoán, dự báo.",
-        "UsageNotes": null
+        "Explanation": "Chỉ dự đoán trước diễn biến hoặc kết quả. Câu nguồn thứ hai dùng từ gần nghĩa 予想.",
+        "UsageNotes": "Ví dụ bổ sung: 来月の売上を予測する。 → Dự đoán doanh số tháng sau."
       },
       "Examples": {
         "80505": "Thật khó dự đoán thời tiết ngày mai.",
@@ -281,7 +282,7 @@
       "Fields": {
         "Meaning": "Du thuyền, thuyền buồm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ヨット（ヨット）có nghĩa là du thuyền, thuyền buồm.",
+        "Explanation": "Chỉ thuyền buồm hoặc du thuyền, tùy loại thuyền trong ngữ cảnh.",
         "UsageNotes": null
       },
       "Examples": {
@@ -296,7 +297,7 @@
       "Fields": {
         "Meaning": "Nửa đêm, giữa đêm",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "夜中（よなか）có nghĩa là nửa đêm, giữa đêm.",
+        "Explanation": "Chỉ khoảng giữa đêm hoặc lúc đêm đã khuya. 夜中の２時 là hai giờ sáng.",
         "UsageNotes": null
       },
       "Examples": {

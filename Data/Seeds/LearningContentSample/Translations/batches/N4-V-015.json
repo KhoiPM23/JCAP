@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu cách viết và cách dùng 十分 tại https://www.joho-gakushu.or.jp/kanji/youjiyougotest.php."
   ],
   "Entries": [
     {
@@ -28,7 +29,7 @@
         "Meaning": "Thói quen, tập quán",
         "PartOfSpeech": "Danh từ",
         "Explanation": "習慣（しゅうかん）có nghĩa là thói quen, tập quán.",
-        "UsageNotes": null
+        "UsageNotes": "習慣 có thể là thói quen cá nhân hoặc tập quán của cộng đồng. 習慣にする là biến việc gì thành thói quen."
       },
       "Examples": {
         "209444": "Tập quán đó bắt đầu ở Trung Quốc.",
@@ -71,9 +72,9 @@
       "ExternalId": "ab6fd5bdbb",
       "Fields": {
         "Meaning": "Đủ, đầy đủ",
-        "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "十分（じゅうぶん）có nghĩa là đủ, đầy đủ.",
-        "UsageNotes": null
+        "PartOfSpeech": "Tính từ đuôi な, phó từ",
+        "Explanation": "十分な＋danh từ dùng để nói có đủ thứ gì đó. 十分＋động từ có thể diễn tả làm đến mức cần thiết, như 水を十分用意する (chuẩn bị đủ nước).",
+        "UsageNotes": "Trong mục này, 十分 đọc là じゅうぶん. Khi chỉ «mười phút», 十分 đọc là じゅっぷん hoặc じっぷん."
       },
       "Examples": {
         "160764": "Tôi có đủ tiền mua cuốn sách này.",
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Có mặt, tham dự",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "出席（しゅっせき）có nghĩa là có mặt, tham dự.",
+        "Explanation": "Chỉ việc có mặt tại một sự kiện, cuộc họp hoặc buổi học. Thường dùng với に, như 会議に出席する (dự họp).",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Sở thích, gu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "趣味（しゅみ）có nghĩa là sở thích, gu.",
+        "Explanation": "Thường chỉ hoạt động yêu thích lúc rảnh. Trong 趣味がいい, 趣味 chỉ gu hoặc khiếu thẩm mỹ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -151,7 +152,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "152647": "Tôi đã học tiểu học ở Nagoya.",
+        "152647": "Tôi từng học tại một trường tiểu học ở Nagoya.",
         "231844": "Bạn đang học tiểu học à?"
       },
       "SourceHash": "91cd2ec6e7fd241c358fcad7137a319abb80286b7fc59267b4a5b6cfad4a2062"
@@ -190,9 +191,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b377c7b2ea",
       "Fields": {
-        "Meaning": "Biết, hiểu, chấp thuận",
+        "Meaning": "Hiểu, nắm rõ, đồng ý",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "承知（しょうち）có nghĩa là biết, hiểu, chấp thuận.",
+        "Explanation": "Có thể chỉ việc đã hiểu hoặc biết rõ một điều, hoặc việc chấp thuận một đề nghị. 承知しました thường dùng để xác nhận đã hiểu hoặc đã tiếp nhận yêu cầu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -212,7 +213,7 @@
       },
       "Examples": {
         "147071": "Tôi không thể không nghĩ đến tương lai.",
-        "147073": "Bạn nên học vì tương lai của mình."
+        "147073": "Bạn nên học để chuẩn bị cho tương lai."
       },
       "SourceHash": "8d243c7e4654d96e2220f514bdd548d346a1cd079ba951830de5b3ba677b0c01"
     },
@@ -226,7 +227,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "145829": "Mẹ nấu các bữa ăn cho tôi.",
+        "145829": "Mẹ thường nấu ăn cho tôi.",
         "145839": "Bữa ăn thật sự rất ngon nhỉ."
       },
       "SourceHash": "1483317439e3a68919e62ae775a5794915deb3370de20bf08d7307fc495b51e7"
@@ -235,9 +236,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "2ae7b1cb3b",
       "Fields": {
-        "Meaning": "Thực phẩm, hàng tạp hóa",
+        "Meaning": "Thực phẩm, hàng thực phẩm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "食料品（しょくりょうひん）có nghĩa là thực phẩm, hàng tạp hóa.",
+        "Explanation": "Chỉ hàng hóa dùng để ăn uống được bán ở chợ, cửa hàng hoặc siêu thị.",
         "UsageNotes": null
       },
       "Examples": {
@@ -286,7 +287,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "202728": "Tôi có một việc đang tìm hiểu.",
+        "202728": "Vì tôi đang tìm hiểu một việc ấy mà.",
         "232179": "Bạn nên kiểm tra kỹ căn nhà trước khi mua."
       },
       "SourceHash": "ecd59e89e60dec6df670ed13a42694512a1f9c2db4f99f2498c85288fcd6b732"
@@ -301,7 +302,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "122286": "Dân số Nhật Bản đông hơn dân số Vương quốc Anh.",
+        "122286": "Dân số Nhật Bản lớn hơn dân số Vương quốc Anh.",
         "228372": "Dân số Ấn Độ khoảng bao nhiêu?"
       },
       "SourceHash": "9692ce4c204ebf3627bd0281f8baf34e07223ac16dba92d2fae7dc9a25a103e6"

@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu thể て tại https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/043.html và ～ていく tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00084/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -12,12 +14,12 @@
       "Fields": {
         "Meaning": "Có cảm giác là, kiểu như",
         "Formation": "Cụm từ hoặc câu ＋ って感じ",
-        "Explanation": "Cách nói thân mật để diễn đạt ấn tượng hoặc tóm tắt cảm nhận.",
-        "UsageNotes": null
+        "Explanation": "Cách nói thân mật để diễn đạt ấn tượng hoặc tóm tắt cảm nhận. って đưa cụm đứng trước vào như lời diễn đạt gần đúng.",
+        "UsageNotes": "って là cách nói thân mật để dẫn lại cách diễn đạt, còn 感じ chỉ ấn tượng. Cả cụm có thể dịch là «kiểu như…». Trong văn phong trang trọng hơn, có thể dùng ～という感じです."
       },
       "Examples": {
         "tte-kanji:example:1": "Mệt quá, kiểu chẳng muốn làm gì nữa.",
-        "tte-kanji:example:2": "Phim hôm nay tôi thấy cũng tạm được."
+        "tte-kanji:example:2": "Tôi thấy bộ phim hôm nay cũng chỉ tạm được."
       },
       "SourceHash": "4da31fe2eebd062989d09a7c81414e4d4e62ba197c156af38592a675afb29d23"
     },
@@ -26,9 +28,9 @@
       "ExternalId": "te-de",
       "Fields": {
         "Meaning": "Nối hành động hoặc nguyên nhân",
-        "Formation": "Động từ thể て／で ＋ mệnh đề tiếp theo",
-        "Explanation": "Có thể nối việc xảy ra theo thứ tự hoặc nêu điều dẫn đến cảm xúc hay kết quả ở vế sau.",
-        "UsageNotes": null
+        "Formation": "Động từ thể て（đuôi て hoặc で theo cách chia）＋ mệnh đề tiếp theo",
+        "Explanation": "Nối hai hành động theo thứ tự hoặc nêu việc dẫn đến kết quả, cảm xúc ở vế sau. Trong hai ví dụ, 起きて nối các hành động, còn 読んで dẫn đến cảm giác vui.",
+        "UsageNotes": "て và で không chọn tùy ý. Ví dụ 起きる → 起きて, 読む → 読んで."
       },
       "Examples": {
         "te-de:example:1": "Sáng tôi thức dậy rồi rửa mặt.",
@@ -41,9 +43,9 @@
       "ExternalId": "te-ageru",
       "Fields": {
         "Meaning": "Làm gì giúp ai",
-        "Formation": "Động từ thể て ＋ あげる",
-        "Explanation": "Diễn tả hành động mang lợi ích cho người khác. Cân nhắc sắc thái ban ơn khi nói trực tiếp với người được giúp.",
-        "UsageNotes": null
+        "Formation": "Người làm ＋ が／は ＋ người được giúp ＋ に ＋ động từ thể て ＋ あげる",
+        "Explanation": "Diễn tả việc ai đó làm một hành động có lợi cho người khác. Người được giúp có thể xuất hiện trong một thành phần khác của câu, như 母のかばん (túi của mẹ).",
+        "UsageNotes": "Khi nói trực tiếp với người nghe, đặc biệt là cấp trên, ～てあげる có thể tạo cảm giác kể công."
       },
       "Examples": {
         "te-ageru:example:1": "Tôi cho bạn mượn sách.",
@@ -55,10 +57,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "te-iku",
       "Fields": {
-        "Meaning": "Tiếp tục từ nay, làm rồi đi",
+        "Meaning": "Làm rồi đi, tiếp tục từ một mốc trở đi",
         "Formation": "Động từ thể て ＋ いく",
-        "Explanation": "Có thể nêu hành động tiếp diễn về sau hoặc một việc làm trước khi rời chỗ hiện tại.",
-        "UsageNotes": null
+        "Explanation": "Có thể chỉ làm xong một việc rồi rời đi hoặc một hành động, sự thay đổi tiếp diễn từ mốc đang xét về sau.",
+        "UsageNotes": "～ていく hướng từ mốc đang xét trở đi. ～てくる có thể diễn tả thay đổi tiến từ trước đến mốc đó."
       },
       "Examples": {
         "te-iku:example:1": "Từ nay tôi vẫn sẽ tiếp tục học tiếng Nhật.",
@@ -70,10 +72,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "te-ita",
       "Fields": {
-        "Meaning": "Đang làm, từng ở hoặc từng làm trong quá khứ",
+        "Meaning": "Đang làm, đã làm thường xuyên hoặc ở trong một trạng thái trong quá khứ",
         "Formation": "Động từ thể て ＋ いた／いました",
-        "Explanation": "Đặt hành động đang diễn ra, trạng thái kéo dài hoặc thói quen vào một thời điểm trong quá khứ.",
-        "UsageNotes": null
+        "Explanation": "Dạng quá khứ của ～ている. Tùy động từ và ngữ cảnh, nó chỉ hành động đang diễn ra, trạng thái kéo dài hoặc thói quen trong quá khứ.",
+        "UsageNotes": "見ていた trong câu có 電話したとき là đang xem lúc có điện thoại. 住んでいた trong câu kể hồi nhỏ là đã sống ở đó trong một thời gian."
       },
       "Examples": {
         "te-ita:example:1": "Lúc tôi gọi điện, chị tôi đang xem ti vi.",

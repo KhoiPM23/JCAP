@@ -1,0 +1,41 @@
+{
+  "Status": "reviewed-by-agent",
+  "Kind": "Grammars",
+  "Level": "N3",
+  "PreviouslyLocalized": true,
+  "ReviewNotes": [
+    "Rà soát lần hai 2 mẫu và 4 câu ví dụ đã có bản dịch trong seed ban đầu. Đối chiếu に対して tại https://jn1et.com/nitaisite/ và わけではない tại https://marugoto.jpf.go.jp/assets/docs/teacher/resource/intermediate2/intermediate2_teaching_topic.pdf#page=55."
+  ],
+  "Entries": [
+    {
+      "SourceKey": "nihongo-mono",
+      "ExternalId": "ni-taishite",
+      "Fields": {
+        "Meaning": "Đối với…, trong khi…",
+        "Formation": "Danh từ chỉ đối tượng ＋ に対して\nDanh từ ＋ に対する ＋ danh từ khác\nMệnh đề bổ nghĩa ＋ のに対して (đối chiếu)",
+        "Explanation": "Đánh dấu đối tượng mà hành động, thái độ hoặc cảm xúc hướng đến. Dạng ～のに対して đặt hai sự vật hoặc tình trạng cạnh nhau để làm rõ điểm khác biệt.",
+        "UsageNotes": "Dùng に対する khi bổ nghĩa cho danh từ ở nghĩa chỉ đối tượng. Với mệnh đề kết thúc bằng danh từ hoặc tính từ đuôi な ở dạng hiện tại khẳng định, dùng ～なのに対して để đối chiếu."
+      },
+      "Examples": {
+        "ni-taishite:example:1": "Hãy dùng lời nói lịch sự với khách hàng.",
+        "ni-taishite:example:2": "Anh trai thì vui vẻ, còn em trai lại trầm tính."
+      },
+      "SourceHash": "0c6c5e0a1f8df5bf5898ef477199025be35099ff5fae8d455fd03a05eec1cca1"
+    },
+    {
+      "SourceKey": "nihongo-mono",
+      "ExternalId": "wake-dewa-nai",
+      "Fields": {
+        "Meaning": "Không hẳn là…, không có nghĩa là…",
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường ＋ わけではない\nTính từ đuôi な dạng な ＋ わけではない\nDanh từ ＋ というわけではない",
+        "Explanation": "Dùng để đính chính một cách hiểu có thể nảy sinh hoặc bác bỏ một kết luận quá rộng. Phạm vi phủ định phụ thuộc vào điều đứng trước わけ.",
+        "UsageNotes": "Dạng thân mật là わけじゃない. ～ないわけではない dùng hai lần phủ định để dè dặt thừa nhận một điều. わけがない là cách bác bỏ mạnh, thường dịch «không thể nào»."
+      },
+      "Examples": {
+        "wake-dewa-nai:example:1": "Tôi không hẳn ghét rau, chỉ là tôi ít ăn.",
+        "wake-dewa-nai:example:2": "Đồ đắt tiền chưa chắc đã ngon."
+      },
+      "SourceHash": "10df6858abd45707dc0cdb830fbb0ca92d3d4fe94a0dfe9600bf625f12519235"
+    }
+  ]
+}

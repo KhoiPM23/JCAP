@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 từ và 38 câu nguồn. Mục その không có câu nguồn.",
-    "Câu 213883 được dịch theo bản Nhật vì câu tiếng Anh nguồn khác nghĩa."
+    "Câu 213883 được dịch theo bản Nhật vì câu tiếng Anh nguồn khác nghĩa.",
+    "Rà soát lần hai 20 mục và 38 ví dụ tiếng Nhật theo dữ liệu nguồn. Câu nguồn 205929 dùng cùng bản dịch với lô N5-V-010."
   ],
   "Entries": [
     {
@@ -240,7 +241,7 @@
       },
       "Examples": {
         "205916": "Tôi muốn nghe phần tiếp theo của câu chuyện.",
-        "205929": "Sau đó hãy lau dọn cho thật sạch nhé."
+        "205929": "Sau đó dọn cho sạch sẽ, gọn gàng giúp tôi nhé."
       },
       "SourceHash": "eac02b337286ceb5b83197fee22d88dbed68a93857ff6c6b6ee7cff921033047"
     },
