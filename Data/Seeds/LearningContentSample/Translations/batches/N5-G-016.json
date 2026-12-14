@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn.",
+    "Rà soát lần hai 5 mẫu và 10 ví dụ Nhật theo dữ liệu nguồn. Thống nhất câu 机の上に本があります。 với ví dụ thứ nhất của mẫu がある trong N5-G-002."
   ],
   "Entries": [
     {
@@ -11,9 +12,9 @@
       "ExternalId": "nanika-nanimo",
       "Fields": {
         "Meaning": "Cái gì đó, không gì cả",
-        "Formation": "何か／何も ＋ vị ngữ phủ định (với 何も)",
+        "Formation": "何か ＋ vị ngữ\n何も ＋ vị ngữ phủ định",
         "Explanation": "何か chỉ thứ chưa xác định. 何も đi với phủ định để nói không có hoặc không làm gì cả.",
-        "UsageNotes": null
+        "UsageNotes": "何か chỉ một thứ chưa xác định, như 何か食べる (ăn gì đó). Khi muốn hỏi trực tiếp ‘là gì’, có thể dùng 何ですか. Trong mẫu này, 何もない nghĩa là không có gì."
       },
       "Examples": {
         "nanika-nanimo:example:1": "Tôi muốn ăn gì đó.",
@@ -28,7 +29,7 @@
         "Meaning": "Tại sao (thân mật)",
         "Formation": "なんで ＋ câu hỏi",
         "Explanation": "なんで dùng để hỏi lý do trong hội thoại thân mật. Đuôi の thường gặp trong câu hỏi này.",
-        "UsageNotes": null
+        "UsageNotes": "なんで thường dùng khi nói chuyện thân mật. Tùy ngữ cảnh, 何で cũng có thể hỏi phương tiện, như 何で行きますか (đi bằng gì?). Để hỏi lý do với sắc thái trung tính hơn, có thể dùng どうして."
       },
       "Examples": {
         "nande:example:1": "Sao bạn khóc vậy?",
@@ -43,11 +44,11 @@
         "Meaning": "Vào, đến, ở",
         "Formation": "Thời điểm ＋ に\nĐích đến ＋ に ＋ động từ di chuyển\nNơi chốn ＋ に ＋ ある／いる",
         "Explanation": "に có thể đánh dấu thời điểm cụ thể, đích đến hoặc nơi có người hay vật.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng に với giờ hoặc ngày cụ thể, như 六時に (lúc sáu giờ). Những từ như 今日, 明日 và 毎日 thường dùng trực tiếp. 家にいる chỉ nơi có mặt, còn 家で食べる chỉ nơi diễn ra hành động."
       },
       "Examples": {
         "ni:example:1": "Tôi thức dậy lúc sáu giờ.",
-        "ni:example:2": "Có một cuốn sách trên bàn."
+        "ni:example:2": "Trên bàn có một cuốn sách."
       },
       "SourceHash": "d8615e7e654543735c3cbe9ce85619094951d709eb53b71574d6ea6b7b821293"
     },
@@ -56,12 +57,12 @@
       "ExternalId": "ni-iku",
       "Fields": {
         "Meaning": "Đi để làm gì",
-        "Formation": "Động từ bỏ ます hoặc danh từ chỉ hoạt động ＋ に ＋ 行く",
+        "Formation": "Gốc của thể ます (bỏ ます) hoặc danh từ chỉ hoạt động ＋ に ＋ 行く／来る／帰る",
         "Explanation": "に nêu mục đích của chuyến đi. Có thể dùng 来る hoặc 帰る tùy hướng di chuyển.",
-        "UsageNotes": null
+        "UsageNotes": "Trong デパートへ買い物に行く, へ đánh dấu điểm đến (cửa hàng bách hóa), còn に sau 買い物 đánh dấu mục đích (mua sắm). Có thể dùng に hoặc へ cho đích đến."
       },
       "Examples": {
-        "ni-iku:example:1": "Tôi đi gặp bạn.",
+        "ni-iku:example:1": "Tôi đi gặp một người bạn.",
         "ni-iku:example:2": "Tôi đã đến cửa hàng bách hóa để mua sắm."
       },
       "SourceHash": "9a11c941e7392b5be7577e1bb81b332e1a1603c4a2acd3e25e81c303d1a7c47d"
@@ -73,7 +74,7 @@
         "Meaning": "Chọn, quyết định",
         "Formation": "Danh từ ＋ にする",
         "Explanation": "Dùng にする để chọn một món hoặc ấn định một phương án, chẳng hạn thời gian đi du lịch.",
-        "UsageNotes": null
+        "UsageNotes": "にする nêu lựa chọn do ai đó quyết định, như コーヒーにする (chọn cà phê). になる nêu sự chuyển sang một trạng thái, như 秋になる (sang thu)."
       },
       "Examples": {
         "ni-suru:example:1": "Tôi chọn cà phê.",

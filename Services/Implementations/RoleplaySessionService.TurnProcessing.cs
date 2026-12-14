@@ -33,10 +33,16 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             return ApiResponse<RoleplayTurnResponseDto>.Fail("Thông tin người dùng không hợp lệ.");
         }
 
-        var userLock = UserTurnLocks.GetOrAdd(userId, _ => new SemaphoreSlim(1, 1));
-        await userLock.WaitAsync(cancellationToken);
-        try
-        {
+        return await WithUserTurnLockAsync(userId,
+            () => SendMessageCoreAsync(userId, sessionId, request, cancellationToken), cancellationToken);
+    }
+
+    private async Task<ApiResponse<RoleplayTurnResponseDto>> SendMessageCoreAsync(
+        string userId,
+        int sessionId,
+        SendRoleplayMessageRequestDto request,
+        CancellationToken cancellationToken)
+    {
         var session = await _dbContext.RoleplaySessions
             .AsSplitQuery()
             .Include(s => s.ScenarioLevelConfiguration)
@@ -1131,6 +1137,8 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             throw;
         }
 
+        _sessionChanges?.Publish(session.Id);
+
         // 7. Tạo response trả về cho frontend
         // Lấy credit balance mới nhất (đã được cập nhật sau deduct)
         int latestCreditBalance = userForDeduct.CreditBalance;
@@ -1188,10 +1196,5 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         };
 
         return ApiResponse<RoleplayTurnResponseDto>.Ok(responseDto);
-        }
-        finally
-        {
-            userLock.Release();
-        }
     }
 }

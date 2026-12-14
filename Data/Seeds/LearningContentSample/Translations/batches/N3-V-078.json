@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Làm rõ căn cứ trong 基づく, chủ thể trong 者, và chức năng của 役 và 役割."
   ],
   "Entries": [
     {
@@ -12,11 +13,11 @@
       "Fields": {
         "Meaning": "Dựa trên, căn cứ vào",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "基づく（もとづく）có nghĩa là dựa trên, căn cứ vào.",
+        "Explanation": "Chỉ dựa trên sự thật, dữ liệu hoặc quy tắc. Căn cứ đi với に, như 事実に基づく.",
         "UsageNotes": null
       },
       "Examples": {
-        "98455": "Cuộc tranh cãi của họ bắt nguồn từ hiểu lầm.",
+        "98455": "Cuộc tranh cãi của họ bắt nguồn từ một sự hiểu lầm.",
         "219938": "Câu chuyện này dựa trên sự thật."
       },
       "SourceHash": "654963a13fc08fe86950e5431498df1ba0489ef3b6fd395f8d19599108cf0506"
@@ -25,9 +26,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "bd2ba94516",
       "Fields": {
-        "Meaning": "Tìm kiếm, yêu cầu",
+        "Meaning": "Tìm kiếm, theo đuổi, yêu cầu",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "求める（もとめる）có nghĩa là tìm kiếm, yêu cầu.",
+        "Explanation": "Chỉ tìm một thứ, đòi hỏi một điều hoặc nhờ ai giúp. ～に助けを求める là cầu cứu hoặc nhờ ai giúp đỡ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Người, kẻ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "者（もの）có nghĩa là người, kẻ.",
+        "Explanation": "Đọc もの khi chỉ người trong văn phong tương đối trang trọng. 学ぶ者 là người học. Danh từ 物 đọc もの thường chỉ đồ vật.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,12 +58,12 @@
       "Fields": {
         "Meaning": "Tiếng động",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "物音（ものおと）có nghĩa là tiếng động.",
+        "Explanation": "Chỉ tiếng động phát ra do vật, người hoặc sự việc đang diễn ra. 物音がする là nghe có tiếng động.",
         "UsageNotes": null
       },
       "Examples": {
-        "146521": "Cậu bé run lên khi nghe tiếng động.",
-        "206910": "Tiếng động đó làm tôi mất tập trung khi đọc."
+        "146521": "Cậu bé nghe tiếng động thì run lên.",
+        "206910": "Tiếng động ấy làm tôi phân tâm khi đang đọc sách."
       },
       "SourceHash": "913e7b2417e7df7e63b536a2c9d6965c8c80c2738f2577356f507ea6d03f341a"
     },
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Câu chuyện",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "物語（ものがたり）có nghĩa là câu chuyện.",
+        "Explanation": "Chỉ truyện được kể, tác phẩm tự sự hoặc chuỗi sự việc kể lại thành một câu chuyện.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Sự việc, mọi chuyện",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "物事（ものごと）có nghĩa là sự việc, mọi chuyện.",
+        "Explanation": "Chỉ sự vật, tình huống và việc làm nói chung. 物事を見る là nhìn nhận các sự việc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Hoa văn, tình hình, dấu hiệu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "模様（もよう）có nghĩa là hoa văn, tình hình, dấu hiệu.",
+        "Explanation": "Chỉ hoa văn hoặc dấu hiệu, tình hình được quan sát. 雨模様 thường tả trời có dấu hiệu mưa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Lời phàn nàn, lời lẽ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "文句（もんく）có nghĩa là lời phàn nàn, lời lẽ.",
+        "Explanation": "Chỉ lời phàn nàn trong 文句を言う. Trong một số cụm, như 決まり文句, nó chỉ cách nói hay câu cửa miệng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,12 +133,12 @@
       "Fields": {
         "Meaning": "Chẳng bao lâu, rồi sẽ",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "やがて（やがて）có nghĩa là chẳng bao lâu, rồi sẽ.",
+        "Explanation": "Chỉ việc xảy ra sau một khoảng thời gian hay sau quá trình nhất định. Không ấn định khoảng thời gian cụ thể.",
         "UsageNotes": null
       },
       "Examples": {
         "110520": "Sớm muộn gì anh ấy cũng biết sự thật đó.",
-        "193117": "Chẳng bao lâu anh ấy quên chuyện đó."
+        "193117": "Không lâu sau, anh ấy quên chuyện đó."
       },
       "SourceHash": "7416c9e1a1bb51ca38c69ee18f182e0ecc3c328f3b6056dc7fc4f26c2a3ada83"
     },
@@ -145,9 +146,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "396f83701d",
       "Fields": {
-        "Meaning": "Vai, vai trò",
+        "Meaning": "Vai, vai trò, công dụng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "役（やく）có nghĩa là vai, vai trò.",
+        "Explanation": "Chỉ vai diễn hoặc chức năng, nhiệm vụ. 役を果たす là làm tròn vai trò hay thực hiện nhiệm vụ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Khoảng, xấp xỉ",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "約（やく）có nghĩa là khoảng, xấp xỉ.",
+        "Explanation": "Đứng trước số để chỉ con số ước chừng, như 約５０ドル là khoảng 50 đô la.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Vai trò, phần việc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "役割（やくわり）có nghĩa là vai trò, phần việc.",
+        "Explanation": "Chỉ phần trách nhiệm hoặc chức năng một người, nhóm hay tổ chức đảm nhận trong tổng thể.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,11 +193,11 @@
       "Fields": {
         "Meaning": "Tiền thuê nhà",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "家賃（やちん）có nghĩa là tiền thuê nhà.",
+        "Explanation": "Chỉ tiền trả để thuê nơi ở. 月いくら là mỗi tháng bao nhiêu.",
         "UsageNotes": null
       },
       "Examples": {
-        "137657": "Nghe nói chủ nhà muốn tăng tiền thuê.",
+        "137657": "Nghe nói chủ nhà muốn tăng tiền thuê nhà.",
         "186913": "Tiền thuê nhà mỗi tháng là bao nhiêu?"
       },
       "SourceHash": "261ef558ddf5bf2c69dbe702a03e88764bad570377ec13967055c59f2b8629af"
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Rắc rối, phiền phức",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "厄介（やっかい）có nghĩa là rắc rối, phiền phức.",
+        "Explanation": "Chỉ việc phiền phức, khó xử lý. ～の厄介になる còn có thể nói việc phải nhờ ai chăm nom hoặc cưu mang.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,12 +223,12 @@
       "Fields": {
         "Meaning": "Chỗ trọ, nhà trọ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "宿（やど）có nghĩa là chỗ trọ, nhà trọ.",
+        "Explanation": "Chỉ chỗ trọ hoặc nơi nghỉ qua đêm. 一夜の宿 là chỗ nghỉ một đêm.",
         "UsageNotes": null
       },
       "Examples": {
         "78137": "Du khách tìm chỗ nghỉ qua đêm.",
-        "147898": "Chủ nhà trọ quát những người làm."
+        "147898": "Chủ nhà trọ quát tháo những người làm."
       },
       "SourceHash": "e029068e1d60418c6e0d8f9996e2aa825fa6a3d6b53691df3b27d195ac17103c"
     },
@@ -237,11 +238,11 @@
       "Fields": {
         "Meaning": "Thuê người, tuyển dụng",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "雇う（やとう）có nghĩa là thuê người, tuyển dụng.",
+        "Explanation": "Chỉ trả tiền để thuê ai làm việc hoặc thu nhận nhân viên. 雇われている là đang được thuê làm.",
         "UsageNotes": null
       },
       "Examples": {
-        "110855": "Anh ấy vẫn làm cho công ty đó.",
+        "110855": "Anh ấy vẫn đang làm thuê cho công ty đó.",
         "230540": "Cửa hàng đó thuê tám nhân viên."
       },
       "SourceHash": "983be81d45104ca33c3384ba9be24b9617b16d24e624ebf19ab573b2602d187b"
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Mái nhà",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "屋根（やね）có nghĩa là mái nhà.",
+        "Explanation": "Chỉ phần mái che bên trên ngôi nhà. 屋根の雪 là tuyết trên mái nhà.",
         "UsageNotes": null
       },
       "Examples": {
@@ -265,9 +266,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "aa391c76da",
       "Fields": {
-        "Meaning": "Xé, phá, vi phạm",
+        "Meaning": "Xé, phá, vi phạm, phá kỷ lục",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "破る（やぶる）có nghĩa là xé, phá, vi phạm.",
+        "Explanation": "Chỉ xé vật mỏng, làm hỏng một ràng buộc hoặc vượt qua kỷ lục. 約束を破る là thất hứa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Nghỉ, thôi việc, từ chức",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "辞める（やめる）có nghĩa là nghỉ, thôi việc, từ chức.",
+        "Explanation": "Chỉ thôi việc hoặc rời một chức vụ. Khi nói ngừng một thói quen hay hành động, thường dùng やめる viết kana hoặc 止める.",
         "UsageNotes": null
       },
       "Examples": {
@@ -296,8 +297,8 @@
       "ExternalId": "586d4c294b",
       "Fields": {
         "Meaning": "Hơi, có phần",
-        "PartOfSpeech": "Phó từ, từ bổ nghĩa đứng trước danh từ",
-        "Explanation": "やや（やや）có nghĩa là hơi, có phần.",
+        "PartOfSpeech": "Phó từ",
+        "Explanation": "Chỉ mức chênh nhẹ hoặc có phần. やや高い có thể dịch là hơi cao.",
         "UsageNotes": null
       },
       "Examples": {

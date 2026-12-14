@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu お代わり https://kotobank.jp/word/御代り-451418."
   ],
   "Entries": [
     {
@@ -40,10 +41,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "34071d7901",
       "Fields": {
-        "Meaning": "Thứ thay thế, thay cho, thêm một phần",
+        "Meaning": "Thứ hoặc người thay thế, thay cho, đổi lại",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "代わり（かわり）có nghĩa là thứ thay thế, thay cho, thêm một phần.",
-        "UsageNotes": null
+        "Explanation": "代わり chỉ người hoặc vật thay thế. 代わりに có thể nghĩa là «thay vào đó» hoặc «đổi lại».",
+        "UsageNotes": "お代わり là cách nói riêng khi xin thêm một suất hoặc thêm đồ uống. Câu về cà phê dùng từ này."
       },
       "Examples": {
         "208274": "Thay vào đó mình chơi bài nhé.",
@@ -58,7 +59,7 @@
         "Meaning": "Thay đổi, trở nên khác",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
         "Explanation": "変わる（かわる）có nghĩa là thay đổi, trở nên khác.",
-        "UsageNotes": null
+        "UsageNotes": "変わった đứng trước danh từ có thể nghĩa là «khác thường», như 変わった海洋生物 trong ví dụ."
       },
       "Examples": {
         "164315": "Địa chỉ email của tôi đã thay đổi.",
@@ -103,7 +104,7 @@
         "Meaning": "Nữ y tá, nữ điều dưỡng",
         "PartOfSpeech": "Danh từ",
         "Explanation": "Cách gọi nữ điều dưỡng trước đây. Hiện thường dùng 看護師, không phân biệt giới.",
-        "UsageNotes": null
+        "UsageNotes": "Cách gọi hiện nay là 看護師, dùng cho điều dưỡng thuộc mọi giới."
       },
       "Examples": {
         "196209": "Khách sạn có bác sĩ hoặc y tá không?",
@@ -116,7 +117,7 @@
       "ExternalId": "ac20bba998",
       "Fields": {
         "Meaning": "Đơn giản, dễ",
-        "PartOfSpeech": "Tính từ đuôi な, Danh từ",
+        "PartOfSpeech": "Tính từ đuôi な, danh từ",
         "Explanation": "簡単（かんたん）có nghĩa là đơn giản, dễ.",
         "UsageNotes": null
       },
@@ -130,13 +131,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ab366b6c9d",
       "Fields": {
-        "Meaning": "Tính tình, tâm trí, sự để ý",
+        "Meaning": "Tinh thần, tâm trạng, ý định",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "気がやさしい nói tính tình hiền. 気が多い có thể nói dễ thay đổi đối tượng mình để ý.",
+        "Explanation": "気 có nhiều nghĩa tùy cụm. 気がやさしい nói tính tình hiền. 気が多い có thể nói người dễ thích nhiều người hoặc thường thay đổi đối tượng quan tâm.",
         "UsageNotes": null
       },
       "Examples": {
-        "103674": "Anh ấy đúng hơn là hiền lành chứ không hẳn là tốt bụng.",
+        "103674": "Nói anh ấy hiền lành thì đúng hơn là tốt bụng.",
         "108576": "Anh ta là người dễ để ý hết người này đến người khác."
       },
       "SourceHash": "7a6788d4d702f817e9b6b76bdd791b90d09c6248288905713fd9776ae020c9d1"
@@ -178,7 +179,7 @@
         "Meaning": "Nghe thấy, nghe được",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
         "Explanation": "聞こえる（きこえる）có nghĩa là nghe thấy, nghe được.",
-        "UsageNotes": null
+        "UsageNotes": "聞こえる dùng khi âm thanh lọt đến tai hoặc đủ rõ để nghe. 聞ける diễn tả khả năng hoặc điều kiện để nghe."
       },
       "Examples": {
         "149131": "Tôi nghe tiếng xe dừng trước nhà.",
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Tàu hỏa, tàu hơi nước",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "汽車（きしゃ）có nghĩa là tàu hỏa, tàu hơi nước.",
+        "Explanation": "Chỉ tàu hỏa, đặc biệt là tàu chạy bằng hơi nước. Có thể dịch là «tàu hỏa» khi câu không nêu loại đầu máy.",
         "UsageNotes": null
       },
       "Examples": {
@@ -280,9 +281,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d90ee2957c",
       "Fields": {
-        "Meaning": "Nghiêm khắc, khắc nghiệt",
+        "Meaning": "Nghiêm khắc, khắt khe, khắc nghiệt",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "厳しい（きびしい）có nghĩa là nghiêm khắc, khắc nghiệt.",
+        "Explanation": "Dùng cho người nghiêm khắc, yêu cầu khắt khe hoặc điều kiện khó khăn. 厳しい冬 là mùa đông khắc nghiệt.",
         "UsageNotes": null
       },
       "Examples": {

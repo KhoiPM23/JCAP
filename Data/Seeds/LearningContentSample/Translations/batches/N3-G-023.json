@@ -3,17 +3,19 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
       "SourceKey": "nihongo-mono",
       "ExternalId": "de-aru",
       "Fields": {
-        "Meaning": "Là (văn viết trang trọng)",
+        "Meaning": "Là, ở trạng thái (văn viết)",
         "Formation": "Danh từ hoặc gốc tính từ な ＋ である",
         "Explanation": "Dạng khẳng định thường gặp trong văn bản nghị luận, báo cáo và định nghĩa.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng sau danh từ để nêu danh tính hoặc phân loại, và sau gốc tính từ đuôi な để nêu đặc điểm. Dạng quá khứ là であった, dạng phủ định là ではない."
       },
       "Examples": {
         "de-aru:example:1": "Ngôn ngữ là một phần của văn hóa.",
@@ -27,8 +29,8 @@
       "Fields": {
         "Meaning": "Xét theo, nếu lấy làm mốc",
         "Formation": "Danh từ ＋ で言うと",
-        "Explanation": "Nêu tiêu chí hoặc hệ quy chiếu để diễn đạt nhận định.",
-        "UsageNotes": null
+        "Explanation": "Chọn tiêu chí hoặc mốc quen thuộc để diễn đạt một nhận định hay phép so sánh. 値段で言うと là «xét về giá», còn 東京で言うと có thể là «nếu lấy Tokyo để so».",
+        "UsageNotes": "Danh từ trước で言うと nêu mốc hoặc tiêu chí cụ thể, như 年齢で言うと (xét theo tuổi). と言えば thường gợi một chủ đề hay điều liên tưởng khi nhắc đến chủ đề đó."
       },
       "Examples": {
         "de-iu-to:example:1": "Nếu lấy Tokyo làm mốc thì thị trấn này lớn cỡ Shibuya.",
@@ -41,9 +43,9 @@
       "ExternalId": "teiru-baai-janai",
       "Fields": {
         "Meaning": "Đây đâu phải lúc để",
-        "Formation": "Động từ thể ている ＋ 場合じゃない",
+        "Formation": "Động từ thể ている ＋ 場合じゃない／場合ではない",
         "Explanation": "Nhắc rằng tình huống đòi hỏi ưu tiên việc khác.",
-        "UsageNotes": null
+        "UsageNotes": "じゃない thường dùng khi nói chuyện. ではない là dạng đầy đủ, có thể dùng trong văn viết hoặc lời nói trang trọng hơn."
       },
       "Examples": {
         "teiru-baai-janai:example:1": "Mai thi rồi, đâu phải lúc xem ti vi.",
@@ -56,13 +58,13 @@
       "ExternalId": "te-kara-de-nai-to",
       "Fields": {
         "Meaning": "Phải làm trước rồi mới",
-        "Formation": "Động từ thể て ＋ からでないと ＋ vế phủ định",
-        "Explanation": "Nêu bước bắt buộc phải hoàn tất trước khi làm việc sau.",
-        "UsageNotes": null
+        "Formation": "Động từ thể て ＋ からでないと／からでなければ ＋ vế phủ định",
+        "Explanation": "Nêu điều kiện về thứ tự. Phải thực hiện xong việc thứ nhất thì việc thứ hai mới được phép hoặc mới có thể làm.",
+        "UsageNotes": "Vế sau thường dùng phủ định, như 確認してからでないと答えられない (chưa xác nhận thì chưa thể trả lời). ～てから chỉ nêu thứ tự, còn ～てからでないと nhấn bước đầu là điều kiện cần."
       },
       "Examples": {
         "te-kara-de-nai-to:example:1": "Phải rửa tay rồi mới được ăn.",
-        "te-kara-de-nai-to:example:2": "Tôi phải hỏi lại cấp trên rồi mới trả lời được."
+        "te-kara-de-nai-to:example:2": "Tôi phải xác nhận với cấp trên trước thì mới trả lời được."
       },
       "SourceHash": "bdb60a68f3aa497e66268208731914468a9582ae0254b57d009f0e5edf4779c5"
     },
@@ -71,13 +73,13 @@
       "ExternalId": "teki",
       "Fields": {
         "Meaning": "Mang tính, thuộc về",
-        "Formation": "Danh từ ＋ 的（てき）＋ な／に",
+        "Formation": "Danh từ ＋ 的\nDanh từ ＋ 的な ＋ danh từ khác\nDanh từ ＋ 的に ＋ vị ngữ",
         "Explanation": "Tạo từ mang nghĩa liên quan hoặc có tính chất nhất định. 的な bổ nghĩa danh từ, 的に bổ nghĩa vị ngữ.",
-        "UsageNotes": null
+        "UsageNotes": "Ví dụ, 具体的な説明 là lời giải thích cụ thể. 具体的に説明する là giải thích một cách cụ thể."
       },
       "Examples": {
         "teki:example:1": "Xin giải thích cụ thể hơn.",
-        "teki:example:2": "Anh ấy có tính chủ động và nhanh chóng kết bạn."
+        "teki:example:2": "Anh ấy có tính chủ động, nên nhanh chóng kết bạn."
       },
       "SourceHash": "dd4959a11ecaa30f61bd619575d3fbd82b6263e34159fe9604838dca66870fcc"
     }

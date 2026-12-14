@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -12,12 +14,12 @@
       "Fields": {
         "Meaning": "Đồng thời cũng là",
         "Formation": "Danh từ ＋ でもある",
-        "Explanation": "Bổ sung một vai trò hoặc đặc điểm cùng tồn tại của chủ thể.",
-        "UsageNotes": null
+        "Explanation": "Bổ sung một vai trò hoặc cách phân loại khác cho chủ thể. も nhấn mạnh ý «cũng», như 歌手であり、俳優でもある (là ca sĩ và cũng là diễn viên).",
+        "UsageNotes": "Vai trò thứ nhất có thể được nêu ở câu trước hoặc ngay trong mẫu ～であり、～でもある. Phần trước でもある là vai trò hoặc đặc điểm được bổ sung."
       },
       "Examples": {
         "demo-aru:example:1": "Anh ấy là ca sĩ, đồng thời cũng là diễn viên.",
-        "demo-aru:example:2": "Cuốn sách này còn dùng như từ điển nên rất tiện."
+        "demo-aru:example:2": "Cuốn sách này cũng là một cuốn từ điển nên rất tiện."
       },
       "SourceHash": "c7b580386573fcc6e4bdb0a2b84468ce58915081d1963f4e37f42f997df22102"
     },
@@ -25,13 +27,13 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "temo-kamawanai",
       "Fields": {
-        "Meaning": "Dù… cũng được, có phiền không?",
-        "Formation": "Động từ thể て ＋ も構わない／tính từ dạng くても／danh từ ＋ でも構わない",
-        "Explanation": "Cho biết điều kiện đó vẫn chấp nhận được. Dạng câu hỏi dùng để xin phép.",
-        "UsageNotes": null
+        "Meaning": "Dù… cũng được, làm… có được không?",
+        "Formation": "Động từ thể て ＋ も構わない\nTính từ đuôi い bỏ い ＋ くても構わない\nDanh từ hoặc tính từ đuôi な ＋ でも構わない",
+        "Explanation": "Cho biết người nói chấp nhận một điều kiện hoặc thấy một việc không gây trở ngại. 構いませんか dùng để hỏi xin phép một cách lịch sự.",
+        "UsageNotes": "構わない diễn đạt rằng người nói không thấy phiền hoặc có thể chấp nhận. ～なくても構わない nghĩa là «không làm cũng được». ～てもいい là cách cho phép trực tiếp hơn."
       },
       "Examples": {
-        "temo-kamawanai:example:1": "Đắt hơn một chút cũng được, tôi muốn mua đồ chất lượng tốt.",
+        "temo-kamawanai:example:1": "Có đắt hơn một chút cũng được, vì tôi muốn mua đồ chất lượng tốt.",
         "temo-kamawanai:example:2": "Tôi chụp ảnh ở đây có được không ạ?"
       },
       "SourceHash": "0eb7496811bc2b20907088feb59b6f31a61caa29f200eadeb68a5b456e4bf7e5"
@@ -43,11 +45,11 @@
         "Meaning": "Có làm cũng vô ích",
         "Formation": "Động từ thể て ＋ もしょうがない／もしかたがない",
         "Explanation": "Đánh giá rằng làm việc đó không thể thay đổi tình hình hoặc không đem lại ích lợi.",
-        "UsageNotes": null
+        "UsageNotes": "Giữ trợ từ も trong mẫu này. ～てもしょうがない nói một việc có làm cũng vô ích, còn ～てしょうがない thường diễn tả một cảm giác rất mạnh."
       },
       "Examples": {
         "temo-shou-ga-nai:example:1": "Tiếc nuối chuyện đã qua cũng chẳng ích gì.",
-        "temo-shou-ga-nai:example:2": "Bây giờ có vội cũng vô ích. Tàu đi rồi."
+        "temo-shou-ga-nai:example:2": "Giờ có vội cũng chẳng ích gì đâu. Tàu đã chạy rồi."
       },
       "SourceHash": "7296d363c41cbf75834a044b857106b5f2d138b4fdd9765615a995b50c645443"
     },
@@ -57,11 +59,11 @@
       "Fields": {
         "Meaning": "Có làm cũng chẳng giải quyết được gì",
         "Formation": "Động từ thể て ＋ も始まらない",
-        "Explanation": "Nêu hành động không giúp tình hình tiến triển, thường dẫn đến việc tìm cách xử lý khác.",
-        "UsageNotes": null
+        "Explanation": "Diễn tả việc có làm cũng không giúp tình hình tiến triển. 始まらない mang nghĩa bóng, nên thường dịch «chẳng giải quyết được gì».",
+        "UsageNotes": "始まらない mang nghĩa bóng là tình hình chẳng tiến triển được. Mẫu hay dùng để khuyên dừng việc lo lắng hoặc than phiền mà những việc đó không giải quyết được vấn đề."
       },
       "Examples": {
-        "temo-hajimaranai:example:1": "Lo một mình cũng chẳng giải quyết được gì, nên mình hỏi ý kiến thầy cô nhé.",
+        "temo-hajimaranai:example:1": "Cứ lo một mình cũng chẳng giải quyết được gì, mình hỏi ý kiến thầy cô nhé.",
         "temo-hajimaranai:example:2": "Bận lòng về chuyện đã qua cũng chẳng ích gì."
       },
       "SourceHash": "3015be5756eb35425316b0405158c29dfd580b8625f906a1c8857698c3bd355b"
@@ -70,14 +72,14 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "de-yokereba",
       "Fields": {
-        "Meaning": "Nếu X cũng được, nếu không chê X",
+        "Meaning": "Nếu X phù hợp, nếu bạn thấy X cũng được",
         "Formation": "Danh từ ＋ でよければ",
         "Explanation": "Đưa ra một đề nghị với điều kiện người nghe thấy lựa chọn đó phù hợp.",
-        "UsageNotes": null
+        "UsageNotes": "Thường dùng khi khiêm nhường đề nghị giúp hoặc đưa ra một lựa chọn đơn giản. 私でよければ nghĩa là «nếu bạn thấy tôi có thể giúp»."
       },
       "Examples": {
-        "de-yokereba:example:1": "Nếu bạn thấy nói chuyện với tôi cũng được, tôi sẵn lòng nghe.",
-        "de-yokereba:example:2": "Nếu món đơn giản cũng được thì tôi sẽ nấu."
+        "de-yokereba:example:1": "Nếu bạn thấy tôi có thể giúp, tôi sẵn lòng nghe và góp ý.",
+        "de-yokereba:example:2": "Nếu bạn thấy món đơn giản cũng được thì tôi sẽ nấu cho."
       },
       "SourceHash": "8002eac87ce339e98d0a32f98809f45ca21a14dc2b8c2a2bdd6c3ca705e66d21"
     }

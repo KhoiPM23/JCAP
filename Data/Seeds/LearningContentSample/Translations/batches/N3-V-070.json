@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Làm rõ phạm vi nghĩa của 打つ theo cách đọc ぶつ trong hai câu nguồn. Đối chiếu cách dùng 打つ đọc うつ theo https://www.kanjipedia.jp/sakuin/doukunigi/items/0000346100."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Mép, vành",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Hai câu ví dụ dùng nghĩa mép hoặc vành, đọc ふち. Đọc えん khi chỉ mối duyên hoặc quan hệ.",
+        "Explanation": "Đọc ふち khi chỉ mép hoặc vành của vật, như mép bàn và miệng chum. Cách đọc えん thường chỉ duyên hay mối liên hệ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -25,13 +26,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "08fb4b13c1",
       "Fields": {
-        "Meaning": "Đánh, đập, gõ",
+        "Meaning": "Đánh (đọc ぶつ, cách nói đời thường)",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "Đồng hồ điểm giờ và chơi máy đánh bạc là hai cách dùng mở rộng của 打つ.",
+        "Explanation": "Đọc ぶつ trong cách nói chỉ đánh ai hoặc con vật, như dạng bị động ぶたれる. Chữ 打つ cũng đọc うつ trong những cụm như ボールを打つ, đánh bóng.",
         "UsageNotes": null
       },
       "Examples": {
-        "197169": "Tôi bị đánh đến ù tai.",
+        "197169": "Tôi bị đánh đến ù cả tai.",
         "210431": "Người đàn ông tàn nhẫn ấy dùng roi đánh con chó."
       },
       "SourceHash": "1b2849d73f49453cb8732e9a63e695263294ce3530a479915766925ff5f5303e"
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Giá cả",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "物価（ぶっか）có nghĩa là giá cả.",
+        "Explanation": "Chỉ mức giá hàng hóa và dịch vụ nói chung trong một nền kinh tế. 物価が上がる là giá cả tăng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Vật chất, chất",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "物質（ぶっしつ）có nghĩa là vật chất, chất.",
+        "Explanation": "Chỉ vật chất hoặc một chất cụ thể. Dùng để nói về thành phần, tính chất hoặc việc xử lý chất đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Vật lý",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "物理（ぶつり）có nghĩa là vật lý.",
+        "Explanation": "Dạng gọi tắt của 物理学, ngành vật lý. 物理の授業 là tiết học vật lý.",
         "UsageNotes": null
       },
       "Examples": {
@@ -85,13 +86,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "68dbed6140",
       "Fields": {
-        "Meaning": "Bút lông, nét bút",
+        "Meaning": "Bút lông, nét bút, ngòi bút",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "筆（ふで）có nghĩa là bút lông, nét bút.",
+        "Explanation": "Chỉ bút lông dùng để viết hoặc vẽ. Theo nghĩa bóng, 筆 có thể chỉ nét bút hoặc công việc viết.",
         "UsageNotes": null
       },
       "Examples": {
-        "169013": "Thêm vài nét bút để hoàn thiện.",
+        "169013": "Thêm vài nét bút cuối để hoàn thiện.",
         "207084": "Vẻ đẹp đó không thể diễn tả bằng ngòi bút."
       },
       "SourceHash": "46b9aa28ffe4eaa249365753f7c7a053d0d06891861e402f3a2cbac22b86e3c6"
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Chợt, bất chợt",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "ふと（ふと）có nghĩa là chợt, bất chợt.",
+        "Explanation": "Miêu tả việc một suy nghĩ, nhận ra hoặc hành động xuất hiện bất ngờ, không có chủ định từ trước.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Tàu, thuyền",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "船（ふね）có nghĩa là tàu, thuyền.",
+        "Explanation": "Chỉ tàu hoặc thuyền. 岸に引き上げる là kéo lên bờ, còn 船に乗る là lên tàu hoặc thuyền.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,11 +133,11 @@
       "Fields": {
         "Meaning": "Phần, bộ phận",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "部分（ぶぶん）có nghĩa là phần, bộ phận.",
+        "Explanation": "Chỉ một phần trong tổng thể. ～の部分 có thể chỉ chi tiết của đồ vật, nội dung hoặc công việc.",
         "UsageNotes": null
       },
       "Examples": {
-        "198072": "Tôi chưa ghép xong phần này của bức hình.",
+        "198072": "Tôi chưa ghép xong phần này của bức ghép hình.",
         "229783": "Bạn có thể giao một phần việc cho cấp dưới làm."
       },
       "SourceHash": "29144422121897a84ad344b9e9fc2a31fd0e8cd2281179ba655887315ad9999f"
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Lời phàn nàn, sự bất bình",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の, tính từ đuôi な",
-        "Explanation": "不平（ふへい）có nghĩa là lời phàn nàn, sự bất bình.",
+        "Explanation": "Chỉ cảm giác bất bình hoặc lời nói bày tỏ sự bất bình. 不平を言う là phàn nàn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Bất mãn, không hài lòng",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "不満（ふまん）có nghĩa là bất mãn, không hài lòng.",
+        "Explanation": "Chỉ trạng thái không hài lòng vì kết quả, điều kiện hoặc cách đối xử. 不満そう là có vẻ không hài lòng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -175,9 +176,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3fecda87cd",
       "Fields": {
-        "Meaning": "Dấu cộng, lợi ích, điểm cộng",
+        "Meaning": "Dấu cộng, số dương, lợi ích, cộng thêm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "プラス（プラス）có nghĩa là dấu cộng, lợi ích, điểm cộng.",
+        "Explanation": "Trong toán, là dấu cộng hoặc chỉ giá trị dương. Trong ～のプラスになる, từ này nghĩa là có lợi cho ai hoặc việc gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -190,14 +191,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e351a6f3de",
       "Fields": {
-        "Meaning": "Kế hoạch",
+        "Meaning": "Kế hoạch, phương án, gói dịch vụ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "プラン（プラン）có nghĩa là kế hoạch.",
+        "Explanation": "Chỉ kế hoạch hoặc phương án được đề ra. Trong ngữ cảnh dịch vụ, từ này cũng có thể chỉ một gói.",
         "UsageNotes": null
       },
       "Examples": {
         "223234": "Kế hoạch này khó thực hiện.",
-        "223235": "Kế hoạch này làm mọi người hài lòng."
+        "223235": "Kế hoạch này khiến mọi người hài lòng."
       },
       "SourceHash": "84e9b76f9532e71876047c6d2a94e2a179dff12550af127dd71233c7e1171705"
     },
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Bất lợi, không có lợi",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "不利（ふり）có nghĩa là bất lợi, không có lợi.",
+        "Explanation": "Chỉ điều kiện gây bất lợi cho một bên. ～に不利だ nghĩa là bất lợi đối với ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -220,9 +221,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "f63274b0b2",
       "Fields": {
-        "Meaning": "Lắc, vẫy",
+        "Meaning": "Lắc, vẫy, vung, phân công",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "振る（ふる）có nghĩa là lắc, vẫy.",
+        "Explanation": "Chỉ cầm vật và lắc, vẫy hoặc vung. Trong 仕事を振る, từ này có nghĩa là phân công hoặc giao việc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,11 +238,11 @@
       "Fields": {
         "Meaning": "Run, rung",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "震える（ふるえる）có nghĩa là run, rung.",
+        "Explanation": "Chỉ cơ thể, giọng nói hoặc vật run lên do lạnh, sợ hoặc rung động. 震える là tự động từ.",
         "UsageNotes": null
       },
       "Examples": {
-        "146521": "Cậu bé run lên khi nghe tiếng động.",
+        "146521": "Cậu bé nghe tiếng động thì run lên.",
         "208184": "Người đàn ông ấy, Oedipus, run lên."
       },
       "SourceHash": "1964e0cb1606de2eff901c601a798ae045fedc5c42a7915fa2574d9321049609"
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Phanh, thắng xe",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ブレーキ（ブレーキ）có nghĩa là phanh, thắng xe.",
+        "Explanation": "Chỉ phanh của phương tiện. ブレーキをかける là đạp hoặc dùng phanh.",
         "UsageNotes": null
       },
       "Examples": {
@@ -265,9 +266,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "42ce4a629d",
       "Fields": {
-        "Meaning": "Chạm vào, đề cập",
+        "Meaning": "Chạm vào, đề cập, vi phạm",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "触れる（ふれる）có nghĩa là chạm vào, đề cập.",
+        "Explanation": "Chỉ chạm vào một vật hoặc đả động đến chủ đề. 法に触れる có nghĩa là vi phạm pháp luật.",
         "UsageNotes": null
       },
       "Examples": {
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Người chuyên nghiệp, chuyên nghiệp",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "プロ（プロ）có nghĩa là người chuyên nghiệp, chuyên nghiệp.",
+        "Explanation": "Dạng rút gọn của プロフェッショナル, chỉ người làm việc chuyên nghiệp. プロ野球 là bóng chày chuyên nghiệp.",
         "UsageNotes": null
       },
       "Examples": {
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Phần, suất",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "分（ぶん）có nghĩa là phần, suất.",
+        "Explanation": "Chỉ phần được chia hoặc lượng của một thành phần. ～の分 là phần dành cho ai hay việc gì, còn アルコール分 là hàm lượng cồn.",
         "UsageNotes": null
       },
       "Examples": {

@@ -1,6 +1,8 @@
 /* =====================================================================
    JCAP · Theme màu khu vực Kết quả (vòng 4 hướng B)
-   Trang danh sách /roleplay/results và trang chi tiết /roleplay/results/:id
+   Trang danh sách /roleplay/results, trang chi tiết /roleplay/results/:id,
+   trang Năng lực cá nhân /profile/competency và chế độ sáng của phòng Hội thoại AI
+   /scenarios/practice/:sessionId (tối của phòng vẫn dùng phong-luyen-dem, xem roomRootProps).
 
    Nguồn: design system JCAP bản 1794365243 (bản dùng trên canvas UI_results).
    Bản sáng (hoc-tap) là bảng giấy ấm như trên canvas: nền, giấy, viền, chữ và màu
@@ -9,8 +11,8 @@
    khối hoc-tap-dem của tokens.css (theme tối của hệ thống) để Kết quả cùng tông với các
    trang học viên khác (quyết định 12/2026, thay bản xanh đêm của canvas).
 
-   Cách dùng: import file này SAU tokens.css, rồi đặt ở phần tử gốc của hai
-   trang Kết quả:
+   Cách dùng: import file này SAU tokens.css, rồi đặt ở phần tử gốc của các
+   trang trên:
      <div className="kq-theme" data-theme={isDark ? 'hoc-tap-dem' : 'hoc-tap'}>
    Mọi giá trị chỉ có hiệu lực bên trong .kq-theme nên không ảnh hưởng màn khác.
    Khi nhóm cập nhật tokens.css toàn app lên bản mới thì có thể bỏ khối 1–3,

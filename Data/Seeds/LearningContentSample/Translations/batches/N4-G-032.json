@@ -3,7 +3,9 @@
   "Level": "N4",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nội dung tiếng Việt, cấu trúc hoặc từ loại, ghi chú và toàn bộ câu ví dụ. Đối chiếu はずだ và はずがない tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00042/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "hazu-ga-nai",
       "Fields": {
         "Meaning": "Không thể nào, chẳng có lý nào",
-        "Formation": "Mệnh đề bổ nghĩa ＋ はずがない",
-        "Explanation": "Bác bỏ một khả năng dựa trên điều người nói biết hoặc tin chắc.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ い thể thường ＋ はずがない\nDanh từ ＋ のはずがない／gốc tính từ な ＋ なはずがない",
+        "Explanation": "Dựa trên căn cứ hoặc hiểu biết của mình để bác bỏ một khả năng. Có thể dùng dạng lịch sự はずがありません.",
+        "UsageNotes": "来るはずがない là «không thể nào đến». 来ないはずだ là «theo lẽ thì sẽ không đến»."
       },
       "Examples": {
         "hazu-ga-nai:example:1": "Không thể nào anh ấy lại nói dối như thế.",
@@ -26,9 +28,9 @@
       "ExternalId": "hazu-da",
       "Fields": {
         "Meaning": "Chắc hẳn, theo lẽ thì",
-        "Formation": "Mệnh đề bổ nghĩa ＋ はずだ",
-        "Explanation": "Suy ra kết quả từ lịch trình, quy luật hoặc thông tin đã biết.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ い thể thường ＋ はずだ\nDanh từ ＋ のはずだ／gốc tính từ な ＋ なはずだ",
+        "Explanation": "Nêu điều người nói có lý do để tin là đúng, chẳng hạn dựa vào lịch trình, thông tin đã biết hoặc suy luận.",
+        "UsageNotes": "Mẫu này diễn tả một suy luận hoặc điều được dự kiến. Nghĩa vụ «phải làm» thường dùng ～なければならない."
       },
       "Examples": {
         "hazu-da:example:1": "Giờ này chắc cửa hàng đã đóng cửa rồi.",
@@ -40,14 +42,14 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "ba-yokatta",
       "Fields": {
-        "Meaning": "Lẽ ra nên, giá mà",
-        "Formation": "Động từ thể ば ＋ よかった／phủ định dạng なければ ＋ よかった",
+        "Meaning": "Lẽ ra nên…, giá mà đã hoặc đã không…",
+        "Formation": "Động từ thể điều kiện ば ＋ よかった\nĐộng từ dạng phủ định ～なければ ＋ よかった",
         "Explanation": "Bày tỏ tiếc nuối về điều đã làm hoặc đã bỏ lỡ.",
-        "UsageNotes": null
+        "UsageNotes": "出ればよかった là tiếc vì đã bỏ lỡ việc đi. 言わなければよかった là tiếc vì lỡ nói ra."
       },
       "Examples": {
         "ba-yokatta:example:1": "Lẽ ra tôi nên ra khỏi nhà sớm hơn.",
-        "ba-yokatta:example:2": "Giá mà tôi đừng nói điều đó."
+        "ba-yokatta:example:2": "Giá mà tôi đã không nói điều như thế."
       },
       "SourceHash": "b05083426269fe53c65c8a6c4a3d3692b107889e45ecba4c6c56d23cea83a6d7"
     },
@@ -56,9 +58,9 @@
       "ExternalId": "hitsuyou-ga-aru",
       "Fields": {
         "Meaning": "Cần phải làm",
-        "Formation": "Động từ thể từ điển ＋ 必要がある",
-        "Explanation": "Nêu một hành động cần thiết. 必要がありますか dùng để hỏi có cần làm hay không.",
-        "UsageNotes": null
+        "Formation": "Động từ thể từ điển ＋ 必要がある／必要があります\nĐộng từ thể từ điển ＋ 必要はない／必要がない",
+        "Explanation": "Nêu một hành động cần thiết. 必要がありますか là hỏi có cần làm hay không. 必要はない là không cần làm.",
+        "UsageNotes": "Dùng thể từ điển như 予約する必要がある (cần đặt chỗ). Mẫu nêu một việc cần làm, còn ～なければならない thường nhấn mạnh nghĩa vụ hơn. ～必要はない nghĩa là việc đó không cần thiết."
       },
       "Examples": {
         "hitsuyou-ga-aru:example:1": "Cần nộp giấy tờ này chậm nhất vào ngày mai.",
@@ -71,9 +73,9 @@
       "ExternalId": "hoka-ni",
       "Fields": {
         "Meaning": "Ngoài ra, ngoài… còn",
-        "Formation": "ほかに／danh từ ＋ のほかに",
-        "Explanation": "Hỏi hoặc bổ sung điều khác ngoài những gì đã nêu.",
-        "UsageNotes": null
+        "Formation": "ほかに／ほかには\nDanh từ ＋ のほかに／のほかには",
+        "Explanation": "Hỏi hoặc bổ sung điều nằm ngoài nội dung đã được nhắc đến. は trong ほかには làm nổi bật phạm vi «còn ngoài những điều đó thì…».",
+        "UsageNotes": "ほかに thêm một khả năng hay mục khác, còn ～以外 thường nêu phạm vi sau khi loại trừ điều được nói tới. ほかに方法がない nghĩa là «không còn cách nào khác»."
       },
       "Examples": {
         "hoka-ni:example:1": "Còn câu hỏi nào khác không ạ?",

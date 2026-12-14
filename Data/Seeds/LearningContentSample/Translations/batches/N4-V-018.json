@@ -4,7 +4,8 @@
   "Level": "N4",
   "ReviewNotes": [
     "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
-    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: 074e70b529."
+    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: 074e70b529.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu ～そう tại https://kotobank.jp/word/そうだ-552810 và https://marugoto.jpf.go.jp/assets/docs/teacher/resource/pre_intermediate/preintermediate_teachers_notes.pdf#page=26. Kiểm tra lại ghi chú phân biệt liên từ それに với それ＋に."
   ],
   "Entries": [
     {
@@ -18,7 +19,7 @@
       },
       "Examples": {
         "106634": "Anh ấy là tiền bối của tôi trong công việc.",
-        "165249": "Chúng tôi kính trọng anh ấy như một người đi trước tốt."
+        "165249": "Chúng tôi kính trọng anh ấy như một đàn anh đáng quý."
       },
       "SourceHash": "b382bcd9b86b2e45b151b9e6589ffccfe04de0ef7c6b1ea7f9e14b8879c246a4"
     },
@@ -26,10 +27,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "554ab81272",
       "Fields": {
-        "Meaning": "Như vậy, có vẻ",
-        "PartOfSpeech": "Trợ từ phụ trợ, tính từ đuôi な",
-        "Explanation": "Sau gốc động từ, そうだ chỉ dấu hiệu một việc sắp xảy ra.",
-        "UsageNotes": null
+        "Meaning": "Thế, như vậy, có vẻ (khi đi sau từ khác)",
+        "PartOfSpeech": "Phó từ, trợ động từ chỉ dáng vẻ hoặc dấu hiệu",
+        "Explanation": "そう đứng riêng có thể nghĩa là «thế, như vậy». Khi gắn sau gốc động từ hoặc tính từ để nhận xét theo dấu hiệu, ～そう diễn tả «có vẻ» hoặc «sắp». Hai câu nguồn minh họa cách dùng thứ hai.",
+        "UsageNotes": "降りそう là có vẻ sắp mưa. 楽しそう là trông có vẻ vui. Dạng chỉ dáng vẻ này phân biệt với ～そうだ dùng để thuật lại điều đã nghe."
       },
       "Examples": {
         "195298": "Có vẻ trời sắp mưa.",
@@ -41,9 +42,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "aa663833e4",
       "Fields": {
-        "Meaning": "Trao đổi, bàn bạc",
+        "Meaning": "Bàn bạc, hỏi ý kiến",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "相談（そうだん）có nghĩa là trao đổi, bàn bạc.",
+        "Explanation": "Chỉ việc trao đổi để tìm cách xử lý hoặc hỏi ý kiến ai đó. ～に相談する là hỏi ý kiến ai, ～について相談する là bàn về việc gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -62,7 +63,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "114273": "Anh ấy lớn lên ở Úc.",
+        "114273": "Anh ấy được nuôi lớn ở Úc.",
         "225672": "Cookie được Kate nuôi."
       },
       "SourceHash": "d9e19a110012fcb3e2a59c65317840eda483eabc7753818e6eb1d89542a7a1b4"
@@ -73,7 +74,7 @@
       "Fields": {
         "Meaning": "Tốt nghiệp, thôi gắn bó với một việc",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "卒業（そつぎょう）có nghĩa là tốt nghiệp, thôi gắn bó với một việc.",
+        "Explanation": "Nghĩa chính là tốt nghiệp. Trong cách nói bóng, ～を卒業する cũng có thể nghĩa là thôi làm hoặc thôi gắn bó với một thói quen.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,8 +103,8 @@
       "ExternalId": "d2ab60015b",
       "Fields": {
         "Meaning": "Mềm, nhẹ nhàng, phần mềm",
-        "PartOfSpeech": "Tính từ đuôi な, bổ nghĩa với の",
-        "Explanation": "ソフト（ソフト）có nghĩa là mềm, nhẹ nhàng, phần mềm.",
+        "PartOfSpeech": "Tính từ đuôi な, bổ nghĩa với の, danh từ",
+        "Explanation": "Có thể tả sự mềm mại, nhẹ nhàng. Khi là danh từ rút gọn của ソフトウェア, từ này chỉ phần mềm hoặc trò chơi trong ngữ cảnh máy chơi game.",
         "UsageNotes": null
       },
       "Examples": {
@@ -133,11 +134,11 @@
       "Fields": {
         "Meaning": "Vì vậy, thế rồi",
         "PartOfSpeech": "Liên từ",
-        "Explanation": "それで（それで）có nghĩa là vì vậy, thế rồi.",
+        "Explanation": "Nối nguyên nhân với kết quả, hoặc nối lời đang nói để chuyển sang câu hỏi hay diễn biến tiếp theo.",
         "UsageNotes": null
       },
       "Examples": {
-        "151105": "Tôi thi đỗ rồi. Vì vậy tôi sẽ trở thành học sinh được hưởng học bổng.",
+        "151105": "Tôi thi đỗ rồi. Thế là tôi sẽ được hưởng học bổng.",
         "205786": "Thế số tiền đó sẽ lấy từ đâu?"
       },
       "SourceHash": "faac8d76e5651131150afb8b683d08a3a7dff566b3069378198e019adc903784"
@@ -176,9 +177,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0039e17a55",
       "Fields": {
-        "Meaning": "Sắp, cũng đến lúc",
+        "Meaning": "Sắp, cũng đến lúc, từ từ",
         "PartOfSpeech": "Phó từ, phó từ có thể đi với と",
-        "Explanation": "そろそろ（そろそろ）có nghĩa là sắp, cũng đến lúc.",
+        "Explanation": "Thường dùng khi một thời điểm sắp đến. Trong văn cảnh tả động tác, cũng có thể chỉ việc làm từ từ hoặc nhẹ nhàng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,8 +253,8 @@
       "ExternalId": "de9d61dd71",
       "Fields": {
         "Meaning": "Quan trọng, quý, chuyện lớn",
-        "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "大事（だいじ）có nghĩa là quan trọng, quý, chuyện lớn.",
+        "PartOfSpeech": "Tính từ đuôi な, danh từ",
+        "Explanation": "Tả người hoặc việc quan trọng, đáng quý. 大事にする nghĩa là trân trọng hoặc giữ gìn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -266,13 +267,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "c0afe72b73",
       "Fields": {
-        "Meaning": "Đại khái, phần lớn, gần xong",
+        "Meaning": "Đại khái, phần lớn, gần như",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "大体（だいたい）có nghĩa là đại khái, phần lớn, gần xong.",
+        "Explanation": "Chỉ mức độ xấp xỉ hoặc phần lớn. 大体同じ là gần như giống nhau, còn 大体用意ができた là đã chuẩn bị gần xong.",
         "UsageNotes": null
       },
       "Examples": {
-        "196305": "Tôi gần chuẩn bị xong rồi.",
+        "196305": "Tôi chuẩn bị gần xong rồi.",
         "204724": "Chúng có kích thước gần bằng nhau."
       },
       "SourceHash": "ee8b83b33968efad10fe6d1482980b4bd1802fd64b00ed0587f24c6a3541ccc6"
@@ -282,8 +283,8 @@
       "ExternalId": "4e5dab579c",
       "Fields": {
         "Meaning": "Thường, phần lớn",
-        "PartOfSpeech": "Tính từ đuôi な, phó từ, Danh từ",
-        "Explanation": "たいてい（たいてい）có nghĩa là thường, phần lớn.",
+        "PartOfSpeech": "Phó từ, danh từ, tính từ đuôi な",
+        "Explanation": "Thường chỉ tần suất hoặc số đông. たいてい家にいる là thường ở nhà. たいていの人 là hầu hết mọi người.",
         "UsageNotes": null
       },
       "Examples": {
@@ -296,9 +297,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "a174ca4443",
       "Fields": {
-        "Meaning": "Kiểu, loại, đánh máy",
+        "Meaning": "Kiểu, loại, việc đánh máy",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "タイプ（タイプ）có nghĩa là kiểu, loại, đánh máy.",
+        "Explanation": "Có thể chỉ kiểu người hoặc kiểu sự vật. Trong câu về bản báo cáo, タイプ chỉ việc đánh máy.",
         "UsageNotes": null
       },
       "Examples": {

@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Rà nghĩa của 済む, công dụng của ぜひ, và hai ngữ cảnh phủ định trong các câu của ぜんぜん."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Cát",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "後ろ足で砂をかける là thành ngữ chỉ thái độ vô ơn khi rời đi.",
+        "Explanation": "Cát. Trong thành ngữ 後ろ足で砂をかける, hình ảnh hất cát khi rời đi diễn tả sự vô ơn với người từng giúp mình.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Trượt",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "滑る（すべる）có nghĩa là trượt.",
+        "Explanation": "Dùng khi vật hoặc người trượt trên bề mặt, có thể là chủ động trượt băng hoặc vô ý trượt chân.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,8 +73,8 @@
       "Fields": {
         "Meaning": "Xong, kết thúc",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "Câu thứ hai dùng 済みません như một lời xin lỗi.",
-        "UsageNotes": null
+        "Explanation": "Chỉ việc đã xong hoặc đã được giải quyết. 仕事が済む nghĩa là công việc đã xong.",
+        "UsageNotes": "済みません, thường viết すみません, là lời xin lỗi hoặc cách lịch sự để mở lời nhờ ai."
       },
       "Examples": {
         "170302": "Xin lỗi, cho tôi đi qua được không?",
@@ -100,9 +101,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "416c1b3679",
       "Fields": {
-        "Meaning": "Thế thì, rồi thì",
+        "Meaning": "Thế thì, rồi thì, ngay lúc đó",
         "PartOfSpeech": "Liên từ",
-        "Explanation": "すると（すると）có nghĩa là thế thì, rồi thì.",
+        "Explanation": "Có thể dẫn đến kết luận từ điều vừa nghe hoặc kể việc tiếp theo xảy ra sau tình huống trước đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -122,7 +123,7 @@
       },
       "Examples": {
         "84300": "Người cha lo sinh kế cho gia đình.",
-        "200354": "Bạn sẽ sống bằng cách nào?"
+        "200354": "Bạn định sinh sống bằng cách nào?"
       },
       "SourceHash": "9c333b1b6e269655b8d81fc4bd158cb37fd8053956f45c0f2fe5426a1c14b2f1"
     },
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Phương Tây",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "西洋（せいよう）có nghĩa là phương Tây.",
+        "Explanation": "Chỉ các nước hoặc nền văn hóa phương Tây. 西洋文化 nghĩa là văn hóa phương Tây.",
         "UsageNotes": null
       },
       "Examples": {
@@ -182,7 +183,7 @@
       },
       "Examples": {
         "143461": "Vì đó là công việc tốt nhất thế giới mà.",
-        "191556": "Sức mạnh của tình yêu làm thế giới chuyển động."
+        "191556": "Sức mạnh của tình yêu làm thay đổi thế giới."
       },
       "SourceHash": "a411d9dbbd30b1fd4ae4ac63a1194b494faad1f1442b7ab275f824e4eb2552ef"
     },
@@ -196,8 +197,8 @@
         "UsageNotes": null
       },
       "Examples": {
-        "220886": "Bạn trông giúp chỗ ngồi này được không?",
-        "233125": "Tôi không nghĩ đây là chỗ của bạn."
+        "220886": "Bạn giữ chỗ này giúp tôi được không?",
+        "233125": "Tôi không biết đây là chỗ của bạn."
       },
       "SourceHash": "ecd6c6b0c3f2cba88638b1b3ae688379694831232443949353b5d1c35f95f180"
     },
@@ -227,7 +228,7 @@
       },
       "Examples": {
         "221100": "Áo khoác này hơi chật ở lưng.",
-        "223241": "Chiếc áo kiểu này có cúc ở lưng."
+        "223241": "Chiếc áo này có hàng cúc ở phía sau."
       },
       "SourceHash": "bf9572f85b80d6df2276dce13a78c1985598ab98fc4bdf4bf6a257942d307829"
     },
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Nhất định, rất mong",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "ぜひ（ぜひ）có nghĩa là nhất định, rất mong.",
+        "Explanation": "Nhấn mạnh mong muốn hoặc lời mời. ぜひ～てください là cách mời hoặc đề nghị tha thiết, còn ぜひ～たい diễn tả mình rất muốn làm gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -253,7 +254,7 @@
         "Meaning": "Chăm sóc, trông nom",
         "PartOfSpeech": "Danh từ, động từ với する",
         "Explanation": "世話（せわ）có nghĩa là chăm sóc, trông nom.",
-        "UsageNotes": null
+        "UsageNotes": "世話をする là chăm sóc hoặc trông nom. お世話になる nói việc nhận được sự giúp đỡ, chăm sóc từ người khác."
       },
       "Examples": {
         "160926": "Tôi định chăm sóc con chó này.",
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Hoàn toàn không, chẳng chút nào",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "ぜんぜん（ぜんぜん）có nghĩa là hoàn toàn không, chẳng chút nào.",
+        "Explanation": "Với phủ định hoặc cách nói mang nghĩa xấu, 全然 nhấn mạnh «hoàn toàn không» hoặc «hoàn toàn». Ví dụ 全然飲まない là «chẳng uống chút nào», còn 全然だめ là «hỏng hẳn».",
         "UsageNotes": null
       },
       "Examples": {

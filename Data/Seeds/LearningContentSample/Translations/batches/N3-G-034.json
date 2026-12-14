@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "ni-ataru",
       "Fields": {
         "Meaning": "Tương đương, tương ứng, có quan hệ là",
-        "Formation": "Danh từ hoặc số lượng ＋ に当たる",
-        "Explanation": "Nêu giá trị tương đương hoặc vị trí trong một quan hệ họ hàng hay phân loại.",
-        "UsageNotes": null
+        "Formation": "Danh từ hoặc số lượng ＋ に当たる\nDanh từ ＋ に当たる ＋ danh từ khác",
+        "Explanation": "Nêu sự tương đương về giá trị, vai trò hoặc quan hệ. Khi mô tả quan hệ họ hàng, ～に当たる人 chỉ người giữ vai vế đã nêu.",
+        "UsageNotes": "に当たる trong mẫu này nói sự tương ứng, như một số tiền quy đổi ra bao nhiêu yên. ～にあたって là cấu trúc khác, dùng với nghĩa «nhân dịp» hoặc «khi bắt đầu làm việc gì»."
       },
       "Examples": {
         "ni-ataru:example:1": "Hiện một đô la tương đương khoảng 150 yên.",
@@ -26,13 +28,13 @@
       "ExternalId": "ni-awasete",
       "Fields": {
         "Meaning": "Điều chỉnh theo, phù hợp với",
-        "Formation": "Danh từ ＋ に合わせて ＋ hành động／に合った ＋ danh từ",
-        "Explanation": "に合わせて nêu tiêu chí để điều chỉnh. に合った dùng khi mô tả thứ phù hợp với tiêu chí đó.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ に合わせて ＋ hành động\nDanh từ ＋ に合った ＋ danh từ khác",
+        "Explanation": "に合わせて nói chủ thể điều chỉnh hành động theo một mốc, điều kiện hoặc nhịp. に合った mô tả một thứ phù hợp với tiêu chí đã nêu.",
+        "UsageNotes": "音楽に合わせて動く là chuyển động theo nhịp nhạc. レベルに合った教材 là tài liệu phù hợp với trình độ."
       },
       "Examples": {
         "ni-awasete:example:1": "Tôi đổi cách nói cho phù hợp với trình độ của người đối diện.",
-        "ni-awasete:example:2": "Hãy cử động theo nhạc."
+        "ni-awasete:example:2": "Hãy chuyển động theo nhịp nhạc."
       },
       "SourceHash": "a785bea36f307d82bc20b04c7ec953fb0226d617d4cbb5c6fcd1f6997355266e"
     },
@@ -41,13 +43,13 @@
       "ExternalId": "ni-oite",
       "Fields": {
         "Meaning": "Trong, tại, thuộc lĩnh vực",
-        "Formation": "Danh từ ＋ において／における ＋ danh từ",
-        "Explanation": "Chỉ bối cảnh, địa điểm hoặc lĩnh vực. における bổ nghĩa trực tiếp cho danh từ theo sau.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ において ＋ mệnh đề\nDanh từ ＋ における ＋ danh từ khác",
+        "Explanation": "Giới thiệu địa điểm, thời điểm, bối cảnh hoặc lĩnh vực trong lối nói trang trọng. において bổ nghĩa cho cả mệnh đề, còn における gắn với danh từ theo sau.",
+        "UsageNotes": "において thường gặp trong lối nói trang trọng. Trong hội thoại, で thường tự nhiên hơn khi nêu địa điểm hoặc phạm vi. Khi đứng trước danh từ, dùng における, như 会社における教育."
       },
       "Examples": {
         "ni-oite:example:1": "Trong xã hội hiện đại, Internet là thứ không thể thiếu.",
-        "ni-oite:example:2": "Nghiên cứu trong lĩnh vực này chỉ mới bắt đầu."
+        "ni-oite:example:2": "Nghiên cứu trong lĩnh vực này vẫn chỉ mới bắt đầu."
       },
       "SourceHash": "6413a467af9a11107226ef78dfebac6d7d80771c0ae0cfaf3516f6904fcf31e4"
     },
@@ -56,9 +58,9 @@
       "ExternalId": "ni-kagiru",
       "Fields": {
         "Meaning": "Tốt nhất là, không gì bằng",
-        "Formation": "Danh từ hoặc động từ thể từ điển ＋ に限る",
-        "Explanation": "Nêu lựa chọn người nói cho là tốt nhất trong tình huống.",
-        "UsageNotes": null
+        "Formation": "Danh từ hoặc động từ thể từ điển／thể ない ＋ に限る",
+        "Explanation": "Đưa ra lựa chọn người nói cho là tốt nhất trong một hoàn cảnh. Với động từ phủ định, có thể dịch «tốt nhất là đừng…».",
+        "UsageNotes": "～に限る ở đây là lời đánh giá «tốt nhất là…». ～に限らず mở rộng phạm vi với nghĩa «không chỉ giới hạn ở…». ～に限って có các cách dùng khác tùy câu."
       },
       "Examples": {
         "ni-kagiru:example:1": "Mệt thì ngủ là tốt nhất.",
@@ -72,12 +74,12 @@
       "Fields": {
         "Meaning": "Trải từ… đến…",
         "Formation": "Mốc đầu ＋ から ＋ mốc cuối ＋ にかけて",
-        "Explanation": "Chỉ một khoảng thời gian hoặc không gian kéo dài qua các mốc tương đối.",
-        "UsageNotes": null
+        "Explanation": "Chỉ phạm vi trải qua nhiều thời điểm hoặc khu vực, với ranh giới tương đối. Có thể dịch «từ… đến…» hoặc «trên khắp vùng từ… đến…».",
+        "UsageNotes": "から～にかけて thường dùng khi nói đến một vùng hoặc khoảng thời gian với hai mốc tương đối. Khi cần mốc đầu và cuối rõ ràng, có thể dùng から～まで."
       },
       "Examples": {
         "ni-kakete:example:1": "Có lẽ tuyết sẽ rơi từ tối nay đến sáng mai.",
-        "ni-kakete:example:2": "Hoa anh đào đã bắt đầu nở trên dải từ bắc xuống nam."
+        "ni-kakete:example:2": "Hoa anh đào bắt đầu nở ở các vùng từ phía bắc đến phía nam."
       },
       "SourceHash": "e54737a3267e2a2838edaf043ab3bc9bd48e87ff9338743c14fdf1bca9b1feec"
     }

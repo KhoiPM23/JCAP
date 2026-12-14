@@ -36,13 +36,23 @@
 #*.wwaproj   merge=binary
 
 ###############################################################################
-# behavior for image files
-#
-# image files are treated as binary by default.
+# behavior for binary/media files — NEVER convert line endings on binary assets
 ###############################################################################
-#*.jpg   binary
-#*.png   binary
-#*.gif   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.bmp   binary
+*.pdf   binary
+*.zip   binary
+*.mp3   binary
+*.wav   binary
+*.ogg   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
 
 ###############################################################################
 # diff behavior for common document formats

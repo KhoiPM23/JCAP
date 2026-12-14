@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật."
+    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật.",
+    "Rà soát lần hai 5 mục và 10 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Dạng phủ định quá khứ của tính từ đuôi い",
         "Formation": "Tính từ đuôi い bỏ い cuối ＋ くなかった",
-        "Explanation": "Dùng 〜くなかった để nói một đặc điểm hoặc trạng thái không đúng trong quá khứ. Ví dụ, 難しい đổi thành 難しくなかった, nghĩa là đã không khó.",
+        "Explanation": "Dùng 〜くなかった để phủ định một đặc điểm hoặc trạng thái trong quá khứ. Ví dụ, 難しい đổi thành 難しくなかった (lúc đó không khó).",
         "UsageNotes": "Với いい, dùng よくなかった. Có thể thêm です sau くなかった để nói lịch sự, như 難しくなかったです."
       },
       "Examples": {

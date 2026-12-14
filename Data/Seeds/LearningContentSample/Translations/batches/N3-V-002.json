@@ -3,7 +3,8 @@
   "Level": "N3",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu あちこち tại https://kotobank.jp/word/彼方此方-425395, 粗 tại https://imidas.jp/kojiten/detail/W-01-0-981-06.html, 現す／表す tại https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf#page=10. Mục không có câu ví dụ từ nguồn: あっ."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Cho, trao, đem lại",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "与える（あたえる）có nghĩa là cho, trao, đem lại.",
+        "Explanation": "Chỉ việc cho, trao hoặc mang lại điều gì. Có thể dùng cho vật hữu hình hoặc tác động, như 影響を与える (gây ảnh hưởng).",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,12 +28,12 @@
       "Fields": {
         "Meaning": "Quanh, vùng lân cận",
         "PartOfSpeech": "Danh từ, hậu tố, phó từ",
-        "Explanation": "辺り（あたり）có nghĩa là quanh, vùng lân cận.",
+        "Explanation": "Chỉ khu vực quanh một địa điểm. この辺り là quanh đây, còn その辺り là quanh chỗ đó.",
         "UsageNotes": null
       },
       "Examples": {
         "142435": "Ngày trước quanh đây có một khách sạn.",
-        "226945": "Đừng vứt đồ của cậu bừa bộn quanh đó."
+        "226945": "Đừng vứt đồ của cậu lung tung quanh đó."
       },
       "SourceHash": "f9fa322040fb8361a315c95217b3bcf8863c3b3e1e6fcdafceb1894f61512454"
     },
@@ -40,9 +41,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0c74b17f50",
       "Fields": {
-        "Meaning": "Chạm, trúng, tương ứng",
+        "Meaning": "Chạm, đập vào, trúng, tương ứng với",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "当たる（あたる）có nghĩa là chạm, trúng, tương ứng.",
+        "Explanation": "Chỉ việc vật chạm vào một chỗ, trúng thưởng hoặc tương ứng với một mốc hay đối tượng. くじに当たる là trúng số hoặc trúng khi bốc thăm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -56,13 +57,13 @@
       "ExternalId": "66c159592d",
       "Fields": {
         "Meaning": "Khắp nơi, chỗ này chỗ kia",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "あちこち（あちこち）có nghĩa là khắp nơi, chỗ này chỗ kia.",
+        "PartOfSpeech": "Đại từ, phó từ",
+        "Explanation": "Chỉ nhiều nơi hoặc nhiều hướng không cụ thể. 部屋のあちこち là khắp các chỗ trong phòng.",
         "UsageNotes": null
       },
       "Examples": {
         "81665": "Sách vương vãi khắp phòng.",
-        "234325": "Tôi đi quanh hết chỗ này đến chỗ khác mà chẳng có đích đến."
+        "234325": "Tôi đi hết chỗ này sang chỗ khác mà chẳng có đích đến."
       },
       "SourceHash": "433b209eac3332afbaac6941ed0352e4e92e1dabd99af03e4e2c25f18ddd0379"
     },
@@ -72,8 +73,8 @@
       "Fields": {
         "Meaning": "Á, ồ, a",
         "PartOfSpeech": "Thán từ",
-        "Explanation": "あっ（あっ）có nghĩa là á, ồ, a.",
-        "UsageNotes": null
+        "Explanation": "Tiếng kêu ngắn khi giật mình, chợt nhận ra hoặc nhớ ra điều gì.",
+        "UsageNotes": "Ví dụ minh họa: あっ、鍵を忘れた。 – A, tôi quên chìa khóa rồi."
       },
       "Examples": {},
       "SourceHash": "1b643894e53f656552904ee9efe4c5eb1cee49d2228ad6665349f6201907742c"
@@ -82,9 +83,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "c0dfcb262d",
       "Fields": {
-        "Meaning": "Xử lý, đề cập, đối xử",
+        "Meaning": "Xử lý, đề cập, đối xử, sử dụng",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "扱う（あつかう）có nghĩa là xử lý, đề cập, đối xử.",
+        "Explanation": "Dùng khi xử lý một việc, đề cập một chủ đề, sử dụng một vật hoặc đối xử với một người. 問題を扱う có thể là xử lý hoặc bàn về một vấn đề.",
         "UsageNotes": null
       },
       "Examples": {
@@ -104,7 +105,7 @@
       },
       "Examples": {
         "223384": "Bữa tiệc này là buổi tụ họp của những người thân quen.",
-        "224830": "Đây chỉ là buổi gặp mặt trong phạm vi thân thiết."
+        "224830": "Đây chỉ là buổi gặp mặt giữa những người thân quen."
       },
       "SourceHash": "607729920760db1ec6bb593e19862be01ad754de056bce4bd97176e080f86ec1"
     },
@@ -112,14 +113,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "bd36844c24",
       "Fields": {
-        "Meaning": "Làm chạm, để tiếp xúc, đánh trúng",
+        "Meaning": "Cho chạm vào, đánh trúng, đoán đúng",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "日光に当てる là để vật tiếp xúc ánh nắng. Câu đầu dùng dạng bị động để nói suýt bị xe tông.",
+        "Explanation": "Dùng khi làm vật gì chạm hoặc tiếp xúc, bắn trúng đích hay đoán đúng. 日光に当てる là để thứ gì tiếp xúc với ánh nắng.",
         "UsageNotes": null
       },
       "Examples": {
         "219236": "Đừng để hóa chất này tiếp xúc với ánh nắng.",
-        "226129": "Tôi suýt bị ô tô tông."
+        "226129": "Tôi vừa kịp tránh bị ô tô tông."
       },
       "SourceHash": "df5bf763165a0c3535c6d18cf2ed7b238bbdb712bfd7baddffbba84f9d43b2b0"
     },
@@ -129,7 +130,7 @@
       "Fields": {
         "Meaning": "Dấu vết, vết hằn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "あと（あと）có nghĩa là dấu vết, vết hằn.",
+        "Explanation": "Với nghĩa dấu vết, あと có thể viết 跡 hoặc 痕 tùy trường hợp. 跡が残る là để lại dấu vết. Khi chỉ thời gian sau một việc, cùng cách đọc あと thường viết 後.",
         "UsageNotes": null
       },
       "Examples": {
@@ -157,14 +158,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "064aac92d9",
       "Fields": {
-        "Meaning": "Dầu, chất béo",
+        "Meaning": "Dầu, chất dầu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "油（あぶら）có nghĩa là dầu, chất béo.",
+        "Explanation": "Dầu nói chung, như dầu ăn hoặc dầu máy. オリーブ油 là dầu ô liu.",
         "UsageNotes": null
       },
       "Examples": {
         "162716": "Quần áo tôi bị dính dầu.",
-        "227468": "Có thể lấy dầu từ quả ô liu."
+        "227468": "Có thể chiết dầu từ quả ô liu."
       },
       "SourceHash": "64a62f51c81eb4526087ddc9c271902d01e019b62b8ea1e47bec806a040dcaf1"
     },
@@ -189,8 +190,8 @@
       "Fields": {
         "Meaning": "Khuyết điểm, chỗ sơ suất",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Hai câu nguồn dùng thán từ あら (ồ), trùng cách đọc với 粗 nhưng diễn tả sự ngạc nhiên. 粗 chỉ khuyết điểm hoặc chỗ sơ suất.",
-        "UsageNotes": null
+        "Explanation": "Chỉ khuyết điểm hoặc chỗ sơ suất. 粗を探す có nghĩa là tìm lỗi hoặc bới móc.",
+        "UsageNotes": "Hai câu nguồn dùng thán từ あら (ồ). Ví dụ với danh từ 粗: 人の粗ばかり探さないで。 – Đừng chỉ chăm chăm bới móc khuyết điểm của người khác."
       },
       "Examples": {
         "230078": "Ồ, trông bạn diện bảnh nhỉ.",
@@ -247,10 +248,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "94e6dfb59c",
       "Fields": {
-        "Meaning": "Bộc lộ, làm lộ ra",
+        "Meaning": "Làm hiện ra, để lộ, lộ diện",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "現す thường dùng khi điều ẩn trở nên lộ rõ. Hai câu nguồn viết 表す, dùng khi biểu đạt hoặc biểu thị bằng dấu hiệu.",
-        "UsageNotes": null
+        "Explanation": "Dùng khi để lộ hoặc đưa ra trước mắt thứ vốn khuất, như 姿を現す (lộ diện).",
+        "UsageNotes": "Hai câu nguồn viết 表す (biểu thị). Ví dụ với 現す: 雲の間から月が姿を現した。 – Mặt trăng ló ra giữa những đám mây."
       },
       "Examples": {
         "75956": "Trong biểu thức chính quy, khoảng trắng được biểu diễn như thế nào?",
@@ -264,7 +265,7 @@
       "Fields": {
         "Meaning": "Biểu thị, diễn đạt",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "表す（あらわす）có nghĩa là biểu thị, diễn đạt.",
+        "Explanation": "Dùng khi biểu đạt cảm xúc hoặc biểu thị một ý bằng lời, số hay ký hiệu. 気持ちを言葉で表す là diễn đạt cảm xúc bằng lời.",
         "UsageNotes": null
       },
       "Examples": {
@@ -279,8 +280,8 @@
       "Fields": {
         "Meaning": "Biểu hiện, dấu hiệu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Hai câu nguồn viết 表れ, chỉ biểu hiện cho thấy tính cách hoặc thái độ.",
-        "UsageNotes": null
+        "Explanation": "Hiện tượng xuất hiện hoặc biểu hiện ra bên ngoài. Khi nói một dấu hiệu thể hiện tính cách hoặc thái độ, thường gặp cách viết 表れ.",
+        "UsageNotes": "Hai câu nguồn dùng 表れ. Từ ghép 現れ方 (あらわれかた) có thể chỉ cách một hiện tượng xuất hiện."
       },
       "Examples": {
         "122234": "Người Nhật không phải lúc nào cũng cúi chào để bày tỏ sự kính trọng.",

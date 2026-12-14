@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Phân biệt 暮れ và 暮れる theo https://kotobank.jp/word/暮れる-486876. Hai ví dụ nguồn của 暮れ dùng động từ 暮れる, nên đã thêm một ví dụ song ngữ cho danh từ."
   ],
   "Entries": [
     {
@@ -12,8 +13,8 @@
       "Fields": {
         "Meaning": "Cuối năm, lúc chạng vạng",
         "PartOfSpeech": "Danh từ, phó từ, bổ nghĩa với の, hậu tố",
-        "Explanation": "暮れ chỉ lúc trời tối hoặc cuối một giai đoạn. 途方に暮れる là thành ngữ chỉ việc lúng túng không biết phải làm gì.",
-        "UsageNotes": null
+        "Explanation": "Chỉ lúc sắp tối hoặc lúc một giai đoạn sắp kết thúc. 年の暮れ là dịp cuối năm. Hai câu nguồn dùng động từ 暮れる, trong đó 途方に暮れる là lúng túng không biết làm gì.",
+        "UsageNotes": "Ví dụ đúng theo mục từ: 年の暮れに実家へ帰る。 → Tôi về nhà bố mẹ vào dịp cuối năm."
       },
       "Examples": {
         "92019": "Cô ấy bối rối không biết phải làm gì.",
@@ -27,12 +28,12 @@
       "Fields": {
         "Meaning": "Vất vả, công sức",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "苦労（くろう）có nghĩa là vất vả, công sức.",
+        "Explanation": "Chỉ nỗi vất vả hoặc công sức bỏ ra khi làm việc khó. 苦労する là gặp nhiều vất vả, còn 苦労して thường nhấn vào công sức để đạt được kết quả.",
         "UsageNotes": null
       },
       "Examples": {
         "108108": "Anh ấy làm lụng vất vả để tích góp tài sản.",
-        "214040": "Bao công sức cuối cùng lại phản tác dụng."
+        "214040": "Bao công sức bỏ ra rốt cuộc lại phản tác dụng."
       },
       "SourceHash": "babc1e2cdf76a4b75dcae803009e51145ac9361b889f7fb09304418854f68ada"
     },
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Thêm vào, cộng vào",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "加える（くわえる）có nghĩa là thêm vào, cộng vào.",
+        "Explanation": "Dùng khi chủ động thêm một nguyên liệu, con số hoặc ý kiến vào thứ đang có. Đối ứng với tự động từ 加わる.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,12 +58,12 @@
       "Fields": {
         "Meaning": "Am hiểu, chi tiết",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "詳しい（くわしい）có nghĩa là am hiểu, chi tiết.",
+        "Explanation": "Với người, ～に詳しい nghĩa là am hiểu một lĩnh vực. Với thông tin hoặc lời giải thích, 詳しい nghĩa là đầy đủ chi tiết.",
         "UsageNotes": null
       },
       "Examples": {
         "193266": "Tôi muốn biết thông tin chi tiết hơn.",
-        "224025": "Anh chị có rành khu vực này không?"
+        "224025": "Anh/chị có rành khu này không ạ?"
       },
       "SourceHash": "b58d98824555f5aab0ae9f2b1ad621bb9e472f50097e5a57be5706c03f88f1ae"
     },
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Tham gia, được thêm vào",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "加わる（くわわる）có nghĩa là tham gia, được thêm vào.",
+        "Explanation": "Dùng khi ai đó gia nhập nhóm hoặc khi có yếu tố mới xuất hiện trong một tập hợp. Thành phần được thêm vào có thể làm chủ ngữ của 加わる.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,11 +88,11 @@
       "Fields": {
         "Meaning": "Âm Kun, cách đọc thuần Nhật",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "訓（くん）có nghĩa là âm Kun, cách đọc thuần Nhật.",
+        "Explanation": "Dạng rút gọn của 訓読み, cách đọc kanji theo từ tiếng Nhật bản địa. 音 đọc おん trong ví dụ, là cách gọi ngắn của 音読み.",
         "UsageNotes": null
       },
       "Examples": {
-        "13713990": "Kanji có hai kiểu đọc là âm On và âm Kun."
+        "13713990": "Chữ kanji có hai kiểu đọc là âm On và âm Kun."
       },
       "SourceHash": "4196ea4d79972df237f812b39a81122c499387b552a76ebbf438b97c31dd9308"
     },
@@ -101,7 +102,7 @@
       "Fields": {
         "Meaning": "Quân, lực lượng quân sự",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "軍（ぐん）có nghĩa là quân, lực lượng quân sự.",
+        "Explanation": "Chỉ lực lượng quân sự và thường đi trong tên gọi như 連合軍, quân Đồng minh.",
         "UsageNotes": null
       },
       "Examples": {
@@ -116,7 +117,7 @@
       "Fields": {
         "Meaning": "Quân đội, binh lính",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "軍隊（ぐんたい）có nghĩa là quân đội, binh lính.",
+        "Explanation": "Chỉ lực lượng quân đội được tổ chức. 軍隊に入る nghĩa là gia nhập quân đội.",
         "UsageNotes": null
       },
       "Examples": {
@@ -131,7 +132,7 @@
       "Fields": {
         "Meaning": "Huấn luyện, diễn tập",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "訓練（くんれん）có nghĩa là huấn luyện, diễn tập.",
+        "Explanation": "Chỉ việc luyện tập có tổ chức để rèn kỹ năng hoặc chuẩn bị ứng phó với một tình huống. 防火訓練 là buổi diễn tập phòng cháy.",
         "UsageNotes": null
       },
       "Examples": {
@@ -145,13 +146,13 @@
       "ExternalId": "3d9a6a01ea",
       "Fields": {
         "Meaning": "Kế hoạch, tổng cộng",
-        "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "Trong 一年の計, 計 chỉ kế hoạch. Đứng trước số lượng như 計６１床, 計 chỉ tổng cộng.",
+        "PartOfSpeech": "Danh từ, tiền tố hoặc hậu tố trong từ ghép",
+        "Explanation": "Trong 一年の計, 計 chỉ kế hoạch. Khi đứng trước số lượng, như 計６１床, từ này chỉ tổng cộng. Khi đứng cuối từ chỉ thiết bị, như 温度計, nó có nghĩa là dụng cụ đo.",
         "UsageNotes": null
       },
       "Examples": {
-        "190232": "Mồng một là lúc lập kế hoạch cho cả năm.",
-        "391892": "Nghe nói họ trả lời rằng không thể tiếp nhận vì cả 61 giường của khoa sản và phụ khoa đều đã kín."
+        "190232": "Mồng Một là ngày để lên kế hoạch cho cả năm.",
+        "391892": "Nghe nói họ trả lời rằng không thể tiếp nhận vì toàn bộ 61 giường của khoa sản và phụ khoa đều đã kín."
       },
       "SourceHash": "f5e8c6b608f2d4257a955c3c7650477cc961425dffc4fc84c483008b1b53b198"
     },
@@ -161,7 +162,7 @@
       "Fields": {
         "Meaning": "Sự kính trọng, tôn trọng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "敬意（けいい）có nghĩa là sự kính trọng, tôn trọng.",
+        "Explanation": "Chỉ sự kính trọng với người khác hoặc với hành động của họ. 敬意を表す là bày tỏ sự kính trọng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -176,7 +177,7 @@
       "Fields": {
         "Meaning": "Điều hành, kinh doanh",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "経営（けいえい）có nghĩa là điều hành, kinh doanh.",
+        "Explanation": "Chỉ việc quản lý và điều hành một doanh nghiệp, cơ sở hoặc tổ chức. 企業を経営する là điều hành doanh nghiệp.",
         "UsageNotes": null
       },
       "Examples": {
@@ -191,11 +192,11 @@
       "Fields": {
         "Meaning": "Tình hình kinh tế, tình hình kinh doanh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "景気（けいき）có nghĩa là tình hình kinh tế, tình hình kinh doanh.",
+        "Explanation": "Chỉ mức độ sôi động của nền kinh tế hoặc tình hình làm ăn. 景気がいい là kinh tế khởi sắc hoặc làm ăn phát đạt.",
         "UsageNotes": null
       },
       "Examples": {
-        "179834": "Gần đây kinh tế không khả quan.",
+        "179834": "Gần đây tình hình kinh tế không mấy khả quan.",
         "217227": "Ngành máy tính đang làm ăn phát đạt."
       },
       "SourceHash": "a9df3d5bf66662179425a333c72a17eb863abfde43a626515bece7efe435ed3a"
@@ -206,12 +207,12 @@
       "Fields": {
         "Meaning": "Xu hướng, khuynh hướng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "傾向（けいこう）có nghĩa là xu hướng, khuynh hướng.",
+        "Explanation": "Chỉ một xu hướng thường gặp hoặc một khuynh hướng về hành vi. Mẫu ～する傾向がある nghĩa là có xu hướng làm gì.",
         "UsageNotes": null
       },
       "Examples": {
         "92793": "Cô ấy có xu hướng nói quá nhiều.",
-        "211317": "Xu hướng đó có vẻ rõ ở người Mỹ nhỉ."
+        "211317": "Có vẻ xu hướng đó khá rõ ở người Mỹ nhỉ."
       },
       "SourceHash": "b3734c230be4d6f068c0011654e1f3032e72587234c1faf956d0735a080cc301"
     },
@@ -221,12 +222,12 @@
       "Fields": {
         "Meaning": "Cảnh báo",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "警告（けいこく）có nghĩa là cảnh báo.",
+        "Explanation": "Chỉ lời cảnh báo hoặc hành động báo trước cho ai về một rủi ro hay hậu quả.",
         "UsageNotes": null
       },
       "Examples": {
         "97282": "Họ không để ý đến lời cảnh báo.",
-        "105856": "Anh ấy chẳng để tâm đến lời cảnh báo của tôi."
+        "105856": "Anh ấy chẳng để tâm chút nào đến lời cảnh báo của tôi."
       },
       "SourceHash": "05a9f88aab4711b0325de904a557234105eb78021980614e97f7bda04cd7183b"
     },
@@ -236,7 +237,7 @@
       "Fields": {
         "Meaning": "Tính toán",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "計算（けいさん）có nghĩa là tính toán.",
+        "Explanation": "Chỉ việc tính toán bằng con số, như tính tổng chi phí hoặc kiểm tra kết quả phép tính.",
         "UsageNotes": null
       },
       "Examples": {
@@ -251,7 +252,7 @@
       "Fields": {
         "Meaning": "Cảnh sát điều tra, hình sự",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "刑事（けいじ）có nghĩa là cảnh sát điều tra, hình sự.",
+        "Explanation": "Khi chỉ người, 刑事 là cảnh sát phụ trách điều tra. Trong 刑事事件, từ này mang nghĩa hình sự.",
         "UsageNotes": null
       },
       "Examples": {
@@ -266,12 +267,12 @@
       "Fields": {
         "Meaning": "Thông báo niêm yết, việc niêm yết",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "掲示（けいじ）có nghĩa là thông báo niêm yết, việc niêm yết.",
+        "Explanation": "Chỉ thông báo được niêm yết để nhiều người đọc, hoặc việc niêm yết. 掲示板 là bảng thông báo.",
         "UsageNotes": null
       },
       "Examples": {
-        "176532": "Học sinh không hiểu nội dung thông báo.",
-        "176535": "Trên bảng thông báo ghi “Tất cả chỗ đã được đặt”."
+        "176532": "Các học sinh không hiểu nội dung thông báo.",
+        "176535": "Thông báo ghi “Tất cả chỗ ngồi đã được đặt”."
       },
       "SourceHash": "b7de3ad72e289e7e9268fd7bc42688555d42b462c09233c7c2e1f184e516deb1"
     },
@@ -281,7 +282,7 @@
       "Fields": {
         "Meaning": "Nghệ thuật",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "芸術（げいじゅつ）có nghĩa là nghệ thuật.",
+        "Explanation": "Chỉ nghệ thuật như một lĩnh vực sáng tạo và thưởng thức. 芸術に関心がある là quan tâm đến nghệ thuật.",
         "UsageNotes": null
       },
       "Examples": {
@@ -294,14 +295,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "077c9dde2c",
       "Fields": {
-        "Meaning": "Hợp đồng, ký hợp đồng",
+        "Meaning": "Hợp đồng, thỏa thuận, ký hợp đồng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "契約（けいやく）có nghĩa là hợp đồng, ký hợp đồng.",
+        "Explanation": "Chỉ thỏa thuận có cam kết hoặc hành động ký kết thỏa thuận. 契約を結ぶ là ký kết hợp đồng.",
         "UsageNotes": null
       },
       "Examples": {
-        "86677": "Cô ấy ký hợp đồng viết sách.",
-        "176554": "Hợp đồng đó khá sơ sài."
+        "86677": "Cô ấy ký hợp đồng viết một cuốn sách.",
+        "176554": "Bản hợp đồng đó được soạn khá qua loa."
       },
       "SourceHash": "e5c39a265511de7b878c48e81d5e7c8fb592290b7156870f0ae291b6697bdb82"
     }

@@ -67,7 +67,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({ collapsed, onToggleColla
   const location = useLocation();
   const path = location.pathname;
   const { logout } = useAuth();
-  const { user, credit } = useLearnerAccount();
+  const { user, credit, planLabel } = useLearnerAccount();
   const { isDark, themeFor } = useTheme();
   const [open, setOpen] = useState<'chap' | 'cont' | 'conv' | null>(null);
   const [acctOpen, setAcctOpen] = useState(false);
@@ -224,7 +224,16 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({ collapsed, onToggleColla
             <MenuItem icon="settings" label="Cài đặt" on={path.startsWith('/settings')} onClick={() => go('/settings')} />
             <MenuItem icon="help" label="Hỗ trợ & Góp ý" on={path.startsWith('/feedback') || path.startsWith('/help')} onClick={() => go('/feedback')} />
             <span style={{ height: 1, margin: '4px 0', background: 'var(--line)' }} />
-            <button type="button" role="menuitem" className="jx-mi" style={{ color: 'var(--danger)' }} onClick={() => logout()}>
+            <button
+              type="button"
+              role="menuitem"
+              className="jx-mi"
+              style={{ color: 'var(--danger)' }}
+              onClick={() => {
+                setAcctOpen(false);
+                if (requestLeave('__logout__')) void logout();
+              }}
+            >
               <Icon name="logout" size={20} />
               <span style={{ flexGrow: 1 }}>Đăng xuất</span>
             </button>
@@ -243,7 +252,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({ collapsed, onToggleColla
               <span style={{ fontSize: 14, lineHeight: '20px' }} className="truncate">
                 {name}
               </span>
-              <span style={{ fontSize: 12, lineHeight: '16px', fontWeight: 500, color: 'var(--sumi-muted)' }}>Mục tiêu JLPT {user?.level || 'N5'}</span>
+              <span style={{ fontSize: 12, lineHeight: '16px', fontWeight: 500, color: 'var(--sumi-muted)' }}>{planLabel}</span>
             </span>
             <span className="jx-lbl jx-lbl-fixed jx-acct-chev">
               <Icon name="expand_less" size={20} />

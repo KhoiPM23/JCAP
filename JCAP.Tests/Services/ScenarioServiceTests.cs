@@ -531,4 +531,60 @@ public class ScenarioServiceTests
         Assert.Equal("STUDY_WORK", ScenarioService.ResolveScenarioTopicCode(baito));
         Assert.Equal("DAILY_LIFE", ScenarioService.ResolveScenarioTopicCode(elderly));
     }
+
+    [Fact]
+    public async Task CreateScenarioAsync_RejectsDuplicateScenarioCode_CaseInsensitive()
+    {
+        // Arrange
+        using var dbContext = CreateInMemoryDbContext();
+        dbContext.Scenarios.Add(new Scenario
+        {
+            Id = 1,
+            Title = "Gọi món Ramen",
+            Description = "Giao tiếp quán ăn",
+            ScenarioCode = "SCN_RAMEN_01",
+            IsActive = true
+        });
+        await dbContext.SaveChangesAsync();
+
+        var service = new ScenarioService(dbContext);
+        var dto = new JCAP.DTOs.Scenario.CreateScenarioDto
+        {
+            Title = "Kịch bản trùng mã",
+            Description = "Mô tả",
+            ScenarioCode = "scn_ramen_01",
+            IsActive = true
+        };
+
+        // Act
+        var result = await service.CreateScenarioAsync(dto);
+
+        // Assert
+        Assert.False(result.Success);
+        Assert.Contains("SCN_RAMEN_01", result.Message);
+        Assert.Equal(1, await dbContext.Scenarios.CountAsync());
+    }
+
+    [Fact]
+    public async Task CreateScenarioAsync_GeneratesUniqueCode_WhenScenarioCodeIsBlank()
+    {
+        // Arrange
+        using var dbContext = CreateInMemoryDbContext();
+        var service = new ScenarioService(dbContext);
+        var dto = new JCAP.DTOs.Scenario.CreateScenarioDto
+        {
+            Title = "Kịch bản tự sinh mã",
+            Description = "Mô tả",
+            ScenarioCode = "",
+            IsActive = true
+        };
+
+        // Act
+        var result = await service.CreateScenarioAsync(dto);
+
+        // Assert
+        Assert.True(result.Success);
+        Assert.NotNull(result.Data);
+        Assert.StartsWith("SCN_", result.Data!.ScenarioCode);
+    }
 }

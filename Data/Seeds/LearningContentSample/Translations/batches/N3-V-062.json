@@ -4,7 +4,8 @@
   "Level": "N3",
   "ReviewNotes": [
     "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
-    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: 1e1423597b, 05717efa73."
+    "Đối chiếu lại mục từ, cách đọc, từ loại và câu Nhật. Đã hiệu đính: 1e1423597b, 05717efa73.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Sửa nghĩa và cả hai câu ví dụ của 能力（のうりょく）theo bản Nhật và https://kotobank.jp/word/能力-112054. Đối chiếu nghĩa sân khấu của 能 tại https://www.nohgaku.or.jp/en/about/welcome.html và cách đọc 軒 tại https://kotobank.jp/word/軒-491275."
   ],
   "Entries": [
     {
@@ -13,11 +14,11 @@
       "Fields": {
         "Meaning": "Rễ, gốc, bản chất",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "根（ね）có nghĩa là rễ, gốc, bản chất.",
+        "Explanation": "Chỉ rễ cây hoặc phần gốc của một vật. Trong 根はやさしい, từ này nói về bản tính sâu bên trong.",
         "UsageNotes": null
       },
       "Examples": {
-        "107019": "Bản chất anh ấy là người hiền lành.",
+        "107019": "Về bản chất, anh ấy là người hiền lành.",
         "108559": "Trông anh ấy có vẻ khó tính nhưng bản chất lại hiền."
       },
       "SourceHash": "b2abb62c42e6c77207055045fa74501b5f297d5ef0ee8acd50629d0b334a4553"
@@ -28,12 +29,12 @@
       "Fields": {
         "Meaning": "Điều ước, nguyện vọng, lời thỉnh cầu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "願い（ねがい）có nghĩa là điều ước, nguyện vọng, lời thỉnh cầu.",
+        "Explanation": "Danh từ của 願う, chỉ điều mong muốn hoặc lời thỉnh cầu. 願いを聞き入れる là chấp nhận lời thỉnh cầu.",
         "UsageNotes": null
       },
       "Examples": {
         "163885": "Ước mơ của tôi là học vẽ ở Paris.",
-        "168329": "Thị trưởng đã chấp thuận nguyện vọng của chúng tôi."
+        "168329": "Thị trưởng đã chấp thuận đề nghị của chúng tôi."
       },
       "SourceHash": "8e49c5d9cdcabe46cc8a9cf6fca0b635347af942a7d5c8e619176092775f24e3"
     },
@@ -43,12 +44,12 @@
       "Fields": {
         "Meaning": "Mong muốn, cầu xin, đề nghị",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "願う（ねがう）có nghĩa là mong muốn, cầu xin, đề nghị.",
+        "Explanation": "Chỉ mong một điều thành hiện thực hoặc lịch sự đề nghị ai làm việc gì. ～願います có thể dùng trong lời nhắc trang trọng.",
         "UsageNotes": null
       },
       "Examples": {
         "105874": "Anh ấy xin tôi tha thứ.",
-        "139840": "Xin chú ý bước chân ạ."
+        "139840": "Xin quý vị chú ý chỗ đặt chân."
       },
       "SourceHash": "19c6ce147cb3b4ac6cb123d68e8fe7a4461b7fcb72cc08de4d5f8f07be42fd25"
     },
@@ -58,11 +59,11 @@
       "Fields": {
         "Meaning": "Chuột",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "鼠（ねずみ）có nghĩa là chuột.",
+        "Explanation": "Chỉ chuột, thường cũng viết ネズミ. 鼠色 là màu xám tro.",
         "UsageNotes": null
       },
       "Examples": {
-        "122011": "Vắng mèo thì chuột bắt đầu nô đùa.",
+        "122011": "Mèo vừa đi khỏi thì lũ chuột bắt đầu nô đùa.",
         "220776": "Trên tàu này có rất nhiều chuột."
       },
       "SourceHash": "93cd45786ff60400ffd73628b377927f9cee9a04e3001738a689435a6f05ddb0"
@@ -73,7 +74,7 @@
       "Fields": {
         "Meaning": "Vùng nhiệt đới",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "熱帯（ねったい）có nghĩa là vùng nhiệt đới.",
+        "Explanation": "Chỉ vùng nhiệt đới. 熱帯性気候 là khí hậu nhiệt đới.",
         "UsageNotes": null
       },
       "Examples": {
@@ -88,11 +89,11 @@
       "Fields": {
         "Meaning": "Say mê, mải mê",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "熱中（ねっちゅう）có nghĩa là say mê, mải mê.",
+        "Explanation": "Chỉ việc say mê và dồn sự chú ý vào một hoạt động. Dùng ～に熱中する với công việc hoặc sở thích.",
         "UsageNotes": null
       },
       "Examples": {
-        "106653": "Anh ấy rất say mê công việc.",
+        "106653": "Anh ấy rất say mê công việc của mình.",
         "221903": "Dạo này cô ấy mê quần vợt."
       },
       "SourceHash": "1fc9da5a2c8c00b95e5bdf9a9ce864c75b75ba3aba7922707dd3126233b0d34c"
@@ -101,9 +102,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "317aef42d7",
       "Fields": {
-        "Meaning": "Trong khoảng bao nhiêu năm",
-        "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "年間（ねんかん）có nghĩa là trong khoảng bao nhiêu năm.",
+        "Meaning": "Khoảng thời gian tính bằng năm, trong năm",
+        "PartOfSpeech": "Danh từ, hậu tố chỉ thời lượng",
+        "Explanation": "Sau số, ～年間 chỉ khoảng thời gian dài bao nhiêu năm. Trong 年間売上, từ này mang nghĩa tính theo cả năm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -118,7 +119,7 @@
       "Fields": {
         "Meaning": "Suốt năm, quanh năm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "年中（ねんじゅう）có nghĩa là suốt năm, quanh năm.",
+        "Explanation": "Đọc ねんじゅう khi chỉ suốt năm hoặc quanh năm. 一年中 đọc いちねんじゅう.",
         "UsageNotes": null
       },
       "Examples": {
@@ -133,7 +134,7 @@
       "Fields": {
         "Meaning": "Thập niên, thời đại, lứa tuổi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "年代（ねんだい）có nghĩa là thập niên, thời đại, lứa tuổi.",
+        "Explanation": "Sau con số như １９５０, ～年代 chỉ thập niên. Trong ngữ cảnh phân theo tuổi, 同じ年代 là cùng thế hệ hoặc cùng lứa tuổi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -148,7 +149,7 @@
       "Fields": {
         "Meaning": "Tuổi, độ tuổi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "年齢（ねんれい）có nghĩa là tuổi, độ tuổi.",
+        "Explanation": "Chỉ tuổi hoặc độ tuổi của một người. 同じくらいの年齢 là trạc tuổi nhau.",
         "UsageNotes": null
       },
       "Examples": {
@@ -161,13 +162,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "413bbde60b",
       "Fields": {
-        "Meaning": "Đồng, cánh đồng, mọc hoang",
+        "Meaning": "Cánh đồng, bãi đất, dại (trong từ ghép)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "野（の）có nghĩa là đồng, cánh đồng, mọc hoang.",
+        "Explanation": "Chỉ đồng hoặc bãi đất ngoài trời. 野の花 và 野バラ là hoa dại và hoa hồng dại.",
         "UsageNotes": null
       },
       "Examples": {
-        "219319": "Bông hồng dại này tỏa hương ngọt ngào.",
+        "219319": "Bông hồng dại này tỏa hương thơm ngọt.",
         "224386": "Ở đây có nhiều hoa dại."
       },
       "SourceHash": "ee007096d33c8edb90cf800008ead45a40927f4ab6d9ca3410e052bd791eda6f"
@@ -178,11 +179,11 @@
       "Fields": {
         "Meaning": "Kịch Nō",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "能（のう）có nghĩa là kịch Nō.",
+        "Explanation": "Hai ví dụ dùng 能 theo nghĩa kịch Nō, một loại hình sân khấu truyền thống của Nhật Bản kết hợp lời hát, âm nhạc và động tác cách điệu. Trong từ ghép như 能力, chữ 能 liên quan đến năng lực.",
         "UsageNotes": null
       },
       "Examples": {
-        "121728": "Nō là nghệ thuật truyền thống của Nhật Bản.",
+        "121728": "Kịch Nō là một loại hình nghệ thuật truyền thống của Nhật Bản.",
         "154645": "Tôi gặp một người Mỹ thích kịch Nō."
       },
       "SourceHash": "3af87bacea1e4760ecddafcada6a35ab661cd0973dff2fc397dab1903bdf6dde"
@@ -208,7 +209,7 @@
       "Fields": {
         "Meaning": "Nông nghiệp",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "農業（のうぎょう）có nghĩa là nông nghiệp.",
+        "Explanation": "Chỉ ngành nông nghiệp, bao gồm trồng trọt và chăn nuôi. 農業の経験 là kinh nghiệm làm nông.",
         "UsageNotes": null
       },
       "Examples": {
@@ -223,11 +224,11 @@
       "Fields": {
         "Meaning": "Nông dân",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "農民（のうみん）có nghĩa là nông dân.",
+        "Explanation": "Chỉ người sống bằng nghề nông. 農家 có thể chỉ cả hộ hoặc gia đình làm nông.",
         "UsageNotes": null
       },
       "Examples": {
-        "121678": "Nông dân phân loại táo tốt và táo kém.",
+        "121678": "Nông dân phân loại táo ngon và táo kém chất lượng.",
         "153068": "Tôi chỉ là một nông dân nghèo."
       },
       "SourceHash": "b9842110662b78aa3c1f7747e08ac61123aeddcb0c604eda76c7ca91307f880f"
@@ -236,14 +237,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "2cc68f1162",
       "Fields": {
-        "Meaning": "Không, lời từ chối",
+        "Meaning": "Khả năng, năng lực",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "能力（のうりょく）có nghĩa là không, lời từ chối.",
+        "Explanation": "Chỉ khả năng làm một việc, xử lý vấn đề hoặc đảm nhiệm một vai trò. 能力がある là có năng lực, còn 優れた能力 là năng lực vượt trội.",
         "UsageNotes": null
       },
       "Examples": {
-        "96402": "Nói rõ có hay không đi.",
-        "113423": "Mẹ tôi chắc chắn sẽ nói không."
+        "96402": "Họ được đánh giá là có năng lực.",
+        "113423": "Anh ấy có năng lực xuất sắc."
       },
       "SourceHash": "e2c4e9ff4f9393ecadfb598c6658839a5bdeab60d80dc05b27f0192cbfe1ff34"
     },
@@ -266,13 +267,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "34669ba2b8",
       "Fields": {
-        "Meaning": "Mái hiên, đơn vị đếm nhà",
+        "Meaning": "Mái hiên, phần mái nhô ra (đọc のき)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "軒（のき）có nghĩa là mái hiên, đơn vị đếm nhà.",
+        "Explanation": "Đọc のき khi chỉ phần mái chìa ra khỏi tường. Chữ 軒 đọc けん trong cách đếm nhà, như 三軒 là ba căn nhà.",
         "UsageNotes": null
       },
       "Examples": {
-        "87835": "Cô ấy treo lồng chim dưới mái hiên."
+        "87835": "Cô ấy treo lồng chim ở mái hiên."
       },
       "SourceHash": "3587961ae15a3f84a9194c9902d13845061ac3b9fa0541f53119dbb0f3618eda"
     },
@@ -280,9 +281,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "a5cf314cf9",
       "Fields": {
-        "Meaning": "Để lại, chừa lại",
+        "Meaning": "Để lại, chừa lại, lưu lại",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "残す（のこす）có nghĩa là để lại, chừa lại.",
+        "Explanation": "Chỉ chủ động giữ lại một phần, để lại một thứ hoặc truyền lại cho người sau. 残る là tự động từ chỉ còn lại.",
         "UsageNotes": null
       },
       "Examples": {
@@ -297,11 +298,11 @@
       "Fields": {
         "Meaning": "Phần còn lại",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "残り（のこり）có nghĩa là phần còn lại.",
+        "Explanation": "Chỉ phần còn lại sau khi đã dùng, lấy ra hoặc trừ đi một phần. 残り時間 là thời gian còn lại.",
         "UsageNotes": null
       },
       "Examples": {
-        "166836": "Những người còn lại trong nhóm chúng tôi sẽ ở lại phía sau.",
+        "166836": "Những người còn lại trong nhóm chúng tôi được sắp xếp ở lại phía sau.",
         "169281": "Thời gian còn lại chẳng còn bao nhiêu."
       },
       "SourceHash": "04433dfa75bcede8fa281834d938ddd113689f6622fe077b89f2032d208e6866"

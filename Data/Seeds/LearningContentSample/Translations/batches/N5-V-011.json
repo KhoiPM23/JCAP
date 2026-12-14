@@ -5,7 +5,8 @@
   "ReviewNotes": [
     "Rà soát 20 từ và 40 câu theo bản Nhật. Dùng lại bản dịch câu 234637.",
     "Hai câu nguồn của グラム được dịch theo ngữ cảnh và có ghi chú vì không minh họa đơn vị khối lượng.",
-    "Hai cách dùng 結構です được đối chiếu với Digital Daijisen tại https://kotobank.jp/word/%E7%B5%90%E6%A7%8B-490460"
+    "Hai cách dùng 結構です được đối chiếu với Digital Daijisen tại https://kotobank.jp/word/%E7%B5%90%E6%A7%8B-490460",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo bản ghi nguồn."
   ],
   "Entries": [
     {
@@ -135,7 +136,7 @@
         "Meaning": "Màu đen",
         "PartOfSpeech": "Danh từ chỉ màu sắc",
         "Explanation": "黒（くろ）là tên màu đen. Có thể nói 黒のペン để chỉ bút màu đen.",
-        "UsageNotes": "Câu 黒に黒をたしても白にはならぬ có thể hiểu theo nghĩa bóng rằng việc sai này không làm cho việc sai khác trở thành đúng."
+        "UsageNotes": "黒 là danh từ chỉ màu đen. Dùng 黒い khi muốn tả trực tiếp một vật, như 黒いかばん (chiếc túi đen)."
       },
       "Examples": {
         "142223": "Bạn có bút lông hoặc bút dạ màu đỏ và đen không?",
@@ -214,7 +215,7 @@
       },
       "Examples": {
         "200732": "Ngày nào trong hai ngày đó cũng được ạ.",
-        "228472": "Dạ thôi, tôi dùng nhiều rồi. Cảm ơn ạ."
+        "228472": "Dạ thôi ạ, tôi đã dùng nhiều rồi."
       },
       "SourceHash": "b872eb864c67437926c5699abbe8e8a31f506ab782f50fc31f285d2b9cc97495"
     },
@@ -228,7 +229,7 @@
         "UsageNotes": "結婚している thường chỉ trạng thái đã kết hôn."
       },
       "Examples": {
-        "215406": "John đã kết hôn với Jane.",
+        "215406": "Hồi đó, John và Jane là vợ chồng.",
         "228877": "Một khi lấy vợ hoặc chồng rồi thì coi như xong đấy."
       },
       "SourceHash": "55569c69fb643bc501e9a059c6842844138af808110d6a65f15dbf2bfb26c479"
@@ -267,7 +268,7 @@
       "SourceKey": "openjlpt",
       "ExternalId": "442c4aa1ca",
       "Fields": {
-        "Meaning": "Khỏe, khỏe mạnh, tràn đầy sức sống",
+        "Meaning": "Khỏe mạnh, tràn đầy sức sống; sức khỏe, sinh khí",
         "PartOfSpeech": "Danh từ, tính từ đuôi な",
         "Explanation": "元気（げんき）nói về sức khỏe hoặc sự hoạt bát. 元気です là khỏe, còn 元気になる là khỏe lại hoặc lấy lại tinh thần tùy ngữ cảnh.",
         "UsageNotes": null

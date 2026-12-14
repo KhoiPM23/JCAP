@@ -1,5 +1,5 @@
 import type { ApiResponse } from '../types/auth';
-import { resolveApiUrl } from '../utils/apiBase';
+import { resolveApiUrl, resolveMediaUrl } from '../utils/apiBase';
 
 export type FeedbackCategory =
   | 'SCENARIO_BUG'
@@ -166,6 +166,31 @@ function getAuthHeaders(includeJsonContentType = true): Record<string, string> {
   return headers;
 }
 
+function normalizeTicketUrls(ticket: FeedbackTicket): FeedbackTicket {
+  return {
+    ...ticket,
+    messages: (ticket.messages || []).map((msg) => ({
+      ...msg,
+      attachments: (msg.attachments || []).map((att) => ({
+        ...att,
+        cloudinaryUrl: resolveMediaUrl(att.cloudinaryUrl) || att.cloudinaryUrl,
+      })),
+    })),
+  };
+}
+
+function normalizeTicketResponse(res: ApiResponse<FeedbackTicket> | null, fallbackMsg: string): ApiResponse<FeedbackTicket> {
+  if (!res) return { success: false, message: fallbackMsg };
+  return res.success && res.data ? { ...res, data: normalizeTicketUrls(res.data) } : res;
+}
+
+function normalizeTicketListResponse(res: ApiResponse<FeedbackTicket[]> | null, fallbackMsg: string): ApiResponse<FeedbackTicket[]> {
+  if (!res) return { success: false, message: fallbackMsg };
+  return res.success && Array.isArray(res.data)
+    ? { ...res, data: res.data.map(normalizeTicketUrls) }
+    : res;
+}
+
 export const feedbackService = {
   // ================= LEARNER APIs (UC-09) =================
   async getMyTickets(): Promise<ApiResponse<FeedbackTicket[]>> {
@@ -175,7 +200,7 @@ export const feedbackService = {
         headers: getAuthHeaders(),
       });
       const data = (await res.json().catch(() => null)) as ApiResponse<FeedbackTicket[]> | null;
-      return data || { success: false, message: `Không thể tải danh sách góp ý (HTTP ${res.status}).` };
+      return normalizeTicketListResponse(data, `Không thể tải danh sách góp ý (HTTP ${res.status}).`);
     } catch {
       return { success: false, message: 'Không thể kết nối đến máy chủ để tải danh sách góp ý.' };
     }
@@ -189,7 +214,7 @@ export const feedbackService = {
         body: JSON.stringify(payload),
       });
       const data = (await res.json().catch(() => null)) as ApiResponse<FeedbackTicket> | null;
-      return data || { success: false, message: `Không thể gửi bài góp ý (HTTP ${res.status}).` };
+      return normalizeTicketResponse(data, `Không thể gửi bài góp ý (HTTP ${res.status}).`);
     } catch {
       return { success: false, message: 'Lỗi kết nối máy chủ khi gửi bài góp ý.' };
     }
@@ -206,7 +231,7 @@ export const feedbackService = {
         body: JSON.stringify(payload),
       });
       const data = (await res.json().catch(() => null)) as ApiResponse<FeedbackTicket> | null;
-      return data || { success: false, message: `Không thể gửi phản hồi (HTTP ${res.status}).` };
+      return normalizeTicketResponse(data, `Không thể gửi phản hồi (HTTP ${res.status}).`);
     } catch {
       return { success: false, message: 'Lỗi kết nối máy chủ khi gửi phản hồi.' };
     }
@@ -238,7 +263,7 @@ export const feedbackService = {
         headers: getAuthHeaders(),
       });
       const data = (await res.json().catch(() => null)) as ApiResponse<FeedbackTicket[]> | null;
-      return data || { success: false, message: `Không thể tải danh sách hòm thư quản trị (HTTP ${res.status}).` };
+      return normalizeTicketListResponse(data, `Không thể tải danh sách hòm thư quản trị (HTTP ${res.status}).`);
     } catch {
       return { success: false, message: 'Không thể kết nối máy chủ để tải danh sách hòm thư.' };
     }
@@ -251,7 +276,7 @@ export const feedbackService = {
         headers: getAuthHeaders(),
       });
       const data = (await res.json().catch(() => null)) as ApiResponse<FeedbackTicket> | null;
-      return data || { success: false, message: 'Không thể cập nhật trạng thái đã xem.' };
+      return normalizeTicketResponse(data, 'Không thể cập nhật trạng thái đã xem.');
     } catch {
       return { success: false, message: 'Lỗi kết nối khi đánh dấu đã xem.' };
     }
@@ -268,7 +293,7 @@ export const feedbackService = {
         body: JSON.stringify(payload),
       });
       const data = (await res.json().catch(() => null)) as ApiResponse<FeedbackTicket> | null;
-      return data || { success: false, message: `Không thể gửi phản hồi Admin (HTTP ${res.status}).` };
+      return normalizeTicketResponse(data, `Không thể gửi phản hồi Admin (HTTP ${res.status}).`);
     } catch {
       return { success: false, message: 'Lỗi kết nối máy chủ khi gửi phản hồi Admin.' };
     }
@@ -281,7 +306,7 @@ export const feedbackService = {
         headers: getAuthHeaders(),
       });
       const data = (await res.json().catch(() => null)) as ApiResponse<FeedbackTicket> | null;
-      return data || { success: false, message: 'Không thể đóng bài góp ý.' };
+      return normalizeTicketResponse(data, 'Không thể đóng bài góp ý.');
     } catch {
       return { success: false, message: 'Lỗi kết nối máy chủ khi đóng bài góp ý.' };
     }
@@ -294,7 +319,7 @@ export const feedbackService = {
         headers: getAuthHeaders(),
       });
       const data = (await res.json().catch(() => null)) as ApiResponse<FeedbackTicket> | null;
-      return data || { success: false, message: 'Không thể mở lại bài góp ý.' };
+      return normalizeTicketResponse(data, 'Không thể mở lại bài góp ý.');
     } catch {
       return { success: false, message: 'Lỗi kết nối máy chủ khi mở lại bài góp ý.' };
     }

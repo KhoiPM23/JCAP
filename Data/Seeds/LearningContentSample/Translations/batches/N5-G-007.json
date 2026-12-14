@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật."
+    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật.",
+    "Rà soát lần hai 5 mục và 10 ví dụ tiếng Nhật theo dữ liệu nguồn.",
+    "Đối chiếu すぎる với tài liệu Irodori của Quỹ Giao lưu Quốc tế Nhật Bản: https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf#page=115 ."
   ],
   "Entries": [
     {
@@ -13,7 +15,7 @@
         "Meaning": "Đã không, đã không phải",
         "Formation": "Danh từ hoặc gốc tính từ đuôi な ＋ じゃなかった／ではなかった",
         "Explanation": "Dùng hai dạng này để phủ định một trạng thái trong quá khứ. じゃなかった thông dụng trong hội thoại.",
-        "UsageNotes": "Có thể thêm です sau じゃなかった để nói lịch sự."
+        "UsageNotes": "Dạng lịch sự có thể dùng じゃなかったです hoặc じゃありませんでした. Với tính từ đuôi い, dùng 〜くなかった, như 寒くなかった (lúc đó không lạnh)."
       },
       "Examples": {
         "janakatta:example:1": "Hôm qua không phải ngày nghỉ.",
@@ -26,9 +28,9 @@
       "ExternalId": "sugiru",
       "Fields": {
         "Meaning": "Quá, vượt mức",
-        "Formation": "Động từ bỏ ます ＋ すぎる\nTính từ đuôi い bỏ い cuối hoặc gốc tính từ đuôi な ＋ すぎる",
+        "Formation": "Gốc của thể ます (bỏ ます) ＋ すぎる\nTính từ đuôi い bỏ い cuối hoặc gốc tính từ đuôi な ＋ すぎる",
         "Explanation": "すぎる diễn tả việc làm quá nhiều hoặc một đặc điểm vượt mức phù hợp. 食べすぎる nghĩa là ăn quá nhiều. 大きすぎる nghĩa là quá to.",
-        "UsageNotes": null
+        "UsageNotes": "静か đổi thành 静かすぎる (quá yên tĩnh). いい đổi thành よすぎる (quá tốt). すぎる chia như động từ nhóm 2, ví dụ すぎます, すぎた, すぎて."
       },
       "Examples": {
         "sugiru:example:1": "Hôm qua tôi ăn quá nhiều.",
@@ -58,7 +60,7 @@
         "Meaning": "Và, rồi",
         "Formation": "Câu trước。 ＋ そして、 ＋ câu sau。",
         "Explanation": "そして nối hai câu để bổ sung thông tin hoặc kể việc tiếp theo. Khi nối hai đặc điểm, không nhất thiết có quan hệ trước sau.",
-        "UsageNotes": null
+        "UsageNotes": "そして có thể nối hai câu về đặc điểm hoặc hai sự việc. Để nối hai tính từ trong một câu, dùng くて hoặc で tùy loại tính từ. Khi muốn nhấn mạnh việc kế tiếp theo thời gian, có thể dùng それから."
       },
       "Examples": {
         "soshite:example:1": "Tôi ăn sáng rồi đi học.",
@@ -73,7 +75,7 @@
         "Meaning": "Sau đó, rồi, ngoài ra",
         "Formation": "Câu trước。 ＋ それから ＋ câu sau。",
         "Explanation": "それから giới thiệu việc xảy ra sau hoặc bổ sung điều muốn nói hay yêu cầu. Trong câu thứ hai, người nói bổ sung bánh mì vào danh sách cần mua.",
-        "UsageNotes": null
+        "UsageNotes": "それから dùng giữa các câu để kể tiếp hoặc bổ sung một mục. Để nói ‘sau khi làm…’ ngay trong một câu, dùng động từ thể て ＋ から."
       },
       "Examples": {
         "sore-kara:example:1": "Tôi ăn sáng. Sau đó tôi đi học.",

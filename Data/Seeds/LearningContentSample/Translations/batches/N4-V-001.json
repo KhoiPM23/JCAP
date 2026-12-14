@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn.",
+    "Rà soát lần hai 20 mục và 40 ví dụ Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -55,13 +56,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d1a343e501",
       "Fields": {
-        "Meaning": "Khoảng giữa, trong số, mối quan hệ",
+        "Meaning": "Khoảng giữa; khoảng thời gian; trong số, trong giới",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "間（あいだ）chỉ khoảng cách hoặc quan hệ giữa các bên. 学生の間で nghĩa là trong giới học sinh, sinh viên.",
+        "Explanation": "間（あいだ）chỉ khoảng cách, quan hệ giữa các bên hoặc một khoảng thời gian. 二人の間 là quan hệ giữa hai người. 学生の間で nghĩa là trong giới sinh viên.",
         "UsageNotes": null
       },
       "Examples": {
-        "75828": "Quan hệ giữa hai người không được hòa thuận.",
+        "75828": "Hai người không mấy hòa hợp.",
         "202194": "Quần vợt rất được sinh viên ưa chuộng."
       },
       "SourceHash": "ea7061e511188c7b5213a682fbddfcd61a86d1149cc67507f45702cb4a5290ef"
@@ -77,7 +78,7 @@
       },
       "Examples": {
         "220206": "Chiếc áo khoác trắng này chắc sẽ rất hợp với bạn.",
-        "223559": "Chiếc áo ghi-lê này không cài vừa phía trước."
+        "223559": "Hai vạt trước của chiếc áo ghi-lê này không khép lại được."
       },
       "SourceHash": "14494a601236dc74c660bafd743a2201afe19942d90bd57891b086bc8ba681d6"
     },
@@ -103,7 +104,7 @@
         "Meaning": "Lên, tăng, tạnh",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
         "Explanation": "上がる chỉ chuyển động lên hoặc mức tăng. 雨が上がる nghĩa là mưa tạnh. バッテリーが上がる là ắc quy hết điện.",
-        "UsageNotes": null
+        "UsageNotes": "上がる là tự động từ, như 値段が上がる (giá tăng). Khi nói ai đó tăng giá, dùng 値段を上げる."
       },
       "Examples": {
         "149063": "Ắc quy xe hết điện rồi đấy.",
@@ -151,7 +152,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "86846": "Cô ấy đeo phụ kiện cùng bộ đồ.",
+        "86846": "Cô ấy gắn phụ kiện lên quần áo.",
         "219960": "Bạn sẽ phối phụ kiện gì với bộ đồ này?"
       },
       "SourceHash": "29fc7c797a9c397c355a6fc066a1dd86ddfe928fdbf0103c2c75f36b64de1967"
@@ -166,7 +167,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "220819": "Con sông này nông hơn ở đằng kia.",
+        "220819": "Đoạn đằng kia của con sông nông hơn.",
         "222608": "Chương trình học của trường này bao quát rộng nhưng không đi sâu."
       },
       "SourceHash": "30b32be3b94c2562f7e06c6cf78be5378c8bd92e402130e4a9ea3d2d2a14533e"
@@ -197,7 +198,7 @@
       },
       "Examples": {
         "192848": "Châu Âu có dân số ít hơn châu Á.",
-        "234480": "Châu Á lớn hơn châu Úc rất nhiều."
+        "234480": "Châu Á lớn hơn Úc rất nhiều."
       },
       "SourceHash": "8a588221844a5ca1a19b9ff1e69aefa75cd2167daf42d6af790bfdf3a11718fa"
     },
@@ -226,7 +227,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "143985": "Cuộc sống đâu chỉ có niềm vui và chuyện vui chơi.",
+        "143985": "Cuộc sống đâu chỉ có thú vui và trò giải trí.",
         "172116": "Chuyến đi lần này là để đi chơi, không phải đi công tác."
       },
       "SourceHash": "ffb7604780b3ebb394fd5d9c32fa8b51028d5e3895fea590ce8a753a222b4d69"
@@ -250,7 +251,7 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b00801af22",
       "Fields": {
-        "Meaning": "Thu gom, sưu tầm",
+        "Meaning": "Thu gom, thu thập, sưu tầm",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
         "Explanation": "集める chỉ việc chủ động gom hoặc thu thập thứ gì. Đối tượng đi với を.",
         "UsageNotes": null

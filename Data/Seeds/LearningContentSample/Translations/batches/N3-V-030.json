@@ -3,20 +3,21 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu cách đọc 支える theo https://www.kanjipedia.jp/kanji/0002702800 và chữ 指 trong 指す theo https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf#page=42. Bổ sung ví dụ song ngữ cho サイン. Mục không có câu ví dụ từ nguồn: サイン."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "40b4a7cb92",
       "Fields": {
-        "Meaning": "Đang giữa lúc",
+        "Meaning": "Giữa lúc, đúng lúc đang diễn ra",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "最中（さいちゅう）có nghĩa là đang giữa lúc.",
+        "Explanation": "Dùng sau danh từ + の hoặc động từ dạng ～ている để nêu sự việc đang diễn ra. ～の最中に thường dẫn sang việc xảy ra ngay lúc đó.",
         "UsageNotes": null
       },
       "Examples": {
-        "92972": "Cô ấy đang cắt dưa leo.",
+        "92972": "Cô ấy đang cắt dở quả dưa leo.",
         "113354": "Ông ấy ngất giữa lúc đang phát biểu."
       },
       "SourceHash": "bf74407d53589c229e504404fa39bee0575028ec2c89422e09e3d37af07e92a9"
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Thấp nhất, ít nhất, tệ nhất",
         "PartOfSpeech": "Bổ nghĩa với の, tính từ đuôi な, Danh từ",
-        "Explanation": "最低（さいてい）có nghĩa là thấp nhất, ít nhất, tệ nhất.",
+        "Explanation": "Chỉ mức thấp nhất, hoặc mức tối thiểu khi đứng trước số lượng. Trong lời đánh giá, 最低 có thể có nghĩa là tệ hết mức.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Tài năng, năng khiếu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "才能（さいのう）có nghĩa là tài năng, năng khiếu.",
+        "Explanation": "Chỉ tài năng hoặc năng khiếu trong một lĩnh vực. ～の才能がある là có năng khiếu về lĩnh vực nào đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,11 +58,11 @@
       "Fields": {
         "Meaning": "Xét xử, phiên tòa",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "裁判（さいばん）có nghĩa là xét xử, phiên tòa.",
+        "Explanation": "Chỉ việc xét xử hoặc quá trình giải quyết vụ việc tại tòa. 裁判に負ける là thua kiện.",
         "UsageNotes": null
       },
       "Examples": {
-        "170270": "Việc xét xử phải công minh.",
+        "170270": "Việc xét xử phải công minh và chính trực.",
         "170271": "Có vẻ bên chúng ta sẽ thua kiện."
       },
       "SourceHash": "53066f7130089fcd7d4ce6413e6d2f5d6d5988462de9f4c271cd275d991a7e79"
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Vật liệu, nguyên liệu, tư liệu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "材料（ざいりょう）có nghĩa là vật liệu, nguyên liệu, tư liệu.",
+        "Explanation": "Chỉ thứ dùng để làm ra một sản phẩm, món ăn hoặc cơ sở để đánh giá. 料理の材料 là nguyên liệu nấu ăn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -85,13 +86,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "83aba83042",
       "Fields": {
-        "Meaning": "May mắn, điều may",
-        "PartOfSpeech": "Danh từ, tính từ đuôi な",
-        "Explanation": "幸い（さいわい）có nghĩa là may mắn, điều may.",
+        "Meaning": "May mắn, điều may, hạnh phúc",
+        "PartOfSpeech": "Danh từ, phó từ, tính từ đuôi な",
+        "Explanation": "Chỉ điều may mắn hoặc tình trạng tốt lành. 幸いにも dùng để mở đầu nhận xét may mắn thay. Trong văn phong trang trọng, từ này cũng có thể chỉ phúc lành.",
         "UsageNotes": null
       },
       "Examples": {
-        "148378": "Cho đi hạnh phúc hơn nhận lại.",
+        "148378": "Cho đi có phúc hơn nhận lại.",
         "234238": "May mà lúc đó có bạn ở đây."
       },
       "SourceHash": "3cf126bf7e0b311b4a29454de5c6994b84d030f3264ba6a9cf20d2672943207b"
@@ -102,8 +103,8 @@
       "Fields": {
         "Meaning": "Chữ ký, dấu hiệu, tín hiệu, sin",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "サイン（サイン）có nghĩa là chữ ký, dấu hiệu, tín hiệu, sin.",
-        "UsageNotes": null
+        "Explanation": "Chỉ chữ ký, dấu hiệu hoặc tín hiệu trong đời sống. サインする là ký tên. Trong toán học, サイン là hàm sin.",
+        "UsageNotes": "Ví dụ bổ sung: この書類にサインしてください。 → Vui lòng ký tên vào giấy tờ này.\n先生のサインで発表を始めた。 → Tôi bắt đầu thuyết trình theo tín hiệu của giáo viên."
       },
       "Examples": {},
       "SourceHash": "cef972246409f501d5119716e0b396f7aa82bb4b4221cb5bb7ab1c696110b89f"
@@ -114,11 +115,11 @@
       "Fields": {
         "Meaning": "Ranh giới, biên giới",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "境（さかい）có nghĩa là ranh giới, biên giới.",
+        "Explanation": "Chỉ chỗ phân cách hai khu vực hoặc hai trạng thái. 生死の境 là ranh giới giữa sự sống và cái chết.",
         "UsageNotes": null
       },
       "Examples": {
-        "103205": "Anh ấy lơ lửng giữa sự sống và cái chết.",
+        "103205": "Anh ấy đã ở ranh giới giữa sự sống và cái chết.",
         "201751": "Đức có chung biên giới với Pháp."
       },
       "SourceHash": "7bc7f282bd259b0451d23d409c05ab77c8c7e6a386a40c122456e2bb843cc5ac"
@@ -129,7 +130,7 @@
       "Fields": {
         "Meaning": "Đi ngược, chống lại, trái lời",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "逆らう（さからう）có nghĩa là đi ngược, chống lại, trái lời.",
+        "Explanation": "Chỉ việc đi ngược dòng, đi ngược xu hướng hoặc chống lại ý muốn của ai. Đối tượng đi ngược lại thường đứng trước に.",
         "UsageNotes": null
       },
       "Examples": {
@@ -142,14 +143,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b2fa7ff523",
       "Fields": {
-        "Meaning": "Thời kỳ sung sức, lúc cao điểm",
+        "Meaning": "Độ sung sức, đỉnh điểm, chính vụ",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "盛り（さかり）có nghĩa là thời kỳ sung sức, lúc cao điểm.",
+        "Explanation": "Chỉ lúc sức lực dồi dào nhất hoặc một mùa đang ở đỉnh điểm. 桜の盛り là lúc hoa anh đào nở rộ.",
         "UsageNotes": null
       },
       "Examples": {
         "107122": "Anh ấy đang ở độ sung sức nhất.",
-        "199391": "Ai cũng có thời kỳ đỉnh cao."
+        "199391": "Ai cũng có lúc ở thời kỳ đỉnh cao."
       },
       "SourceHash": "23b95051c5e2f9dc4a05d6fd7ed23bec9ee3ada683f930820f998c2c8f840d4d"
     },
@@ -159,7 +160,7 @@
       "Fields": {
         "Meaning": "Công việc, thao tác",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "作業（さぎょう）có nghĩa là công việc, thao tác.",
+        "Explanation": "Chỉ phần việc hoặc thao tác thực hiện trong một quy trình, như lắp ráp, nhập liệu hoặc chỉnh sửa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -174,7 +175,7 @@
       "Fields": {
         "Meaning": "Trước, vừa qua",
         "PartOfSpeech": "Tiền tố",
-        "Explanation": "昨（さく）có nghĩa là trước, vừa qua.",
+        "Explanation": "Tiền tố chỉ khoảng thời gian đã qua, như 昨シーズン, mùa trước. 昨年（さくねん）là năm ngoái.",
         "UsageNotes": null
       },
       "Examples": {
@@ -189,7 +190,7 @@
       "Fields": {
         "Meaning": "Tác phẩm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "作品（さくひん）có nghĩa là tác phẩm.",
+        "Explanation": "Chỉ sản phẩm sáng tạo như tác phẩm văn học, nghệ thuật, âm nhạc hoặc điện ảnh.",
         "UsageNotes": null
       },
       "Examples": {
@@ -204,12 +205,12 @@
       "Fields": {
         "Meaning": "Cây trồng, nông sản",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "作物（さくもつ）có nghĩa là cây trồng, nông sản.",
+        "Explanation": "Chỉ cây được trồng để thu hoạch hoặc sản phẩm nông nghiệp thu được. 主要作物 là cây trồng chủ lực.",
         "UsageNotes": null
       },
       "Examples": {
         "114397": "Ông ấy trồng nhiều loại cây.",
-        "122595": "Lúa là cây trồng chính ở Nhật Bản."
+        "122595": "Lúa là cây trồng chủ lực của Nhật Bản."
       },
       "SourceHash": "18a66bc59ae7d509be21d4aae71e540d8f3bda78654e6b72e0dd5393d6f98e5b"
     },
@@ -219,7 +220,7 @@
       "Fields": {
         "Meaning": "Hoa anh đào, cây anh đào",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "桜（さくら）có nghĩa là hoa anh đào, cây anh đào.",
+        "Explanation": "Chỉ cây hoặc hoa anh đào tùy ngữ cảnh. 桜が咲く là hoa anh đào nở, còn 桜の木 là cây anh đào.",
         "UsageNotes": null
       },
       "Examples": {
@@ -234,11 +235,11 @@
       "Fields": {
         "Meaning": "Rượu, đồ uống có cồn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "酒（さけ）có nghĩa là rượu, đồ uống có cồn.",
+        "Explanation": "Chỉ đồ uống có cồn nói chung. Tùy ngữ cảnh, 酒 có thể dùng để gọi rượu sake. 酒をやめる là bỏ rượu.",
         "UsageNotes": null
       },
       "Examples": {
-        "84824": "Bỏ rượu là việc khó với bố tôi.",
+        "84824": "Bố tôi thấy khó bỏ rượu.",
         "196311": "Tôi không uống rượu, cũng không hút thuốc."
       },
       "SourceHash": "88d74e19ed96c6d581e0d55930d309d566d13f615a5f97aadbe90b6cdf9c2294"
@@ -249,11 +250,11 @@
       "Fields": {
         "Meaning": "Hét, la, hô",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "叫ぶ（さけぶ）có nghĩa là hét, la, hô.",
+        "Explanation": "Chỉ việc cất tiếng lớn vì muốn người khác nghe hoặc vì xúc động. Có thể dùng với lời hô trực tiếp hoặc nội dung được hô.",
         "UsageNotes": null
       },
       "Examples": {
-        "89764": "Cô ấy hét bảo bọn trẻ im lặng.",
+        "89764": "Cô ấy hét lên, bảo bọn trẻ im lặng.",
         "99356": "Anh ấy hô to tên người chiến thắng."
       },
       "SourceHash": "e5c62eab158a9334a9ba283783d6b3f32e80ecdc642317861cc9f54bd47f812c"
@@ -264,7 +265,7 @@
       "Fields": {
         "Meaning": "Tránh, né",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "避ける（さける）có nghĩa là tránh, né.",
+        "Explanation": "Chỉ việc chủ động tránh người, vật hoặc tình huống không mong muốn. ～のを避ける là tránh làm việc gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -279,12 +280,12 @@
       "Fields": {
         "Meaning": "Chống đỡ, hỗ trợ, cầm cự",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "Đọc ささえる khi nghĩa là chống đỡ hoặc hỗ trợ. Câu đầu dùng nghĩa cầm cự, giữ vững vị trí. Cách đọc つかえる chỉ tình trạng bị nghẽn.",
+        "Explanation": "Đọc ささえる khi chỉ chống đỡ, nâng đỡ hoặc duy trì. Câu đầu dùng nghĩa cầm cự, giữ vững vị trí. Cách đọc つかえる chỉ tình trạng bị nghẽn.",
         "UsageNotes": null
       },
       "Examples": {
         "74105": "Cố cầm cự ở đó. Đừng để họ vào thành.",
-        "210593": "Nước đó sống dựa vào công nghiệp."
+        "210593": "Các ngành kinh tế là chỗ dựa của đất nước đó."
       },
       "SourceHash": "f567ab309aa2939b7a1aabbaa65dda1776e3c2535d63241214bb7d4e6b0e504c"
     },
@@ -294,11 +295,11 @@
       "Fields": {
         "Meaning": "Chỉ, chỉ đến, biểu thị",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "指す（さす）có nghĩa là chỉ, chỉ đến, biểu thị.",
+        "Explanation": "Dùng khi chỉ ai, vật gì, một hướng hoặc nghĩa của ký hiệu. Với nghĩa mở ô, từ cùng âm phải viết là 傘を差す.",
         "UsageNotes": null
       },
       "Examples": {
-        "91979": "Tôi không biết cô ấy chỉ bác sĩ nào.",
+        "91979": "Tôi không biết cô ấy chỉ vào vị bác sĩ nào.",
         "237582": "Ký hiệu & chỉ từ “and”."
       },
       "SourceHash": "bc642060003fcaae99803b3460bf2d35eb69701cf083d5a1d77b83522b79d498"

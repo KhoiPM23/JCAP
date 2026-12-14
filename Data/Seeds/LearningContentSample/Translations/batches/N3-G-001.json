@@ -3,7 +3,9 @@
   "Level": "N3",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu なし tại https://cdn.bunpro.jp/grammar_points/%E3%81%AA%E3%81%97.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "nashi",
       "Fields": {
         "Meaning": "Không có, không kèm",
-        "Formation": "Danh từ ＋ なし／なしで",
+        "Formation": "Danh từ ＋ なし／なしで／なしに",
         "Explanation": "Chỉ sự vắng mặt của thứ được nêu. なしで cho biết một việc được thực hiện mà không có điều đó.",
-        "UsageNotes": null
+        "UsageNotes": "Có thể dùng なし để ghi điều kiện, như 砂糖なし (không đường), hoặc dùng なしで／なしに trước hành động, như 予約なしで入る (vào mà không đặt chỗ)."
       },
       "Examples": {
         "nashi:example:1": "Không đặt chỗ trước thì có vào nhà hàng này được không ạ?",
@@ -27,8 +29,8 @@
       "Fields": {
         "Meaning": "Làm gì với nhau, cho nhau",
         "Formation": "Gốc ます ＋ 合う",
-        "Explanation": "Chỉ hành động qua lại hoặc cùng thực hiện, như 助け合う là giúp đỡ lẫn nhau.",
-        "UsageNotes": null
+        "Explanation": "Ghép vào động từ để nói từ hai người trở lên cùng làm một việc hoặc làm việc đó cho nhau. Ví dụ, 話し合う là cùng bàn bạc và 助け合う là giúp đỡ lẫn nhau.",
+        "UsageNotes": "Động từ sau khi ghép chia như 合う, chẳng hạn 話し合った và 話し合って."
       },
       "Examples": {
         "au:example:1": "Cả nhà đã bàn bạc kỹ rồi tôi quyết định đi du học.",
@@ -41,9 +43,9 @@
       "ExternalId": "ageru",
       "Fields": {
         "Meaning": "Làm xong hẳn, hoàn thành",
-        "Formation": "Gốc ます ＋ 上がる／上げる",
-        "Explanation": "上がる nêu kết quả đã hoàn tất, còn 上げる nhấn mạnh chủ thể hoàn thành công việc. Hai câu dùng 上げる.",
-        "UsageNotes": null
+        "Formation": "Gốc ます ＋ 上げる (tha động từ)\nGốc ます ＋ 上がる (tự động từ)",
+        "Explanation": "Diễn tả hành động đi đến chỗ hoàn tất. 上げる tập trung vào người làm xong việc, như レポートを書き上げる. 上がる tập trung vào thứ đã hoàn tất, như ケーキが焼き上がる.",
+        "UsageNotes": "Gắn vào gốc ます, như 書き上げる (viết xong) hoặc 焼き上がる (nướng chín xong). Trong mẫu ghép này, 上げる／上がる nói việc hoàn tất. あげる đứng riêng có thể là «cho», còn ～てあげる nói việc làm cho người khác."
       },
       "Examples": {
         "ageru:example:1": "Cuối cùng tôi cũng viết xong báo cáo và thấy nhẹ nhõm.",
@@ -57,8 +59,8 @@
       "Fields": {
         "Meaning": "Tính trên mỗi đơn vị",
         "Formation": "Đơn vị số lượng hoặc thời gian ＋ 当たり",
-        "Explanation": "Nêu mức tiền, số lượng hoặc tỷ lệ tương ứng với một đơn vị.",
-        "UsageNotes": null
+        "Explanation": "Nêu mức tiền, số lượng hoặc tỷ lệ tính trên từng đơn vị người, vật, thời gian hoặc diện tích. Ví dụ, 一人当たり là tính trên mỗi người và 一時間当たり là tính trên mỗi giờ.",
+        "UsageNotes": "Đặt sau đơn vị rồi nêu lượng, giá hoặc tỷ lệ tương ứng, như 一人当たり三千円 (3.000 yên mỗi người). Đây là cách dùng chỉ đơn vị, khác với 当たる nghĩa là «trúng» hoặc «chạm phải»."
       },
       "Examples": {
         "atari:example:1": "Bãi đỗ xe này tính 300 yên mỗi giờ.",
@@ -71,12 +73,12 @@
       "ExternalId": "amari",
       "Fields": {
         "Meaning": "Vì quá… nên",
-        "Formation": "Danh từ ＋ のあまり／động từ thể thường ＋ あまり",
-        "Explanation": "Cảm xúc hoặc trạng thái quá mạnh dẫn đến một phản ứng, thường ngoài ý muốn.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ のあまり\nĐộng từ thể thường ＋ あまり",
+        "Explanation": "Nêu cảm xúc hoặc trạng thái quá mạnh dẫn đến phản ứng ở vế sau, thường là phản ứng ngoài dự tính. Có thể danh từ hóa tính từ bằng さ, như うれしい → うれしさのあまり.",
+        "UsageNotes": "～のあまり thường đứng sau danh từ chỉ cảm xúc, như 緊張のあまり (vì quá căng thẳng). Kết quả thường đáng chú ý hoặc ngoài dự tính. あまり～ない là mẫu khác, nghĩa là «không… lắm»."
       },
       "Examples": {
-        "amari:example:1": "Tôi vui quá đến bật khóc.",
+        "amari:example:1": "Tôi vui đến mức bật khóc.",
         "amari:example:2": "Tôi căng thẳng đến mức nói nhầm tên mình."
       },
       "SourceHash": "66b2107672dbba719f3e51b4ec9e184b32e0370ef197456ba545d7a4c3b36688"

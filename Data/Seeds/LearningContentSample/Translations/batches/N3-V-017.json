@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 効く và 口を利く tại https://kotobank.jp/word/利く-472903. bổ sung một ví dụ đúng cho 効く."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Hoàn thành, hoàn thiện",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "完成（かんせい）có nghĩa là hoàn thành, hoàn thiện.",
+        "Explanation": "Chỉ trạng thái hoàn thành một sản phẩm hoặc công trình. ～が完成する là cái gì hoàn thành; ～を完成させる là hoàn thành cái gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Giám sát, người giám sát, đạo diễn, huấn luyện viên",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "監督（かんとく）có nghĩa là giám sát, người giám sát, đạo diễn, huấn luyện viên.",
+        "Explanation": "Chỉ việc giám sát hoặc người phụ trách. Tùy bối cảnh, người được gọi là 監督 có thể là đạo diễn phim, huấn luyện viên trưởng hoặc người giám sát.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,12 +73,12 @@
       "Fields": {
         "Meaning": "Hoàn tất, kết thúc",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "完了（かんりょう）có nghĩa là hoàn tất, kết thúc.",
+        "Explanation": "Chỉ một việc hoặc quy trình đã hoàn tất, như 準備が完了する, việc chuẩn bị đã xong.",
         "UsageNotes": null
       },
       "Examples": {
         "178822": "Khi nào các bạn định chuẩn bị xong?",
-        "235117": "Sau năm ngày công việc có lẽ sẽ hoàn tất."
+        "235117": "Sau năm ngày, công việc có lẽ sẽ hoàn tất."
       },
       "SourceHash": "02c60765ba1bad6377833f91df0683217adc2d28500a54acd7d5bb4436405001"
     },
@@ -115,9 +116,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e5ea476418",
       "Fields": {
-        "Meaning": "Ký ức, trí nhớ",
+        "Meaning": "Ký ức, trí nhớ, ghi nhớ",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "記憶（きおく）có nghĩa là ký ức, trí nhớ.",
+        "Explanation": "Chỉ trí nhớ, ký ức hoặc hành động ghi nhớ. 記憶を呼び覚ます là gợi lại ký ức; 記憶する là ghi nhớ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -152,7 +153,7 @@
       },
       "Examples": {
         "112621": "Anh ấy đã dùng thử chiếc máy mới đó.",
-        "192047": "Được rồi. Tôi sẽ gửi ngay khi máy rảnh."
+        "192047": "Được rồi. Tôi sẽ gửi ngay khi máy trống."
       },
       "SourceHash": "d4cb98ca1a6dc0c038206b4925ba43b9ea568492898048c52970539bfbb149f6"
     },
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Cơ quan, tổ chức, bộ máy, động cơ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "機関（きかん）có nghĩa là cơ quan, tổ chức, bộ máy, động cơ.",
+        "Explanation": "Chỉ cơ quan hay tổ chức có chức năng nhất định, như 教育機関 là cơ sở giáo dục. Trong ngữ cảnh kỹ thuật, từ này còn có thể chỉ động cơ, như 蒸気機関.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,8 +223,8 @@
       "Fields": {
         "Meaning": "Có tác dụng, phát huy hiệu quả",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "効く chỉ sự phát huy tác dụng. Câu đầu dùng 口がきける, dạng khả năng của 口をきく (nói chuyện).",
-        "UsageNotes": null
+        "Explanation": "Chỉ việc phát huy tác dụng, như 薬が効く, thuốc có tác dụng. Ví dụ có 口がきける dùng dạng khả năng của 口をきく（口を利く）, nghĩa là nói chuyện.",
+        "UsageNotes": "Ví dụ đúng theo mục từ: この薬は頭痛によく効く。 → Thuốc này rất có tác dụng với chứng đau đầu."
       },
       "Examples": {
         "192806": "Sao cậu dám nói với tôi kiểu đó?",
@@ -242,7 +243,7 @@
       },
       "Examples": {
         "102612": "Anh ấy cẩn thận để không làm người khác phật ý.",
-        "108602": "Khó mà làm ông ấy vui lòng."
+        "108602": "Chiều ý ông ấy không dễ."
       },
       "SourceHash": "3e65a58e9c8b61a55937c799e905542ae1e10a64ad693112b67458e3a91d8ea3"
     },
@@ -295,13 +296,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "302bc4694a",
       "Fields": {
-        "Meaning": "Vải, chất liệu, bột nền",
+        "Meaning": "Vải, chất liệu vải, bột nhào",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "生地（きじ）có nghĩa là vải, chất liệu, bột nền.",
+        "Explanation": "Chỉ vải dùng để may hoặc hỗn hợp bột trước khi nướng, như パン生地 là bột nhào làm bánh mì.",
         "UsageNotes": null
       },
       "Examples": {
-        "142776": "Nếu tôi gửi vải, anh chị có may váy giúp tôi không?",
+        "142776": "Nếu tôi mang vải đến, anh/chị có may váy giúp tôi không?",
         "220914": "Hãy may quần áo bằng loại vải này."
       },
       "SourceHash": "e51d4b584920161dcde97cb9eaf24355bae890a322ddc23e3a77806ee162818c"

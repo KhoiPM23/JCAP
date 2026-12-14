@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 下りる và 降りる https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf."
   ],
   "Entries": [
     {
@@ -32,7 +33,7 @@
       },
       "Examples": {
         "74697": "Mình ra ngoài nhé?",
-        "221729": "Tôi không phân biệt được mặt nào là mặt phải của tờ giấy này."
+        "221729": "Tôi không phân biệt được đâu là mặt trước của tờ giấy này."
       },
       "SourceHash": "280fd8476309a0af83fc1e0109b14368d6b6ddbbacd8c32e676a33b174efd0ab"
     },
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Cha mẹ, phụ huynh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "親（おや）có nghĩa là cha mẹ, phụ huynh.",
+        "Explanation": "Chỉ cha hoặc mẹ, hoặc cả hai tùy ngữ cảnh. 親に話す có thể dịch là nói chuyện với bố mẹ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -70,10 +71,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "4806278f5b",
       "Fields": {
-        "Meaning": "Đi xuống, trèo xuống",
+        "Meaning": "Đi xuống, trèo xuống, xuống khỏi",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "下りる（おりる）có nghĩa là đi xuống, trèo xuống.",
-        "UsageNotes": null
+        "Explanation": "Dùng khi đi hoặc trèo từ nơi cao xuống thấp. 下りる và 降りる đều đọc là おりる.",
+        "UsageNotes": "Khi xuống xe hoặc tàu thường viết 降りる, như バスを降りる."
       },
       "Examples": {
         "190630": "Cả đoàn đi bộ xuống núi.",
@@ -91,7 +92,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "142061": "Tôi định bẻ nó nhưng các ngón tay đã quá yếu.",
+        "142061": "Tôi muốn bẻ nó, nhưng các ngón tay đã yếu quá.",
         "210071": "Hãy gấp tờ giấy đó làm tư."
       },
       "SourceHash": "036481bc69c7afb285d9d73cd1a41d36b2e6c344756a251337cd5b9f38d427df"
@@ -121,7 +122,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "190767": "Bác sĩ nắn lại chỗ chân bị gãy của anh ấy.",
+        "190767": "Bác sĩ đã nắn xương chân bị gãy của anh ấy.",
         "202669": "Cuối cùng hãng xe buýt đã nhượng bộ."
       },
       "SourceHash": "51c0cd2c3415ac8c56776c6968872119770cd8a7026870cf1d5e84f64a7ddecb"
@@ -137,7 +138,7 @@
       },
       "Examples": {
         "199383": "Đêm dài đến đâu cũng có lúc kết thúc.",
-        "216951": "Nào, mình kết thúc một ngày ở đây thôi."
+        "216951": "Nào, hôm nay dừng ở đây thôi."
       },
       "SourceHash": "cefd9dc6dfa719519fcc36e4d6cd807cc0979ed8fe7f8b55279773aa3b8be5d8"
     },
@@ -205,9 +206,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "81b9c23c14",
       "Fields": {
-        "Meaning": "Cuộc trò chuyện, hội thoại",
+        "Meaning": "Cuộc trò chuyện, hội thoại, lời thoại",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "会話（かいわ）có nghĩa là cuộc trò chuyện, hội thoại.",
+        "Explanation": "Chỉ sự trao đổi bằng lời hoặc lời đối thoại của nhân vật trong tác phẩm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -220,9 +221,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "6365c5ac47",
       "Fields": {
-        "Meaning": "Việc trở về, đường về",
+        "Meaning": "Lúc về, đường về, việc trở về",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "帰り（かえり）có nghĩa là việc trở về, đường về.",
+        "Explanation": "Chỉ việc hoặc thời điểm trở về. 帰りに thường dịch là «trên đường về».",
         "UsageNotes": null
       },
       "Examples": {
@@ -257,7 +258,7 @@
       },
       "Examples": {
         "125009": "Thiên văn học là ngành khoa học nghiên cứu các thiên thể.",
-        "162353": "Tôi vẫn học khoa học suốt thời gian qua."
+        "162353": "Tôi học khoa học suốt từ trước đến giờ."
       },
       "SourceHash": "1181ac364fcdc997c91ae9f4abc5c174936c45d2b9d8fac027e93b7a3df9bca5"
     },
@@ -271,7 +272,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "146668": "Cô bé đứng nhìn kỹ vào gương.",
+        "146668": "Cô bé đứng và nhìn chăm chú vào gương.",
         "180062": "Chẳng lẽ người đó chưa từng soi gương sao?"
       },
       "SourceHash": "75d7a797131ea683b3053075efad53485427255781bd4018970a3e120003c3a0"

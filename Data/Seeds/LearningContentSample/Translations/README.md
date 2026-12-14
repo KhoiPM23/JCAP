@@ -12,7 +12,7 @@ Không thêm chủ đề hoặc thay đổi quan hệ giữa các module.
 - Giải thích từ vựng được biên soạn thêm vì nguồn chủ yếu có nghĩa ngắn.
 - Không suy nghĩa chỉ từ tiếng Anh khi câu Nhật cho thấy nghĩa khác. Những chỗ cần sửa/đối chiếu ghi trong `ReviewNotes`.
 - `reviewed-by-agent` là AI đã đọc lại theo ngữ cảnh Nhật, không phải chứng nhận chuyên gia hoặc bản dịch chính thức từ nguồn.
-- Các bản dịch trong bộ mẫu và SQL food-permission được giữ lại. Chúng được tính riêng, chưa được rà soát lại trong đợt này.
+- Các bản dịch trong bộ mẫu và SQL food-permission được tính riêng. Lô hiệu đính cho các mục này dùng `PreviouslyLocalized: true` và đi qua cùng bước tạo SQL. Lô này không đổi cách chia lô của danh sách ban đầu.
 
 ## Tệp và cách tiếp tục
 

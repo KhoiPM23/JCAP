@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật."
+    "Đối chiếu 5 mẫu và 10 câu theo bản Nhật.",
+    "Rà soát lần hai 5 mẫu và 10 ví dụ Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -13,7 +14,7 @@
         "Meaning": "Rất, hết sức",
         "Formation": "とても ＋ tính từ đuôi い hoặc tính từ đuôi な",
         "Explanation": "Đặt とても trước tính từ để nhấn mạnh mức độ, như とても寒い (rất lạnh).",
-        "UsageNotes": null
+        "UsageNotes": "Đặt とても trước từ cần nhấn mạnh. Khi đi với một vị ngữ phủ định về khả năng, như とてもできない, nó có thể mang nghĩa ‘hoàn toàn không thể’."
       },
       "Examples": {
         "totemo:example:1": "Món này rất ngon.",
@@ -28,7 +29,7 @@
         "Meaning": "Loại nào, như thế nào",
         "Formation": "どんな ＋ danh từ",
         "Explanation": "どんな đứng trước danh từ để hỏi loại hoặc đặc điểm. どんな音楽 hỏi thể loại nhạc, còn どんな人 hỏi người đó như thế nào.",
-        "UsageNotes": null
+        "UsageNotes": "どんな đứng trước danh từ để hỏi loại hoặc đặc điểm. Dùng どの khi muốn hỏi mục cụ thể nào trong một nhóm lựa chọn đã biết."
       },
       "Examples": {
         "donna:example:1": "Bạn thích thể loại nhạc nào?",
@@ -43,7 +44,7 @@
         "Meaning": "Cấm làm, đừng làm",
         "Formation": "Động từ dạng từ điển ＋ な",
         "Explanation": "Thêm な vào sau động từ dạng từ điển để cấm làm việc gì. Cách nói trực tiếp và mạnh, thường gặp trong mệnh lệnh hoặc lời cảnh báo.",
-        "UsageNotes": "ないでください phù hợp hơn khi cần yêu cầu lịch sự."
+        "UsageNotes": "ないでください phù hợp hơn khi cần yêu cầu lịch sự. Trong 入るな, な đi sau động từ để cấm. なあ ở cuối câu cảm thán và な trước danh từ trong 静かな部屋 có chức năng khác."
       },
       "Examples": {
         "na-prohibitive:example:1": "Cấm vào đây.",
@@ -58,7 +59,7 @@
         "Meaning": "Nhỉ, quá (bộc lộ cảm xúc)",
         "Formation": "Câu thể thông thường ＋ なあ",
         "Explanation": "なあ đứng cuối câu để bộc lộ cảm xúc, sự ngạc nhiên hoặc cảm thán. Người nói có thể đang tự nhủ.",
-        "UsageNotes": null
+        "UsageNotes": "なあ thường gặp khi tự nhủ hoặc trò chuyện thân mật. ね thường hướng lời nhận xét về phía người nghe và có thể mời họ đồng tình."
       },
       "Examples": {
         "naa:example:1": "Trời đẹp thật nhỉ.",
@@ -73,7 +74,7 @@
         "Meaning": "Làm B mà không làm A",
         "Formation": "Động từ A thể ない ＋ で ＋ động từ B",
         "Explanation": "Dùng 〜ないで để nói việc B diễn ra mà không thực hiện A. 食べないで行く nghĩa là đi mà không ăn.",
-        "UsageNotes": null
+        "UsageNotes": "〜ないで nêu hành động được bỏ qua khi làm việc khác. 〜なくて có thể nêu nguyên nhân, như 眠れなくて困る (khổ sở vì không ngủ được). Mẫu ở đây dùng với động từ."
       },
       "Examples": {
         "naide:example:1": "Tôi đi học mà không ăn sáng.",

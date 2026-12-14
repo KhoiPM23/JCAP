@@ -129,6 +129,7 @@ builder.Services.AddScoped<OpenAiCompatibleAiClient>();
 builder.Services.AddScoped<IAiClient, AiClientResolver>();
 builder.Services.AddScoped<IAiRoleplayService, AiRoleplayService>();
 builder.Services.AddScoped<IRoleplaySessionService, RoleplaySessionService>();
+builder.Services.AddSingleton<RoleplaySessionChanges>();
 builder.Services.AddSingleton<IFluencyAnalyzer, FluencyAnalyzer>();
 builder.Services.AddScoped<IReferenceVoiceProvider, StoredReferenceVoiceProvider>(); // giọng mẫu đã lưu trước, VOICEVOX sau
 builder.Services.AddSingleton<IPhonemeRecognizer, OnnxPhonemeRecognizer>();
@@ -242,6 +243,7 @@ builder.Services.AddEndpointsApiExplorer();
 // 6. Cấu hình Swagger với nút "Authorize" hỗ trợ Bearer Token
 builder.Services.AddSwaggerGen(c =>
 {
+    c.CustomSchemaIds(type => type.FullName?.Replace("+", "."));
     c.SwaggerDoc("v1", new OpenApiInfo
     {
         Title = "JCAP Web API - Nền tảng luyện nói tiếng Nhật cùng AI",

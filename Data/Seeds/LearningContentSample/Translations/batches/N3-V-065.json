@@ -3,16 +3,17 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu ばったり tại https://kotobank.jp/word/ばったり-3216220, 放す và 離す theo https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/kanji/joyokanjisakuin/. Chú giải các câu nguồn về Columbus và Edison theo https://americanindian.si.edu/nk360/informational/columbus-day-myths/cacao và https://www.energy.gov/articles/history-light-bulb."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "e512ff0725",
       "Fields": {
-        "Meaning": "Trần truồng",
+        "Meaning": "Khỏa thân, không mặc quần áo",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "裸（はだか）có nghĩa là trần truồng.",
+        "Explanation": "Chỉ trạng thái không mặc quần áo. 裸で là làm việc gì trong trạng thái không mặc đồ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,12 +28,12 @@
       "Fields": {
         "Meaning": "Ruộng cạn, lĩnh vực",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "畑（はたけ）có nghĩa là ruộng cạn, lĩnh vực.",
+        "Explanation": "Chỉ ruộng cạn trồng rau, hoa màu, khác với 田 dùng cho ruộng lúa. Trong 教育畑, 畑 chỉ lĩnh vực chuyên môn.",
         "UsageNotes": null
       },
       "Examples": {
         "108343": "Ông ấy trưởng thành trong ngành giáo dục.",
-        "147634": "Sang xuân, chúng tôi xới đất ruộng rồi gieo hạt."
+        "147634": "Đến mùa xuân, chúng tôi xới đất ruộng rồi gieo hạt."
       },
       "SourceHash": "17961caafeb80a164179eaa2c09fabd856f3b2b4c2b733ecdba6e87100bd7230"
     },
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Hoạt động, công dụng, sự làm việc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "働き（はたらき）có nghĩa là hoạt động, công dụng, sự làm việc.",
+        "Explanation": "Chỉ chức năng, tác dụng hoặc cách một bộ phận hoạt động. Câu nguồn có 働きすぎる dùng phần thân của động từ 働く, nghĩa là làm việc quá mức.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Túi xách",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "バッグ（バッグ）có nghĩa là túi xách.",
+        "Explanation": "Từ mượn chỉ túi xách hoặc túi đựng đồ. バグ là cách viết thường dùng cho lỗi phần mềm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,8 +73,8 @@
       "Fields": {
         "Meaning": "Phát hiện, khám phá",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "発見（はっけん）có nghĩa là phát hiện, khám phá.",
-        "UsageNotes": null
+        "Explanation": "Chỉ tìm ra vật, sự thật hay hiện tượng trước đó mình chưa biết. 発明 chỉ việc tạo ra thứ mới.",
+        "UsageNotes": "Câu nguồn về Columbus dùng cách kể cũ. Các dân tộc bản địa đã sinh sống tại châu Mỹ trước khi ông đến."
       },
       "Examples": {
         "203207": "Tôi tự hỏi ai đã phát hiện ra nó.",
@@ -85,9 +86,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "7b2ac42cba",
       "Fields": {
-        "Meaning": "Phát hành, xuất bản",
+        "Meaning": "Phát hành, xuất bản, cấp (giấy tờ)",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "発行（はっこう）có nghĩa là phát hành, xuất bản.",
+        "Explanation": "Chỉ đưa ấn phẩm, tem hoặc giấy tờ chính thức ra sử dụng. 証明書を発行する là cấp giấy chứng nhận.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Khởi hành, rời bến",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "発車（はっしゃ）có nghĩa là khởi hành, rời bến.",
+        "Explanation": "Chỉ phương tiện rời ga, trạm hoặc bến. Chuyến bay thường dùng 出発, còn cất cánh là 離陸.",
         "UsageNotes": null
       },
       "Examples": {
@@ -116,12 +117,12 @@
       "ExternalId": "b57a219b43",
       "Fields": {
         "Meaning": "Trừng phạt, xử phạt",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "罰する（ばっする）có nghĩa là trừng phạt, xử phạt.",
+        "PartOfSpeech": "Động từ với する",
+        "Explanation": "Chỉ áp dụng hình phạt cho người vi phạm. Đối tượng bị phạt đi với を.",
         "UsageNotes": null
       },
       "Examples": {
-        "142717": "Ông ấy chẳng bận tâm khi phạt học sinh.",
+        "142717": "Ông ấy chẳng thấy áy náy gì khi phạt học sinh.",
         "201569": "Tại sao bạn lại phạt họ?"
       },
       "SourceHash": "e1e195288a63b59dbe3dd723940a9d5b52b12b96ea8a7324ccb0999d2f9f8b17"
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Phát triển, hình thành",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "発達（はったつ）có nghĩa là phát triển, hình thành.",
+        "Explanation": "Chỉ chức năng, kỹ năng hoặc bộ phận phát triển dần. 筋肉が発達する là cơ bắp phát triển.",
         "UsageNotes": null
       },
       "Examples": {
@@ -145,9 +146,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "1038a70c3e",
       "Fields": {
-        "Meaning": "Tình cờ, bất chợt",
+        "Meaning": "Tình cờ gặp, đột ngột ngã hoặc ngừng hẳn",
         "PartOfSpeech": "Phó từ, phó từ có thể đi với と",
-        "Explanation": "ばったり（ばったり）có nghĩa là tình cờ, bất chợt.",
+        "Explanation": "Trong ばったり会う, từ này chỉ tình cờ gặp. Với 倒れる hoặc やむ, nó có thể chỉ ngã phịch hoặc ngừng đột ngột.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,7 +163,7 @@
       "Fields": {
         "Meaning": "Phát triển, mở rộng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "発展（はってん）có nghĩa là phát triển, mở rộng.",
+        "Explanation": "Chỉ mở rộng quy mô hoặc phát triển thành giai đoạn mới. 経済の発展 là sự phát triển của nền kinh tế.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,11 +178,11 @@
       "Fields": {
         "Meaning": "Công bố, phát biểu",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "発表（はっぴょう）có nghĩa là công bố, phát biểu.",
+        "Explanation": "Chỉ công khai thông tin, trình bày kết quả hoặc nêu ý kiến trước người khác. 研究発表 là trình bày nghiên cứu.",
         "UsageNotes": null
       },
       "Examples": {
-        "106504": "Anh ấy không dám nêu ý kiến.",
+        "106504": "Anh ấy không mạnh dạn nêu ý kiến.",
         "207185": "Nghe thông báo đó, anh ấy nhảy bật lên."
       },
       "SourceHash": "3dcbe27f5ac4251986d42807ac966315756da58250ff441c7c1ffcd438cfe4ed"
@@ -192,8 +193,8 @@
       "Fields": {
         "Meaning": "Phát minh",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "発明（はつめい）có nghĩa là phát minh.",
-        "UsageNotes": null
+        "Explanation": "Chỉ tạo ra thiết bị, phương pháp hoặc ý tưởng kỹ thuật mới.",
+        "UsageNotes": "Câu nguồn quy việc phát minh bóng đèn cho Edison. Trên thực tế, nhiều nhà phát minh đã đóng góp, còn nhóm Edison cải tiến bóng đèn sợi đốt để có thể sử dụng rộng rãi."
       },
       "Examples": {
         "121306": "Có thể nói phát minh nảy sinh từ nhu cầu.",
@@ -206,8 +207,8 @@
       "ExternalId": "cc409e931a",
       "Fields": {
         "Meaning": "Thảo luận, bàn bạc",
-        "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "話し合う（はなしあう）có nghĩa là thảo luận, bàn bạc.",
+        "PartOfSpeech": "Cụm động từ nhóm 1",
+        "Explanation": "Chỉ cùng bàn bạc để hiểu hoặc giải quyết một vấn đề. ～と話し合う là bàn với ai, còn ～について話し合う là bàn về việc gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,12 +223,12 @@
       "Fields": {
         "Meaning": "Thả, buông",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "放す（はなす）có nghĩa là thả, buông.",
+        "Explanation": "Chỉ buông vật đang giữ hoặc thả người, con vật ra. 放す nhấn mạnh việc buông hoặc thả tự do.",
         "UsageNotes": null
       },
       "Examples": {
         "210997": "Con chó không chịu nhả bóng.",
-        "9045415": "Xin chú ý đừng thả chó ra."
+        "9045415": "Vui lòng chú ý không thả chó ra."
       },
       "SourceHash": "a1717676b57e3861c430d139614b8d9cdc5612d6135ba19604a35f47be048c08"
     },
@@ -237,11 +238,11 @@
       "Fields": {
         "Meaning": "Tách ra, buông ra",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "離す（はなす）có nghĩa là tách ra, buông ra.",
+        "Explanation": "Chỉ làm cho hai vật hoặc người rời nhau hoặc cách xa nhau. 手が離せない là chưa rời tay khỏi việc đang làm.",
         "UsageNotes": null
       },
       "Examples": {
-        "167911": "Anh chị bỏ tay ra khỏi người tôi được không?",
+        "167911": "Anh/chị có thể bỏ tay ra khỏi người tôi được không?",
         "214187": "Xin lỗi. Bây giờ tôi đang bận tay."
       },
       "SourceHash": "505da84eddb6b94f06a83c741e718de545cb97970fc823410cfb4b511458dba5"
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Rời xa, tách khỏi",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "離れる（はなれる）có nghĩa là rời xa, tách khỏi.",
+        "Explanation": "Chỉ tự rời khỏi nơi, người hoặc vật đang gắn bó. 離す là làm cho hai thứ tách ra.",
         "UsageNotes": null
       },
       "Examples": {
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Lông vũ, cánh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "羽（はね）có nghĩa là lông vũ, cánh.",
+        "Explanation": "Chỉ lông chim, lông vũ hoặc cánh chim và côn trùng. 翼 thường chỉ cánh dùng để bay, kể cả cánh máy bay.",
         "UsageNotes": null
       },
       "Examples": {
@@ -280,9 +281,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3fe84c43ef",
       "Fields": {
-        "Meaning": "Chiều rộng, bề ngang",
+        "Meaning": "Chiều rộng, bề ngang, biên độ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "幅（はば）có nghĩa là chiều rộng, bề ngang.",
+        "Explanation": "Chỉ kích thước theo chiều ngang. Nghĩa bóng có thể chỉ khoảng biến động như 値幅, biên độ giá.",
         "UsageNotes": null
       },
       "Examples": {
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Mẹ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "母親（ははおや）có nghĩa là mẹ.",
+        "Explanation": "Chỉ người mẹ xét trong vai trò phụ huynh. 父親 chỉ người cha.",
         "UsageNotes": null
       },
       "Examples": {

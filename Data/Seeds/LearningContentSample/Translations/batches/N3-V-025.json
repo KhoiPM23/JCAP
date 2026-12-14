@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Phân biệt cách dùng hai từ cùng âm 検討 và 見当, cùng các từ chỉ hiện tại và hiện trạng."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Cãi nhau, đánh nhau",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "喧嘩（けんか）có nghĩa là cãi nhau, đánh nhau.",
+        "Explanation": "Chỉ việc cãi vã, bất hòa hoặc xô xát. ～とけんかする nêu người mình cãi nhau hoặc xô xát cùng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,12 +28,12 @@
       "Fields": {
         "Meaning": "Quan điểm, nhận định",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "見解（けんかい）có nghĩa là quan điểm, nhận định.",
+        "Explanation": "Chỉ quan điểm đã hình thành về một vấn đề hoặc lời nhận định chính thức. 見解の相違 là sự khác biệt về quan điểm.",
         "UsageNotes": null
       },
       "Examples": {
         "167008": "Có vẻ chúng ta có quan điểm khác nhau.",
-        "233353": "Quan điểm của bạn hoàn toàn trái ngược với tôi."
+        "233353": "Quan điểm của bạn hoàn toàn trái ngược với quan điểm của tôi."
       },
       "SourceHash": "a2401ac63772589c260af6f23d3da9c96e93d2e784f97d649bda87bcaf421de4"
     },
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Giới hạn",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "限界（げんかい）có nghĩa là giới hạn.",
+        "Explanation": "Chỉ ranh giới mà sức lực, khả năng hoặc hiểu biết có thể đạt tới. 限界を越える là vượt qua giới hạn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -55,9 +56,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "128d1bd46f",
       "Fields": {
-        "Meaning": "Tiền mặt, thực dụng",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "現金 chỉ tiền mặt. Khi dùng như tính từ な để tả người, từ này có thể chỉ thái độ thực dụng vì lợi ích.",
+        "Meaning": "Tiền mặt, vụ lợi",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な",
+        "Explanation": "Là danh từ chỉ tiền mặt. Trong 現金な人, từ này miêu tả người dễ đổi thái độ vì thấy có lợi cho mình.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Ngôn ngữ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "言語（げんご）có nghĩa là ngôn ngữ.",
+        "Explanation": "Chỉ ngôn ngữ như một hệ thống giao tiếp của con người. 言語を学ぶ là học một ngôn ngữ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -86,8 +87,8 @@
       "ExternalId": "099583ae2f",
       "Fields": {
         "Meaning": "Sức khỏe, khỏe mạnh",
-        "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "健康（けんこう）có nghĩa là sức khỏe, khỏe mạnh.",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な",
+        "Explanation": "Là danh từ chỉ sức khỏe trong 健康のため, vì sức khỏe. Khi bổ nghĩa như 健康な人, từ này có nghĩa là khỏe mạnh.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,12 +103,12 @@
       "Fields": {
         "Meaning": "Kiểm tra, khám, xét nghiệm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "検査（けんさ）có nghĩa là kiểm tra, khám, xét nghiệm.",
+        "Explanation": "Chỉ việc kiểm tra để phát hiện vấn đề hoặc xác nhận tình trạng. Dùng được cho các việc như khám mắt, xét nghiệm và kiểm tra hàng hóa.",
         "UsageNotes": null
       },
       "Examples": {
         "152570": "Tôi định đi khám mắt.",
-        "175380": "Cuộc kiểm tra chỉ làm qua loa."
+        "175380": "Việc kiểm tra được làm hết sức qua loa."
       },
       "SourceHash": "2b5bf95f6faea29eb2716c683e436df16e4920b8bddcd6fed1b615692b3322ad"
     },
@@ -117,7 +118,7 @@
       "Fields": {
         "Meaning": "Hiện tại, hiện nay",
         "PartOfSpeech": "Danh từ, phó từ, bổ nghĩa với の",
-        "Explanation": "現在（げんざい）có nghĩa là hiện tại, hiện nay.",
+        "Explanation": "Chỉ thời điểm hiện tại hoặc điều đúng ở thời điểm này. 現在の地位 là vị trí đang giữ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Hiện thực, thực tế",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "現実（げんじつ）có nghĩa là hiện thực, thực tế.",
+        "Explanation": "Chỉ thực tế đang tồn tại hoặc điều đã thành sự thật. 現実になる là trở thành hiện thực.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Hiện tượng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "現象（げんしょう）có nghĩa là hiện tượng.",
+        "Explanation": "Chỉ hiện tượng có thể quan sát được trong tự nhiên hoặc xã hội. 自然現象 là hiện tượng tự nhiên.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,11 +163,11 @@
       "Fields": {
         "Meaning": "Hiện trạng, tình hình hiện tại",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "現状（げんじょう）có nghĩa là hiện trạng, tình hình hiện tại.",
+        "Explanation": "Nhấn vào tình trạng đang diễn ra của một người, tổ chức hoặc sự việc. 現状では nghĩa là trong tình hình hiện nay.",
         "UsageNotes": null
       },
       "Examples": {
-        "107611": "Ông ấy rất buồn về tình hình hiện tại.",
+        "107611": "Ông ấy rất buồn trước tình hình hiện tại.",
         "174854": "Với tình hình hiện nay, không thể tránh khỏi phá sản."
       },
       "SourceHash": "248b985b912cd85bc4d1bcf682f50c824610d689af9c08fe6cee4080476a9c8e"
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Xây dựng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "建設（けんせつ）có nghĩa là xây dựng.",
+        "Explanation": "Chỉ xây dựng công trình và cơ sở hạ tầng như đường, cầu, nhà thi đấu. Từ này cũng có thể dùng cho việc xây dựng một xã hội hay hệ thống.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Thời hiện đại, đương đại",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "現代（げんだい）có nghĩa là thời hiện đại, đương đại.",
+        "Explanation": "Chỉ thời đại đang sống hoặc thời hiện đại. Trong các cụm như 現代文学, thường dịch là văn học đương đại.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,11 +208,11 @@
       "Fields": {
         "Meaning": "Kiến trúc, xây dựng công trình",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "建築（けんちく）có nghĩa là kiến trúc, xây dựng công trình.",
+        "Explanation": "Chỉ việc xây dựng nhà cửa, công trình hoặc lĩnh vực kiến trúc. 建築様式 là phong cách kiến trúc.",
         "UsageNotes": null
       },
       "Examples": {
-        "97249": "Họ rất tiến bộ trong lĩnh vực kiến trúc.",
+        "97249": "Họ rất phát triển về kiến trúc.",
         "97461": "Họ bắt tay vào xây nhà."
       },
       "SourceHash": "585dd050e3adea30e46ee8d63bf2b488d37b5c496079ddd10fc978c5a550091b"
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Xem xét, cân nhắc",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "検討（けんとう）có nghĩa là xem xét, cân nhắc.",
+        "Explanation": "Chỉ việc xem xét thông tin, vấn đề hoặc phương án trước khi đưa ra quyết định. 検討中 là đang xem xét.",
         "UsageNotes": null
       },
       "Examples": {
@@ -237,11 +238,11 @@
       "Fields": {
         "Meaning": "Ước chừng, phỏng đoán, manh mối",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "見当（けんとう）có nghĩa là ước chừng, phỏng đoán, manh mối.",
+        "Explanation": "Chỉ mường tượng hoặc ước lượng sơ bộ khi chưa biết chính xác. 見当がつく là có thể đoán được đại khái.",
         "UsageNotes": null
       },
       "Examples": {
-        "153243": "Tôi đoán cô ấy khoảng 40 tuổi.",
+        "153243": "Tôi đoán cô ấy chừng 40 tuổi.",
         "205953": "Tôi đoán được đại khái nó ở đâu."
       },
       "SourceHash": "6f904ac9960e783c6fc60c6507be0afd219589b403f14be71556210b7538636b"
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Hiện trường, nơi làm việc thực tế",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "現場（げんば）có nghĩa là hiện trường, nơi làm việc thực tế.",
+        "Explanation": "Chỉ nơi sự việc xảy ra hoặc nơi công việc trực tiếp diễn ra. 事故現場 là hiện trường tai nạn, còn 建設現場 là công trường.",
         "UsageNotes": null
       },
       "Examples": {
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Hiến pháp",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "憲法（けんぽう）có nghĩa là hiến pháp.",
+        "Explanation": "Chỉ luật cơ bản quy định tổ chức nhà nước và các quyền nền tảng. 日本国憲法 là Hiến pháp Nhật Bản.",
         "UsageNotes": null
       },
       "Examples": {
@@ -282,7 +283,7 @@
       "Fields": {
         "Meaning": "Quyền, quyền lợi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "権利（けんり）có nghĩa là quyền, quyền lợi.",
+        "Explanation": "Chỉ quyền được làm, được đòi hỏi hoặc được hưởng điều gì. ～する権利がある là có quyền làm gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Từ, tiếng, ngôn ngữ",
         "PartOfSpeech": "Danh từ, hậu tố, trợ số từ",
-        "Explanation": "語（ご）có nghĩa là từ, tiếng, ngôn ngữ.",
+        "Explanation": "Sau tên nước hoặc vùng, 語 chỉ ngôn ngữ, như メキシコでは何語を話す có nghĩa là ở Mexico người ta nói tiếng gì. Đứng sau số, 語 là trợ số từ đếm từ vựng.",
         "UsageNotes": null
       },
       "Examples": {

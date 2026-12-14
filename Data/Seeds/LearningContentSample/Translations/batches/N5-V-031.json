@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 từ và 40 câu theo bản Nhật. Dùng lại bản dịch câu 227740.",
-    "Câu 201079 theo nghĩa nổi tiếng của bản Nhật. Câu 143446 giữ nội dung ví dụ nguồn."
+    "Câu 201079 theo nghĩa nổi tiếng của bản Nhật. Câu 143446 giữ nội dung ví dụ nguồn.",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -28,12 +29,12 @@
       "Fields": {
         "Meaning": "Nghỉ, thời gian nghỉ, kỳ nghỉ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "休み（やすみ）chỉ thời gian nghỉ hoặc việc được nghỉ. 休みを取る nghĩa là nghỉ ngơi hoặc xin nghỉ tùy hoàn cảnh.",
+        "Explanation": "休み（やすみ）chỉ thời gian nghỉ hoặc dịp được nghỉ. 休みを取る là thu xếp nghỉ hoặc xin nghỉ học, nghỉ làm, tùy hoàn cảnh.",
         "UsageNotes": null
       },
       "Examples": {
         "184412": "Trường đã nghỉ lễ Giáng sinh.",
-        "202088": "Nhưng bạn nên nghỉ ngơi thì hơn."
+        "202088": "Nhưng bạn nên thu xếp nghỉ thì hơn."
       },
       "SourceHash": "c8bc2199c21414b5df5bc6fef12dc2f3d9cf42f70194e2fd63bd4783d3710524"
     },
@@ -213,7 +214,7 @@
       },
       "Examples": {
         "162088": "Tôi sinh ngày 8 tháng 1 năm 1950 tại Tokyo.",
-        "184424": "Trường bắt đầu học từ ngày 8 tháng 4."
+        "184424": "Các lớp bắt đầu từ ngày 8 tháng 4."
       },
       "SourceHash": "5e3ee667f767c5cb4c22be91d7355c9f444a36fa06042271c168495aa0f93214"
     },

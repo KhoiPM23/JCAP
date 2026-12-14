@@ -13,9 +13,21 @@ const sample = read(path.join(dir, '../sample.json'));
 const legacySql = fs.readFileSync(path.join(dir, '../localize-n5-food-permission.sql'), 'utf8');
 const hash = row => crypto.createHash('sha256').update(JSON.stringify(row)).digest('hex');
 const key = row => `${row.SourceKey}:${row.ExternalId}`;
-const quote = value => value == null ? 'NULL' : `N'${String(value).replaceAll("'", "''")}'`;
-const equal = (column, value) => value == null ? `${column} IS NULL`
-  : `${column} COLLATE Latin1_General_100_BIN2 = ${quote(value)} AND DATALENGTH(${column}) = DATALENGTH(${quote(value)})`;
+const quote = value => {
+  if (value == null) return 'NULL';
+  const escaped = String(value).replaceAll("'", "''").replaceAll('\r\n', '\n');
+  // Keep line breaks in text values stable when Git changes the SQL file's line endings.
+  const [first, ...rest] = escaped.split('\n');
+  if (rest.length === 0) return `N'${first}'`;
+  return [`CAST(N'${first}' AS nvarchar(max))`, ...rest.map(line => `N'${line}'`)].join(' + NCHAR(10) + ');
+};
+const equal = (column, value) => {
+  if (value == null) return `${column} IS NULL`;
+  const actual = typeof value === 'string' && value.includes('\n')
+    ? `REPLACE(${column}, NCHAR(13) + NCHAR(10), NCHAR(10))` : column;
+  const expected = quote(value);
+  return `${actual} COLLATE Latin1_General_100_BIN2 = ${expected} AND DATALENGTH(${actual}) = DATALENGTH(${expected})`;
+};
 const sources = new Map(dataset.Sources.map(s => [s.Key, s]));
 const completed = { Vocabularies: new Map(), Grammars: new Map() };
 const previousTranslations = new Map(Object.entries(read(path.join(dir, 'previous-translations.json'))));
@@ -45,6 +57,7 @@ for (const file of fs.readdirSync(path.join(dir, 'batches')).filter(f => f.endsW
   const vocab = batch.Kind === 'Vocabularies';
   const singular = vocab ? 'Vocabulary' : 'Grammar';
   const table = batch.Kind;
+  const reviewsPreviousLocalization = batch.PreviouslyLocalized === true;
   const identityFields = vocab ? ['Word', 'Reading', 'JLPTLevel'] : ['Pattern', 'Reading', 'JLPTLevel'];
   const fields = vocab ? ['Meaning', 'PartOfSpeech', 'Explanation', 'UsageNotes']
     : ['Meaning', 'Formation', 'Explanation', 'UsageNotes'];
@@ -55,7 +68,8 @@ for (const file of fs.readdirSync(path.join(dir, 'batches')).filter(f => f.endsW
     assert(row && source, `${file}: unknown source identity ${id}`);
     assert.equal(row.JLPTLevel, batch.Level);
     assert.equal(entry.SourceHash, hash(row), `${file}: original record changed: ${id}`);
-    assert(!completed[table].has(id) && !legacy[table].has(id), `${file}: duplicate translation ${id}`);
+    assert(!completed[table].has(id), `${file}: duplicate translation ${id}`);
+    assert.equal(legacy[table].has(id), reviewsPreviousLocalization, `${file}: incorrect previous localization flag for ${id}`);
     assert.deepEqual(Object.keys(entry.Fields).sort(), [...fields].sort());
     for (const field of fields) {
       assert(entry.Fields[field] === null || typeof entry.Fields[field] === 'string');
@@ -78,8 +92,10 @@ JOIN LearningContentSources s ON s.Id = cs.SourceId
 WHERE ${equal('s.Name', source.Name)} AND ${equal('s.Version', source.Version)}
 AND ${equal('cs.ExternalId', row.ExternalId)}`;
     const matchesFields = values => fields.map(f => equal(`c.${f}`, values[f])).join(' AND ');
-    const permittedFields = previous
-      ? `((${matchesFields(row)}) OR (${matchesFields(previous.Fields)}))` : matchesFields(row);
+    const differsFromTranslation = values => fields.some(field => values[field] !== entry.Fields[field]);
+    const originalFields = reviewsPreviousLocalization && !differsFromTranslation(row) ? '1 = 0' : matchesFields(row);
+    const permittedFields = previous && differsFromTranslation(previous.Fields)
+      ? `((${originalFields}) OR (${matchesFields(previous.Fields)}))` : originalFields;
     sql.push(`-- ${file}: ${row.ExternalId}`,
       `SELECT @Matches = COUNT(*), @Id = MIN(c.Id) ${match};`,
       `IF @Matches > 1 THROW 51001, 'Ambiguous translation source: ${row.ExternalId.replaceAll("'", "''")}', 1;`,
@@ -131,23 +147,25 @@ for (const level of ['N5', 'N4', 'N3']) {
 }
 const counts = ['N5', 'N4', 'N3'].flatMap(level => ['Vocabularies', 'Grammars'].map(kind => {
   const rows = dataset[kind].filter(r => r.JLPTLevel === level);
-  const before = rows.filter(r => legacy[kind].has(key(r))).length;
-  const now = rows.filter(r => completed[kind].has(key(r))).length;
-  return { Level: level, Kind: kind, Total: rows.length, PreviouslyLocalized: before, New: now, Pending: rows.length - before - now };
+  const previouslyLocalized = rows.filter(row => legacy[kind].has(key(row)));
+  const localizedByBatch = rows.filter(row => completed[kind].has(key(row)));
+  const reviewedPrevious = previouslyLocalized.filter(row => completed[kind].has(key(row))).length;
+  const now = localizedByBatch.length - reviewedPrevious;
+  return { Level: level, Kind: kind, Total: rows.length, PreviouslyLocalized: previouslyLocalized.length, ReviewedPrevious: reviewedPrevious, New: now, Pending: rows.length - previouslyLocalized.length - now };
 }));
 const next = queue.find(b => b.Status === 'pending');
 const progress = `# Tiến độ Việt hóa học liệu\n\nTệp được tạo bởi \`node Data/Seeds/LearningContentSample/Translations/build.mjs\`.\n\n` +
   `**Lô tiếp theo: ${next?.Id ?? 'không còn'}.** Danh sách ID và hash nguồn nằm trong \`Data/Seeds/LearningContentSample/Translations/queue.json\`.\n\n` +
   `| Level | Loại | Tổng | Đã có trước | Lô mới đã kiểm tra | Còn lại |\n|---|---|---:|---:|---:|---:|\n` +
   counts.map(c => `| ${c.Level} | ${c.Kind === 'Vocabularies' ? 'Từ vựng' : 'Ngữ pháp'} | ${c.Total} | ${c.PreviouslyLocalized} | ${c.New} | ${c.Pending} |`).join('\n') +
-  `\n\n## Các lô mới\n\n` + batchSummary.map(b => `- ${b.File}: ${b.Entries} mục, ${b.Examples} bản dịch ví dụ.`).join('\n') +
+  `\n\n## Các lô dịch và hiệu đính\n\n` + batchSummary.map(b => `- ${b.File}: ${b.Entries} mục, ${b.Examples} bản dịch ví dụ.`).join('\n') +
   `\n\n## Cách tiếp tục qua các lượt làm việc\n\n` +
   `1. Đọc Translations/README.md và lấy lô pending đầu tiên trong queue.json.\n` +
   `2. Đọc nguyên bản từng ID trong learning-n5-n3.json. Dịch nghĩa, giải thích, cách dùng/cấu trúc và tất cả ví dụ; giữ nguyên chữ Nhật, cách đọc và ID.\n` +
   `3. Lưu JSON theo mẫu lô trước, kiểm tra ngữ cảnh Nhật; ghi nguồn đối chiếu và vấn đề cần lưu ý trong ReviewNotes.\n` +
   `4. Chạy build.mjs rồi kiểm tra SQL trên database thử nghiệm. Chỉ áp dụng sau khi kiểm tra. Cập nhật Translations/verification.md riêng để ghi việc áp dụng DB.\n` +
   `5. Có thể dừng sau mỗi lô hoàn chỉnh; không cần nhớ tiến độ trong chat. Không đánh dấu lô còn thiếu ví dụ là hoàn tất.\n\n` +
-  `Các số trên phản ánh bản dịch lưu trong source, không khẳng định mọi DB đã cập nhật. “Đã có trước” là bộ mẫu và đợt food-permission cũ, chưa được rà soát lại trong đợt này. Bản dịch mới do AI biên soạn và tự rà soát, chưa có thẩm định độc lập.\n`;
+  `Các số trên phản ánh bản dịch lưu trong source, không khẳng định mọi DB đã cập nhật. “Đã có trước” là bộ mẫu và đợt food-permission cũ. Các lô có mã L ghi lại bản dịch thuộc nhóm này đã được rà soát lần hai. Bản dịch mới do AI biên soạn và tự rà soát, chưa có thẩm định độc lập.\n`;
 const outputs = new Map([
   [path.join(dir, 'reviewed.sql'), sql.join('\n') + '\n'],
   [path.join(dir, 'queue.json'), JSON.stringify({ DatasetVersion: dataset.Version, Batches: queue }, null, 2) + '\n'],

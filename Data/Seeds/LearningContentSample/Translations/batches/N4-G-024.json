@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu ～と chỉ điều kiện tại https://www.coelang.tufs.ac.jp/mt/ja/gmod/courses/c02/lesson42/step1/explanation/083.html. Bổ sung ví dụ minh họa tự soạn cho ～たらいい trong lời mong.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,12 +13,12 @@
       "ExternalId": "to-conditional",
       "Fields": {
         "Meaning": "Hễ, cứ… thì",
-        "Formation": "Mệnh đề thể thông thường ＋ と ＋ kết quả (danh từ và tính từ な dùng だ)",
-        "Explanation": "Nêu kết quả tự nhiên, lặp lại hoặc điều được phát hiện khi làm theo hướng dẫn.",
-        "UsageNotes": null
+        "Formation": "Điều kiện thể thường ＋ と ＋ kết quả\nDanh từ hoặc tính từ な ở hiện tại khẳng định ＋ だと",
+        "Explanation": "Nêu kết quả tự nhiên, lặp lại hoặc điều người ta sẽ thấy sau khi làm theo chỉ dẫn. Các ví dụ nói cơ chế máy bán vé và vị trí sẽ thấy sau khi đi thẳng.",
+        "UsageNotes": "Trong cách dùng này, vế sau thường là sự việc hoặc kết quả, tránh dùng lời rủ, mệnh lệnh hay quyết định trực tiếp."
       },
       "Examples": {
-        "to-conditional:example:1": "Bấm nút này thì vé sẽ chạy ra.",
+        "to-conditional:example:1": "Bấm nút này thì vé sẽ tự chạy ra.",
         "to-conditional:example:2": "Đi thẳng thì sẽ thấy ga bên phải."
       },
       "SourceHash": "63ff71ee2e80272292ea476c9fbf74bdb824d5b99dd669fc9b88e1d258cc6726"
@@ -25,14 +27,14 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "to-to-dochira-ga",
       "Fields": {
-        "Meaning": "Giữa A và B, bên nào?",
-        "Formation": "A ＋ と ＋ B ＋ と、どちらが ＋ vị ngữ",
-        "Explanation": "Hỏi lựa chọn hoặc so sánh giữa hai đối tượng.",
-        "UsageNotes": null
+        "Meaning": "Giữa A và B, cái nào… hơn?",
+        "Formation": "A と B と、どちらが ＋ vị ngữ\nA と B では、どちらが ＋ vị ngữ",
+        "Explanation": "Đặt hai đối tượng vào cùng phạm vi rồi hỏi lựa chọn hoặc mức độ giữa hai đối tượng. どちら có thể hỏi về vật, người hoặc phương án.",
+        "UsageNotes": "Dùng どちら hoặc dạng thân mật どっち khi chọn giữa hai phương án. Khi có nhiều lựa chọn, có thể hỏi どれ hoặc dùng 一番 để hỏi thứ đứng đầu. Trong hội thoại, đôi khi lược と thứ hai: AとB、どちらが～。"
       },
       "Examples": {
         "to-to-dochira-ga:example:1": "Bạn thích chó hay mèo hơn?",
-        "to-to-dochira-ga:example:2": "Tàu điện và xe buýt, cái nào nhanh hơn?"
+        "to-to-dochira-ga:example:2": "Tàu điện hay xe buýt chạy nhanh hơn?"
       },
       "SourceHash": "79d3ab8acc101100e2431000d75d3250c154179f148c3372e373b80a18e038c4"
     },
@@ -41,12 +43,12 @@
       "ExternalId": "to-ii-tara-ii",
       "Fields": {
         "Meaning": "Mong là, nếu được thì tốt",
-        "Formation": "Thể thông thường ＋ といい／dạng quá khứ thể thường ＋ らいい",
-        "Explanation": "Diễn tả hy vọng một điều sẽ xảy ra. ね có thể chia sẻ hy vọng với người nghe.",
-        "UsageNotes": null
+        "Formation": "Vị ngữ thể thường ＋ といい\nVị ngữ thể た ＋ らいい\nCó thể kết câu bằng ね hoặc です",
+        "Explanation": "Dùng để bày tỏ mong muốn. ～たらいい cũng có thể gợi ý nên làm gì trong ngữ cảnh đưa lời khuyên.",
+        "UsageNotes": "Hai ví dụ dùng ～といいですね để chia sẻ lời mong. Ví dụ với ～たらいい: 明日、晴れたらいいね。 – Mong ngày mai trời nắng."
       },
       "Examples": {
-        "to-ii-tara-ii:example:1": "Mong ngày mai trời đẹp nhỉ.",
+        "to-ii-tara-ii:example:1": "Mong ngày mai thời tiết đẹp.",
         "to-ii-tara-ii:example:2": "Mong bạn sớm khỏe lại."
       },
       "SourceHash": "b6e64c1a933e021f6578be038668ff44faf0e2e4b675c9d6606d5b52e6838c68"
@@ -58,7 +60,7 @@
         "Meaning": "Tên là, được gọi là",
         "Formation": "Tên hoặc tên gọi ＋ という ＋ danh từ",
         "Explanation": "Nêu tên của người, vật hoặc khái niệm trước danh từ được giới thiệu.",
-        "UsageNotes": null
+        "UsageNotes": "Trong cách dùng này, という đứng giữa tên gọi và danh từ chỉ loại, như tên người＋という人 hoặc tên con vật＋という犬."
       },
       "Examples": {
         "to-iu:example:1": "Có một người tên Tanaka gọi điện.",
@@ -70,10 +72,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "to-iu-koto",
       "Fields": {
-        "Meaning": "Việc rằng, chuyện là",
-        "Formation": "Mệnh đề thể thông thường ＋ ということ",
-        "Explanation": "Gói cả nội dung mệnh đề thành danh từ để làm chủ đề hoặc đối tượng của câu.",
-        "UsageNotes": null
+        "Meaning": "Việc…, nội dung rằng…, chuyện…",
+        "Formation": "Mệnh đề thể thường ＋ ということ ＋ trợ từ phù hợp",
+        "Explanation": "Biến nội dung cả mệnh đề thành một cụm danh từ. Có thể dùng với を để nói việc được nghe, hoặc với は để đưa ra chủ đề.",
+        "UsageNotes": "Nội dung trước と thường giữ だ nếu kết thúc bằng danh từ hoặc tính từ な ở dạng hiện tại khẳng định."
       },
       "Examples": {
         "to-iu-koto:example:1": "Tôi nghe tin anh ấy sẽ không đến.",

@@ -78,18 +78,43 @@ const InkFilter: React.FC = () => (
 );
 
 /** Lưu thẻ cần ôn: API Bookmark + bản sao trong trình duyệt cho các màn Flashcard cũ */
-async function toggleWeakBookmark(item: WeakVocabulary | WeakGrammar, kind: 'vocab' | 'grammar', save: boolean, level: string) {
-  if (kind === 'vocab') {
-    const v = item as WeakVocabulary;
-    await flashcardService.toggleBookmark('Vocabulary', v.id, { word: v.word, reading: v.reading, meaning: v.meaning, jlptLevel: level });
-  } else {
-    const g = item as WeakGrammar;
-    await flashcardService.toggleBookmark('Grammar', g.id, { pattern: g.pattern, meaning: g.meaning, exampleSentence: g.exampleSentence, jlptLevel: level });
+async function toggleWeakBookmark(
+  item: WeakVocabulary | WeakGrammar,
+  kind: 'vocab' | 'grammar',
+  save: boolean,
+  level: string,
+): Promise<boolean> {
+  const res =
+    kind === 'vocab'
+      ? await flashcardService.toggleBookmark('Vocabulary', (item as WeakVocabulary).id, {
+          word: (item as WeakVocabulary).word,
+          reading: (item as WeakVocabulary).reading,
+          meaning: (item as WeakVocabulary).meaning,
+          jlptLevel: level,
+        })
+      : await flashcardService.toggleBookmark('Grammar', (item as WeakGrammar).id, {
+          pattern: (item as WeakGrammar).pattern,
+          meaning: (item as WeakGrammar).meaning,
+          exampleSentence: (item as WeakGrammar).exampleSentence,
+          jlptLevel: level,
+        });
+
+  if (!res.success) {
+    throw new Error(res.message || 'Không thể cập nhật bookmark.');
   }
+
+  const actualSaved = res.data?.isBookmarked ?? save;
+  const jpText = (kind === 'vocab' ? (item as WeakVocabulary).word : (item as WeakGrammar).pattern).trim().toLowerCase();
+
   try {
     const existing = JSON.parse(localStorage.getItem('jcap_saved_flashcards') || '[]') as Array<Record<string, unknown>>;
-    const match = (i: Record<string, unknown>) => i.type === kind && i.id === item.id;
-    const next = save
+    const match = (i: Record<string, unknown>) => {
+      const iKind = i.type === 'grammar' || i.itemType === 'grammar' || Boolean(i.pattern) ? 'grammar' : 'vocab';
+      if (iKind !== kind) return false;
+      const iText = String(i.word ?? i.pattern ?? i.frontText ?? '').trim().toLowerCase();
+      return i.id === item.id || (jpText !== '' && iText === jpText);
+    };
+    const next = actualSaved
       ? [...existing.filter((i) => !match(i)), { ...item, type: kind, jlptLevel: level, savedAt: new Date().toISOString() }]
       : existing.filter((i) => !match(i));
     localStorage.setItem('jcap_saved_flashcards', JSON.stringify(next));
@@ -97,6 +122,7 @@ async function toggleWeakBookmark(item: WeakVocabulary | WeakGrammar, kind: 'voc
   } catch {
     /* chỉ là bản sao phụ */
   }
+  return actualSaved;
 }
 
 export const ConversationResultDetailView: React.FC = () => {
@@ -226,6 +252,42 @@ export const ConversationResultDetailView: React.FC = () => {
     ],
     [result?.weakVocabularies, result?.weakGrammars],
   );
+
+  // Đồng bộ trạng thái đã lưu từ server khi mở lại trang kết quả (UC-54)
+  useEffect(() => {
+    if (weak.length === 0) return;
+    let alive = true;
+    void flashcardService.getBookmarks('All', 'All', '').then((res) => {
+      if (!alive || !res.success || !res.data) return;
+      const vocabIds = new Set<number>();
+      const grammarIds = new Set<number>();
+      const vocabTexts = new Set<string>();
+      const grammarTexts = new Set<string>();
+      for (const b of res.data.items) {
+        const normText = b.frontText.trim().toLowerCase();
+        if (b.itemType === 'Grammar') {
+          grammarIds.add(b.itemId);
+          if (normText) grammarTexts.add(normText);
+        } else {
+          vocabIds.add(b.itemId);
+          if (normText) vocabTexts.add(normText);
+        }
+      }
+      const hydrated: Record<string, boolean> = {};
+      for (const w of weak) {
+        const normJp = w.jp.trim().toLowerCase();
+        const isSaved =
+          w.kind === 'grammar'
+            ? grammarIds.has(w.item.id) || grammarTexts.has(normJp)
+            : vocabIds.has(w.item.id) || vocabTexts.has(normJp);
+        if (isSaved) hydrated[w.key] = true;
+      }
+      setSaved(hydrated);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [weak]);
 
   // ---- đổi cách xem / đổi bước có chuyển động: nội dung cũ rời đi 0,17s rồi nội dung mới vào
   const swap = (out: Dir, apply: () => void) => {
@@ -418,18 +480,39 @@ export const ConversationResultDetailView: React.FC = () => {
     const next = !saved[w.key];
     setSaved((s) => ({ ...s, [w.key]: next }));
     try {
-      await toggleWeakBookmark(w.item, w.kind, next, result.jlptLevel || 'N5');
-      if (next) savedToast('Đã lưu thẻ vào Flashcard');
+      const actualSaved = await toggleWeakBookmark(w.item, w.kind, next, result.jlptLevel || 'N5');
+      setSaved((s) => ({ ...s, [w.key]: actualSaved }));
+      savedToast(actualSaved ? 'Đã lưu thẻ vào Flashcard' : 'Đã bỏ lưu thẻ khỏi Flashcard');
     } catch {
       setSaved((s) => ({ ...s, [w.key]: !next }));
+      flash('Không thể cập nhật trạng thái lưu thẻ');
     }
   };
   const allSaved = weak.length > 0 && weak.every((w) => saved[w.key]);
   const saveAll = async () => {
     const todo = weak.filter((w) => !saved[w.key]);
+    if (todo.length === 0) return;
     setSaved((s) => ({ ...s, ...Object.fromEntries(todo.map((w) => [w.key, true])) }));
-    await Promise.allSettled(todo.map((w) => toggleWeakBookmark(w.item, w.kind, true, result.jlptLevel || 'N5')));
-    savedToast(`Đã lưu ${weak.length} thẻ vào Flashcard`);
+    const results = await Promise.allSettled(
+      todo.map(async (w) => ({
+        key: w.key,
+        saved: await toggleWeakBookmark(w.item, w.kind, true, result.jlptLevel || 'N5'),
+      })),
+    );
+    const synced: Record<string, boolean> = {};
+    let okCount = 0;
+    results.forEach((r, idx) => {
+      const w = todo[idx];
+      if (r.status === 'fulfilled') {
+        synced[w.key] = r.value.saved;
+        if (r.value.saved) okCount++;
+      } else {
+        synced[w.key] = false;
+      }
+    });
+    setSaved((s) => ({ ...s, ...synced }));
+    if (okCount > 0) savedToast(`Đã lưu ${okCount} thẻ vào Flashcard`);
+    else flash('Không thể lưu các thẻ vào Flashcard');
   };
 
   const openConvoWarnings = () => {

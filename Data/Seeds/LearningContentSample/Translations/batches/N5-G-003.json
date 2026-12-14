@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu 5 mẫu ngữ pháp và 10 câu theo bản Nhật."
+    "Đối chiếu 5 mẫu ngữ pháp và 10 câu theo bản Nhật.",
+    "Rà soát lần hai 5 mục và 10 ví dụ tiếng Nhật theo dữ liệu nguồn."
   ],
   "Entries": [
     {
@@ -43,7 +44,7 @@
         "Meaning": "A hoặc B",
         "Formation": "Danh từ A ＋ か ＋ danh từ B ＋（か）\nMệnh đề A ＋ か ＋ mệnh đề B ＋ か",
         "Explanation": "Dùng か để nêu các lựa chọn, như コーヒーか紅茶 (cà phê hoặc trà đen). Với hai danh từ, thường chỉ cần か giữa hai lựa chọn, rồi đặt trợ từ chỉ vai trò của cả cụm ở cuối.",
-        "UsageNotes": "Trong mẫu này, か nối các lựa chọn. Trong コーヒーですか, か ở cuối câu đánh dấu câu hỏi. Để liệt kê các mục cùng được chọn, dùng と hoặc や tùy ý."
+        "UsageNotes": "Trong mẫu này, か nối các lựa chọn. Trong コーヒーですか, か đứng cuối để đánh dấu câu hỏi. Khi liệt kê thay vì nêu lựa chọn, dùng と để nối đủ các mục hoặc や để nêu một vài ví dụ."
       },
       "Examples": {
         "ka-ka:example:1": "Tôi sẽ uống cà phê hoặc trà đen.",
@@ -56,7 +57,7 @@
       "ExternalId": "kata",
       "Fields": {
         "Meaning": "Cách làm, cách thực hiện",
-        "Formation": "Động từ bỏ ます ＋ 方（かた）",
+        "Formation": "Gốc của thể ます (bỏ ます) ＋ 方（かた）",
         "Explanation": "Thêm 方 vào phần động từ đứng trước ます để tạo danh từ chỉ cách làm. Ví dụ, 使います → 使い方 (cách sử dụng), 書きます → 書き方 (cách viết).",
         "UsageNotes": "Đối tượng của hành động thường nối với cụm bằng の, như 漢字の書き方 (cách viết chữ Hán). 読む方 có thể mang nghĩa khác, chẳng hạn người đọc, tùy ngữ cảnh và cách đọc 方."
       },
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Dạng quá khứ của tính từ đuôi い",
         "Formation": "Tính từ đuôi い bỏ い ＋ かった\nTính từ đuôi い bỏ い ＋ かった ＋ です (lịch sự)",
-        "Explanation": "Bỏ い cuối rồi thêm かった để nói về đặc điểm hoặc trạng thái trong quá khứ. Ví dụ, 高い → 高かった (đã đắt), 楽しい → 楽しかった (đã vui).",
+        "Explanation": "Bỏ い cuối rồi thêm かった để nói về đặc điểm hoặc trạng thái trong quá khứ. 高かった có thể là lúc đó giá cao, còn 楽しかった nói về một trải nghiệm đã qua và cho thấy nó rất vui hoặc thú vị.",
         "UsageNotes": "Dạng lịch sự là 高かったです. Với いい, dạng quá khứ là よかった."
       },
       "Examples": {

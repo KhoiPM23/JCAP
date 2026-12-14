@@ -73,7 +73,7 @@ export const PrefecturePanel: React.FC<PrefecturePanelProps> = ({
   const ghostRef = useRef<HTMLHeadingElement>(null);
 
   const openRoleplay = (index: number, scenarioId: number) => {
-    const returnUrl = `/explore?tinh=${pref.slug}&spot=${index}`;
+    const returnUrl = `/explore?tinh=${pref.slug}&dd=${index + 1}&hoc=1`;
     navigate(`/scenarios/${scenarioId}?return=${encodeURIComponent(returnUrl)}`);
   };
 

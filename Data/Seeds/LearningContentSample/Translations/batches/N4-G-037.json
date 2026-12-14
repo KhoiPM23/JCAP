@@ -3,7 +3,9 @@
   "Level": "N4",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nội dung tiếng Việt, cấu trúc hoặc từ loại, ghi chú và toàn bộ câu ví dụ. Đối chiếu ～るところ tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00036/ja/render.do và thể bị động tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00012/ja/render.do. Sửa bản dịch sai câu rareru-passive:example:2.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "yori",
       "Fields": {
         "Meaning": "Hơn, so với",
-        "Formation": "Mốc so sánh ＋ より",
-        "Explanation": "より đánh dấu mốc để so sánh. ほうが có thể đánh dấu phía nổi trội.",
-        "UsageNotes": null
+        "Formation": "A ＋ は ＋ B ＋ より ＋ vị ngữ so sánh\nA ＋ ほうが ＋ B ＋ より ＋ vị ngữ so sánh",
+        "Explanation": "B là mốc so sánh. A là đối tượng được mô tả có mức độ cao hơn theo tiêu chí đang xét.",
+        "UsageNotes": "Trong 電車は車より速い, 車 là mốc và tàu chạy nhanh hơn ô tô. Khi chọn đối tượng đứng đầu cả một nhóm, thường dùng 一番. Trong văn viết, より cũng có thể mang nghĩa «từ» ở những cấu trúc khác."
       },
       "Examples": {
         "yori:example:1": "Hôm nay mát hơn hôm qua.",
@@ -26,12 +28,12 @@
       "ExternalId": "rashii",
       "Fields": {
         "Meaning": "Nghe nói, có vẻ như",
-        "Formation": "Thể thông thường ＋ らしい (danh từ và tính từ な bỏ だ)",
-        "Explanation": "Trình bày thông tin gián tiếp hoặc suy đoán từ thông tin có được.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ い thể thường ＋ らしい\nDanh từ hoặc gốc tính từ な ở hiện tại khẳng định ＋ らしい",
+        "Explanation": "Nêu điều người nói suy ra hoặc biết gián tiếp từ tin tức, lời người khác hay thông tin thu thập được.",
+        "UsageNotes": "Khi gắn sau danh từ để diễn tả tính điển hình, như 春らしい, らしい có nghĩa khác với cách dùng suy đoán."
       },
       "Examples": {
-        "rashii:example:1": "Theo dự báo thời tiết, hình như ngày mai có tuyết.",
+        "rashii:example:1": "Theo dự báo thời tiết, có vẻ ngày mai tuyết sẽ rơi.",
         "rashii:example:2": "Nghe nói ramen ở quán đó rất ngon."
       },
       "SourceHash": "925ba8bbbe4d6f1112a3749b7e34bf294a714898e1b22042862add7c58aafc87"
@@ -41,9 +43,9 @@
       "ExternalId": "rashii-typical",
       "Fields": {
         "Meaning": "Đúng chất, mang đặc trưng",
-        "Formation": "Danh từ ＋ らしい／らしくない",
-        "Explanation": "Nêu nét điển hình hoặc điều phù hợp với hình ảnh thường thấy của ai hay cái gì.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ らしい\nDanh từ ＋ らしくない／らしい ＋ danh từ",
+        "Explanation": "Nêu tính chất được coi là điển hình hoặc phù hợp với người, mùa hay sự vật. Dạng ～らしくない chỉ điều trái với đặc trưng ấy.",
+        "UsageNotes": "春らしい天気 nghĩa là thời tiết có nét điển hình của mùa xuân."
       },
       "Examples": {
         "rashii-typical:example:1": "Hôm nay thời tiết đúng chất mùa xuân nhỉ.",
@@ -58,11 +60,11 @@
         "Meaning": "Sắp sửa làm gì",
         "Formation": "Động từ thể từ điển ＋ ところだ",
         "Explanation": "Hành động chưa bắt đầu nhưng sắp diễn ra ngay.",
-        "UsageNotes": null
+        "UsageNotes": "～るところだ là sắp bắt đầu. ～ているところだ là đang làm. ～たところだ là vừa làm xong."
       },
       "Examples": {
-        "ru-tokoro-da:example:1": "Tôi đang chuẩn bị ra ngoài nên lát nữa sẽ gọi lại.",
-        "ru-tokoro-da:example:2": "Tôi vừa định làm bữa trưa."
+        "ru-tokoro-da:example:1": "Tôi sắp ra ngoài nên lát nữa sẽ gọi lại.",
+        "ru-tokoro-da:example:2": "Tôi sắp sửa nấu bữa trưa."
       },
       "SourceHash": "00541fefa16b6fcb4142cc1d034edb6484514e5218e8052a70b2f71a075d4e0a"
     },
@@ -71,13 +73,13 @@
       "ExternalId": "rareru-passive",
       "Fields": {
         "Meaning": "Thể bị động",
-        "Formation": "Nhóm 1: hàng あ ＋ れる (う → われる)／nhóm 2: bỏ る ＋ られる／する → される／来る → 来られる",
-        "Explanation": "Đặt người hoặc vật chịu tác động làm chủ thể. Có thể dùng khi sự việc ảnh hưởng đến người nói.",
-        "UsageNotes": null
+        "Formation": "Nhóm 1: đổi âm cuối sang âm có nguyên âm a rồi thêm れる, như 踏む → 踏まれる. Động từ đuôi う đổi thành ～われる\nNhóm 2: bỏ る ＋ られる, như 見る → 見られる\nする → される／来る（くる） → 来られる（こられる）",
+        "Explanation": "Đặt người hoặc vật chịu tác động làm chủ thể. Với bị động chỉ ảnh hưởng đến mình, vật bị tác động có thể vẫn đi với を, như 足を踏まれる (bị giẫm lên chân).",
+        "UsageNotes": "Khi cần nêu người thực hiện hành động, thường dùng に. Với động từ nhóm 2, bị động và khả năng có thể cùng hình thức ～られる."
       },
       "Examples": {
         "rareru-passive:example:1": "Cuộc họp sẽ được tổ chức vào thứ Sáu tuần sau.",
-        "rareru-passive:example:2": "Tôi đang chuẩn bị làm bữa trưa."
+        "rareru-passive:example:2": "Tôi bị giẫm lên chân trên tàu điện."
       },
       "SourceHash": "234dc2de1ad95e8ad3b1a95f0ec15d3e5ec8e4011cb3cd71c21b06d50b7f88e7"
     }

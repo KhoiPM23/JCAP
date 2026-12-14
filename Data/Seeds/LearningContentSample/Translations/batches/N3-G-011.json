@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu ことは〜が và ことはない với Japan Foundation tại https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201203.html và https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201112.html.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu ことはない và ことは〜が với Japan Foundation tại https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201112.html và https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201203.html."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "koto-wa-ga",
       "Fields": {
         "Meaning": "Đúng là… nhưng",
-        "Formation": "Vế nêu đặc điểm ＋ ことは ＋ lặp lại vị ngữ ＋ が",
-        "Explanation": "Thừa nhận một phần rồi nêu điều cần bổ sung hoặc giới hạn.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường ＋ ことは ＋ lặp lại vị ngữ ＋ が／けど\nTính từ đuôi な ＋ なことは ＋ lặp lại tính từ ＋ が／だけど",
+        "Explanation": "Lặp lại cùng một vị ngữ để thừa nhận một điều rồi bổ sung hạn chế hoặc một mặt khác. Ví dụ, 高いことは高いが có thể dịch «đắt thì có đắt, nhưng…».",
+        "UsageNotes": "Lặp lại cùng vị ngữ ở hai bên ことは, như 読んだことは読んだけど. Vế sau が hoặc けど thường mới nêu giới hạn hoặc điểm người nói muốn làm rõ."
       },
       "Examples": {
         "koto-wa-ga:example:1": "Nói tiếng Nhật thì tôi nói được, nhưng vẫn chưa giỏi.",
@@ -27,12 +29,12 @@
       "Fields": {
         "Meaning": "Không cần phải",
         "Formation": "Động từ thể từ điển ＋ ことはない",
-        "Explanation": "Khuyên người nghe rằng hành động đó không cần thiết.",
-        "UsageNotes": null
+        "Explanation": "Dùng sau động từ thể từ điển để nói rằng trong tình huống hiện tại người nghe không cần làm việc đó. Thường dùng để trấn an hoặc khuyên người nghe đừng vội làm gì.",
+        "UsageNotes": "Động từ thể từ điển ＋ ことはない có thể trấn an rằng một việc không cần làm, như 心配することはない (không cần lo). Động từ thể た ＋ ことがない thường nói về việc chưa từng làm."
       },
       "Examples": {
         "koto-wa-nai:example:1": "Không cần lo đến thế đâu. Chắc chắn sẽ ổn thôi.",
-        "koto-wa-nai:example:2": "Không cần bỏ cuộc chỉ vì một lần thất bại."
+        "koto-wa-nai:example:2": "Bạn không cần bỏ cuộc chỉ vì một lần thất bại."
       },
       "SourceHash": "a1c6ea7aacb3536a01584bfbd540789d6198a49ded20e3d2202233009ab36f29"
     },
@@ -40,14 +42,14 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "komu",
       "Fields": {
-        "Meaning": "Vào trong, làm sâu hoặc kỹ",
+        "Meaning": "Vào trong, làm sâu hoặc kéo dài",
         "Formation": "Gốc ます ＋ 込む",
-        "Explanation": "Tùy động từ, chỉ chuyển động vào trong hoặc trạng thái kéo dài, đi sâu.",
-        "UsageNotes": null
+        "Explanation": "Trong 飛び込む hoặc 押し込む, hậu tố chỉ chuyển động vào bên trong. Trong 考え込む, nó chỉ việc chìm sâu vào suy nghĩ. Nghĩa cụ thể tùy từ ghép.",
+        "UsageNotes": "Dùng gốc ます, như 飛ぶ → 飛び込む (nhảy vào). Nghĩa tùy động từ đứng trước: 押し込む là đẩy vào trong, còn 考え込む là chìm sâu vào suy nghĩ."
       },
       "Examples": {
         "komu:example:1": "Lũ trẻ lần lượt nhảy xuống hồ bơi.",
-        "komu:example:2": "Đứng trước bài khó, anh ấy chìm trong suy nghĩ một lúc."
+        "komu:example:2": "Gặp một vấn đề khó, anh ấy trầm ngâm suy nghĩ hồi lâu."
       },
       "SourceHash": "b3cd3a7366891c01b3b0bf19159a3a05f6426c88e10cd074072f94893233564d"
     },
@@ -56,12 +58,12 @@
       "ExternalId": "sa-interjection",
       "Fields": {
         "Meaning": "Nào, thôi nào",
-        "Formation": "さあ ＋ lời rủ hoặc thúc giục",
-        "Explanation": "Thán từ mở lời để khuyến khích bắt đầu hoặc chuyển sang hành động.",
-        "UsageNotes": null
+        "Formation": "さ／さあ ở đầu câu ＋ lời rủ, đề nghị hoặc thúc giục",
+        "Explanation": "Thán từ mở lời để kéo sự chú ý của người nghe về hành động sắp bắt đầu. Thường gặp dạng kéo dài さあ.",
+        "UsageNotes": "さあ ở đầu câu dùng để thu hút chú ý và dẫn vào lời rủ hoặc thúc giục, như さあ、始めよう (nào, bắt đầu thôi). さ đệm giữa câu hoặc đặt ở cuối câu có chức năng khác."
       },
       "Examples": {
-        "sa-interjection:example:1": "Nào, đến lúc bắt đầu rồi.",
+        "sa-interjection:example:1": "Nào, mình bắt đầu thôi.",
         "sa-interjection:example:2": "Nào, mọi người, đi thôi!"
       },
       "SourceHash": "315ab47c20e21f6f8d676b25acec268f448e0259b532354d19c3e1a2a140451a"
@@ -70,10 +72,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "sa-filler",
       "Fields": {
-        "Meaning": "Này, ấy mà",
+        "Meaning": "Này, ấy (trợ từ đệm)",
         "Formation": "Cụm dẫn hoặc chủ đề ＋ さ、＋ phần nói tiếp",
         "Explanation": "Trợ từ đệm trong lời nói thân mật, dùng để thu hút sự chú ý hoặc ngắt nhịp.",
-        "UsageNotes": null
+        "UsageNotes": "Có thể dịch あのさ bằng «này» khi mở lời. Sau cụm như 昨日さ, «ấy» có thể giúp tái hiện nhịp nói. Trong nhiều câu, có thể lược trợ từ này khi dịch."
       },
       "Examples": {
         "sa-filler:example:1": "Này, mình có chút chuyện muốn hỏi.",

@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Rà soát 20 từ và 40 câu theo bản Nhật. Dùng lại bản dịch các câu 208510, 76494 và 77204.",
-    "Câu về Jim dùng きらいがある để chỉ xu hướng không tốt. Đối chiếu NINJAL tại https://www2.ninjal.ac.jp/dictionaries/IPALBN/pdf_dir/%E3%81%8D%E3%82%89%E3%81%84.pdf"
+    "Câu về Jim dùng きらいがある để chỉ xu hướng không tốt. Đối chiếu NINJAL tại https://www2.ninjal.ac.jp/dictionaries/IPALBN/pdf_dir/%E3%81%8D%E3%82%89%E3%81%84.pdf",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo bản ghi nguồn."
   ],
   "Entries": [
     {
@@ -92,7 +93,7 @@
         "UsageNotes": "LL教室 chỉ phòng thực hành ngoại ngữ."
       },
       "Examples": {
-        "228037": "Tôi muốn học thử lớp thể dục nhịp điệu một ngày.",
+        "228037": "Tôi muốn tham gia lớp thể dục nhịp điệu trong một ngày.",
         "234825": "Chúng tôi có thể dùng phòng thực hành ngoại ngữ không?"
       },
       "SourceHash": "d29a417d852a77a4cd23a28555f5016706aca296f3a9cc08bcab08ea97d6a17f"
@@ -182,7 +183,7 @@
         "UsageNotes": "きれい thuộc nhóm tính từ đuôi な dù cách viết kết thúc bằng い."
       },
       "Examples": {
-        "205929": "Sau đó hãy lau dọn cho thật sạch nhé.",
+        "205929": "Sau đó dọn cho sạch sẽ, gọn gàng giúp tôi nhé.",
         "208510": "Con sông đó không được sạch lắm."
       },
       "SourceHash": "04a3b8b35658549b31e41c16c00f544d8d0bbc98a5286c3a134792ecc0220ecd"
@@ -197,7 +198,7 @@
         "UsageNotes": "時速６０キロ nghĩa là 60 km/h."
       },
       "Examples": {
-        "196669": "Helen nặng nhiều nhất là 40 kg.",
+        "196669": "Helen cùng lắm chỉ nặng 40 kg.",
         "221393": "Chiếc xe này đang chạy với tốc độ 60 km/h."
       },
       "SourceHash": "464e6db727df4f8bae8bc568257755059b48b709dea35cd2bc3bc4d0494f7b99"
@@ -268,7 +269,7 @@
       "Fields": {
         "Meaning": "Miệng, chỗ mở",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "口（くち）chỉ miệng hoặc chỗ mở để đi qua hay đưa vật vào. Trong hai câu ví dụ, từ này chỉ miệng.",
+        "Explanation": "口（くち）chỉ miệng. Từ này còn chỉ phần miệng hoặc chỗ mở của một vật, như 瓶の口 (miệng chai). Trong hai câu ví dụ, 口 chỉ miệng của người.",
         "UsageNotes": null
       },
       "Examples": {

@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu ～やすい và ～にくい tại https://www.irodori.jpf.go.jp/assets/data/elementary02/pdf/Z_L12.pdf#page=12.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "naosu",
       "Fields": {
         "Meaning": "Làm lại, sửa lại",
-        "Formation": "Gốc ます ＋ 直す",
-        "Explanation": "Dùng khi làm lại hành động để sửa hoặc xem xét lại kết quả trước đó.",
-        "UsageNotes": null
+        "Formation": "Động từ thể ます bỏ ます ＋ 直す",
+        "Explanation": "Làm lại cùng một hành động để sửa, cải thiện hoặc xem xét lại. 書き直す là viết lại, còn 考え直す là suy nghĩ lại.",
+        "UsageNotes": "Bỏ ます rồi thêm 直す, như やる → やり直す (làm lại). Khi đứng riêng, 直す thường nghĩa là sửa hoặc sửa chữa. Khi ghép sau động từ, nó chỉ việc thực hiện lại hành động đó."
       },
       "Examples": {
         "naosu:example:1": "Tôi đã viết lại bài báo cáo từ đầu.",
@@ -26,12 +28,12 @@
       "ExternalId": "nikui",
       "Fields": {
         "Meaning": "Khó làm, khó xảy ra",
-        "Formation": "Gốc ます ＋ にくい",
+        "Formation": "Động từ thể ます bỏ ます ＋ にくい",
         "Explanation": "Nêu một việc khó thực hiện hoặc khó xảy ra, thường do đặc điểm của đối tượng hay hoàn cảnh.",
-        "UsageNotes": null
+        "UsageNotes": "Với tự động từ, mẫu này có thể chỉ việc khó xảy ra, như 割れにくい (khó vỡ)."
       },
       "Examples": {
-        "nikui:example:1": "Cây bút này khó viết.",
+        "nikui:example:1": "Dùng cây bút này để viết khá khó.",
         "nikui:example:2": "Lời giải thích của giáo viên khó hiểu."
       },
       "SourceHash": "19106d3083a1166a30982dd75bafcdb44522fc791bf9aff0f43d9c7694baa73e"
@@ -41,9 +43,9 @@
       "ExternalId": "hajimeru",
       "Fields": {
         "Meaning": "Bắt đầu làm gì",
-        "Formation": "Gốc ます ＋ 始める",
+        "Formation": "Động từ thể ます bỏ ます ＋ 始める",
         "Explanation": "Dùng để chỉ lúc một hành động hoặc hiện tượng bắt đầu. Có thể dùng cho cả thay đổi diễn ra dần dần.",
-        "UsageNotes": null
+        "UsageNotes": "Cả hành động có chủ ý lẫn hiện tượng tự diễn ra đều có thể dùng, như 話し始める và 咲き始める."
       },
       "Examples": {
         "hajimeru:example:1": "Đứa trẻ bắt đầu nói tiếng Nhật.",
@@ -56,9 +58,9 @@
       "ExternalId": "yasui",
       "Fields": {
         "Meaning": "Dễ làm, dễ xảy ra",
-        "Formation": "Gốc ます ＋ やすい",
+        "Formation": "Động từ thể ます bỏ ます ＋ やすい",
         "Explanation": "Chỉ việc dễ thực hiện hoặc có xu hướng dễ xảy ra. 汚れやすい là dễ bị bẩn.",
-        "UsageNotes": null
+        "UsageNotes": "Với đồ vật, mẫu này có thể nói dễ sử dụng. Với một hiện tượng, nó có thể nói hiện tượng đó dễ xảy ra."
       },
       "Examples": {
         "yasui:example:1": "Ứng dụng này rất dễ dùng.",
@@ -71,9 +73,9 @@
       "ExternalId": "ka-suru",
       "Fields": {
         "Meaning": "Hóa, trở thành, làm cho trở thành",
-        "Formation": "Danh từ hoặc gốc tính từ ＋ 化する",
+        "Formation": "Danh từ hoặc gốc của một số tính từ ＋ 化する\nChủ thể ＋ が ＋ …化する／đối tượng ＋ を ＋ …化する",
         "Explanation": "Chỉ sự biến đổi theo hướng đặc điểm được nêu. Có thể dùng với chủ thể tự thay đổi hoặc với đối tượng được thay đổi.",
-        "UsageNotes": null
+        "UsageNotes": "都市化する thường nói một khu vực dần đô thị hóa. 自動化する có thể đi với を để nói tự động hóa một quy trình hay công việc."
       },
       "Examples": {
         "ka-suru:example:1": "Gần đây, khu vực này đang dần đô thị hóa.",

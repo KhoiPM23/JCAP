@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Bổ sung ví dụ cho ミス. Làm rõ cách đọc 明後日 và các nghĩa của 実, 身 và 妙. Mục không có câu ví dụ từ nguồn: ミス."
   ],
   "Entries": [
     {
@@ -12,11 +13,11 @@
       "Fields": {
         "Meaning": "Quả, hạt, thành quả",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "実（み）có nghĩa là quả, hạt, thành quả.",
+        "Explanation": "Đọc み khi chỉ quả, hạt hoặc phần có thể thu được. Nghĩa bóng có thể chỉ thành quả.",
         "UsageNotes": null
       },
       "Examples": {
-        "80094": "Cành cây oằn xuống vì quả nặng.",
+        "80094": "Cây cong xuống vì sức nặng của quả.",
         "191476": "Hạt giống xấu thì ắt cho quả xấu."
       },
       "SourceHash": "b72e83d465e781b2db381d74b5eaf847ba45ce5fc71f82882216024ba6215d63"
@@ -25,9 +26,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "6ebe370c91",
       "Fields": {
-        "Meaning": "Thân, bản thân",
+        "Meaning": "Thân thể, bản thân, phần thịt",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "身（み）có nghĩa là thân, bản thân.",
+        "Explanation": "Chỉ thân thể hoặc bản thân một người. Trong một số từ ghép, như 魚の身, từ này chỉ phần thịt.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Tiễn, tiễn đưa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "見送り（みおくり）có nghĩa là tiễn, tiễn đưa.",
+        "Explanation": "Chỉ việc đến tiễn một người trước lúc họ đi. 見送りに行く là đi tiễn. Trong nghĩa khác, 見送り cũng có thể chỉ tạm hoãn một quyết định.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Đồng minh, người ủng hộ",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "味方（みかた）có nghĩa là đồng minh, người ủng hộ.",
+        "Explanation": "Chỉ người ủng hộ hoặc đứng cùng phía. ～の味方だ là đứng về phía ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Tuyệt đẹp, xuất sắc",
         "PartOfSpeech": "Tính từ đuôi な, phó từ",
-        "Explanation": "見事（みごと）có nghĩa là tuyệt đẹp, xuất sắc.",
+        "Explanation": "Miêu tả kết quả hoặc cảnh tượng đẹp, nổi bật hay đáng khâm phục. 見事に成功する là thành công một cách xuất sắc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -85,10 +86,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "62682a6308",
       "Fields": {
-        "Meaning": "Lỗi, sai sót",
+        "Meaning": "Lỗi, sai sót, mắc lỗi",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "ミス（ミス）có nghĩa là lỗi, sai sót.",
-        "UsageNotes": null
+        "Explanation": "Chỉ lỗi do nhầm lẫn, bỏ sót hoặc thực hiện sai. ミスをする là mắc lỗi.",
+        "UsageNotes": "Ví dụ bổ sung: 入力ミスに気づいた。 → Tôi phát hiện một lỗi nhập liệu."
       },
       "Examples": {},
       "SourceHash": "2941dc146302a9a7adbf6e0b8a564fda8eaa2c93d49cf881d2951b39ddadb5c5"
@@ -99,7 +100,7 @@
       "Fields": {
         "Meaning": "Đầy, tràn đầy",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "満ちる（みちる）có nghĩa là đầy, tràn đầy.",
+        "Explanation": "Chỉ tự đầy lên hoặc chứa đầy một điều. ～に満ちている nêu thứ lấp đầy, kể cả tinh thần và cảm xúc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -114,7 +115,7 @@
       "Fields": {
         "Meaning": "Dày, sít, kín",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "密（みつ）có nghĩa là dày, sít, kín.",
+        "Explanation": "Miêu tả mật độ cao, nhiều thứ xếp gần nhau hoặc khoảng cách rất nhỏ. 密に là dày hoặc sát nhau.",
         "UsageNotes": null
       },
       "Examples": {
@@ -128,12 +129,12 @@
       "Fields": {
         "Meaning": "Công nhận, thừa nhận, chấp thuận",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "認める（みとめる）có nghĩa là công nhận, thừa nhận, chấp thuận.",
+        "Explanation": "Chỉ chấp nhận điều là thật, công nhận năng lực hoặc cho phép một yêu cầu. ～と認める là công nhận rằng ～.",
         "UsageNotes": null
       },
       "Examples": {
         "107845": "Anh ấy sẽ không bao giờ thừa nhận thất bại.",
-        "223954": "Tôi rất mong anh chị chấp thuận lời thỉnh cầu này."
+        "223954": "Tôi rất mong anh/chị chấp thuận đề nghị này."
       },
       "SourceHash": "1512a520d60bb93842377d4947e2dd6b94b2f4dc8f476a13b0b95e7e5cefc82a"
     },
@@ -143,11 +144,11 @@
       "Fields": {
         "Meaning": "Thăm hỏi, thăm bệnh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "見舞い（みまい）có nghĩa là thăm hỏi, thăm bệnh.",
+        "Explanation": "Chỉ thăm hỏi khi ai bị ốm hoặc gặp biến cố. お見舞い có thể chỉ lời thăm hỏi hoặc món quà mang đến thăm.",
         "UsageNotes": null
       },
       "Examples": {
-        "140077": "Tôi đến thăm con trai tôi.",
+        "140077": "Tôi đến thăm con trai tôi ạ.",
         "233937": "Nếu biết bạn bị ốm, tôi đã đến bệnh viện thăm bạn."
       },
       "SourceHash": "054221d22cf025649493f65ab084c8e8550e9034c5d05e309e0fa8d5e97d7388"
@@ -158,12 +159,12 @@
       "Fields": {
         "Meaning": "Quà mang về, quà lưu niệm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "土産（みやげ）có nghĩa là quà mang về, quà lưu niệm.",
+        "Explanation": "Chỉ quà mang về sau chuyến đi hoặc quà tặng khi đến thăm. お土産 là cách nói quen thuộc.",
         "UsageNotes": null
       },
       "Examples": {
         "78190": "Hãy nghĩ xem sẽ mua quà gì khi đi du lịch về.",
-        "218069": "Đây là quà tôi mang về cho bạn."
+        "218069": "Đây là món quà tôi mua cho một người bạn."
       },
       "SourceHash": "82c9d7b48423d6fcfe799f6ab102f1c7c35a12d46b93a8c57361fb56f32da7aa"
     },
@@ -173,7 +174,7 @@
       "Fields": {
         "Meaning": "Kinh đô, đô thị",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "都（みやこ）có nghĩa là kinh đô, đô thị.",
+        "Explanation": "Chỉ kinh đô hoặc đô thị nổi tiếng. Tục ngữ 住めば都 nói nơi mình sống lâu dần cũng trở nên dễ chịu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -188,12 +189,12 @@
       "Fields": {
         "Meaning": "Lạ, kỳ lạ, tài khéo",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "妙（みょう）có nghĩa là lạ, kỳ lạ, tài khéo.",
+        "Explanation": "Chỉ điều lạ hoặc khó hiểu. Trong 妙を得る, từ này chỉ cái hay, sự tinh tế hoặc nghệ thuật của một việc.",
         "UsageNotes": null
       },
       "Examples": {
-        "103194": "Ông ấy nắm được cái hay của việc dạy học.",
-        "233493": "Chuyện lạ anh kể là lần đầu tôi nghe."
+        "103194": "Ông ấy nắm được cái hay trong việc dạy học.",
+        "233493": "Chuyện lạ bạn kể là lần đầu tôi nghe thấy."
       },
       "SourceHash": "77ceb5516c7a06f3346fbfc0fe16f4fee8eb856371e3732dbe3c52a292a31ec4"
     },
@@ -203,7 +204,7 @@
       "Fields": {
         "Meaning": "Ngày kia",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "明後日（みょうごにち）có nghĩa là ngày kia.",
+        "Explanation": "Cách đọc trang trọng みょうごにち nghĩa là ngày kia. Cách đọc thường ngày của cùng chữ là あさって, cách viết cũng xuất hiện trong câu nguồn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -218,12 +219,12 @@
       "Fields": {
         "Meaning": "Tương lai",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "未来（みらい）có nghĩa là tương lai.",
+        "Explanation": "Chỉ thời gian về sau. Trong ngữ pháp, 未来 có thể chỉ tương lai.",
         "UsageNotes": null
       },
       "Examples": {
         "114454": "Anh ấy luôn hướng về tương lai.",
-        "233007": "Nâng ly chúc tương lai của bạn!"
+        "233007": "Nâng ly chúc cho tương lai của bạn nào!"
       },
       "SourceHash": "b88e305b66e0447ad733d079b262755a908f0f678128668784c1bab9465404a3"
     },
@@ -233,7 +234,7 @@
       "Fields": {
         "Meaning": "Sức hấp dẫn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "魅力（みりょく）có nghĩa là sức hấp dẫn.",
+        "Explanation": "Chỉ điểm tốt hay nét cuốn hút khiến một người thích hoặc quan tâm. ～に魅力を感じる là thấy ～ hấp dẫn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -248,7 +249,7 @@
       "Fields": {
         "Meaning": "Sữa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ミルク（ミルク）có nghĩa là sữa.",
+        "Explanation": "Chỉ sữa, thường gặp khi nói về sữa pha đồ uống hoặc sữa cho trẻ. 牛乳 gọi cụ thể là sữa bò.",
         "UsageNotes": null
       },
       "Examples": {
@@ -262,8 +263,8 @@
       "ExternalId": "bd67aff522",
       "Fields": {
         "Meaning": "Không, hư vô",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "無（む）có nghĩa là không, hư vô.",
+        "PartOfSpeech": "Danh từ, tiền tố",
+        "Explanation": "Chỉ sự không tồn tại hoặc trạng thái không còn gì. 無に帰す là thành công cốc. Đứng trước từ khác, 無 chỉ sự vắng mặt của điều đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -278,7 +279,7 @@
       "Fields": {
         "Meaning": "Đối diện, phía đối diện",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "向かい（むかい）có nghĩa là đối diện, phía đối diện.",
+        "Explanation": "Chỉ phía đối diện, thường qua đường hoặc qua một khoảng không. ～の向かいに là ở đối diện ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -293,11 +294,11 @@
       "Fields": {
         "Meaning": "Việc đón, đi đón",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "迎え（むかえ）có nghĩa là việc đón, đi đón.",
+        "Explanation": "Chỉ việc đón hoặc người đến đón ai. 迎えに行く là đi đón và お迎えにあがる là cách nói khiêm nhường.",
         "UsageNotes": null
       },
       "Examples": {
-        "174372": "Tôi đến đón anh chị vào buổi sáng nhé?",
+        "174372": "Tôi đến đón anh/chị vào buổi sáng được không ạ?",
         "213698": "Hãy ở đó nhé, tôi sẽ đến đón."
       },
       "SourceHash": "a22a0b7180ab15d848906f865b65974b5937bbb1c9d8398ee30f46cf9a2daa04"

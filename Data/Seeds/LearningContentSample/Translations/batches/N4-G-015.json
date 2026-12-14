@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu そう chỉ dáng vẻ và dạng bổ nghĩa tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00094/ja/render.do, dạng truyền đạt tin tại https://www.kyozai.jpf.go.jp/kyozai/material/KML00159/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu それで tại https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-63/ và https://gonihongo.com/tobira_grammar/04.html."
   ],
   "Entries": [
     {
@@ -12,8 +14,8 @@
       "Fields": {
         "Meaning": "Kiểu như vậy, loại như thế",
         "Formation": "そういう ＋ danh từ",
-        "Explanation": "Chỉ một loại hay đặc điểm đã được người nghe nêu hoặc vừa được nhắc tới.",
-        "UsageNotes": null
+        "Explanation": "Dùng trước danh từ để nhắc lại kiểu, nội dung hoặc tính chất vừa xuất hiện trong cuộc nói chuyện.",
+        "UsageNotes": "こういう thường chỉ điều đang ở gần phía người nói hoặc vừa được người nói nêu. そういう thường hướng đến điều đã được nhắc trong ngữ cảnh."
       },
       "Examples": {
         "souiu:example:1": "Tôi chưa từng nghe chuyện như vậy.",
@@ -26,12 +28,12 @@
       "ExternalId": "souda-appearance",
       "Fields": {
         "Meaning": "Có vẻ, trông như, sắp",
-        "Formation": "Gốc ます ＋ そうだ／tính từ い bỏ い hoặc gốc tính từ な ＋ そうだ",
-        "Explanation": "Đưa ra nhận định từ dấu hiệu quan sát được. いい chuyển thành よさそう.",
-        "UsageNotes": null
+        "Formation": "Động từ thể ます bỏ ます ＋ そうだ\nTính từ い bỏ い hoặc gốc tính từ な ＋ そうだ\nいい → よさそうだ",
+        "Explanation": "Nêu nhận định dựa vào vẻ ngoài hoặc dấu hiệu hiện tại, như món ăn trông ngon hoặc cốc có vẻ sắp rơi.",
+        "UsageNotes": "降りそうだ là có vẻ sắp mưa. 降るそうだ là nghe nói trời sẽ mưa."
       },
       "Examples": {
-        "souda-appearance:example:1": "Cái cốc sắp rơi khỏi bàn đấy.",
+        "souda-appearance:example:1": "Cái cốc có vẻ sắp rơi khỏi bàn đấy.",
         "souda-appearance:example:2": "Món cà ri này trông ngon lắm."
       },
       "SourceHash": "1f9e6b47bd4516bfde750c038dffabd9392e1d6ff4b6fc8d114bb29180380dc4"
@@ -41,13 +43,13 @@
       "ExternalId": "souda-hearsay",
       "Fields": {
         "Meaning": "Nghe nói, theo nguồn tin",
-        "Formation": "Thể thông thường ＋ そうだ (giữ だ sau danh từ và tính từ な)",
-        "Explanation": "Thuật lại thông tin từ nguồn khác. によると có thể nêu nguồn.",
-        "UsageNotes": null
+        "Formation": "Mệnh đề thể thường ＋ そうだ／そうです\nGiữ だ sau danh từ hoặc tính từ な ở dạng hiện tại khẳng định",
+        "Explanation": "Thuật lại thông tin nghe hoặc đọc từ một nguồn khác. Có thể mở đầu bằng nguồn＋によると.",
+        "UsageNotes": "降るそうだ diễn tả nghe nói trời sẽ mưa. 降りそうだ diễn tả người nói thấy dấu hiệu trời sắp mưa."
       },
       "Examples": {
         "souda-hearsay:example:1": "Theo bản tin, ngày mai trời sẽ rất lạnh.",
-        "souda-hearsay:example:2": "Nghe nói anh Tanaka sẽ kết hôn vào tháng sau."
+        "souda-hearsay:example:2": "Nghe nói anh/chị Tanaka sẽ kết hôn vào tháng sau."
       },
       "SourceHash": "eae2aceebe6d2f3c4d5bb7407c36755158c38b0d70229be094a99b14b4f2a5e2"
     },
@@ -55,13 +57,13 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "sou-ni-sou-na",
       "Fields": {
-        "Meaning": "Trông có vẻ… khi làm, trông có vẻ…",
-        "Formation": "Gốc động từ hoặc tính từ theo mẫu そうだ ＋ そうに ＋ động từ／cùng gốc ＋ そうな ＋ danh từ",
-        "Explanation": "そうに bổ nghĩa cho hành động. そうな bổ nghĩa cho danh từ.",
-        "UsageNotes": null
+        "Meaning": "Có vẻ… khi làm, trông có vẻ…",
+        "Formation": "Gốc động từ thể ます bỏ ます／gốc tính từ い bỏ い／gốc tính từ な\nGốc phù hợp ＋ そうに ＋ động từ\nGốc phù hợp ＋ そうな ＋ danh từ",
+        "Explanation": "そうに bổ nghĩa cách một hành động diễn ra. そうな đứng trước danh từ để tả vẻ ngoài hay dấu hiệu của thứ được nhắc đến.",
+        "UsageNotes": "Đây là dạng bổ nghĩa của ～そう chỉ dáng vẻ hoặc dấu hiệu. Cách dùng ～そうだ để thuật lại tin nghe được có cấu trúc khác."
       },
       "Examples": {
-        "sou-ni-sou-na:example:1": "Bọn trẻ trông rất vui khi chơi.",
+        "sou-ni-sou-na:example:1": "Bọn trẻ chơi đùa, trông rất vui.",
         "sou-ni-sou-na:example:2": "Anh ấy đeo chiếc đồng hồ trông có vẻ đắt tiền."
       },
       "SourceHash": "c3d6e667333f1f12cbde995a3c2a2a616c88f485c0e1047708e87a9bb527b93c"
@@ -71,9 +73,9 @@
       "ExternalId": "sorede",
       "Fields": {
         "Meaning": "Vì vậy, rồi sao nữa",
-        "Formation": "Câu nêu tình huống ＋ それで ＋ câu nêu kết quả hoặc câu hỏi",
-        "Explanation": "Nối nguyên nhân với kết quả hoặc hỏi diễn biến tiếp theo khi nghe kể chuyện.",
-        "UsageNotes": null
+        "Formation": "Câu nêu tình huống ＋ それで ＋ câu nêu kết quả\nそれで ＋ câu hỏi về diễn biến tiếp theo",
+        "Explanation": "Dùng để nối một tình huống với kết quả. Trong hội thoại, それで có thể mở đầu câu hỏi về diễn biến sau đó.",
+        "UsageNotes": "それで nêu kết quả do tình huống trước dẫn đến. Nếu vế sau là lời yêu cầu, chỉ dẫn hoặc lời mời dựa trên lý do vừa nêu, だから thường phù hợp hơn."
       },
       "Examples": {
         "sorede:example:1": "Hôm qua tôi bị sốt. Vì vậy tôi nghỉ học.",

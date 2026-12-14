@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu しか đi với phủ định tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00122/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,13 +13,13 @@
       "ExternalId": "shi",
       "Fields": {
         "Meaning": "Vừa…, lại…, vì…",
-        "Formation": "Mệnh đề thể thông thường ＋ し",
-        "Explanation": "Liệt kê đặc điểm hoặc lý do. Có thể dùng một lần để gợi ý còn các lý do khác.",
-        "UsageNotes": null
+        "Formation": "Vị ngữ thể thường ＋ し\nDanh từ hoặc tính từ な ở dạng hiện tại khẳng định ＋ だし",
+        "Explanation": "Liệt kê lý do hoặc đặc điểm cùng hướng. Có thể dùng một lần khi chỉ nêu một lý do và còn ngụ ý những lý do khác.",
+        "UsageNotes": "Khi liệt kê lý do bằng し, người nghe có thể hiểu rằng vẫn còn lý do khác. Dạng て thường dùng khi chỉ muốn nối các vế. Với danh từ và tính từ đuôi な ở hiện tại khẳng định, giữ だ trước し, như 雨だし."
       },
       "Examples": {
         "shi:example:1": "Quán này vừa rẻ vừa ngon nên tôi thường đến.",
-        "shi:example:2": "Hôm nay trời mưa, mình xem phim ở nhà nhé."
+        "shi:example:2": "Hôm nay trời mưa, nên mình ở nhà xem phim nhé."
       },
       "SourceHash": "847fb4c2d3cdcaf8b8fc2722ce85bf48ca0483177999c264a45e626e2440545b"
     },
@@ -26,9 +28,9 @@
       "ExternalId": "shika-nai",
       "Fields": {
         "Meaning": "Chỉ có, chỉ làm được",
-        "Formation": "Danh từ ＋ しか ＋ vị ngữ phủ định",
-        "Explanation": "Giới hạn phạm vi vào đối tượng đứng trước しか.",
-        "UsageNotes": null
+        "Formation": "Danh từ hoặc cụm chỉ phạm vi ＋ しか ＋ vị ngữ phủ định",
+        "Explanation": "Giới hạn đối tượng hoặc phạm vi được nêu. Vị ngữ trong tiếng Nhật ở dạng phủ định, còn bản dịch tiếng Việt thường dùng «chỉ».",
+        "UsageNotes": "Khi kết hợp với に, で hoặc から, しか thường theo sau trợ từ đó, như ここでしか買えない (chỉ mua được ở đây)."
       },
       "Examples": {
         "shika-nai:example:1": "Trong tủ lạnh chỉ có trứng.",
@@ -41,9 +43,9 @@
       "ExternalId": "janai-ka",
       "Fields": {
         "Meaning": "Chẳng phải… sao, đấy chứ",
-        "Formation": "Thể thông thường ＋ じゃないか (danh từ và tính từ な bỏ だ)",
-        "Explanation": "Dùng trong lời nói để xác nhận, bộc lộ sự ngạc nhiên hoặc khen ngợi.",
-        "UsageNotes": null
+        "Formation": "Danh từ hoặc gốc tính từ な ＋ じゃないか\nĐộng từ hoặc tính từ い ở thể thường ＋ じゃないか",
+        "Explanation": "Sau danh từ, mẫu này có thể là câu hỏi xác nhận «chẳng phải … sao». Sau một nhận định, nó có thể biểu lộ ngạc nhiên hoặc khen ngợi, như よくできたじゃないか.",
+        "UsageNotes": "Ngữ điệu quyết định sắc thái. Trong câu よくできたじゃないか, phần よくできた vẫn là lời nhận xét tích cực."
       },
       "Examples": {
         "janai-ka:example:1": "Đây chẳng phải ô của cậu sao?",
@@ -55,10 +57,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "suuji-mo",
       "Fields": {
-        "Meaning": "Tới, đến tận, không một… nào",
-        "Formation": "Số lượng ＋ も ＋ vị ngữ",
-        "Explanation": "Với khẳng định, nhấn mạnh số lượng đáng kể. Với đơn vị tối thiểu và phủ định, nhấn mạnh số lượng bằng không.",
-        "UsageNotes": null
+        "Meaning": "Tới, đến tận, không lấy một…",
+        "Formation": "Số ＋ đơn vị đếm ＋ も ＋ vị ngữ\nMột đơn vị ＋ も ＋ vị ngữ phủ định",
+        "Explanation": "Với câu khẳng định, も nhấn con số mà người nói thấy nhiều hoặc đáng kể. Với một đơn vị và phủ định, mẫu này nhấn «không có lấy một».",
+        "UsageNotes": "Trong コーヒーを五杯も飲んだ, も cho thấy người nói thấy năm tách là nhiều. Với số đếm tối thiểu và vị ngữ phủ định, 一つも食べなかった nghĩa là «không ăn lấy một cái»."
       },
       "Examples": {
         "suuji-mo:example:1": "Hôm qua tôi uống tới năm cốc cà phê.",
@@ -72,8 +74,8 @@
       "Fields": {
         "Meaning": "Chỉ có chừng ấy",
         "Formation": "Số lượng ＋ しか ＋ vị ngữ phủ định",
-        "Explanation": "Nhấn mạnh số lượng ít hoặc giới hạn so với kỳ vọng.",
-        "UsageNotes": null
+        "Explanation": "Nêu số lượng là giới hạn. Thường gợi cảm giác ít hơn mong đợi, tùy ngữ cảnh.",
+        "UsageNotes": "Trong tiếng Nhật, sau しか phải dùng vị ngữ phủ định. Bản dịch tiếng Việt có thể dùng «chỉ …»."
       },
       "Examples": {
         "suuryou-shika-nai:example:1": "Trong ví chỉ có 500 yên.",

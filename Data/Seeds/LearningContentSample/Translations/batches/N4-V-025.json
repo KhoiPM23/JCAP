@@ -3,16 +3,17 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu cách dùng 筈 tại https://kotobank.jp/word/筈-601333."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "d02b870af1",
       "Fields": {
-        "Meaning": "Chắc là, lẽ ra",
-        "PartOfSpeech": "Trợ từ phụ trợ",
-        "Explanation": "はず（はず）có nghĩa là chắc là, lẽ ra.",
+        "Meaning": "Chắc là, theo dự tính thì, lẽ ra",
+        "PartOfSpeech": "Danh từ, dùng trong mẫu ngữ pháp",
+        "Explanation": "～はずだ nói điều người nói tin sẽ xảy ra hoặc đúng dựa trên căn cứ hay lịch trình. ～はずだった có thể dịch là «lẽ ra …» khi thực tế khác dự tính.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Máy tính cá nhân",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "パソコン（パソコン）có nghĩa là máy tính cá nhân.",
+        "Explanation": "Dạng rút gọn của パーソナルコンピューター, chỉ máy tính cá nhân. Trong hội thoại tiếng Việt, tùy ngữ cảnh có thể chỉ cần dịch là «máy tính».",
         "UsageNotes": null
       },
       "Examples": {
@@ -71,8 +72,8 @@
       "ExternalId": "2078b08350",
       "Fields": {
         "Meaning": "Rõ ràng, rõ",
-        "PartOfSpeech": "Phó từ, phó từ có thể đi với と",
-        "Explanation": "はっきり（はっきり）có nghĩa là rõ ràng, rõ.",
+        "PartOfSpeech": "Phó từ, có thể đi với と",
+        "Explanation": "Chỉ sự rõ ràng khi nhìn, nghe, biết hoặc nói. Có thể dùng はっきり hoặc はっきりと trước động từ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -100,14 +101,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "a2962b07bc",
       "Fields": {
-        "Meaning": "Rừng nhỏ, lùm cây",
+        "Meaning": "Rừng nhỏ, khu cây mọc dày",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "林（はやし）có nghĩa là rừng nhỏ, lùm cây.",
+        "Explanation": "Chỉ khu vực có nhiều cây mọc tập trung. Từ này thường dịch là «lùm cây» hoặc «khu rừng nhỏ» tùy quy mô và ngữ cảnh.",
         "UsageNotes": null
       },
       "Examples": {
         "75660": "Tre nổi bật trong khu rừng nhỏ.",
-        "77793": "Tôi bị côn trùng đốt nhiều trong rừng."
+        "77793": "Tôi bị côn trùng đốt nhiều lần trong khu rừng nhỏ."
       },
       "SourceHash": "52905269321d8ecc6ba5e9c66f82d41a1f9953ffd6ffaf253069f92d3c00f18b"
     },
@@ -117,8 +118,8 @@
       "Fields": {
         "Meaning": "Trả tiền, phủi",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "払う（はらう）có nghĩa là trả tiền, phủi.",
-        "UsageNotes": null
+        "Explanation": "Có thể chỉ trả một khoản tiền hoặc phủi thứ gì khỏi bề mặt. お金を払う là trả tiền, còn ほこりを払う là phủi bụi.",
+        "UsageNotes": "Câu có ざます kết thúc bằng lối nói kiểu cách. Mẫu thông dụng hơn là 払えるかどうか分かりません。"
       },
       "Examples": {
         "83844": "Tôi không biết mình có trả nổi không ạ.",
@@ -146,8 +147,8 @@
       "ExternalId": "d48ed47f5e",
       "Fields": {
         "Meaning": "Phản đối, ngược lại",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "反対（はんたい）có nghĩa là phản đối, ngược lại.",
+        "PartOfSpeech": "Danh từ, động từ với する, bổ nghĩa với の hoặc な",
+        "Explanation": "反対する là phản đối. 反対の意見 là ý kiến trái ngược. 反対側 nghĩa là phía đối diện.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Ngày, mặt trời, ban ngày",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "日（ひ）có nghĩa là ngày, mặt trời, ban ngày.",
+        "Explanation": "Có thể chỉ ngày, mặt trời hoặc thời gian có ánh sáng trong ngày. 日が短くなる nói thời gian ban ngày ngắn đi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -220,9 +221,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "28c2a94407",
       "Fields": {
-        "Meaning": "Lạnh đi, nguội, được ướp lạnh",
+        "Meaning": "Lạnh đi, nguội, lạnh cóng",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "冷える（ひえる）có nghĩa là lạnh đi, nguội, được ướp lạnh.",
+        "Explanation": "Diễn tả việc nhiệt độ hạ xuống. Với đồ uống, 冷えた có thể dịch là «đã được làm lạnh». Với tay chân, 冷える có thể dịch là «lạnh đi» hoặc «lạnh cóng».",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Sáng, lấp lánh",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "光る（ひかる）có nghĩa là sáng, lấp lánh.",
+        "Explanation": "Chỉ vật phát ra ánh sáng hoặc phản chiếu ánh sáng. 光るものすべてが金ではない là cách nói «Không phải thứ gì lấp lánh cũng là vàng».",
         "UsageNotes": null
       },
       "Examples": {
@@ -265,9 +266,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "916e92f3da",
       "Fields": {
-        "Meaning": "Ngăn kéo, việc rút ra",
+        "Meaning": "Ngăn kéo, việc rút hoặc lấy ra",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "引き出し（ひきだし）có nghĩa là ngăn kéo, việc rút ra.",
+        "Explanation": "Thường chỉ ngăn kéo trong tủ hoặc bàn. Khi đi với từ chỉ tiền, có thể chỉ việc rút tiền.",
         "UsageNotes": null
       },
       "Examples": {
@@ -301,7 +302,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "220430": "Quản lý cửa hàng này để râu.",
+        "220430": "Quản lý cửa hàng này có râu.",
         "226759": "Bố đang cạo râu trong phòng tắm."
       },
       "SourceHash": "58147b4b08bb19cf691900ed7b5d09c3b925bc6174cc314fb1e4e7482940a2e3"

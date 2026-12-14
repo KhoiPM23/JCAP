@@ -3,16 +3,17 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu ビル tại https://kotobank.jp/word/びる-614131. Thêm câu minh họa tự soạn cho ビル vì mục này không có câu ví dụ nguồn. Mục không có câu ví dụ từ nguồn: ビル."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "546e786cde",
       "Fields": {
-        "Meaning": "Sân bay, sân bay nhỏ",
+        "Meaning": "Sân bay, sân bay nhỏ hoặc chuyên dụng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "飛行場（ひこうじょう）có nghĩa là sân bay, sân bay nhỏ.",
+        "Explanation": "Chỉ nơi máy bay cất và hạ cánh. 空港 thường dùng khi nói đến sân bay phục vụ hành khách và hàng hóa. 飛行場 cũng có thể dùng cho sân bay nhỏ hoặc chuyên dụng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -26,8 +27,8 @@
       "ExternalId": "8c813519f4",
       "Fields": {
         "Meaning": "Sau một thời gian dài",
-        "PartOfSpeech": "Bổ nghĩa với の, tính từ đuôi な, Danh từ",
-        "Explanation": "久しぶり（ひさしぶり）có nghĩa là sau một thời gian dài.",
+        "PartOfSpeech": "Danh từ, bổ nghĩa với の hoặc な",
+        "Explanation": "Chỉ khoảng cách thời gian dài kể từ lần trước. 久しぶりに＋động từ là đã lâu mới làm lại. お久しぶりです là lời chào khi lâu ngày gặp lại.",
         "UsageNotes": null
       },
       "Examples": {
@@ -71,8 +72,8 @@
       "ExternalId": "ab4a88a2c0",
       "Fields": {
         "Meaning": "Giật mình, ngạc nhiên",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "びっくりする（びっくりする）có nghĩa là giật mình, ngạc nhiên.",
+        "PartOfSpeech": "Động từ với する",
+        "Explanation": "Diễn tả phản ứng bất ngờ, có thể là ngạc nhiên hoặc giật mình. びっくりするほど có thể dịch là «đến mức đáng kinh ngạc».",
         "UsageNotes": null
       },
       "Examples": {
@@ -107,7 +108,7 @@
       },
       "Examples": {
         "156638": "Tôi kiệt sức vì công việc.",
-        "219294": "Thuốc này có vị kinh khủng."
+        "219294": "Thuốc này có vị khó chịu kinh khủng."
       },
       "SourceHash": "e00ad9e033263164cac92472a893564ea2a8848d8855750072fd26cd8bdd5888"
     },
@@ -116,8 +117,8 @@
       "ExternalId": "dddceb65a5",
       "Fields": {
         "Meaning": "Mở, nở, tổ chức",
-        "PartOfSpeech": "Động từ nhóm 1",
-        "Explanation": "開く（ひらく）có nghĩa là mở, nở, tổ chức.",
+        "PartOfSpeech": "Động từ nhóm 1, tự động từ hoặc tha động từ",
+        "Explanation": "Với が có thể tả vật tự mở hoặc hoa nở. Với を có thể tả việc mở một thứ hoặc tổ chức một sự kiện, như パーティーを開く.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,8 +133,8 @@
       "Fields": {
         "Meaning": "Tòa nhà, cao ốc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ビル（ビル）có nghĩa là tòa nhà, cao ốc.",
-        "UsageNotes": null
+        "Explanation": "Thường là dạng rút gọn của ビルディング, chỉ tòa nhà hoặc cao ốc, chẳng hạn tòa nhà văn phòng.",
+        "UsageNotes": "Ví dụ minh họa: 駅の前に高いビルがあります。 – Có một tòa nhà cao trước ga. Trong hội thoại khi tính tiền, thường dùng 会計 hoặc お会計."
       },
       "Examples": {},
       "SourceHash": "f91b470a2a335eada23298be8295add90f320ecb506c255fe6152120add200bf"
@@ -205,10 +206,10 @@
         "Meaning": "Tăng, tăng lên",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
         "Explanation": "増える（ふえる）có nghĩa là tăng, tăng lên.",
-        "UsageNotes": null
+        "UsageNotes": "増える nói số lượng hoặc mức độ tự tăng lên. 増やす dùng khi ai đó làm cho số lượng tăng."
       },
       "Examples": {
-        "137682": "Mưa lớn làm nước sông dâng nhanh.",
+        "137682": "Vì mưa lớn, nước sông đột ngột dâng lên.",
         "220521": "Dân số thị trấn này đang tăng."
       },
       "SourceHash": "61bfac7d9e05333334217409954d280f8e32b5aade08b47ce64ff39b277ef229"
@@ -220,7 +221,7 @@
         "Meaning": "Sâu",
         "PartOfSpeech": "Tính từ đuôi い",
         "Explanation": "深い（ふかい）có nghĩa là sâu.",
-        "UsageNotes": null
+        "UsageNotes": "Câu có 湖の深さ sử dụng danh từ 深さ, nghĩa là độ sâu."
       },
       "Examples": {
         "143780": "Nước sâu nhất ở chỗ này.",
@@ -233,7 +234,7 @@
       "ExternalId": "1d83ae6a5a",
       "Fields": {
         "Meaning": "Phức tạp",
-        "PartOfSpeech": "Tính từ đuôi な, Danh từ",
+        "PartOfSpeech": "Tính từ đuôi な, danh từ",
         "Explanation": "複雑（ふくざつ）có nghĩa là phức tạp.",
         "UsageNotes": null
       },
@@ -253,7 +254,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "177441": "Bạn đã thử ôn lại tiếng Anh chưa?",
+        "177441": "Bạn đã cố gắng ôn lại tiếng Anh chưa?",
         "211923": "Bạn đã ôn bài đó chưa?"
       },
       "SourceHash": "e665023c6994c3aa160cd900d9542b5b3ce106711eb02e532047ced3b9a7ddf3"
@@ -278,8 +279,8 @@
       "ExternalId": "fbb6245e8b",
       "Fields": {
         "Meaning": "Thường, bình thường, tàu thường",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "普通（ふつう）có nghĩa là thường, bình thường, tàu thường.",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な, phó từ, bổ nghĩa với の",
+        "Explanation": "Có thể chỉ điều thông thường hoặc cách làm thường lệ. Trong giao thông đường sắt, 普通 hoặc 普通列車 thường chỉ tàu dừng ở tất cả các ga trên tuyến chạy.",
         "UsageNotes": null
       },
       "Examples": {
@@ -298,7 +299,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "166220": "Chúng tôi có được nhiều nho.",
+        "166220": "Chúng tôi kiếm được rất nhiều nho.",
         "197141": "Nho được dùng để làm rượu vang."
       },
       "SourceHash": "24891a5390510662cf01be954c60c86fdd66aabe8801b28bdad51523bca0bcf4"

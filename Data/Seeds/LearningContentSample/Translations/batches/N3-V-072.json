@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Bổ sung ví dụ song ngữ cho ホーム và ボール. Đối chiếu cách viết ボウル chỉ tô trộn theo https://salon.mainichi-kotoba.jp/archives/784. Mục không có câu ví dụ từ nguồn: ホーム, ボール."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Phiêu lưu, mạo hiểm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "冒険（ぼうけん）có nghĩa là phiêu lưu, mạo hiểm.",
+        "Explanation": "Chỉ chuyến đi hoặc việc dấn thân vào một tình huống mới, thường có rủi ro. 冒険をする là phiêu lưu hoặc mạo hiểm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Hướng, phương hướng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "方向（ほうこう）có nghĩa là hướng, phương hướng.",
+        "Explanation": "Chỉ hướng trong không gian hoặc phương hướng phát triển. 方向を変える là đổi hướng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Báo cáo",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "報告（ほうこく）có nghĩa là báo cáo.",
+        "Explanation": "Chỉ truyền đạt thông tin, tình hình hoặc kết quả cho người cần biết. 報告書 là văn bản báo cáo.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Đá quý, trang sức",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "宝石（ほうせき）có nghĩa là đá quý, trang sức.",
+        "Explanation": "Chỉ đá quý hoặc đồ trang sức gắn đá quý. 宝石を手に入れる là có được đá quý.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Phong phú, dồi dào",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "豊富（ほうふ）có nghĩa là phong phú, dồi dào.",
+        "Explanation": "Chỉ có nguồn cung, số lượng hoặc vốn hiểu biết dồi dào. ～が豊富だ nghĩa là có nhiều ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,8 +88,8 @@
       "Fields": {
         "Meaning": "Cách, phương pháp",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "方法（ほうほう）có nghĩa là cách, phương pháp.",
-        "UsageNotes": null
+        "Explanation": "Chỉ cách thực hiện hoặc giải quyết một việc. ～する方法 là cách làm việc gì.",
+        "UsageNotes": "Ví dụ bổ sung: この問題を解く方法はいくつかある。 → Có vài cách giải bài này."
       },
       "Examples": {
         "121920": "Có nhiều cách khác nhau để giết một con mèo.",
@@ -102,12 +103,12 @@
       "Fields": {
         "Meaning": "Thăm, viếng thăm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "訪問（ほうもん）có nghĩa là thăm, viếng thăm.",
+        "Explanation": "Chỉ đến thăm một người, địa điểm hoặc tổ chức. 訪問する trang trọng hơn 訪ねる trong nhiều ngữ cảnh.",
         "UsageNotes": null
       },
       "Examples": {
         "79552": "Nên hẹn trước rồi mới đến thăm ông ấy.",
-        "161597": "Tôi định đến thăm bạn nhưng không đi được."
+        "161597": "Tôi đã định đến thăm bạn nhưng không đến được."
       },
       "SourceHash": "25ee6bb24dd971f1ce77867b0740796e2fce98a2f043cee2f3462977d1680fcc"
     },
@@ -115,13 +116,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "98d2fa2ac3",
       "Fields": {
-        "Meaning": "Sủa, tru",
+        "Meaning": "Sủa, tru, gầm (tùy con vật)",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "吠える（ほえる）có nghĩa là sủa, tru.",
+        "Explanation": "Chỉ chó sủa hoặc động vật phát tiếng tru, gầm. Đối tượng bị sủa thường đi với に.",
         "UsageNotes": null
       },
       "Examples": {
-        "175337": "Con chó sủa người đưa thư.",
+        "175337": "Con chó sủa về phía người đưa thư.",
         "175338": "Đừng thức giấc mỗi khi chó sủa."
       },
       "SourceHash": "0ae94e63c457f30cc95f9846052f6c7cdaff2dc243e68a547efd4177c130ae68"
@@ -132,7 +133,7 @@
       "Fields": {
         "Meaning": "Cậu bé, nhân viên phục vụ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ボーイ（ボーイ）có nghĩa là cậu bé, nhân viên phục vụ.",
+        "Explanation": "Trong hai ví dụ, từ này chỉ nhân viên phục vụ nam. Cách gọi ボーイさん mang sắc thái cũ. Trong một số từ ghép, ボーイ có thể chỉ cậu bé.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,12 +148,12 @@
       "Fields": {
         "Meaning": "Thuyền nhỏ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ボート（ボート）có nghĩa là thuyền nhỏ.",
+        "Explanation": "Chỉ thuyền nhỏ dùng mái chèo hoặc động cơ. ボート作り là việc đóng thuyền nhỏ.",
         "UsageNotes": null
       },
       "Examples": {
         "110986": "Anh ấy giải thích quy trình đóng thuyền.",
-        "180127": "Tôi thấy một chiếc thuyền ở phía thượng lưu của cây cầu."
+        "180127": "Tôi nhìn thấy một chiếc thuyền ở thượng lưu, phía trên cây cầu."
       },
       "SourceHash": "03fa37fcba47612ee2e019935db6eafe81d6d3710b2cea9776e6f8b4adf4bc56"
     },
@@ -162,8 +163,8 @@
       "Fields": {
         "Meaning": "Sân ga, nhà, sân nhà",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ホーム（ホーム）có nghĩa là sân ga, nhà, sân nhà.",
-        "UsageNotes": null
+        "Explanation": "Trong nhà ga, ホーム là sân ga, gọi ngắn từ プラットホーム. Trong thể thao, ホーム là sân nhà. Trong từ mượn và cụm như ホームページ, chữ này có thể đến từ tiếng Anh home.",
+        "UsageNotes": "Ví dụ bổ sung: 電車は三番ホームに到着します。 → Tàu sẽ đến sân ga số 3.\n次の試合はホームで行われる。 → Trận tiếp theo sẽ diễn ra trên sân nhà."
       },
       "Examples": {},
       "SourceHash": "403916343ac891bc93e95bd91be0078d829f3e426bbb83f85f1c74f816e4f12b"
@@ -174,8 +175,8 @@
       "Fields": {
         "Meaning": "Quả bóng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ボール（ボール）có nghĩa là quả bóng.",
-        "UsageNotes": null
+        "Explanation": "Chỉ quả bóng trong thể thao hoặc trò chơi. Khi nói về tô dùng để trộn trong bếp, cách viết thường dùng là ボウル.",
+        "UsageNotes": "Ví dụ bổ sung: 子どもたちは公園でボールを投げ合った。 → Bọn trẻ chuyền bóng cho nhau trong công viên."
       },
       "Examples": {},
       "SourceHash": "614ed43a6163411333f391e162a757bffcb3f8c97b53a3362668a33c3b6624c6"
@@ -186,7 +187,7 @@
       "Fields": {
         "Meaning": "Niềm tự hào",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "誇り（ほこり）có nghĩa là niềm tự hào.",
+        "Explanation": "Chỉ niềm tự hào về bản thân, người thân, công việc hoặc thành quả. ～を誇りに思う là tự hào về ～.",
         "UsageNotes": null
       },
       "Examples": {
@@ -201,7 +202,7 @@
       "Fields": {
         "Meaning": "Bụi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "埃（ほこり）có nghĩa là bụi.",
+        "Explanation": "Chỉ bụi nhỏ đọng trên bề mặt hoặc bay trong không khí. 誇り cùng âm nhưng nghĩa là niềm tự hào.",
         "UsageNotes": null
       },
       "Examples": {
@@ -216,11 +217,11 @@
       "Fields": {
         "Meaning": "Bảo đảm, bảo hành",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "保証（ほしょう）có nghĩa là bảo đảm, bảo hành.",
+        "Explanation": "Chỉ lời bảo đảm, sự xác nhận hoặc chế độ bảo hành. 保証書 là giấy bảo hành hoặc giấy bảo đảm.",
         "UsageNotes": null
       },
       "Examples": {
-        "85543": "Người buôn tranh bảo đảm đó là tranh thật.",
+        "85543": "Người buôn tranh bảo đảm bức tranh đó là hàng thật.",
         "119338": "Không có gì bảo đảm anh ấy sẽ về vào tuần sau."
       },
       "SourceHash": "f20425920e94776a6095e2c26ce062d5f85bd1780e1fdc80200527c7a8156da2"
@@ -231,7 +232,7 @@
       "Fields": {
         "Meaning": "Lưu, bảo quản",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "保存（ほぞん）có nghĩa là lưu, bảo quản.",
+        "Explanation": "Chỉ giữ một vật trong điều kiện phù hợp để dùng lâu dài hoặc lưu tệp, dữ liệu vào nơi lưu trữ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -246,12 +247,12 @@
       "Fields": {
         "Meaning": "Vỉa hè, lối đi bộ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "歩道（ほどう）có nghĩa là vỉa hè, lối đi bộ.",
+        "Explanation": "Chỉ phần đường dành cho người đi bộ, như vỉa hè hoặc lối đi tách riêng.",
         "UsageNotes": null
       },
       "Examples": {
         "83194": "Có tiền rơi trên vỉa hè.",
-        "121493": "Người mua sắm đi vội trên vỉa hè."
+        "121493": "Những người đi mua sắm bước vội trên vỉa hè."
       },
       "SourceHash": "2f2a31fd459681f979f90cca45a87968f4975e5415c84fff63ccd9dce0ed897a"
     },
@@ -259,9 +260,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b1358dbe27",
       "Fields": {
-        "Meaning": "Phật, người hiền từ",
+        "Meaning": "Phật, tượng Phật, người hiền từ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Ở đây đọc ほとけ. Câu tục ngữ 仏の顔も三度 nói ngay cả người rất nhẫn nại cũng có giới hạn.",
+        "Explanation": "Đọc ほとけ khi chỉ Phật, tượng Phật hoặc người hiền từ được ví như Phật. 仏の顔も三度 nói người nhẫn nại đến mấy cũng có giới hạn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -274,9 +275,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "bd7dce62ae",
       "Fields": {
-        "Meaning": "Xương, công sức",
+        "Meaning": "Xương, sự vất vả (trong thành ngữ)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "骨（ほね）có nghĩa là xương, công sức.",
+        "Explanation": "Chỉ xương của người hoặc động vật. 骨が折れる trong nghĩa bóng là tốn công, vất vả.",
         "UsageNotes": null
       },
       "Examples": {
@@ -291,12 +292,12 @@
       "Fields": {
         "Meaning": "Ngọn lửa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "炎（ほのお）có nghĩa là ngọn lửa.",
+        "Explanation": "Chỉ phần lửa đang cháy thành ngọn. 炎を上げる là bốc lửa.",
         "UsageNotes": null
       },
       "Examples": {
         "209207": "Cô bé hét lên khi thấy ngọn lửa.",
-        "389691": "Một tia lửa nhỏ thường có thể gây ra đám cháy lớn."
+        "389691": "Một tia lửa nhỏ thường có thể làm bùng lên ngọn lửa lớn."
       },
       "SourceHash": "5029fc00d526642639e0354a2ec83092fbf6f815543b08df18e5ca4b58f551e6"
     }

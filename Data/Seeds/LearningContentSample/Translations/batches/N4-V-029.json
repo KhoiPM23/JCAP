@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 申し上げる, 申す và 召し上がる tại https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_09.pdf và 尤も tại https://kotobank.jp/word/尤も-645898."
   ],
   "Entries": [
     {
@@ -16,7 +17,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "203803": "Nhiều du thuyền đang vào cảng.",
+        "203803": "Có nhiều du thuyền đang ở trong cảng.",
         "208448": "Con tàu đó hiện đang ở cảng."
       },
       "SourceHash": "e97bb474400bcdbc070520bcce6eea8c9d88dca5d5edaa0802fa8810a96c7e67"
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Hướng về, đi về phía",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "向かう（むかう）có nghĩa là hướng về, đi về phía.",
+        "Explanation": "Chỉ hướng di chuyển hoặc hướng mặt về một phía. Nơi hướng đến thường đi với に hoặc へ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,12 +43,12 @@
       "Fields": {
         "Meaning": "Đón, chào đón",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "迎える（むかえる）có nghĩa là đón, chào đón.",
+        "Explanation": "Chỉ việc đi đón ai hoặc chào đón một thời điểm. 新年を迎える là đón năm mới.",
         "UsageNotes": null
       },
       "Examples": {
         "235056": "Hãy lái xe đến đón tôi ở khách sạn lúc sáu giờ.",
-        "4801264": "Chúc anh chị đón một năm mới tốt lành."
+        "4801264": "Chúc anh/chị đón năm mới tốt lành."
       },
       "SourceHash": "644c2016ba368bf541e9cb4e04467726b3f6f41941ec8696fff5702cef27418d"
     },
@@ -87,11 +88,11 @@
       "Fields": {
         "Meaning": "Con trai",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "息子（むすこ）có nghĩa là con trai.",
+        "Explanation": "Chỉ con trai. Có thể nói về con mình hoặc con trai của người khác trong lời kể, tùy ngữ cảnh.",
         "UsageNotes": null
       },
       "Examples": {
-        "82781": "Người mẹ dặn dò con trai rất nghiêm.",
+        "82781": "Người mẹ nghiêm giọng dạy bảo con trai.",
         "140059": "Con trai tôi cứ đòi thứ không có."
       },
       "SourceHash": "0ae979caa355315852d919872a94350f9dd63429ad61d5005ca467cf57607e9e"
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Con gái, cô gái",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "娘（むすめ）có nghĩa là con gái, cô gái.",
+        "Explanation": "Có thể chỉ con gái trong quan hệ gia đình hoặc một cô gái trẻ, tùy câu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -116,8 +117,8 @@
       "ExternalId": "3d1727a56f",
       "Fields": {
         "Meaning": "Không thể, quá sức, vô lý",
-        "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "無理（むり）có nghĩa là không thể, quá sức, vô lý.",
+        "PartOfSpeech": "Tính từ đuôi な, danh từ",
+        "Explanation": "Chỉ điều khó hoặc không thể làm, bất hợp lý hay quá sức. 無理をする nghĩa là cố quá sức.",
         "UsageNotes": null
       },
       "Examples": {
@@ -132,11 +133,11 @@
       "Fields": {
         "Meaning": "Dùng, ăn, uống (kính ngữ)",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "召し上がる（めしあがる）có nghĩa là dùng, ăn, uống (kính ngữ).",
+        "Explanation": "Dạng tôn kính của 食べる và 飲む. Dùng khi nói về việc ăn hoặc uống của người được tôn trọng.",
         "UsageNotes": null
       },
       "Examples": {
-        "214013": "Xin mời anh chị dùng thử bánh.",
+        "214013": "Xin mời anh/chị dùng thử bánh pie.",
         "224548": "Quý khách dùng tại đây hay mang đi ạ?"
       },
       "SourceHash": "d5e459a933ccffd200992b0a179a367c12c78c88e38d478dd35b6fa5a732a3b7"
@@ -162,12 +163,12 @@
       "Fields": {
         "Meaning": "Thưa, trình bày (khiêm nhường)",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "申し上げる（もうしあげる）có nghĩa là thưa, trình bày (khiêm nhường).",
+        "Explanation": "Cách nói khiêm nhường nhóm I của 言う (nói). Dùng khi trình bày, bày tỏ hoặc thưa với người mình muốn thể hiện sự tôn trọng.",
         "UsageNotes": null
       },
       "Examples": {
         "226522": "Tôi không biết nói sao cho hết lòng biết ơn.",
-        "228549": "Hiện giờ tôi chưa thể nói gì."
+        "228549": "Hiện giờ tôi chưa thể nói gì ạ."
       },
       "SourceHash": "b7c9a7ccbe59accb6c5fc12b42fb1fe53916bdb32dd7007e20b4872bc476a9e8"
     },
@@ -175,9 +176,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "8e7b945555",
       "Fields": {
-        "Meaning": "Thưa, tên là (khiêm nhường)",
+        "Meaning": "Thưa, nói, tên là (khiêm nhường)",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "申す（もうす）có nghĩa là thưa, tên là (khiêm nhường).",
+        "Explanation": "Cách nói khiêm nhường nhóm II của 言う (nói). Khi tự giới thiệu, ～と申します có thể dịch là «Tôi tên là …».",
         "UsageNotes": null
       },
       "Examples": {
@@ -197,7 +198,7 @@
       },
       "Examples": {
         "76735": "Chiếc xe này sắp thành phế liệu rồi.",
-        "80708": "Trời sáng dần rồi. Sắp đến sáng."
+        "80708": "Trời đang hửng sáng. Chẳng bao lâu nữa là đến sáng rồi."
       },
       "SourceHash": "738d67de6315d10904de3eb587fb759c6cee6d6325ec3f377a9a7811fa674f49"
     },
@@ -208,7 +209,7 @@
         "Meaning": "Nếu, giả sử",
         "PartOfSpeech": "Phó từ",
         "Explanation": "もし（もし）có nghĩa là nếu, giả sử.",
-        "UsageNotes": null
+        "UsageNotes": "Thường đứng ở đầu mệnh đề điều kiện, đi với ～たら, ～ば hoặc ～なら. Cấu trúc ～のに có thể khiến câu mang sắc thái «giá mà»."
       },
       "Examples": {
         "193542": "Nếu điện thoại reo, bạn nghe máy giúp tôi được không?",
@@ -237,8 +238,8 @@
       "Fields": {
         "Meaning": "Nhất",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "Ở đây là 最も, chỉ mức cao nhất trong nhóm được so sánh.",
-        "UsageNotes": null
+        "Explanation": "Trong hai ví dụ, もっとも viết là 最も và chỉ mức cao nhất khi so sánh.",
+        "UsageNotes": "Cách viết 尤も cũng đọc là もっとも. Từ đó có thể chỉ điều hợp lý hoặc dùng như từ nối «tuy nhiên»."
       },
       "Examples": {
         "193334": "Nên bắt đầu từ câu dễ nhất.",
@@ -272,7 +273,7 @@
       },
       "Examples": {
         "152577": "Tôi đã mua hai chiếc áo sơ mi vải bông.",
-        "223239": "Chiếc áo kiểu này làm bằng vải bông."
+        "223239": "Chiếc áo kiểu này được may bằng vải bông."
       },
       "SourceHash": "f267cd6702264f89ae7f0e696587a79080e673ff39630ccc0cfb7b75d8c545b9"
     },
@@ -280,10 +281,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ad62110b55",
       "Fields": {
-        "Meaning": "Nhận, được cho",
+        "Meaning": "Nhận, được cho, nhờ hoặc được ai làm giúp",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "もらう（もらう）có nghĩa là nhận, được cho.",
-        "UsageNotes": null
+        "Explanation": "Khi đi với danh từ, chỉ việc nhận vật từ người khác. ～てもらう diễn tả việc được ai đó làm giúp hoặc chủ động nhờ họ làm.",
+        "UsageNotes": "Người làm giúp thường đi với に, như 彼に来てもらう (nhờ anh ấy đến)."
       },
       "Examples": {
         "145487": "Tôi đã đặt may một bộ com-lê mới.",
@@ -301,7 +302,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "155701": "Tôi tìm thấy một con thỏ rừng trong rừng.",
+        "155701": "Trong rừng, tôi tìm thấy một con thỏ hoang.",
         "221022": "Có thể thấy nhiều loài động vật trong khu rừng này."
       },
       "SourceHash": "1935b858915ceeaf1feafa4ac604cd30b1db903e06bb9a432b687f2f9f334beb"

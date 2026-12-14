@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai 20 mục và 38 ví dụ Nhật theo dữ liệu nguồn. Đối chiếu いっぱい tại https://kotobank.jp/word/一杯-434512 và cách dùng 受付 tại https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-15/ . Câu 180221 dùng 家; câu 78640 dùng うち."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Đầy, nhiều, suốt",
         "PartOfSpeech": "Tính từ đuôi な, bổ nghĩa với の, hậu tố",
-        "Explanation": "水をいっぱい入れる là đổ đầy nước. 一日いっぱい chỉ suốt cả ngày.",
+        "Explanation": "いっぱい có thể chỉ trạng thái đầy, như おなかがいっぱい (no bụng), hoặc số lượng nhiều, như 人がいっぱいいる (có rất nhiều người). Sau từ chỉ thời gian, 一日いっぱい nghĩa là suốt cả ngày.",
         "UsageNotes": null
       },
       "Examples": {
@@ -114,7 +115,7 @@
       "Fields": {
         "Meaning": "Đến thăm, hỏi (khiêm nhường)",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "うかがう（うかがう）có nghĩa là đến thăm, hỏi (khiêm nhường).",
+        "Explanation": "うかがう thường viết là 伺う. Đây là cách nói khiêm nhường khi người nói đến thăm ai hoặc hỏi điều gì, như お名前を伺う (xin hỏi tên).",
         "UsageNotes": null
       },
       "Examples": {
@@ -127,10 +128,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "4bdd43130b",
       "Fields": {
-        "Meaning": "Quầy tiếp nhận, lễ tân",
+        "Meaning": "Việc tiếp nhận; quầy tiếp nhận, quầy lễ tân",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "受付（うけつけ）có nghĩa là quầy tiếp nhận, lễ tân.",
-        "UsageNotes": null
+        "Explanation": "受付（うけつけ）chỉ việc tiếp nhận người, hồ sơ hoặc đăng ký, và cũng chỉ quầy làm việc đó. 受付窓口 nghĩa là quầy tiếp nhận.",
+        "UsageNotes": "Trong văn bản trang trọng, có thể dùng 受付をする (làm công việc tiếp nhận) hoặc 受け付ける (tiếp nhận) tùy câu."
       },
       "Examples": {
         "122083": "Quầy tiếp nhận bệnh nhân nhập viện ở đâu?",
@@ -144,7 +145,7 @@
       "Fields": {
         "Meaning": "Nhận, dự thi, tham gia",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "受ける（うける）có nghĩa là nhận, dự thi, tham gia.",
+        "Explanation": "受ける（うける）có thể hiểu là nhận hoặc tham gia, tùy đối tượng. 試験を受ける nghĩa là dự thi, còn 授業を受ける nghĩa là tham gia buổi học.",
         "UsageNotes": null
       },
       "Examples": {
@@ -189,7 +190,7 @@
       "Fields": {
         "Meaning": "Nhà mình, bên trong, trong khi",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "Hai câu nguồn dùng nghĩa nhà. Trong câu đầu, 中 nói về vị trí giữa hai nhà.",
+        "Explanation": "うち có thể chỉ nhà mình, phần bên trong hoặc một khoảng thời gian, như 若いうちに (khi còn trẻ). Câu thứ nhất dùng 家（いえ）để chỉ nhà. Câu thứ hai dùng うち để chỉ nhà của người nói.",
         "UsageNotes": null
       },
       "Examples": {
@@ -234,7 +235,7 @@
       "Fields": {
         "Meaning": "Chụp, chép lại",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "写す（うつす）có nghĩa là chụp, chép lại.",
+        "Explanation": "写す（うつす）chỉ việc chép lại văn bản hoặc chụp hình. ノートに写す là chép vào vở, còn 空から写す là chụp từ trên không.",
         "UsageNotes": null
       },
       "Examples": {
@@ -249,7 +250,7 @@
       "Fields": {
         "Meaning": "Chuyển sang, chuyển chỗ",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "移る（うつる）có nghĩa là chuyển sang, chuyển chỗ.",
+        "Explanation": "移る（うつる）chỉ việc chuyển từ chỗ hoặc trạng thái này sang chỗ hoặc trạng thái khác. 新しい家に移る là chuyển sang nhà mới, còn 席を移る là đổi chỗ ngồi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -279,7 +280,7 @@
       "Fields": {
         "Meaning": "Ngon, giỏi, thuận lợi",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "うまい（うまい）có nghĩa là ngon, giỏi, thuận lợi.",
+        "Explanation": "うまい diễn tả thức ăn ngon hoặc ai đó làm việc gì giỏi. うまくいく nghĩa là tiến triển thuận lợi; うますぎる話 có thể là chuyện nghe tốt đến mức khó tin.",
         "UsageNotes": null
       },
       "Examples": {
@@ -299,7 +300,7 @@
       },
       "Examples": {
         "75059": "Kẹo cao su dính chặt vào đế giày tôi mất rồi.",
-        "78346": "Người đó sẽ thu xếp giúp từ hậu trường."
+        "78346": "Người đó sẽ kín đáo thu xếp giúp."
       },
       "SourceHash": "e1dcbbb90a872338f4cf273f64a2cc5ec3b9aa29d1470deed65f41f70f6dea5d"
     }

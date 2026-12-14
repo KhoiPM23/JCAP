@@ -197,7 +197,7 @@ namespace JCAP.Data.Seeds
                                         FileSize = 95925,
                                         FileType = "IMAGE",
                                         MimeType = "image/png",
-                                        CloudinaryUrl = "/screenshots/screenshot_yoyaku_n4.png",
+                                        CloudinaryUrl = "https://res.cloudinary.com/xtg9q855/image/upload/v1796377219/issues/screenshot_yoyaku_n4_xrrg1y.png",
                                         CloudinaryPublicId = "issues/screenshot_yoyaku_n4",
                                         CreatedAt = now.AddHours(-5)
                                     }
@@ -477,7 +477,7 @@ namespace JCAP.Data.Seeds
                         FileName = "screenshot_yoyaku_n4.png",
                         FileSize = 184320,
                         FileType = "IMAGE",
-                        Url = "/screenshots/screenshot_yoyaku_n4.png",
+                        Url = "https://res.cloudinary.com/xtg9q855/image/upload/v1796377219/issues/screenshot_yoyaku_n4_xrrg1y.png",
                         CreatedAt = now.AddHours(-4)
                     }
                 }
@@ -658,7 +658,7 @@ namespace JCAP.Data.Seeds
                             FileName = "screenshot_yoyaku_n4.png",
                             FileSize = 184320,
                             FileType = "IMAGE",
-                            Url = "/screenshots/screenshot_yoyaku_n4.png",
+                            Url = "https://res.cloudinary.com/xtg9q855/image/upload/v1796377219/issues/screenshot_yoyaku_n4_xrrg1y.png",
                             CreatedAt = now.AddHours(-3)
                         }
                     }

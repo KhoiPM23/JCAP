@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 舟 và 船 tại https://kotobank.jp/word/船-125569. Giải thích trường hợp ベル là tên riêng và bổ sung câu minh họa tự soạn."
   ],
   "Entries": [
     {
@@ -16,8 +17,8 @@
         "UsageNotes": null
       },
       "Examples": {
-        "138219": "Bạn đang chú ý để không tăng cân à?",
-        "230305": "Tôi tăng cân đến mức không cài vừa cổ áo."
+        "138219": "Bạn đang cố giữ cân à?",
+        "230305": "Tôi tăng cân nhiều đến mức phần cổ áo không cài lại được."
       },
       "SourceHash": "3ae71dba79e97b99b0d2db68df2ecd47da1c18b86a2c73fc0039ed7837829d91"
     },
@@ -27,12 +28,12 @@
       "Fields": {
         "Meaning": "Chăn đệm futon",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "布団（ふとん）có nghĩa là chăn đệm futon.",
+        "Explanation": "Chăn hoặc đệm kiểu Nhật, thường có thể gấp cất sau khi ngủ. 敷布団 là đệm trải, còn 掛け布団 là chăn đắp.",
         "UsageNotes": null
       },
       "Examples": {
         "84915": "Hãy gấp chăn đệm futon lại.",
-        "126242": "Đến sáng tôi cất chăn đệm futon."
+        "126242": "Đến sáng là tôi gấp và cất chăn đệm."
       },
       "SourceHash": "48ca2e291106e52f45b22b0665a6a7067a7d5b4260fbbfb1e29c57c9b7a20b36"
     },
@@ -40,10 +41,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "45d920815a",
       "Fields": {
-        "Meaning": "Thuyền, tàu",
+        "Meaning": "Thuyền, ghe nhỏ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "舟（ふね）có nghĩa là thuyền, tàu.",
-        "UsageNotes": null
+        "Explanation": "舟 thường chỉ thuyền hoặc ghe nhỏ. 船 có thể dùng rộng hơn, đặc biệt khi nói về tàu lớn.",
+        "UsageNotes": "Hai câu nguồn viết 船, cùng đọc là ふね. Ví dụ với 舟: 川を小さな舟で渡りました。 – Tôi qua sông bằng một chiếc thuyền nhỏ."
       },
       "Examples": {
         "141160": "Tàu dự kiến khởi hành lúc ba giờ.",
@@ -85,14 +86,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "927b45c2eb",
       "Fields": {
-        "Meaning": "Bắt đầu mưa",
+        "Meaning": "Bắt đầu rơi, bắt đầu mưa hoặc tuyết",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "降り出す（ふりだす）có nghĩa là bắt đầu mưa.",
+        "Explanation": "Dùng khi mưa hoặc tuyết bắt đầu rơi. 雨が降り出す là trời bắt đầu mưa.",
         "UsageNotes": null
       },
       "Examples": {
         "195152": "Trông như sắp đổ mưa.",
-        "208980": "Hơn nữa, trời còn bắt đầu mưa."
+        "208980": "Đã vậy trời còn bắt đầu mưa."
       },
       "SourceHash": "678f6e02e6ffc98b937b4b877a1a855fb010e88524312fb3b6635b8df2278476"
     },
@@ -148,11 +149,11 @@
         "Meaning": "Ngữ pháp",
         "PartOfSpeech": "Danh từ",
         "Explanation": "文法（ぶんぽう）có nghĩa là ngữ pháp.",
-        "UsageNotes": null
+        "UsageNotes": "Câu có くそくらえ mang giọng thô và bực bội. Câu còn lại dùng 文法 trong ngữ cảnh học tập thông thường."
       },
       "Examples": {
-        "83659": "Ngữ pháp gì chứ, vứt đi!",
-        "232352": "Bạn phải học ngữ pháp thêm."
+        "83659": "Ngữ pháp à? Dẹp đi!",
+        "232352": "Bạn cần học thêm ngữ pháp."
       },
       "SourceHash": "cbd4ee85eecfe8d99dde5e88fdf8ae60ca71882a5780f1568ac560ffff644be0"
     },
@@ -161,8 +162,8 @@
       "ExternalId": "f271b97de9",
       "Fields": {
         "Meaning": "Khác, riêng",
-        "PartOfSpeech": "Bổ nghĩa với の, tính từ đuôi な, Danh từ",
-        "Explanation": "別（べつ）có nghĩa là khác, riêng.",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な, bổ nghĩa với の",
+        "Explanation": "Chỉ thứ khác hoặc tách riêng. 別のとき nghĩa là lúc khác.",
         "UsageNotes": null
       },
       "Examples": {
@@ -177,8 +178,8 @@
       "Fields": {
         "Meaning": "Chuông",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Trong câu đầu, ベル là họ Bell. Trong câu thứ hai, từ này chỉ chuông.",
-        "UsageNotes": null
+        "Explanation": "Từ mượn chỉ cái chuông. ベルが鳴る nghĩa là chuông reo.",
+        "UsageNotes": "Trong câu 124692, ベル là họ Bell. Ví dụ minh họa nghĩa «chuông»: 玄関のベルが鳴りました。 – Chuông cửa đã reo."
       },
       "Examples": {
         "124692": "Điện thoại do Bell phát minh.",
@@ -205,9 +206,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ff9e385277",
       "Fields": {
-        "Meaning": "Trả lời, hồi âm",
+        "Meaning": "Lời đáp, trả lời, hồi âm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "返事（へんじ）có nghĩa là trả lời, hồi âm.",
+        "Explanation": "Có thể là lời đáp trực tiếp hoặc hồi âm qua thư. 手紙の返事 là thư hồi âm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -220,14 +221,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3597362058",
       "Fields": {
-        "Meaning": "Thương mại, buôn bán quốc tế",
+        "Meaning": "Ngoại thương, buôn bán quốc tế",
         "PartOfSpeech": "Danh từ, động từ với する",
         "Explanation": "貿易（ぼうえき）có nghĩa là thương mại, buôn bán quốc tế.",
         "UsageNotes": null
       },
       "Examples": {
-        "122396": "Nhật Bản dựa vào thương mại.",
-        "229219": "Người Anh bắt đầu buôn bán trà vào khoảng thời gian đó."
+        "122396": "Nhật Bản phụ thuộc vào ngoại thương.",
+        "229219": "Người Anh bắt đầu buôn bán trà với nước ngoài vào khoảng thời gian đó."
       },
       "SourceHash": "1682fb29c7680f118627d169d4077ad347b15d4d9e801e3c4d1d00ec9b3e82c5"
     },
@@ -241,7 +242,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "198755": "Bản tin được phát mỗi giờ.",
+        "198755": "Chúng tôi phát bản tin mỗi giờ.",
         "213041": "Chương trình đó sẽ phát lúc bảy giờ tối."
       },
       "SourceHash": "329a01a8dd0e366495807f20062a050b7f517e9a397bd590425e01aae5825264"
@@ -267,8 +268,8 @@
       "Fields": {
         "Meaning": "Tôi, mình (thân mật)",
         "PartOfSpeech": "Đại từ",
-        "Explanation": "僕（ぼく）có nghĩa là tôi, mình (thân mật).",
-        "UsageNotes": null
+        "Explanation": "Đại từ ngôi thứ nhất. Thường do nam giới dùng để xưng «tôi» hoặc «mình» trong hoàn cảnh tương đối thân mật.",
+        "UsageNotes": "悪運が強い trong câu nguồn mang nghĩa hay thoát được hậu quả hoặc rắc rối, dù gặp hoàn cảnh bất lợi."
       },
       "Examples": {
         "81699": "Chắc bạn tưởng tôi dễ bị lừa chứ gì.",
@@ -286,7 +287,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "143038": "Ánh đèn thành phố làm sao trông mờ đi.",
+        "143038": "Các vì sao trông mờ đi vì ánh đèn thành phố.",
         "201871": "Trên cửa có gắn một ngôi sao lớn màu vàng kim."
       },
       "SourceHash": "c210a3074948b925815b86727d7ebb81a63af5cd94e28e1621531cb972ccfee3"
@@ -295,9 +296,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "b3f18d07d4",
       "Fields": {
-        "Meaning": "Mức, đến mức, khoảng",
+        "Meaning": "Độ, mức, khoảng, bằng hoặc như",
         "PartOfSpeech": "Danh từ, phó từ",
-        "Explanation": "ほど（ほど）có nghĩa là mức, đến mức, khoảng.",
+        "Explanation": "Có thể nêu mức độ, số lượng xấp xỉ hoặc mốc so sánh. ３キロほど là khoảng ba kilômét, còn ～ほど上手 là giỏi đến mức bằng đối tượng được nêu.",
         "UsageNotes": null
       },
       "Examples": {

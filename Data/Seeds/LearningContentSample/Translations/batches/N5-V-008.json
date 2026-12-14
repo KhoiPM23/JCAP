@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Rà soát 20 mục và 40 câu ví dụ theo nguyên bản Nhật.",
-    "Câu về đầu bếp dùng nghĩa rưới lên. Đối chiếu câu tiếng Anh của bộ nguồn và mục かける của NINJAL. Câu gốc lược nguyên liệu được rưới."
+    "Câu về đầu bếp dùng nghĩa rưới lên. Đối chiếu câu tiếng Anh của bộ nguồn và mục かける của NINJAL. Câu gốc lược nguyên liệu được rưới.",
+    "Rà soát lần hai 20 mục và 40 ví dụ tiếng Nhật theo bản ghi nguồn. Đối chiếu nghĩa kính trọng và cách dùng 方（かた） trong từ ghép với https://www.kanjipedia.jp/kotoba/0006333200 ."
   ],
   "Entries": [
     {
@@ -71,13 +72,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e2d6576c76",
       "Fields": {
-        "Meaning": "Chìa khóa, khóa",
+        "Meaning": "Chìa khóa; ổ khóa",
         "PartOfSpeech": "Danh từ",
         "Explanation": "かぎ thường viết là 鍵 khi chỉ chìa khóa hoặc ổ khóa. 車の鍵 là chìa khóa xe, 鍵をかける là khóa lại.",
         "UsageNotes": "Trong hai câu nguồn, カギ chỉ chìa khóa."
       },
       "Examples": {
-        "149069": "Tôi làm mất chìa khóa xe mất rồi.",
+        "149069": "Tôi làm mất chìa khóa xe rồi.",
         "201870": "Tôi làm mất chìa khóa cửa nên không vào nhà được."
       },
       "SourceHash": "a98e6ae31179fdc7a95b3a2d1ff0d118d18f930286253de7f10735b7b95d565b"
@@ -148,7 +149,7 @@
       "Fields": {
         "Meaning": "Cho mượn, cho vay",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "貸す chỉ việc cho người khác mượn vật hoặc vay tiền. Người nhận đi với に, vật được cho mượn đi với を.",
+        "Explanation": "貸す có nghĩa là cho người khác mượn đồ hoặc cho vay tiền. Người mượn đi với に, còn đồ được cho mượn hoặc số tiền cho vay đi với を.",
         "UsageNotes": "借りる chỉ hành động mượn từ phía người nhận."
       },
       "Examples": {
@@ -206,14 +207,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e34295f3e1",
       "Fields": {
-        "Meaning": "Vị, người (cách nói lịch sự)",
+        "Meaning": "Vị, người (cách nói lịch sự); cách làm (gắn sau gốc thể ます)",
         "PartOfSpeech": "Danh từ",
         "Explanation": "方（かた）là cách nói lịch sự khi chỉ một người. お方 nhấn thêm sắc thái kính trọng.",
         "UsageNotes": "Hai câu nguồn dùng nghĩa chỉ người. Cùng cách đọc かた, 方 gắn sau gốc thể ます có thể chỉ cách làm, như 読み方 (cách đọc)."
       },
       "Examples": {
         "224157": "Đây là vị mà anh/chị sẽ nói chuyện cùng.",
-        "226508": "Vị mà anh/chị sẽ nói chuyện cùng tên gì ạ?"
+        "226508": "Người mà anh/chị sẽ nói chuyện cùng tên là gì ạ?"
       },
       "SourceHash": "13ef6e4bd03cdb593aecdccde5e07bbd19fc579c993ab42d881cf38c934d3f44"
     },

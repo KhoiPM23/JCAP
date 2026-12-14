@@ -64,6 +64,7 @@ export const PlacementTestRoomView: React.FC = () => {
   const [isHandsFreeMode, setIsHandsFreeMode] = useState(false);
   const [showTranslation, setShowTranslation] = useState(true);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isContextExpanded, setIsContextExpanded] = useState(true);
   const { mobile, room } = usePracticeViewport();
   const [pendingAction, setPendingAction] = useState<'restart' | 'finish' | null>(null);
   const [inputText, setInputText] = useState('');
@@ -857,30 +858,52 @@ export const PlacementTestRoomView: React.FC = () => {
             </div>
           )}
 
+          {/* Context Summary Banner - Dán cứng phía trên vùng cuộn để luôn quan sát bối cảnh & nhiệm vụ */}
+          <div className="shrink-0 border-b border-[var(--line)] bg-[var(--paper-100)]/95 backdrop-blur-xs px-3 py-2.5 sm:px-4 md:px-6 z-10">
+            <div className="mx-auto w-full max-w-[800px] rounded-2xl border border-[var(--line)] bg-white/95 px-4 py-3 shadow-2xs text-xs font-sans space-y-2">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="font-bold text-[var(--ai)] text-[10.5px] tracking-wide uppercase shrink-0">
+                    Bối cảnh phòng
+                  </span>
+                  {!isContextExpanded && (
+                    <span className="truncate text-[11.5px] text-[var(--sumi-muted)]">
+                      Khách sạn Sakura (Tokyo) — Nhận phòng &amp; hỏi bữa sáng
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsContextExpanded((prev) => !prev)}
+                  className="shrink-0 rounded-lg border border-[var(--line)] bg-[var(--paper-50)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sumi-muted)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition cursor-pointer"
+                >
+                  {isContextExpanded ? 'Thu gọn ▲' : 'Xem bối cảnh ▼'}
+                </button>
+              </div>
+              {isContextExpanded && (
+                <div className="space-y-2">
+                  <p className="text-[var(--sumi)] text-xs leading-relaxed">
+                    Bạn vừa đến sảnh <strong>Khách sạn Sakura (Tokyo)</strong> sau chuyến bay dài và đến quầy lễ tân làm thủ tục nhận phòng.
+                  </p>
+                  <ul className="space-y-1.5 text-[11.5px] text-[var(--sumi-muted)] leading-relaxed pl-4 list-disc">
+                    <li>
+                      <strong className="text-[var(--sumi)]">Thông tin đặt phòng:</strong> Phòng Standard cho 3 đêm, có ghi chú <em>ưu tiên phòng yên tĩnh</em> (bạn có thể tự do xưng tên thật hoặc bất kỳ tên nào).
+                    </li>
+                    <li>
+                      <strong className="text-[var(--sumi)]">Tình huống phát sinh:</strong> Trong quá trình sắp xếp, lễ tân thông báo không còn trống phòng Standard yên tĩnh như yêu cầu ban đầu.
+                    </li>
+                    <li>
+                      <strong className="text-[var(--sumi)]">Nhiệm vụ của bạn:</strong> Trao đổi với lễ tân để giải quyết việc nhận phòng, sau đó hỏi thêm thông tin về việc đăng ký bữa sáng tại khách sạn.
+                    </li>
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+
           {/* Vùng cuộn tin nhắn */}
           <div className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-6">
             <div className="mx-auto w-full max-w-[800px] space-y-4">
-              {/* Context Summary Banner */}
-              <div className="rounded-2xl border border-[var(--line)] bg-white/90 backdrop-blur-xs px-4 py-3.5 shadow-2xs text-xs font-sans space-y-2">
-                <div className="flex items-center gap-1.5 font-bold text-[var(--ai)] text-[10.5px] tracking-wide uppercase">
-                  <span>Bối cảnh phòng</span>
-                </div>
-                <p className="text-[var(--sumi)] text-xs leading-relaxed">
-                  Bạn vừa đến sảnh <strong>Khách sạn Sakura (Tokyo)</strong> sau chuyến bay dài và đến quầy lễ tân làm thủ tục nhận phòng.
-                </p>
-                <ul className="space-y-1.5 text-[11.5px] text-[var(--sumi-muted)] leading-relaxed pl-4 list-disc">
-                  <li>
-                    <strong className="text-[var(--sumi)]">Thông tin đặt phòng:</strong> Phòng Standard cho 3 đêm, có ghi chú <em>ưu tiên phòng yên tĩnh</em> (bạn có thể tự do xưng tên thật hoặc bất kỳ tên nào).
-                  </li>
-                  <li>
-                    <strong className="text-[var(--sumi)]">Tình huống phát sinh:</strong> Trong quá trình sắp xếp, lễ tân thông báo không còn trống phòng Standard yên tĩnh như yêu cầu ban đầu.
-                  </li>
-                  <li>
-                    <strong className="text-[var(--sumi)]">Nhiệm vụ của bạn:</strong> Trao đổi với lễ tân để giải quyết việc nhận phòng, sau đó hỏi thêm thông tin về việc đăng ký bữa sáng tại khách sạn.
-                  </li>
-                </ul>
-              </div>
-
               {/* Loading State Skeleton */}
               {isLoading && (
                 <div className="p-8 text-center text-xs text-[var(--sumi-muted)] space-y-2">

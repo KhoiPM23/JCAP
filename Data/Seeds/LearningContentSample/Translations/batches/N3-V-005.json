@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu các cách dùng 一体 tại https://kotobank.jp/word/一体-434356. Làm rõ cách đọc いのち của 命."
   ],
   "Entries": [
     {
@@ -42,11 +43,11 @@
       "Fields": {
         "Meaning": "Một loại, một dạng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "一種（いっしゅ）có nghĩa là một loại, một dạng.",
+        "Explanation": "Chỉ một loại trong nhiều loại, hoặc một dạng của điều gì. 一種の có thể dùng khi phân loại theo nghĩa rộng.",
         "UsageNotes": null
       },
       "Examples": {
-        "183085": "Bài viết có giọng điệu khá bi quan.",
+        "183085": "Bài viết mang màu sắc bi quan.",
         "218472": "Đây là một loài động vật sống ở biển."
       },
       "SourceHash": "fc54b66f21ed8c699fab35bd2c7f5956a427c0ab1c126dbe5880669423bba1a9"
@@ -62,7 +63,7 @@
       },
       "Examples": {
         "205149": "Đó là một khoảnh khắc khiến tôi thót tim.",
-        "214725": "Ghê thật, kết thúc chỉ trong chớp mắt."
+        "214725": "Thật khó tin, chỉ trong chớp mắt đã xong rồi."
       },
       "SourceHash": "c45c9a3111ced84c1f1fd97fc828d9c514b9aa286fef36548eb81b721b4abaf2"
     },
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Càng, hơn nữa",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "一層（いっそう）có nghĩa là càng, hơn nữa.",
+        "Explanation": "Nhấn mức độ tăng lên so với trước hoặc so với một mốc. 一層熱心に là càng nhiệt tình hoặc chăm chỉ hơn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -101,8 +102,8 @@
       "ExternalId": "9a184ecb80",
       "Fields": {
         "Meaning": "Rốt cuộc, thế quái nào, một thể thống nhất",
-        "PartOfSpeech": "Phó từ",
-        "Explanation": "一体（いったい）có nghĩa là rốt cuộc, thế quái nào, một thể thống nhất.",
+        "PartOfSpeech": "Danh từ, phó từ",
+        "Explanation": "Khi đứng trong câu hỏi, 一体 nhấn sự băn khoăn hoặc ngạc nhiên, gần với «rốt cuộc». Khi là danh từ, có thể nghĩa là một thể thống nhất.",
         "UsageNotes": null
       },
       "Examples": {
@@ -146,8 +147,8 @@
       "ExternalId": "b65151eaec",
       "Fields": {
         "Meaning": "Chung, phổ thông, công chúng",
-        "PartOfSpeech": "Bổ nghĩa với の, Danh từ",
-        "Explanation": "一般（いっぱん）có nghĩa là chung, phổ thông, công chúng.",
+        "PartOfSpeech": "Danh từ, dùng với の hoặc に",
+        "Explanation": "Chỉ điều phổ biến hoặc dành cho công chúng. 一般に nhận xét về phạm vi rộng. 一般入場料 là mức phí vào cửa thông thường.",
         "UsageNotes": null
       },
       "Examples": {
@@ -161,8 +162,8 @@
       "ExternalId": "25664c20f9",
       "Fields": {
         "Meaning": "Một bên, mặt khác, trong khi đó",
-        "PartOfSpeech": "Liên từ",
-        "Explanation": "一方（いっぽう）có nghĩa là một bên, mặt khác, trong khi đó.",
+        "PartOfSpeech": "Danh từ, liên từ",
+        "Explanation": "Có thể là danh từ chỉ một phía, như 一方は赤, hoặc từ nối để đối chiếu hai mặt. その一方で có thể dịch là «mặt khác».",
         "UsageNotes": null
       },
       "Examples": {
@@ -205,14 +206,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "3485a5b479",
       "Fields": {
-        "Meaning": "Anh em họ",
+        "Meaning": "Anh họ, em họ (nam)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "従兄弟（いとこ）có nghĩa là anh em họ.",
+        "Explanation": "従兄弟 là một cách viết của いとこ, thường chỉ anh em họ nam. Trong lời nói, いとこ có thể chỉ anh chị em họ thuộc mọi giới.",
         "UsageNotes": null
       },
       "Examples": {
-        "105866": "Anh ấy là anh em họ của tôi, chứ không phải anh ruột.",
-        "215290": "John là anh em họ của tôi, chứ không phải anh em ruột."
+        "105866": "Anh ấy là anh em họ của tôi, không phải anh ruột.",
+        "215290": "John là anh em họ của tôi, không phải anh em ruột."
       },
       "SourceHash": "838dd6fecd1f5b1cf278926c48392f1088a0c8e90d4519f0952425561671704a"
     },
@@ -252,8 +253,8 @@
       "Fields": {
         "Meaning": "Mạng sống, sinh mệnh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "命（いのち）có nghĩa là mạng sống, sinh mệnh.",
-        "UsageNotes": null
+        "Explanation": "Khi đọc いのち, 命 chỉ sinh mạng hoặc sự sống. 命を救う là cứu mạng, còn 命を投げ打つ là hy sinh mạng sống.",
+        "UsageNotes": "Trong các từ như 命令, chữ 命 đọc めい và liên quan đến mệnh lệnh."
       },
       "Examples": {
         "90080": "Cô ấy đã hy sinh mạng sống vì đất nước.",
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Vi phạm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "違反（いはん）có nghĩa là vi phạm.",
+        "Explanation": "Chỉ việc làm trái luật hoặc quy định. 規則に違反する nghĩa là vi phạm quy định.",
         "UsageNotes": null
       },
       "Examples": {

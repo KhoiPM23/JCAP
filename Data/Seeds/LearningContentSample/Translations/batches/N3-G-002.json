@@ -3,7 +3,9 @@
   "Level": "N3",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "amari-ni-mo",
       "Fields": {
         "Meaning": "Quá, đến mức",
-        "Formation": "あまりに／あまりにも ＋ từ chỉ mức độ, đặc điểm hoặc trạng thái",
-        "Explanation": "Nhấn mạnh mức độ vượt xa bình thường và có thể dẫn tới kết quả ở vế sau.",
-        "UsageNotes": null
+        "Formation": "あまりに／あまりにも ＋ tính từ đuôi い, tính từ đuôi な hoặc động từ",
+        "Explanation": "Đặt trước từ chỉ tính chất hoặc trạng thái để nhấn mạnh mức độ quá cao. Dạng có も nhấn mạnh hơn. Nếu có vế kết quả, hai vế thường nối bằng て／くて.",
+        "UsageNotes": "あまりに và あまりにも đứng trước từ được nhấn mức độ, như あまりにも高い (quá đắt). も có thể lược. Trong ～のあまり, あまり lại đứng sau danh từ chỉ nguyên nhân."
       },
       "Examples": {
         "amari-ni-mo:example:1": "Quần áo ở tiệm này đắt quá nên tôi chẳng mua được gì.",
@@ -27,12 +29,12 @@
       "Fields": {
         "Meaning": "Có, có kèm",
         "Formation": "Danh từ ＋ あり／ありで",
-        "Explanation": "Cho biết một thứ hoặc điều kiện có sẵn. わけあり là cách nói cố định chỉ hàng có lý do đặc biệt, chẳng hạn bị lỗi nhẹ.",
-        "UsageNotes": null
+        "Explanation": "Gắn sau danh từ để báo rằng có sẵn một tiện nghi hoặc điều kiện, thường gặp trên biển báo, tin đăng và thực đơn. 駐車場あり nghĩa là có chỗ đỗ xe.",
+        "UsageNotes": "わけあり chỉ món hàng hoặc trường hợp có tình tiết đặc biệt, chẳng hạn hàng móp bao bì nên được giảm giá."
       },
       "Examples": {
         "ari:example:1": "Căn hộ này có máy lạnh và có thể dọn vào ngay.",
-        "ari:example:2": "Hàng có lý do đặc biệt được bán rẻ hơn một chút."
+        "ari:example:2": "Các mặt hàng ghi «có lý do đặc biệt» được bán rẻ hơn một chút."
       },
       "SourceHash": "f43242a9bb7760b039c72bc0cd72cdbdce24a8cedefc1524b2664f7c43615111"
     },
@@ -41,9 +43,9 @@
       "ExternalId": "aruiwa",
       "Fields": {
         "Meaning": "Hoặc, hoặc cũng có thể",
-        "Formation": "A ＋ あるいは ＋ B",
-        "Explanation": "Nối các lựa chọn hoặc khả năng. Thường gặp trong cách nói hay văn viết trang trọng.",
-        "UsageNotes": null
+        "Formation": "A ＋ あるいは ＋ B\nあるいは ＋ mệnh đề chỉ khả năng",
+        "Explanation": "Nối hai lựa chọn theo nghĩa «hoặc». Khi nêu một khả năng chưa chắc, あるいは có thể đi cùng かもしれない. Thường gặp trong văn viết hoặc lời nói trang trọng.",
+        "UsageNotes": "あるいは thường gặp trong văn viết hoặc lời nói cân nhắc. Nếu hỏi người nghe chọn một trong hai phương án, それとも thường tự nhiên. Khi nêu khả năng chưa chắc, あるいは có thể đi với かもしれない."
       },
       "Examples": {
         "aruiwa:example:1": "Xin liên hệ qua điện thoại hoặc email.",
@@ -58,11 +60,11 @@
         "Meaning": "Không cần phải nói, hiển nhiên",
         "Formation": "Mệnh đề ＋ のは言うまでもない／言うまでもなく ＋ mệnh đề",
         "Explanation": "Nêu điều người nói cho là rõ ràng hoặc ai cũng hiểu.",
-        "UsageNotes": null
+        "UsageNotes": "Dạng ～のは言うまでもない đặt điều hiển nhiên trước mẫu. Dạng 言うまでもなく mở đầu câu để dẫn vào chính điều đó."
       },
       "Examples": {
         "iu-made-mo-nai:example:1": "Sức khỏe quan trọng hơn hết là điều hiển nhiên.",
-        "iu-made-mo-nai:example:2": "Chắc không cần nhắc, nhưng xin hãy tuân thủ hạn chót."
+        "iu-made-mo-nai:example:2": "Chắc không cần nhắc, nhưng xin hãy đảm bảo đúng hạn."
       },
       "SourceHash": "4eb83b2aa1e42eea70302174607d2f09a857416196730594edcd1ab4b8106aa0"
     },
@@ -71,9 +73,9 @@
       "ExternalId": "ikura-temo",
       "Fields": {
         "Meaning": "Dù… đến đâu",
-        "Formation": "いくら ＋ động từ thể て ＋ も／tính từ い dạng くても／danh từ hoặc tính từ な ＋ でも",
-        "Explanation": "Nhấn mạnh kết quả không thay đổi dù mức độ của điều kiện cao đến đâu.",
-        "UsageNotes": null
+        "Formation": "いくら ＋ động từ thể て ＋ も\nいくら ＋ tính từ đuôi い dạng くて ＋ も\nいくら ＋ danh từ hoặc gốc tính từ đuôi な ＋ でも",
+        "Explanation": "Nhấn mạnh rằng dù mức độ, số lần hoặc công sức ở vế trước cao đến đâu thì kết quả hay quyết định ở vế sau vẫn vậy.",
+        "UsageNotes": "Trong mẫu nhượng bộ này, いくら đi với ～ても hoặc ～でも ở vế điều kiện. Ví dụ, いくら安くても và いくら元気でも đều có thể dịch «dù… đến đâu». どんなに～ても cũng thường dùng để nói mức độ."
       },
       "Examples": {
         "ikura-temo:example:1": "Dù tôi nhờ đến mấy, anh ấy cũng không giúp.",

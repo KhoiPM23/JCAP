@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu cách dùng 絶対 theo https://kotobank.jp/word/絶対-87315. Chú thích lỗi cấu trúc trong câu nguồn của 積極的 và thêm ví dụ tự nhiên."
   ],
   "Entries": [
     {
@@ -12,11 +13,11 @@
       "Fields": {
         "Meaning": "Chính phủ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "政府（せいふ）có nghĩa là chính phủ.",
+        "Explanation": "Chỉ bộ máy quản lý và điều hành nhà nước. 政府高官 là quan chức cấp cao của chính phủ.",
         "UsageNotes": null
       },
       "Examples": {
-        "103327": "Anh ấy có quen biết đôi chút với các quan chức cấp cao.",
+        "103327": "Anh ấy có chút quen biết với các quan chức cấp cao của chính phủ.",
         "143078": "Chính phủ đã bị lật đổ."
       },
       "SourceHash": "00dd0b8f02f99fe679c12c7f5259ec059e398e9a5a4991403fd1061537dcaccf"
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Sinh vật, môn sinh học",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "生物（せいぶつ）có nghĩa là sinh vật, môn sinh học.",
+        "Explanation": "Đọc せいぶつ khi chỉ sinh vật hoặc môn sinh học. Cùng chữ 生物 nếu đọc なまもの thường chỉ đồ tươi sống hoặc dễ hỏng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Sự sống, sinh mạng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "生命（せいめい）có nghĩa là sự sống, sinh mạng.",
+        "Explanation": "Chỉ sự sống của sinh vật, hoặc sinh mạng của người hay vật cụ thể. 生命を失う là mất mạng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Sắp xếp, dọn dẹp",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "整理（せいり）có nghĩa là sắp xếp, dọn dẹp.",
+        "Explanation": "Chỉ sắp xếp đồ, giấy tờ hoặc thông tin để có trật tự. 部屋を整理する là sắp xếp, dọn dẹp phòng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Cơn ho, tiếng ho",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "咳（せき）có nghĩa là cơn ho, tiếng ho.",
+        "Explanation": "Chỉ tiếng ho, cơn ho hoặc triệu chứng ho. 咳が出る là bị ho.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Than đá",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "石炭（せきたん）có nghĩa là than đá.",
+        "Explanation": "Chỉ than đá, một loại nhiên liệu hóa thạch. 石炭 và 石油 là than đá và dầu mỏ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,7 +103,7 @@
       "Fields": {
         "Meaning": "Trách nhiệm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "責任（せきにん）có nghĩa là trách nhiệm.",
+        "Explanation": "Chỉ nghĩa vụ phải chịu về công việc hoặc hậu quả của một việc. 責任を負う là chịu trách nhiệm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -117,11 +118,11 @@
       "Fields": {
         "Meaning": "Dầu mỏ, dầu hỏa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "石油（せきゆ）có nghĩa là dầu mỏ, dầu hỏa.",
+        "Explanation": "Chỉ dầu mỏ hoặc các loại dầu thu được từ dầu mỏ tùy ngữ cảnh. Trong cách gọi nhiên liệu cụ thể, 灯油 là dầu hỏa.",
         "UsageNotes": null
       },
       "Examples": {
-        "96717": "Họ đang bơm dầu lên tàu.",
+        "96717": "Họ đang chuyển dầu lên tàu.",
         "143408": "Thế giới đang dần dùng cạn dầu mỏ."
       },
       "SourceHash": "b4bfe751a49fb8141def5a0131f72f8b47914e205a5d337afe137119c486b906"
@@ -132,11 +133,11 @@
       "Fields": {
         "Meaning": "Xã hội, người đời",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "世間（せけん）có nghĩa là xã hội, người đời.",
+        "Explanation": "Chỉ xã hội xung quanh hoặc cách người đời nhìn nhận sự việc. 世間でいう～ nghĩa là điều mà người ta thường gọi là ～.",
         "UsageNotes": null
       },
       "Examples": {
-        "103406": "Anh ấy đúng là người thực sự yêu âm nhạc, như người ta vẫn nói.",
+        "103406": "Anh ấy đúng là một người yêu âm nhạc thực thụ, như cách người ta vẫn nói.",
         "143359": "Hãy chấp nhận xã hội như nó vốn có."
       },
       "SourceHash": "c8808df66db7488fa290b9c0f0d0f4ccae0baa711c1a68979b58cd57e87f073e"
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Thuyết, giả thuyết, quan điểm",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "説（せつ）có nghĩa là thuyết, giả thuyết, quan điểm.",
+        "Explanation": "Chỉ giả thuyết, học thuyết hoặc một lời giải thích chưa chắc đã được chấp nhận. Trong từ ghép, ～説 là thuyết hoặc quan điểm về điều đứng trước.",
         "UsageNotes": null
       },
       "Examples": {
@@ -162,8 +163,8 @@
       "Fields": {
         "Meaning": "Chủ động, tích cực",
         "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "Tính từ đuôi な chỉ sự chủ động. Trong câu đầu, danh từ tự nhiên hơn là 積極性, nghĩa là tính chủ động.",
-        "UsageNotes": null
+        "Explanation": "Miêu tả người chủ động tham gia hoặc tích cực hành động. Câu nguồn đầu dùng 積極的 ở vị trí danh từ. Trong cách dùng chuẩn, vị trí đó phù hợp với 積極性, nghĩa là tính chủ động.",
+        "UsageNotes": "Ví dụ đúng theo mục từ: 彼女は会議で積極的に意見を出す。 → Cô ấy chủ động nêu ý kiến trong cuộc họp."
       },
       "Examples": {
         "118488": "Anh ấy chẳng có chút chủ động nào như bố mình.",
@@ -177,7 +178,7 @@
       "Fields": {
         "Meaning": "Thiết kế",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "設計（せっけい）có nghĩa là thiết kế.",
+        "Explanation": "Chỉ việc lập phương án kỹ thuật hoặc bản thiết kế của công trình, hệ thống hay đồ vật. 設計図 là bản vẽ thiết kế.",
         "UsageNotes": null
       },
       "Examples": {
@@ -191,8 +192,8 @@
       "ExternalId": "fe228bbe40",
       "Fields": {
         "Meaning": "Tuyệt đối, chắc chắn",
-        "PartOfSpeech": "Bổ nghĩa với の",
-        "Explanation": "絶対（ぜったい）có nghĩa là tuyệt đối, chắc chắn.",
+        "PartOfSpeech": "Danh từ, phó từ, bổ nghĩa với の",
+        "Explanation": "Với vai trò phó từ, 絶対 nhấn mạnh sự chắc chắn hoặc dứt khoát. Trong cụm như 絶対の条件, từ này miêu tả điều kiện mang tính tuyệt đối.",
         "UsageNotes": null
       },
       "Examples": {
@@ -206,8 +207,8 @@
       "ExternalId": "65dfe9149d",
       "Fields": {
         "Meaning": "Bộ, cài đặt, tạo kiểu",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "セット（セット）có nghĩa là bộ, cài đặt, tạo kiểu.",
+        "PartOfSpeech": "Danh từ, động từ với する",
+        "Explanation": "Có thể chỉ một bộ đồ, cài đặt thiết bị hoặc tạo kiểu tóc. 目覚ましをセットする là đặt báo thức.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,11 +223,11 @@
       "Fields": {
         "Meaning": "Trang thiết bị, cơ sở vật chất",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "設備（せつび）có nghĩa là trang thiết bị, cơ sở vật chất.",
+        "Explanation": "Chỉ máy móc, thiết bị hoặc cơ sở vật chất phục vụ một công việc. Cũng có thể chỉ việc trang bị hoặc lắp đặt.",
         "UsageNotes": null
       },
       "Examples": {
-        "147390": "Anh chị sẽ phải trả chi phí sử dụng các thiết bị.",
+        "147390": "Xin anh/chị thanh toán chi phí cho các hạng mục trang thiết bị.",
         "209631": "Phòng thí nghiệm đó có trang thiết bị hiện đại nhất."
       },
       "SourceHash": "c3678017809c599f67751916d59cfdf66373c2f430acc8c7fc4aa1b92bfb7c59"
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Tuyệt chủng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "絶滅（ぜつめつ）có nghĩa là tuyệt chủng.",
+        "Explanation": "Chỉ một loài biến mất hoàn toàn hoặc một nhóm không còn tồn tại. ～しつつある diễn tả quá trình vẫn đang diễn ra.",
         "UsageNotes": null
       },
       "Examples": {
@@ -252,7 +253,7 @@
       "Fields": {
         "Meaning": "Tiết kiệm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "節約（せつやく）có nghĩa là tiết kiệm.",
+        "Explanation": "Chỉ việc giảm lượng tiền, thời gian hoặc tài nguyên sử dụng. 時間を節約する là tiết kiệm thời gian.",
         "UsageNotes": null
       },
       "Examples": {
@@ -267,7 +268,7 @@
       "Fields": {
         "Meaning": "Trách, đổ lỗi",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "責める（せめる）có nghĩa là trách, đổ lỗi.",
+        "Explanation": "Chỉ việc trách cứ ai về lỗi hoặc điều lẽ ra có thể làm khác. Dùng với người bị trách hoặc sự việc bị trách.",
         "UsageNotes": null
       },
       "Examples": {
@@ -282,12 +283,12 @@
       "Fields": {
         "Meaning": "Điều thiện, điều tốt",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "善（ぜん）có nghĩa là điều thiện, điều tốt.",
+        "Explanation": "Chỉ điều tốt về mặt đạo đức. 善悪 là thiện và ác.",
         "UsageNotes": null
       },
       "Examples": {
         "85570": "Cái đẹp chưa chắc đã là cái thiện.",
-        "181522": "Bản thân cạnh tranh chẳng thiện cũng chẳng ác."
+        "181522": "Bản thân sự cạnh tranh không tốt cũng không xấu."
       },
       "SourceHash": "2ce784160f8357f6baddfe7d1bfcf2ef9622f8ffb906be0e5a827a9794d4e8bd"
     },
@@ -297,12 +298,12 @@
       "Fields": {
         "Meaning": "Toàn bộ, tất cả",
         "PartOfSpeech": "Tiền tố",
-        "Explanation": "全（ぜん）có nghĩa là toàn bộ, tất cả.",
+        "Explanation": "Đứng trước danh từ để nói toàn bộ, như 全新聞. Trong 全２巻, đứng trước số lượng để cho biết tổng cộng có hai tập.",
         "UsageNotes": null
       },
       "Examples": {
-        "140800": "Tất cả các báo đều đưa tin đậm về vụ việc đó.",
-        "209680": "Bộ từ điển gồm hai tập."
+        "140800": "Tất cả các tờ báo đều đưa tin nổi bật về vụ việc đó.",
+        "209680": "Bộ từ điển đó gồm cả thảy hai tập."
       },
       "SourceHash": "b848829c6f41fae2afe2c97e1d78907f695051520a01bab17a8d4e628b85b49e"
     }

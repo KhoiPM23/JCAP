@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu các nghĩa và từ loại của さっぱり theo https://kotobank.jp/word/さっぱり-3211309, phân biệt 覚ます và 覚める theo https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf#page=43. Bổ sung ví dụ song ngữ cho さて. Mục không có câu ví dụ từ nguồn: さて."
   ],
   "Entries": [
     {
@@ -12,11 +13,11 @@
       "Fields": {
         "Meaning": "Chỗ ngồi, ghế",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "座席（ざせき）có nghĩa là chỗ ngồi, ghế.",
+        "Explanation": "Chỉ ghế hoặc vị trí dành để ngồi, chẳng hạn trên tàu, trong rạp hoặc trên máy bay.",
         "UsageNotes": null
       },
       "Examples": {
-        "170832": "Anh chị có thể ngồi sát vào một chút được không?",
+        "170832": "Anh/chị có thể dịch vào một chút cho sát nhau được không ạ?",
         "184096": "Xin đặt túi dưới ghế."
       },
       "SourceHash": "27dec6b755e4857a5869955e60dd428cd8275553b7243f79b32833a68be8c795"
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Rủ, mời, lôi cuốn",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "誘う（さそう）có nghĩa là rủ, mời, lôi cuốn.",
+        "Explanation": "Chỉ việc rủ ai tham gia cùng hoặc việc một điều gì đó khiến mình bị cuốn theo. ～に誘われて có thể chỉ tác nhân khiến một hành động xảy ra.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,12 +43,12 @@
       "Fields": {
         "Meaning": "Tiền giấy, tờ tiền",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "札（さつ）có nghĩa là tiền giấy, tờ tiền.",
+        "Explanation": "Đọc さつ khi chỉ tờ tiền giấy, như 千円札. Cùng chữ 札 khi đọc ふだ thường chỉ thẻ, nhãn hoặc miếng biển nhỏ.",
         "UsageNotes": null
       },
       "Examples": {
         "140762": "Xin đổi hết thành các tờ 20 đô la.",
-        "236120": "Anh chị đổi giúp tờ 1.000 yên này được không?"
+        "236120": "Anh/chị có thể đổi lẻ tờ 1.000 yên này giúp tôi được không ạ?"
       },
       "SourceHash": "793f25753259fb4251a0b13fe9696563073ad1e9f4c29d65049fac70da334e06"
     },
@@ -57,11 +58,11 @@
       "Fields": {
         "Meaning": "Nhà văn, tác giả",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "作家（さっか）có nghĩa là nhà văn, tác giả.",
+        "Explanation": "Thông thường chỉ nhà văn hoặc người viết tác phẩm. Có thể dùng với tên lĩnh vực, như 陶芸作家, nghệ nhân sáng tác đồ gốm.",
         "UsageNotes": null
       },
       "Examples": {
-        "97933": "Họ cho rằng nhà văn đó thuộc hàng đầu.",
+        "97933": "Họ coi nhà văn đó là một tác giả hàng đầu.",
         "210512": "Chúng tôi biết rõ nhà văn đó."
       },
       "SourceHash": "a275a2cf7a574d329864ef9f7b1272bc4834cddecb536261fdd6982be6352886"
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Sáng tác nhạc, soạn nhạc",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "作曲（さっきょく）có nghĩa là sáng tác nhạc, soạn nhạc.",
+        "Explanation": "Chỉ việc tạo ra phần nhạc của một ca khúc hoặc tác phẩm âm nhạc. 作詞 là viết lời, còn 作曲 là soạn nhạc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Sơ qua, đại khái",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "ざっと（ざっと）có nghĩa là sơ qua, đại khái.",
+        "Explanation": "Dùng khi làm qua một lượt hoặc ước tính số lượng. ざっと目を通す là đọc lướt, ざっと百人 là khoảng một trăm người.",
         "UsageNotes": null
       },
       "Examples": {
@@ -101,9 +102,9 @@
       "ExternalId": "e4e0df7a25",
       "Fields": {
         "Meaning": "Sảng khoái, thanh nhẹ, hoàn toàn không",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "Có thể chỉ cảm giác sảng khoái hoặc vị thanh nhẹ. Đi với phủ định, từ này có nghĩa hoàn toàn không.",
-        "UsageNotes": null
+        "PartOfSpeech": "Phó từ, động từ với する",
+        "Explanation": "Chỉ sự sảng khoái, gọn gàng hoặc vị thanh nhẹ. Khi đi với phủ định hoặc câu có ý phủ định, như さっぱり分からない, từ này có nghĩa là hoàn toàn không hiểu.",
+        "UsageNotes": "Ví dụ bổ sung: シャワーを浴びてさっぱりした。 → Tắm xong tôi thấy sảng khoái."
       },
       "Examples": {
         "160868": "Mấy việc kiểu này tôi chẳng rành chút nào.",
@@ -116,9 +117,9 @@
       "ExternalId": "94c462cd78",
       "Fields": {
         "Meaning": "Nào, vậy thì, sau đây",
-        "PartOfSpeech": "Liên từ, Thán từ",
-        "Explanation": "さて（さて）có nghĩa là nào, vậy thì, sau đây.",
-        "UsageNotes": null
+        "PartOfSpeech": "Liên từ, thán từ",
+        "Explanation": "Thường đứng đầu câu để bắt đầu một việc, lấy lại mạch nói hoặc chuyển sang chủ đề khác.",
+        "UsageNotes": "Ví dụ bổ sung: さて、次の話題に移りましょう。 → Nào, chúng ta chuyển sang chủ đề tiếp theo nhé."
       },
       "Examples": {},
       "SourceHash": "34c18ab4473d871cc993f40146e8c84185e5a7e560c3e12394fc13b556c05b31"
@@ -129,7 +130,7 @@
       "Fields": {
         "Meaning": "Sa mạc",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "砂漠（さばく）có nghĩa là sa mạc.",
+        "Explanation": "Chỉ vùng rất khô, ít mưa và thưa thớt thực vật. 砂漠 có thể là vùng cát hoặc vùng đá khô hạn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -144,11 +145,11 @@
       "Fields": {
         "Meaning": "Phân biệt đối xử",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "差別（さべつ）có nghĩa là phân biệt đối xử.",
+        "Explanation": "Chỉ sự đối xử bất công hoặc bất bình đẳng dựa trên một đặc điểm hay tiêu chí nào đó. 人種差別 là phân biệt chủng tộc.",
         "UsageNotes": null
       },
       "Examples": {
-        "144387": "Phân biệt đối xử vì chủng tộc là sai.",
+        "144387": "Phân biệt đối xử với người khác vì chủng tộc là sai.",
         "209436": "Tuần lễ đó không liên quan gì đến việc phân biệt đối xử."
       },
       "SourceHash": "22a41b68b5480be32b6d874a3c2fb418077b7a5591351fc9e910f053e9f67620"
@@ -159,11 +160,11 @@
       "Fields": {
         "Meaning": "Phép tắc, nghi thức",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "作法（さほう）có nghĩa là phép tắc, nghi thức.",
+        "Explanation": "Chỉ phép tắc ứng xử hoặc cách thực hiện một nghi thức. 食事の作法 là phép tắc khi ăn uống.",
         "UsageNotes": null
       },
       "Examples": {
-        "97295": "Họ bực vì cách cư xử thiếu phép tắc của bạn.",
+        "97295": "Họ bực vì bạn cư xử thiếu phép tắc.",
         "106822": "Cách cư xử của anh ấy còn vụng về."
       },
       "SourceHash": "2d9bb79df1d9b8b467e6f1591431add32cd67900f098c7ff0b8bd9586db6c0d7"
@@ -174,7 +175,7 @@
       "Fields": {
         "Meaning": "Đa dạng, đủ loại",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "様々（さまざま）có nghĩa là đa dạng, đủ loại.",
+        "Explanation": "Diễn tả sự đa dạng về loại, hình thức hoặc cách làm. 様々な + danh từ nghĩa là nhiều loại hoặc nhiều dạng khác nhau.",
         "UsageNotes": null
       },
       "Examples": {
@@ -189,7 +190,7 @@
       "Fields": {
         "Meaning": "Đánh thức, làm tỉnh",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "覚ます（さます）có nghĩa là đánh thức, làm tỉnh.",
+        "Explanation": "Tha động từ chỉ việc làm cho ai tỉnh giấc hoặc lấy lại sự tỉnh táo. 目を覚ます là tỉnh giấc, 酔いを覚ます là làm cho tỉnh rượu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -204,11 +205,11 @@
       "Fields": {
         "Meaning": "Tỉnh giấc, tỉnh lại",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "覚める（さめる）có nghĩa là tỉnh giấc, tỉnh lại.",
+        "Explanation": "Tự động từ chỉ tỉnh giấc, tỉnh rượu hoặc thoát khỏi trạng thái mê muội. 目が覚める là tỉnh giấc.",
         "UsageNotes": null
       },
       "Examples": {
-        "79956": "Tôi đang tỉnh.",
+        "79956": "Tôi tỉnh rồi.",
         "212165": "Tiếng động đó khiến cô ấy tỉnh giấc."
       },
       "SourceHash": "fee37b390b41658413930cf82fe3dbe231fe2bb0789c20acbe8156d6ae50f7c0"
@@ -217,14 +218,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ec257ddb78",
       "Fields": {
-        "Meaning": "Trái và phải, chi phối",
+        "Meaning": "Bên trái và bên phải, chi phối",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "左右（さゆう）có nghĩa là trái và phải, chi phối.",
+        "Explanation": "Là danh từ chỉ hai phía trái và phải. 左右する là chi phối hoặc ảnh hưởng đến kết quả.",
         "UsageNotes": null
       },
       "Examples": {
         "101824": "Anh ấy tức giận lắc đầu qua lại.",
-        "150958": "Hãy nghiến răng qua lại sang hai bên."
+        "150958": "Xin chà hai hàm răng qua lại theo chiều ngang."
       },
       "SourceHash": "bd807ecc4bc28488131ba0d55f7f1c7599afb15ae79003c7f206a024da42496b"
     },
@@ -234,7 +235,7 @@
       "Fields": {
         "Meaning": "Đĩa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "皿（さら）có nghĩa là đĩa.",
+        "Explanation": "Chỉ vật đựng thức ăn có dạng đĩa. お皿 là cách nói lịch sự hoặc cách gọi thường gặp trong đời sống.",
         "UsageNotes": null
       },
       "Examples": {
@@ -249,7 +250,7 @@
       "Fields": {
         "Meaning": "Hơn nữa, thêm, càng",
         "PartOfSpeech": "Phó từ, Liên từ",
-        "Explanation": "更に（さらに）có nghĩa là hơn nữa, thêm, càng.",
+        "Explanation": "Bổ nghĩa để chỉ mức tăng thêm hoặc ý bổ sung. 更に高い là còn cao hơn, còn 更に đứng đầu câu có thể dịch là hơn nữa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -264,7 +265,7 @@
       "Fields": {
         "Meaning": "Khỉ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "猿（さる）có nghĩa là khỉ.",
+        "Explanation": "Chỉ khỉ. 猿にバナナを食べさせる nghĩa là cho khỉ ăn chuối.",
         "UsageNotes": null
       },
       "Examples": {
@@ -279,12 +280,12 @@
       "Fields": {
         "Meaning": "Rời đi, qua đi",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "去る（さる）có nghĩa là rời đi, qua đi.",
+        "Explanation": "Chỉ việc rời một nơi hoặc một giai đoạn đã qua. 場所を去る là rời nơi đó, còn 時代が去る là thời đại qua đi.",
         "UsageNotes": null
       },
       "Examples": {
         "174604": "Thời vàng son đã qua và sẽ không bao giờ trở lại.",
-        "235915": "Năm 1900, ông ấy rời nước Anh và không bao giờ quay lại."
+        "235915": "Năm 1900, ông ấy rời nước Anh và từ đó không bao giờ quay lại."
       },
       "SourceHash": "e242378e54f7649d62c1ba5a715294d42c3db3e681f6ce4c36cf138be5ea02ad"
     },
@@ -294,7 +295,7 @@
       "Fields": {
         "Meaning": "Sự náo động, ầm ĩ",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "騒ぎ（さわぎ）có nghĩa là sự náo động, ầm ĩ.",
+        "Explanation": "Chỉ sự ồn ào, xôn xao hoặc vụ việc gây náo động. 騒ぎになる là trở thành chuyện khiến nhiều người xôn xao.",
         "UsageNotes": null
       },
       "Examples": {

@@ -3,17 +3,18 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu ガス https://kotobank.jp/word/瓦斯-462501 và cách viết かたい https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf#page=16. Mục không có câu ví dụ từ nguồn: ガス."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "376ccb94c4",
       "Fields": {
-        "Meaning": "Khí, gas",
+        "Meaning": "Khí, khí đốt (gas)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Chỉ khí, thường là khí đốt trong sinh hoạt. Xăng là ガソリン.",
-        "UsageNotes": null
+        "Explanation": "Có thể chỉ chất khí nói chung hoặc khí đốt dùng làm nhiên liệu. ガスコンロ là bếp ga. ガソリン là xăng.",
+        "UsageNotes": "Ví dụ minh họa: ガスコンロでお湯を沸かします。 – Tôi đun nước bằng bếp ga."
       },
       "Examples": {},
       "SourceHash": "cd158a2d08ec501978ed5bf186ab0e323a03ae6725315cfc924402b2035950f8"
@@ -55,7 +56,7 @@
         "Meaning": "Cứng, chắc",
         "PartOfSpeech": "Tính từ đuôi い",
         "Explanation": "堅い（かたい）có nghĩa là cứng, chắc.",
-        "UsageNotes": null
+        "UsageNotes": "Cách viết かたい tùy ngữ cảnh. Với kim cương thường dùng 硬い. Khi nói miếng thịt dai, có thể dịch かたい là «dai»."
       },
       "Examples": {
         "203870": "Kim cương vốn rất cứng.",
@@ -84,12 +85,12 @@
       "Fields": {
         "Meaning": "Dọn dẹp, thu xếp",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "片付ける（かたづける）có nghĩa là dọn dẹp, thu xếp.",
+        "Explanation": "Dùng khi dọn đồ cho gọn hoặc giải quyết công việc cho xong. おもちゃを片付ける là dọn đồ chơi.",
         "UsageNotes": null
       },
       "Examples": {
         "227490": "Hãy dọn đồ chơi đi.",
-        "234456": "Việc đầu tiên sáng mai là tôi sẽ dọn cái đó."
+        "234456": "Sáng mai tôi sẽ xử lý việc đó đầu tiên."
       },
       "SourceHash": "8e900360c1e64427caf5931cd994625b1eabb84e559c9b6dad4f5c5c6ab9c179"
     },
@@ -129,11 +130,11 @@
       "Fields": {
         "Meaning": "Dáng vẻ, vẻ ngoài, tư thế",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "かっこう（かっこう）có nghĩa là dáng vẻ, vẻ ngoài, tư thế.",
+        "Explanation": "Chỉ dáng vẻ hoặc tư thế. 格好がいい có thể khen ai đó trông bảnh hoặc ngầu.",
         "UsageNotes": null
       },
       "Examples": {
-        "200600": "Trông tôi nhếch nhác đến mức chẳng muốn ai nhìn thấy.",
+        "200600": "Trông nhếch nhác thế này thì chẳng muốn để ai thấy đâu.",
         "230839": "Cậu bé kia trông bảnh lắm."
       },
       "SourceHash": "96a0770be96fece9efa8f0e00e61652c1b51314899ef1e2c2d5e76b61e0aa86d"
@@ -144,7 +145,7 @@
       "Fields": {
         "Meaning": "Vợ tôi, nhà tôi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Cách gọi vợ mình, mang sắc thái truyền thống. Không dịch là nội trợ trong hai ví dụ.",
+        "Explanation": "Cách gọi vợ mình, có sắc thái truyền thống.",
         "UsageNotes": null
       },
       "Examples": {
@@ -174,7 +175,7 @@
       "Fields": {
         "Meaning": "Chắc chắn, nhất định",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "必ず（かならず）có nghĩa là chắc chắn, nhất định.",
+        "Explanation": "Nhấn mạnh sự chắc chắn. Trong cấu trúc chỉ điều kiện lặp lại, có thể dịch là «cứ … là lại …».",
         "UsageNotes": null
       },
       "Examples": {
@@ -188,8 +189,8 @@
       "ExternalId": "be3dacfc93",
       "Fields": {
         "Meaning": "Cô ấy, bạn gái",
-        "PartOfSpeech": "Đại từ",
-        "Explanation": "彼女（かのじょ）có nghĩa là cô ấy, bạn gái.",
+        "PartOfSpeech": "Đại từ, danh từ",
+        "Explanation": "Khi thay tên người nữ, 彼女 nghĩa là «cô ấy». Khi chỉ người đang hẹn hò, nghĩa là «bạn gái».",
         "UsageNotes": null
       },
       "Examples": {
@@ -279,7 +280,7 @@
       "Fields": {
         "Meaning": "Kính, thủy tinh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ガラス（ガラス）có nghĩa là kính, thủy tinh.",
+        "Explanation": "Chỉ vật liệu thủy tinh hoặc tấm kính làm từ vật liệu đó. フロントガラス là kính chắn gió phía trước xe.",
         "UsageNotes": null
       },
       "Examples": {
@@ -293,8 +294,8 @@
       "ExternalId": "0963c50b58",
       "Fields": {
         "Meaning": "Anh ấy, bạn trai",
-        "PartOfSpeech": "Đại từ",
-        "Explanation": "彼（かれ）có nghĩa là anh ấy, bạn trai.",
+        "PartOfSpeech": "Đại từ, danh từ",
+        "Explanation": "Có thể thay tên một người nam hoặc chỉ bạn trai tùy ngữ cảnh. 前の彼 thường nghĩa là bạn trai cũ.",
         "UsageNotes": null
       },
       "Examples": {

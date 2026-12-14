@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu ～ても tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00107/ja/render.do và cách diễn đạt mong muốn tại https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201507.html.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu で／からできている tại https://www.japanesejlpt.com/learn-japanese/n4-grammar/de-kara-dekite-iru/ và ようとする tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00017/ja/render.do."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "de-dekiru-kara-dekiru",
       "Fields": {
         "Meaning": "Được làm bằng, được làm từ",
-        "Formation": "Vật liệu ＋ でできる／nguyên liệu ＋ からできる",
-        "Explanation": "で thường chỉ vật liệu còn nhận ra được. から thường chỉ nguyên liệu ban đầu đã biến đổi.",
-        "UsageNotes": null
+        "Formation": "Vật liệu ＋ でできる／でできている\nNguyên liệu ＋ からできる／からできている",
+        "Explanation": "で thường nêu vật liệu tạo nên thành phẩm. から thường nêu nguyên liệu gốc đã qua biến đổi. ～できている mô tả vật đã hình thành và đang tồn tại ở trạng thái đó.",
+        "UsageNotes": "で thường nêu chất liệu còn nhận ra được ở thành phẩm, như 革でできている (làm bằng da). から thường nêu nguyên liệu đã qua biến đổi, như 米からできている (làm từ gạo). Khi mô tả cấu tạo của một vật đã làm xong, dùng できている."
       },
       "Examples": {
         "de-dekiru-kara-dekiru:example:1": "Cái bàn này được làm bằng gỗ.",
@@ -26,9 +28,9 @@
       "ExternalId": "dewa-nai-ka",
       "Fields": {
         "Meaning": "Chẳng phải… sao, đấy chứ",
-        "Formation": "Thể thông thường ＋ ではないか (danh từ và tính từ な bỏ だ)",
-        "Explanation": "Dùng để nêu nhận định dưới dạng câu hỏi tu từ hoặc nhấn mạnh điều người nghe có thể công nhận.",
-        "UsageNotes": null
+        "Formation": "Danh từ hoặc gốc tính từ な ＋ ではないか\nĐộng từ hoặc tính từ い thể thường ＋ ではないか",
+        "Explanation": "Dùng để xác nhận, hỏi tu từ hoặc nhấn mạnh đánh giá. Sau một câu khẳng định, như 君にもできるではないか, cả câu khẳng định khả năng của người nghe với sắc thái nhấn mạnh.",
+        "UsageNotes": "じゃないか là dạng rút gọn, thường dùng trong hội thoại thân mật."
       },
       "Examples": {
         "dewa-nai-ka:example:1": "Đây chẳng phải là một vấn đề lớn sao?",
@@ -41,9 +43,9 @@
       "ExternalId": "te-hoshii",
       "Fields": {
         "Meaning": "Muốn ai làm hoặc đừng làm gì",
-        "Formation": "Người thực hiện ＋ に ＋ động từ thể て／ないで ＋ ほしい",
-        "Explanation": "Bày tỏ mong muốn của người nói về hành động của người khác.",
-        "UsageNotes": null
+        "Formation": "Người được mong thực hiện ＋ に ＋ động từ thể て ＋ ほしい\nĐộng từ thể ない ＋ でほしい: mong đừng làm",
+        "Explanation": "Diễn tả mong muốn của người nói về việc người khác làm hoặc không làm. Có thể lược bỏ người thực hiện khi đã rõ.",
+        "UsageNotes": "～たい nói mong muốn tự mình làm. ～てほしい nói muốn người khác làm hoặc muốn điều gì đó xảy ra."
       },
       "Examples": {
         "te-hoshii:example:1": "Tôi muốn bạn đến sớm vào ngày mai.",
@@ -57,12 +59,12 @@
       "Fields": {
         "Meaning": "Thử làm xem",
         "Formation": "Động từ thể て ＋ みる",
-        "Explanation": "Thử thực hiện một việc để biết kết quả hoặc cảm nhận ra sao.",
-        "UsageNotes": null
+        "Explanation": "Thử một hành động để biết kết quả hoặc trải nghiệm. みる ở đây thường viết bằng kana, như 食べてみる (ăn thử).",
+        "UsageNotes": "みる trong mẫu thường viết bằng kana, như 着てみる (mặc thử), vì nó nêu việc thử để xem kết quả. ～ようとする thường nhấn vào nỗ lực hoặc ý định thực hiện hành động."
       },
       "Examples": {
         "te-miru:example:1": "Tôi sẽ ăn thử ramen ở quán này.",
-        "te-miru:example:2": "Tôi đã thử mang đôi giày mới."
+        "te-miru:example:2": "Tôi đã thử đi đôi giày mới."
       },
       "SourceHash": "2712489b86e8061c92c368c4f328db9c83c5f4a0af624dd58fb5f880f775baf5"
     },
@@ -71,9 +73,9 @@
       "ExternalId": "temo",
       "Fields": {
         "Meaning": "Dù, cho dù",
-        "Formation": "Động từ thể て ＋ も／tính từ い dạng くても／danh từ hoặc tính từ な ＋ でも",
-        "Explanation": "Cho biết kết quả vẫn giữ nguyên dù điều kiện ở vế trước xảy ra.",
-        "UsageNotes": null
+        "Formation": "Động từ thể て ＋ も\nTính từ い: bỏ い ＋ くても\nDanh từ hoặc gốc tính từ な ＋ でも",
+        "Explanation": "Nêu kết quả hoặc quyết định vẫn đúng dù điều kiện ở vế trước xảy ra. Điều kiện có thể là giả định hoặc điều được nhắc lại.",
+        "UsageNotes": "Với phủ định, có thể gặp ～なくても, như 食べなくても (dù không ăn)."
       },
       "Examples": {
         "temo:example:1": "Dù trời mưa, trận đấu vẫn diễn ra.",

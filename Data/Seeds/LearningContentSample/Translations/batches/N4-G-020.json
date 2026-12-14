@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu lời nhờ tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00096/ja/render.do, ～ておく tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00093/ja/render.do và ～てくる tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00084/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu ba dạng ところ với Japan Foundation tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00036/ja/render.do."
   ],
   "Entries": [
     {
@@ -12,12 +14,12 @@
       "Fields": {
         "Meaning": "Có thể vui lòng làm giúp tôi không?",
         "Formation": "Động từ thể て ＋ いただけませんか",
-        "Explanation": "Dạng yêu cầu trang trọng, hỏi người nghe có thể làm giúp một việc hay không.",
-        "UsageNotes": null
+        "Explanation": "Dùng để lịch sự nhờ người nghe làm một việc có ích cho mình. ～いただけませんか là dạng nghi vấn phủ định của thể khả năng いただける.",
+        "UsageNotes": "Có thể mở đầu bằng すみません để lời nhờ tự nhiên hơn. Khi xin phép cho chính mình làm, dùng dạng sai khiến như ～させていただけませんか."
       },
       "Examples": {
-        "te-itadakemasen-ka:example:1": "Xin lỗi, anh chị có thể đợi một chút được không ạ?",
-        "te-itadakemasen-ka:example:2": "Anh chị có thể chỉ tôi cách đọc chữ kanji này được không ạ?"
+        "te-itadakemasen-ka:example:1": "Xin lỗi, anh/chị có thể đợi một chút được không ạ?",
+        "te-itadakemasen-ka:example:2": "Anh/chị có thể chỉ tôi cách đọc chữ Hán này được không ạ?"
       },
       "SourceHash": "da94eab1891717233ce974c11496bc9b24ccbe488461fa54ddd333c66fc4f6d7"
     },
@@ -25,10 +27,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "teiru-tokoro",
       "Fields": {
-        "Meaning": "Đang đúng lúc làm gì",
-        "Formation": "Động từ thể て ＋ いるところだ／いるところに",
-        "Explanation": "Nhấn mạnh hành động đang diễn ra ngay lúc nói hoặc lúc sự việc khác xen vào.",
-        "UsageNotes": null
+        "Meaning": "Đang làm, đúng lúc đang làm",
+        "Formation": "Động từ thể て ＋ いるところだ／いるところです\nĐộng từ thể て ＋ いるところに ＋ sự việc khác",
+        "Explanation": "Nhấn vào giai đoạn đang diễn ra. ～ているところに có thể chỉ lúc một sự việc khác xảy đến đúng khi hành động đang diễn ra.",
+        "UsageNotes": "Ba dạng tương ứng với ba thời điểm: ～るところ là sắp làm, ～ているところ là đang làm, ～たところ là vừa làm xong. ～ているところ thường dùng với 今 hoặc ちょうど để nhấn đúng thời điểm đang làm."
       },
       "Examples": {
         "teiru-tokoro:example:1": "Bây giờ tôi đang nấu bữa tối.",
@@ -40,13 +42,13 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "te-oku",
       "Fields": {
-        "Meaning": "Làm trước, chuẩn bị sẵn",
+        "Meaning": "Làm trước, chuẩn bị sẵn, cứ để nguyên",
         "Formation": "Động từ thể て ＋ おく",
-        "Explanation": "Thực hiện trước để phục vụ mục đích sau hoặc giữ trạng thái để dùng về sau.",
-        "UsageNotes": null
+        "Explanation": "Diễn tả việc chủ động làm trước để chuẩn bị, hoặc giữ một trạng thái cho một mục đích về sau.",
+        "UsageNotes": "Ví dụ cách dùng giữ nguyên trạng thái: 窓は開けておいてください。 – Xin cứ để cửa sổ mở."
       },
       "Examples": {
-        "te-oku:example:1": "Mai có bài thi nên tối nay tôi sẽ học trước.",
+        "te-oku:example:1": "Mai có bài thi nên tối nay tôi sẽ ôn bài trước.",
         "te-oku:example:2": "Tôi đã dọn phòng trước khi khách đến."
       },
       "SourceHash": "98506a1d061e691b1954bc4aad799f3d27255ac0c39320584aa9a1f8d0800bfa"
@@ -55,14 +57,14 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "te-kuru",
       "Fields": {
-        "Meaning": "Làm rồi quay lại, dần trở nên đến hiện tại",
+        "Meaning": "Đi làm rồi quay lại, dần thay đổi cho đến mốc đang xét",
         "Formation": "Động từ thể て ＋ くる",
-        "Explanation": "Có thể chỉ việc đi làm rồi quay về hoặc sự thay đổi tiến triển đến mốc hiện tại.",
-        "UsageNotes": null
+        "Explanation": "Có thể nói đi làm một việc rồi quay về, hoặc một sự thay đổi diễn tiến từ trước đến hiện tại hay mốc đang xét.",
+        "UsageNotes": "Đối chiếu 買ってくる (đi mua rồi quay về) với 買っていく (mua rồi đi tiếp hoặc mang đi)."
       },
       "Examples": {
         "te-kuru:example:1": "Tôi đi mua bánh mì một lát rồi về.",
-        "te-kuru:example:2": "Trời đã dần ấm lên rồi nhỉ."
+        "te-kuru:example:2": "Trời đang dần ấm lên rồi nhỉ."
       },
       "SourceHash": "a0a83af61e54d117ee6640527e555cea9591ba099a2ae88799499ec913d34857"
     },
@@ -71,13 +73,13 @@
       "ExternalId": "te-kurete-arigatou",
       "Fields": {
         "Meaning": "Cảm ơn vì đã làm gì",
-        "Formation": "Động từ thể て ＋ くれて ＋ ありがとう／ありがとうございました",
+        "Formation": "Động từ thể て ＋ くれて ＋ ありがとう／ありがとうございます／ありがとうございました",
         "Explanation": "Cảm ơn người đã làm việc có ích cho mình hoặc phía mình.",
-        "UsageNotes": null
+        "UsageNotes": "Với người cần thể hiện sự tôn trọng, có thể dùng ～てくださってありがとうございます."
       },
       "Examples": {
         "te-kurete-arigatou:example:1": "Cảm ơn bạn đã đến.",
-        "te-kurete-arigatou:example:2": "Cảm ơn anh chị đã giúp đỡ."
+        "te-kurete-arigatou:example:2": "Cảm ơn anh/chị đã giúp tôi."
       },
       "SourceHash": "8d3b6269aab3dc7a55f535e836fcb427c1cf92db30e86890fe7ee8365852b63a"
     }

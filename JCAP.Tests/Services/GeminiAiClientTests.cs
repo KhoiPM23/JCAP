@@ -422,5 +422,93 @@ namespace JCAP.Tests.Services
                 Assert.False(genCfg2.TryGetProperty("responseSchema", out _));
             }
         }
+
+        [Fact]
+        public async Task GenerateAsync_CircularLinkedList_StartsAtPinnedModelEvenIfCoolingAndStopsAfterSecondFailureOfStartNode()
+        {
+            var tracker = new GeminiModelCooldownTracker();
+            tracker.MarkCooldown("gemini-3.1-flash-lite", TimeSpan.FromMinutes(5));
+
+            var handler = new StubHttpMessageHandler(req =>
+            {
+                var uri = req.RequestUri!.AbsolutePath;
+                if (uri.Contains("gemini-3-flash-preview"))
+                {
+                    return new HttpResponseMessage(HttpStatusCode.BadRequest)
+                    {
+                        Content = new StringContent("bad request", Encoding.UTF8, "application/json")
+                    };
+                }
+
+                return new HttpResponseMessage(HttpStatusCode.ServiceUnavailable)
+                {
+                    Content = new StringContent("503 overloaded", Encoding.UTF8, "application/json")
+                };
+            });
+
+            var client = CreateClient(handler, cooldownTracker: tracker);
+            var req = AiRequest.CreateJson("sys", "turn 2");
+            req.PreferredModel = "gemini-3.1-flash-lite";
+            req.FallbackOnAnyError = true;
+
+            var res = await client.GenerateAsync(req);
+
+            Assert.False(res.IsSuccess);
+            Assert.Equal(
+                new[]
+                {
+                    "gemini-3.1-flash-lite",
+                    "gemini-3-flash-preview",
+                    "gemini-3.5-flash-lite",
+                    "gemini-3.1-flash-lite"
+                },
+                handler.RequestedModels);
+        }
+
+        [Fact]
+        public async Task GenerateAsync_CircularLinkedList_RecoversOnSecondAttemptOfStartNodeAfterWrapAround()
+        {
+            var tracker = new GeminiModelCooldownTracker();
+            tracker.MarkCooldown("gemini-3.1-flash-lite", TimeSpan.FromMinutes(5));
+
+            var startModelAttempts = 0;
+            var handler = new StubHttpMessageHandler(req =>
+            {
+                var uri = req.RequestUri!.AbsolutePath;
+                if (uri.Contains("gemini-3.1-flash-lite"))
+                {
+                    startModelAttempts++;
+                    if (startModelAttempts == 2)
+                    {
+                        return new HttpResponseMessage(HttpStatusCode.OK)
+                        {
+                            Content = new StringContent(GeminiSuccessJson("{\"ok\":\"second-loop\"}"), Encoding.UTF8, "application/json")
+                        };
+                    }
+                }
+
+                return new HttpResponseMessage(HttpStatusCode.ServiceUnavailable);
+            });
+
+            var client = CreateClient(handler, cooldownTracker: tracker);
+            var req = AiRequest.CreateJson("sys", "turn 2");
+            req.PreferredModel = "gemini-3.1-flash-lite";
+            req.FallbackOnAnyError = true;
+
+            var res = await client.GenerateAsync(req);
+
+            Assert.True(res.IsSuccess);
+            Assert.Equal("gemini-3.1-flash-lite", res.ModelUsed);
+            Assert.Equal("{\"ok\":\"second-loop\"}", res.Content);
+            Assert.Equal(
+                new[]
+                {
+                    "gemini-3.1-flash-lite",
+                    "gemini-3-flash-preview",
+                    "gemini-3.5-flash-lite",
+                    "gemini-3.1-flash-lite"
+                },
+                handler.RequestedModels);
+        }
     }
 }

@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Làm rõ nghĩa của ダイヤ theo ngữ cảnh và thêm câu dùng だが ở đầu câu."
   ],
   "Entries": [
     {
@@ -12,11 +13,11 @@
       "Fields": {
         "Meaning": "Cuộc chiến lớn, thế chiến",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "大戦（たいせん）có nghĩa là cuộc chiến lớn, thế chiến.",
+        "Explanation": "Chỉ cuộc chiến có quy mô lớn. 世界大戦 là thế chiến. 大戦中 có thể hiểu là trong thời thế chiến nếu ngữ cảnh đã xác định cuộc chiến.",
         "UsageNotes": null
       },
       "Examples": {
-        "231180": "Gia đình đó bắt đầu thịnh vượng từ thời chiến tranh."
+        "231180": "Gia đình kia bắt đầu thịnh vượng từ thời đại chiến."
       },
       "SourceHash": "10ad26228921195ef06f2b71f1d509cead9a7eb6eba54123392f8f14641c681c"
     },
@@ -26,12 +27,12 @@
       "Fields": {
         "Meaning": "Thái độ, cách cư xử",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "態度（たいど）có nghĩa là thái độ, cách cư xử.",
+        "Explanation": "Chỉ cách hành xử, thái độ hoặc lập trường thể hiện ra ngoài. ～な態度で là với thái độ như thế nào.",
         "UsageNotes": null
       },
       "Examples": {
         "112188": "Anh ấy nói điều đó với vẻ kiểu cách.",
-        "230637": "Phải nhắc nhở nghiêm khắc về thái độ đó."
+        "230637": "Phải nghiêm khắc nhắc nhở về cái thái độ đó."
       },
       "SourceHash": "5df326a45229df92f3c260b11c9e381c97925cbcb4413dd879901a0f601374da"
     },
@@ -41,7 +42,7 @@
       "Fields": {
         "Meaning": "Tổng thống",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "大統領（だいとうりょう）có nghĩa là tổng thống.",
+        "Explanation": "Chỉ tổng thống, thường là người đứng đầu nhà nước trong thể chế cộng hòa. 首相 là thủ tướng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -56,7 +57,7 @@
       "Fields": {
         "Meaning": "Phần lớn, đa số",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "大半（たいはん）có nghĩa là phần lớn, đa số.",
+        "Explanation": "Chỉ phần chiếm đa số hoặc phần lớn nhất trong tổng thể. 人生の大半 là phần lớn cuộc đời.",
         "UsageNotes": null
       },
       "Examples": {
@@ -69,13 +70,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "20d012baaf",
       "Fields": {
-        "Meaning": "Đại diện",
+        "Meaning": "Đại diện, người đại diện, tiêu biểu",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "代表（だいひょう）có nghĩa là đại diện.",
+        "Explanation": "Chỉ người thay mặt cho tập thể hoặc hành động đại diện. 代表的な dùng cho ví dụ hay đặc điểm tiêu biểu.",
         "UsageNotes": null
       },
       "Examples": {
-        "113910": "Anh ấy đến hội trường với tư cách đại diện lớp.",
+        "113910": "Anh ấy đến địa điểm tổ chức với tư cách đại diện lớp.",
         "114768": "Theo một nghĩa nào đó, anh ấy là đại diện của công ty."
       },
       "SourceHash": "b7395785b673800ac5fadef8b42d128473619f632ff575e629f7ee53b98c034c"
@@ -86,7 +87,7 @@
       "Fields": {
         "Meaning": "Phần lớn, phần chủ yếu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "大部分（だいぶぶん）có nghĩa là phần lớn, phần chủ yếu.",
+        "Explanation": "Chỉ phần chiếm tỷ lệ lớn trong một tổng thể. ～の大部分 là phần lớn của đối tượng đứng trước.",
         "UsageNotes": null
       },
       "Examples": {
@@ -101,11 +102,11 @@
       "Fields": {
         "Meaning": "Máy đánh chữ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "タイプライター（タイプライター）có nghĩa là máy đánh chữ.",
+        "Explanation": "Chỉ máy đánh chữ. 電子タイプライター là máy đánh chữ điện tử.",
         "UsageNotes": null
       },
       "Examples": {
-        "124831": "Anh chị có máy đánh chữ điện tử không?",
+        "124831": "Anh/chị có máy đánh chữ điện tử không ạ?",
         "164165": "Đừng chạm vào máy đánh chữ của tôi."
       },
       "SourceHash": "2db7d14e3bf364aabb61d2a77131d5f9a40b73dd40b192fabb6726f81e008c34"
@@ -116,12 +117,12 @@
       "Fields": {
         "Meaning": "Bắt giữ",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "逮捕（たいほ）có nghĩa là bắt giữ.",
+        "Explanation": "Chỉ việc bắt giữ một người. ～として逮捕された là bị bắt với cáo buộc hoặc tư cách được nêu trong câu.",
         "UsageNotes": null
       },
       "Examples": {
         "96580": "Họ đuổi theo để bắt người đàn ông đó.",
-        "207999": "Người đàn ông đó bị bắt vì bị cho là gián điệp."
+        "207999": "Người đàn ông đó bị bắt vì bị tình nghi là gián điệp."
       },
       "SourceHash": "9584e1ce34a31c8826268791b058c47af0315fe6200e1d06c1cddaca076baf2c"
     },
@@ -131,7 +132,7 @@
       "Fields": {
         "Meaning": "Lịch chạy tàu, kim cương",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Có thể là dạng rút gọn của ダイヤグラム (biểu đồ hoặc lịch chạy tàu) hay ダイヤモンド (kim cương).",
+        "Explanation": "Dạng rút gọn của ダイヤグラム khi nói về biểu đồ hoặc lịch chạy của phương tiện. Cũng là dạng rút gọn của ダイヤモンド khi nói về kim cương.",
         "UsageNotes": null
       },
       "Examples": {
@@ -146,12 +147,12 @@
       "Fields": {
         "Meaning": "Mặt trời",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "太陽（たいよう）có nghĩa là mặt trời.",
+        "Explanation": "Chỉ Mặt Trời. Trong 太陽とともに起きる, hoa được nhân hóa như thức dậy cùng lúc mặt trời mọc.",
         "UsageNotes": null
       },
       "Examples": {
         "138137": "Chẳng có gì mới dưới ánh mặt trời.",
-        "195178": "Hoa cúc vạn thọ thức dậy cùng mặt trời."
+        "195178": "Hoa cúc vạn thọ như thức dậy cùng mặt trời."
       },
       "SourceHash": "908ce56690b106ca22e9d2fb0ad749e131e2265d032bbe84b9076573e8ea9617"
     },
@@ -161,7 +162,7 @@
       "Fields": {
         "Meaning": "Phẳng, bằng phẳng",
         "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "平ら（たいら）có nghĩa là phẳng, bằng phẳng.",
+        "Explanation": "Miêu tả bề mặt phẳng, đều hoặc không gồ ghề. 平らな道 là con đường bằng phẳng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -176,7 +177,7 @@
       "Fields": {
         "Meaning": "Đại diện, thay mặt",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "代理（だいり）có nghĩa là đại diện, thay mặt.",
+        "Explanation": "Chỉ người thay mặt hoặc việc thực hiện một nhiệm vụ thay người khác. ～の代理として là với tư cách người thay mặt cho ai.",
         "UsageNotes": null
       },
       "Examples": {
@@ -191,12 +192,12 @@
       "Fields": {
         "Meaning": "Lục địa",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "大陸（たいりく）có nghĩa là lục địa.",
+        "Explanation": "Chỉ khối đất lớn như châu Phi hay lục địa Á–Âu. Cách đếm số châu lục tùy mô hình địa lý.",
         "UsageNotes": null
       },
       "Examples": {
         "126933": "Trên Trái Đất có bảy châu lục.",
-        "230381": "Châu Phi là một lục địa, còn Greenland thì không."
+        "230381": "Châu Phi là một lục địa, còn Greenland thì không phải."
       },
       "SourceHash": "a1e460aba1e75d2ef20ae42c01982eda8c42b381d9197afb8965e54b8c03bab9"
     },
@@ -206,11 +207,11 @@
       "Fields": {
         "Meaning": "Làm đổ, hạ, ngả",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "倒す（たおす）có nghĩa là làm đổ, hạ, ngả.",
+        "Explanation": "Chỉ làm một vật đổ, hạ xuống hoặc ngả ra sau. 座席の背を倒す là ngả tựa lưng ghế.",
         "UsageNotes": null
       },
       "Examples": {
-        "170837": "Tôi ngả lưng ghế được không?",
+        "170837": "Tôi có thể ngả tựa lưng ghế được không?",
         "216590": "Gạt núm bên cạnh ghế về phía trước rồi ngả ghế ra."
       },
       "SourceHash": "d8db0f9090f786516e9c91c5affb9375550f5c48d1f0a66b09a2fe0312f6edcb"
@@ -221,7 +222,7 @@
       "Fields": {
         "Meaning": "Khăn, khăn tắm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "タオル（タオル）có nghĩa là khăn, khăn tắm.",
+        "Explanation": "Chỉ khăn bằng vải để lau hoặc thấm nước. バスタオル là khăn tắm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -236,11 +237,11 @@
       "Fields": {
         "Meaning": "Nhưng, tuy nhiên",
         "PartOfSpeech": "Liên từ",
-        "Explanation": "だが（だが）có nghĩa là nhưng, tuy nhiên.",
-        "UsageNotes": null
+        "Explanation": "Nêu ý đối lập hoặc chuyển hướng sau điều vừa nói. Hai câu nguồn dùng だが ở giữa hoặc cuối câu chứ không đặt riêng đầu câu.",
+        "UsageNotes": "Ví dụ dùng như liên từ: 少し難しい。だが、やってみたい。 → Hơi khó. Nhưng tôi muốn thử."
       },
       "Examples": {
-        "118932": "Anh ấy hay vậy, thường mắc lỗi do bất cẩn.",
+        "118932": "Anh ấy mắc lỗi do bất cẩn, chuyện vẫn hay xảy ra với anh ấy.",
         "233678": "Tôi đã định viết thư cho bạn, nhưng…"
       },
       "SourceHash": "45bfe307cac3929df06092bb81d74492269e87ca376fd018973c21c122a7136f"
@@ -251,7 +252,7 @@
       "Fields": {
         "Meaning": "Nhau, lẫn nhau",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "互い（たがい）có nghĩa là nhau, lẫn nhau.",
+        "Explanation": "Chỉ hai bên có quan hệ qua lại. 互いに thường dịch là lẫn nhau, và 互いの là của nhau.",
         "UsageNotes": null
       },
       "Examples": {
@@ -266,7 +267,7 @@
       "Fields": {
         "Meaning": "Kho báu, vật quý",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "宝（たから）có nghĩa là kho báu, vật quý.",
+        "Explanation": "Chỉ kho báu hoặc thứ được xem là rất quý giá, kể cả người thân, tri thức hay kỷ niệm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -281,12 +282,12 @@
       "Fields": {
         "Meaning": "Nhà, nơi ở",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "宅（たく）có nghĩa là nhà, nơi ở.",
+        "Explanation": "Chỉ nhà ở, thường đứng sau tên hoặc từ chỉ người như 友人宅 là nhà của bạn.",
         "UsageNotes": null
       },
       "Examples": {
         "183017": "Nước máy nhà anh quá cứng. Hãy dùng nước mềm.",
-        "191974": "Tôi sẽ ở nhà bạn tại Washington."
+        "191974": "Tôi sẽ nghỉ lại nhà một người bạn ở Washington."
       },
       "SourceHash": "e9016cdb69fe309a0815ecbe1ae7b548354a1d6b539a26084cd9d924246e56a8"
     },
@@ -296,11 +297,11 @@
       "Fields": {
         "Meaning": "Nhưng, tuy vậy (thân mật)",
         "PartOfSpeech": "Liên từ",
-        "Explanation": "だけど（だけど）có nghĩa là nhưng, tuy vậy (thân mật).",
+        "Explanation": "Cách nói thân mật dùng để nối ý trái ngược hoặc ngập ngừng mở lời. Hai ví dụ đều gắn だけど sau cụm từ trước đó.",
         "UsageNotes": null
       },
       "Examples": {
-        "169269": "Tiếc quá, hết cà phê rồi.",
+        "169269": "Tiếc là cà phê đã hết rồi.",
         "198643": "Này, trông bạn có vẻ không vui nhỉ."
       },
       "SourceHash": "ea593c4bbc70f29a8279e9691dea3cbe6893621fc101b955ea63c24c1f13d5d9"

@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Phân biệt 週 và 週間, làm rõ trợ số từ và nghĩa của từ mượn trong từng ngữ cảnh."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Chết rồi, ôi thôi",
         "PartOfSpeech": "Thán từ",
-        "Explanation": "しまった（しまった）có nghĩa là chết rồi, ôi thôi.",
+        "Explanation": "Tiếng thốt lên khi nhận ra mình đã mắc lỗi, bỏ lỡ việc gì hoặc gặp tình huống bất ngờ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -26,7 +27,7 @@
       "Fields": {
         "Meaning": "Tự hào, khoe",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "自慢（じまん）có nghĩa là tự hào, khoe.",
+        "Explanation": "Chỉ sự tự hào về người hay điều gì đó. ～を自慢する có thể mang sắc thái khoe khoang, tùy ngữ cảnh.",
         "UsageNotes": null
       },
       "Examples": {
@@ -41,7 +42,7 @@
       "Fields": {
         "Meaning": "Công việc hành chính, văn thư",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "事務（じむ）có nghĩa là công việc hành chính, văn thư.",
+        "Explanation": "Chỉ việc hành chính, xử lý hồ sơ và các tác vụ văn phòng. 事務を引き継ぐ là tiếp nhận công việc hành chính.",
         "UsageNotes": null
       },
       "Examples": {
@@ -56,7 +57,7 @@
       "Fields": {
         "Meaning": "Chỉ ra, cho thấy, thể hiện",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "示す（しめす）có nghĩa là chỉ ra, cho thấy, thể hiện.",
+        "Explanation": "Dùng khi đưa ra dấu hiệu, dữ liệu hoặc biểu hiện để người khác thấy rõ điều gì. 態度を示す là thể hiện thái độ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -71,7 +72,7 @@
       "Fields": {
         "Meaning": "Chiếm, chiếm giữ",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "Chỉ sự chiếm chỗ hoặc chiếm tỷ lệ. 味を占める là thành ngữ chỉ việc muốn lặp lại điều từng đem lại lợi ích hoặc cảm giác thích thú.",
+        "Explanation": "Chỉ sự chiếm chỗ hoặc chiếm tỷ lệ. 味を占める là thành ngữ chỉ muốn lặp lại một việc từng có lợi hoặc đem đến cảm giác thích thú.",
         "UsageNotes": null
       },
       "Examples": {
@@ -86,12 +87,12 @@
       "Fields": {
         "Meaning": "Sương giá",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "霜（しも）có nghĩa là sương giá.",
+        "Explanation": "Chỉ lớp tinh thể băng đọng trên bề mặt khi trời lạnh. 霜が降りる là có sương giá.",
         "UsageNotes": null
       },
       "Examples": {
         "172216": "Sáng nay mặt đất phủ sương giá.",
-        "192464": "Hoa táo bị hư vì sương giá."
+        "192464": "Hoa táo bị hư hại vì sương giá."
       },
       "SourceHash": "fbb61c6c4c474665dafe463f14e07af8df2401b2551d5df563f1ef2508b88ecf"
     },
@@ -101,7 +102,7 @@
       "Fields": {
         "Meaning": "Vậy thì, thế nhé",
         "PartOfSpeech": "Liên từ",
-        "Explanation": "じゃあ（じゃあ）có nghĩa là vậy thì, thế nhé.",
+        "Explanation": "Cách nói thân mật của では. Dùng khi chuyển ý, quyết định bước tiếp theo hoặc chào kết thúc cuộc trò chuyện.",
         "UsageNotes": null
       },
       "Examples": {
@@ -114,9 +115,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0bd00cd76e",
       "Fields": {
-        "Meaning": "Nợ, khoản vay",
+        "Meaning": "Nợ, khoản tiền vay, vay tiền",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "借金（しゃっきん）có nghĩa là nợ, khoản vay.",
+        "Explanation": "Chỉ khoản tiền đã vay và phải trả. 借金を返す là trả nợ và 借金する là đi vay tiền.",
         "UsageNotes": null
       },
       "Examples": {
@@ -130,8 +131,8 @@
       "ExternalId": "6b76d0e68b",
       "Fields": {
         "Meaning": "Nói, trò chuyện",
-        "PartOfSpeech": "Động từ nhóm 1",
-        "Explanation": "しゃべる（しゃべる）có nghĩa là nói, trò chuyện.",
+        "PartOfSpeech": "Động từ nhóm 1, tự động từ và tha động từ",
+        "Explanation": "Cách nói thường ngày chỉ nói hoặc trò chuyện. Có thể diễn tả việc lỡ nói ra điều không nên nói tùy câu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -144,13 +145,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ba60eb30d1",
       "Fields": {
-        "Meaning": "Bang, tiểu bang",
+        "Meaning": "Bang, tiểu bang, tỉnh hoặc vùng tùy nước",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "州（しゅう）có nghĩa là bang, tiểu bang.",
+        "Explanation": "Chỉ đơn vị hành chính ở một số nước. Tùy quốc gia, có thể dịch là bang, tỉnh hoặc vùng.",
         "UsageNotes": null
       },
       "Examples": {
-        "123200": "Đi du lịch các bang miền Nam vào mùa đông sẽ tốn hơn đi bây giờ.",
+        "123200": "Đi du lịch đến các bang miền Nam vào mùa đông sẽ tốn hơn đi vào lúc này.",
         "230238": "Hoa Kỳ có 50 bang."
       },
       "SourceHash": "06ed71499bc41f0eb51990297fd0616c8ef38e1fc472c7ae080479ed74eadb92"
@@ -161,7 +162,7 @@
       "Fields": {
         "Meaning": "Tuần",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "週（しゅう）có nghĩa là tuần.",
+        "Explanation": "Chỉ tuần theo lịch hoặc làm đơn vị trong từ ghép. 週に一度 nghĩa là mỗi tuần một lần.",
         "UsageNotes": null
       },
       "Examples": {
@@ -176,7 +177,7 @@
       "Fields": {
         "Meaning": "Súng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "銃（じゅう）có nghĩa là súng.",
+        "Explanation": "Danh từ chung chỉ súng. Trong văn bản, 銃声 là tiếng súng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -191,11 +192,11 @@
       "Fields": {
         "Meaning": "Xung quanh, chu vi",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "周囲（しゅうい）có nghĩa là xung quanh, chu vi.",
+        "Explanation": "Chỉ khu vực, người hoặc hoàn cảnh xung quanh. Khi đi với đơn vị dài, có thể chỉ chu vi đo quanh một vật.",
         "UsageNotes": null
       },
       "Examples": {
-        "142806": "Bạn thử điều chỉnh cách sống cho phù hợp với hoàn cảnh xung quanh xem sao?",
+        "142806": "Bạn thử điều chỉnh lối sống cho phù hợp với hoàn cảnh xung quanh xem sao?",
         "219442": "Cây này có chu vi ba mét."
       },
       "SourceHash": "a1243455e7d20c7f9b96f358e9b108ddef79e9f2db393239d521c6edceef268e"
@@ -204,9 +205,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "2f1fe65bc6",
       "Fields": {
-        "Meaning": "Thu hoạch, vụ mùa",
+        "Meaning": "Thu hoạch, sản lượng thu hoạch, kết quả thu được",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "収穫（しゅうかく）có nghĩa là thu hoạch, vụ mùa.",
+        "Explanation": "Chỉ việc thu hoạch hoặc lượng nông sản thu được. Theo nghĩa bóng, từ này chỉ thành quả hoặc điều học được sau một hoạt động.",
         "UsageNotes": null
       },
       "Examples": {
@@ -220,8 +221,8 @@
       "ExternalId": "86d6931c5b",
       "Fields": {
         "Meaning": "Khoảng thời gian tính theo tuần",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "週間（しゅうかん）có nghĩa là khoảng thời gian tính theo tuần.",
+        "PartOfSpeech": "Danh từ chỉ thời lượng, hậu tố sau số",
+        "Explanation": "Dùng để nêu khoảng thời gian kéo dài bao nhiêu tuần, như ３週間 là ba tuần. 週 cũng đứng riêng để chỉ tuần theo lịch.",
         "UsageNotes": null
       },
       "Examples": {
@@ -236,7 +237,7 @@
       "Fields": {
         "Meaning": "Tôn giáo",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "宗教（しゅうきょう）có nghĩa là tôn giáo.",
+        "Explanation": "Chỉ tôn giáo hoặc hệ thống tín ngưỡng. 宗教と文化 là tôn giáo và văn hóa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -251,7 +252,7 @@
       "Fields": {
         "Meaning": "Coi trọng, chú trọng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "重視（じゅうし）có nghĩa là coi trọng, chú trọng.",
+        "Explanation": "Chỉ việc xem một yếu tố là quan trọng và dành sự chú ý cho nó. ～を重視する là coi trọng điều gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -264,9 +265,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ec1934d7b5",
       "Fields": {
-        "Meaning": "Kiếm được việc, đi làm",
+        "Meaning": "Tìm được việc, bắt đầu đi làm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "就職（しゅうしょく）có nghĩa là kiếm được việc, đi làm.",
+        "Explanation": "Chỉ việc có được một công việc hoặc bắt đầu làm cho một cơ quan. 就職活動 là quá trình tìm việc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -281,12 +282,12 @@
       "Fields": {
         "Meaning": "Nước ép, nước giải khát",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "ジュース（ジュース）có nghĩa là nước ép, nước giải khát.",
+        "Explanation": "Thường chỉ nước ép hoặc nước giải khát. Trong quần vợt, từ katakana đồng dạng ジュース cũng dùng cho thế hòa 40–40.",
         "UsageNotes": null
       },
       "Examples": {
         "223684": "Nước ép này hơi chua.",
-        "1015911": "Tôi thích nước ép quả cơm cháy."
+        "1015911": "Tôi thích nước ép từ quả cơm cháy."
       },
       "SourceHash": "d11203780f04023e9a2d9d9f1529f976dfba26f2ac8fb751821181b7f05d2581"
     },
@@ -296,7 +297,7 @@
       "Fields": {
         "Meaning": "Sửa đổi, hiệu chỉnh",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "修正（しゅうせい）có nghĩa là sửa đổi, hiệu chỉnh.",
+        "Explanation": "Chỉ việc chỉnh sửa để nội dung hoặc kết quả đúng hơn, như sửa số liệu, văn bản hoặc kế hoạch.",
         "UsageNotes": null
       },
       "Examples": {

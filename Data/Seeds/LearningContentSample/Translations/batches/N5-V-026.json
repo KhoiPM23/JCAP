@@ -4,7 +4,8 @@
   "Level": "N5",
   "ReviewNotes": [
     "Đối chiếu 20 từ và 38 câu theo bản Nhật. フォーク không có câu nguồn.",
-    "Giữ nhất quán bốn câu đã dịch ở các lô trước."
+    "Giữ nhất quán bốn câu đã dịch ở các lô trước.",
+    "Rà soát lần hai 20 mục và 38 ví dụ tiếng Nhật theo dữ liệu nguồn. Thống nhất cách dịch câu 122093 ở hai mục 左 và 右."
   ],
   "Entries": [
     {
@@ -17,7 +18,7 @@
         "UsageNotes": "Với tiền, 右から左へと出る gợi ý tiền vừa vào đã ra ngay."
       },
       "Examples": {
-        "122093": "Tiền vừa vào tay tôi đã tiêu hết ngay.",
+        "122093": "Tiền vừa vào túi đã ra ngay.",
         "230059": "Tiếng Ả Rập được viết từ phải sang trái."
       },
       "SourceHash": "64f16ea664d31e03bb5d6d1ffed62d7154d10b355d73141e0fbf2fae0c3f4e94"
@@ -62,7 +63,7 @@
         "UsageNotes": "一月 đọc là いちがつ khi chỉ tháng Một."
       },
       "Examples": {
-        "179773": "Đến lúc hết tiền thì vẫn còn một tháng nữa.",
+        "179773": "Còn một tháng nữa mới hết tiền.",
         "232929": "Một tháng bạn rửa xe khoảng mấy lần?"
       },
       "SourceHash": "a3596527f5502b0bccabae211fba1cc5ded5e9d102f8ca21fd46f43459a204f6"
@@ -255,7 +256,7 @@
       },
       "Examples": {
         "215109": "Susan đã may quần áo cho Jill.",
-        "219956": "Bộ đồ này đẹp quá, tôi mặc thì phí."
+        "219956": "Bộ đồ này mà để tôi mặc thì phí quá."
       },
       "SourceHash": "15fe3cb13b00bf1fef327f0f321ea7240d60cc52fa1bf8a99797f61ec1bc9431"
     },

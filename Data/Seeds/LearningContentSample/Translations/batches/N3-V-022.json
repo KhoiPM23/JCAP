@@ -3,16 +3,17 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 下り theo Hiệp hội Đường sắt Tư nhân Nhật Bản tại https://www.mintetsu.or.jp/knowledge/faq/17.html, くらい theo Đại học Ngoại ngữ Tokyo tại https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html, クラシック theo https://kotobank.jp/word/くらしつく-3210125 và グランドオープン theo https://www.jhs.ac.jp/guide/glossary/1240.php."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "f91ef8a089",
       "Fields": {
-        "Meaning": "Chiều xuống, chiều tàu đi xa trung tâm",
-        "PartOfSpeech": "Bổ nghĩa với の, Danh từ",
-        "Explanation": "Chỉ đoạn hoặc chiều đi xuống. Với tàu, từ này thường chỉ hướng đi xa trung tâm hoặc ga đầu tuyến.",
+        "Meaning": "Đoạn xuống, chiều từ ga đầu tuyến về ga cuối",
+        "PartOfSpeech": "Danh từ, bổ nghĩa với の",
+        "Explanation": "Chỉ đoạn hoặc chiều đi xuống, như đoạn đường xuống dốc. Trong đường sắt, 下り thường là chiều từ ga được quy định là điểm đầu về phía cuối tuyến, thường hướng ra xa đô thị.",
         "UsageNotes": null
       },
       "Examples": {
@@ -26,11 +27,11 @@
       "Fields": {
         "Meaning": "Đau đớn, khổ sở",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "苦痛（くつう）có nghĩa là đau đớn, khổ sở.",
+        "Explanation": "Chỉ nỗi đau thể xác hoặc sự dằn vặt tinh thần. 苦痛に耐える là chịu đựng cơn đau hoặc nỗi khổ.",
         "UsageNotes": null
       },
       "Examples": {
-        "108115": "Anh ấy đau đến mức gần như mất trí.",
+        "108115": "Anh ấy đau đến mức đầu óc không còn tỉnh táo.",
         "179525": "Mặt anh ấy méo đi vì đau."
       },
       "SourceHash": "22c32c7959e90d005110701e95f9dde221168a2dd8b33e0b80b5ab0c3056d0f1"
@@ -39,13 +40,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e67cf76c90",
       "Fields": {
-        "Meaning": "Ngủ say, ngủ ngon",
+        "Meaning": "Say, sâu giấc (khi ngủ)",
         "PartOfSpeech": "Phó từ, phó từ có thể đi với と",
-        "Explanation": "ぐっすり（ぐっすり）có nghĩa là ngủ say, ngủ ngon.",
+        "Explanation": "Bổ nghĩa cho 眠る hoặc 寝る để chỉ ngủ say. ぐっすり眠れなかった là đã không ngủ được ngon giấc.",
         "UsageNotes": null
       },
       "Examples": {
-        "85913": "Cậu bé mệt đang ngủ say.",
+        "85913": "Cậu bé mệt lả đang ngủ say.",
         "169667": "Đêm qua tôi không ngủ ngon."
       },
       "SourceHash": "87fbdeef314c11cb088e914198d562633dc7ed37e45b968ffb9226b4ec2bc7dc"
@@ -54,9 +55,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "208282da05",
       "Fields": {
-        "Meaning": "Phân biệt, phân loại",
+        "Meaning": "Sự phân biệt, phân biệt",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "区別（くべつ）có nghĩa là phân biệt, phân loại.",
+        "Explanation": "Chỉ việc nhận ra hoặc đặt ra ranh giới giữa hai đối tượng. AとBを区別する là phân biệt A với B.",
         "UsageNotes": null
       },
       "Examples": {
@@ -71,7 +72,7 @@
       "Fields": {
         "Meaning": "Nhóm, lớp, cặp, bộ",
         "PartOfSpeech": "Danh từ, hậu tố, trợ số từ",
-        "Explanation": "組（くみ）có nghĩa là nhóm, lớp, cặp, bộ.",
+        "Explanation": "Chỉ một lớp, nhóm hoặc bộ. Khi đếm các nhóm, dùng 一組（ひとくみ）, 二組（ふたくみ）.",
         "UsageNotes": null
       },
       "Examples": {
@@ -84,9 +85,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "c6607d94a5",
       "Fields": {
-        "Meaning": "Công đoàn, hiệp hội",
+        "Meaning": "Công đoàn, hiệp hội, hợp tác xã",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "組合（くみあい）có nghĩa là công đoàn, hiệp hội.",
+        "Explanation": "Chỉ một tổ chức do những người có cùng nghề hoặc lợi ích lập ra. 労働組合 là công đoàn, 農業協同組合 là hợp tác xã nông nghiệp.",
         "UsageNotes": null
       },
       "Examples": {
@@ -100,8 +101,8 @@
       "ExternalId": "0a25321a53",
       "Fields": {
         "Meaning": "Ghép, bắt chéo, khoác, lập nhóm",
-        "PartOfSpeech": "Động từ nhóm 1",
-        "Explanation": "組む（くむ）có nghĩa là ghép, bắt chéo, khoác, lập nhóm.",
+        "PartOfSpeech": "Động từ nhóm 1, tự động từ và tha động từ",
+        "Explanation": "Chỉ việc ghép, lắp hoặc phối hợp. 腕を組む có thể là khoanh tay hoặc khoác tay nhau tùy ngữ cảnh. 足を組む là bắt chéo chân.",
         "UsageNotes": null
       },
       "Examples": {
@@ -115,13 +116,13 @@
       "ExternalId": "39eebded13",
       "Fields": {
         "Meaning": "Hàng, bậc, khoảng",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "位（くらい）có nghĩa là hàng, bậc, khoảng.",
+        "PartOfSpeech": "Danh từ, trợ từ chỉ mức độ",
+        "Explanation": "Là danh từ chỉ thứ bậc hoặc hàng của chữ số, như 千の位 là hàng nghìn. Sau số lượng, くらい hoặc ぐらい làm trợ từ chỉ mức ước chừng, như 一時間くらい là khoảng một giờ.",
         "UsageNotes": null
       },
       "Examples": {
         "76953": "Nếu làm tròn 5.814 đến hàng nghìn thì được bao nhiêu?",
-        "232777": "Bạn viết thư cho mẹ khoảng mấy lần mỗi tháng?"
+        "232777": "Bạn viết thư cho mẹ khoảng bao nhiêu lần một tháng?"
       },
       "SourceHash": "f328bea7bb873b1b5ccfcbf4f72dda3200a5de21fed348a9e4c298f0db2ce6b0"
     },
@@ -131,12 +132,12 @@
       "Fields": {
         "Meaning": "Cuộc sống, sinh kế",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "暮らし（くらし）có nghĩa là cuộc sống, sinh kế.",
+        "Explanation": "Chỉ đời sống hằng ngày hoặc điều kiện sinh sống. 一人暮らし là việc sống một mình.",
         "UsageNotes": null
       },
       "Examples": {
         "96229": "Họ sống trong cảnh nghèo khó.",
-        "193195": "Mong rằng chúng ta có thể sống khá hơn."
+        "193195": "Mong có được cuộc sống tốt hơn."
       },
       "SourceHash": "0640cf26890416b8d0177d789cdb0471b0f41536c24826500c106065f96c55ce"
     },
@@ -144,9 +145,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "42d188d98e",
       "Fields": {
-        "Meaning": "Nhạc cổ điển, tác phẩm kinh điển",
-        "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "クラシック（クラシック）có nghĩa là nhạc cổ điển, tác phẩm kinh điển.",
+        "Meaning": "Nhạc cổ điển, tác phẩm kinh điển, mang phong cách cổ điển",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な",
+        "Explanation": "Khi dùng như danh từ trong hai ví dụ, クラシック là nhạc cổ điển. Từ này cũng có thể chỉ tác phẩm kinh điển hoặc bổ nghĩa cho phong cách cổ điển.",
         "UsageNotes": null
       },
       "Examples": {
@@ -161,7 +162,7 @@
       "Fields": {
         "Meaning": "Sống, sinh sống",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "暮らす（くらす）có nghĩa là sống, sinh sống.",
+        "Explanation": "Chỉ việc sinh sống và trải qua cuộc sống hằng ngày. ～で暮らす nêu nơi sinh sống, còn ～と暮らす nêu người sống cùng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -176,7 +177,7 @@
       "Fields": {
         "Meaning": "Ly, cốc thủy tinh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "グラス（グラス）có nghĩa là ly, cốc thủy tinh.",
+        "Explanation": "Thường chỉ ly, cốc thủy tinh. ワイングラス là ly uống rượu vang.",
         "UsageNotes": null
       },
       "Examples": {
@@ -188,10 +189,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "53f7d1e6a9",
       "Fields": {
-        "Meaning": "Hoành tráng, lớn (từ mượn)",
+        "Meaning": "Lớn, trang trọng (trong từ ghép)",
         "PartOfSpeech": "Từ bổ nghĩa đứng trước danh từ",
-        "Explanation": "グランドオープン là dịp chính thức khai trương. Câu đầu chứa tên riêng イングランド (Anh).",
-        "UsageNotes": null
+        "Explanation": "Trong các từ mượn từ tiếng Anh grand, グランド là thành phần chỉ quy mô lớn hoặc sự trang trọng. グランドオープン là đợt khai trương chính thức. イングランド trong ví dụ kia là tên riêng chỉ nước Anh.",
+        "UsageNotes": "Ví dụ bổ sung: 来月、新しい店がグランドオープンする。 → Cửa hàng mới sẽ chính thức khai trương vào tháng sau."
       },
       "Examples": {
         "228397": "Đội tuyển Anh có lẽ sẽ thắng trận đó.",
@@ -203,9 +204,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ad08892426",
       "Fields": {
-        "Meaning": "Kem, kem sữa",
+        "Meaning": "Kem sữa, kem",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "クリーム（クリーム）có nghĩa là kem, kem sữa.",
+        "Explanation": "Chỉ kem sữa trong ngữ cảnh pha chế hoặc nấu ăn. Trong cụm như ハンドクリーム, từ này chỉ kem bôi ngoài da.",
         "UsageNotes": null
       },
       "Examples": {
@@ -219,8 +220,8 @@
       "ExternalId": "c2750be66b",
       "Fields": {
         "Meaning": "Lặp lại, làm đi làm lại",
-        "PartOfSpeech": "Động từ nhóm 1",
-        "Explanation": "繰り返す（くりかえす）có nghĩa là lặp lại, làm đi làm lại.",
+        "PartOfSpeech": "Động từ nhóm 1, tự động từ và tha động từ",
+        "Explanation": "Dùng khi nhắc lại lời nói, làm lại một việc hoặc khi cùng một hiện tượng lặp đi lặp lại.",
         "UsageNotes": null
       },
       "Examples": {
@@ -235,12 +236,12 @@
       "Fields": {
         "Meaning": "Giáng sinh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "クリスマス（クリスマス）có nghĩa là giáng sinh.",
+        "Explanation": "Chỉ lễ Giáng sinh. クリスマスの日 là ngày Giáng sinh, còn クリスマスを過ごす là đón hoặc trải qua dịp Giáng sinh.",
         "UsageNotes": null
       },
       "Examples": {
         "92936": "Cô ấy khởi hành vào ngày Giáng sinh.",
-        "229408": "Bạn có một mùa Giáng sinh vui vẻ không?"
+        "229408": "Bạn đón Giáng sinh vui chứ?"
       },
       "SourceHash": "e16658a9e559cb71df12999d235fb54c714c964e50600fc197e8ae45a8d1e789"
     },
@@ -250,7 +251,7 @@
       "Fields": {
         "Meaning": "Phát điên, sai lệch, mê mẩn",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "狂う（くるう）có nghĩa là phát điên, sai lệch, mê mẩn.",
+        "Explanation": "Chỉ hoạt động hoặc nhịp điệu bị lệch, như đồng hồ chạy sai giờ. Từ này cũng có nghĩa là phát điên hoặc mê điều gì đến mức bị cuốn vào hoàn toàn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -265,7 +266,7 @@
       "Fields": {
         "Meaning": "Nhóm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "グループ（グループ）có nghĩa là nhóm.",
+        "Explanation": "Chỉ một nhóm người hoặc một tập hợp. 二つのグループに分ける là chia thành hai nhóm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -280,7 +281,7 @@
       "Fields": {
         "Meaning": "Đau đớn, khó chịu, khó khăn",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "苦しい（くるしい）có nghĩa là đau đớn, khó chịu, khó khăn.",
+        "Explanation": "Miêu tả đau đớn về thể chất, nặng nề về tinh thần hoặc chật vật trong cuộc sống. 生活が苦しい thường nói về sinh kế khó khăn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -295,7 +296,7 @@
       "Fields": {
         "Meaning": "Đau khổ, khổ sở, chịu đựng",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "苦しむ（くるしむ）có nghĩa là đau khổ, khổ sở, chịu đựng.",
+        "Explanation": "Chỉ trạng thái chịu đau đớn, phiền muộn hoặc khó khăn. Có thể dùng ～に苦しむ để nêu nguyên nhân của nỗi khổ.",
         "UsageNotes": null
       },
       "Examples": {

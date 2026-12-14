@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu cách viết 漬ける và 浸ける tại https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/kanji_kako/34/pdf/shiryo3.pdf#page=10. Đã thêm câu minh họa tự soạn cho 漬ける."
   ],
   "Entries": [
     {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Sưởi ấm, hệ thống sưởi",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "暖房（だんぼう）có nghĩa là sưởi ấm, hệ thống sưởi.",
+        "Explanation": "Chỉ việc sưởi ấm, thiết bị hoặc hệ thống sưởi cho một không gian. 暖房をつける là bật máy sưởi.",
         "UsageNotes": null
       },
       "Examples": {
@@ -56,12 +57,12 @@
       "ExternalId": "83a456da88",
       "Fields": {
         "Meaning": "Kiểm tra, đánh dấu",
-        "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "チェックする（チェックする）có nghĩa là kiểm tra, đánh dấu.",
+        "PartOfSpeech": "Động từ với する",
+        "Explanation": "Có thể là kiểm tra lại thông tin hoặc đánh dấu vào mục đã hoàn thành. チェック đứng riêng cũng dùng như danh từ.",
         "UsageNotes": null
       },
       "Examples": {
-        "156620": "Mỗi khi xong một việc, tôi đánh dấu trên danh sách.",
+        "156620": "Mỗi khi làm xong một việc, tôi đánh dấu mục đó trong danh sách.",
         "9238000": "Yanni quyết định xem Facebook."
       },
       "SourceHash": "d8c6962714fe69ca23b20f947e3e1824fea89ba7d3b5d53256d694506aad49df"
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Sức, sức mạnh, khả năng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "力（ちから）có nghĩa là sức, sức mạnh, khả năng.",
+        "Explanation": "Chỉ sức lực, sức mạnh hoặc năng lực thực hiện việc gì. 集中する力 là khả năng tập trung.",
         "UsageNotes": null
       },
       "Examples": {
@@ -87,7 +88,7 @@
       "Fields": {
         "Meaning": "Chẳng chút nào, hoàn toàn không",
         "PartOfSpeech": "Phó từ",
-        "Explanation": "ちっとも（ちっとも）có nghĩa là chẳng chút nào, hoàn toàn không.",
+        "Explanation": "Thường đi với phủ định để nhấn mạnh «chẳng … chút nào». ちっとも気にしていない là chẳng bận tâm chút nào.",
         "UsageNotes": null
       },
       "Examples": {
@@ -102,8 +103,8 @@
       "Fields": {
         "Meaning": "Hậu tố gọi thân mật",
         "PartOfSpeech": "Hậu tố",
-        "Explanation": "Hậu tố thân mật, thường dùng với trẻ em hoặc người thân quen.",
-        "UsageNotes": null
+        "Explanation": "Hậu tố gọi thân mật, thường gắn sau tên trẻ em hoặc người thân quen. Có thể dùng cho cả bé trai và bé gái.",
+        "UsageNotes": "Bản dịch tiếng Việt có thể thêm «bé» khi hợp ngữ cảnh, hoặc giữ nguyên tên."
       },
       "Examples": {
         "230080": "Ôi, bé Haru nhà anh/chị vui vẻ thật đấy.",
@@ -118,7 +119,7 @@
         "Meaning": "Chú ý, nhắc nhở",
         "PartOfSpeech": "Danh từ, động từ với する",
         "Explanation": "注意（ちゅうい）có nghĩa là chú ý, nhắc nhở.",
-        "UsageNotes": null
+        "UsageNotes": "～に注意する có thể là chú ý hoặc đề phòng điều gì. 人に～ように注意する là nhắc hoặc cảnh báo ai nên làm thế nào."
       },
       "Examples": {
         "118533": "Tôi nhắc anh ấy đừng đến muộn.",
@@ -175,9 +176,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "16db6a0f53",
       "Fields": {
-        "Meaning": "Địa lý, địa hình",
+        "Meaning": "Địa lý, địa thế",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "地理（ちり）có nghĩa là địa lý, địa hình.",
+        "Explanation": "Có thể chỉ môn địa lý hoặc hiểu biết về địa thế, đường sá và vị trí các nơi trong một vùng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,8 +208,8 @@
       "Fields": {
         "Meaning": "Mặt Trăng, tháng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "月 đọc つき khi chỉ Mặt Trăng hoặc tháng. Trong 月旅行, 月 chỉ Mặt Trăng.",
-        "UsageNotes": null
+        "Explanation": "月 đọc là つき khi chỉ Mặt Trăng hoặc khi dùng độc lập với nghĩa «tháng». Trong 月に一度, 月 đọc là つき và cả cụm nghĩa là «mỗi tháng một lần».",
+        "UsageNotes": "Trong 月旅行, 月 chỉ Mặt Trăng. Trong tên tháng như 四月 (しがつ), 月 đọc là がつ."
       },
       "Examples": {
         "195286": "Có lẽ chẳng bao lâu nữa người ta có thể du lịch lên Mặt Trăng.",
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Gắn, có kèm, tăng thêm",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "付く（つく）có nghĩa là gắn, có kèm, tăng thêm.",
+        "Explanation": "Diễn tả thứ gì được gắn hoặc đi kèm, hay một khả năng dần có được. エアコンが付く là có điều hòa đi kèm, 体力が付く là thể lực được cải thiện.",
         "UsageNotes": null
       },
       "Examples": {
@@ -235,10 +236,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "c206b05b9d",
       "Fields": {
-        "Meaning": "Ngâm, nhúng, muối",
+        "Meaning": "Ngâm, muối hoặc ướp thực phẩm",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "漬ける（つける）có nghĩa là ngâm, nhúng, muối.",
-        "UsageNotes": null
+        "Explanation": "漬ける thường nói việc ngâm nguyên liệu trong nước muối, giấm hoặc gia vị để chế biến. Khi chỉ nhúng hoặc ngâm đồ trong chất lỏng, có thể gặp 浸ける hoặc cách viết kana つける.",
+        "UsageNotes": "Hai câu nguồn dùng cách viết つける và 浸ける để nói nhúng hoặc ngâm nói chung. Ví dụ với 漬ける: 大根を塩に漬ける。 – Muối củ cải trắng."
       },
       "Examples": {
         "90990": "Cô ấy ngâm bát đĩa bẩn trong bồn rửa.",
@@ -250,9 +251,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "7d940762d2",
       "Fields": {
-        "Meaning": "Hoàn cảnh, sự thuận tiện",
+        "Meaning": "Hoàn cảnh, sự thuận tiện, thời gian phù hợp",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "都合（つごう）có nghĩa là hoàn cảnh, sự thuận tiện.",
+        "Explanation": "Khi bàn lịch, 都合 chỉ việc thời gian hoặc hoàn cảnh có thuận tiện hay không. 都合がいい nghĩa là thuận tiện.",
         "UsageNotes": null
       },
       "Examples": {
@@ -283,7 +284,7 @@
         "Meaning": "Tiếp diễn, kéo dài",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
         "Explanation": "続く（つづく）có nghĩa là tiếp diễn, kéo dài.",
-        "UsageNotes": null
+        "UsageNotes": "続く mô tả một tình trạng tự kéo dài. 続ける dùng khi tiếp tục thực hiện hoặc duy trì điều gì."
       },
       "Examples": {
         "125199": "Mong thời tiết cứ tiếp tục như thế này.",
@@ -297,11 +298,11 @@
       "Fields": {
         "Meaning": "Tiếp tục",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "続ける（つづける）có nghĩa là tiếp tục.",
+        "Explanation": "Diễn tả việc tiếp tục làm hoặc duy trì một việc. Đứng sau gốc động từ, ～続ける chỉ tiếp tục hành động đó, như 歌い続ける (tiếp tục hát).",
         "UsageNotes": null
       },
       "Examples": {
-        "140284": "Cứ chạy tiếp thì tôi bắt đầu thấy ánh đèn.",
+        "140284": "Chạy thêm một lúc, tôi bắt đầu thấy ánh đèn.",
         "225166": "Ken tiếp tục hát bài đó."
       },
       "SourceHash": "eabb1591a09dfb77eb918c374f91b24b3fc7968673d16a92ba3a0a30d23ae9ce"

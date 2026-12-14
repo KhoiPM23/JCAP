@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu cách dùng 越す theo https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf#page=42. Bổ sung ví dụ song ngữ cho 腰 và nghĩa báo trước của 断る. Mục không có câu ví dụ từ nguồn: 腰."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Bảng đen, bảng viết",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "黒板（こくばん）có nghĩa là bảng đen, bảng viết.",
+        "Explanation": "Chỉ bảng viết trong lớp, thường là bảng đen hoặc bảng xanh dùng phấn. 黒板に書く là viết lên bảng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Khắc phục, vượt qua",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "克服（こくふく）có nghĩa là khắc phục, vượt qua.",
+        "Explanation": "Chỉ vượt qua khó khăn, nỗi sợ, sự mất mát hoặc điểm yếu nhờ nỗ lực. 困難を克服する là vượt qua khó khăn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,11 +43,11 @@
       "Fields": {
         "Meaning": "Người dân, công dân",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "国民（こくみん）có nghĩa là người dân, công dân.",
+        "Explanation": "Chỉ người dân hoặc công dân của một nước, thường xét như một cộng đồng. 国民の祝日 là ngày lễ quốc gia.",
         "UsageNotes": null
       },
       "Examples": {
-        "96196": "Họ là một dân tộc yêu chuộng hòa bình.",
+        "96196": "Người dân nước họ yêu chuộng hòa bình.",
         "173026": "Người dân reo hò chào đón ông lên ngôi vua."
       },
       "SourceHash": "c335e8acc860e4bc68d53d8746508eb27ea32a07adc4ac439529471b3a5a19b9"
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Ngũ cốc, hạt lương thực",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "穀物（こくもつ）có nghĩa là ngũ cốc, hạt lương thực.",
+        "Explanation": "Chỉ các loại cây lương thực lấy hạt hoặc phần hạt thu được, như lúa, lúa mì và ngô.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,8 +73,8 @@
       "Fields": {
         "Meaning": "Eo, hông, vùng thắt lưng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "腰（こし）có nghĩa là eo, hông, vùng thắt lưng.",
-        "UsageNotes": null
+        "Explanation": "Chỉ vùng ngang eo và thắt lưng, đôi khi dịch là hông tùy cách dùng. 腰が痛い thường là đau vùng thắt lưng.",
+        "UsageNotes": "Ví dụ bổ sung: 重い荷物を持って、腰が痛くなった。 → Tôi bị đau thắt lưng sau khi xách hành lý nặng."
       },
       "Examples": {},
       "SourceHash": "161f7b5870e396e07560f1cb18f23275ad7a09ec57d0754e725a4246b93205bd"
@@ -82,9 +83,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "908ad483d6",
       "Fields": {
-        "Meaning": "Cá nhân, riêng tư",
+        "Meaning": "Cá nhân, riêng của cá nhân",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "個人（こじん）có nghĩa là cá nhân, riêng tư.",
+        "Explanation": "Chỉ từng người khi xét riêng trong một nhóm hoặc xã hội. 個人情報 là thông tin cá nhân.",
         "UsageNotes": null
       },
       "Examples": {
@@ -99,12 +100,12 @@
       "Fields": {
         "Meaning": "Vượt qua, trải qua",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "越す（こす）có nghĩa là vượt qua, trải qua.",
+        "Explanation": "Chỉ đi qua đường ranh giới hoặc trải qua một mốc thời gian như mùa đông hay năm mới. 冬を越す là qua mùa đông.",
         "UsageNotes": null
       },
       "Examples": {
         "141122": "Đêm nay tàu sẽ vượt qua xích đạo.",
-        "201139": "Không biết họ sẽ qua mùa đông lạnh giá trong lều đó bằng cách nào."
+        "201139": "Không biết làm sao họ qua được mùa đông rét buốt trong cái lều ấy."
       },
       "SourceHash": "6e7960908d8da50fd01ed332dd194d40f96137f78cdd47a0720a834fcf0c3cdb"
     },
@@ -114,7 +115,7 @@
       "Fields": {
         "Meaning": "Quốc gia, nhà nước",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "国家（こっか）có nghĩa là quốc gia, nhà nước.",
+        "Explanation": "Chỉ một quốc gia hoặc nhà nước với tư cách chính trị. 国家予算 là ngân sách nhà nước.",
         "UsageNotes": null
       },
       "Examples": {
@@ -129,7 +130,7 @@
       "Fields": {
         "Meaning": "Quốc hội",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "国会（こっかい）có nghĩa là quốc hội.",
+        "Explanation": "Chỉ quốc hội. Khi nói riêng về Nhật Bản, 国会 là tên cơ quan lập pháp quốc gia.",
         "UsageNotes": null
       },
       "Examples": {
@@ -144,7 +145,7 @@
       "Fields": {
         "Meaning": "Biên giới",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "国境（こっきょう）có nghĩa là biên giới.",
+        "Explanation": "Chỉ biên giới giữa các quốc gia. 国境を越える là đi qua biên giới.",
         "UsageNotes": null
       },
       "Examples": {
@@ -159,12 +160,12 @@
       "Fields": {
         "Meaning": "Gãy xương",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "骨折（こっせつ）có nghĩa là gãy xương.",
+        "Explanation": "Chỉ tình trạng xương bị gãy hoặc việc bị gãy xương. 右腕を骨折する là bị gãy xương cánh tay phải.",
         "UsageNotes": null
       },
       "Examples": {
         "76666": "Tôi bị gãy chân khi trượt tuyết.",
-        "189891": "Có vẻ tôi bị gãy tay phải."
+        "189891": "Hình như tôi bị gãy xương cánh tay phải."
       },
       "SourceHash": "7fcaad7c041d813e7b01e487c4f699c8bff9afbb8b2962d69600e0aa1bf83327"
     },
@@ -174,12 +175,12 @@
       "Fields": {
         "Meaning": "Bưu kiện, gói hàng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "小包（こづつみ）có nghĩa là bưu kiện, gói hàng.",
+        "Explanation": "Chỉ gói hàng hoặc bưu kiện. 小包を送る là gửi bưu kiện. 書留 là hình thức gửi bảo đảm.",
         "UsageNotes": null
       },
       "Examples": {
         "221135": "Xin gửi bưu kiện này bằng đường biển.",
-        "221136": "Tôi muốn gửi bảo đảm bưu kiện này ạ."
+        "221136": "Tôi muốn gửi bưu kiện này theo hình thức bảo đảm ạ."
       },
       "SourceHash": "9d0f8a4d6146e0c23967e7883a676c4c513dbea8cb3ee0653276e156686653e3"
     },
@@ -189,7 +190,7 @@
       "Fields": {
         "Meaning": "Khác, khác biệt",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "異なる（ことなる）có nghĩa là khác, khác biệt.",
+        "Explanation": "Chỉ hai đối tượng không giống nhau về tính chất hoặc ý kiến. Thường gặp AはBと異なる, tức A khác B.",
         "UsageNotes": null
       },
       "Examples": {
@@ -204,7 +205,7 @@
       "Fields": {
         "Meaning": "Tục ngữ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "諺（ことわざ）có nghĩa là tục ngữ.",
+        "Explanation": "Chỉ câu nói cố định được truyền lại, thường đúc kết một kinh nghiệm hoặc lời khuyên. Cũng có thể viết bằng kana là ことわざ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -219,8 +220,8 @@
       "Fields": {
         "Meaning": "Từ chối, báo trước",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "断る có thể là từ chối hoặc báo trước. 断りなく chỉ hành động làm mà không báo hoặc không xin phép.",
-        "UsageNotes": null
+        "Explanation": "Có thể chỉ từ chối đề nghị hoặc xin phép, báo trước để làm việc gì. Câu có 断りなく dùng danh từ 断り, nghĩa là không xin phép hoặc không báo trước.",
+        "UsageNotes": "Ví dụ đúng theo động từ: 授業を休むことを先生に断っておいた。 → Tôi đã báo trước với thầy/cô là mình sẽ nghỉ học."
       },
       "Examples": {
         "102265": "Anh ấy vào phòng tôi mà không xin phép.",
@@ -234,7 +235,7 @@
       "Fields": {
         "Meaning": "Bột",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "粉（こな）có nghĩa là bột.",
+        "Explanation": "Chỉ chất đã được nghiền thành hạt rất nhỏ hoặc nguyên liệu dạng bột. 小麦粉 là bột mì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -249,12 +250,12 @@
       "Fields": {
         "Meaning": "Sở thích, gu",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "好み（このみ）có nghĩa là sở thích, gu.",
+        "Explanation": "Chỉ sở thích hoặc gu của một người. お好み thường dùng khi hỏi lịch sự về thứ khách hoặc người nghe thích.",
         "UsageNotes": null
       },
       "Examples": {
         "88610": "Cô ấy kén ăn.",
-        "123479": "Anh chị có màu nào đặc biệt ưa thích không ạ?"
+        "123479": "Anh/chị có thích màu nào đặc biệt không ạ?"
       },
       "SourceHash": "99cf5b0dea9e9e3d751a69932f6f5f4d2bf0ec34f01840a275f3be5bbbe94927"
     },
@@ -264,7 +265,7 @@
       "Fields": {
         "Meaning": "Ưa thích, chuộng",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "好む（このむ）có nghĩa là ưa thích, chuộng.",
+        "Explanation": "Chỉ sự ưa chuộng hoặc thiên về một lựa chọn. AよりBを好む là thích B hơn A.",
         "UsageNotes": null
       },
       "Examples": {
@@ -278,8 +279,8 @@
       "ExternalId": "4aef785a50",
       "Fields": {
         "Meaning": "Bản sao, sao chép, photocopy",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "コピー（コピー）có nghĩa là bản sao, sao chép, photocopy.",
+        "PartOfSpeech": "Danh từ, động từ với する",
+        "Explanation": "Chỉ bản sao hoặc việc sao chép, có thể là photocopy giấy hoặc sao chép dữ liệu. ～をコピーする là sao chép thứ gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -294,7 +295,7 @@
       "Fields": {
         "Meaning": "Lúa mì",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "小麦（こむぎ）có nghĩa là lúa mì.",
+        "Explanation": "Chỉ cây hoặc hạt lúa mì. Bột xay từ hạt lúa mì gọi là 小麦粉.",
         "UsageNotes": null
       },
       "Examples": {

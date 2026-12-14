@@ -3,16 +3,17 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Kiểm tra các nghĩa của 訳, các cách dùng 割合 và cặp tự động từ–tha động từ 割れる／割る."
   ],
   "Entries": [
     {
       "SourceKey": "openjlpt",
       "ExternalId": "ceec15828f",
       "Fields": {
-        "Meaning": "Lý do, ý nghĩa",
+        "Meaning": "Lý do, nguyên do, ý nghĩa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "訳（わけ）có nghĩa là lý do, ý nghĩa.",
+        "Explanation": "Nêu lý do hoặc điều giải thích cho một việc. そういうわけで nghĩa là «vì thế» hoặc «do vậy».",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Đồ bỏ quên",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "忘れ物（わすれもの）có nghĩa là đồ bỏ quên.",
+        "Explanation": "Chỉ đồ bị để quên, như trên tàu hoặc ở nơi đã ghé qua. 忘れ物をする nghĩa là để quên đồ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Tỷ lệ, tốc độ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "割合（わりあい）có nghĩa là tỷ lệ, tốc độ.",
+        "Explanation": "Chỉ tỷ lệ giữa các lượng. Mẫu số lượng＋の割合で có thể chỉ mức hoặc tốc độ thực hiện.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,8 +73,8 @@
       "Fields": {
         "Meaning": "Vỡ, nứt",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "割れる（われる）có nghĩa là vỡ, nứt.",
-        "UsageNotes": null
+        "Explanation": "Chỉ vật bị nứt hoặc vỡ. ～にくい có thể dùng để nói vật khó bị vỡ, như 割れにくい.",
+        "UsageNotes": "割れる mô tả thứ bị vỡ. 割る nói việc ai hoặc thứ gì làm vỡ vật đó."
       },
       "Examples": {
         "197036": "Nhựa khó vỡ.",

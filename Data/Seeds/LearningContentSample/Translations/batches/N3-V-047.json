@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu mẫu ～に対する và ～に対して theo https://jlogos.com/docomosp/word.html?id=705180010. Thêm một ví dụ dùng 田 riêng vì cả hai câu nguồn dùng 田んぼ."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Tồn tại, sự hiện diện",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "存在（そんざい）có nghĩa là tồn tại, sự hiện diện.",
+        "Explanation": "Chỉ sự tồn tại, hiện diện hoặc người hay vật được nhìn nhận trong một vai trò. ～のような存在だ là có vị trí giống như ～ đối với ai đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,12 +28,12 @@
       "Fields": {
         "Meaning": "Tôn trọng, coi trọng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "尊重（そんちょう）có nghĩa là tôn trọng, coi trọng.",
+        "Explanation": "Chỉ việc tôn trọng và coi trọng quyền, ý kiến hay quyết định của người khác. 尊敬 thường diễn tả sự ngưỡng mộ hoặc kính trọng một người.",
         "UsageNotes": null
       },
       "Examples": {
         "146647": "Cũng phải tôn trọng ý kiến thiểu số.",
-        "157413": "Tôi tôn trọng phán đoán của bạn."
+        "157413": "Tôi tôn trọng nhận định của bạn."
       },
       "SourceHash": "837ae95b9def40b3c57ad12a3bdb536398e5bda9c3c90f64835965e791ad6692"
     },
@@ -42,7 +43,7 @@
       "Fields": {
         "Meaning": "Khác, ngoài ra",
         "PartOfSpeech": "Phó từ, Danh từ, bổ nghĩa với の",
-        "Explanation": "他（た）có nghĩa là khác, ngoài ra.",
+        "Explanation": "他の～ chỉ người, vật hoặc nơi khác. Trong cụm 他の誰か, chữ 他 có thể đọc た hoặc ほか tùy cách dùng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -56,12 +57,12 @@
       "Fields": {
         "Meaning": "Ruộng lúa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "田（た）có nghĩa là ruộng lúa.",
-        "UsageNotes": null
+        "Explanation": "Chỉ ruộng lúa. Hai câu nguồn dùng 田んぼ（たんぼ）, dạng gọi quen thuộc có chứa chữ 田.",
+        "UsageNotes": "Ví dụ đúng theo mục từ: 家の前に田が広がっている。 → Trước nhà là cả một cánh đồng lúa."
       },
       "Examples": {
         "87778": "Cô ấy đi về phía ruộng lúa.",
-        "207584": "Ruộng lúa đó vẫn bỏ hoang."
+        "207584": "Ruộng lúa đó vẫn bị bỏ hoang."
       },
       "SourceHash": "5ebaae6b4e687eb3f743945987284b3d4c0c0d09a3867d92ac70a05cffcdfcf0"
     },
@@ -70,8 +71,8 @@
       "ExternalId": "1935a3f544",
       "Fields": {
         "Meaning": "Đối, so với, tỷ số",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "対（たい）có nghĩa là đối, so với, tỷ số.",
+        "PartOfSpeech": "Danh từ, từ nối",
+        "Explanation": "Dùng khi đặt hai bên đối diện để thi đấu hoặc so sánh. Trong tỷ số, ６対６ nghĩa là sáu–sáu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -85,12 +86,12 @@
       "ExternalId": "20915b1f87",
       "Fields": {
         "Meaning": "Bệ, giá đỡ, đơn vị đếm máy hoặc xe",
-        "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "台（だい）có nghĩa là bệ, giá đỡ, đơn vị đếm máy hoặc xe.",
+        "PartOfSpeech": "Danh từ, trợ số từ, hậu tố",
+        "Explanation": "Chỉ bệ hoặc giá đỡ. Sau số, ～台 là trợ số từ đếm xe, máy móc và thiết bị, như 車２台 là hai chiếc ô tô.",
         "UsageNotes": null
       },
       "Examples": {
-        "148984": "Rất ít người có hai chiếc ô tô.",
+        "148984": "Rất ít người sở hữu tới hai chiếc ô tô.",
         "220674": "Đừng đặt bình hoa trên bệ này."
       },
       "SourceHash": "c6054c7fb921be5f113fadf2822e4d98a44abe883a41a614050cc2c23affa8ca"
@@ -100,8 +101,8 @@
       "ExternalId": "4bf6db45d0",
       "Fields": {
         "Meaning": "Lớn, đại học (dạng rút gọn)",
-        "PartOfSpeech": "Tiền tố, tính từ đuôi な, danh từ",
-        "Explanation": "Trong tên trường như ハーバード大, 大 là dạng rút gọn của 大学.",
+        "PartOfSpeech": "Danh từ, tiền tố, hậu tố viết tắt",
+        "Explanation": "Đọc だい trong tên cỡ như 大・中・小 hoặc từ ghép chỉ quy mô lớn. Trong ハーバード大, 大 là dạng viết tắt của 大学.",
         "UsageNotes": null
       },
       "Examples": {
@@ -115,8 +116,8 @@
       "ExternalId": "6cb86b20fc",
       "Fields": {
         "Meaning": "Đề, chủ đề, đơn vị đếm bài",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "題（だい）có nghĩa là đề, chủ đề, đơn vị đếm bài.",
+        "PartOfSpeech": "Danh từ, trợ số từ",
+        "Explanation": "Chỉ đề bài, chủ đề hoặc tên bài. Khi sau số, ～題 đếm câu hỏi, đề hoặc bài tập.",
         "UsageNotes": null
       },
       "Examples": {
@@ -131,7 +132,7 @@
       "Fields": {
         "Meaning": "Giáo dục thể chất, thể dục",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "体育（たいいく）có nghĩa là giáo dục thể chất, thể dục.",
+        "Explanation": "Chỉ giáo dục thể chất. Khi nói về trường học, 体育 thường là môn thể dục.",
         "UsageNotes": null
       },
       "Examples": {
@@ -146,11 +147,11 @@
       "Fields": {
         "Meaning": "Thân nhiệt",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "体温（たいおん）có nghĩa là thân nhiệt.",
+        "Explanation": "Chỉ nhiệt độ cơ thể. 体温を計る là đo thân nhiệt, còn 平熱 là thân nhiệt bình thường.",
         "UsageNotes": null
       },
       "Examples": {
-        "137988": "Tôi đo thử thì thân nhiệt vẫn bình thường.",
+        "137988": "Tôi đo thân nhiệt thì thấy vẫn ở mức bình thường.",
         "216972": "Nào, để tôi đo thân nhiệt cho bạn."
       },
       "SourceHash": "ec251949f4fa673602c0015950f0a78eb64470e1ce7512acdab98388301dc713"
@@ -161,11 +162,11 @@
       "Fields": {
         "Meaning": "Đại hội, giải đấu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "大会（たいかい）có nghĩa là đại hội, giải đấu.",
+        "Explanation": "Chỉ một sự kiện có nhiều người tham gia như đại hội, cuộc họp lớn hoặc giải thi đấu.",
         "UsageNotes": null
       },
       "Examples": {
-        "120280": "Một trong hai người, anh ấy hoặc tôi, phải dự đại hội.",
+        "120280": "Anh ấy hoặc tôi phải dự đại hội.",
         "120885": "Anh ấy thắng giải đấu đó cũng là điều dễ hiểu."
       },
       "SourceHash": "af7fdebb2d8d787764064e5b01e608c889287478ab4b28690bdab56ef4f250b1"
@@ -176,11 +177,11 @@
       "Fields": {
         "Meaning": "Khí quyển, không khí",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "大気（たいき）có nghĩa là khí quyển, không khí.",
+        "Explanation": "Chỉ lớp khí bao quanh Trái Đất hoặc một thiên thể. 大気汚染 là ô nhiễm không khí.",
         "UsageNotes": null
       },
       "Examples": {
-        "137591": "Khí quyển đang dần bị ô nhiễm.",
+        "137591": "Không khí đang ngày càng ô nhiễm.",
         "137592": "Khí quyển bao quanh Trái Đất."
       },
       "SourceHash": "01f7c27b4fce9a4a737c1481809f81fa92664afee4cc9197789e83e68b2a87c7"
@@ -191,7 +192,7 @@
       "Fields": {
         "Meaning": "Số tiền phải trả, tiền hàng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "代金（だいきん）có nghĩa là số tiền phải trả, tiền hàng.",
+        "Explanation": "Chỉ khoản tiền phải trả cho hàng hóa hay dịch vụ. 本の代金 là tiền mua sách.",
         "UsageNotes": null
       },
       "Examples": {
@@ -205,8 +206,8 @@
       "ExternalId": "1e518ce28e",
       "Fields": {
         "Meaning": "Buồn chán, tẻ nhạt",
-        "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "退屈（たいくつ）có nghĩa là buồn chán, tẻ nhạt.",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な, động từ với する",
+        "Explanation": "Miêu tả việc tẻ nhạt hoặc cảm giác buồn chán. 退屈な～ là thứ gây chán, còn ～に退屈する là thấy chán điều gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -221,12 +222,12 @@
       "Fields": {
         "Meaning": "Lưu trú, ở lại",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "滞在（たいざい）có nghĩa là lưu trú, ở lại.",
+        "Explanation": "Chỉ ở lại một nơi trong một khoảng thời gian, thường là tạm thời. 滞在先 là nơi lưu trú.",
         "UsageNotes": null
       },
       "Examples": {
         "148121": "Cuối tuần anh chị định ở lại đó à?",
-        "228557": "Hiện tôi đang ở nhà chú tôi."
+        "228557": "Tôi đang ở tạm nhà chú tôi."
       },
       "SourceHash": "82be8015003c58e4f40a766bc8d7e354811052f157e719e1b5bf2aae18257475"
     },
@@ -236,7 +237,7 @@
       "Fields": {
         "Meaning": "Đại sứ",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "大使（たいし）có nghĩa là đại sứ.",
+        "Explanation": "Chỉ nhà ngoại giao được cử làm đại diện cho quốc gia tại một nước hoặc tổ chức. 大使館 là đại sứ quán.",
         "UsageNotes": null
       },
       "Examples": {
@@ -251,11 +252,11 @@
       "Fields": {
         "Meaning": "Đáng kể, to tát",
         "PartOfSpeech": "Từ bổ nghĩa trực tiếp cho danh từ",
-        "Explanation": "大した（たいした）có nghĩa là đáng kể, to tát.",
+        "Explanation": "Đứng ngay trước danh từ, nhấn mạnh điều đáng kể hoặc ấn tượng. Trong câu phủ định như 大したことではない, có nghĩa là chẳng có gì to tát.",
         "UsageNotes": null
       },
       "Examples": {
-        "102474": "Có lẽ anh ấy chẳng trở thành nhân vật lớn được đâu.",
+        "102474": "Anh ấy khó trở thành người có tầm ảnh hưởng nhỉ.",
         "126721": "Đến muộn cũng chẳng có gì to tát."
       },
       "SourceHash": "f70a750a2bacae121a3a24a977f5c9de36238e9bb088516f103cbd2f1ba83c2e"
@@ -266,7 +267,7 @@
       "Fields": {
         "Meaning": "Đối tượng, mục tiêu",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "対象（たいしょう）có nghĩa là đối tượng, mục tiêu.",
+        "Explanation": "Chỉ người hoặc vật mà một hoạt động hướng tới hoặc được đem ra xem xét. ～を対象に là lấy ～ làm đối tượng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -281,7 +282,7 @@
       "Fields": {
         "Meaning": "Bộ trưởng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "大臣（だいじん）có nghĩa là bộ trưởng.",
+        "Explanation": "Chỉ thành viên nội các đứng đầu một bộ hoặc giữ một nhiệm vụ cấp bộ trưởng. 外務大臣 là bộ trưởng ngoại giao.",
         "UsageNotes": null
       },
       "Examples": {
@@ -294,9 +295,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "486445bd56",
       "Fields": {
-        "Meaning": "Đối với, hướng tới",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "対する（たいする）có nghĩa là đối với, hướng tới.",
+        "Meaning": "Đối diện, hướng vào, đối với",
+        "PartOfSpeech": "Động từ với する",
+        "Explanation": "Dùng khi đối diện với ai hay vật gì. Dạng ～に対する + danh từ và ～に対して diễn tả đối tượng được hướng tới hoặc hai vế được đối chiếu.",
         "UsageNotes": null
       },
       "Examples": {

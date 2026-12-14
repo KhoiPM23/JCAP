@@ -121,7 +121,6 @@ public class GeminiAiClient : IAiClient
     private const int DefaultModelCooldownSeconds = 45;
     private const int DefaultTransientRetryCount = 1;
     private const int TransientRetryDelayMs = 500;
-    private const int MaxElapsedSecondsForRetry = 12;
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -429,8 +428,9 @@ public class GeminiAiClient : IAiClient
         var transientRetryCount =
             ResolveIntConfig(DefaultTransientRetryCount, 0, 2, "AI:TransientRetryCount", "Gemini:TransientRetryCount");
 
-        // Đẩy các model vừa bị 503/429/timeout xuống cuối để ưu tiên gọi thẳng model đang khỏe
-        var candidateModels = cooldownDuration > TimeSpan.Zero
+        // Khi đã ghim PreferredModel thì giữ nguyên vòng xoay bắt đầu từ đúng model đó (như danh sách liên kết vòng);
+        // chỉ sắp xếp theo health/cooldown khi không ghim model cụ thể.
+        var candidateModels = string.IsNullOrWhiteSpace(request.PreferredModel) && cooldownDuration > TimeSpan.Zero
             ? _cooldownTracker.OrderByHealth(baseCandidates)
             : baseCandidates;
 
@@ -470,11 +470,11 @@ public class GeminiAiClient : IAiClient
         }
 
         var httpClient = _httpClientFactory.CreateClient("GeminiAiClient");
-        var totalWatch = Stopwatch.StartNew();
         int? lastStatusCode = null;
         string lastError = "Không nhận được phản hồi thành công từ Gemini API.";
 
-        for (int pass = 0; pass <= transientRetryCount; pass++)
+        int maxPasses = transientRetryCount >= 1 && candidateModels.Count > 0 ? 1 : 0;
+        for (int pass = 0; pass <= maxPasses; pass++)
         {
             IReadOnlyList<string> modelsThisPass;
             if (pass == 0)
@@ -483,20 +483,14 @@ public class GeminiAiClient : IAiClient
             }
             else
             {
-                // Chỉ retry nhanh khi toàn bộ pass trước fail sớm do lỗi tạm thời (503/429/timeout)
-                if (totalWatch.Elapsed.TotalSeconds >= MaxElapsedSecondsForRetry)
-                {
-                    break;
-                }
-
+                var startModel = candidateModels[0];
                 _logger.LogWarning(
-                    "Toàn bộ chuỗi Gemini gặp lỗi tạm thời, thử lại nhanh lần {Pass}/{MaxRetry} sau {DelayMs}ms...",
-                    pass,
-                    transientRetryCount,
+                    "Đã duyệt hết 1 vòng danh sách model Gemini, quay lại thử model đầu '{StartModel}' lần thứ 2 sau {DelayMs}ms rồi dừng nếu vẫn lỗi...",
+                    startModel,
                     TransientRetryDelayMs);
 
                 await Task.Delay(TransientRetryDelayMs, cancellationToken);
-                modelsThisPass = candidateModels.Take(Math.Min(2, candidateModels.Count)).ToList();
+                modelsThisPass = new[] { startModel };
             }
 
             var sawOnlyTransientFailures = true;
@@ -646,7 +640,7 @@ public class GeminiAiClient : IAiClient
                 }
             }
 
-            if (!sawOnlyTransientFailures)
+            if (!request.FallbackOnAnyError && !sawOnlyTransientFailures)
             {
                 break;
             }

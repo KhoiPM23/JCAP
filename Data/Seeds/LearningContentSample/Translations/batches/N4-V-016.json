@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu すっと tại https://kotobank.jp/word/すつと-3212738."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Đền Thần đạo",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "神社（じんじゃ）có nghĩa là đền Thần đạo.",
+        "Explanation": "Nơi thờ các vị thần trong Thần đạo Nhật Bản. Có thể gặp từ này trong tên đền hoặc khi hỏi đường tới đền.",
         "UsageNotes": null
       },
       "Examples": {
@@ -26,8 +27,8 @@
       "ExternalId": "c904982ded",
       "Fields": {
         "Meaning": "Tử tế, tốt bụng",
-        "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "親切（しんせつ）có nghĩa là tử tế, tốt bụng.",
+        "PartOfSpeech": "Tính từ đuôi な, danh từ",
+        "Explanation": "Tả cách đối xử tử tế hoặc lòng tốt. 親切にする là đối xử tử tế với ai đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -41,8 +42,8 @@
       "ExternalId": "ff60f2830f",
       "Fields": {
         "Meaning": "Lo, lo lắng",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "心配（しんぱい）có nghĩa là lo, lo lắng.",
+        "PartOfSpeech": "Danh từ, động từ với する, tính từ đuôi な",
+        "Explanation": "Chỉ nỗi lo hoặc việc lo lắng cho ai đó hay về việc gì. 心配なこと là chuyện khiến mình lo.",
         "UsageNotes": null
       },
       "Examples": {
@@ -91,7 +92,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "169863": "Hôm qua nước nhà tôi bị cắt.",
+        "169863": "Hôm qua nhà tôi bị cắt nước.",
         "203927": "Phần lớn người Nhật uống nước máy."
       },
       "SourceHash": "1eed08e8736a7c41fda3291b46c07e9ba0fea0fccb70e5e970080bf2c3d8bcde"
@@ -100,9 +101,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "cdddb30c94",
       "Fields": {
-        "Meaning": "Khá, rất, đáng kể",
+        "Meaning": "Khá, rất, nhiều một cách đáng kể",
         "PartOfSpeech": "Phó từ, phó từ có thể đi với と",
-        "Explanation": "ずいぶん（ずいぶん）có nghĩa là khá, rất, đáng kể.",
+        "Explanation": "Nhấn mạnh mức độ tương đối cao. ずいぶん長く có thể dịch là «khá lâu» hoặc «lâu lắm rồi» tùy giọng điệu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -160,13 +161,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "6701f8cbba",
       "Fields": {
-        "Meaning": "Quá mức, trôi qua",
+        "Meaning": "Qua, trôi qua, vượt quá",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "過ぎる（すぎる）có nghĩa là quá mức, trôi qua.",
+        "Explanation": "Khi đứng riêng, 過ぎる chỉ thời gian trôi qua hoặc việc vượt mốc. Khi gắn sau gốc động từ hoặc tính từ, ～すぎる diễn tả mức độ quá mức, như しょっぱすぎる (quá mặn).",
         "UsageNotes": null
       },
       "Examples": {
-        "223657": "Súp này mặn quá, không uống được.",
+        "223657": "Súp này mặn quá, không ăn nổi.",
         "228806": "Thoắt cái mùa hè cũng đã qua."
       },
       "SourceHash": "3e5ee5540b5eb7809541f97ad9f95d1ed2944228cba8ea92b298bc2d1076e908"
@@ -175,9 +176,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "8065461ace",
       "Fields": {
-        "Meaning": "Vắng, thưa, bớt đông",
+        "Meaning": "Vắng, bớt đông, trống, đói bụng",
         "PartOfSpeech": "Động từ nhóm 1, tự động từ",
-        "Explanation": "すく（すく）có nghĩa là vắng, thưa, bớt đông.",
+        "Explanation": "Với xe cộ hoặc nơi chốn, 空く diễn tả tình trạng vắng hoặc bớt đông. Trong お腹が空く, cùng cách đọc すく diễn tả việc thấy đói.",
         "UsageNotes": null
       },
       "Examples": {
@@ -204,9 +205,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ded62a84d0",
       "Fields": {
-        "Meaning": "Dữ dội, rất lớn, tuyệt vời",
+        "Meaning": "Kinh khủng, ghê gớm, tuyệt vời",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "凄い（すごい）có nghĩa là dữ dội, rất lớn, tuyệt vời.",
+        "Explanation": "Chỉ mức độ gây ấn tượng mạnh, có thể tốt hoặc xấu tùy ngữ cảnh. すごい数 là số lượng rất lớn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -241,7 +242,7 @@
       },
       "Examples": {
         "141667": "Thầy cô đã khỏe hẳn trở lại.",
-        "160525": "Tôi thở không ra hơi."
+        "160525": "Tôi mệt đến hụt hơi."
       },
       "SourceHash": "445c88ff23f647cc4a69ad147f4425c9e543ee1d698e6d59c1151c300abadb17"
     },
@@ -249,13 +250,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "424826c446",
       "Fields": {
-        "Meaning": "Một cách nhẹ và nhanh, thoắt",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "すっと（すっと）có nghĩa là một cách nhẹ và nhanh, thoắt.",
+        "Meaning": "Thoắt, nhanh gọn, một cách nhẹ nhàng",
+        "PartOfSpeech": "Phó từ, dùng được với する",
+        "Explanation": "Chỉ cử động hoặc chuyển động diễn ra nhanh, nhẹ hoặc trơn tru. すっとする còn có thể diễn tả cảm giác nhẹ nhõm, dễ chịu.",
         "UsageNotes": null
       },
       "Examples": {
-        "75794": "Máu lặng lẽ chảy dọc gáy anh ấy.",
+        "75794": "Một dòng máu chảy dọc gáy anh ấy.",
         "76795": "Con ốc sên nhanh chóng thò râu ra."
       },
       "SourceHash": "321b515015c11973de1b27d733644b2999314a89d5062037b744a807ca875d64"

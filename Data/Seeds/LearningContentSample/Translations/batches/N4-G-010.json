@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu câu hỏi gián tiếp tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00101/ja/render.do. Làm rõ cấu trúc がございます, にございます và でございます theo https://www.kyozai.jpf.go.jp/kyozai/material/BMA00093/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu 疑問詞＋か với Japan Foundation tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00101/ja/render.do."
   ],
   "Entries": [
     {
@@ -11,12 +13,12 @@
       "ExternalId": "kikoeru",
       "Fields": {
         "Meaning": "Nghe thấy, vọng đến tai",
-        "Formation": "Âm thanh ＋ が ＋ 聞こえる",
+        "Formation": "Nguồn phát ＋ から ＋ âm thanh ＋ が ＋ 聞こえる\nÂm thanh ＋ が ＋ 聞こえてくる",
         "Explanation": "Nêu âm thanh tự lọt vào tai. 聞こえてくる nhấn mạnh âm thanh vọng đến từ một nơi khác.",
-        "UsageNotes": null
+        "UsageNotes": "聞こえる nói âm thanh có thể lọt tới tai. 聞ける nói có khả năng hoặc có điều kiện để nghe."
       },
       "Examples": {
-        "kikoeru:example:1": "Tôi nghe thấy tiếng tàu điện từ xa.",
+        "kikoeru:example:1": "Tôi nghe thấy tiếng tàu từ xa.",
         "kikoeru:example:2": "Tiếng ai đó vọng sang từ phòng bên."
       },
       "SourceHash": "221a3cbedb5a93a6346f6be86135265cdf4567d96220026bdf6da360d2ab4022"
@@ -26,9 +28,9 @@
       "ExternalId": "gimonshi-ka",
       "Fields": {
         "Meaning": "Câu hỏi gián tiếp có từ để hỏi",
-        "Formation": "Từ để hỏi ＋ mệnh đề thể thông thường ＋ か",
-        "Explanation": "Đặt câu hỏi như ở đâu, cái gì hoặc khi nào vào bên trong một câu khác. Sau か có thể dùng 知る, 決める hoặc động từ phù hợp khác.",
-        "UsageNotes": null
+        "Formation": "Mệnh đề thể thường có từ để hỏi ＋ か ＋ vị ngữ chính\nTrước か, thường bỏ だ sau danh từ và tính từ な ở dạng hiện tại khẳng định",
+        "Explanation": "Nhúng câu hỏi có từ để hỏi vào câu khác. Từ để hỏi có thể đứng sau chủ ngữ trong mệnh đề, như 彼がどこに住んでいるか.",
+        "UsageNotes": "Với danh từ hay tính từ đuôi な ở hiện tại khẳng định, cách thông dụng là bỏ だ trước か, như だれの本か分からない (không biết là sách của ai). Với câu hỏi có hay không, có thể dùng かどうか."
       },
       "Examples": {
         "gimonshi-ka:example:1": "Tôi không biết anh ấy sống ở đâu.",
@@ -41,9 +43,9 @@
       "ExternalId": "ku-ni",
       "Fields": {
         "Meaning": "Chuyển tính từ thành trạng từ",
-        "Formation": "Tính từ い: bỏ い ＋ く／tính từ な: gốc ＋ に",
-        "Explanation": "Dạng く hoặc に bổ nghĩa cho động từ để nêu cách hành động diễn ra. いい chuyển thành よく.",
-        "UsageNotes": null
+        "Formation": "Tính từ い: gốc bỏ い ＋ く\nTính từ な: gốc tính từ ＋ に\nいい → よく",
+        "Explanation": "Dùng để nêu cách thực hiện hành động, như 早く起きる (dậy sớm), 静かに話す (nói khẽ). Các dạng này cũng dùng với động từ chỉ sự thay đổi, như 高くなる (trở nên cao hơn hoặc đắt hơn).",
+        "UsageNotes": "Tính từ đuôi い đổi い thành く, như 早い → 早く. Tính từ đuôi な nối với に, như 静か → 静かに. Riêng いい chuyển thành よく."
       },
       "Examples": {
         "ku-ni:example:1": "Hôm nay tôi dậy sớm.",
@@ -56,13 +58,13 @@
       "ExternalId": "ku-wa",
       "Fields": {
         "Meaning": "Nhấn mạnh hoặc đối chiếu trong phủ định",
-        "Formation": "Tính từ い: bỏ い ＋ く ＋ は ＋ ない／ありません",
-        "Explanation": "は nhấn vào đặc điểm bị phủ định, thường tạo sắc thái đối chiếu hoặc giới hạn mức độ.",
-        "UsageNotes": null
+        "Formation": "Tính từ い: gốc bỏ い ＋ くはない／くはありません\nいい → よくはない",
+        "Explanation": "Đưa は vào dạng phủ định để làm nổi bật đặc điểm đang được phủ định. Có thể dùng để đối chiếu, như giá không rẻ nhưng đồ ăn ngon, hoặc để phủ định ở một mức độ nhất định.",
+        "UsageNotes": "高くはない có thể hàm ý «không đến mức đắt» hoặc mở đường cho một ý đối chiếu. 高くない phủ định trực tiếp hơn. Trong mẫu này, thường có phần phủ định sau くは."
       },
       "Examples": {
         "ku-wa:example:1": "Quán này giá không rẻ, nhưng đồ ăn ngon.",
-        "ku-wa:example:2": "Hôm nay không lạnh đến mức đó."
+        "ku-wa:example:2": "Hôm nay không lạnh đến thế."
       },
       "SourceHash": "e35f9da73121d7a5462ba5d65a3eff412fd5a95ec901e0e8ec7b14df4025f226"
     },
@@ -71,13 +73,13 @@
       "ExternalId": "gozaimasu",
       "Fields": {
         "Meaning": "Có, ở, là (rất lịch sự)",
-        "Formation": "Danh từ ＋ が ＋ ございます／nơi chốn ＋ に ＋ ございます／danh từ ＋ でございます",
-        "Explanation": "ございます là dạng trang trọng của あります. でございます dùng để giới thiệu hoặc xác định sự vật một cách trang trọng.",
-        "UsageNotes": null
+        "Formation": "Sự vật ＋ が ＋ ございます\nSự vật ＋ は ＋ nơi chốn ＋ にございます\nA ＋ は ＋ B ＋ でございます",
+        "Explanation": "ございます tương đương dạng rất lịch sự của あります, thường gặp khi nói một vật có ở đâu. でございます là dạng rất lịch sự của です, dùng khi giới thiệu hoặc xác định sự vật.",
+        "UsageNotes": "ございます thường gặp trong ngữ cảnh dịch vụ hoặc thông báo trang trọng, chẳng hạn khi nhân viên nói một mặt hàng còn có sẵn. Khi tôn kính người đang có mặt, dùng いらっしゃる."
       },
       "Examples": {
         "gozaimasu:example:1": "Nhà vệ sinh ở tầng hai ạ.",
-        "gozaimasu:example:2": "Món được giới thiệu hôm nay là món này ạ."
+        "gozaimasu:example:2": "Đây là món chúng tôi gợi ý hôm nay ạ."
       },
       "SourceHash": "239ad566e6927375d0cae976a4b394cd1138016844aa691e83169cc910e48e1c"
     }

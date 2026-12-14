@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu とおり／どおり với Japan Foundation tại https://marugoto.jpf.go.jp/assets/docs/teacher/resource/intermediate2/intermediate2_teaching_topic.pdf#page=122 và どころか tại https://www.mlcjapanese.co.jp/n2_04_25.html.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu ところが với Japan Foundation tại https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201109.html."
   ],
   "Entries": [
     {
@@ -11,9 +13,9 @@
       "ExternalId": "toori-ni",
       "Fields": {
         "Meaning": "Đúng như, làm theo",
-        "Formation": "Động từ thể thường ＋ とおりに／danh từ ＋ のとおりに／danh từ ＋ どおりに",
-        "Explanation": "Lấy hướng dẫn, dự đoán hoặc mẫu có sẵn làm chuẩn.",
-        "UsageNotes": null
+        "Formation": "Động từ thể thường ＋ とおり（に）\nDanh từ ＋ のとおり（に）／danh từ ＋ どおり（に）",
+        "Explanation": "Nói một việc được thực hiện theo hướng dẫn hoặc diễn ra đúng như dự đoán. 書いてあるとおりに là làm đúng như đã ghi, còn 予定どおりに là theo đúng kế hoạch.",
+        "UsageNotes": "Dạng ghép trực tiếp, như 予定どおり, đọc どおり. Sau の hoặc động từ thì đọc とおり."
       },
       "Examples": {
         "toori-ni:example:1": "Hãy lắp ráp đúng như ghi trong hướng dẫn.",
@@ -27,12 +29,12 @@
       "Fields": {
         "Meaning": "Thế nhưng, vậy mà",
         "Formation": "Câu trước。ところが、câu sau",
-        "Explanation": "Dẫn vào kết quả trái với điều người nói kỳ vọng.",
-        "UsageNotes": null
+        "Explanation": "Đặt ở đầu câu sau để kể một diễn biến thực tế bất ngờ hoặc đi ngược với điều vừa được chờ đợi.",
+        "UsageNotes": "Vế sau ところが thường kể một sự thật trái với dự tính. Khi chỉ cần nối hai ý đối lập mà không nhấn chuyện bất ngờ, しかし hoặc ～が thường phù hợp hơn."
       },
       "Examples": {
         "tokoro-ga:example:1": "Tôi tưởng dễ. Thế nhưng làm thử mới thấy thật sự khó.",
-        "tokoro-ga:example:2": "Anh ấy hứa sẽ đến. Vậy mà hôm đó đến một lời báo cũng không có."
+        "tokoro-ga:example:2": "Anh ấy hứa sẽ đến. Vậy mà hôm đó anh ấy chẳng báo lấy một tiếng."
       },
       "SourceHash": "9d00c908b2a18801fa88f71433a8e69f73ce7bb708b02cbf8317ee376e932bc8"
     },
@@ -41,12 +43,12 @@
       "ExternalId": "dokoro-ka",
       "Fields": {
         "Meaning": "Đừng nói đến, chẳng những không… mà còn",
-        "Formation": "A ＋ どころか、B",
-        "Explanation": "Đẩy mức độ xa hơn điều vừa nêu hoặc đưa ra kết quả hoàn toàn ngược lại.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ đuôi い ở thể thường ＋ どころか、B\nDanh từ hoặc gốc tính từ đuôi な ＋ どころか、B",
+        "Explanation": "Gạt nhận định A để nêu thực tế trái hẳn, hoặc dùng ngay một mức dễ hơn để cho thấy mức A còn xa mới đạt. Chẳng hạn, 漢字どころか、ひらがなも読めない nói đến cả hiragana còn không đọc được.",
+        "UsageNotes": "Vế B có thể dùng も hoặc さえ để làm nổi bật điều vượt xa hoặc trái hẳn với A."
       },
       "Examples": {
-        "dokoro-ka:example:1": "Đừng nói đến kanji, ngay cả hiragana anh ấy cũng không đọc được.",
+        "dokoro-ka:example:1": "Kanji thì khỏi nói, ngay cả hiragana anh ấy cũng không đọc được.",
         "dokoro-ka:example:2": "Uống thuốc rồi mà chẳng những không đỡ, tôi còn sốt cao hơn."
       },
       "SourceHash": "c3f23a51d42b93ce50a95568db83207cfb81296d837053a740215cca8e587d4a"
@@ -58,7 +60,7 @@
         "Meaning": "Suýt, chút nữa thì",
         "Formation": "Động từ thể từ điển ＋ ところだった",
         "Explanation": "Nói về việc gần xảy ra nhưng cuối cùng đã không xảy ra.",
-        "UsageNotes": null
+        "UsageNotes": "Thường đi với もう少しで hoặc 危うく để nhấn mạnh sự việc chỉ còn chút nữa là xảy ra."
       },
       "Examples": {
         "tokoro-datta:example:1": "Tôi suýt lỡ tàu.",
@@ -73,7 +75,7 @@
         "Meaning": "Nhân tiện, à mà",
         "Formation": "ところで、chủ đề mới",
         "Explanation": "Chuyển sang một câu hỏi hoặc đề tài khác trong cuộc trò chuyện.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng khi muốn chuyển hướng cuộc nói chuyện, đôi khi sang đề tài không liên quan trực tiếp đến ý trước. Trong câu hỏi, thường dịch «à mà» hoặc «nhân tiện»."
       },
       "Examples": {
         "tokoro-de:example:1": "Hôm nay nóng thật nhỉ. À mà lịch ngày mai đã chốt chưa?",

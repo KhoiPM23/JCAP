@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu かどうか tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00101/ja/render.do."
   ],
   "Entries": [
     {
@@ -13,7 +14,7 @@
         "Meaning": "Mỗi, từng",
         "Formation": "各（かく）＋ danh từ",
         "Explanation": "Tiền tố chỉ từng đơn vị trong một nhóm. 各駅 chỉ từng ga, còn 各自 chỉ mỗi người.",
-        "UsageNotes": null
+        "UsageNotes": "Các cách kết hợp như 各駅 (mỗi ga), 各国 (mỗi quốc gia) và 各自 (mỗi người) thường gặp trong thông báo hoặc hướng dẫn."
       },
       "Examples": {
         "kaku:example:1": "Tàu này dừng ở tất cả các ga.",
@@ -26,9 +27,9 @@
       "ExternalId": "ka-shira",
       "Fields": {
         "Meaning": "Không biết liệu… (sắc thái truyền thống thiên về nữ)",
-        "Formation": "Thể thông thường ＋ かしら",
-        "Explanation": "Trợ từ cuối câu bộc lộ sự băn khoăn hoặc tự hỏi. Sau danh từ và tính từ な thường bỏ だ.",
-        "UsageNotes": null
+        "Formation": "Vị ngữ thể thường ＋ かしら\nDanh từ hoặc tính từ な ở dạng hiện tại khẳng định: bỏ だ ＋ かしら",
+        "Explanation": "Trợ từ cuối câu bộc lộ băn khoăn hoặc lời tự hỏi. Trong lối dùng truyền thống, thường gắn với giọng nữ.",
+        "UsageNotes": "Câu có thể nói với người khác, nhưng thường mang âm điệu như đang tự hỏi."
       },
       "Examples": {
         "ka-shira:example:1": "Không biết anh ấy có thật sự đến không nhỉ.",
@@ -43,11 +44,11 @@
         "Meaning": "Có mùi, tiếng, vị hoặc cảm giác",
         "Formation": "Danh từ chỉ cảm giác ＋ がする",
         "Explanation": "Dùng khi tự cảm nhận một dấu hiệu như mùi, âm thanh hay vị. から có thể chỉ nơi phát ra mùi hoặc tiếng.",
-        "UsageNotes": null
+        "UsageNotes": "Danh từ thường gặp là におい (mùi), 音 (tiếng), 味 (vị) và 気 (cảm giác, linh cảm)."
       },
       "Examples": {
-        "ga-suru:example:1": "Có mùi thơm từ bếp bay ra.",
-        "ga-suru:example:2": "Lúc nãy bên ngoài có tiếng động lớn."
+        "ga-suru:example:1": "Từ bếp có mùi thơm thoảng ra.",
+        "ga-suru:example:2": "Lúc nãy có một tiếng động lớn ở bên ngoài."
       },
       "SourceHash": "5e885aa39dfbe5ff701fc94002b5fec6d189f72d4e14b051134201da95ab1143"
     },
@@ -56,9 +57,9 @@
       "ExternalId": "ka-dou-ka",
       "Fields": {
         "Meaning": "Liệu có… hay không",
-        "Formation": "Thể thông thường ＋ かどうか (danh từ và tính từ な thường bỏ だ)",
+        "Formation": "Mệnh đề thể thường ＋ かどうか\nDanh từ hoặc tính từ な ở dạng hiện tại khẳng định: bỏ だ trước かどうか",
         "Explanation": "Đưa câu hỏi có hoặc không vào bên trong câu lớn hơn, thường đi với động từ chỉ biết, hỏi hoặc kiểm tra.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng với câu hỏi có hay không. Khi có từ để hỏi như 何 hoặc どこ, dùng mệnh đề kết thúc bằng か."
       },
       "Examples": {
         "ka-dou-ka:example:1": "Tôi vẫn chưa biết chuyện đó có thật không.",
@@ -71,9 +72,9 @@
       "ExternalId": "kana",
       "Fields": {
         "Meaning": "Không biết…, liệu… nhỉ?",
-        "Formation": "Thể thông thường ＋ かな",
+        "Formation": "Vị ngữ thể thường ＋ かな\nDanh từ và tính từ な có thể đứng trực tiếp trước かな",
         "Explanation": "Đặt ở cuối câu để tự hỏi hoặc nói nhẹ sự băn khoăn trong giao tiếp thân mật.",
-        "UsageNotes": null
+        "UsageNotes": "Có thể dùng khi tự hỏi hoặc nói nhẹ một thắc mắc trước người khác. ～のかな thường dùng khi băn khoăn về tình huống hoặc lý do."
       },
       "Examples": {
         "kana:example:1": "Không biết ngày mai trời có nắng không nhỉ.",

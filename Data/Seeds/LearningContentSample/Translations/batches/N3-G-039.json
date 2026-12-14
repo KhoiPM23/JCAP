@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nghĩa Việt, cấu trúc, giải thích, cách dùng và từng bản dịch ví dụ theo bản tiếng Nhật. Đối chiếu ば〜ほど tại https://cdn.bunpro.jp/grammar_points/%E3%81%B0-%E3%81%BB%E3%81%A9.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật. Đối chiếu cách lặp vị ngữ trong ば〜ほど tại https://cdn.bunpro.jp/grammar_points/%E3%81%B0-%E3%81%BB%E3%81%A9."
   ],
   "Entries": [
     {
@@ -11,12 +13,12 @@
       "ExternalId": "wa-de-yuumei",
       "Fields": {
         "Meaning": "Nổi tiếng về, nổi tiếng vì",
-        "Formation": "Chủ thể ＋ は ＋ danh từ ＋ で有名だ／chủ thể ＋ は ＋ mệnh đề ＋ ことで有名だ",
-        "Explanation": "Nêu đặc sản, đặc điểm hoặc lý do khiến chủ thể được biết đến.",
-        "UsageNotes": null
+        "Formation": "Chủ thể ＋ は ＋ danh từ ＋ で有名だ／です\nChủ thể ＋ は ＋ mệnh đề bổ nghĩa ＋ ことで有名だ／です",
+        "Explanation": "Nêu đặc sản, đặc điểm hay việc một chủ thể thường làm khiến họ được nhiều người biết đến. ことで giúp đưa cả một mệnh đề vào vị trí nguyên nhân.",
+        "UsageNotes": "～で有名 nói lý do một nơi hay người được biết đến. ～が有名 nói chính đặc sản hoặc đặc điểm đó nổi tiếng. Khi nêu một hành động làm lý do, dùng ～ことで有名."
       },
       "Examples": {
-        "wa-de-yuumei:example:1": "Vùng này nổi tiếng về trà ngon.",
+        "wa-de-yuumei:example:1": "Vùng này nổi tiếng với trà ngon.",
         "wa-de-yuumei:example:2": "Anh ấy nổi tiếng vì vẽ đẹp."
       },
       "SourceHash": "388905ea3c5c7cbe250f4506b22b6c639654404f1091b484c3b672e492098d5b"
@@ -26,9 +28,9 @@
       "ExternalId": "wa-to-natteiru",
       "Fields": {
         "Meaning": "Được quy định là, theo lịch là",
-        "Formation": "Chủ thể ＋ は ＋ nội dung quy định hoặc lịch trình ＋ となっている",
-        "Explanation": "Thông báo một quy định hoặc lịch trình đã được ấn định. となっております là dạng lịch sự.",
-        "UsageNotes": null
+        "Formation": "Chủ thể ＋ は ＋ nội dung ＋ となっている\nMệnh đề thể thường ＋ こととなっている",
+        "Explanation": "Thông báo một quy định hoặc lịch trình đã được ấn định. Thường gặp trong nội quy, thông báo và lời hướng dẫn.",
+        "UsageNotes": "となっています là dạng lịch sự. となっております có sắc thái trang trọng hơn, thường dùng khi thông báo cho khách hoặc người tham dự."
       },
       "Examples": {
         "wa-to-natteiru:example:1": "Theo quy định, không được ăn uống trong tòa nhà.",
@@ -42,12 +44,12 @@
       "Fields": {
         "Meaning": "Giá mà… thì đã, nếu… thì hay",
         "Formation": "Điều kiện thể ば ＋ hệ quả ＋ のに",
-        "Explanation": "Nêu kết quả mong muốn trong điều kiện chưa đạt, thường kèm tiếc nuối.",
-        "UsageNotes": null
+        "Explanation": "Nêu một điều kiện hiện chưa có hoặc đã không đạt, rồi bày tỏ tiếc nuối về kết quả có thể có nếu điều kiện ấy thành hiện thực.",
+        "UsageNotes": "のに ở cuối câu bộc lộ tiếc nuối hoặc phàn nàn vì điều kiện không thành. Câu như もう少し安ければ買うのに thường dịch «giá mà rẻ hơn một chút thì tôi sẽ mua»."
       },
       "Examples": {
-        "ba-noni:example:1": "Giá mà rẻ hơn một chút thì tôi mua rồi.",
-        "ba-noni:example:2": "Giá mà trời đẹp thì có thể đi biển rồi."
+        "ba-noni:example:1": "Giá mà rẻ hơn một chút thì tôi sẽ mua.",
+        "ba-noni:example:2": "Giá mà trời đẹp thì mình có thể đi biển rồi."
       },
       "SourceHash": "f65ed5320957f02e28c373195d0ec13962b5e61a814b745515ada8281a2a4129"
     },
@@ -56,9 +58,9 @@
       "ExternalId": "ba-hodo",
       "Fields": {
         "Meaning": "Càng… càng",
-        "Formation": "Dạng điều kiện ば ＋ lặp lại động từ hoặc tính từ ＋ ほど",
-        "Explanation": "Hai mức độ thay đổi tương ứng. Mệnh đề sau nêu kết quả tăng hoặc giảm theo.",
-        "UsageNotes": null
+        "Formation": "Động từ thể ば ＋ cùng động từ thể từ điển ＋ ほど\nTính từ đuôi い dạng ければ ＋ cùng tính từ đuôi い ＋ ほど\nGốc tính từ đuôi な ＋ なら ＋ cùng tính từ thêm な ＋ ほど",
+        "Explanation": "Trong mẫu lặp, sự thay đổi về hành động hoặc mức độ ở đầu câu tác động tương ứng đến kết quả ở cuối câu. Có thể diễn đạt bằng «càng… càng…».",
+        "UsageNotes": "Lặp lại cùng từ, như 見れば見るほど (càng xem càng…) hoặc 高ければ高いほど (càng cao càng…). Với tính từ đuôi な, có thể dùng dạng ～なら～なほど, như 静かなら静かなほど."
       },
       "Examples": {
         "ba-hodo:example:1": "Cuốn sách này càng đọc càng thấy hay.",
@@ -71,13 +73,13 @@
       "ExternalId": "ba-ii",
       "Fields": {
         "Meaning": "Chỉ cần… là được, nên",
-        "Formation": "Động từ thể ば ＋ いい",
+        "Formation": "Động từ thể ば ＋ いい／いいです",
         "Explanation": "Đưa ra cách làm đủ để giải quyết tình huống hoặc lời khuyên nhẹ nhàng.",
-        "UsageNotes": null
+        "UsageNotes": "Có thể dùng để trả lời khi người khác muốn biết nên làm gì. Thêm よ để hướng dẫn hoặc trấn an, như 聞けばいいですよ."
       },
       "Examples": {
         "ba-ii:example:1": "Nếu không biết đường, cứ hỏi nhân viên nhà ga là được.",
-        "ba-ii:example:2": "Nếu lạc đường thì xem bản đồ là được."
+        "ba-ii:example:2": "Nếu bị lạc, cứ xem bản đồ là được."
       },
       "SourceHash": "411f4de19f0fade6744d5f93d32dd46c701227d95d402ac0881f592360066acf"
     }

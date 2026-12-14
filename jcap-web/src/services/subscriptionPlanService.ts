@@ -12,6 +12,7 @@ export interface SubscriptionPlanItem {
   isBestValue?: boolean;
   badgeText?: string;
   isActive: boolean;
+  createdAt?: string;
   features: string[];
 }
 
@@ -114,6 +115,7 @@ export const subscriptionPlanService = {
     const newPlan: SubscriptionPlanItem = {
       ...plan,
       id: newId,
+      createdAt: plan.createdAt || new Date().toISOString(),
       unitPriceText: `~${Math.round(plan.price / (plan.creditsAmount || 1)).toLocaleString('vi-VN')} đ / credit`,
     };
     const updated = [...plans, newPlan];

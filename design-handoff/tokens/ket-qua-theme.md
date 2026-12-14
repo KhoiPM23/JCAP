@@ -1,8 +1,10 @@
-# Theme màu khu vực Kết quả (vòng 4 hướng B)
+# Theme màu khu vực Kết quả (vòng 4 hướng B), trang Năng lực cá nhân và phòng Hội thoại AI
 
 File CSS dùng thật: `tokens/ket-qua-theme.css`. Tài liệu này liệt kê đủ giá trị sáng/tối và chỗ dùng để đối chiếu khi dựng và khi chụp so sánh với canvas UI_results.
 
-**Quan trọng:** chế độ sáng của Kết quả là bảng giấy ấm như trên canvas (khác `tokens.css`). Chế độ tối dùng đúng khối `hoc-tap-dem` của `tokens.css` (theme tối của hệ thống) để cùng tông với các trang học viên khác; bản xanh đêm của canvas không dùng nữa (quyết định 12/2026). Đặt `class="kq-theme"` và `data-theme` ở gốc hai trang Kết quả và import `ket-qua-theme.css` sau `tokens.css`.
+**Quan trọng:** chế độ sáng của Kết quả là bảng giấy ấm như trên canvas (khác `tokens.css`). Chế độ tối dùng đúng khối `hoc-tap-dem` của `tokens.css` (theme tối của hệ thống) để cùng tông với các trang học viên khác; bản xanh đêm của canvas không dùng nữa (quyết định 12/2026). Đặt `class="kq-theme"` và `data-theme` ở gốc hai trang Kết quả và trang Năng lực cá nhân (`/profile/competency`), import `ket-qua-theme.css` sau `tokens.css`.
+
+**Phòng Hội thoại AI** (`/scenarios/practice/:sessionId`, mục 9o): chế độ sáng cũng dùng bảng giấy ấm này (`class="so kq-theme"`, `data-theme="hoc-tap"`); chế độ tối giữ `data-theme="phong-luyen-dem"`, không thêm `kq-theme` (quyết định 12/2026). Code: `roomRootProps` trong `jcap-web/src/components/roleplay/room/RoomStates.tsx`.
 
 ## 1. Token gốc (sáng và tối)
 

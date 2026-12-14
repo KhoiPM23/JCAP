@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Phân biệt 陰 và 影 theo https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf. đối chiếu 限る theo https://bunpro.jp/ja/vocabs/%E9%99%90%E3%82%8B?deck_id=383 và https://ousar.lib.okayama-u.ac.jp/files/public/6/66828/20240329155418522203/hss_057_059.pdf#page=2."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Giới hạn, chỉ, là lựa chọn tốt nhất",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "とは限らない chỉ điều chưa chắc đúng. に限る có thể nêu lựa chọn tốt nhất.",
+        "Explanation": "Chỉ việc giới hạn về phạm vi, số lượng hoặc đối tượng. ～に限る có thể mang nghĩa chỉ giới hạn ở một đối tượng hoặc nêu lựa chọn tốt nhất. ～とは限らない có nghĩa là chưa chắc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Sự chuẩn bị tinh thần, quyết tâm",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "覚悟（かくご）có nghĩa là sự chuẩn bị tinh thần, quyết tâm.",
+        "Explanation": "Chỉ việc chuẩn bị tinh thần để đối mặt với khó khăn, rủi ro hoặc một kết quả khó chấp nhận. 覚悟ができている là đã sẵn sàng về mặt tinh thần.",
         "UsageNotes": null
       },
       "Examples": {
@@ -147,7 +148,7 @@
       "Fields": {
         "Meaning": "Mở rộng, phóng to",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "拡大（かくだい）có nghĩa là mở rộng, phóng to.",
+        "Explanation": "Chỉ việc mở rộng phạm vi, quy mô hoặc phóng to hình ảnh. 画面を拡大する là phóng to màn hình, còn 規模が拡大する là quy mô tăng lên.",
         "UsageNotes": null
       },
       "Examples": {
@@ -160,9 +161,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "dc65b93656",
       "Fields": {
-        "Meaning": "Học vấn, học thuật",
+        "Meaning": "Học thuật, việc nghiên cứu học thuật",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "学問（がくもん）có nghĩa là học vấn, học thuật.",
+        "Explanation": "Chỉ việc học hỏi và nghiên cứu có hệ thống hoặc một ngành học thuật. 学習 chỉ hoạt động học nói chung, bao gồm việc luyện một kỹ năng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Bóng râm, nơi khuất",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "陰（かげ）có nghĩa là bóng râm, nơi khuất.",
+        "Explanation": "Chỉ vùng râm, mặt khuất hoặc nơi bị vật khác che. 木の陰 là chỗ râm dưới hoặc sau cây. 影 chỉ bóng hiện trên một bề mặt, như bóng người trên tường.",
         "UsageNotes": null
       },
       "Examples": {
@@ -207,7 +208,7 @@
       "Fields": {
         "Meaning": "Bóng, bóng phản chiếu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "影（かげ）có nghĩa là bóng, bóng phản chiếu.",
+        "Explanation": "Chỉ bóng đổ, bóng dáng hoặc bóng phản chiếu. 地面に影ができる là có bóng đổ trên mặt đất. 陰 chỉ chỗ râm hoặc chỗ khuất.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,7 +223,7 @@
       "Fields": {
         "Meaning": "Thiếu, bị mẻ, khuyết",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "欠ける（かける）có nghĩa là thiếu, bị mẻ, khuyết.",
+        "Explanation": "Chỉ việc một phần bị mẻ, bị khuyết hoặc thiếu. 皿の端が欠ける là mép đĩa bị mẻ. ～に欠ける là thiếu một phẩm chất hoặc yếu tố.",
         "UsageNotes": null
       },
       "Examples": {
@@ -235,9 +236,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "04e1e7a756",
       "Fields": {
-        "Meaning": "Mức độ, tình trạng, sự điều chỉnh",
+        "Meaning": "Sự điều chỉnh, mức độ, tình trạng, phép cộng trừ",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "焼き加減 là độ chín khi nướng. 加減 cũng có thể chỉ tình trạng sức khỏe.",
+        "Explanation": "Có thể chỉ sự điều chỉnh, mức độ hoặc tình trạng sức khỏe. 焼き加減 là độ chín khi nướng và 体の加減 là tình trạng sức khỏe. Trong toán học, 加減 còn chỉ phép cộng và phép trừ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -286,7 +287,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "106562": "Ông ấy ngồi giữa vòng vây của lũ trẻ.",
+        "106562": "Ông ấy ngồi giữa đám trẻ vây quanh.",
         "207707": "Khu vườn được bao quanh bởi hàng rào gỗ."
       },
       "SourceHash": "35631b30e5d7fced38bf9ee1e7402a0e2e13e7ac87bfa4f05fde78f95d4c52db"
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Hỏa hoạn",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "火災（かさい）có nghĩa là hỏa hoạn.",
+        "Explanation": "Chỉ vụ cháy, thường gặp trong báo cáo, tin tức và thông báo. 火事 là cách nói quen thuộc trong hội thoại.",
         "UsageNotes": null
       },
       "Examples": {

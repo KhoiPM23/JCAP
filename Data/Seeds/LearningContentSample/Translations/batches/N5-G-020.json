@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn.",
+    "Rà soát lần hai 5 mục và 10 ví dụ Nhật theo dữ liệu nguồn. Đối chiếu sắc thái ましょう và ませんか tại https://www.kyozai.jpf.go.jp/kyozai/material/BTS00151/ja/render.do ."
   ],
   "Entries": [
     {
@@ -13,7 +14,7 @@
         "Meaning": "Đi đến một nơi",
         "Formation": "Địa điểm ＋ へ ＋ 行く",
         "Explanation": "Đặt へ sau địa điểm để nêu nơi mình đi tới. Với 行く, nhiều ngữ cảnh cũng dùng được に.",
-        "UsageNotes": null
+        "UsageNotes": "東京へ行く nêu nơi đến. Trong mẫu gốc thể ます ＋ に行く, như 食べに行く, に nêu mục đích của chuyến đi."
       },
       "Examples": {
         "e-iku:example:1": "Tuần sau tôi sẽ đi Tokyo.",
@@ -28,10 +29,10 @@
         "Meaning": "Nên làm gì, tốt hơn là làm gì",
         "Formation": "Động từ thể た ＋ ほうがいい",
         "Explanation": "Dùng mẫu này để khuyên ai đó nên làm một việc. Có thể nêu lý do trước lời khuyên.",
-        "UsageNotes": null
+        "UsageNotes": "Lời khuyên khẳng định thường dùng thể た dù nói về việc nên làm sắp tới. Để khuyên tránh một việc, dùng thể ない, như 行かないほうがいい."
       },
       "Examples": {
-        "hou-ga-ii:example:1": "Bạn đang mệt nên đi ngủ sớm nhé.",
+        "hou-ga-ii:example:1": "Bạn đang mệt nên tốt nhất là đi ngủ sớm nhé.",
         "hou-ga-ii:example:2": "Có bài kiểm tra nên hôm nay bạn nên học bài."
       },
       "SourceHash": "c4b82cbba478e44207b7e57efdb275c842835a23be1d6127965e5cafc68d465c"
@@ -43,7 +44,7 @@
         "Meaning": "Trước khi, trước",
         "Formation": "Động từ dạng từ điển ＋ 前に\nDanh từ ＋ の前に",
         "Explanation": "前に nói việc chính xảy ra trước hành động hoặc thời điểm được nêu. Với một địa điểm, の前に cũng có thể chỉ vị trí phía trước.",
-        "UsageNotes": null
+        "UsageNotes": "Động từ trước 前に vẫn ở dạng từ điển khi kể chuyện quá khứ, như 寝る前に歯を磨きました (tôi đã đánh răng trước khi ngủ). Với danh từ trong mẫu này, dùng の, như 食事の前に."
       },
       "Examples": {
         "mae-ni:example:1": "Tôi đánh răng trước khi đi ngủ.",
@@ -56,12 +57,12 @@
       "ExternalId": "mashou",
       "Fields": {
         "Meaning": "Cùng làm nhé",
-        "Formation": "Động từ bỏ ます ＋ ましょう",
+        "Formation": "Gốc của thể ます (bỏ ます) ＋ ましょう",
         "Explanation": "ましょう dùng để đề nghị cùng thực hiện một việc một cách lịch sự.",
-        "UsageNotes": null
+        "UsageNotes": "〜ませんか thường là cách mời nhẹ hơn khi muốn để người nghe quyết định. Trong lời nói thân mật, có thể dùng thể ý chí, như 行こう (đi thôi)."
       },
       "Examples": {
-        "mashou:example:1": "Mình ăn trưa cùng nhau nhé.",
+        "mashou:example:1": "Mình cùng ăn trưa nhé.",
         "mashou:example:2": "Mình gặp nhau ở ga lúc ba giờ nhé."
       },
       "SourceHash": "956002505613926ea9edbfd43879f302dd43e537ae2b56c4f0d1e21097ffe6a1"
@@ -70,13 +71,13 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "mashou-ka",
       "Fields": {
-        "Meaning": "Để tôi làm nhé, mình làm nhé",
-        "Formation": "Động từ bỏ ます ＋ ましょうか",
+        "Meaning": "Để tôi làm giúp nhé? Mình cùng làm nhé?",
+        "Formation": "Gốc của thể ます (bỏ ます) ＋ ましょうか",
         "Explanation": "ましょうか có thể dùng để ngỏ lời giúp hoặc hỏi xem có nên cùng làm gì. Chủ thể thường được hiểu từ ngữ cảnh.",
-        "UsageNotes": null
+        "UsageNotes": "手伝いましょうか là cách ngỏ ý giúp đỡ. 帰りましょうか có thể hỏi cả nhóm đã nên về chưa, tùy ngữ cảnh."
       },
       "Examples": {
-        "mashou-ka:example:1": "Để tôi xách hành lý giúp nhé?",
+        "mashou-ka:example:1": "Tôi xách hành lý giúp anh/chị nhé?",
         "mashou-ka:example:2": "Mình về thôi nhỉ?"
       },
       "SourceHash": "f6828b6c2dc8547daf75a876fa7cedb89647c41bdbffa7b424d4c9d72f23a0e4"

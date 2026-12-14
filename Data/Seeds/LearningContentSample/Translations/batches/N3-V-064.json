@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu cách viết 計る và 測る theo https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_12.pdf#page=26 và cách đọc 博士 theo https://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-josaibek-3201.pdf#page=26. Bổ sung ví dụ cho 吐く và パス. Mục không có câu ví dụ từ nguồn: 吐く, パス."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Phi công",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "パイロット（パイロット）có nghĩa là phi công.",
+        "Explanation": "Chỉ phi công, người điều khiển máy bay. パイロットになる là trở thành phi công.",
         "UsageNotes": null
       },
       "Examples": {
@@ -27,11 +28,11 @@
       "Fields": {
         "Meaning": "Mộ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "墓（はか）có nghĩa là mộ.",
+        "Explanation": "Chỉ mộ hoặc nơi chôn cất. お墓 là cách gọi lịch sự hoặc quen dùng trong đời sống.",
         "UsageNotes": null
       },
       "Examples": {
-        "153801": "Tôi không nỡ rời mộ ông ấy.",
+        "153801": "Tôi không nỡ rời mộ của ông ấy.",
         "236412": "“Romeo đâu?” “Lối này, đến ngôi mộ.”"
       },
       "SourceHash": "0b0e55a2eead58ed9f4958251064fa778eea69e9ddcbef7b84ba941b20eb77fd"
@@ -40,9 +41,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "9d6bea343d",
       "Fields": {
-        "Meaning": "Ngốc, ngu ngốc",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "馬鹿（ばか）có nghĩa là ngốc, ngu ngốc.",
+        "Meaning": "Người ngốc, ngốc nghếch, ngớ ngẩn",
+        "PartOfSpeech": "Danh từ, tính từ đuôi な",
+        "Explanation": "Dùng để nói một người hoặc hành động thiếu suy nghĩ. Khi nói trực tiếp về người, từ này có thể mang sắc thái xúc phạm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -57,7 +58,7 @@
       "Fields": {
         "Meaning": "Tiến sĩ, người am hiểu",
         "PartOfSpeech": "Danh từ, hậu tố",
-        "Explanation": "博士（はかせ）có nghĩa là tiến sĩ, người am hiểu.",
+        "Explanation": "Chỉ học vị tiến sĩ hoặc danh xưng gắn sau tên. Cách đọc はくし thường dùng cho học vị chính thức, như 博士号. はかせ cũng dùng để chỉ người rất am hiểu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -70,13 +71,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "6b741662df",
       "Fields": {
-        "Meaning": "Đo, tính",
+        "Meaning": "Tính, canh thời điểm, đo (tùy đối tượng)",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "計る（はかる）có nghĩa là đo, tính.",
+        "Explanation": "計る thường dùng khi đo thời gian, tính toán hoặc canh đúng lúc. Hai ví dụ nguồn viết 体温を計る. Cách viết phổ biến trong trường hợp đo thân nhiệt là 体温を測る.",
         "UsageNotes": null
       },
       "Examples": {
-        "137988": "Tôi đo thử thì thân nhiệt vẫn bình thường.",
+        "137988": "Tôi đo thân nhiệt thì thấy vẫn ở mức bình thường.",
         "216972": "Nào, để tôi đo thân nhiệt cho bạn."
       },
       "SourceHash": "6015a88a73f0e8f1eba70dab8400e6ef7777ba1ef7743e1801ac5a69c35cb583"
@@ -85,10 +86,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "ee21222664",
       "Fields": {
-        "Meaning": "Nôn, nhổ, thở ra",
+        "Meaning": "Thở ra, nhổ ra, nôn, nói ra",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "吐く（はく）có nghĩa là nôn, nhổ, thở ra.",
-        "UsageNotes": null
+        "Explanation": "Chỉ đưa thứ gì ra khỏi miệng như hơi thở, nước bọt hoặc thức ăn. 息を吐く là thở ra, còn 嘘を吐く có thể nghĩa là nói dối.",
+        "UsageNotes": "Ví dụ bổ sung: ゆっくり息を吐いてください。 → Hãy từ từ thở ra.\n気分が悪くなって吐いた。 → Tôi thấy khó chịu rồi nôn."
       },
       "Examples": {},
       "SourceHash": "182a90fa8031330c2be187d6d07c9407af5f54aba6b4528a2819ed387feb2f33"
@@ -99,12 +100,12 @@
       "Fields": {
         "Meaning": "Vỗ tay",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "拍手（はくしゅ）có nghĩa là vỗ tay.",
+        "Explanation": "Chỉ vỗ tay để hoan nghênh hoặc tán thưởng. 拍手を送る là vỗ tay tán thưởng.",
         "UsageNotes": null
       },
       "Examples": {
         "183818": "Khán giả vỗ tay tán thưởng nữ diễn viên.",
-        "210747": "Buổi biểu diễn nhận được tràng vỗ tay như sấm."
+        "210747": "Buổi biểu diễn được đón nhận bằng một tràng vỗ tay vang như sấm."
       },
       "SourceHash": "a68829c87e4cdf1008fb0d4277410ea4de8ff0d8d89d5a3ff61527d6e53c213a"
     },
@@ -114,7 +115,7 @@
       "Fields": {
         "Meaning": "Khổng lồ, rất lớn",
         "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "莫大（ばくだい）có nghĩa là khổng lồ, rất lớn.",
+        "Explanation": "Miêu tả số lượng, tiền bạc hoặc quy mô lớn khác thường. 莫大な費用 là chi phí khổng lồ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -129,7 +130,7 @@
       "Fields": {
         "Meaning": "Nổ, bùng nổ",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "爆発（ばくはつ）có nghĩa là nổ, bùng nổ.",
+        "Explanation": "Chỉ sự nổ hoặc bùng phát đột ngột. Với cảm xúc, 怒りが爆発する nghĩa là cơn giận bùng lên.",
         "UsageNotes": null
       },
       "Examples": {
@@ -144,7 +145,7 @@
       "Fields": {
         "Meaning": "Bảo tàng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "博物館（はくぶつかん）có nghĩa là bảo tàng.",
+        "Explanation": "Chỉ bảo tàng trưng bày hiện vật lịch sử, khoa học hoặc văn hóa. 博物館を見学する là tham quan bảo tàng.",
         "UsageNotes": null
       },
       "Examples": {
@@ -159,7 +160,7 @@
       "Fields": {
         "Meaning": "Dữ dội, mãnh liệt",
         "PartOfSpeech": "Tính từ đuôi い",
-        "Explanation": "激しい（はげしい）có nghĩa là dữ dội, mãnh liệt.",
+        "Explanation": "Tả mưa, gió, va chạm, cảm xúc hoặc cuộc đối đầu có cường độ mạnh.",
         "UsageNotes": null
       },
       "Examples": {
@@ -174,11 +175,11 @@
       "Fields": {
         "Meaning": "Kéo",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "はさみ（はさみ）có nghĩa là kéo.",
+        "Explanation": "Chỉ kéo dùng để cắt giấy, vải hoặc vật mỏng. Có thể viết はさみ hoặc 鋏.",
         "UsageNotes": null
       },
       "Examples": {
-        "198275": "Anh chị cho tôi mượn kéo được không?",
+        "198275": "Anh/chị cho tôi mượn kéo được không ạ?",
         "216566": "Jay nhặt chiếc kéo cũ lên."
       },
       "SourceHash": "0671a29ca2f33bcb24305aa06370e3d452ff401e16d172e9d8f3fb3ec49b30b6"
@@ -189,7 +190,7 @@
       "Fields": {
         "Meaning": "Phá sản",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "破産（はさん）có nghĩa là phá sản.",
+        "Explanation": "Chỉ tình trạng mất khả năng trả nợ hoặc việc phá sản. 自己破産 chỉ phá sản cá nhân.",
         "UsageNotes": null
       },
       "Examples": {
@@ -204,7 +205,7 @@
       "Fields": {
         "Meaning": "Đầu, mép, rìa",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "端（はし）có nghĩa là đầu, mép, rìa.",
+        "Explanation": "Chỉ đầu, mép hoặc rìa của một vật hay không gian. 机の端 là mép bàn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -219,7 +220,7 @@
       "Fields": {
         "Meaning": "Khởi đầu, sự bắt đầu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "始まり（はじまり）có nghĩa là khởi đầu, sự bắt đầu.",
+        "Explanation": "Chỉ thời điểm hoặc phần bắt đầu. 委員会の始まり là lúc bắt đầu buổi họp ủy ban.",
         "UsageNotes": null
       },
       "Examples": {
@@ -232,10 +233,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "242a0bb0ea",
       "Fields": {
-        "Meaning": "Vé thông hành, chuyền, bỏ lượt",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "パス（パス）có nghĩa là vé thông hành, chuyền, bỏ lượt.",
-        "UsageNotes": null
+        "Meaning": "Vé hoặc thẻ ra vào, đường dẫn, đường chuyền, bỏ lượt",
+        "PartOfSpeech": "Danh từ, động từ với する",
+        "Explanation": "Tùy ngữ cảnh, パス chỉ vé, thẻ, đường chuyền hoặc bỏ lượt. Trong tin học, パス từ tiếng Anh path là đường dẫn.",
+        "UsageNotes": "Ví dụ bổ sung: 彼は味方にパスを出した。 → Anh ấy chuyền bóng cho đồng đội.\n入口で入場パスを見せた。 → Tôi trình thẻ vào cửa ở lối vào."
       },
       "Examples": {},
       "SourceHash": "9b6459cda0bc48995015789569ecdd8e2e9e1a5698520d0d7d363409d3c9d8df"
@@ -246,7 +247,7 @@
       "Fields": {
         "Meaning": "Tháo, bỏ ra, loại khỏi",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "外す（はずす）có nghĩa là tháo, bỏ ra, loại khỏi.",
+        "Explanation": "Chỉ tháo một thứ, loại một mục khỏi danh sách hoặc bỏ ai khỏi nhóm. 外れる là tự động từ chỉ sự tách ra, tuột ra hoặc không còn nằm trong nhóm.",
         "UsageNotes": null
       },
       "Examples": {
@@ -261,7 +262,7 @@
       "Fields": {
         "Meaning": "Hộ chiếu",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "パスポート（パスポート）có nghĩa là hộ chiếu.",
+        "Explanation": "Chỉ giấy tờ dùng để xác nhận danh tính và quốc tịch khi đi nước ngoài. パスポートを見せる là trình hộ chiếu.",
         "UsageNotes": null
       },
       "Examples": {
@@ -276,7 +277,7 @@
       "Fields": {
         "Meaning": "Cờ",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "旗（はた）có nghĩa là cờ.",
+        "Explanation": "Chỉ lá cờ dùng để nhận biết, báo hiệu hoặc làm biểu tượng. 旗を振る là vẫy cờ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -289,13 +290,13 @@
       "SourceKey": "openjlpt",
       "ExternalId": "05e4ce3a94",
       "Fields": {
-        "Meaning": "Da, cảm giác hợp",
+        "Meaning": "Da, cảm giác phù hợp (trong thành ngữ)",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "Chỉ da. 肌に合う là thành ngữ chỉ sự phù hợp với sở thích hoặc tính cách.",
+        "Explanation": "Chỉ làn da. 肌に合う có thể nghĩa là hợp với da khi nói về sản phẩm hoặc hợp tính, hợp gu khi nói về môi trường hay sở thích.",
         "UsageNotes": null
       },
       "Examples": {
-        "87533": "Cô ấy không để da tiếp xúc với nắng.",
+        "87533": "Cô ấy không để da phơi dưới nắng.",
         "126504": "Nhạc Trung Quốc có vẻ không hợp gu tôi."
       },
       "SourceHash": "48741cc4747ee8667d6a5078d8e906f93970ba3e2a5c4070a9f7b593b21926de"

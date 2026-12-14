@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu tiền tố 御 theo https://www.bunka.go.jp/seisaku/kokugo_nihongo/kokugo_shisaku/keigo/chapter4/detail.html và https://www.moj.go.jp/content/001458005.pdf#page=42. Mục không có câu ví dụ từ nguồn: 柄."
   ],
   "Entries": [
     {
@@ -12,8 +13,8 @@
       "Fields": {
         "Meaning": "Cán, tay cầm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "柄（え）có nghĩa là cán, tay cầm.",
-        "UsageNotes": null
+        "Explanation": "Đọc え khi chỉ cán, cuống hoặc phần tay cầm, như 傘の柄 (cán ô).",
+        "UsageNotes": "Ví dụ minh họa: 傘の柄をしっかり握った。 – Tôi nắm chắc cán ô. Cách đọc がら thường chỉ họa tiết hoặc đặc điểm của một người, vật."
       },
       "Examples": {},
       "SourceHash": "81a833ef1f999c0e016f68276276e181c26cda9e55d747846f3512db4437759a"
@@ -23,8 +24,8 @@
       "ExternalId": "881624f8c3",
       "Fields": {
         "Meaning": "Vĩnh cửu, mãi mãi",
-        "PartOfSpeech": "Danh từ, bổ nghĩa với の, tính từ đuôi な",
-        "Explanation": "永遠（えいえん）có nghĩa là vĩnh cửu, mãi mãi.",
+        "PartOfSpeech": "Danh từ, bổ nghĩa với の hoặc な",
+        "Explanation": "Chỉ điều kéo dài mãi hoặc không có điểm kết thúc. 永遠に là mãi mãi, còn 永遠の少年 có thể chỉ người luôn giữ nét trẻ thơ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -38,8 +39,8 @@
       "ExternalId": "c1aeb94b13",
       "Fields": {
         "Meaning": "Vĩnh viễn, lâu dài",
-        "PartOfSpeech": "Danh từ, tính từ đuôi な, bổ nghĩa với の",
-        "Explanation": "永久（えいきゅう）có nghĩa là vĩnh viễn, lâu dài.",
+        "PartOfSpeech": "Danh từ, bổ nghĩa với の hoặc な",
+        "Explanation": "Chỉ việc kéo dài vĩnh viễn. 永久に nghĩa là mãi mãi, còn 永久保存 là lưu giữ vĩnh viễn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -54,7 +55,7 @@
       "Fields": {
         "Meaning": "Ảnh hưởng, tác động",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "影響（えいきょう）có nghĩa là ảnh hưởng, tác động.",
+        "Explanation": "Chỉ ảnh hưởng hoặc tác động. ～に影響を与える nghĩa là tác động tới ai hoặc thứ gì. ～の影響を受ける là chịu ảnh hưởng từ điều gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -69,12 +70,12 @@
       "Fields": {
         "Meaning": "Kinh doanh, bán hàng, hoạt động của cửa hàng",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "営業（えいぎょう）có nghĩa là kinh doanh, bán hàng, hoạt động của cửa hàng.",
+        "Explanation": "Có thể chỉ việc kinh doanh, hoạt động mở cửa hoặc bộ phận phụ trách bán hàng. 営業中 là đang mở cửa. Cả hai câu nguồn nói đến công việc hoặc người làm bên kinh doanh.",
         "UsageNotes": null
       },
       "Examples": {
         "114714": "Trông anh ấy đúng kiểu dân bán hàng nhỉ.",
-        "189354": "Tôi đã thử trao đổi với người bên bộ phận kinh doanh."
+        "189354": "Tôi đã thử trao đổi với một người bên bộ phận kinh doanh."
       },
       "SourceHash": "59a88820b83c52d12fe5af7101383b07aedebf3e4e67939891ea26ca421b9b74"
     },
@@ -84,7 +85,7 @@
       "Fields": {
         "Meaning": "Vệ tinh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "衛星（えいせい）có nghĩa là vệ tinh.",
+        "Explanation": "Chỉ vật thể quay quanh một thiên thể, gồm vệ tinh tự nhiên và vệ tinh nhân tạo. 人工衛星 là vệ tinh nhân tạo.",
         "UsageNotes": null
       },
       "Examples": {
@@ -114,7 +115,7 @@
       "Fields": {
         "Meaning": "Gương mặt tươi cười, nụ cười",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "笑顔（えがお）có nghĩa là gương mặt tươi cười, nụ cười.",
+        "Explanation": "Chỉ gương mặt tươi cười. 笑顔で迎える có thể dịch là «tươi cười đón tiếp».",
         "UsageNotes": null
       },
       "Examples": {
@@ -127,10 +128,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "a359eccfaf",
       "Fields": {
-        "Meaning": "Vẽ, khắc họa",
+        "Meaning": "Vẽ, khắc họa, hình dung",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "描く（えがく）có nghĩa là vẽ, khắc họa.",
-        "UsageNotes": null
+        "Explanation": "Với cách đọc えがく, thường chỉ vẽ, khắc họa hoặc hình dung một hình ảnh hay tương lai. Khi nói vẽ tranh, cùng chữ này cũng thường đọc かく.",
+        "UsageNotes": "Ví dụ với nghĩa hình dung: 将来の姿を思い描く。 – Hình dung hình ảnh của mình trong tương lai."
       },
       "Examples": {
         "157926": "Tôi muốn có một căn phòng để vẽ.",
@@ -144,7 +145,7 @@
       "Fields": {
         "Meaning": "Thức ăn cho động vật, mồi",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "餌（えさ）có nghĩa là thức ăn cho động vật, mồi.",
+        "Explanation": "Chỉ thức ăn cho động vật hoặc mồi. 犬に餌をやる là cho chó ăn.",
         "UsageNotes": null
       },
       "Examples": {
@@ -174,7 +175,7 @@
       "Fields": {
         "Meaning": "Đạt được, thu được, giành được",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "得る（える）có nghĩa là đạt được, thu được, giành được.",
+        "Explanation": "Đọc える khi nói đạt được, thu được hoặc nhận được điều gì. 知識を得る là thu nhận kiến thức.",
         "UsageNotes": null
       },
       "Examples": {
@@ -188,8 +189,8 @@
       "ExternalId": "f671b4241c",
       "Fields": {
         "Meaning": "Hình tròn, đồng yên",
-        "PartOfSpeech": "Danh từ",
-        "Explanation": "円（えん）có nghĩa là hình tròn, đồng yên.",
+        "PartOfSpeech": "Danh từ, trợ số từ",
+        "Explanation": "Chỉ hình tròn trong hình học hoặc đơn vị tiền tệ yên. Trong 3,000円, 円 đứng sau số tiền.",
         "UsageNotes": null
       },
       "Examples": {
@@ -219,7 +220,7 @@
       "Fields": {
         "Meaning": "Diễn xuất, phần trình diễn",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "演技（えんぎ）có nghĩa là diễn xuất, phần trình diễn.",
+        "Explanation": "Chỉ diễn xuất hoặc một phần trình diễn. 演技の才能 nghĩa là năng khiếu diễn xuất.",
         "UsageNotes": null
       },
       "Examples": {
@@ -264,7 +265,7 @@
       "Fields": {
         "Meaning": "Bài diễn văn, phát biểu",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "演説（えんぜつ）có nghĩa là bài diễn văn, phát biểu.",
+        "Explanation": "Chỉ bài phát biểu trước công chúng, thường để trình bày quan điểm hoặc kêu gọi hành động.",
         "UsageNotes": null
       },
       "Examples": {
@@ -279,7 +280,7 @@
       "Fields": {
         "Meaning": "Biểu diễn âm nhạc",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "演奏（えんそう）có nghĩa là biểu diễn âm nhạc.",
+        "Explanation": "Chỉ việc chơi nhạc cụ hoặc biểu diễn âm nhạc. バンドの演奏 là phần trình diễn của ban nhạc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -294,8 +295,8 @@
       "Fields": {
         "Meaning": "Tiền tố kính ngữ",
         "PartOfSpeech": "Tiền tố",
-        "Explanation": "御 đứng trước từ khác để tạo sắc thái kính trọng, như 御社 (quý công ty). Câu thứ hai mở đầu bằng thán từ お.",
-        "UsageNotes": null
+        "Explanation": "Tiền tố viết 御, đọc お hoặc ご trong nhiều từ thường dùng để tạo sắc thái lịch sự hoặc kính trọng.",
+        "UsageNotes": "Câu đầu dùng 御社 (おんしゃ), còn câu thứ hai dùng thán từ お. Ví dụ cách đọc お: お名前を教えてください。 – Xin cho tôi biết tên của anh/chị."
       },
       "Examples": {
         "76178": "Xin quý công ty cho biết ý kiến trước ạ.",

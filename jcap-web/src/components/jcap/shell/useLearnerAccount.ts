@@ -1,15 +1,49 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../../../contexts/AuthContext';
 import { creditService } from '../../../services/creditService';
 import type { User } from '../../../types/auth';
 
+function formatPlanBadgeLabel(hasActive?: boolean, planName?: string, planTier?: string): string {
+  if (!hasActive) return 'Free';
+  const raw = (planName || '').trim();
+  if (raw) {
+    const cleaned = raw
+      .replace(/\s*\([^)]*\)\s*$/g, '')
+      .replace(/^Gói\s+/i, '')
+      .trim();
+    if (cleaned) return cleaned;
+  }
+  const tier = (planTier || '').trim();
+  if (tier && tier.toLowerCase() !== 'free') return tier;
+  return 'Free';
+}
+
 /**
- * Người dùng đang đăng nhập + số dư Credit cho thanh bên (cùng cách Header cũ làm):
- * hỏi máy chủ số dư khi mở app, và cập nhật theo sự kiện 'jcap_profile_updated' (đổi hồ sơ, trừ/nạp Credit).
+ * Người dùng đang đăng nhập + số dư Credit + tên gói hội viên cho thanh bên:
+ * hỏi máy chủ số dư và trạng thái gói khi mở app, và cập nhật theo sự kiện 'jcap_profile_updated' / 'jcap_subscription_updated'.
  */
-export function useLearnerAccount(): { user: User | null; credit: number } {
+export function useLearnerAccount(): { user: User | null; credit: number; planLabel: string } {
   const { user: authUser } = useAuth();
   const [user, setUser] = useState<User | null>(authUser);
+  const [planLabel, setPlanLabel] = useState<string>('Free');
+
+  const refreshQuotaBadge = useCallback(() => {
+    if (!localStorage.getItem('jcap_token') || authUser?.role === 'Admin') return;
+    creditService
+      .getQuota()
+      .then((res) => {
+        if (res.success && res.data) {
+          setPlanLabel(
+            formatPlanBadgeLabel(
+              res.data.hasActiveSubscription,
+              res.data.planName,
+              res.data.planTier,
+            ),
+          );
+        }
+      })
+      .catch(() => {});
+  }, [authUser?.role]);
 
   useEffect(() => {
     if (authUser) {
@@ -31,7 +65,8 @@ export function useLearnerAccount(): { user: User | null; credit: number } {
         }
       })
       .catch(() => {});
-  }, [authUser?.role]); // eslint-disable-line react-hooks/exhaustive-deps
+    refreshQuotaBadge();
+  }, [authUser?.role, refreshQuotaBadge]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const onUpdate = (event: Event) => {
@@ -48,9 +83,23 @@ export function useLearnerAccount(): { user: User | null; credit: number } {
         creditBalance: typeof d.creditBalance === 'number' ? d.creditBalance : (prev?.creditBalance ?? authUser?.creditBalance),
       }));
     };
+    const onSubscriptionUpdated = (event: Event) => {
+      const d = (event as CustomEvent).detail;
+      if (d && typeof d.hasActiveSubscription === 'boolean') {
+        setPlanLabel(formatPlanBadgeLabel(d.hasActiveSubscription, d.planName, d.planTier));
+      } else {
+        refreshQuotaBadge();
+      }
+    };
     window.addEventListener('jcap_profile_updated', onUpdate);
-    return () => window.removeEventListener('jcap_profile_updated', onUpdate);
-  }, [authUser]);
+    window.addEventListener('jcap_subscription_updated', onSubscriptionUpdated);
+    window.addEventListener('jcap_sidebar_plan_updated', onSubscriptionUpdated);
+    return () => {
+      window.removeEventListener('jcap_profile_updated', onUpdate);
+      window.removeEventListener('jcap_subscription_updated', onSubscriptionUpdated);
+      window.removeEventListener('jcap_sidebar_plan_updated', onSubscriptionUpdated);
+    };
+  }, [authUser, refreshQuotaBadge]);
 
   const credit = useMemo(() => {
     if (typeof user?.creditBalance === 'number') return user.creditBalance;
@@ -58,5 +107,5 @@ export function useLearnerAccount(): { user: User | null; credit: number } {
     return 0;
   }, [user?.creditBalance, authUser?.creditBalance]);
 
-  return { user: user || authUser, credit };
+  return { user: user || authUser, credit, planLabel };
 }

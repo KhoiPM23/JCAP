@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Đối chiếu ～たがる tại https://kotobank.jp/word/たがる-559558. Làm rõ các từ nối それでも, それに và だが／ですが.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -12,12 +14,12 @@
       "Fields": {
         "Meaning": "Dù vậy, thế mà vẫn",
         "Formation": "Câu trước ＋ それでも ＋ câu sau",
-        "Explanation": "Nêu kết quả vẫn xảy ra dù hoàn cảnh trước đó khiến người nghe có thể kỳ vọng điều ngược lại.",
-        "UsageNotes": null
+        "Explanation": "Nêu việc vẫn xảy ra mặc dù tình huống trước đó thường khiến người ta dự đoán điều khác.",
+        "UsageNotes": "それでも thường mở đầu câu mới với nghĩa «dù vậy», còn それで nối sang hệ quả với nghĩa «vì vậy». Để nối hai vế tương phản trong cùng một câu, có thể dùng ～のに hoặc ～けど tùy sắc thái."
       },
       "Examples": {
         "sore-demo:example:1": "Anh ấy thất bại nhiều lần. Dù vậy anh ấy vẫn không bỏ cuộc.",
-        "sore-demo:example:2": "Quán này hơi đắt. Dù vậy lúc nào cũng đông khách."
+        "sore-demo:example:2": "Quán này hơi đắt. Dù vậy, lúc nào cũng đông khách."
       },
       "SourceHash": "7b1c6d30f76a769851635950711fc1c40dc530de4dac7105c897684ece04c3f8"
     },
@@ -28,7 +30,7 @@
         "Meaning": "Hơn nữa, thêm vào đó",
         "Formation": "Câu trước ＋ それに ＋ câu bổ sung",
         "Explanation": "Thêm một đặc điểm hoặc lý do cùng hướng với ý trước.",
-        "UsageNotes": null
+        "UsageNotes": "Khi là liên từ đứng đầu câu, それに có nghĩa bổ sung ý, như «hơn nữa». Trong câu chỉ vật được tác động, それ＋に có thể là đại từ và trợ từ đứng cạnh nhau."
       },
       "Examples": {
         "sore-ni:example:1": "Phòng này rộng. Hơn nữa, nó rất gần ga.",
@@ -42,8 +44,8 @@
       "Fields": {
         "Meaning": "Đến mức ấy, đến thế",
         "Formation": "そんなに ＋ vị ngữ",
-        "Explanation": "Chỉ mức độ được nhắc đến hoặc suy ra từ tình huống. Trong câu phủ định thường có nghĩa không đến mức đó.",
-        "UsageNotes": null
+        "Explanation": "Chỉ một mức độ được nhắc đến hoặc suy ra từ hoàn cảnh. Đi với phủ định để nói sự việc không tới mức đó.",
+        "UsageNotes": "そんなに～ない nghĩa là «không… đến thế», thường so với mức người nghe đang nghĩ tới. そんなに bổ nghĩa cho vị ngữ, như そんなに高くない. そんな đứng trước danh từ, như そんな話."
       },
       "Examples": {
         "sonna-ni:example:1": "Bạn không cần vội đến thế đâu.",
@@ -57,11 +59,11 @@
       "Fields": {
         "Meaning": "Nhưng, tuy nhiên",
         "Formation": "Câu trước ＋ だが／ですが ＋ câu sau",
-        "Explanation": "Nối hai ý tương phản. ですが lịch sự hơn だが.",
-        "UsageNotes": null
+        "Explanation": "Nối hai nhận định tương phản ở cấp câu. だが thường gặp trong lối văn hoặc cách nói dứt khoát. ですが phù hợp khi giữ cách nói lịch sự.",
+        "UsageNotes": "Ở đầu câu, だが thường tạo giọng trang trọng hoặc dứt khoát, còn ですが giữ cách nói lịch sự. Trong hội thoại thân mật có thể dùng でも. Để nối hai vế ngay trong một câu, có thể dùng ～が hoặc ～けど."
       },
       "Examples": {
-        "daga-desuga:example:1": "Tôi gọi cho anh ấy nhiều lần nhưng không được hồi đáp.",
+        "daga-desuga:example:1": "Tôi gọi cho anh ấy nhiều lần, nhưng không thấy anh ấy trả lời.",
         "daga-desuga:example:2": "Tôi đã đặt chỗ, nhưng không còn chỗ trống."
       },
       "SourceHash": "322914c31996ebffaaee4e2123dde2b2637fa0cadefb77e88b5b3ba4806db071"
@@ -71,9 +73,9 @@
       "ExternalId": "tagaru",
       "Fields": {
         "Meaning": "Tỏ ra muốn làm gì",
-        "Formation": "Gốc ます ＋ たがる／たがっている",
-        "Explanation": "Dùng khi nhận xét mong muốn của người khác qua hành vi. たがっている thường nói mong muốn đang thể hiện.",
-        "UsageNotes": null
+        "Formation": "Động từ thể ます bỏ ます ＋ たがる／たがっている",
+        "Explanation": "Dùng khi mô tả mong muốn của người khác qua lời nói hoặc hành vi. ～たがる có thể chỉ xu hướng, còn ～たがっている diễn tả mong muốn đang bộc lộ.",
+        "UsageNotes": "Khi nói trực tiếp mong muốn của mình, thông thường dùng ～たい."
       },
       "Examples": {
         "tagaru:example:1": "Em trai tôi lúc nào cũng muốn ra ngoài chơi.",

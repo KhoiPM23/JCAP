@@ -721,5 +721,194 @@ namespace JCAP.Tests.Services
             Assert.Equal(86, outcome.VocabularyRangeScore);
             Assert.Contains("→ Đánh giá hệ thống: N4 (nâng bậc do", outcome.EvidenceNote);
         }
+
+        [Theory]
+        [InlineData(95, "High", 95)]
+        [InlineData(90, "High", 90)]
+        [InlineData(50, "High", 50)]
+        [InlineData(95, "Medium", 85)]
+        [InlineData(90, "Medium", 81)]
+        [InlineData(80, "Medium", 74)]
+        [InlineData(70, "Medium", 67)]
+        [InlineData(60, "Medium", 60)]
+        [InlineData(50, "Medium", 50)]
+        [InlineData(95, "Low", 74)]
+        [InlineData(90, "Low", 72)]
+        [InlineData(80, "Low", 68)]
+        [InlineData(70, "Low", 64)]
+        [InlineData(60, "Low", 60)]
+        [InlineData(50, "Low", 50)]
+        public void ApplyConfidenceDamping_TableB_Anchor60_OneSidedDownwardOnly(
+            int rawScore,
+            string confidenceTier,
+            int expectedScore)
+        {
+            Assert.Equal(expectedScore, PlacementAssessmentEngine.ApplyConfidenceDamping(rawScore, confidenceTier));
+        }
+
+        [Fact]
+        public void ComputeFinalResult_TwoStrongN4TurnsEndedEarly_LowConfidenceDampsScoresBelow75AndExplains()
+        {
+            var engine = CreateEngine(new Mock<IAiClient>());
+            var state = new PlacementAssessmentState
+            {
+                CurrentEvent = "EVT-03",
+                TerminationReason = "None",
+                ValidEvidenceTurnCount = 2,
+                TurnEvidences =
+                [
+                    new PlacementTurnEvidence
+                    {
+                        TurnIndex = 1, EventCode = "EVT-01", InputClassification = "Valid",
+                        DemonstratedBand = "N4", TaskFulfillmentScore = 90, GrammarAccuracyScore = 90,
+                        VocabularyRangeScore = 90, PragmaticsScore = 90
+                    },
+                    new PlacementTurnEvidence
+                    {
+                        TurnIndex = 2, EventCode = "EVT-02", InputClassification = "Valid",
+                        DemonstratedBand = "N4", TaskFulfillmentScore = 90, GrammarAccuracyScore = 90,
+                        VocabularyRangeScore = 90, PragmaticsScore = 90
+                    }
+                ],
+                EventSummaries =
+                [
+                    new PlacementEventEvidenceSummary { EventCode = "EVT-01", OutcomeStatus = "Fulfilled", HighestDemonstratedBand = "N4" },
+                    new PlacementEventEvidenceSummary { EventCode = "EVT-02", OutcomeStatus = "Fulfilled", HighestDemonstratedBand = "N4" }
+                ]
+            };
+
+            var result = engine.ComputeFinalResult(201, state);
+
+            Assert.Equal("Completed", result.PlacementTestStatus);
+            Assert.Equal("Low", result.InitialConfidenceTier);
+            Assert.Equal("N4-N3", result.InitialEstimatedLevel);
+            // 90 -> 60 + (90 - 60) * 0.40 = 72
+            Assert.Equal(72, result.TaskFulfillmentScore);
+            Assert.Equal(72, result.GrammarAccuracyScore);
+            Assert.Equal(72, result.VocabularyRangeScore);
+            Assert.Equal(72, result.PragmaticsScore);
+            Assert.Equal(72, result.OverallScore);
+            Assert.Contains("độ tin cậy Thấp", result.SummaryFeedback);
+            Assert.Contains("hồ sơ năng lực thích ứng", result.SummaryFeedback);
+        }
+
+        [Fact]
+        public void ComputeFinalResult_ThreeN4TurnsMediumConfidence_Applies70PercentDampingAndExplains()
+        {
+            var engine = CreateEngine(new Mock<IAiClient>());
+            var state = new PlacementAssessmentState
+            {
+                CurrentEvent = "EVT-04",
+                TerminationReason = "None",
+                ValidEvidenceTurnCount = 3,
+                TurnEvidences =
+                [
+                    new PlacementTurnEvidence
+                    {
+                        TurnIndex = 1, EventCode = "EVT-01", InputClassification = "Valid",
+                        DemonstratedBand = "N4", TaskFulfillmentScore = 90, GrammarAccuracyScore = 90,
+                        VocabularyRangeScore = 90, PragmaticsScore = 90
+                    },
+                    new PlacementTurnEvidence
+                    {
+                        TurnIndex = 2, EventCode = "EVT-02", InputClassification = "Valid",
+                        DemonstratedBand = "N4", TaskFulfillmentScore = 90, GrammarAccuracyScore = 90,
+                        VocabularyRangeScore = 90, PragmaticsScore = 90
+                    },
+                    new PlacementTurnEvidence
+                    {
+                        TurnIndex = 3, EventCode = "EVT-03", InputClassification = "Valid",
+                        DemonstratedBand = "N4", TaskFulfillmentScore = 90, GrammarAccuracyScore = 90,
+                        VocabularyRangeScore = 90, PragmaticsScore = 90
+                    }
+                ],
+                EventSummaries =
+                [
+                    new PlacementEventEvidenceSummary { EventCode = "EVT-01", OutcomeStatus = "Fulfilled", HighestDemonstratedBand = "N4" },
+                    new PlacementEventEvidenceSummary { EventCode = "EVT-02", OutcomeStatus = "Fulfilled", HighestDemonstratedBand = "N4" }
+                ]
+            };
+
+            var result = engine.ComputeFinalResult(202, state);
+
+            Assert.Equal("Medium", result.InitialConfidenceTier);
+            Assert.Equal("N4", result.InitialEstimatedLevel);
+            // 90 -> 60 + (90 - 60) * 0.70 = 81
+            Assert.Equal(81, result.OverallScore);
+            Assert.Equal(81, result.GrammarAccuracyScore);
+            Assert.Contains("độ tin cậy Trung bình", result.SummaryFeedback);
+        }
+
+        [Fact]
+        public void ApplyEventTransition_CleanN5Utterance_LowersDifficultyToN5InsteadOfPromotingToN3()
+        {
+            // Tái hiện chính xác phiên #125 lượt 2: câu N5 đúng hoàn toàn được chấm 90/92/90 -> AI phải hạ về N5, không đẩy lên N3
+            var state = new PlacementAssessmentState
+            {
+                CurrentEvent = "EVT-02",
+                CurrentDifficultyBand = "N4",
+                ReservationConfirmed = true
+            };
+
+            PlacementAssessmentEngine.ApplyEventTransition(
+                state,
+                detectedIntent: "RequestRoomChange",
+                demonstratedBand: "N5",
+                taskScore: 90,
+                grammarScore: 92,
+                vocabScore: 90,
+                evidenceNote: "Câu đơn N5.",
+                userText: "いいえ。静かな部屋が欲しいです。",
+                aiReplyJapanese: "ほかのへやはいっぱいです。デラックスルームはどうですか？");
+
+            Assert.Equal("N5", state.CurrentDifficultyBand);
+        }
+
+        [Fact]
+        public void ApplyEventTransition_N4AndN3Utterances_AlignDifficultyBandAccurately()
+        {
+            var n5State = new PlacementAssessmentState
+            {
+                CurrentEvent = "EVT-01",
+                CurrentDifficultyBand = "N5"
+            };
+
+            PlacementAssessmentEngine.ApplyEventTransition(
+                n5State,
+                detectedIntent: "ConfirmReservation",
+                demonstratedBand: "N4",
+                taskScore: 86,
+                grammarScore: 88,
+                vocabScore: 85,
+                evidenceNote: "Câu ghép N4.",
+                userText: "田中と申します。静かな部屋をお願いします。",
+                aiReplyJapanese: "512号室ですがよろしいでしょうか。");
+
+            Assert.Equal("N4", n5State.CurrentDifficultyBand);
+
+            PlacementAssessmentEngine.ApplyEventTransition(
+                n5State,
+                detectedIntent: "RequestRoomChange",
+                demonstratedBand: "N3",
+                taskScore: 86,
+                grammarScore: 88,
+                vocabScore: 85,
+                evidenceNote: "Câu phức kính ngữ N3.",
+                userText: "可能でしたら静かなお部屋に変更していただけますでしょうか。",
+                aiReplyJapanese: "デラックスルームの801号室をご案内できます。");
+
+            Assert.Equal("N3", n5State.CurrentDifficultyBand);
+        }
+
+        [Fact]
+        public void BuildDifficultyStyleDirective_N5_ForbidsHeavyHotelKeigoAndGuidesSimplePoliteJapanese()
+        {
+            var n5Directive = PlacementAssessmentEngine.BuildDifficultyStyleDirective("N5");
+
+            Assert.Contains("です・ます", n5Directive);
+            Assert.Contains("でございます", n5Directive);
+            Assert.Contains("あいにく", n5Directive);
+            Assert.Contains("<= 85 ký tự", n5Directive);
+        }
     }
 }

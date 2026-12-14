@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N3",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Phân biệt các từ cùng cách đọc 感心, 関心 và 勘定, 感情. ghi lại mẫu ～に関する."
   ],
   "Entries": [
     {
@@ -75,7 +76,7 @@
       },
       "Examples": {
         "197656": "Cho tôi thêm một lon bia được không?",
-        "222574": "Cái lon này chứa được khoảng bốn gallon."
+        "222574": "Cái hộp này chứa được khoảng bốn gallon."
       },
       "SourceHash": "228b40777b7bbe179c7109d0523cba08562d37c2b3b0bdfbba98e9b54368ccfe"
     },
@@ -119,7 +120,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "183814": "Khán giả hét lên rồi bỏ chạy.",
+        "183814": "Khán giả hét chói tai rồi bỏ chạy.",
         "213046": "Khán giả rất thích buổi diễn đó."
       },
       "SourceHash": "7af45412af44922c8a32a9ea26053ac66ee904461eda4198d4606d06623e847f"
@@ -165,7 +166,7 @@
       },
       "Examples": {
         "79585": "Quan sát chim hoang dã rất thú vị.",
-        "186870": "Khoa học dựa trên quan sát."
+        "186870": "Khoa học dựa trên việc quan sát."
       },
       "SourceHash": "d82c78ce3b7b24dc58f9dcc77378c8e1a6137d84e1a2f63053e108d9366875d5"
     },
@@ -175,11 +176,11 @@
       "Fields": {
         "Meaning": "Cảm giác, ấn tượng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "感じ（かんじ）có nghĩa là cảm giác, ấn tượng.",
+        "Explanation": "Chỉ cảm giác, ấn tượng hoặc phong thái mà sự vật, con người gợi ra. ～という感じ là cảm giác hoặc ấn tượng như thế nào đó.",
         "UsageNotes": null
       },
       "Examples": {
-        "151221": "Trường tư thục có cảm giác thế nào?",
+        "151221": "Anh/chị thấy trường tư thục thế nào?",
         "206959": "Căn phòng đó tạo cảm giác dễ chịu."
       },
       "SourceHash": "d5bd85ee2352a6b1c7b5c998f851de2be93a5b35d3db1bc5bb13574a674f825f"
@@ -190,12 +191,12 @@
       "Fields": {
         "Meaning": "Cảm ơn, lòng biết ơn",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "感謝（かんしゃ）có nghĩa là cảm ơn, lòng biết ơn.",
+        "Explanation": "Chỉ lòng biết ơn hoặc việc bày tỏ lòng biết ơn. Dùng ～に感謝する cho điều hoặc người mình biết ơn.",
         "UsageNotes": null
       },
       "Examples": {
-        "217115": "Cảm ơn anh chị đã đối xử tử tế với tôi.",
-        "217180": "Cảm ơn anh chị đã hợp tác."
+        "217115": "Cảm ơn anh/chị đã đối xử tử tế với tôi.",
+        "217180": "Cảm ơn anh/chị đã hợp tác."
       },
       "SourceHash": "aae68b0363f4fbe06488b7d6a5acb2798bbe1a20485cdd50b4eeb4aa9243aae8"
     },
@@ -220,7 +221,7 @@
       "Fields": {
         "Meaning": "Tính toán, hóa đơn, tiền phải trả",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "勘定（かんじょう）có nghĩa là tính toán, hóa đơn, tiền phải trả.",
+        "Explanation": "Chỉ việc tính, đếm hoặc số tiền phải trả. Trong quán ăn, お勘定 là hóa đơn hoặc khoản thanh toán. 感情（かんじょう）là cảm xúc.",
         "UsageNotes": null
       },
       "Examples": {
@@ -239,7 +240,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "103567": "Ông ấy thiếu tình cảm của một con người.",
+        "103567": "Ông ấy thiếu những cảm xúc vốn có ở con người.",
         "142640": "Giọng nói đôi khi truyền tải cảm xúc."
       },
       "SourceHash": "f454439df93960a8fe0005de412cb82611a9a2ea065a98f8e6601250a16b503c"
@@ -249,8 +250,8 @@
       "ExternalId": "b333744018",
       "Fields": {
         "Meaning": "Cảm thấy, cảm nhận",
-        "PartOfSpeech": "Động từ nhóm 2",
-        "Explanation": "感じる（かんじる）có nghĩa là cảm thấy, cảm nhận.",
+        "PartOfSpeech": "Động từ nhóm 2, tự động từ và tha động từ",
+        "Explanation": "Dùng để nói về cảm giác, cảm xúc hoặc ấn tượng. Có thể diễn đạt dưới dạng 疲れを感じる (cảm thấy mệt) hoặc 悲しく感じる (cảm thấy buồn).",
         "UsageNotes": null
       },
       "Examples": {
@@ -265,7 +266,7 @@
       "Fields": {
         "Meaning": "Thán phục, khâm phục",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "感心（かんしん）có nghĩa là thán phục, khâm phục.",
+        "Explanation": "Dùng khi ấn tượng hoặc thán phục trước tài năng, hành động hay phẩm chất. ～に感心する là thán phục trước điều gì đó.",
         "UsageNotes": null
       },
       "Examples": {
@@ -280,7 +281,7 @@
       "Fields": {
         "Meaning": "Sự quan tâm, mối quan tâm",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "関心（かんしん）có nghĩa là sự quan tâm, mối quan tâm.",
+        "Explanation": "Chỉ sự quan tâm hoặc chú ý đến một chủ đề. ～に関心がある là quan tâm đến điều gì. 感心（かんしん）là thán phục.",
         "UsageNotes": null
       },
       "Examples": {
@@ -294,8 +295,8 @@
       "ExternalId": "556dac7db6",
       "Fields": {
         "Meaning": "Liên quan đến, về",
-        "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "関する（かんする）có nghĩa là liên quan đến, về.",
+        "PartOfSpeech": "Động từ với する",
+        "Explanation": "Dùng với ～に関する + danh từ khi nói về chủ đề của sách, tài liệu hoặc thông tin. ～に関して dùng để dẫn nhập nội dung liên quan.",
         "UsageNotes": null
       },
       "Examples": {

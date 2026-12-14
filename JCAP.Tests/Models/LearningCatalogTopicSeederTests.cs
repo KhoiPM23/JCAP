@@ -39,9 +39,9 @@ public class LearningCatalogTopicSeederTests
 
         await using var catalog = OpenSeed("learning-topic-catalog-n5-n3.json");
         await LearningCatalogTopicSeeder.SeedAsync(db, dataset, catalog);
-        Assert.Equal(124, await db.LearningTopics.CountAsync());
-        Assert.Equal(2978, await db.TopicVocabularies.CountAsync());
-        Assert.Equal(2954, await db.TopicVocabularies.Select(link => link.VocabularyId).Distinct().CountAsync());
+        Assert.Equal(110, await db.LearningTopics.CountAsync());
+        Assert.Equal(3012, await db.TopicVocabularies.CountAsync());
+        Assert.Equal(2962, await db.TopicVocabularies.Select(link => link.VocabularyId).Distinct().CountAsync());
         Assert.Equal(3, await db.LearningTopics.CountAsync(topic =>
             topic.JLPTLevel == "N5" && topic.Code.StartsWith("GENERAL_V_")));
         Assert.True(await db.TopicVocabularies.AnyAsync(link =>
@@ -69,6 +69,12 @@ public class LearningCatalogTopicSeederTests
         Assert.Equal(new[] { "SHINKANZEN_V_N3_TRAVEL", "SUPPLEMENT_V_N3_COMMERCE" }, diamondTopics);
         Assert.Equal(556, await db.TopicGrammars.CountAsync());
         Assert.Equal(556, await db.TopicGrammars.Select(link => link.GrammarId).Distinct().CountAsync());
+        Assert.False(await db.LearningTopics.AnyAsync(topic =>
+            (topic.TopicVocabularies.Count > 0 && topic.TopicVocabularies.Count < 6) ||
+            (topic.TopicGrammars.Count > 0 && topic.TopicGrammars.Count < 6)));
+        Assert.True(await db.TopicGrammars.AnyAsync(link =>
+            link.Topic.Code == "HANABIRA_G_N5_TIME" &&
+            link.Grammar.Sources.Any(source => source.ExternalId == "ta-koto-ga-aru")));
         Assert.False(await db.TopicVocabularies.AnyAsync(link => link.Topic.JLPTLevel != link.Vocabulary.JLPTLevel));
         Assert.False(await db.TopicGrammars.AnyAsync(link => link.Topic.JLPTLevel != link.Grammar.JLPTLevel));
         Assert.True(await db.TopicGrammars.AnyAsync(link =>
@@ -78,8 +84,8 @@ public class LearningCatalogTopicSeederTests
 
         await using var repeatedCatalog = OpenSeed("learning-topic-catalog-n5-n3.json");
         await LearningCatalogTopicSeeder.SeedAsync(db, dataset, repeatedCatalog);
-        Assert.Equal(124, await db.LearningTopics.CountAsync());
-        Assert.Equal(2978, await db.TopicVocabularies.CountAsync());
+        Assert.Equal(110, await db.LearningTopics.CountAsync());
+        Assert.Equal(3012, await db.TopicVocabularies.CountAsync());
         Assert.Equal(556, await db.TopicGrammars.CountAsync());
     }
 

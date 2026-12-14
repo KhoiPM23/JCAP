@@ -107,6 +107,7 @@ export interface RoleplayMissionDto {
 export interface RoleplaySessionDetailsDto {
   sessionId?: number;
   id?: number;
+  revision?: string;
   userId?: number | string;
   scenarioId: number;
   scenarioTitle: string;

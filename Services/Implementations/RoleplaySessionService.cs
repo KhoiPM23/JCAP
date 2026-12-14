@@ -32,6 +32,21 @@ public partial class RoleplaySessionService : IRoleplaySessionService
     private readonly IPhonemeRecognizer? _phonemeRecognizer;
     private readonly IWebHostEnvironment? _webHostEnvironment;
     private readonly IAdaptiveProfileService? _adaptiveProfileService;
+    private readonly RoleplaySessionChanges? _sessionChanges;
+
+    internal static async Task<T> WithUserTurnLockAsync<T>(string userId, Func<Task<T>> action, CancellationToken cancellationToken = default)
+    {
+        var userLock = UserTurnLocks.GetOrAdd(userId, _ => new SemaphoreSlim(1, 1));
+        await userLock.WaitAsync(cancellationToken);
+        try
+        {
+            return await action();
+        }
+        finally
+        {
+            userLock.Release();
+        }
+    }
 
     private async Task<bool> IsAdminUserAsync(ApplicationUser user)
     {
@@ -82,7 +97,8 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         IEventDirector? eventDirector = null,
         IPhonemeRecognizer? phonemeRecognizer = null,
         IWebHostEnvironment? webHostEnvironment = null,
-        IAdaptiveProfileService? adaptiveProfileService = null)
+        IAdaptiveProfileService? adaptiveProfileService = null,
+        RoleplaySessionChanges? sessionChanges = null)
     {
         _dbContext = dbContext;
         _userManager = userManager;
@@ -98,6 +114,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         _phonemeRecognizer = phonemeRecognizer;
         _webHostEnvironment = webHostEnvironment;
         _adaptiveProfileService = adaptiveProfileService;
+        _sessionChanges = sessionChanges;
     }
 
     public async Task<ApiResponse<ActiveRoleplaySessionDto?>> GetActiveSessionAsync(
@@ -139,7 +156,15 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         return ApiResponse<ActiveRoleplaySessionDto?>.Ok(dto);
     }
 
-    public async Task<ApiResponse<RoleplaySessionDetailsDto>> StartSessionAsync(
+    public Task<ApiResponse<RoleplaySessionDetailsDto>> StartSessionAsync(
+        string userId,
+        int scenarioId,
+        string jlptLevel,
+        StartRoleplaySessionRequestDto request,
+        CancellationToken cancellationToken = default) => WithUserTurnLockAsync(userId,
+            () => StartSessionCoreAsync(userId, scenarioId, jlptLevel, request, cancellationToken), cancellationToken);
+
+    private async Task<ApiResponse<RoleplaySessionDetailsDto>> StartSessionCoreAsync(
         string userId,
         int scenarioId,
         string jlptLevel,
@@ -264,6 +289,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         };
         _dbContext.RoleplaySessions.Add(newSession);
         await _dbContext.SaveChangesAsync(cancellationToken);
+        if (existingActiveSession is not null) _sessionChanges?.Publish(existingActiveSession.Id);
 
         // Khởi tạo các Mission cho phiên
         foreach (var mission in levelConfig.Missions.Where(m => m.IsActive).OrderBy(m => m.Order))
@@ -387,7 +413,9 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         };
         _dbContext.RoleplayMessages.Add(aiOpeningMessage);
 
+        newSession.UpdatedAt = DateTime.UtcNow;
         await _dbContext.SaveChangesAsync(cancellationToken);
+        _sessionChanges?.Publish(newSession.Id);
 
         // Pre-Synthesis Pipeline: Nạp sẵn giọng nói VOICEVOX vào RAM Cache server (0ms latency khi client gọi)
         if (_voiceVoxService != null && !string.IsNullOrWhiteSpace(sanitizedOpeningJa))
@@ -478,6 +506,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         var dto = new RoleplaySessionDetailsDto
         {
             SessionId = session.Id,
+            Revision = RoleplaySessionChanges.Revision(session.UpdatedAt ?? session.CreatedAt),
             ScenarioId = session.ScenarioLevelConfiguration?.ScenarioId ?? 0,
             ScenarioTitle = session.ScenarioLevelConfiguration?.Scenario?.Title ?? "",
             ScenarioCode = session.ScenarioLevelConfiguration?.Scenario?.ScenarioCode ?? "",

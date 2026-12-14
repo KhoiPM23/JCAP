@@ -1,9 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Button, Switch } from '../components/jcap';
+import { Badge, Button, CreditBadge, Icon, Switch } from '../components/jcap';
+import { ConfirmModal } from '../components/common/ConfirmModal';
 import { useAuth } from '../contexts/AuthContext';
+import { useLeaveGuard } from '../hooks/useLeaveGuard';
 import { creditService } from '../services/creditService';
 import { subscriptionPlanService, type UserSubscriptionState } from '../services/subscriptionPlanService';
+import { systemSettingsService } from '../services/systemSettingsService';
 
 interface Window {
   usedCredits: number;
@@ -35,7 +38,7 @@ function statusLine(five: Window, week: Window, autoUse: boolean, extra: number,
  * Số liệu thật từ creditService.getQuota() và subscriptionPlanService.
  */
 export const SubscriptionQuotaView: React.FC = () => {
-  const { user, refreshUser } = useAuth();
+  const { user, refreshUser, logout } = useAuth();
   const navigate = useNavigate();
 
   // Thông tin gói hội viên động từ subscriptionPlanService
@@ -71,9 +74,18 @@ export const SubscriptionQuotaView: React.FC = () => {
 
   const [showFeatures, setShowFeatures] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const isRefreshingRef = useRef(false);
   const [isSimulating, setIsSimulating] = useState(false);
   const [isSandboxMode, setIsSandboxMode] = useState(false);
+  const [creditSandboxEnabled, setCreditSandboxEnabled] = useState(false);
+  const [pendingLeaveDest, setPendingLeaveDest] = useState<string | null>(null);
+  const [isExitingSandbox, setIsExitingSandbox] = useState(false);
+  const [isAutoReloading, setIsAutoReloading] = useState(false);
   const [simNotice, setSimNotice] = useState<string | null>(null);
+  const isSandboxModeRef = useRef(false);
+  isSandboxModeRef.current = isSandboxMode;
+  const lastKnownSandboxSettingRef = useRef<boolean | null>(null);
+  const isReloadingForAdminChangeRef = useRef(false);
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -85,12 +97,142 @@ export const SubscriptionQuotaView: React.FC = () => {
     Array<{ id: number; planName: string; purchasedAt: string; expiresAt: string }>
   >([]);
 
+  const reloadDueToAdminSettingChange = async (nextEnabled: boolean) => {
+    if (isReloadingForAdminChangeRef.current) return;
+    isReloadingForAdminChangeRef.current = true;
+    setIsAutoReloading(true);
+    setPendingLeaveDest(null);
+    try {
+      if (!nextEnabled && isSandboxModeRef.current) {
+        await creditService.toggleSandboxMode(false);
+      }
+    } catch {
+      // vẫn reload để đồng bộ trạng thái mới nhất từ máy chủ
+    } finally {
+      setIsSandboxMode(false);
+      setCreditSandboxEnabled(nextEnabled);
+      window.setTimeout(() => {
+        window.location.reload();
+      }, 60);
+    }
+  };
+
+  const syncAdminSandboxSetting = async (): Promise<boolean> => {
+    if (isReloadingForAdminChangeRef.current) return true;
+    try {
+      const res = await systemSettingsService.getRuntimeSettings();
+      if (res.success && res.data) {
+        const nextEnabled = Boolean(res.data.creditSandboxEnabled);
+        if (lastKnownSandboxSettingRef.current === null) {
+          lastKnownSandboxSettingRef.current = nextEnabled;
+          setCreditSandboxEnabled(nextEnabled);
+          return false;
+        }
+        if (lastKnownSandboxSettingRef.current !== nextEnabled) {
+          await reloadDueToAdminSettingChange(nextEnabled);
+          return true;
+        }
+      }
+    } catch {
+      // bỏ qua lỗi mạng tạm thời
+    }
+    return false;
+  };
+
+  // Chế độ Test (Sandbox) chỉ hoạt động trong trang Gói & Hạn mức:
+  // Nếu học viên đang bật Sandbox mà chuyển tab/chuyển trang hoặc đăng xuất -> kiểm tra xem Admin có vừa tắt không (nếu có thì tự tắt & F5), ngược lại bật cảnh báo.
+  useLeaveGuard(
+    isSandboxMode && !isAutoReloading,
+    (dest) => {
+      const cleanDest = dest.split('?')[0].replace(/\/+$/, '');
+      if (cleanDest === '/subscription' || cleanDest === '/credits/subscription') return;
+      void (async () => {
+        const reloaded = await syncAdminSandboxSetting();
+        if (!reloaded) {
+          setPendingLeaveDest(dest);
+        }
+      })();
+    },
+    isSandboxMode && !isAutoReloading,
+  );
+
+  useEffect(() => {
+    void syncAdminSandboxSetting();
+
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === 'hidden') return;
+      void syncAdminSandboxSetting();
+    };
+
+    const pollId = window.setInterval(() => {
+      if (document.visibilityState === 'hidden') return;
+      void syncAdminSandboxSetting();
+    }, 8000);
+
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+    return () => {
+      window.clearInterval(pollId);
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const navigateWithSandboxGuard = (dest: string) => {
+    if (isSandboxMode) {
+      void (async () => {
+        const reloaded = await syncAdminSandboxSetting();
+        if (!reloaded) {
+          setPendingLeaveDest(dest);
+        }
+      })();
+      return;
+    }
+    navigate(dest);
+  };
+
+  const handleConfirmLeaveAndExitSandbox = async () => {
+    if (!pendingLeaveDest || isExitingSandbox) return;
+    const dest = pendingLeaveDest;
+    setIsExitingSandbox(true);
+    try {
+      await creditService.toggleSandboxMode(false);
+      setIsSandboxMode(false);
+      window.dispatchEvent(new CustomEvent('jcap_sidebar_plan_updated'));
+      await refreshUser();
+    } catch {
+      // ignore network error so user is not blocked from leaving
+    } finally {
+      setIsExitingSandbox(false);
+      setPendingLeaveDest(null);
+    }
+
+    if (dest === '__logout__') {
+      await logout();
+      navigate('/login', { replace: true });
+    } else {
+      navigate(dest);
+    }
+  };
+
   const loadQuotaFromBackend = async () => {
+    if (isRefreshingRef.current) return;
+    isRefreshingRef.current = true;
     setIsRefreshing(true);
     try {
       const res = await creditService.getQuota();
       if (res.success && res.data) {
         const d = res.data;
+        window.dispatchEvent(
+          new CustomEvent('jcap_sidebar_plan_updated', {
+            detail: {
+              hasActiveSubscription: Boolean(d.hasActiveSubscription),
+              planName: d.planName,
+              planTier: d.planTier,
+            },
+          }),
+        );
 
         if (d.hasActiveSubscription && d.subscriptionExpiresAt) {
           const planWeeklyTotal = d.weeklyTotalCredits || 1000;
@@ -157,6 +299,7 @@ export const SubscriptionQuotaView: React.FC = () => {
     } catch (err) {
       console.error('Lỗi tải hạn ngạch Quota:', err);
     } finally {
+      isRefreshingRef.current = false;
       setIsRefreshing(false);
     }
   };
@@ -317,7 +460,14 @@ export const SubscriptionQuotaView: React.FC = () => {
         void refreshUser();
         setSimNotice(res.message || 'Đã cập nhật trạng thái giả lập.');
       } else {
-        setSimNotice(res.message || 'Không thể chạy giả lập.');
+        const msg = res.message || 'Không thể chạy giả lập.';
+        if (msg.includes('đang tắt trong Cài đặt hệ thống')) {
+          await reloadDueToAdminSettingChange(false);
+          return;
+        }
+        const reloaded = await syncAdminSandboxSetting();
+        if (reloaded) return;
+        setSimNotice(msg);
       }
     } catch {
       setSimNotice('Lỗi kết nối khi chạy giả lập.');
@@ -330,17 +480,65 @@ export const SubscriptionQuotaView: React.FC = () => {
   const expires = new Date(subscription.expiresAt);
 
   return (
-    <div className="bg-transparent">
-      <div className="jx-um jx-touch-page" style={{ paddingTop: 8, paddingBottom: 32 }}>
-        <div className="flex flex-col gap-3 pb-2">
-          <div className="flex items-baseline gap-2.5">
-            <h1 className="m-0 text-2xl font-bold leading-8">Mức dùng của bạn</h1>
-            <span className="text-sm text-sumi-muted">{planName}</span>
-          </div>
+    <div className="relative mx-auto flex max-w-[1180px] flex-col gap-6 bg-transparent pb-12">
+      <div className="pointer-events-none absolute inset-0 -z-10 rounded-3xl seigaiha-subtle opacity-35" />
 
-          {/* Công cụ giả lập kiểm thử gói tháng, hạn mức 5h/tuần và công tắc tự dùng Credit (chỉ hiện ở Development) */}
-          {import.meta.env.DEV && (
-            <>
+      {/* Header thanh nhã kiểu Hội thoại AI */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pt-1">
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center gap-2">
+            <span className="rounded-full bg-[var(--ai)]/10 px-2.5 py-0.5 text-[11px] font-bold text-[var(--ai)] uppercase tracking-wider font-mono">
+              Tài nguyên &amp; Gói hội viên · 利用状況
+            </span>
+            <span className="text-xs font-serif text-sumi-muted tracking-widest hidden sm:inline">
+              会員プラン · クレジット
+            </span>
+          </div>
+          <div className="flex flex-wrap items-baseline gap-3">
+            <h1 className="m-0 text-[28px] font-bold leading-[38px] text-sumi font-serif">
+              Mức dùng &amp; Gói của bạn
+            </h1>
+            <Badge tone={subscription.status === 'Active' ? 'success' : 'neutral'}>
+              {planName}
+            </Badge>
+          </div>
+          <p className="m-0 text-[14px] leading-6 text-sumi-muted">
+            {statusLine(fiveHourLimit, weeklyLimit, allowAutoUseExtraCredits, extraCredits, subscription.status)}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2.5 flex-wrap shrink-0">
+          <Button
+            variant="ghost"
+            size="md"
+            icon="refresh"
+            loading={isRefreshing}
+            onClick={() => void loadQuotaFromBackend()}
+          >
+            {isRefreshing ? 'Đang làm mới…' : 'Làm mới'}
+          </Button>
+          <Button
+            variant="secondary"
+            size="md"
+            icon="receipt_long"
+            onClick={() => navigateWithSandboxGuard('/credits/history')}
+          >
+            Lịch sử giao dịch
+          </Button>
+          <Button
+            variant="primary"
+            size="md"
+            icon="add"
+            onClick={() => navigateWithSandboxGuard('/credits')}
+          >
+            Nạp thêm credit
+          </Button>
+        </div>
+      </div>
+
+      {/* Công cụ giả lập kiểm thử gói tháng, hạn mức 5h/tuần và công tắc tự dùng Credit (điều khiển từ Cài đặt hệ thống của Admin) */}
+      {(creditSandboxEnabled || isSandboxMode) && (
+        <div className="flex flex-col gap-2">
               <div
                 className={`flex flex-col gap-2 p-2.5 rounded-2xl border shadow-xs ${
                   isSandboxMode ? 'bg-ai-soft/40 border-ai/40' : 'bg-paper-50 border-line'
@@ -358,27 +556,29 @@ export const SubscriptionQuotaView: React.FC = () => {
                         type="button"
                         disabled={isSimulating}
                         onClick={() => void runSimulation(() => creditService.toggleSandboxMode(true))}
-                        className="px-3 py-1 rounded-xl text-xs font-bold bg-ai text-white hover:opacity-90 transition cursor-pointer disabled:opacity-50"
+                        className="px-3 py-1 rounded-xl text-xs font-bold bg-ai text-on-ai hover:opacity-90 transition cursor-pointer disabled:opacity-50"
                         title="Lưu lại số dư & gói thật hiện tại, tạm đưa tài khoản về 0 xu và không có gói để kiểm thử"
                       >
                         🧪 Bật Chế độ Test (Về 0 xu)
                       </button>
                     ) : (
                       <>
-                        <button
-                          type="button"
-                          disabled={isSimulating}
-                          onClick={() => void runSimulation(() => creditService.toggleSandboxMode(true))}
-                          className="px-2.5 py-1 rounded-xl text-xs font-bold bg-paper-200 hover:opacity-90 text-sumi border border-line transition cursor-pointer disabled:opacity-50"
-                          title="Đưa lại trạng thái Sandbox về 0 xu & không có gói (giữ nguyên bản sao lưu thật)"
-                        >
-                          🔄 Reset 0 xu
-                        </button>
+                        {creditSandboxEnabled && (
+                          <button
+                            type="button"
+                            disabled={isSimulating}
+                            onClick={() => void runSimulation(() => creditService.toggleSandboxMode(true))}
+                            className="px-2.5 py-1 rounded-xl text-xs font-bold bg-paper-200 hover:opacity-90 text-sumi border border-line transition cursor-pointer disabled:opacity-50"
+                            title="Đưa lại trạng thái Sandbox về 0 xu & không có gói (giữ nguyên bản sao lưu thật)"
+                          >
+                            🔄 Reset 0 xu
+                          </button>
+                        )}
                         <button
                           type="button"
                           disabled={isSimulating}
                           onClick={() => void runSimulation(() => creditService.toggleSandboxMode(false))}
-                          className="px-3 py-1 rounded-xl text-xs font-bold bg-danger text-white hover:opacity-90 transition cursor-pointer disabled:opacity-50"
+                          className="px-3 py-1 rounded-xl text-xs font-bold bg-danger text-on-ai hover:opacity-90 transition cursor-pointer disabled:opacity-50"
                           title="Thoát chế độ Test và khôi phục nguyên trạng số dư thật + gói hội viên thật"
                         >
                           🔙 Tắt Chế độ Test (Khôi phục số dư thật)
@@ -390,7 +590,11 @@ export const SubscriptionQuotaView: React.FC = () => {
 
                 {!isSandboxMode ? (
                   <p className="m-0 px-1 text-[11px] text-sumi-muted">
-                    Khi bật, hệ thống tự động chụp lại số dư &amp; gói thật hiện tại rồi đưa về 0 xu để bạn test thoải mái. Tắt đi sẽ khôi phục nguyên trạng.
+                    Khi bật, hệ thống tự động chụp lại số dư &amp; gói thật hiện tại rồi đưa về 0 xu để bạn test thoải mái ngay trong trang này. Khi chuyển trang hoặc đăng xuất, hệ thống sẽ hỏi và tự động khôi phục nguyên trạng.
+                  </p>
+                ) : !creditSandboxEnabled ? (
+                  <p className="m-0 px-1 text-[11px] text-sumi-muted">
+                    Công tắc Test token và credit đã được quản trị viên tắt. Bấm nút trên để thoát Sandbox và khôi phục số dư thật.
                   </p>
                 ) : (
                   <div className="flex items-center flex-wrap gap-1.5 pt-1 border-t border-line/60">
@@ -483,122 +687,187 @@ export const SubscriptionQuotaView: React.FC = () => {
                   🧪 {simNotice}
                 </p>
               )}
-            </>
+            </div>
           )}
+
+      {/* Bố cục 2 cột rộng rãi giống phần Hội thoại AI */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Cột trái: Hạn mức sử dụng + Thông tin gói hội viên */}
+        <div className="lg:col-span-7 flex flex-col gap-5">
+          {/* Card 1: Hạn mức sử dụng */}
+          <section className="rounded-jc-xl border border-line bg-paper-50 p-6 shadow-2xs flex flex-col gap-4" aria-labelledby="um-1">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-line">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-ai-soft text-ai">
+                  <Icon name="speed" size={20} />
+                </span>
+                <div>
+                  <h2 id="um-1" className="m-0 text-base font-bold text-sumi">
+                    Hạn mức sử dụng AI
+                  </h2>
+                  <p className="m-0 text-xs text-sumi-muted">
+                    Tự động hồi phục theo chu kỳ 5 giờ và hàng tuần
+                  </p>
+                </div>
+              </div>
+              <Badge tone={subscription.status === 'Active' ? 'ai' : 'neutral'}>
+                {subscription.status === 'Active' ? 'Đang hoạt động' : 'Chưa kích hoạt'}
+              </Badge>
+            </div>
+
+            <div className="flex flex-col divide-y divide-line/60">
+              <UsageRow
+                label="5 giờ"
+                sub={subscription.status === 'Active' ? `Hồi đầy sau ${fiveHourLimit.resetsInText}` : fiveHourLimit.resetsInText}
+                w={fiveHourLimit}
+                aria="hạn mức 5 giờ"
+              />
+              <UsageRow
+                label="Tuần này"
+                sub={subscription.status === 'Active' ? `Làm mới sau ${weeklyLimit.resetsInText}` : weeklyLimit.resetsInText}
+                w={weeklyLimit}
+                aria="hạn mức tuần"
+              />
+            </div>
+          </section>
+
+          {/* Card 2: Gói hội viên hiện tại */}
+          <section className="rounded-jc-xl border border-line bg-paper-50 p-6 shadow-2xs flex flex-col gap-4" aria-labelledby="um-2">
+            <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-line">
+              <div className="flex items-start gap-2.5">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600 border border-amber-200 shrink-0">
+                  <Icon name="workspace_premium" size={20} />
+                </span>
+                <div>
+                  <h2 id="um-2" className="m-0 text-base font-bold text-sumi">
+                    {subscription.status === 'Active' ? (
+                      <>
+                        {planName} {planTier && <span className="font-medium text-sumi-muted">({planTier})</span>}
+                      </>
+                    ) : (
+                      <>
+                        Chưa đăng ký gói hội viên <span className="font-medium text-sumi-muted">(Free)</span>
+                      </>
+                    )}
+                  </h2>
+                  <p className="m-0 mt-1 text-xs leading-5 text-sumi-muted">
+                    {subscription.status === 'Active'
+                      ? `Hết hạn ${Number.isNaN(expires.getTime()) ? '—' : expires.toLocaleDateString('vi-VN')}. Mỗi 5 giờ có ${fiveHourLimit.totalCredits.toLocaleString('vi-VN')} credit, mỗi tuần ${weeklyLimit.totalCredits.toLocaleString('vi-VN')} credit.`
+                      : 'Bạn đang ở gói miễn phí (Pay-As-You-Go). Đăng ký gói hội viên tháng để mở khóa hạn mức AI tự động hồi phục mỗi 5 giờ và mỗi tuần.'}
+                  </p>
+                </div>
+              </div>
+
+              <Badge tone={subscription.status === 'Active' ? 'success' : 'neutral'} className="shrink-0">
+                {subscription.status === 'Active' ? `Còn ${subscription.daysRemaining} ngày` : 'Chưa đăng ký'}
+              </Badge>
+            </div>
+
+            {showFeatures && subscription.features.length > 0 && (
+              <ul className="jx-um-feat m-0">
+                {subscription.features.map((f, i) => (
+                  <li key={i}>{f}</li>
+                ))}
+              </ul>
+            )}
+
+            <div className="flex items-center justify-between gap-3 flex-wrap pt-1">
+              <button
+                type="button"
+                className="jx-um-link text-xs"
+                onClick={() => setShowFeatures(!showFeatures)}
+                aria-expanded={showFeatures}
+              >
+                {showFeatures ? 'Ẩn quyền lợi của gói' : 'Xem quyền lợi của gói'}
+              </button>
+              <div className="flex items-center gap-2 flex-wrap">
+                <Button variant="secondary" size="sm" onClick={() => void handleOpenSubscriptionHistory()}>
+                  Lịch sử mua gói
+                </Button>
+                <Button variant="secondary" size="sm" onClick={() => navigateWithSandboxGuard('/credits')}>
+                  {subscription.status === 'Active' ? 'Đổi gói' : 'Đăng ký gói tháng'}
+                </Button>
+              </div>
+            </div>
+          </section>
         </div>
 
-        <section className="jx-um-sec" style={{ paddingTop: 16 }} aria-labelledby="um-1">
-          <h2 id="um-1" className="jx-um-h" style={{ paddingBottom: 14, marginBottom: 6, borderBottom: '1px solid var(--line)' }}>
-            {statusLine(fiveHourLimit, weeklyLimit, allowAutoUseExtraCredits, extraCredits, subscription.status)}
-          </h2>
-          <UsageRow
-            label="Chu kỳ 5 giờ"
-            sub={subscription.status === 'Active' ? `Hồi đầy sau ${fiveHourLimit.resetsInText}` : fiveHourLimit.resetsInText}
-            w={fiveHourLimit}
-            aria="hạn mức 5 giờ"
-          />
-          <UsageRow
-            label="Tuần này"
-            sub={subscription.status === 'Active' ? `Làm mới sau ${weeklyLimit.resetsInText}` : weeklyLimit.resetsInText}
-            w={weeklyLimit}
-            aria="hạn mức tuần"
-          />
-        </section>
+        {/* Cột phải (Sticky): Ví Credit nạp thêm & Cấu hình dự phòng */}
+        <aside className="lg:col-span-5 flex flex-col gap-5 lg:sticky lg:top-6">
+          <section className="rounded-jc-xl border border-line bg-paper-50 p-6 shadow-2xs flex flex-col gap-4" aria-labelledby="um-3">
+            <div className="flex items-center justify-between gap-3 pb-3 border-b border-line">
+              <div>
+                <h2 id="um-3" className="m-0 text-base font-bold text-sumi">
+                  Credit nạp thêm
+                </h2>
+                <p className="m-0 mt-0.5 text-xs text-sumi-muted">
+                  Không hết hạn. Chỉ dùng khi bạn chạm giới hạn của gói.
+                </p>
+              </div>
+              <CreditBadge amount={extraCredits} size="lg" />
+            </div>
 
-        <section className="jx-um-sec" aria-labelledby="um-2">
-          <div className="jx-um-line">
-            <div>
-              <h2 id="um-2" className="jx-um-h">
-                {subscription.status === 'Active' ? (
-                  <>
-                    {planName} {planTier && <span className="font-medium text-sumi-muted">{planTier}</span>}
-                  </>
-                ) : (
-                  <>
-                    Chưa đăng ký gói hội viên <span className="font-medium text-sumi-muted">Free</span>
-                  </>
-                )}
-              </h2>
-              <p className="jx-um-muted">
-                {subscription.status === 'Active'
-                  ? `Hết hạn ${Number.isNaN(expires.getTime()) ? '—' : expires.toLocaleDateString('vi-VN')}. Mỗi 5 giờ có ${fiveHourLimit.totalCredits.toLocaleString('vi-VN')} credit, mỗi tuần ${weeklyLimit.totalCredits.toLocaleString('vi-VN')} credit.`
-                  : 'Bạn đang ở gói miễn phí (Pay-As-You-Go). Đăng ký gói hội viên tháng để mở khóa hạn mức AI tự động hồi phục mỗi 5 giờ và mỗi tuần.'}
+            <div className="rounded-xl border border-line bg-paper-100/60 p-4 flex items-center justify-between gap-3">
+              <span className="text-xs leading-5 text-sumi-muted">
+                Bật để tự dùng credit và học tiếp khi hết hạn mức (yêu cầu ≥ 5 credit).
+              </span>
+              <Switch
+                checked={allowAutoUseExtraCredits}
+                disabled={isUpdatingToggle}
+                onChange={(checked) => void handleToggleAutoUseCredit(checked)}
+              />
+            </div>
+
+            {toggleError && (
+              <p role="alert" className="m-0 text-xs font-medium text-red-600">
+                {toggleError}
               </p>
-            </div>
-            <span className="jx-um-big">
-              {subscription.status === 'Active'
-                ? `Còn ${subscription.daysRemaining} ngày`
-                : 'Chưa đăng ký'}
-            </span>
-          </div>
-          {showFeatures && subscription.features.length > 0 && (
-            <ul className="jx-um-feat">
-              {subscription.features.map((f, i) => (
-                <li key={i}>{f}</li>
-              ))}
-            </ul>
-          )}
-          <div className="mt-4 flex items-center justify-between gap-3 flex-wrap">
-            <button type="button" className="jx-um-link" onClick={() => setShowFeatures(!showFeatures)} aria-expanded={showFeatures}>
-              {showFeatures ? 'Ẩn quyền lợi của gói' : 'Xem quyền lợi của gói'}
-            </button>
-            <div className="flex items-center gap-2 flex-wrap">
-              <Button variant="secondary" size="sm" onClick={() => void handleOpenSubscriptionHistory()}>
-                Lịch sử mua gói
-              </Button>
-              <Button variant="secondary" size="sm" onClick={() => navigate('/credits')}>
-                {subscription.status === 'Active' ? 'Đổi gói' : 'Đăng ký gói tháng'}
-              </Button>
-            </div>
-          </div>
-        </section>
+            )}
+            {notice && (
+              <p role="status" className="m-0 text-xs text-sumi-muted">
+                {notice}
+              </p>
+            )}
 
-        <section className="jx-um-sec" aria-labelledby="um-3">
-          <div className="jx-um-line">
-            <div>
-              <h2 id="um-3" className="jx-um-h">
-                Credit nạp thêm
-              </h2>
-              <p className="jx-um-muted">Không hết hạn. Chỉ dùng khi bạn chạm giới hạn của gói.</p>
-            </div>
-            <span className="jx-um-big">{extraCredits.toLocaleString('vi-VN')}</span>
-          </div>
-          <div className="jx-um-line" style={{ alignItems: 'center', marginTop: 18 }}>
-            <span className="text-sm leading-[22px] text-sumi-muted">Bật để tự dùng credit và học tiếp khi hết hạn mức (yêu cầu ≥ 5 credit).</span>
-            <Switch
-              checked={allowAutoUseExtraCredits}
-              disabled={isUpdatingToggle}
-              onChange={(checked) => void handleToggleAutoUseCredit(checked)}
-            />
-          </div>
-          {toggleError && (
-            <p role="alert" className="mt-2 text-[13px] font-medium text-red-600">
-              {toggleError}
-            </p>
-          )}
-          {notice && (
-            <p role="status" className="mt-2 text-[13px] text-sumi-muted">
-              {notice}
-            </p>
-          )}
-          <div className="mt-4 flex justify-end">
-            <Button variant="primary" size="sm" icon="add" onClick={() => navigate('/credits')}>
+            <Button
+              variant="primary"
+              size="md"
+              icon="add"
+              block
+              onClick={() => navigateWithSandboxGuard('/credits')}
+            >
               Nạp thêm credit
             </Button>
-          </div>
-        </section>
+          </section>
 
-        <div className="jx-mobile-wrap flex items-center gap-4 border-t border-line pt-5 text-[13px] text-sumi-muted">
-          <span className="flex-auto">
-            {`Mô hình AI: Gemini 3.1 Flash / Live AI · ${updatedAt ? `Cập nhật lúc ${updatedAt.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}` : 'Chưa cập nhật'}`}
-          </span>
-          <button type="button" className="jx-um-link" onClick={() => void loadQuotaFromBackend()} disabled={isRefreshing}>
-            {isRefreshing ? 'Đang làm mới…' : 'Làm mới'}
-          </button>
-          <Link to="/credits/history" className="jx-mobile-hit inline-flex items-center text-ai underline underline-offset-[3px]">
-            Lịch sử giao dịch
-          </Link>
-        </div>
+          <div className="rounded-jc-xl border border-line bg-paper-50 px-5 py-4 flex flex-col gap-2 text-xs text-sumi-muted">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-medium text-sumi">Mô hình AI đang dùng</span>
+              <span className="font-mono">Gemini 3.1 Flash / Live AI</span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span>Trạng thái đồng bộ</span>
+              <span>
+                {updatedAt
+                  ? `Cập nhật lúc ${updatedAt.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`
+                  : 'Chưa cập nhật'}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2 pt-2 border-t border-line">
+              <button
+                type="button"
+                className="jx-um-link"
+                onClick={() => void loadQuotaFromBackend()}
+                disabled={isRefreshing}
+              >
+                {isRefreshing ? 'Đang làm mới…' : 'Làm mới số liệu'}
+              </button>
+              <Link to="/credits/history" className="jx-um-link">
+                Xem lịch sử giao dịch
+              </Link>
+            </div>
+          </div>
+        </aside>
       </div>
 
       {showSubHistoryModal && (
@@ -657,22 +926,38 @@ export const SubscriptionQuotaView: React.FC = () => {
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={pendingLeaveDest !== null}
+        variant="warning"
+        title={pendingLeaveDest === '__logout__' ? 'Thoát Chế độ Test & Đăng xuất?' : 'Thoát Chế độ Test (Sandbox)?'}
+        message={
+          pendingLeaveDest === '__logout__'
+            ? 'Bạn đang bật Chế độ Test (Sandbox). Nếu đăng xuất bây giờ, hệ thống sẽ tự động tắt Chế độ Test và khôi phục lại số dư + gói thật của bạn trước khi đăng xuất. Bạn có muốn thoát không?'
+            : 'Chế độ Test (Sandbox) chỉ hoạt động trong trang Gói & Hạn mức. Nếu chuyển sang trang khác, hệ thống sẽ tự động tắt Chế độ Test và khôi phục lại số dư + gói thật của bạn. Bạn có muốn thoát không?'
+        }
+        confirmLabel={pendingLeaveDest === '__logout__' ? 'Tắt Test & Đăng xuất' : 'Đồng ý thoát'}
+        cancelLabel="Ở lại"
+        isProcessing={isExitingSandbox}
+        onCancel={() => setPendingLeaveDest(null)}
+        onConfirm={() => void handleConfirmLeaveAndExitSandbox()}
+      />
     </div>
   );
 };
 
 const UsageRow: React.FC<{ label: string; sub: string; w: Window; aria: string }> = ({ label, sub, w, aria }) => {
-  const pct = usedPercent(w);
+  const remainingPct = w.totalCredits > 0 ? Math.max(0, Math.min(100, 100 - usedPercent(w))) : 0;
   return (
     <div className="jx-um-row">
       <span className="jx-um-lab">
         <b>{label}</b>
         <span>{sub}</span>
       </span>
-      <span className={`jx-um-bar ${pct >= 100 ? 'is-empty' : pct >= 80 ? 'is-low' : ''}`} role="img" aria-label={`Đã dùng ${pct}% ${aria}`}>
-        <i style={{ width: `${pct}%` }} />
+      <span className={`jx-um-bar ${remainingPct <= 0 ? 'is-empty' : remainingPct <= 20 ? 'is-low' : ''}`} role="img" aria-label={`Còn lại ${remainingPct}% ${aria}`}>
+        <i style={{ width: `${remainingPct}%` }} />
       </span>
-      <span className="jx-um-val">{`${pct}% đã dùng`}</span>
+      <span className="jx-um-val">{`${remainingPct}% còn lại`}</span>
     </div>
   );
 };

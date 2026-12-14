@@ -3,7 +3,8 @@
   "Level": "N4",
   "Status": "reviewed-by-agent",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai nội dung tiếng Việt, cấu trúc hoặc từ loại, ghi chú và toàn bộ câu ví dụ. Đối chiếu ように chỉ mục đích tại https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201310.html và bổ sung cách so sánh bằng mệnh đề."
   ],
   "Entries": [
     {
@@ -11,9 +12,9 @@
       "ExternalId": "moshi",
       "Fields": {
         "Meaning": "Nếu, giả sử",
-        "Formation": "もし ＋ mệnh đề điều kiện dạng たら／なら／ば",
+        "Formation": "もし ＋ mệnh đề giả định dạng ～たら／～なら／～ば",
         "Explanation": "Đặt giả thiết trước khi nêu kết quả, dự định hoặc lời đề nghị.",
-        "UsageNotes": null
+        "UsageNotes": "もし làm rõ rằng người nói đang giả định. Nhiều câu điều kiện vẫn đúng khi bỏ もし."
       },
       "Examples": {
         "moshi:example:1": "Nếu có thời gian, tôi muốn đi bảo tàng mỹ thuật.",
@@ -26,9 +27,9 @@
       "ExternalId": "you-da",
       "Fields": {
         "Meaning": "Có vẻ, dường như",
-        "Formation": "Mệnh đề bổ nghĩa ＋ ようだ (danh từ ＋ の／tính từ な ＋ な)",
-        "Explanation": "Trình bày suy đoán dựa trên dấu hiệu hoặc tình huống quan sát được.",
-        "UsageNotes": null
+        "Formation": "Động từ hoặc tính từ い thể thường ＋ ようだ\nDanh từ ＋ のようだ／gốc tính từ な ＋ なようだ",
+        "Explanation": "Nêu suy đoán dựa trên dấu hiệu hoặc tình huống mà người nói quan sát được.",
+        "UsageNotes": "ようだ có thể dựa vào nhiều dấu hiệu trong tình huống, chẳng hạn thấy đèn tắt rồi suy ra không có ai."
       },
       "Examples": {
         "you-da:example:1": "Đèn tắt nên có vẻ không có ai ở đó.",
@@ -43,11 +44,11 @@
         "Meaning": "Định làm gì",
         "Formation": "Động từ thể ý hướng ＋ と思う／と思っている",
         "Explanation": "Nêu dự định. と思っている có thể nói về ý định đã có từ trước.",
-        "UsageNotes": null
+        "UsageNotes": "～ようと思う có thể nêu ý định lúc nói. ～ようと思っている thường nhấn ý định đang được duy trì."
       },
       "Examples": {
         "you-to-omou:example:1": "Cuối tuần tôi định nghỉ ngơi ở nhà.",
-        "you-to-omou:example:2": "Tôi đang định thi tiếng Nhật vào năm sau."
+        "you-to-omou:example:2": "Tôi dự định thi tiếng Nhật vào năm sau."
       },
       "SourceHash": "4071d1c61b7b7b9da22d85b8a42b716a0f8b07d695809f9ee824e2ea80856b6f"
     },
@@ -56,13 +57,13 @@
       "ExternalId": "you-ni-so-that",
       "Fields": {
         "Meaning": "Để, sao cho",
-        "Formation": "Động từ thể từ điển hoặc thể ない ＋ ように",
-        "Explanation": "Nêu kết quả hoặc trạng thái muốn đạt hay tránh. Thường dùng với thể khả năng hoặc hành động khó kiểm soát trực tiếp.",
-        "UsageNotes": null
+        "Formation": "Kết quả mong muốn ở thể từ điển, thể khả năng hoặc thể ない ＋ ように ＋ việc thực hiện",
+        "Explanation": "Nêu kết quả hoặc trạng thái mà hành động ở vế sau nhằm đạt được hoặc tránh. Trước ように thường có thể khả năng, động từ như 聞こえる hoặc dạng phủ định.",
+        "UsageNotes": "忘れないように là «để khỏi quên». Trong ngữ cảnh khác, ～ように cũng có thể chỉ cách làm hoặc sự giống nhau."
       },
       "Examples": {
         "you-ni-so-that:example:1": "Tôi nói to để người ngồi phía sau cũng nghe thấy.",
-        "you-ni-so-that:example:2": "Tôi ghi chú lên tay để khỏi quên."
+        "you-ni-so-that:example:2": "Tôi ghi lên tay để khỏi quên."
       },
       "SourceHash": "b9bbce21231666385d831b2a7860031f60cd6e67c0da2e60426081ca328b3f81"
     },
@@ -71,12 +72,12 @@
       "ExternalId": "you-ni-you-na",
       "Fields": {
         "Meaning": "Như, giống như",
-        "Formation": "Danh từ ＋ のように ＋ vị ngữ／のような ＋ danh từ",
-        "Explanation": "Dùng một hình ảnh để so sánh. ように bổ nghĩa vị ngữ, ような bổ nghĩa danh từ.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ のように ＋ vị ngữ／のような ＋ danh từ\nMệnh đề bổ nghĩa ＋ ように ＋ vị ngữ／ような ＋ danh từ",
+        "Explanation": "Dùng hình ảnh hoặc mệnh đề để so sánh. ように bổ nghĩa vị ngữ, còn ような đứng trước danh từ.",
+        "UsageNotes": "Hai câu nguồn dùng danh từ＋の. Với mệnh đề, có thể nói 夢を見ているような気分 (cảm giác như đang mơ)."
       },
       "Examples": {
-        "you-ni-you-na:example:1": "Cô ấy hát với giọng đẹp như ca sĩ.",
+        "you-ni-you-na:example:1": "Cô ấy hát với giọng hay như ca sĩ.",
         "you-ni-you-na:example:2": "Nước lạnh như băng."
       },
       "SourceHash": "c470c463034c42bb50f3bb1e5020b6453135865caed747c795a0710e48fb7f28"

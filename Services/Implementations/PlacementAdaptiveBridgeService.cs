@@ -76,6 +76,15 @@ public class PlacementAdaptiveBridgeService : IPlacementAdaptiveBridgeService
             };
         }
 
+        if (string.Equals(finalResult.InitialConfidenceTier, "Low", StringComparison.OrdinalIgnoreCase))
+        {
+            return new PlacementAdaptiveSeedOutcome
+            {
+                Applied = false,
+                Reason = "LowConfidenceBlocked"
+            };
+        }
+
         int completedStandardSessions = await TelemetryEvaluatorService.CountCompletedStandardSessionsAsync(
             _dbContext,
             userId,

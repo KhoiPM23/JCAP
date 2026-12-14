@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu くださる https://www.bunka.go.jp/seisaku/kokugo_nihongo/kokugo_shisaku/keigo/chapter2/detail.html."
   ],
   "Entries": [
     {
@@ -16,7 +17,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "175925": "Hãy chỉ ăn những bữa đã được quy định.",
+        "175925": "Hãy tránh ăn ngoài những bữa đã định.",
         "228654": "Vẫn chưa quyết định khi nào bắt đầu."
       },
       "SourceHash": "7c72b4ac29acd0d8e37d5cd7cadf15522da8f853095fa78f3370f1e2531ea0c5"
@@ -27,7 +28,7 @@
       "Fields": {
         "Meaning": "Cậu, bạn (thân mật)",
         "PartOfSpeech": "Đại từ",
-        "Explanation": "Cách gọi thân mật, phụ thuộc quan hệ và hoàn cảnh. Không giới hạn ở nam nói với nữ.",
+        "Explanation": "Cách gọi «cậu» hoặc «bạn» trong lối nói thân mật. Mức độ phù hợp phụ thuộc vào quan hệ và tình huống.",
         "UsageNotes": null
       },
       "Examples": {
@@ -40,9 +41,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "6a98f898ab",
       "Fields": {
-        "Meaning": "Quyết định, chọn, chỉnh cho đẹp",
+        "Meaning": "Quyết định, chọn, làm cho thật bảnh",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "決める（きめる）có nghĩa là quyết định, chọn, chỉnh cho đẹp.",
+        "Explanation": "～ことに決める là quyết định làm gì. かっこよく決める có thể nói việc ăn mặc, tạo dáng hay thể hiện sao cho trông thật bảnh.",
         "UsageNotes": null
       },
       "Examples": {
@@ -72,7 +73,7 @@
       "Fields": {
         "Meaning": "Kimono, trang phục truyền thống Nhật",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "着物（きもの）có nghĩa là kimono, trang phục truyền thống Nhật.",
+        "Explanation": "Kimono là một loại trang phục truyền thống của Nhật.",
         "UsageNotes": null
       },
       "Examples": {
@@ -100,10 +101,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "a02c2a6790",
       "Fields": {
-        "Meaning": "Gấp, đột ngột, dốc hoặc xiết",
+        "Meaning": "Gấp, đột ngột, dốc, xiết",
         "PartOfSpeech": "Tính từ đuôi な",
-        "Explanation": "Câu thứ hai dùng 急ぐ, động từ nghĩa là vội, cùng chữ 急.",
-        "UsageNotes": null
+        "Explanation": "急な用事 là việc đột xuất hoặc gấp. 急な坂 là dốc đứng. Câu về dòng sông dùng 急 để chỉ nước chảy xiết.",
+        "UsageNotes": "Câu có 急がなくてもいい dùng động từ 急ぐ (いそぐ, vội). Chữ 急 trong câu này đọc là いそ. Ở mục từ 急, chữ này đọc là きゅう."
       },
       "Examples": {
         "182548": "Bạn không cần vội đâu.",
@@ -167,7 +168,7 @@
       },
       "Examples": {
         "181517": "Bản thân sự cạnh tranh không phải là điều xấu.",
-        "194977": "Cả nhóm cho bọ cánh cứng thi với nhau."
+        "194977": "Cả nhóm cho những con bọ tê giác thi với nhau."
       },
       "SourceHash": "aed54f9cb21dff7a20763e4a1fc8a72f6438194cbcc3c32c75d7686e149bc350"
     },
@@ -182,7 +183,7 @@
       },
       "Examples": {
         "184788": "Bạn có hứng thú với việc học ngoại ngữ không?",
-        "232171": "Bạn có thích tìm hiểu về hoa không?"
+        "232171": "Bạn có hứng thú với hoa không?"
       },
       "SourceHash": "b6daeb42b9ba286e7fd2b859a8ab90d26912c2f22387d178cba32640dc3a75f9"
     },
@@ -267,8 +268,8 @@
       "Fields": {
         "Meaning": "Cho, làm giúp (kính ngữ)",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "くださる（くださる）có nghĩa là cho, làm giúp (kính ngữ).",
-        "UsageNotes": null
+        "Explanation": "Dạng tôn kính của くれる, dùng khi người được tôn trọng cho mình hay người phía mình thứ gì, hoặc làm một việc giúp mình.",
+        "UsageNotes": "Khi đứng sau thể て, như 言ってくださる, từ này diễn tả người kia làm việc đó cho mình. Dạng với ます là くださいます."
       },
       "Examples": {
         "78725": "Cảm ơn anh/chị đã đến.",
@@ -280,14 +281,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "78c6412e35",
       "Fields": {
-        "Meaning": "Cổ, việc làm (trong thành ngữ)",
+        "Meaning": "Cổ, gáy",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "首 chỉ cổ. Trong câu đầu, hình ảnh ngọn đèn trước gió nói đến nguy cơ mất việc.",
+        "Explanation": "Nghĩa cơ bản là cổ. Trong cụm như 首になる, 首 liên quan đến việc bị sa thải.",
         "UsageNotes": null
       },
       "Examples": {
         "209467": "Phần cổ và đầu đó rất mềm.",
-        "233205": "Công việc của cậu đang như ngọn đèn trước gió."
+        "233205": "Cậu có nguy cơ mất việc đến nơi rồi."
       },
       "SourceHash": "e3576290d7cf3678641334939c62c1f1a4d4ede35c6769228e081dcb7bbab5b6"
     },

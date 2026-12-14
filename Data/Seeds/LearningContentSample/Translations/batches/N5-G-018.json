@@ -3,7 +3,8 @@
   "Kind": "Grammars",
   "Level": "N5",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn."
+    "Đối chiếu nghĩa, cách dùng và câu ví dụ theo bản Nhật. Dùng lại bản dịch khi trùng ID câu nguồn.",
+    "Rà soát lần hai 5 mục và 10 ví dụ Nhật theo dữ liệu nguồn. Đối chiếu ので và から tại https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/081.html . Đồng bộ câu 赤いのをください。 với N5-G-005."
   ],
   "Entries": [
     {
@@ -13,10 +14,10 @@
         "Meaning": "Cái có đặc điểm đã nêu",
         "Formation": "Tính từ đuôi い ＋ の\nGốc tính từ đuôi な ＋ なの",
         "Explanation": "の thay cho danh từ đã rõ trong ngữ cảnh. 赤いの là cái màu đỏ.",
-        "UsageNotes": null
+        "UsageNotes": "Với tính từ đuôi な, giữ な trước の, như 静かなの (cái yên tĩnh). Bản thân の đã thay cho danh từ được hiểu từ ngữ cảnh."
       },
       "Examples": {
-        "no-substitute:example:1": "Cho tôi cái màu đỏ với ạ?",
+        "no-substitute:example:1": "Cho tôi cái màu đỏ với ạ.",
         "no-substitute:example:2": "Có cái nào lớn hơn không ạ?"
       },
       "SourceHash": "350a78f335ae04723f8a0ad3f6050d7648c4edac3a7b2c401e5e07cb9d90f91e"
@@ -28,7 +29,7 @@
         "Meaning": "Giỏi làm gì",
         "Formation": "Động từ dạng từ điển ＋ のが上手（です）",
         "Explanation": "の biến hành động thành cụm danh từ. 上手 nhận xét ai đó làm việc ấy giỏi.",
-        "UsageNotes": null
+        "UsageNotes": "が đánh dấu hoạt động được nhận xét, như 料理を作るのが上手. Dùng 上手 để khen người khác rất tự nhiên; tự dùng để khen mình có thể nghe như khoe."
       },
       "Examples": {
         "no-ga-jouzu:example:1": "Chị tôi nấu ăn giỏi.",
@@ -43,7 +44,7 @@
         "Meaning": "Thích làm gì",
         "Formation": "Động từ dạng từ điển ＋ のが好き（です）",
         "Explanation": "のが好き dùng để nêu một hoạt động mình thích. の đứng sau động từ để danh từ hóa hoạt động đó.",
-        "UsageNotes": null
+        "UsageNotes": "が đi sau cụm chỉ hoạt động, như 本を読むのが好き. Dùng 〜たい khi muốn nói mình muốn thực hiện việc đó, chẳng hạn 今、本を読みたい (bây giờ tôi muốn đọc sách)."
       },
       "Examples": {
         "no-ga-suki:example:1": "Tôi thích đọc sách.",
@@ -58,7 +59,7 @@
         "Meaning": "Không giỏi làm gì",
         "Formation": "Động từ dạng từ điển ＋ のが下手（です）",
         "Explanation": "下手 nhận xét một kỹ năng còn kém. の biến hành động thành cụm danh từ để nêu kỹ năng được nhận xét.",
-        "UsageNotes": null
+        "UsageNotes": "Dùng のが trước 下手, như 泳ぐのが下手. Nhận xét trực tiếp rằng ai đó 下手 có thể nghe thiếu tế nhị."
       },
       "Examples": {
         "no-ga-heta:example:1": "Tôi bơi không giỏi.",
@@ -73,7 +74,7 @@
         "Meaning": "Vì, bởi vì",
         "Formation": "Động từ hoặc tính từ đuôi い thể thông thường ＋ ので\nDanh từ hoặc gốc tính từ đuôi な ＋ なので",
         "Explanation": "ので nối lý do với kết quả hoặc quyết định. Mẫu này thường dùng để trình bày lý do nhẹ nhàng.",
-        "UsageNotes": null
+        "UsageNotes": "Ở dạng khẳng định hiện tại, thêm な trước ので sau danh từ và gốc tính từ đuôi な, như 学生なので và 静かなので. Khi giải thích hoặc nhờ vả, ので thường nghe nhẹ hơn から."
       },
       "Examples": {
         "node:example:1": "Vì tàu đến muộn nên tôi đến trễ.",

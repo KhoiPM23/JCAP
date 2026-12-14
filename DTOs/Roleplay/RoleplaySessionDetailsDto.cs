@@ -6,6 +6,7 @@ public class RoleplaySessionDetailsDto
 {
     public int SessionId { get; set; }
     public int Id { get => SessionId; set => SessionId = value; }
+    public string Revision { get; set; } = string.Empty;
 
     public int ScenarioId { get; set; }
     public string ScenarioTitle { get; set; } = string.Empty;

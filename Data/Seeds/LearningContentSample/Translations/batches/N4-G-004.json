@@ -3,7 +3,9 @@
   "Kind": "Grammars",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật."
+    "Đối chiếu nghĩa, cấu trúc, cách dùng và câu ví dụ theo bản Nhật.",
+    "Rà soát lần hai công thức, giải thích, ghi chú và bản dịch ví dụ. Làm rõ cách nối ～のだろうか sau danh từ và tính từ な. Đối chiếu 間 với 間に tại https://www.kyozai.jpf.go.jp/kyozai/material/BMA00065/ja/render.do.",
+    "Bổ sung ghi chú cách dùng tiếng Việt từ Nihongo Mono, đối chiếu với cách dùng và cấu trúc tiếng Nhật."
   ],
   "Entries": [
     {
@@ -11,13 +13,13 @@
       "ExternalId": "no-darou-ka",
       "Fields": {
         "Meaning": "Không biết liệu…",
-        "Formation": "Thể thông thường ＋ のだろうか (danh từ và tính từ な dùng な trước の)",
+        "Formation": "Động từ hoặc tính từ い thể thường ＋ のだろうか\nDanh từ hoặc gốc tính từ な ở dạng hiện tại khẳng định ＋ なのだろうか",
         "Explanation": "Diễn tả sự tự hỏi hoặc suy ngẫm về một điều chưa chắc chắn.",
-        "UsageNotes": null
+        "UsageNotes": "Ở dạng quá khứ hoặc phủ định dùng dạng thường tương ứng trước のだろうか, như 学生だったのだろうか."
       },
       "Examples": {
         "no-darou-ka:example:1": "Không biết anh ấy có đang nói thật không.",
-        "no-darou-ka:example:2": "Học đến mức này rồi, liệu mình có đỗ kỳ thi không?"
+        "no-darou-ka:example:2": "Dù đã học đến vậy, không biết mình có thi đỗ không?"
       },
       "SourceHash": "cd6b7321b242f3c3812ddb4386b5780236cc659282d73330e3e1dc1b11511dc6"
     },
@@ -27,8 +29,8 @@
       "Fields": {
         "Meaning": "Là một trong số…",
         "Formation": "A ＋ は ＋ nhóm ＋ の一つだ／の一人だ",
-        "Explanation": "Xếp A vào một tập hợp. Dùng 一つ với sự vật hoặc địa điểm, dùng 一人 với người.",
-        "UsageNotes": null
+        "Explanation": "Xếp A vào một tập hợp. 一つ dùng để đếm sự vật hoặc địa điểm. Khi nói về người, có thể viết 一人 hoặc ひとり.",
+        "UsageNotes": "Cụm trước の nêu nhóm mà đối tượng thuộc về, như 世界で一番大きい国の一つ (một trong những nước lớn nhất thế giới). Khi đếm người, dùng 一人, như 優秀な学生の一人 (một trong những sinh viên xuất sắc)."
       },
       "Examples": {
         "wa-no-hitotsu-da:example:1": "Công viên này là một trong những nơi đẹp nhất thị trấn.",
@@ -43,7 +45,7 @@
         "Meaning": "Theo kiểu, mang phong cách",
         "Formation": "Danh từ ＋ 風（ふう）",
         "Explanation": "Hậu tố 風 chỉ kiểu hoặc phong cách. Sau đó có thể thêm の để bổ nghĩa danh từ, hoặc に để bổ nghĩa động từ.",
-        "UsageNotes": null
+        "UsageNotes": "Trong câu 中華風のスープ, cả cụm 中華風の bổ nghĩa cho スープ. Khi nói «trang trí theo phong cách Nhật», có thể dùng 和風に飾る."
       },
       "Examples": {
         "fuu:example:1": "Quán cà phê này được thiết kế theo kiểu xưa nên rất dễ chịu.",
@@ -55,10 +57,10 @@
       "SourceKey": "nihongo-mono",
       "ExternalId": "ra",
       "Fields": {
-        "Meaning": "Hậu tố chỉ số nhiều hoặc nhóm người",
+        "Meaning": "Hậu tố chỉ nhiều người hoặc một nhóm",
         "Formation": "Đại từ hay từ chỉ người ＋ ら",
         "Explanation": "Tạo từ chỉ nhóm, như 僕ら là chúng tôi hoặc chúng ta, 彼ら là họ. Sắc thái tùy từ đứng trước và hoàn cảnh.",
-        "UsageNotes": null
+        "UsageNotes": "Thường gặp sau đại từ, như 僕ら và 彼ら. Với cách gọi lịch sự, ～たち có thể phù hợp hơn trong một số ngữ cảnh."
       },
       "Examples": {
         "ra:example:1": "Hồi nhỏ, chúng tôi thường chơi ở con sông này.",
@@ -71,13 +73,13 @@
       "ExternalId": "aida",
       "Fields": {
         "Meaning": "Trong suốt khoảng thời gian",
-        "Formation": "Danh từ ＋ の ＋ 間／mệnh đề bổ nghĩa ＋ 間",
-        "Explanation": "Dùng khi hành động kéo dài hoặc lặp lại trong khoảng thời gian nêu ra. Hai câu minh họa việc lặp lại mỗi ngày và việc kéo dài liên tục.",
-        "UsageNotes": null
+        "Formation": "Danh từ ＋ の ＋ 間（あいだ）\nMệnh đề chỉ thời gian ＋ 間（あいだ）",
+        "Explanation": "Diễn tả việc kéo dài hoặc lặp lại trong khoảng thời gian đó. ～間に nêu việc xảy ra vào một lúc hay được thực hiện trong khoảng đó.",
+        "UsageNotes": "Vế sau 間 thường kéo dài hoặc lặp lại trong cả khoảng, như 家にいる間、ずっと勉強していた (học suốt thời gian ở nhà). Với việc xảy ra hoặc được hoàn thành vào một thời điểm trong khoảng, dùng 間に. Hoạt động đang diễn ra thường dùng thể ている trước 間."
       },
       "Examples": {
         "aida:example:1": "Trong kỳ nghỉ hè, ngày nào tôi cũng bơi ở biển.",
-        "aida:example:2": "Suốt lúc em bé ngủ, tôi đọc sách."
+        "aida:example:2": "Suốt lúc em bé ngủ, tôi đọc sách liên tục."
       },
       "SourceHash": "b9cc043d9dc3ef561f8e570a0f47240abf5af805b9b2f9235f4ea738b2cc8aaf"
     }

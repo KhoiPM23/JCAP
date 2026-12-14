@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 遠慮 https://kotobank.jp/word/遠慮-38418 và おいでになる https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/006/500/2024gaido.pdf#page=70."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Quầy bán hàng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "売り場（うりば）có nghĩa là quầy bán hàng.",
+        "Explanation": "Nơi bày bán một mặt hàng hoặc nhóm mặt hàng, thường là quầy hoặc khu bán hàng trong cửa hàng. Có thể ghép tên mặt hàng với 売り場.",
         "UsageNotes": null
       },
       "Examples": {
@@ -42,12 +43,12 @@
       "Fields": {
         "Meaning": "Ừ, ừm",
         "PartOfSpeech": "Thán từ",
-        "Explanation": "うん（うん）có nghĩa là ừ, ừm.",
-        "UsageNotes": null
+        "Explanation": "Cách đáp thân mật để đồng ý hoặc xác nhận, tương đương «ừ» hoặc «ừm» tùy giọng điệu.",
+        "UsageNotes": "Trong tình huống cần lịch sự, dùng はい."
       },
       "Examples": {
         "228059": "Ừ, chắc tôi sẽ ở nhà.",
-        "228063": "Ừ, chỉ cần đến hết kỳ nghỉ thôi."
+        "228063": "Ừ, đến hết kỳ nghỉ là được."
       },
       "SourceHash": "5d2db396d312d043fd03c8f62b1710ce4580fd7d3851d7e7f8272d4b4eab8173"
     },
@@ -57,12 +58,12 @@
       "Fields": {
         "Meaning": "Lái xe, vận hành",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "運転（うんてん）có nghĩa là lái xe, vận hành.",
+        "Explanation": "Chỉ việc lái phương tiện hoặc vận hành máy móc. 運転する là lái hoặc vận hành.",
         "UsageNotes": null
       },
       "Examples": {
         "84468": "Bố tôi lái ô tô rất giỏi.",
-        "225825": "Carol đang lái xe thuê."
+        "225825": "Carol đang lái một chiếc ô tô thuê."
       },
       "SourceHash": "d95278591f1b7c04fdec9c2d92bdc9730cacf2d203a261008bbfba32518ded96"
     },
@@ -121,7 +122,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "168187": "Cành cây trĩu xuống vì cam.",
+        "168187": "Cành cây trĩu xuống vì nặng quả cam.",
         "203761": "Nhiều con chim đang đậu trên cành."
       },
       "SourceHash": "489e7f5505b484e0afcfcbfb97e16b4043ea97bfbb580815349da3ed3d4c0fc4"
@@ -145,10 +146,10 @@
       "SourceKey": "openjlpt",
       "ExternalId": "5ceed9165d",
       "Fields": {
-        "Meaning": "Giữ ý, ngại, xin kiêng",
+        "Meaning": "Giữ ý, ngại, kiêng hoặc tránh làm việc gì",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "ご遠慮ください hoặc ご遠慮願います là cách lịch sự để yêu cầu không làm một việc.",
-        "UsageNotes": null
+        "Explanation": "遠慮する có thể nghĩa là giữ ý, ngại làm phiền hoặc tự kiềm chế. ご遠慮ください và ご遠慮願います là cách lịch sự để yêu cầu tránh làm một việc.",
+        "UsageNotes": "Trên biển báo, 喫煙はご遠慮ください có thể dịch là «Xin vui lòng không hút thuốc»."
       },
       "Examples": {
         "203408": "Anh/chị vui lòng không hút thuốc được không ạ?",
@@ -162,8 +163,8 @@
       "Fields": {
         "Meaning": "Ở, đến, đi (kính ngữ)",
         "PartOfSpeech": "Động từ nhóm 1",
-        "Explanation": "Kính ngữ dùng khi nói ai đó ở, đến hoặc đi. Cả hai ví dụ dùng nghĩa di chuyển.",
-        "UsageNotes": null
+        "Explanation": "Dạng tôn kính của いる (ở, có mặt), 行く (đi) hoặc 来る (đến). Dựa vào ngữ cảnh và hướng di chuyển để chọn nghĩa.",
+        "UsageNotes": "Dùng khi nói về người mà người nói muốn thể hiện sự tôn trọng."
       },
       "Examples": {
         "222939": "Xin anh/chị đừng đến trong mưa thế này.",
@@ -175,9 +176,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "12e7bd036b",
       "Fields": {
-        "Meaning": "Lời chúc mừng, dịp mừng",
+        "Meaning": "Lời chúc mừng, việc ăn mừng, quà mừng",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "お祝い（おいわい）có nghĩa là lời chúc mừng, dịp mừng.",
+        "Explanation": "Có thể chỉ lời chúc, việc tổ chức ăn mừng hoặc món quà tặng để chúc mừng. 誕生日のお祝い là việc mừng sinh nhật.",
         "UsageNotes": null
       },
       "Examples": {
@@ -205,9 +206,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "e5e5899ce2",
       "Fields": {
-        "Meaning": "Nhờ, nhờ vào",
+        "Meaning": "Sự giúp đỡ, nhờ vào",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "おかげ（おかげ）có nghĩa là nhờ, nhờ vào.",
+        "Explanation": "Thường xuất hiện trong ～のおかげで hoặc ～のおかげだ để nói một kết quả tốt có được nhờ ai hay nhờ điều gì.",
         "UsageNotes": null
       },
       "Examples": {
@@ -286,7 +287,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "161289": "Tôi nhận được một món quà hay từ chú.",
+        "161289": "Tôi được chú tôi tặng một món quà rất đẹp.",
         "216390": "Jenny nói cảm ơn vì món quà."
       },
       "SourceHash": "c82ac753d45297abd4dcde8693b208dbdf95b0402fe04a8118ace45f187efcdc"
@@ -297,7 +298,7 @@
       "Fields": {
         "Meaning": "Gửi, đưa tiễn, chở đến",
         "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "送る（おくる）có nghĩa là gửi, đưa tiễn, chở đến.",
+        "Explanation": "Có thể chỉ gửi thư, đồ vật hoặc đưa, tiễn ai đến một nơi. 家まで送る là đưa ai về tận nhà.",
         "UsageNotes": null
       },
       "Examples": {

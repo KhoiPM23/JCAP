@@ -13,6 +13,7 @@ public class SystemSettingsService : ISystemSettingsService
     public const string PlacementSandboxKey = "Sandbox:PlacementTestEnabled";
     public const string FlashcardSrsTestKey = "Sandbox:FlashcardSrsTestEnabled";
     public const string PayOsMockPaymentKey = "Sandbox:PayOsMockPaymentEnabled";
+    public const string CreditSandboxKey = "Sandbox:CreditSandboxEnabled";
 
     private readonly AppDbContext _dbContext;
     private readonly IConfiguration? _configuration;
@@ -31,6 +32,9 @@ public class SystemSettingsService : ISystemSettingsService
 
     private bool GetDefaultPayOsMockPaymentEnabled()
         => _configuration?.GetValue<bool?>("PayOS:AllowMock") ?? false;
+
+    private bool GetDefaultCreditSandboxEnabled()
+        => _configuration?.GetValue<bool?>("Credit:EnableSandboxControls") ?? false;
 
     private bool IsPayOsConfigured()
         => !string.IsNullOrWhiteSpace(_configuration?["PayOS:ClientId"])
@@ -53,13 +57,14 @@ public class SystemSettingsService : ISystemSettingsService
         return new SystemRuntimeSettingsDto
         {
             PlacementSandboxEnabled = admin.PlacementSandboxEnabled,
-            FlashcardSrsTestEnabled = admin.FlashcardSrsTestEnabled
+            FlashcardSrsTestEnabled = admin.FlashcardSrsTestEnabled,
+            CreditSandboxEnabled = admin.CreditSandboxEnabled
         };
     }
 
     public async Task<AdminSystemSettingsDto> GetAdminSettingsAsync(CancellationToken cancellationToken = default)
     {
-        var keys = new[] { PlacementSandboxKey, FlashcardSrsTestKey, PayOsMockPaymentKey };
+        var keys = new[] { PlacementSandboxKey, FlashcardSrsTestKey, PayOsMockPaymentKey, CreditSandboxKey };
         var rows = await _dbContext.SystemSettings
             .AsNoTracking()
             .Where(s => keys.Contains(s.Key))
@@ -68,12 +73,14 @@ public class SystemSettingsService : ISystemSettingsService
         rows.TryGetValue(PlacementSandboxKey, out var placementRow);
         rows.TryGetValue(FlashcardSrsTestKey, out var flashcardRow);
         rows.TryGetValue(PayOsMockPaymentKey, out var payOsRow);
+        rows.TryGetValue(CreditSandboxKey, out var creditSandboxRow);
 
         return new AdminSystemSettingsDto
         {
             PlacementSandboxEnabled = ParseBool(placementRow?.Value, GetDefaultPlacementSandboxEnabled()),
             FlashcardSrsTestEnabled = ParseBool(flashcardRow?.Value, GetDefaultFlashcardSrsTestEnabled()),
             PayOsMockPaymentEnabled = ParseBool(payOsRow?.Value, GetDefaultPayOsMockPaymentEnabled()),
+            CreditSandboxEnabled = ParseBool(creditSandboxRow?.Value, GetDefaultCreditSandboxEnabled()),
             PlacementSandboxUpdatedAtUtc = placementRow != null
                 ? DateTime.SpecifyKind(placementRow.UpdatedAtUtc, DateTimeKind.Utc)
                 : null,
@@ -86,6 +93,10 @@ public class SystemSettingsService : ISystemSettingsService
                 ? DateTime.SpecifyKind(payOsRow.UpdatedAtUtc, DateTimeKind.Utc)
                 : null,
             PayOsMockPaymentUpdatedByUserId = payOsRow?.UpdatedByUserId,
+            CreditSandboxUpdatedAtUtc = creditSandboxRow != null
+                ? DateTime.SpecifyKind(creditSandboxRow.UpdatedAtUtc, DateTimeKind.Utc)
+                : null,
+            CreditSandboxUpdatedByUserId = creditSandboxRow?.UpdatedByUserId,
             IsPayOsConfigured = IsPayOsConfigured()
         };
     }
@@ -101,7 +112,7 @@ public class SystemSettingsService : ISystemSettingsService
         }
 
         var nowUtc = DateTime.UtcNow;
-        var keys = new[] { PlacementSandboxKey, FlashcardSrsTestKey, PayOsMockPaymentKey };
+        var keys = new[] { PlacementSandboxKey, FlashcardSrsTestKey, PayOsMockPaymentKey, CreditSandboxKey };
         var existingRows = await _dbContext.SystemSettings
             .Where(s => keys.Contains(s.Key))
             .ToDictionaryAsync(s => s.Key, StringComparer.OrdinalIgnoreCase, cancellationToken);
@@ -127,6 +138,14 @@ public class SystemSettingsService : ISystemSettingsService
             PayOsMockPaymentKey,
             request.PayOsMockPaymentEnabled,
             "Bật/tắt chế độ thanh toán thử nghiệm (Mock PayOS — nạp thẳng không cần quét QR).",
+            nowUtc,
+            adminUserId);
+
+        UpsertBoolSetting(
+            existingRows,
+            CreditSandboxKey,
+            request.CreditSandboxEnabled,
+            "Bật/tắt bộ công cụ Test token và credit (Sandbox) trên trang Gói & Hạn mức của học viên.",
             nowUtc,
             adminUserId);
 
@@ -190,6 +209,15 @@ public class SystemSettingsService : ISystemSettingsService
             .FirstOrDefaultAsync(s => s.Key == PayOsMockPaymentKey, cancellationToken);
 
         return ParseBool(row?.Value, GetDefaultPayOsMockPaymentEnabled());
+    }
+
+    public async Task<bool> IsCreditSandboxEnabledAsync(CancellationToken cancellationToken = default)
+    {
+        var row = await _dbContext.SystemSettings
+            .AsNoTracking()
+            .FirstOrDefaultAsync(s => s.Key == CreditSandboxKey, cancellationToken);
+
+        return ParseBool(row?.Value, GetDefaultCreditSandboxEnabled());
     }
 
     public async Task<bool> SetPayOsMockPaymentEnabledAsync(

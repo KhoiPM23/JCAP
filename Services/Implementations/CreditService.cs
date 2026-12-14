@@ -86,7 +86,101 @@ namespace JCAP.Services.Implementations
                 })
                 .ToListAsync();
 
+            var paidTopUps = await _dbContext.CreditTransactions
+                .AsNoTracking()
+                .Where(t => t.Type == "TopUp" && t.Status == "Paid")
+                .Select(t => new { t.Amount, t.AmountVnd, t.Description })
+                .ToListAsync();
+
+            if (packages.Count > 0 && paidTopUps.Count > 0)
+            {
+                // Ưu tiên khớp theo tên gói dài hơn trước để tránh tên ngắn khớp nhầm tên dài
+                var packagesByNameDesc = packages
+                    .OrderByDescending(p => p.Name.Length)
+                    .ToList();
+
+                var counts = new Dictionary<int, int>();
+                foreach (var tx in paidTopUps)
+                {
+                    CreditPackageDto? matched = null;
+
+                    if (!string.IsNullOrWhiteSpace(tx.Description))
+                    {
+                        matched = packagesByNameDesc.FirstOrDefault(p =>
+                            !string.IsNullOrWhiteSpace(p.Name) &&
+                            tx.Description.Contains(p.Name, StringComparison.OrdinalIgnoreCase));
+                    }
+
+                    if (matched == null && tx.AmountVnd > 0)
+                    {
+                        matched = packages.FirstOrDefault(p => p.Credits == tx.Amount && p.Price == tx.AmountVnd);
+                    }
+
+                    if (matched == null)
+                    {
+                        matched = packages.FirstOrDefault(p => p.Credits == tx.Amount);
+                    }
+
+                    if (matched != null)
+                    {
+                        counts[matched.Id] = counts.GetValueOrDefault(matched.Id) + 1;
+                    }
+                }
+
+                foreach (var pkg in packages)
+                {
+                    pkg.PurchaseCount = counts.GetValueOrDefault(pkg.Id);
+                }
+            }
+
             return ApiResponse<List<CreditPackageDto>>.Ok(packages, "Lấy danh sách gói credit thành công.");
+        }
+
+        public async Task<ApiResponse<Dictionary<string, int>>> GetSubscriptionPopularityAsync()
+        {
+            var paidSubs = await _dbContext.CreditTransactions
+                .AsNoTracking()
+                .Where(t => t.Type == "Subscription" && t.Status == "Paid")
+                .Select(t => new { t.SubscriptionPlanId, t.Description, t.Amount })
+                .ToListAsync();
+
+            var counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var tx in paidSubs)
+            {
+                string? planId = tx.SubscriptionPlanId?.Trim();
+
+                if (string.IsNullOrWhiteSpace(planId) && !string.IsNullOrWhiteSpace(tx.Description))
+                {
+                    // Suy ra planId từ chuỗi dạng "(plan-pro)" hoặc "(plan-179...)" trong Description
+                    var match = System.Text.RegularExpressions.Regex.Match(
+                        tx.Description,
+                        @"\((plan-[a-zA-Z0-9_-]+)\)",
+                        System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                    if (match.Success)
+                    {
+                        planId = match.Groups[1].Value;
+                    }
+                    else if (tx.Description.Contains("Pro Max", StringComparison.OrdinalIgnoreCase) ||
+                             tx.Description.Contains("Chuyên Sâu", StringComparison.OrdinalIgnoreCase))
+                    {
+                        planId = "plan-promax";
+                    }
+                    else if (tx.Description.Contains("Pro", StringComparison.OrdinalIgnoreCase) ||
+                             tx.Description.Contains("Cơ Bản", StringComparison.OrdinalIgnoreCase))
+                    {
+                        planId = "plan-pro";
+                    }
+                }
+
+                if (!string.IsNullOrWhiteSpace(planId))
+                {
+                    var key = planId.ToLowerInvariant();
+                    counts[key] = counts.GetValueOrDefault(key) + 1;
+                }
+            }
+
+            return ApiResponse<Dictionary<string, int>>.Ok(counts, "Lấy thống kê lượt mua gói hội viên thành công.");
         }
 
         public async Task<ApiResponse<PurchaseCreditResponseDto>> PurchasePackageAsync(string userId, int packageId)
@@ -231,6 +325,14 @@ namespace JCAP.Services.Implementations
                 return ApiResponse<PurchaseCreditResponseDto>.Fail("Không tìm thấy thông tin người dùng.");
             }
 
+            var checkNow = DateTime.UtcNow;
+            bool hasActiveSub = user.SubscriptionExpiresAt.HasValue && user.SubscriptionExpiresAt.Value > checkNow;
+            if (hasActiveSub && string.Equals(user.SubscriptionPlanId, plan.Id, StringComparison.OrdinalIgnoreCase))
+            {
+                return ApiResponse<PurchaseCreditResponseDto>.Fail(
+                    $"Bạn đang sở hữu {plan.Name}. Không thể đăng ký lại gói này cho đến khi gói hiện tại hết hạn.");
+            }
+
             bool isMockMode = await IsMockPaymentEnabledAsync();
 
             if (isMockMode || _payOSClient == null || !_payOsSettings.IsConfigured)
@@ -241,13 +343,11 @@ namespace JCAP.Services.Implementations
 
                     var now = DateTime.UtcNow;
                     bool hadActiveSub = user.SubscriptionExpiresAt.HasValue && user.SubscriptionExpiresAt.Value > now;
-                    var startFrom = hadActiveSub
-                        ? user.SubscriptionExpiresAt!.Value
-                        : now;
 
+                    // Khi mua gói mới (hoặc chuyển sang gói khác), gói mới bắt đầu ngay từ hiện tại và thay thế gói cũ (không cộng dồn thời hạn).
                     user.SubscriptionPlanId = plan.Id;
                     user.SubscriptionStartedAt = now;
-                    user.SubscriptionExpiresAt = startFrom.AddDays(plan.DurationDays);
+                    user.SubscriptionExpiresAt = now.AddDays(plan.DurationDays);
                     if (!hadActiveSub)
                     {
                         user.AllowAutoUseExtraCredits = false;
@@ -595,16 +695,13 @@ namespace JCAP.Services.Implementations
                 {
                     var plan = SubscriptionPlanCatalog.FindOrDefault(transaction.SubscriptionPlanId);
 
-                    // Gia hạn nối tiếp: nếu gói hiện tại còn hiệu lực thì cộng dồn từ ngày hết hạn cũ,
-                    // không cắt ngắn thời gian người dùng đã trả tiền.
+                    // Khi kích hoạt gói mới (hoặc chuyển sang gói khác), gói mới bắt đầu từ thời điểm thanh toán
+                    // và thay thế gói cũ thay vì cộng dồn thời hạn.
                     bool hadActiveSub = user.SubscriptionExpiresAt.HasValue && user.SubscriptionExpiresAt.Value > now;
-                    var startFrom = hadActiveSub
-                        ? user.SubscriptionExpiresAt!.Value
-                        : now;
 
                     user.SubscriptionPlanId = plan.Id;
                     user.SubscriptionStartedAt = now;
-                    user.SubscriptionExpiresAt = startFrom.AddDays(plan.DurationDays);
+                    user.SubscriptionExpiresAt = now.AddDays(plan.DurationDays);
                     if (!hadActiveSub)
                     {
                         user.AllowAutoUseExtraCredits = false;

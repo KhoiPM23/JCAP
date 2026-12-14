@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu 適当 tại https://kotobank.jp/word/適当-575436. Đã thêm câu minh họa tự soạn cho 妻. Mục không có câu ví dụ từ nguồn: 妻. Đối chiếu cách dịch はらい trong ví dụ 76263 tại https://www.3anet.co.jp/np/secure/0-0001-03-308300/0-0001-03-308300-6.pdf#page=14 ."
   ],
   "Entries": [
     {
@@ -27,8 +28,8 @@
       "Fields": {
         "Meaning": "Vợ, vợ mình",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "妻（つま）có nghĩa là vợ, vợ mình.",
-        "UsageNotes": null
+        "Explanation": "Từ trung tính để nói về vợ mình. Khi nhắc đến vợ của người khác một cách lịch sự, thường dùng 奥さん.",
+        "UsageNotes": "Ví dụ minh họa: 妻は来週出張します。 – Tuần sau vợ tôi đi công tác."
       },
       "Examples": {},
       "SourceHash": "07b95e4464122e0636d15c4ed21822748b41ebf8e7df97d593a4cebbb79c1cf4"
@@ -40,7 +41,7 @@
         "Meaning": "Dự định, ý định",
         "PartOfSpeech": "Danh từ",
         "Explanation": "つもり（つもり）có nghĩa là dự định, ý định.",
-        "UsageNotes": null
+        "UsageNotes": "Động từ thể từ điển hoặc thể ない đứng trước つもり, như 行くつもり (định đi) hoặc 行かないつもり (định không đi)."
       },
       "Examples": {
         "152381": "Tôi định đi du học năm sau.",
@@ -88,7 +89,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "76263": "Khi viết chữ Hán, hãy chú ý nét chấm và nét phẩy, viết nhanh và cẩn thận nhất có thể.",
+        "76263": "Khi viết chữ Hán, hãy chú ý các nét chấm và nét phẩy, đồng thời cố gắng viết nhanh và cẩn thận.",
         "89464": "Cô ấy cúi chào tôi một cách lịch sự."
       },
       "SourceHash": "985757ef5b284ea207180cf45ffda1a9155e33d6a66cfae4aa731285b6843790"
@@ -112,9 +113,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "fa043680e3",
       "Fields": {
-        "Meaning": "Phù hợp, thích hợp",
+        "Meaning": "Thích hợp, vừa phải, qua loa tùy ngữ cảnh",
         "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "適当（てきとう）có nghĩa là phù hợp, thích hợp.",
+        "Explanation": "Hai ví dụ dùng nghĩa phù hợp với mục đích hoặc kích cỡ. Trong văn nói, 適当にやる cũng có thể nghĩa là làm qua loa hoặc làm tùy ý, tùy ngữ cảnh.",
         "UsageNotes": null
       },
       "Examples": {
@@ -127,9 +128,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "bbf07b44f0",
       "Fields": {
-        "Meaning": "Cố gắng hết mức có thể",
+        "Meaning": "Hết mức có thể, càng … càng tốt",
         "PartOfSpeech": "Cụm từ, phó từ, bổ nghĩa với の",
-        "Explanation": "できるだけ（できるだけ）có nghĩa là cố gắng hết mức có thể.",
+        "Explanation": "Đặt trước cụm chỉ mức độ cần đạt hoặc cách thực hiện. できるだけゆっくり là chậm nhất có thể.",
         "UsageNotes": null
       },
       "Examples": {
@@ -163,7 +164,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "84831": "Bố tôi và tôi chơi quần vợt vào Chủ nhật.",
+        "84831": "Bố tôi và tôi thường chơi quần vợt vào Chủ nhật.",
         "235690": "Vì tôi đã chơi quần vợt cả ngày mà."
       },
       "SourceHash": "c388aa421ac25231276bd1ca4d78a8f2bd5fc96b78f99834562b4bbe75eb28d6"
@@ -179,7 +180,7 @@
       },
       "Examples": {
         "196468": "Paul đeo găng tay trước khi ra ngoài.",
-        "221299": "Đôi găng tay này không đủ cả hai chiếc."
+        "221299": "Đôi găng này thiếu mất một chiếc."
       },
       "SourceHash": "dab1a6f67b1e39255685987aacb1cb7c6ba185f5045a5bd4917a97f22c2994da"
     },
@@ -204,7 +205,7 @@
       "Fields": {
         "Meaning": "Điểm, chấm, khía cạnh",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "点（てん）có nghĩa là điểm, chấm, khía cạnh.",
+        "Explanation": "Có thể chỉ dấu chấm, điểm số hoặc khía cạnh. すべての点で nghĩa là «về mọi mặt».",
         "UsageNotes": null
       },
       "Examples": {
@@ -235,7 +236,7 @@
         "Meaning": "Dự báo thời tiết",
         "PartOfSpeech": "Danh từ",
         "Explanation": "天気予報（てんきよほう）có nghĩa là dự báo thời tiết.",
-        "UsageNotes": null
+        "UsageNotes": "天気予報が当たる là dự báo đúng. 外れる là dự báo sai hoặc không trúng."
       },
       "Examples": {
         "125078": "Dự báo thời tiết hiếm khi đúng.",
@@ -292,14 +293,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "53162e310d",
       "Fields": {
-        "Meaning": "Đô, đơn vị hành chính của Tokyo",
+        "Meaning": "Đơn vị hành chính đô của Tokyo",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "都（と）có nghĩa là đô, đơn vị hành chính của Tokyo.",
+        "Explanation": "Trong 東京都, 都 là tên loại đơn vị hành chính của Tokyo. 都庁舎 là tòa nhà trụ sở chính quyền Tokyo.",
         "UsageNotes": null
       },
       "Examples": {
-        "124528": "Tôi đến trụ sở chính quyền đô Tokyo rồi lại xếp hàng chờ ở đó.",
-        "236216": "Nhân viên nói thêm: “Anh/chị có thể lấy tại trụ sở chính quyền đô Tokyo.”"
+        "124528": "Tôi đến trụ sở chính quyền Tokyo rồi lại xếp hàng chờ ở đó.",
+        "236216": "Nhân viên nói thêm: “Anh/chị có thể lấy tại trụ sở chính quyền Tokyo.”"
       },
       "SourceHash": "ad91d715fef2693a5c90fd04c94cf670a63754ee429e011d45157fe821a1bc50"
     }

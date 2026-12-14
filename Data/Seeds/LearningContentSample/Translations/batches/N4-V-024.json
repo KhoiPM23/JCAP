@@ -3,7 +3,8 @@
   "Kind": "Vocabularies",
   "Level": "N4",
   "ReviewNotes": [
-    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp."
+    "Đối chiếu nghĩa và câu ví dụ theo bản Nhật. Dùng lại bản dịch cho ID câu đã gặp.",
+    "Rà soát lần hai nghĩa Việt, từ loại, giải thích, ghi chú và toàn bộ câu ví dụ tiếng Nhật trong lô. Đối chiếu cách dùng tự động từ của 運ぶ tại https://kotobank.jp/word/運ぶ-600801 và cách dùng kính ngữ tại https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93927001_09.pdf."
   ],
   "Entries": [
     {
@@ -12,7 +13,7 @@
       "Fields": {
         "Meaning": "Bị ướt",
         "PartOfSpeech": "Động từ nhóm 2, tự động từ",
-        "Explanation": "ぬれる（ぬれる）có nghĩa là bị ướt.",
+        "Explanation": "Có thể viết 濡れる. Diễn tả người hoặc vật bị ướt. 雨に濡れる nghĩa là bị ướt mưa.",
         "UsageNotes": null
       },
       "Examples": {
@@ -31,7 +32,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "127118": "Giá cao đến mức không thể bàn tới.",
+        "127118": "Giá cao đến mức khỏi bàn.",
         "223033": "Chiếc radio này giá bao nhiêu?"
       },
       "SourceHash": "b2a5eaf44d951a5981099445715ae89e3803dbc834931e4c800400e732375eec"
@@ -40,9 +41,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "4fbc32438d",
       "Fields": {
-        "Meaning": "Nhiệt, sốt, cơn say mê",
+        "Meaning": "Nhiệt, thân nhiệt, cơn sốt, sự say mê",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "熱（ねつ）có nghĩa là nhiệt, sốt, cơn say mê.",
+        "Explanation": "Có thể chỉ nhiệt độ hoặc thân nhiệt cao. 熱がある nghĩa là bị sốt. Khi ghép với một hoạt động, 熱 còn có thể chỉ sự say mê, như 学生運動熱 trong ví dụ.",
         "UsageNotes": null
       },
       "Examples": {
@@ -56,12 +57,12 @@
       "ExternalId": "9de5a5daff",
       "Fields": {
         "Meaning": "Nhiệt tình, say mê",
-        "PartOfSpeech": "Tính từ đuôi な, Danh từ",
-        "Explanation": "ねっしん（ねっしん）có nghĩa là nhiệt tình, say mê.",
+        "PartOfSpeech": "Tính từ đuôi な, danh từ",
+        "Explanation": "Có thể viết 熱心. Tả sự nhiệt tình, tận tâm. 熱心に＋động từ diễn tả cách làm việc gì một cách say mê hoặc chăm chú.",
         "UsageNotes": null
       },
       "Examples": {
-        "87587": "Cô ấy rất chăm chút cho chim nhỏ ăn.",
+        "87587": "Cô ấy tận tình cho chim nhỏ ăn.",
         "87589": "Cô ấy bắt đầu say sưa chơi đàn piano."
       },
       "SourceHash": "70211e0cd6fcc0db788cb8bf87d1758077b50d104c3cf4fd3c791d638d0c2a55"
@@ -70,9 +71,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "1af14ddd32",
       "Fields": {
-        "Meaning": "Ngủ dậy muộn, ngủ quên",
+        "Meaning": "Dậy muộn vì ngủ quên",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "寝坊（ねぼう）có nghĩa là ngủ dậy muộn, ngủ quên.",
+        "Explanation": "寝坊する nghĩa là ngủ quá giờ nên dậy muộn. Thường dùng khi việc ngủ quá giờ gây lỡ kế hoạch.",
         "UsageNotes": null
       },
       "Examples": {
@@ -107,7 +108,7 @@
       },
       "Examples": {
         "201963": "Tôi ngủ thiếp đi khi đang xem ti vi.",
-        "237325": "Hãy đặt báo thức phòng khi ngủ quên."
+        "237325": "Hãy đặt báo thức phòng khi lỡ ngủ thiếp đi."
       },
       "SourceHash": "cfc50e509f53a5f0b314d65f53f7bcc4ef9235fbb6f2150b88826b3c4671d31e"
     },
@@ -145,9 +146,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0114521256",
       "Fields": {
-        "Meaning": "Đổi chuyến, chuyển tàu xe",
+        "Meaning": "Đổi tàu, đổi xe, chuyển sang phương tiện khác",
         "PartOfSpeech": "Động từ nhóm 2, tha động từ",
-        "Explanation": "乗り換える（のりかえる）có nghĩa là đổi chuyến, chuyển tàu xe.",
+        "Explanation": "Diễn tả việc đổi phương tiện hoặc tuyến trong một hành trình. 東京駅で乗り換える nghĩa là đổi tàu hoặc đổi tuyến ở ga Tokyo.",
         "UsageNotes": null
       },
       "Examples": {
@@ -160,14 +161,14 @@
       "SourceKey": "openjlpt",
       "ExternalId": "0787fd5472",
       "Fields": {
-        "Meaning": "Phương tiện, trò chơi để đi hoặc cưỡi",
+        "Meaning": "Phương tiện đi lại, trò chơi có thể ngồi lên",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "乗り物（のりもの）có nghĩa là phương tiện, trò chơi để đi hoặc cưỡi.",
+        "Explanation": "Thường chỉ phương tiện như ô tô, xe buýt. Ở khu vui chơi, 乗り物 còn chỉ các trò mà khách ngồi lên hoặc đi thử.",
         "UsageNotes": null
       },
       "Examples": {
         "146171": "Trò chơi này dành cho trẻ em.",
-        "148987": "Ô tô, xe buýt và xe tải đều là phương tiện."
+        "148987": "Ô tô, xe buýt và xe tải đều là phương tiện đi lại."
       },
       "SourceHash": "4d48526d3a317068e54f0455a53ab52c3db3f69555a445e8014f4a623f320ec4"
     },
@@ -192,7 +193,7 @@
       "Fields": {
         "Meaning": "Trường hợp",
         "PartOfSpeech": "Danh từ",
-        "Explanation": "場合（ばあい）có nghĩa là trường hợp.",
+        "Explanation": "Chỉ trường hợp hoặc hoàn cảnh cụ thể. ～場合がある là «có trường hợp …», còn ～場合は thường dẫn điều cần làm «nếu …».",
         "UsageNotes": null
       },
       "Examples": {
@@ -205,9 +206,9 @@
       "SourceKey": "openjlpt",
       "ExternalId": "d051720806",
       "Fields": {
-        "Meaning": "Việc bán thời gian, phần",
-        "PartOfSpeech": "Bổ nghĩa với の, Danh từ",
-        "Explanation": "パート（パート）có nghĩa là việc bán thời gian, phần.",
+        "Meaning": "Việc làm bán thời gian, phần hoặc mục",
+        "PartOfSpeech": "Danh từ, bổ nghĩa với の",
+        "Explanation": "Trong việc làm, パート thường rút gọn từ パートタイム và chỉ việc làm bán thời gian. Trong bài thi hoặc tác phẩm, từ này có thể chỉ một phần.",
         "UsageNotes": null
       },
       "Examples": {
@@ -222,12 +223,12 @@
       "Fields": {
         "Meaning": "Lần, gấp",
         "PartOfSpeech": "Danh từ, bổ nghĩa với の",
-        "Explanation": "倍（ばい）có nghĩa là lần, gấp.",
+        "Explanation": "Chỉ bội số của một lượng. ２倍 là gấp hai, ５倍 là gấp năm. Đứng trước danh từ theo mẫu số＋倍の＋danh từ.",
         "UsageNotes": null
       },
       "Examples": {
         "230998": "Ngọn núi kia cao gấp năm lần ngọn núi này.",
-        "236095": "Mười lần mười xu là một đô la."
+        "236095": "Mười lần 10 xu bằng một đô la."
       },
       "SourceHash": "a996b228050a6d05a7b620c6baa0474c8bcebff826f330f61d3a971c247c0ce5"
     },
@@ -237,7 +238,7 @@
       "Fields": {
         "Meaning": "Xem (khiêm nhường)",
         "PartOfSpeech": "Danh từ, động từ với する",
-        "Explanation": "拝見（はいけん）có nghĩa là xem (khiêm nhường).",
+        "Explanation": "拝見する là cách nói khiêm nhường của 見る (xem). Có thể dùng khi xin xem giấy tờ hoặc tài liệu của người đối thoại.",
         "UsageNotes": null
       },
       "Examples": {
@@ -256,7 +257,7 @@
         "UsageNotes": null
       },
       "Examples": {
-        "171440": "Hôm nay tôi đi nha sĩ.",
+        "171440": "Hôm nay tôi đi khám nha sĩ.",
         "214781": "Hãy đi khám nha sĩ ngay."
       },
       "SourceHash": "c4d55c9310903ebaf820a42de5ed5f1a5dcc60dca56a76b64508413fd4fe0808"
@@ -266,8 +267,8 @@
       "ExternalId": "2404bdfdb3",
       "Fields": {
         "Meaning": "Chở, mang, tiến triển",
-        "PartOfSpeech": "Động từ nhóm 1, tha động từ",
-        "Explanation": "運ぶ（はこぶ）có nghĩa là chở, mang, tiến triển.",
+        "PartOfSpeech": "Động từ nhóm 1, tha động từ hoặc tự động từ",
+        "Explanation": "Khi có tân ngữ, từ này chỉ việc mang hoặc vận chuyển. Khi nói một việc diễn ra, dùng như tự động từ, chẳng hạn 事がうまく運ぶ (việc diễn ra suôn sẻ).",
         "UsageNotes": null
       },
       "Examples": {
