@@ -82,6 +82,14 @@ services:
       Email__From: ${Email__From:-}
       Email__DisplayName: ${Email__DisplayName:-JCAP Japanese Learning}
       Email__EnableSsl: ${Email__EnableSsl:-true}
+      PayOS__ClientId: ${PayOS__ClientId:-}
+      PayOS__ApiKey: ${PayOS__ApiKey:-}
+      PayOS__ChecksumKey: ${PayOS__ChecksumKey:-}
+      PayOS__ReturnUrl: ${PayOS__ReturnUrl:-}
+      PayOS__CancelUrl: ${PayOS__CancelUrl:-}
+      Cloudinary__CloudName: ${Cloudinary__CloudName:-}
+      Cloudinary__ApiKey: ${Cloudinary__ApiKey:-}
+      Cloudinary__ApiSecret: ${Cloudinary__ApiSecret:-}
       VoiceVox__BaseUrl: ${VoiceVox__BaseUrl:-http://voicevox:50021}
       Whisper__BaseUrl: ${Whisper__BaseUrl:-http://whisper:50022}
       Whisper__AutoStart: "false"
