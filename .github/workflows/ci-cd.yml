@@ -62,3 +62,18 @@ jobs:
           name: jcap-web-dist
           path: jcap-web/dist
           retention-days: 7
+
+  docker-verify:
+    name: "Stage 3: Docker Compose Validate & Backend Image Build"
+    needs: [ backend-ci, frontend-ci ]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose Configuration
+        run: docker compose -f docker-compose.selfhost.yml config --quiet
+
+      - name: Build Backend Docker Image (jcap-api)
+        run: docker build -t jcap-api:ci .
