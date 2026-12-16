@@ -8,6 +8,7 @@ namespace JCAP.Models
         public const string TopicSet = "TopicSet";
         public const string Bookmark = "Bookmark";
         public const string DueReview = "DueReview";
+        public const string Recommendation = "Recommendation";
     }
 
     public static class FlashcardContentType
@@ -36,6 +37,7 @@ namespace JCAP.Models
         public DateTime StartedAt { get; set; } = DateTime.UtcNow;
         public DateTime? EndedAt { get; set; }
         public int TotalCards { get; set; } = 0;
+        public string? RecommendationCardKeysJson { get; set; }
         public int AgainCount { get; set; } = 0;
         public int GoodCount { get; set; } = 0;
         public int EasyCount { get; set; } = 0;

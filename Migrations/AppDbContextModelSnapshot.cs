@@ -1299,6 +1299,10 @@ namespace JCAP.Migrations
                     b.Property<bool>("IsExtraPractice")
                         .HasColumnType("bit");
 
+                    b.Property<string>("RecommendationCardKeysJson")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
                     b.Property<string>("SetTitleSnapshot")
                         .IsRequired()
                         .HasMaxLength(200)

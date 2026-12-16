@@ -27,6 +27,16 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
     public async Task<LearnerLearningRecommendations> GetRecommendationsAsync(
         string userId, CancellationToken cancellationToken = default)
     {
+        var ranked = await GetRankedRecommendationsAsync(userId, cancellationToken);
+        return new(
+            ranked.Where(row => !row.IsGrammar).Take(VocabularyLimit).Select(row => row.Recommendation).ToList(),
+            ranked.Where(row => row.IsGrammar).Take(GrammarLimit).Select(row => row.Recommendation).ToList(),
+            ranked.Count);
+    }
+
+    internal async Task<List<(bool IsGrammar, LearnerContentRecommendation Recommendation)>> GetRankedRecommendationsAsync(
+        string userId, CancellationToken cancellationToken = default)
+    {
         var quiz = db.FlashcardQuizAttemptItems.AsNoTracking()
             .Where(item => item.UserId == userId && !item.IsSkipped);
         var flashcard = db.FlashcardReviewLogs.AsNoTracking()
@@ -91,29 +101,24 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
                 .Select(item => new CatalogItem(item.Id, item.Pattern, item.Reading, item.Meaning, item.JLPTLevel, item.Formation))
                 .ToListAsync(cancellationToken);
 
-        return new(
-            Rank(vocabulary, item => outstanding[new ContentKey(item.Id, null)], VocabularyLimit),
-            Rank(grammar, item => outstanding[new ContentKey(null, item.Id)], GrammarLimit));
-    }
-
-    private static List<LearnerContentRecommendation> Rank(
-        List<CatalogItem> items, Func<CatalogItem, MistakeHistory> getHistory, int limit) =>
-        items.Select(item => (Item: item, History: getHistory(item)))
+        return vocabulary
+            .Select(item => (Item: item, History: outstanding[new ContentKey(item.Id, null)], IsGrammar: false))
+            .Concat(grammar.Select(item => (Item: item, History: outstanding[new ContentKey(null, item.Id)], IsGrammar: true)))
             .OrderByDescending(row => row.History.Severity)
             .ThenByDescending(row => row.History.Count)
             .ThenByDescending(row => row.History.Latest.At)
             .ThenBy(row => row.Item.Id)
-            .Take(limit)
             .Select(row =>
             {
-                var (item, history) = row;
+                var (item, history, isGrammar) = row;
                 var evidence = history.Feedback ?? history.Latest;
-                return new LearnerContentRecommendation(
+                return (IsGrammar: isGrammar, Recommendation: new LearnerContentRecommendation(
                     item.Id, item.Text, item.Reading, item.Meaning, item.JlptLevel ?? "N5",
                     item.Formation, history.Latest.Reason, evidence.LearnerSentence,
-                    evidence.SuggestedSentence, evidence.ConversationResultId);
+                    evidence.SuggestedSentence, evidence.ConversationResultId));
             })
             .ToList();
+    }
 
     private async Task<List<(ContentKey Key, Mistake Mistake)>> ReadConversationMistakesAsync(
         string userId, CancellationToken cancellationToken)

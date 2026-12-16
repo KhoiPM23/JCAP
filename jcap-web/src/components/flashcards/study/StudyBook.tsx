@@ -32,14 +32,18 @@ export const StudyBook: React.FC<{ topicId: string; contentType?: string; savedC
   const fromState = (location.state as { from?: string } | null)?.from;
   const back =
     fromState ??
-    (params.isBookmarkSource ? '/flashcards/bookmarks' : params.isDueReview || params.isDemo ? '/flashcards' : bookUrl({ topic: set }));
+    (params.isRecommendation
+      ? '/learning/recommendations'
+      : params.isBookmarkSource
+        ? '/flashcards/bookmarks'
+        : params.isDueReview || params.isDemo ? '/flashcards' : bookUrl({ topic: set }));
   const backLabel = back.startsWith('/flashcards/history')
     ? 'Về lịch sử'
     : back.startsWith('/flashcards/bookmarks')
       ? 'Về thẻ đã lưu'
       : back.startsWith('/flashcards/test')
         ? 'Về kiểm tra'
-        : 'Về sổ từ vựng';
+        : params.isRecommendation ? 'Về trang đề xuất' : 'Về sổ từ vựng';
 
   const { card, session, completed, earlyExit, miniRound, flipped } = s;
   const extra = params.isExtraPractice;
@@ -123,7 +127,7 @@ export const StudyBook: React.FC<{ topicId: string; contentType?: string; savedC
   else if (!hasCards) {
     const reason = session?.emptyReason;
     const canExtra =
-      !params.isDueReview && !extra && (session?.totalEligibleInSource ?? 0) > 0 && (reason !== 'QuotaExhausted' || (session?.learnedCardsInSource ?? 0) > 0);
+      !params.isDueReview && !params.isRecommendation && !extra && (session?.totalEligibleInSource ?? 0) > 0 && (reason !== 'QuotaExhausted' || (session?.learnedCardsInSource ?? 0) > 0);
     right = (
       <StudyEmpty
         session={session}
@@ -167,7 +171,7 @@ export const StudyBook: React.FC<{ topicId: string; contentType?: string; savedC
             <Button variant={earlyExit ? 'secondary' : 'primary'} icon="menu_book" onClick={() => navigate(back)}>
               {backLabel}
             </Button>
-            {!earlyExit && !params.isDueReview && (
+            {!earlyExit && !params.isDueReview && !params.isRecommendation && (
               <Button
                 variant="secondary"
                 icon={params.isDemo ? 'replay' : 'all_inclusive'}

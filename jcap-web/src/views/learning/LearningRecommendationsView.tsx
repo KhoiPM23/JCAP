@@ -4,6 +4,7 @@ import { Icon } from '../../components/jcap/Icon';
 import { JpText } from '../../components/jcap/JpText';
 import { getLearning } from '../../services/learnerLearningService';
 import { LevelBadge } from './LearningShared';
+import { RECOMMENDATION_STUDY_URL } from '../../components/flashcards/paths';
 
 interface ContentRecommendation {
   id: number;
@@ -21,6 +22,7 @@ interface ContentRecommendation {
 interface LearningRecommendations {
   vocabularies: ContentRecommendation[];
   grammars: ContentRecommendation[];
+  pendingItemCount?: number;
 }
 
 type LoadState =
@@ -58,6 +60,10 @@ export function LearningRecommendationsView() {
     };
   }, [reloadKey]);
 
+  const suggestedCardCount = state.status === 'ready'
+    ? Math.min(10, state.items.pendingItemCount ?? (state.items.vocabularies.length + state.items.grammars.length))
+    : 0;
+
   return (
     <div className="mx-auto w-full max-w-5xl pb-10" aria-busy={state.status === 'loading'}>
       <header className="mb-6 border-b border-line pb-5">
@@ -78,6 +84,20 @@ export function LearningRecommendationsView() {
         <div className="space-y-7">
           <RecommendationSection kind="vocabularies" items={state.items.vocabularies} />
           <RecommendationSection kind="grammars" items={state.items.grammars} />
+          {suggestedCardCount > 0 && (
+            <section aria-labelledby="recommended-flashcards" className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-paper-50 px-4 py-4 sm:px-6">
+              <div className="flex items-center gap-3">
+                <Icon name="style" size={21} className="text-ai" />
+                <div>
+                  <h2 className="m-0 text-lg font-bold text-sumi" id="recommended-flashcards">Flashcard</h2>
+                  <p className="m-0 mt-0.5 text-sm text-sumi-muted">Tối đa {suggestedCardCount} thẻ từ các mục cần ôn</p>
+                </div>
+              </div>
+              <Link className="jc-btn jc-btn--primary min-h-11 no-underline" to={RECOMMENDATION_STUDY_URL}>
+                <Icon name="play_arrow" size={18} /> Ôn bằng flashcard
+              </Link>
+            </section>
+          )}
         </div>
       )}
     </div>

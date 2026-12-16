@@ -2,7 +2,8 @@ namespace JCAP.DTOs.Learning;
 
 public sealed record LearnerLearningRecommendations(
     List<LearnerContentRecommendation> Vocabularies,
-    List<LearnerContentRecommendation> Grammars);
+    List<LearnerContentRecommendation> Grammars,
+    int PendingItemCount);
 
 public sealed record LearnerContentRecommendation(
     int Id,

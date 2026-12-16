@@ -33,6 +33,7 @@ export const studyUrl = (set: SetRef, kind: StudyKind) => `/flashcards/study/${s
 export const testUrl = (set: SetRef) => `/flashcards/test/${slug(set)}`;
 export const cardsUrl = (set: SetRef) => `/flashcards/sets/${slug(set)}`;
 export const dueUrl = (kind: 'mixed' | 'vocabulary' | 'grammar') => `/flashcards/study/due/${kind}`;
+export const RECOMMENDATION_STUDY_URL = '/flashcards/study/recommendations/mixed';
 export const SAVED_STUDY_URL = '/flashcards/study/0/Mixed?source=bookmark';
 export const SAVED_EXTRA_URL = '/flashcards/study/0/Mixed?source=bookmark&extraPractice=true';
 export const SAVED_TEST_URL = '/flashcards/test/bookmarks/mixed?source=bookmark';
@@ -48,6 +49,7 @@ export function bookUrl(at: { level?: string; type?: string; topic?: SetRef } = 
 }
 
 export function resumeSessionUrl(item: FlashcardSessionHistoryItem): string {
+  if (item.sourceType === 'Recommendation') return RECOMMENDATION_STUDY_URL;
   const ct = item.contentType?.toLowerCase() || 'vocabulary';
   if (item.sourceType === 'DueReview') {
     if (item.topicId) return `/flashcards/study/${item.topicId}/${ct}?studyMode=due`;
