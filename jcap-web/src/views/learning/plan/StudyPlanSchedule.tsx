@@ -35,7 +35,7 @@ export function StudyPlanSchedule({ week, today, selectedDate, onDay, onEdit }: 
         ))}
       </div>
 
-      <div className="sp-agenda">
+      <div className="sp-agenda lc-paper">
         <header className="sp-section-header">
           <div>
             <h2>{day.date === today ? 'Việc hôm nay' : dayLabel(day.date, { weekday: 'long', day: 'numeric', month: 'numeric' })}</h2>
@@ -103,10 +103,10 @@ function WeekDay({ day, label, selected, isToday, onChoose }: {
     <button type="button" className={`sp-day${selected ? ' selected' : ''}${isToday ? ' today' : ''}`}
       aria-pressed={selected} aria-label={`${dayLabel(day.date, { weekday: 'long', day: 'numeric', month: 'numeric' })}, ${complete} trên ${active.length} việc hoàn thành`}
       aria-current={isToday ? 'date' : undefined} onClick={onChoose}>
-      <span>{label}</span>
+      <span className="sp-day-name">{label}<span className="sp-day-long">{isToday ? ' · Hôm nay' : ''}</span></span>
       <strong>{day.date.slice(-2)}</strong>
       <span className="sp-day-count">
-        {active.length ? `${complete}/${active.length}` : <span aria-hidden="true">·</span>}
+        {active.length ? `${complete}/${active.length}` : <span aria-hidden="true">–</span>}
       </span>
     </button>
   );
@@ -127,7 +127,7 @@ function TaskCard({ task, today, editable, onEdit }: {
   const isReading = task.kind === 'vocabulary' || task.kind === 'grammar';
   return (
     <li className={`sp-task sp-task--${task.status}`}>
-      <span className="sp-task-icon" data-kind={task.kind} aria-hidden="true"><Icon name={activity.icon} size={21} /></span>
+      <span className="sp-task-icon" data-kind={task.kind} aria-hidden="true"><Icon name={task.status === 'completed' ? 'check' : activity.icon} size={21} /></span>
       {mobile && editable && isOpen && !task.contentUnavailable && (
         <button type="button" className="jc-btn jc-btn--secondary sp-task-options"
           aria-expanded={showActions} aria-label={`Tùy chọn cho ${task.title}`} onClick={() => setShowActions(value => !value)}>

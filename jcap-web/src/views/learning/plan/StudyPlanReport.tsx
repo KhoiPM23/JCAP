@@ -9,7 +9,7 @@ export function StudyPlanReport({ week }: { week: StudyWeek }) {
   const completion = report.plannedMinutes > 0 ? Math.round(100 * report.completedMinutes / report.plannedMinutes) : 0;
   return (
     <div className="sp-report">
-      <div className="sp-report-tiles">
+      <div className="sp-report-tiles lc-paper">
         <Metric icon="task_alt" name="Tiến độ tuần" value={`${completion}%`} description={`${report.completedTasks}/${report.plannedTasks} việc hoàn thành`} />
         <Metric icon="event_available" name="Ngày có luyện tập" value={String(report.activeDays)} description={`${report.skippedTasks} việc đã bỏ qua`} />
         <Metric icon="schedule" name="Thời lượng theo kế hoạch" value={`${report.completedMinutes} phút`} description={`Ước tính của các việc đã làm trên ${report.plannedMinutes} phút lên lịch`} />

@@ -87,7 +87,7 @@ export function StudyPlanNotebook() {
   }
 
   return (
-    <section className="sp-agenda sp-notebook" aria-labelledby="sp-notebook-title">
+    <section className="sp-agenda sp-notebook lc-paper" aria-labelledby="sp-notebook-title">
       <header className="sp-section-header">
         <div><h2 id="sp-notebook-title">Sổ lỗi</h2>
           <p>Xem lại mục từng gặp khó, câu đã trả lời và quá trình sửa lỗi.</p></div>

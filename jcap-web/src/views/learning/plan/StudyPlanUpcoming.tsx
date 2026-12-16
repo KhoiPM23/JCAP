@@ -71,7 +71,7 @@ export function StudyPlanUpcoming({ onSaved }: { onSaved: () => void }) {
   }
 
   if (!base || !shown) {
-    return <section className="sp-agenda" aria-labelledby="sp-upcoming-title">
+    return <section className="sp-agenda lc-paper" aria-labelledby="sp-upcoming-title">
       <h2 id="sp-upcoming-title">Chuẩn bị tuần tới</h2>
       {loading && <p role="status" className="sp-loading">Đang xếp bản xem trước…</p>}
       {error && <div className="sp-error-panel" role="alert"><p>{error.message}</p>
@@ -85,7 +85,7 @@ export function StudyPlanUpcoming({ onSaved }: { onSaved: () => void }) {
 
   return (
     <div className="sp-outlook">
-      <section className="sp-agenda" aria-labelledby="sp-upcoming-title">
+      <section className="sp-agenda lc-paper" aria-labelledby="sp-upcoming-title">
         <header className="sp-section-header">
           <div><h2 id="sp-upcoming-title">Chuẩn bị tuần tới</h2>
             <p>Tuần từ {shortDate(shown.startsOn)}. Cân đối phần luyện mới và phần còn dở trong {shown.minutesPerDay} phút/ngày.</p></div>

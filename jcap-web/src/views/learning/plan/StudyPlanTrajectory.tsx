@@ -32,7 +32,7 @@ export function StudyPlanTrajectory({ onOpenWeek }: { onOpenWeek: (date: string)
       {error && <div className="sp-error-panel" role="alert"><p>{error.message}</p>
         <Button variant="ghost" onClick={reload}>Thử lại</Button></div>}
       {data && <>
-        <div className="sp-trajectory-metrics">
+        <div className="sp-trajectory-metrics lc-paper">
           <TrajectoryMetric icon="task_alt" value={`${data.completed}/${data.planned}`} label="Việc trong lịch đã hoàn thành" />
           <TrajectoryMetric icon="event_available" value={String(data.activeDays)} label="Ngày có luyện tập" />
           <TrajectoryMetric icon="local_fire_department" value={`${data.currentWeekStreak} tuần`} label={`Chuỗi học hiện tại · dài nhất ${data.bestWeekStreak}`} />

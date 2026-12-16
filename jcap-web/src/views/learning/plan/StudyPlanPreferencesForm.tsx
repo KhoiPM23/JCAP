@@ -41,7 +41,7 @@ export function StudyPlanPreferencesForm({ preferences, suggestedLevel, today, b
   }
 
   return (
-    <form className="sp-form" onSubmit={submit} aria-labelledby="sp-preferences-title" aria-busy={busy}>
+    <form className="sp-form lc-paper" onSubmit={submit} aria-labelledby="sp-preferences-title" aria-busy={busy}>
       <div className="sp-form-head">
         <div>
           <h2 id="sp-preferences-title">{preferences ? 'Chỉnh kế hoạch' : 'Tạo kế hoạch học'}</h2>

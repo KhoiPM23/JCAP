@@ -34,14 +34,14 @@ export const isMapPath = (p: string) => p === '/' || p.startsWith('/explore');
  */
 const THEMED_PATHS = ['/stamps', '/scenarios', '/shadowing', '/shadowing/catalog', '/profile', '/subscription', '/credits', '/credits/history', '/credits/subscription', '/settings', '/flashcards', '/placement-test/history'];
 /**
- * Diễn đàn, Hỗ trợ, Thư viện Shadowing, Kho học liệu, Flashcard và Kết quả: sáng dùng giấy ấm của Khám phá (HANDOFF 9h–9l), tối dùng hoc-tap-dem.
+ * Diễn đàn, Hỗ trợ, Thư viện Shadowing, Kho học liệu, Đề xuất, Kế hoạch học, Flashcard và Kết quả: sáng dùng giấy ấm của Khám phá (HANDOFF 9h–9l), tối dùng hoc-tap-dem.
  * Nội dung Kết quả còn đè bảng màu riêng (ket-qua-theme.css); ở đây chỉ để thanh bên cùng tông giấy ấm.
  */
 const isPaperPath = (p: string) =>
   p.startsWith('/community') ||
   p.startsWith('/forum') ||
   p.startsWith('/feedback') ||
-  /^\/learning\/(topics|vocabularies|grammars)(\/|$)/.test(p) ||
+  /^\/learning\/(topics|vocabularies|grammars|recommendations|plan)(\/|$)/.test(p) ||
   p.startsWith('/flashcards') ||
   p.startsWith('/roleplay/results') ||
   p === '/shadowing' ||

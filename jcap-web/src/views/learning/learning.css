@@ -8,7 +8,7 @@
 .lc-container { max-width: 1240px; margin: auto; }
 .lc-page :where(h1, h2, h3, p, ol, ul) { margin: 0; }
 .lc-page :where(ol, ul) { padding: 0; list-style: none; }
-.lc-page :where(a) { color: inherit; text-decoration: none; }
+.lc-page :where(a:not(.jc-btn)) { color: inherit; text-decoration: none; }
 .lc-page :where(button) { cursor: pointer; }
 .lc-page :is(a, button):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .lc-header, .lc-toolbar, .lc-scope, .lc-breadcrumb, .lc-index-head, .lc-pagination {
@@ -117,7 +117,7 @@
   color: var(--sumi-muted);
   font-size: 13px;
 }
-.lc-index-head::before, .ld-article::before {
+.lc-index-head::before, .ld-article::before, .lr-next::before {
   content: '';
   position: absolute;
   top: -1px;
@@ -126,7 +126,7 @@
   background: var(--shu);
   clip-path: polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
 }
-.lc-index-head::before { left: 0; }
+.lc-index-head::before, .lr-next::before { left: 0; }
 .lc-index-head h2 { font-size: 18px; color: var(--sumi); }
 .lc-index-head small, .lc-index-head a { margin-left: auto; font-size: 13px; }
 .lc-index-head small { font-style: italic; }
@@ -166,17 +166,24 @@
 .lc-leader { flex: 1; border-bottom: 2px dotted var(--line); }
 .lc-count { font-size: 13px; color: var(--ai); font-weight: 600; white-space: nowrap; }
 .lc-entry p { color: var(--sumi-muted); font-size: 13px; line-height: 1.5; margin-top: 4px; }
+@container library (min-width: 760px) {
+  .lr-spread.lc-spread { --binding: block; }
+}
 @container library (min-width: 870px) {
-  .lc-spread { position: relative; }
-  .lc-spread::after {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 50%;
-    width: 44px;
-    transform: translateX(-50%);
-    pointer-events: none;
-    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--line) 43%, transparent) 48%, var(--line) 50%, transparent 51%, color-mix(in srgb, var(--line) 28%, transparent) 55%, transparent);
-  }
+  .lc-catalog.lc-spread { --binding: block; }
+}
+.lc-spread { position: relative; }
+.lc-spread::after {
+  display: var(--binding, none);
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 44px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--line) 43%, transparent) 48%, var(--line) 50%, transparent 51%, color-mix(in srgb, var(--line) 28%, transparent) 55%, transparent);
+}
+@container library (min-width: 870px) {
   .lc-spread .lc-index {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -229,7 +236,7 @@
   .lc-description { margin: 0 0 14px; }
 }
 @container library (max-width: 510px) {
-  .lc-container { --lc-gutter: 16px; }
+  .lc-container, .lr-body { --lc-gutter: 16px; }
   .lc-column-names { display: none; }
   .lc-list .lc-row { grid-template-columns: minmax(0, 1fr) 20px; gap: 6px 12px; }
   .lc-row > .jc-icon { grid-column: 2; grid-row: 1 / 3; }

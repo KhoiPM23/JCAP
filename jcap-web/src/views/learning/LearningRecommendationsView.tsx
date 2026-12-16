@@ -3,7 +3,6 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { SegmentedControl } from '../../components/jcap';
 import { Icon } from '../../components/jcap/Icon';
 import { JpText } from '../../components/jcap/JpText';
-import { usePhoneViewport } from '../../hooks/usePhoneViewport';
 import { deferRecommendation, getLearning } from '../../services/learnerLearningService';
 import { LevelBadge } from './LearningShared';
 import { RECOMMENDATION_STUDY_URL, RECOMMENDATION_TEST_URL } from '../../components/flashcards/paths';
@@ -75,7 +74,6 @@ type LoadState =
   | { status: 'ready'; items: LearningRecommendations };
 
 export function LearningRecommendationsView() {
-  const mobile = usePhoneViewport();
   const [state, setState] = useState<LoadState>({ status: 'loading' });
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -123,15 +121,13 @@ export function LearningRecommendationsView() {
   const level = state.status === 'ready' ? state.items.scenarios?.baseLevel ?? state.items.shadowing?.baseLevel : null;
 
   return (
-    <div className="learning-recommendations mx-auto w-full max-w-5xl pb-10" aria-busy={state.status === 'loading'}>
-      <header className="mb-6 border-b border-line pb-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className={mobile ? 'sr-only' : 'm-0 text-2xl font-extrabold tracking-tight text-sumi sm:text-4xl'}>Đề xuất luyện tập</h1>
-          {mobile && level && <span className="text-sm font-semibold text-sumi">Trình độ <LevelBadge level={level} /></span>}
-          <Link to="/learning/plan" className="jc-btn jc-btn--secondary min-h-11 no-underline">
-            <Icon name="calendar_month" size={18} /> Kế hoạch học
-          </Link>
-        </div>
+    <div className="learning-recommendations lc-page" aria-busy={state.status === 'loading'}>
+      <header className="lc-header">
+        <h1>Đề xuất luyện tập <span lang="ja">おすすめの練習</span></h1>
+        {level && <span className="lr-mobile-level">Trình độ <LevelBadge level={level} /></span>}
+        <Link to="/learning/plan" className="jc-btn jc-btn--secondary lr-plan" title="Kế hoạch học">
+          <Icon name="calendar_month" size={18} /><span className="lr-plan-text">Kế hoạch học</span>
+        </Link>
       </header>
 
       {state.status === 'loading' && <p role="status" className="text-sm text-sumi-muted">Đang tải đề xuất…</p>}
@@ -145,54 +141,33 @@ export function LearningRecommendationsView() {
         </div>
       )}
       {state.status === 'ready' && (
-        <div className="lr-body space-y-7">
-          {mobile && level && <PracticeModeSelector />}
+        <div className="lr-body">
+          {level && (
+            <div className="lr-toolbar">
+              <PracticeModeSelector />
+              <span>Trình độ hiện tại <LevelBadge level={level} /></span>
+            </div>
+          )}
           <RecommendedActivities items={state.items} onRefresh={() => setReloadKey(key => key + 1)}>
-            {mobile && (suggestedFlashcardCount > 0 || suggestedQuestionCount > 0) && (
+            {(suggestedFlashcardCount > 0 || suggestedQuestionCount > 0) && (
               <nav className="lr-quick" aria-label="Ôn các mục đề xuất">
                 {suggestedFlashcardCount > 0 && (
                   <Link to={RECOMMENDATION_STUDY_URL}>
                     <Icon name="style" size={21} />
                     <span>Flashcard<small>Tối đa {suggestedFlashcardCount} thẻ</small></span>
+                    <Icon name="chevron_right" size={18} />
                   </Link>
                 )}
                 {suggestedQuestionCount > 0 && (
                   <Link to={RECOMMENDATION_TEST_URL}>
                     <Icon name="quiz" size={21} />
                     <span>Quiz<small>Tối đa {suggestedQuestionCount} câu</small></span>
+                    <Icon name="chevron_right" size={18} />
                   </Link>
                 )}
               </nav>
             )}
           </RecommendedActivities>
-          {!mobile && suggestedFlashcardCount > 0 && (
-            <section aria-labelledby="recommended-flashcards" className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-paper-50 px-4 py-4 sm:px-6">
-              <div className="flex items-center gap-3">
-                <Icon name="style" size={21} className="text-ai" />
-                <div>
-                  <h2 className="m-0 text-lg font-bold text-sumi" id="recommended-flashcards">Flashcard</h2>
-                  <p className="m-0 mt-0.5 text-sm text-sumi-muted">Tối đa {suggestedFlashcardCount} thẻ từ các mục cần ôn</p>
-                </div>
-              </div>
-              <Link className="jc-btn jc-btn--primary min-h-11 no-underline" to={RECOMMENDATION_STUDY_URL}>
-                <Icon name="play_arrow" size={18} /> Ôn bằng flashcard
-              </Link>
-            </section>
-          )}
-          {!mobile && suggestedQuestionCount > 0 && (
-            <section aria-labelledby="recommended-quiz" className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-paper-50 px-4 py-4 sm:px-6">
-              <div className="flex items-center gap-3">
-                <Icon name="quiz" size={21} className="text-ai" />
-                <div>
-                  <h2 className="m-0 text-lg font-bold text-sumi" id="recommended-quiz">Quiz</h2>
-                  <p className="m-0 mt-0.5 text-sm text-sumi-muted">Tối đa {suggestedQuestionCount} câu từ các mục cần ôn</p>
-                </div>
-              </div>
-              <Link className="jc-btn jc-btn--primary min-h-11 no-underline" to={RECOMMENDATION_TEST_URL}>
-                <Icon name="play_arrow" size={18} /> Bắt đầu quiz
-              </Link>
-            </section>
-          )}
         </div>
       )}
     </div>
@@ -249,24 +224,35 @@ function RecommendedActivities({ items, onRefresh, children }: {
   }
 
   return <>
-    <section className="lr-next rounded-2xl border border-line bg-paper-50 p-5 shadow-jc-sm" aria-labelledby="next-learning">
-      <h2 id="next-learning" className="m-0 text-xl font-bold text-sumi">Nên học tiếp</h2>
-      {pick ? <>
-        <h3 className="mt-3 text-lg font-semibold"><JpText text={pick.title} /></h3>
-        <p className="my-2 text-sm text-sumi-muted">{pick.reason}</p>
-        {pick.cost != null && <p className="text-sm">Chi phí luyện: {pick.cost} credit</p>}
-        <div className="lr-actions mt-4 flex flex-wrap gap-2">
-          <Link className="jc-btn jc-btn--primary" to={pick.to} state={pick.key.startsWith('scenario-') ? { scenarioListUrl: returnPath } : undefined}>{pick.action}</Link>
-          {candidates.length > 1 && <button className="jc-btn jc-btn--secondary" disabled={saving} onClick={() => setChosen(candidates[(index + 1) % candidates.length].key)}>Đổi bài</button>}
-          <button className="jc-btn jc-btn--ghost" disabled={saving} onClick={() => void defer()}>Để sau</button>
-        </div>
-      </> : <p className="text-sm text-sumi-muted">Hiện chưa có bài đề xuất khác ở mức này.</p>}
-      {notice && <p role="status" className="text-sm text-sumi-muted">{notice}</p>}
-    </section>
-    {children}
+    <div className="lr-feature lc-paper">
+      <section className="lr-next" aria-labelledby="next-learning">
+        <h2 id="next-learning">Nên học tiếp</h2>
+        {pick ? <>
+          <h3 aria-live="polite">{pick.key.startsWith('vocabulary-') || pick.key.startsWith('grammar-')
+            ? <JpText text={pick.title} /> : pick.title}</h3>
+          <p>{pick.reason}</p>
+          {pick.cost != null && <p>Chi phí luyện: {pick.cost} credit</p>}
+          <div className="lr-actions">
+            <Link className="jc-btn jc-btn--primary" to={pick.to} state={pick.key.startsWith('scenario-') ? { scenarioListUrl: returnPath } : undefined}>
+              <Icon name="play_arrow" size={19} fill />{pick.action}
+            </Link>
+            {candidates.length > 1 && <button className="jc-btn jc-btn--secondary" disabled={saving} onClick={() => setChosen(candidates[(index + 1) % candidates.length].key)}>
+              <Icon name="swap_horiz" size={18} />Đổi bài
+            </button>}
+            <button className="jc-btn jc-btn--ghost" disabled={saving} onClick={() => void defer()}>
+              <Icon name="schedule" size={18} />Để sau
+            </button>
+          </div>
+        </> : <p>Hiện chưa có bài đề xuất khác ở mức này.</p>}
+        {notice && <p role="status">{notice}</p>}
+      </section>
+      {children}
+    </div>
     {(items.scenarios || items.shadowing) && <PracticeRecommendations scenarios={items.scenarios} shadowing={items.shadowing} deferred={deferred} />}
-    <RecommendationSection kind="vocabularies" items={words} />
-    <RecommendationSection kind="grammars" items={patterns} />
+    <div className="lr-spread lc-paper lc-spread">
+      <RecommendationSection kind="vocabularies" items={words} />
+      <RecommendationSection kind="grammars" items={patterns} />
+    </div>
   </>;
 }
 
@@ -285,17 +271,12 @@ function PracticeModeSelector() {
 }
 
 function PracticeRecommendations({ scenarios, shadowing, deferred }: Pick<LearningRecommendations, 'scenarios' | 'shadowing'> & { deferred: Set<string> }) {
-  const mobile = usePhoneViewport();
   const [search] = useSearchParams();
   const mode = practiceModes.find(option => option.value === search.get('mode'))?.value ?? 'standard';
   const returnPath = mode === 'standard' ? '/learning/recommendations' : `/learning/recommendations?mode=${mode}`;
 
   return (
-    <div className="space-y-5">
-      {!mobile && <div className="flex flex-wrap items-center justify-between gap-2">
-        <PracticeModeSelector />
-        <p className="m-0 text-sm text-sumi-muted">Trình độ hiện tại {scenarios?.baseLevel ?? shadowing?.baseLevel}</p>
-      </div>}
+    <div className={`lr-spread lc-paper${scenarios && shadowing ? ' lc-spread' : ''}`}>
       {scenarios && <PracticeSection kind="scenarios" list={{ ...scenarios[mode], items: scenarios[mode].items.filter(item => !deferred.has(`scenario-${item.scenarioId}`)) }} returnPath={returnPath} />}
       {shadowing && <PracticeSection kind="shadowing" list={{ ...shadowing[mode], items: shadowing[mode].items.filter(item => !deferred.has(`shadowing-${item.dialogueId}`)) }} returnPath={returnPath} />}
     </div>
@@ -311,25 +292,21 @@ function PracticeSection({ kind, list, returnPath }: {
   const id = `recommended-${kind}`;
   return (
     <section id={id} aria-labelledby={`${id}-title`}>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ai-soft text-ai" aria-hidden="true">
-            <Icon name={scenario ? 'forum' : 'record_voice_over'} size={19} />
-          </div>
-          <h2 id={`${id}-title`} className="m-0 text-lg font-bold text-sumi">{scenario ? 'Hội thoại AI' : 'Shadowing'}</h2>
-        </div>
-        <span className="text-sm text-sumi-muted" aria-live="polite">Mức bài gợi ý {list.level}</span>
-      </div>
+      <header className="lr-section-title">
+        <Icon name={scenario ? 'forum' : 'record_voice_over'} size={20} />
+        <h2 id={`${id}-title`}>{scenario ? 'Hội thoại AI' : 'Shadowing'}</h2>
+        <span aria-live="polite"><span className="sr-only">Mức bài gợi ý </span><LevelBadge level={list.level} /></span>
+      </header>
       {list.items.length === 0 ? (
-        <p className="m-0 rounded-xl border border-line bg-paper-50 px-4 py-3 text-sm text-sumi-muted">
+        <p className="lr-empty">
           {scenario ? 'Hiện chưa có kịch bản phù hợp ở mức này.' : 'Hiện chưa có bài Shadowing phù hợp ở mức này.'}{' '}
           <Link className="font-semibold text-ai" to={scenario ? '/scenarios' : '/shadowing'}>
             {scenario ? 'Mở thư viện tình huống' : 'Mở thư viện Shadowing'}
           </Link>
         </p>
       ) : (
-        <ul className="m-0 list-none divide-y divide-line overflow-hidden rounded-xl border border-line bg-paper-50 p-0">
-          {list.items.map(item => {
+        <ul className="lr-list">
+          {list.items.map((item, index) => {
             const isScenario = 'scenarioId' in item;
             const key = isScenario ? item.scenarioId : item.dialogueId;
             const target = isScenario
@@ -338,15 +315,16 @@ function PracticeSection({ kind, list, returnPath }: {
             return (
               <li key={key}>
                 <Link to={target} state={isScenario ? { scenarioListUrl: returnPath } : undefined}
-                  className="flex min-h-14 items-center gap-3 px-4 py-3 text-sumi no-underline hover:bg-paper-100 sm:px-5">
+                  className="lr-practice">
+                  <span className="lc-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <span className="font-semibold">{item.title}</span>
-                      <LevelBadge level={item.jlptLevel} />
+                      {item.jlptLevel !== list.level && <LevelBadge level={item.jlptLevel} />}
                     </div>
                     <p className="m-0 mt-1 text-sm leading-5 text-sumi-muted">
                       <span className="font-medium text-ai">{practiceReasons[item.reasonKind]}</span>
-                      {' · '}{item.reason}
+                      {item.reason && <> · {item.reason}</>}
                     </p>
                   </div>
                   <Icon name="chevron_right" size={20} className="shrink-0 text-sumi-muted" />
@@ -370,17 +348,13 @@ function RecommendationSection({ kind, items }: {
 
   return (
     <section aria-labelledby={headingId}>
-      <div className="mb-3 flex items-center gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ai-soft text-ai" aria-hidden="true">
-          <Icon name={vocabulary ? 'translate' : 'auto_stories'} size={19} />
-        </div>
-        <h2 id={headingId} className="m-0 text-lg font-bold text-sumi">{title}</h2>
-        {items.length > 0 && (
-          <span className="ml-auto text-sm text-sumi-muted">{items.length} {vocabulary ? 'từ' : 'mẫu'}</span>
-        )}
-      </div>
+      <header className="lr-section-title">
+        <Icon name={vocabulary ? 'translate' : 'auto_stories'} size={20} />
+        <h2 id={headingId}>{title}</h2>
+        <span>{items.length} {vocabulary ? 'từ' : 'mẫu'}</span>
+      </header>
       {items.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-line-strong bg-paper-50 p-5">
+        <div className="lr-empty">
           <p className="m-0 mb-3 text-sm text-sumi-muted">
             Hiện chưa có {vocabulary ? 'từ vựng' : 'mẫu ngữ pháp'} cần ôn từ các bài bạn đã luyện.
           </p>
@@ -389,7 +363,7 @@ function RecommendationSection({ kind, items }: {
           </Link>
         </div>
       ) : (
-        <ul className="m-0 list-none divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper-50 p-0 shadow-jc-sm">
+        <ul className="lr-list">
           {items.map(item => <RecommendationItem key={item.id} item={item} kind={kind} />)}
         </ul>
       )}
@@ -399,7 +373,7 @@ function RecommendationSection({ kind, items }: {
 
 function RecommendationItem({ item, kind }: { item: ContentRecommendation; kind: keyof LearningRecommendations }) {
   return (
-    <li className="px-4 py-4 sm:px-6 sm:py-5">
+    <li className="lr-word">
       <div className="lr-content flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -422,7 +396,7 @@ function RecommendationItem({ item, kind }: { item: ContentRecommendation; kind:
       {item.suggestedSentence && (
         <details className="mt-3 rounded-lg border border-line bg-paper-100 px-3 py-2 text-sm">
           <summary className="cursor-pointer font-semibold text-sumi">Xem câu đã nói và câu sửa</summary>
-          <dl className="mb-0 mt-2 grid gap-2 sm:grid-cols-2">
+          <dl className="mb-0 mt-2 grid gap-2">
             <div>
               <dt className="text-xs font-medium text-sumi-muted">Câu đã nói</dt>
               <dd className="m-0 mt-1 break-words"><JpText text={item.learnerSentence ?? ''} /></dd>
