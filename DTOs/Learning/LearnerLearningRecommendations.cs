@@ -8,6 +8,7 @@ public sealed record LearnerLearningRecommendations(
     LearnerPracticeRecommendations<LearnerShadowingRecommendation> Shadowing)
 {
     public string[] DeferredKeys { get; init; } = [];
+    public int RecallItemCount { get; init; }
     public bool ResumeFlashcards { get; init; }
     public string? TopContentKey { get; init; }
 }
@@ -24,7 +25,11 @@ public sealed record LearnerContentRecommendation(
     string? SuggestedSentence,
     int? ConversationResultId,
     List<string> MistakeSources,
-    int OutstandingMistakes);
+    int OutstandingMistakes)
+{
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool NeedsRecall { get; init; }
+}
 
 public sealed record LearnerPracticeRecommendations<T>(
     string BaseLevel,

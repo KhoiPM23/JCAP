@@ -194,7 +194,7 @@ export function StudyPlanView() {
       {notice && <p className="sp-notice" role="status"><Icon name="check_circle" size={18} /> {notice}</p>}
 
       {data && (!prefs || editing) && (
-        <StudyPlanPreferencesForm preferences={prefs ?? null} today={data.today} busy={busy} error={actionError}
+        <StudyPlanPreferencesForm suggestedLevel={data.suggestedLevel} preferences={prefs ?? null} today={data.today} busy={busy} error={actionError}
           onCancel={prefs ? () => { setEditing(false); setActionError(''); } : undefined}
           onSave={input => void run(() => studyPlanService.save(input), result => {
             setEditing(false);

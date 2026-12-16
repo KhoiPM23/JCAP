@@ -14,6 +14,41 @@ public sealed class LearningRecommendationServiceTests
     private static readonly DateTime FirstDay = new(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
 
     [Fact]
+    public async Task SeparateSessionsOutrankRepeatedErrorsFromASingleAttempt()
+    {
+        await using var db = CreateContext();
+        db.Vocabularies.AddRange(Word(1, "駅"), Word(2, "車"));
+        foreach (var (word, attempt) in new[] { (1, 1), (1, 1), (1, 1), (2, 1), (2, 2) })
+        {
+            var item = Quiz(word, 0);
+            item.AttemptId = attempt;
+            db.FlashcardQuizAttemptItems.Add(item);
+        }
+        await db.SaveChangesAsync();
+        Assert.Equal(new[] { 2, 1 }, (await new LearningRecommendationService(db)
+            .GetVocabulariesAsync(Learner)).Select(item => item.Id));
+    }
+
+    [Fact]
+    public async Task NewLearnerSeesStablePracticeUntilVietnamMidnight()
+    {
+        await using var db = CreateContext();
+        db.Users.Add(new ApplicationUser { Id = Learner, PlacementTestStatus = "Completed", InitialEstimatedLevel = "N4" });
+        foreach (int id in Enumerable.Range(1, 5))
+            db.ScenarioLevelConfigurations.Add(Level(id, new Scenario { Id = id, Title = $"Bài {id}", ScenarioCode = $"QA{id}" }, "N4"));
+        await db.SaveChangesAsync();
+        var clock = new LearnerStudyPlanServiceTests.StudyClock(new DateTimeOffset(2026, 12, 1, 16, 59, 59, TimeSpan.Zero));
+        var service = new LearningRecommendationService(db, clock);
+        var plan = new LearnerStudyPlanService(db, service, clock);
+        Assert.Equal("N4", (await plan.SyncAsync(Learner, default)).SuggestedLevel);
+        async Task<int[]> Order() => (await service.GetRecommendationsAsync(Learner)).Scenarios.Standard.Items.Select(item => item.ScenarioId).ToArray();
+        var before = await Order();
+        Assert.Equal(before, await Order());
+        clock.Now = clock.Now.AddSeconds(1);
+        Assert.NotEqual(before[0], (await Order())[0]);
+    }
+
+    [Fact]
     public async Task DeferringIsPersonalSurvivesReloadAndExpiresAtVietnamMidnight()
     {
         await using var db = CreateContext();
@@ -34,7 +69,7 @@ public sealed class LearningRecommendationServiceTests
     }
 
     [Fact]
-    public async Task GoodOrCorrectQuizClearsPriorMistakesAndNewMistakesBringTheItemBack()
+    public async Task FlashcardSuccessOnlyClearsRecallMistakesAndQuizSuccessClearsContent()
     {
         await using var db = CreateContext();
         var words = new[]
@@ -56,7 +91,10 @@ public sealed class LearningRecommendationServiceTests
         var service = new LearningRecommendationService(db);
 
         var suggestions = await service.GetVocabulariesAsync(Learner);
-        Assert.Equal(new[] { 2, 7, 3 }, suggestions.Select(item => item.Id));
+        Assert.Equal(new[] { 2, 7, 1, 3 }, suggestions.Select(item => item.Id));
+        var page = await service.GetRecommendationsAsync(Learner);
+        Assert.Equal(4, page.PendingItemCount);
+        Assert.Equal(3, page.RecallItemCount);
         Assert.Contains("quiz", suggestions.Single(item => item.Id == 2).Reason);
 
         db.FlashcardQuizAttemptItems.Add(Quiz(2, 3, correct: true));
@@ -150,7 +188,7 @@ public sealed class LearningRecommendationServiceTests
         });
         await db.SaveChangesAsync();
         var reviewed = await service.GetRecommendationsAsync(Learner);
-        Assert.Empty(reviewed.Grammars);
+        Assert.Single(reviewed.Grammars);
         Assert.Single(reviewed.Vocabularies);
 
         db.FlashcardReviewLogs.Add(new FlashcardReviewLog
@@ -160,7 +198,7 @@ public sealed class LearningRecommendationServiceTests
         await db.SaveChangesAsync();
         var reopened = Assert.Single((await service.GetRecommendationsAsync(Learner)).Grammars);
         Assert.Contains("Học lại", reopened.Reason);
-        Assert.Null(reopened.ConversationResultId);
+        Assert.Equal(201, reopened.ConversationResultId);
     }
 
     [Fact]

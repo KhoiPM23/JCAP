@@ -19,6 +19,7 @@ public sealed partial class LearnerStudyPlanService(
             throw StudyPlanError.Invalid("Chọn một tuần đã qua, tuần hiện tại hoặc tuần tới.");
 
         var plan = await db.LearnerStudyPlans.AsNoTracking().SingleOrDefaultAsync(entry => entry.UserId == userId, cancellationToken);
+        if (plan == null) return new(today, currentWeek, null, [], null, await recommendations.SuggestedLevelAsync(userId, cancellationToken));
         return await DashboardAsync(plan, today, requested, cancellationToken);
     }
 
@@ -29,7 +30,7 @@ public sealed partial class LearnerStudyPlanService(
         var current = Monday(today);
         var plan = await FindPlanAsync(userId, cancellationToken);
         if (plan == null)
-            return new(today, current, null, [], null);
+            return new(today, current, null, [], null, await recommendations.SuggestedLevelAsync(userId, cancellationToken));
 
         var week = await LoadWeekAsync(plan.Id, current, cancellationToken);
         var pastWeeks = await db.LearnerStudyWeeks.AsSplitQuery().Include(entry => entry.Tasks).ThenInclude(task => task.Changes)
@@ -52,7 +53,10 @@ public sealed partial class LearnerStudyPlanService(
         }
 
         if (week != null && !(plan.PausedThrough >= today))
+        {
+            changed |= await RefreshCatalogAsync(week, now, cancellationToken);
             changed |= RescheduleOverdue(plan, week, today, now);
+        }
 
         if (changed)
             await SavePlanMutationAsync(plan, now, cancellationToken);
@@ -72,6 +76,47 @@ public sealed partial class LearnerStudyPlanService(
         plan.PausedThrough = request.Through;
         await SavePlanMutationAsync(plan, now, ct);
         return await SyncAsync(userId, ct);
+    }
+
+    private const string CatalogUnavailableReason = "Bài đã ẩn hoặc đổi trình độ. Bạn có thể chọn bài khác.";
+
+    private async Task<bool> RefreshCatalogAsync(LearnerStudyWeek week, DateTime now, CancellationToken ct)
+    {
+        var changed = false;
+        var open = week.Tasks.Where(task => task.ContentId.HasValue && IsUnfinished(task));
+        foreach (var group in open.GroupBy(task => (task.Kind, task.Level)).ToList())
+        {
+            var ids = group.Select(task => task.ContentId!.Value).Distinct().ToArray();
+            var visible = await CatalogQuery(group.Key.Kind, group.Key.Level, null, null)
+                .Where(item => ids.Contains(item.Id)).Select(item => item.Id).ToListAsync(ct);
+            foreach (var restored in group.Where(task => visible.Contains(task.ContentId!.Value) && task.Reason == CatalogUnavailableReason))
+            {
+                restored.Reason = "Bài đã có lại trong thư viện.";
+                changed = true;
+            }
+            var missing = group.Where(task => !visible.Contains(task.ContentId!.Value)).ToList();
+            if (missing.Count == 0) continue;
+            var options = await CatalogOptionsAsync(group.Key.Kind, group.Key.Level, null, null, ct);
+            foreach (var task in missing)
+            {
+                var replacement = task.EditedAt == null ? options.FirstOrDefault(item =>
+                    !week.Tasks.Any(other => other.ScheduledOn == task.ScheduledOn && other.Kind == task.Kind
+                        && other.ContentId == item.ContentId && IsUnfinished(other))) : null;
+                string reason = CatalogUnavailableReason;
+                if (replacement != null)
+                {
+                    reason = Limit($"Thay «{task.Title}» vì bài cũ đã ẩn hoặc đổi trình độ.", 400);
+                    AssignActivity(task, replacement with { Reason = reason });
+                    task.EligibleFrom = now;
+                }
+                else if (task.Reason == reason) continue;
+                else task.Reason = reason;
+                db.Set<LearnerStudyTaskChange>().Add(new() { Id = Guid.NewGuid(), TaskId = task.Id,
+                    Action = "catalog", Detail = Limit(reason, 300), ChangedAt = now });
+                changed = true;
+            }
+        }
+        return changed;
     }
 
     private bool RescheduleOverdue(LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly today, DateTime now)

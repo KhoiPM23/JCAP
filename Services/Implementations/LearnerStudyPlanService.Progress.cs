@@ -190,7 +190,7 @@ public sealed partial class LearnerStudyPlanService
                 : IsCarriedOver(task) ? "carried" : task.ScheduledOn < today ? "overdue" : "planned",
             task.CompletedAt is { } completed ? Utc(completed) : null, source?[0], resultPath, task.Score,
             task.Changes.OrderByDescending(change => change.ChangedAt).ThenBy(change => change.Id)
-                .Select(change => new StudyTaskChangeDto(change.Action, change.Detail, Utc(change.ChangedAt))).ToList(), task.AutoMovedFrom);
+                .Select(change => new StudyTaskChangeDto(change.Action, change.Detail, Utc(change.ChangedAt))).ToList(), task.AutoMovedFrom, task.Reason == CatalogUnavailableReason);
     }
 
     private static StudyPlanWeekSummary Summarize(List<LearnerStudyTask> tasks, Dictionary<string, double> previousScores)

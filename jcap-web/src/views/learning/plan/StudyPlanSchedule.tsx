@@ -54,7 +54,7 @@ export function StudyPlanSchedule({ week, today, selectedDate, onDay, onEdit }: 
             {(['vocabulary', 'grammar'] as const).map(kind => {
               const items = day.tasks.filter(task => task.kind === kind && task.status !== 'skipped' && task.status !== 'carried');
               const completed = items.filter(task => task.status === 'completed').length;
-              const next = items.find(task => task.status === 'planned' || task.status === 'overdue');
+              const next = items.find(task => !task.contentUnavailable && (task.status === 'planned' || task.status === 'overdue'));
               const all = day.tasks.filter(task => task.kind === kind);
               if (!all.length) return null;
               return <li key={kind}><details className="sp-reading-group"><summary>{activities[kind].name} · {completed}/{items.length} · {items.reduce((sum, item) => sum + item.estimatedMinutes, 0)} phút</summary>
@@ -153,14 +153,14 @@ function TaskCard({ task, today, editable, onEdit }: {
         {editable && isOpen && (
           <div className="sp-row-actions" aria-label={`Chỉnh ${task.title}`}>
             <button type="button" onClick={() => onEdit({ task, action: 'move' })}>Dời ngày</button>
-            <button type="button" onClick={() => onEdit({ task, action: 'replace' })}>Đổi hoạt động</button>
-            {isDue && isReading && <button type="button" onClick={() => onEdit({ task, action: 'reviewed' })}>Đã đọc</button>}
+            <button type="button" onClick={() => onEdit({ task, action: 'replace' })}>{task.contentUnavailable ? 'Chọn bài khác' : 'Đổi hoạt động'}</button>
+            {isDue && isReading && !task.contentUnavailable && <button type="button" onClick={() => onEdit({ task, action: 'reviewed' })}>Đã đọc</button>}
             <button type="button" onClick={() => onEdit({ task, action: 'skip' })}>Bỏ qua</button>
           </div>
         )}
       </div>
       <div className="sp-task-side">
-        {editable && isOpen && isDue && (
+        {editable && isOpen && isDue && !task.contentUnavailable && (
           <Link className="jc-btn jc-btn--primary jc-btn--sm sp-action-link" to={location.to} state={location.state}>
             {isReading ? 'Mở học liệu' : 'Bắt đầu'} <Icon name="arrow_forward" size={17} />
           </Link>

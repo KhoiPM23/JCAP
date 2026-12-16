@@ -202,7 +202,7 @@ public class LearnerFlashcardAndBookmarkServiceTests
         Assert.True(earlyReview.Data!.NextReviewAt > originalDue);
         Assert.Equal(0, (await service.GetDailyQuotaAsync(learner)).Data!.RemainingNewCardsToday);
         Assert.Equal(1, await db.FlashcardReviewLogs.CountAsync(log => log.IsNewCard));
-        Assert.DoesNotContain((await new LearningRecommendationService(db).GetRecommendationsAsync(learner)).Grammars,
+        Assert.Contains((await new LearningRecommendationService(db).GetRecommendationsAsync(learner)).Grammars,
             item => item.Id == grammar.Id);
 
         var resumed = (await service.StartSessionAsync(learner, request)).Data!;

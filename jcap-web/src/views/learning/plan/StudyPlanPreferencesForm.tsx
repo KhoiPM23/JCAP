@@ -5,6 +5,7 @@ import { goals, weekdays } from './studyPlanPresentation';
 
 interface Props {
   preferences: StudyPreferences | null;
+  suggestedLevel?: StudyLevel;
   today: string;
   busy: boolean;
   error: string;
@@ -12,9 +13,9 @@ interface Props {
   onCancel?: () => void;
 }
 
-export function StudyPlanPreferencesForm({ preferences, today, busy, error, onSave, onCancel }: Props) {
+export function StudyPlanPreferencesForm({ preferences, suggestedLevel, today, busy, error, onSave, onCancel }: Props) {
   const [goal, setGoal] = useState<StudyGoal>(preferences?.goal ?? 'balanced');
-  const [level, setLevel] = useState<StudyLevel>(preferences?.targetLevel ?? 'N5');
+  const [level, setLevel] = useState<StudyLevel>(preferences?.targetLevel ?? suggestedLevel ?? 'N5');
   const [minutes, setMinutes] = useState(preferences?.minutesPerDay ?? 30);
   const [days, setDays] = useState(preferences?.days ?? [1, 3, 5]);
   const [targetDate, setTargetDate] = useState(preferences?.targetDate ?? '');

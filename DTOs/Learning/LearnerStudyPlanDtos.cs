@@ -22,7 +22,7 @@ public sealed record StudyPlanDashboard(
     DateOnly CurrentWeek,
     StudyPlanPreferences? Preferences,
     List<DateOnly> AvailableWeeks,
-    StudyPlanWeekDto? Week);
+    StudyPlanWeekDto? Week, string SuggestedLevel = "N5");
 
 public sealed record StudyPlanPreferences(
     Guid Revision,
@@ -66,7 +66,7 @@ public sealed record StudyPlanTaskDto(
     string? CompletionSource,
     string? ResultPath,
     int? Score,
-    List<StudyTaskChangeDto> Changes, DateOnly? AutoMovedFrom = null);
+    List<StudyTaskChangeDto> Changes, DateOnly? AutoMovedFrom = null, bool ContentUnavailable = false);
 
 public sealed record StudyTaskChangeDto(string Action, string Detail, DateTime ChangedAt);
 

@@ -61,6 +61,9 @@ public sealed partial class LearningRecommendationService
                 entry.Latest.CompletedAt)));
     }
 
+    internal async Task<string> SuggestedLevelAsync(string userId, CancellationToken ct) =>
+        PracticeLevel((await GetPracticeLevelAsync(userId, ct)).Rank);
+
     private async Task<(int Rank, string LevelReason)> GetPracticeLevelAsync(
         string userId, CancellationToken cancellationToken)
     {
@@ -93,7 +96,7 @@ public sealed partial class LearningRecommendationService
         };
     }
 
-    private static LearnerPracticeRecommendations<T> GroupPracticeSuggestions<T>(int baseRank, List<PracticeCandidate<T>> eligible)
+    private LearnerPracticeRecommendations<T> GroupPracticeSuggestions<T>(int baseRank, List<PracticeCandidate<T>> eligible)
     {
         return new(
             PracticeLevel(baseRank),
@@ -102,7 +105,7 @@ public sealed partial class LearningRecommendationService
             PickPracticeSuggestions(eligible, Math.Min(3, baseRank + 1), minRank: baseRank));
     }
 
-    private static LearnerPracticeSuggestionList<T> PickPracticeSuggestions<T>(
+    private LearnerPracticeSuggestionList<T> PickPracticeSuggestions<T>(
         List<PracticeCandidate<T>> eligible, int desiredRank, int minRank = 1, int maxRank = 3)
     {
         var matching = eligible.Where(item => item.Rank == desiredRank).ToList();
@@ -115,12 +118,16 @@ public sealed partial class LearningRecommendationService
             matching = eligible.Where(item => item.Rank == fallbackRank).ToList();
         }
 
+        var day = DateOnly.FromDateTime((clock ?? TimeProvider.System).GetUtcNow().UtcDateTime.AddHours(7)).DayNumber;
+        var ids = matching.Select(item => item.Id).Distinct().Order().ToArray();
+        var dailyOrder = ids.Select((id, index) => (id, index))
+            .ToDictionary(pair => pair.id, pair => (pair.index + day) % ids.Length);
         var ordered = matching
             .OrderBy(item => item.FocusPriority)
             .ThenByDescending(item => item.NeedsReview)
             .ThenByDescending(item => item.MatchingSentences)
             .ThenBy(item => item.TopicRank)
-            .ThenBy(item => item.Id)
+            .ThenBy(item => item.ReasonKind == "level" ? dailyOrder[item.Id] : item.Id)
             .DistinctBy(item => item.Id)
             .ToList();
 

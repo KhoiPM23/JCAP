@@ -85,7 +85,20 @@ public sealed partial class LearnerStudyPlanService
     private async Task<List<PlannedActivity>> CatalogOptionsAsync(
         string kind, string level, string? keyword, int? id, CancellationToken ct)
     {
-        IQueryable<ActivityTitle> items = kind switch
+        var items = CatalogQuery(kind, level, keyword, id);
+        var catalogue = await items.OrderBy(item => item.Title).ThenBy(item => item.Id).Take(ActivitySearchLimit).ToListAsync(ct);
+        return catalogue.Select(item => new PlannedActivity(kind, kind switch
+        {
+            "vocabulary" => $"Ôn từ {item.Title}",
+            "grammar" => $"Ôn mẫu {item.Title}",
+            "flashcard" => $"Flashcard · {item.Title}",
+            "quiz" => $"Quiz · {item.Title}",
+            _ => item.Title
+        }, "Bài được bạn chọn từ thư viện.", level, item.Id, false)).ToList();
+    }
+
+    private IQueryable<ActivityTitle> CatalogQuery(string kind, string level, string? keyword, int? id) =>
+        kind switch
         {
             "vocabulary" => LearnerLearningService.VisibleVocabulary(db)
                 .Where(item => (item.JLPTLevel ?? "N5") == level && (!id.HasValue || item.Id == id)
@@ -113,17 +126,6 @@ public sealed partial class LearnerStudyPlanService
                     && (keyword == null || item.Name.Contains(keyword)))
                 .Select(item => new ActivityTitle { Id = item.Id, Title = item.Name })
         };
-
-        var catalogue = await items.OrderBy(item => item.Title).ThenBy(item => item.Id).Take(ActivitySearchLimit).ToListAsync(ct);
-        return catalogue.Select(item => new PlannedActivity(kind, kind switch
-        {
-            "vocabulary" => $"Ôn từ {item.Title}",
-            "grammar" => $"Ôn mẫu {item.Title}",
-            "flashcard" => $"Flashcard · {item.Title}",
-            "quiz" => $"Quiz · {item.Title}",
-            _ => item.Title
-        }, "Bài được bạn chọn từ thư viện.", level, item.Id, false)).ToList();
-    }
 
     private static void ValidateKind(string? kind)
     {

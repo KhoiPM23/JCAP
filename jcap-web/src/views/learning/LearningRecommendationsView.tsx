@@ -27,6 +27,7 @@ interface LearningRecommendations {
   resumeFlashcards?: boolean;
   topContentKey?: string;
   pendingItemCount?: number;
+  recallItemCount?: number;
   scenarios?: PracticeSuggestions<ScenarioSuggestion>;
   shadowing?: PracticeSuggestions<ShadowingSuggestion>;
 }
@@ -113,6 +114,8 @@ export function LearningRecommendationsView() {
     ? Math.min(10, state.items.pendingItemCount ?? (state.items.vocabularies.length + state.items.grammars.length))
     : 0;
 
+  const suggestedFlashcardCount = state.status === "ready" ? Math.min(10, state.items.recallItemCount ?? suggestedQuestionCount) : 0;
+
   return (
     <div className="mx-auto w-full max-w-5xl pb-10" aria-busy={state.status === 'loading'}>
       <header className="mb-6 border-b border-line pb-5">
@@ -137,13 +140,13 @@ export function LearningRecommendationsView() {
       {state.status === 'ready' && (
         <div className="space-y-7">
           <RecommendedActivities items={state.items} onRefresh={() => setReloadKey(key => key + 1)} />
-          {suggestedQuestionCount > 0 && (
+          {suggestedFlashcardCount > 0 && (
             <section aria-labelledby="recommended-flashcards" className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-paper-50 px-4 py-4 sm:px-6">
               <div className="flex items-center gap-3">
                 <Icon name="style" size={21} className="text-ai" />
                 <div>
                   <h2 className="m-0 text-lg font-bold text-sumi" id="recommended-flashcards">Flashcard</h2>
-                  <p className="m-0 mt-0.5 text-sm text-sumi-muted">Tối đa {suggestedQuestionCount} thẻ từ các mục cần ôn</p>
+                  <p className="m-0 mt-0.5 text-sm text-sumi-muted">Tối đa {suggestedFlashcardCount} thẻ từ các mục cần ôn</p>
                 </div>
               </div>
               <Link className="jc-btn jc-btn--primary min-h-11 no-underline" to={RECOMMENDATION_STUDY_URL}>

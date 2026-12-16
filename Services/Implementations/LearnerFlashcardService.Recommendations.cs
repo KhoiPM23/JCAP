@@ -22,7 +22,7 @@ public partial class LearnerFlashcardService
         string[] keys;
         if (session == null)
         {
-            keys = await GetRecommendedCardKeysAsync(userId);
+            keys = await GetRecommendedCardKeysAsync(userId, recallOnly: true);
         }
         else
         {
@@ -111,10 +111,10 @@ public partial class LearnerFlashcardService
             DateTime.UtcNow, cancellationToken);
     }
 
-    private async Task<string[]> GetRecommendedCardKeysAsync(string userId, CancellationToken cancellationToken = default)
+    private async Task<string[]> GetRecommendedCardKeysAsync(string userId, CancellationToken cancellationToken = default, bool recallOnly = false)
     {
         var recommendations = await _recommendations.GetRankedRecommendationsAsync(userId, cancellationToken);
-        return recommendations.Select(item => item.IsGrammar
+        return recommendations.Where(item => !recallOnly || item.Recommendation.NeedsRecall).Select(item => item.IsGrammar
             ? $"g_{item.Recommendation.Id}"
             : $"v_{item.Recommendation.Id}").ToArray();
     }

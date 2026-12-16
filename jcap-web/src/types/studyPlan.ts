@@ -20,7 +20,7 @@ export interface SaveStudyPreferences extends Omit<StudyPreferences, 'revision'>
 }
 
 export interface StudyTaskChange {
-  action: StudyTaskAction | 'auto-move' | 'add' | 'carried-in' | 'carried-out' | StudyPlanAdjustment['code'];
+  action: StudyTaskAction | 'catalog' | 'auto-move' | 'add' | 'carried-in' | 'carried-out' | StudyPlanAdjustment['code'];
   detail: string;
   changedAt: string;
 }
@@ -36,6 +36,7 @@ export interface StudyTask {
   estimatedMinutes: number;
   scheduledOn: string;
   originallyScheduledOn: string;
+  contentUnavailable?: boolean;
   autoMovedFrom?: string | null;
   status: StudyTaskStatus;
   completedAt: string | null;
@@ -196,6 +197,7 @@ export interface StudyPlanAdjustment {
 }
 
 export interface StudyPlanDashboard {
+  suggestedLevel?: StudyLevel;
   today: string;
   currentWeek: string;
   preferences: StudyPreferences | null;

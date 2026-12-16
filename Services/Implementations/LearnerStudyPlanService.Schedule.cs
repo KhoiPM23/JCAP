@@ -30,6 +30,7 @@ public sealed partial class LearnerStudyPlanService
         var order = ActivityOrder(plan.Goal);
         if (plan.TargetDate is { } target && target >= from && target <= from.AddDays(14))
             previousFocus ??= plan.Goal switch { "conversation" => "conversation", "shadowing" => "shadowing", _ => "quiz" };
+        var (priority, priorityAction) = await ChooseScorePriorityAsync(userId, clock.GetUtcNow().UtcDateTime, ct);
         var preferredSkill = previousFocus ?? order[0];
         // Activities already carried out or explicitly kept shape which new activities will be scheduled.
         var weeklyCount = Activities.Keys.ToDictionary(kind => kind,
@@ -49,13 +50,15 @@ public sealed partial class LearnerStudyPlanService
                 var kind = order.Where(item => Activities[item].Minutes <= budget
                         && dailyCounts.GetValueOrDefault(item) < (item switch { "vocabulary" => 10, "grammar" => 5, _ => 1 })
                         && (dailyCounts.GetValueOrDefault(item) == 0 || pool[item].Any(candidate => !dailyItems.Contains((item, candidate.ContentId)))))
-                    .OrderBy(item => weeklyCount[item] - (item == preferredSkill ? 1 : 0))
+                    .OrderByDescending(item => priority?.Kind == item && !dailyItems.Contains((item, priority.ContentId)))
+                    .ThenBy(item => weeklyCount[item] - (item == preferredSkill ? 1 : 0))
                     .ThenByDescending(item => pool[item].Any(candidate => candidate.UsesRecommendation))
                     .FirstOrDefault();
                 if (kind == null)
                     break;
 
-                var candidate = pool[kind].FirstOrDefault(item => !used.Contains((kind, item.ContentId)))
+                bool applyPriority = priority?.Kind == kind && !dailyItems.Contains((kind, priority.ContentId));
+                var candidate = applyPriority ? priority! : pool[kind].FirstOrDefault(item => !used.Contains((kind, item.ContentId)))
                     ?? pool[kind].FirstOrDefault(item => !dailyItems.Contains((kind, item.ContentId)))
                     ?? ChooseCandidate(kind, pool, used, plan.TargetLevel);
                 var task = new LearnerStudyTask
@@ -67,6 +70,12 @@ public sealed partial class LearnerStudyPlanService
                     EligibleFrom = now
                 };
                 AssignActivity(task, candidate);
+                if (applyPriority)
+                {
+                    task.Changes.Add(new() { Id = Guid.NewGuid(), TaskId = task.Id,
+                        Action = priorityAction, Detail = candidate.Reason, ChangedAt = clock.GetUtcNow().UtcDateTime });
+                    priority = null;
+                }
                 week.Tasks.Add(task);
                 weeklyCount[kind]++;
                 dailyCounts[kind] = dailyCounts.GetValueOrDefault(kind) + 1;
@@ -75,6 +84,38 @@ public sealed partial class LearnerStudyPlanService
                 used.Add((kind, candidate.ContentId));
             }
         }
+    }
+
+    private async Task<(PlannedActivity? Activity, string Action)> ChooseScorePriorityAsync(string userId, DateTime now, CancellationToken ct)
+    {
+        var tasks = db.LearnerStudyTasks.AsNoTracking().Where(task =>
+            db.LearnerStudyWeeks.Any(week => week.Id == task.WeekId &&
+                db.LearnerStudyPlans.Any(plan => plan.Id == week.PlanId && plan.UserId == userId)));
+        var latest = await tasks.Where(task => task.CompletedAt <= now && task.Score != null)
+            .OrderByDescending(task => task.CompletedAt).ThenBy(task => task.Id).FirstOrDefaultAsync(ct);
+        if (latest == null) return (null, "");
+        string level = latest.Level;
+        bool stretch = latest.Score > 80 && latest.Kind is ("conversation" or "shadowing") && level is ("N5" or "N4");
+        if (!stretch && latest.Score >= 60) return (null, "");
+        string action = stretch ? "stretch" : "reinforce";
+        if (await tasks.AnyAsync(task => task.Changes.Any(change => change.Action == action &&
+                change.ChangedAt >= latest.CompletedAt), ct)) return (null, "");
+        if (stretch)
+        {
+            var scores = await tasks.Where(task => task.Kind == latest.Kind && task.Level == level &&
+                    task.CompletedAt <= now && task.Score != null)
+                .OrderByDescending(task => task.CompletedAt).ThenBy(task => task.Id)
+                .Select(task => task.Score).Take(2).ToListAsync(ct);
+            if (scores.Count < 2 || scores.Any(score => score <= 80)) return (null, "");
+            level = level == "N5" ? "N4" : "N3";
+        }
+        var options = await CatalogOptionsAsync(latest.Kind, level, null, stretch ? null : latest.ContentId, ct);
+        if (options.Count == 0 && !stretch && latest.ContentId.HasValue)
+            options = await CatalogOptionsAsync(latest.Kind, level, null, null, ct);
+        var candidate = options.FirstOrDefault();
+        return (candidate == null ? null : candidate with { Reason = stretch
+            ? $"Hai lần luyện {latest.Level} gần nhất đều trên 80 điểm. Thử bài {level}."
+            : $"Ôn lại sau lần luyện đạt {latest.Score}/100." }, action);
     }
 
     private async Task<Dictionary<string, List<PlannedActivity>>> BuildPoolAsync(string userId, string level, CancellationToken ct)
@@ -103,9 +144,10 @@ public sealed partial class LearnerStudyPlanService
         pool["grammar"].AddRange(patterns.Select(item =>
             new PlannedActivity("grammar", $"Ôn mẫu {item.Pattern}", "Mẫu ngữ pháp theo trình độ trong kế hoạch.", level, item.Id, false)));
 
+        if (suggested.RecallItemCount > 0)
+            pool["flashcard"].Add(new("flashcard", "Ôn thẻ cần luyện", "Ôn lại các mục đánh dấu cần luyện từ những buổi trước.", level, null, true));
         if (suggested.PendingItemCount > 0)
         {
-            pool["flashcard"].Add(new("flashcard", "Ôn thẻ cần luyện", "Ôn lại các mục đánh dấu cần luyện từ những buổi trước.", level, null, true));
             pool["quiz"].Add(new("quiz", "Quiz từ các mục cần ôn", "Tự kiểm tra lại những mục gần đây còn trả lời sai.", level, null, true));
         }
 

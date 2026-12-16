@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace JCAP.Services.Implementations;
 
 /// <summary>Builds the learner's review list from recorded attempts, regardless of where the learner practised.</summary>
-public sealed partial class LearningRecommendationService(AppDbContext db)
+public sealed partial class LearningRecommendationService(AppDbContext db, TimeProvider? clock = null)
 {
     private const int VocabularyLimit = 10;
     private const int GrammarLimit = 5;
@@ -37,6 +37,7 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
             await GetScenarioRecommendationsAsync(history, ranked, cancellationToken),
             await GetShadowingRecommendationsAsync(userId, history, cancellationToken))
         {
+            RecallItemCount = ranked.Count(row => row.Recommendation.NeedsRecall),
             TopContentKey = ranked.Count == 0 ? null : $"{(ranked[0].IsGrammar ? "grammar" : "vocabulary")}-{ranked[0].Recommendation.Id}"
         };
     }
@@ -58,15 +59,19 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
             .GroupBy(review => new { review.VocabularyId, review.GrammarId })
             .Select(group => new { group.Key.VocabularyId, group.Key.GrammarId, At = group.Max(review => review.ReviewedAt) })
             .ToListAsync(cancellationToken);
-        var resolvedAt = quizSuccesses.Concat(flashcardSuccesses)
+        var quizResolvedAt = quizSuccesses.ToDictionary(item => new ContentKey(item.VocabularyId, item.GrammarId), item => item.At);
+        var reviewedAt = quizSuccesses.Concat(flashcardSuccesses)
             .GroupBy(success => new ContentKey(success.VocabularyId, success.GrammarId))
             .ToDictionary(group => group.Key, group => group.Max(success => success.At));
 
         var outstanding = new Dictionary<ContentKey, MistakeHistory>();
+        var earliest = new Dictionary<ContentKey, DateTime>();
         void AddMistake(ContentKey key, Mistake mistake)
         {
-            if (key.VocabularyId.HasValue == key.GrammarId.HasValue
-                || (resolvedAt.TryGetValue(key, out var successAt) && mistake.At <= successAt))
+            if (key.VocabularyId.HasValue == key.GrammarId.HasValue) return;
+            if (!earliest.TryGetValue(key, out var first) || mistake.At < first) earliest[key] = mistake.At;
+            var cutoff = mistake.Source == "flashcard" ? reviewedAt : quizResolvedAt;
+            if (cutoff.TryGetValue(key, out var successAt) && mistake.At <= successAt)
                 return;
 
             if (outstanding.TryGetValue(key, out var history))
@@ -76,23 +81,29 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
         }
 
         await foreach (var item in quiz.Where(item => !item.IsCorrect)
-            .Select(item => new { item.VocabularyId, item.GrammarId, item.AnsweredAt })
+            .Select(item => new { item.VocabularyId, item.GrammarId, item.AnsweredAt, item.AttemptId })
             .AsAsyncEnumerable().WithCancellation(cancellationToken))
         {
             AddMistake(new ContentKey(item.VocabularyId, item.GrammarId),
-                new Mistake(item.AnsweredAt, 1, "Bạn từng trả lời sai mục này trong quiz.", "quiz"));
+                new Mistake(item.AnsweredAt, 1, "Bạn từng trả lời sai mục này trong quiz.", "quiz", Session: item.AttemptId.ToString()));
         }
 
         await foreach (var review in flashcard.Where(review => review.Rating == FlashcardRating.Again)
-            .Select(review => new { review.VocabularyId, review.GrammarId, review.ReviewedAt })
+            .Select(review => new { review.VocabularyId, review.GrammarId, review.ReviewedAt, review.SessionId })
             .AsAsyncEnumerable().WithCancellation(cancellationToken))
         {
             AddMistake(new ContentKey(review.VocabularyId, review.GrammarId),
-                new Mistake(review.ReviewedAt, 1, "Bạn đã chọn Học lại khi ôn thẻ này.", "flashcard"));
+                new Mistake(review.ReviewedAt, 1, "Bạn đã chọn Học lại khi ôn thẻ này.", "flashcard", Session: review.SessionId.ToString()));
         }
 
         foreach (var (key, mistake) in await ReadConversationMistakesAsync(userId, cancellationToken))
             AddMistake(key, mistake);
+
+        bool IsRecurrence(int id, bool grammar, MistakeHistory history)
+        {
+            var key = grammar ? new ContentKey(null, id) : new ContentKey(id, null);
+            return reviewedAt.TryGetValue(key, out var at) && earliest[key] < at && at < history.Latest.At;
+        }
 
         var vocabularyIds = outstanding.Keys.Where(key => key.VocabularyId.HasValue).Select(key => key.VocabularyId!.Value).ToArray();
         var grammarIds = outstanding.Keys.Where(key => key.GrammarId.HasValue).Select(key => key.GrammarId!.Value).ToArray();
@@ -111,7 +122,9 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
         return vocabulary
             .Select(item => (Item: item, History: outstanding[new ContentKey(item.Id, null)], IsGrammar: false))
             .Concat(grammar.Select(item => (Item: item, History: outstanding[new ContentKey(null, item.Id)], IsGrammar: true)))
-            .OrderByDescending(row => row.History.Severity)
+            .OrderByDescending(row => IsRecurrence(row.Item.Id, row.IsGrammar, row.History))
+            .ThenByDescending(row => row.History.Severity)
+            .ThenByDescending(row => row.History.Sessions.Count)
             .ThenByDescending(row => row.History.Count)
             .ThenByDescending(row => row.History.Latest.At)
             .ThenBy(row => row.Item.Id)
@@ -119,11 +132,15 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
             {
                 var (item, history, isGrammar) = row;
                 var evidence = history.Feedback ?? history.Latest;
+                var key = isGrammar ? new ContentKey(null, item.Id) : new ContentKey(item.Id, null);
                 return (IsGrammar: isGrammar, Recommendation: new LearnerContentRecommendation(
                     item.Id, item.Text, item.Reading, item.Meaning, item.JlptLevel ?? "N5",
                     item.Formation, history.Latest.Reason, evidence.LearnerSentence,
                     evidence.SuggestedSentence, evidence.ConversationResultId,
-                    history.Sources.Order(StringComparer.Ordinal).ToList(), history.Count));
+                    history.Sources.Order(StringComparer.Ordinal).ToList(), history.Count)
+                {
+                    NeedsRecall = !reviewedAt.TryGetValue(key, out var lastReview) || history.Latest.At > lastReview
+                });
             })
             .ToList();
     }
@@ -281,18 +298,23 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
 
     private sealed record Mistake(
         DateTime At, int Severity, string Reason, string Source, string? LearnerSentence = null,
-        string? SuggestedSentence = null, int? ConversationResultId = null);
+        string? SuggestedSentence = null, int? ConversationResultId = null, string? Session = null)
+    {
+        public string SessionKey => $"{Source}:{Session ?? ConversationResultId?.ToString()}";
+    }
 
     private sealed class MistakeHistory(Mistake first)
     {
         public Mistake Latest { get; private set; } = first;
         public Mistake? Feedback { get; private set; } = first.ConversationResultId.HasValue ? first : null;
         public int Severity { get; private set; } = first.Severity;
+        public HashSet<string> Sessions { get; } = [first.SessionKey];
         public int Count { get; private set; } = 1;
         public HashSet<string> Sources { get; } = new(StringComparer.Ordinal) { first.Source };
 
         public void Add(Mistake mistake)
         {
+            Sessions.Add(mistake.SessionKey);
             Count++;
             Sources.Add(mistake.Source);
             Severity = Math.Max(Severity, mistake.Severity);

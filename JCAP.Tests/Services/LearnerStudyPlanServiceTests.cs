@@ -332,6 +332,71 @@ public sealed class LearnerStudyPlanServiceTests
         Assert.DoesNotContain(following.Backlog, item => expiredIds.Contains(item.Id));
     }
 
+    [Fact]
+    public async Task HiddenContentIsReplacedOnlyForAutomaticTasksAndCanBecomeAvailableAgain()
+    {
+        await using var db = Context();
+        var service = Service(db);
+        await service.SavePreferencesAsync(Learner, Preferences(), Ct);
+        var week = await db.LearnerStudyWeeks.Include(item => item.Tasks).SingleAsync();
+        db.LearnerStudyTasks.RemoveRange(week.Tasks.ToArray());
+        var original = new Vocabulary { Id = 11, Word = "目", Meaning = "mắt", JLPTLevel = "N5", IsActive = false };
+        db.Vocabularies.AddRange(original, new Vocabulary { Id = 12, Word = "耳", Meaning = "tai", JLPTLevel = "N5" });
+        var automatic = TaskFor(week, "vocabulary", 11);
+        var manual = TaskFor(week, "vocabulary", 11);
+        manual.EditedAt = Monday.UtcDateTime;
+        db.LearnerStudyTasks.AddRange(automatic, manual);
+        await db.SaveChangesAsync();
+        var synced = await service.SyncAsync(Learner, Ct);
+        var tasks = synced.Week!.Days[0].Tasks;
+        Assert.Equal(12, tasks.Single(item => item.Id == automatic.Id).ContentId);
+        var kept = tasks.Single(item => item.Id == manual.Id);
+        Assert.Equal(11, kept.ContentId);
+        Assert.True(kept.ContentUnavailable);
+        Assert.Equal(synced.Preferences!.Revision, (await service.SyncAsync(Learner, Ct)).Preferences!.Revision);
+        original.IsActive = true;
+        await db.SaveChangesAsync();
+        Assert.False((await service.SyncAsync(Learner, Ct)).Week!.Days[0].Tasks.Single(item => item.Id == manual.Id).ContentUnavailable);
+    }
+
+    [Theory]
+    [InlineData(59, 75, "reinforce", "N5")]
+    [InlineData(60, 75, null, null)]
+    [InlineData(80, 90, null, null)]
+    [InlineData(81, 80, null, null)]
+    [InlineData(81, 85, "stretch", "N4")]
+    public async Task NextWeekUsesScoreThresholds(int last, int previous, string? action, string? level)
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        var scenario = new Scenario { Id = 101, Title = "Bài", ScenarioCode = "QA" };
+        foreach (string jlpt in new[] { "N5", "N4" })
+            db.ScenarioLevelConfigurations.Add(new ScenarioLevelConfiguration { Scenario = scenario, JLPTLevel = jlpt, Title = jlpt, Status = "Published" });
+        await db.SaveChangesAsync();
+        await service.SavePreferencesAsync(Learner, Preferences(), Ct);
+        var week = await db.LearnerStudyWeeks.SingleAsync();
+        foreach (var (score, minute) in new[] { (previous, 1), (last, 2) })
+        {
+            var task = TaskFor(week, "conversation", 101);
+            task.Score = score;
+            task.CompletedAt = Monday.UtcDateTime.AddMinutes(minute);
+            db.LearnerStudyTasks.Add(task);
+        }
+        await db.SaveChangesAsync();
+        clock.Now = Monday.AddDays(7);
+        var next = await service.SyncAsync(Learner, Ct);
+        var priority = next.Week!.Days.SelectMany(day => day.Tasks)
+            .Where(task => task.Changes.Any(change => change.Action is "stretch" or "reinforce")).ToList();
+        if (action == null) Assert.Empty(priority);
+        else
+        {
+            var task = Assert.Single(priority);
+            Assert.Equal(level, task.Level);
+            Assert.Equal(action, Assert.Single(task.Changes).Action);
+        }
+    }
+
     internal static AppDbContext Context() => new(new DbContextOptionsBuilder<AppDbContext>()
         .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
 
