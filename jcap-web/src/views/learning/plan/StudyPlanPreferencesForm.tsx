@@ -15,7 +15,7 @@ interface Props {
 export function StudyPlanPreferencesForm({ preferences, today, busy, error, onSave, onCancel }: Props) {
   const [goal, setGoal] = useState<StudyGoal>(preferences?.goal ?? 'balanced');
   const [level, setLevel] = useState<StudyLevel>(preferences?.targetLevel ?? 'N5');
-  const [minutes, setMinutes] = useState(preferences?.minutesPerDay ?? 20);
+  const [minutes, setMinutes] = useState(preferences?.minutesPerDay ?? 30);
   const [days, setDays] = useState(preferences?.days ?? [1, 3, 5]);
   const [targetDate, setTargetDate] = useState(preferences?.targetDate ?? '');
   const [rebuild, setRebuild] = useState(false);
@@ -74,7 +74,7 @@ export function StudyPlanPreferencesForm({ preferences, today, busy, error, onSa
           <label className="sp-field">
             <span>Thời lượng mỗi ngày</span>
             <select value={minutes} onChange={event => setMinutes(Number(event.target.value))}>
-              {Array.from({ length: 11 }, (_, index) => 10 + index * 5).map(value =>
+              {[15, 30, 60].map(value =>
                 <option value={value} key={value}>{value} phút</option>)}
             </select>
           </label>
@@ -84,9 +84,6 @@ export function StudyPlanPreferencesForm({ preferences, today, busy, error, onSa
               onChange={event => setTargetDate(event.target.value)} />
           </label>
         </div>
-        {((goal === 'conversation' && minutes < 15) || (goal === 'shadowing' && minutes < 12)) && (
-          <p className="sp-notebook-note">Tăng thời lượng nếu bạn muốn có buổi luyện {goal === 'conversation' ? 'Hội thoại AI' : 'Shadowing'} trong lịch.</p>
-        )}
       </fieldset>
 
       <fieldset disabled={busy}>

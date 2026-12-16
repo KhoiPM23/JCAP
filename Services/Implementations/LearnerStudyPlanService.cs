@@ -9,7 +9,6 @@ namespace JCAP.Services.Implementations;
 public sealed partial class LearnerStudyPlanService(
     AppDbContext db, LearningRecommendationService recommendations, TimeProvider clock)
 {
-    private const int MaxTasksInDay = 4;
 
     public async Task<StudyPlanDashboard> GetDashboardAsync(string userId, DateOnly? weekStart, CancellationToken cancellationToken)
     {
@@ -141,8 +140,6 @@ public sealed partial class LearnerStudyPlanService(
                 EnsureOpen(task);
                 if (request.Date is not { } date || date < today || date >= current.AddDays(7) || date == task.ScheduledOn)
                     throw StudyPlanError.Invalid("Hãy chọn một ngày khác trong phần còn lại của tuần.");
-                if (week.Tasks.Count(entry => entry.ScheduledOn == date && entry.SkippedAt == null) >= MaxTasksInDay)
-                    throw StudyPlanError.Invalid("Ngày này đã có tối đa 4 việc.");
                 detail = $"Dời từ {task.ScheduledOn:dd/MM} sang {date:dd/MM}.";
                 task.ScheduledOn = date;
                 task.EligibleFrom = now;
@@ -172,8 +169,6 @@ public sealed partial class LearnerStudyPlanService(
             case "restore":
                 if (!task.SkippedAt.HasValue)
                     throw StudyPlanError.Invalid("Việc này chưa bị bỏ qua.");
-                if (week.Tasks.Count(entry => entry.ScheduledOn == task.ScheduledOn && entry.SkippedAt == null) >= MaxTasksInDay)
-                    throw StudyPlanError.Invalid("Ngày này đã có tối đa 4 việc.");
                 task.SkippedAt = null;
                 task.EligibleFrom = now;
                 detail = "Khôi phục việc đã bỏ qua.";
@@ -216,8 +211,8 @@ public sealed partial class LearnerStudyPlanService(
         if (request.Goal is not ("balanced" or "conversation" or "shadowing" or "knowledge")
             || request.TargetLevel is not ("N5" or "N4" or "N3"))
             throw StudyPlanError.Invalid("Mục tiêu hoặc trình độ chưa hợp lệ.");
-        if (request.MinutesPerDay is < 10 or > 60 || request.MinutesPerDay % 5 != 0)
-            throw StudyPlanError.Invalid("Thời lượng mỗi ngày phải từ 10 đến 60 phút, theo bước 5 phút.");
+        if (request.MinutesPerDay is not (15 or 30 or 60))
+            throw StudyPlanError.Invalid("Thời lượng mỗi ngày phải là 15, 30 hoặc 60 phút.");
         if (request.Days == null || request.Days.Length is < 1 or > 7
             || request.Days.Any(day => day is < 1 or > 7) || request.Days.Distinct().Count() != request.Days.Length)
             throw StudyPlanError.Invalid("Hãy chọn ít nhất một ngày học trong tuần.");

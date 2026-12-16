@@ -13,7 +13,7 @@ public sealed record ChangeStudyTaskRequest(Guid Revision, string Action, DateOn
 
 public sealed record AddStudyTaskRequest(Guid Revision, DateOnly Date, string Kind, string Option);
 
-public sealed record StudyActivityOption(string Key, string Title, string Reason, string Level, int EstimatedMinutes);
+public sealed record StudyActivityOption(string Key, string Title, string Reason, string Level, decimal EstimatedMinutes);
 
 public sealed record StudyPlanDashboard(
     DateOnly Today,
@@ -56,7 +56,7 @@ public sealed record StudyPlanTaskDto(
     string Level,
     int? ContentId,
     bool UsesRecommendation,
-    int EstimatedMinutes,
+    decimal EstimatedMinutes,
     DateOnly ScheduledOn,
     DateOnly OriginallyScheduledOn,
     string Status,
@@ -72,8 +72,8 @@ public sealed record StudyPlanWeekSummary(
     int CompletedTasks,
     int PlannedTasks,
     int SkippedTasks,
-    int CompletedMinutes,
-    int PlannedMinutes,
+    decimal CompletedMinutes,
+    decimal PlannedMinutes,
     int ActiveDays,
     List<StudyPlanSkillSummary> Skills,
     string? NextFocusKind);

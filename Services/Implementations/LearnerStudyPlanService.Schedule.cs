@@ -6,14 +6,14 @@ namespace JCAP.Services.Implementations;
 
 public sealed partial class LearnerStudyPlanService
 {
-    private static readonly Dictionary<string, (string Title, int Minutes)> Activities = new(StringComparer.Ordinal)
+    private static readonly Dictionary<string, (string Title, decimal Minutes)> Activities = new(StringComparer.Ordinal)
     {
-        ["vocabulary"] = ("Ôn từ vựng", 5),
-        ["grammar"] = ("Ôn mẫu ngữ pháp", 5),
-        ["flashcard"] = ("Ôn bằng flashcard", 10),
+        ["vocabulary"] = ("Ôn từ vựng", 0.5m),
+        ["grammar"] = ("Ôn mẫu ngữ pháp", 1),
+        ["flashcard"] = ("Ôn bằng flashcard", 5),
         ["quiz"] = ("Tự kiểm tra bằng quiz", 10),
         ["conversation"] = ("Luyện hội thoại AI", 15),
-        ["shadowing"] = ("Luyện Shadowing", 12)
+        ["shadowing"] = ("Luyện Shadowing", 5)
     };
 
     private async Task GenerateDaysAsync(
@@ -39,19 +39,24 @@ public sealed partial class LearnerStudyPlanService
         foreach (var day in days)
         {
             var sameDay = week.Tasks.Where(task => task.ScheduledOn == day && task.SkippedAt == null).ToList();
-            int budget = plan.MinutesPerDay - sameDay.Sum(task => task.EstimatedMinutes);
-            var scheduled = sameDay.Select(task => task.Kind).ToHashSet(StringComparer.Ordinal);
+            decimal budget = plan.MinutesPerDay - sameDay.Sum(task => task.EstimatedMinutes);
+            var dailyCounts = sameDay.GroupBy(task => task.Kind).ToDictionary(group => group.Key, group => group.Count());
+            var dailyItems = sameDay.Select(task => (task.Kind, task.ContentId)).ToHashSet();
 
-            for (int slot = sameDay.Count; slot < MaxTasksInDay; slot++)
+            while (budget > 0)
             {
-                var kind = order.Where(item => !scheduled.Contains(item) && Activities[item].Minutes <= budget)
+                var kind = order.Where(item => Activities[item].Minutes <= budget
+                        && dailyCounts.GetValueOrDefault(item) < (item switch { "vocabulary" => 10, "grammar" => 5, _ => 1 })
+                        && (dailyCounts.GetValueOrDefault(item) == 0 || pool[item].Any(candidate => !dailyItems.Contains((item, candidate.ContentId)))))
                     .OrderBy(item => weeklyCount[item] - (item == preferredSkill ? 1 : 0))
                     .ThenByDescending(item => pool[item].Any(candidate => candidate.UsesRecommendation))
                     .FirstOrDefault();
                 if (kind == null)
                     break;
 
-                var candidate = ChooseCandidate(kind, pool, used, plan.TargetLevel);
+                var candidate = pool[kind].FirstOrDefault(item => !used.Contains((kind, item.ContentId)))
+                    ?? pool[kind].FirstOrDefault(item => !dailyItems.Contains((kind, item.ContentId)))
+                    ?? ChooseCandidate(kind, pool, used, plan.TargetLevel);
                 var task = new LearnerStudyTask
                 {
                     Id = Guid.NewGuid(),
@@ -63,7 +68,8 @@ public sealed partial class LearnerStudyPlanService
                 AssignActivity(task, candidate);
                 week.Tasks.Add(task);
                 weeklyCount[kind]++;
-                scheduled.Add(kind);
+                dailyCounts[kind] = dailyCounts.GetValueOrDefault(kind) + 1;
+                dailyItems.Add((kind, candidate.ContentId));
                 budget -= task.EstimatedMinutes;
                 used.Add((kind, candidate.ContentId));
             }
@@ -83,7 +89,7 @@ public sealed partial class LearnerStudyPlanService
         var keepWords = pool["vocabulary"].Select(item => item.ContentId!.Value).ToArray();
         var words = await LearnerLearningService.VisibleVocabulary(db)
             .Where(item => (item.JLPTLevel ?? "N5") == level && !keepWords.Contains(item.Id))
-            .OrderBy(item => item.Id).Take(8)
+            .OrderBy(item => item.Id).Take(10)
             .Select(item => new { item.Id, item.Word }).ToListAsync(ct);
         pool["vocabulary"].AddRange(words.Select(item =>
             new PlannedActivity("vocabulary", $"Ôn từ {item.Word}", "Từ vựng theo trình độ trong kế hoạch.", level, item.Id, false)));

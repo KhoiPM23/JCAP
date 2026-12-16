@@ -224,8 +224,8 @@ export function StudyPlanView() {
                 </label>
                 {active === 'schedule' && activeWeek && summary && (
                   <div className="sp-week-progress">
-                    <span>{summary.completedTasks}/{summary.plannedTasks} việc đã xong</span>
-                    <progress max={Math.max(1, summary.plannedTasks)} value={summary.completedTasks} aria-label="Tiến độ tuần" />
+                    <span>{summary.completedMinutes}/{summary.plannedMinutes} phút kế hoạch</span>
+                    <progress max={Math.max(1, summary.plannedMinutes)} value={summary.completedMinutes} aria-label="Tiến độ tuần" />
                   </div>
                 )}
               </div>
@@ -262,7 +262,7 @@ export function StudyPlanView() {
       )}
 
       {taskEdit && activeWeek && data && (
-        <TaskEditDialog key={taskEdit.action === 'add' ? `add-${taskEdit.date}` : `${taskEdit.task.id}-${taskEdit.action}`} edit={taskEdit} week={activeWeek} today={data.today}
+        <TaskEditDialog key={taskEdit.action === 'add' ? `add-${taskEdit.date}` : `${taskEdit.task.id}-${taskEdit.action}`} edit={taskEdit} budget={prefs?.minutesPerDay ?? 30} week={activeWeek} today={data.today}
           busy={busy} error={actionError} onSave={changeTask} onClose={() => setTaskEdit(null)} />
       )}
     </div>

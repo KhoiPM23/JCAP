@@ -26,7 +26,7 @@ public sealed class LearnerStudyPlanServiceTests
         Assert.Equal(MondayDate, week.StartsOn);
         Assert.Equal(new[] { MondayDate, MondayDate.AddDays(2), MondayDate.AddDays(4) },
             week.Days.Where(day => day.Tasks.Count > 0).Select(day => day.Date));
-        Assert.All(week.Days, day => Assert.InRange(day.Tasks.Sum(task => task.EstimatedMinutes), 0, 25));
+        Assert.All(week.Days, day => Assert.InRange(day.Tasks.Sum(task => task.EstimatedMinutes), 0m, 30m));
         var task = week.Days[0].Tasks.First();
         var moved = await service.ChangeTaskAsync(Learner, task.Id, new(created.Preferences!.Revision, "move", MondayDate.AddDays(1), null), Ct);
         var afterMove = Assert.Single(moved.Week!.Days[1].Tasks);
@@ -246,7 +246,7 @@ public sealed class LearnerStudyPlanServiceTests
         new(db, new LearningRecommendationService(db), clock ?? new StudyClock(Monday));
 
     internal static SaveStudyPlanRequest Preferences(Guid? revision = null) =>
-        new(revision, "balanced", "N5", null, 25, [1, 3, 5], false);
+        new(revision, "balanced", "N5", null, 30, [1, 3, 5], false);
 
     private static FlashcardQuizAttempt AnsweredQuiz(string userId, DateTime at, int topic, int score) =>
         new() { UserId = userId, CompletedAt = at, TopicId = topic, CorrectCount = 1, TotalQuestions = 1, ScorePercent = score };

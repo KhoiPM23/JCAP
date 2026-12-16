@@ -37,7 +37,7 @@ public sealed class LearnerStudyTask
     public string Level { get; set; } = string.Empty;
     public int? ContentId { get; set; }
     public bool UsesRecommendation { get; set; }
-    public int EstimatedMinutes { get; set; }
+    public decimal EstimatedMinutes { get; set; }
     public DateTime EligibleFrom { get; set; }
     public DateTime? EditedAt { get; set; }
     public DateTime? SkippedAt { get; set; }

@@ -6,9 +6,6 @@ namespace JCAP.Services.Implementations;
 
 public sealed partial class LearnerStudyPlanService
 {
-    private const int CarryOverWeeks = 4;
-    private const int CarryOverLimit = 6;
-    private const int BacklogLimit = 24;
     private const string CarriedOutAction = "carried-out";
     private const string CarriedInAction = "carried-in";
 
@@ -35,8 +32,8 @@ public sealed partial class LearnerStudyPlanService
             throw StudyPlanError.Conflict();
 
         var ids = request.CarryOverTaskIds ?? [];
-        if (ids.Length > CarryOverLimit || ids.Any(id => id == Guid.Empty) || ids.Distinct().Count() != ids.Length)
-            throw StudyPlanError.Invalid("Chọn tối đa sáu việc khác nhau để chuyển sang tuần tới.");
+        if (ids.Any(id => id == Guid.Empty) || ids.Distinct().Count() != ids.Length)
+            throw StudyPlanError.Invalid("Chọn các việc khác nhau để chuyển sang tuần tới.");
 
         var plan = await FindPlanAsync(userId, ct) ?? throw StudyPlanError.Invalid("Bạn cần tạo kế hoạch trước.");
         if (request.Revision != plan.Revision)
@@ -57,8 +54,8 @@ public sealed partial class LearnerStudyPlanService
         var start = current.AddDays(7);
         var week = existing ?? NewWeek(plan, start);
         var oldTasks = previous.SelectMany(entry => entry.Tasks).ToList();
-        var backlog = oldTasks.Where(task => task.ScheduledOn < today && IsUnfinished(task))
-            .OrderByDescending(task => task.ScheduledOn).ThenBy(task => task.Id).Take(BacklogLimit).ToList();
+        var backlog = oldTasks.Where(task => task.ScheduledOn < today && task.OriginallyScheduledOn >= current && IsUnfinished(task))
+            .OrderByDescending(task => task.ScheduledOn).ThenBy(task => task.Id).ToList();
         var selected = backlog.Where(task => ids.Contains(task.Id)).OrderBy(task => task.ScheduledOn).ToList();
         var placed = new List<Guid>();
         var unplaced = new List<StudyCarryOverRejection>();
@@ -91,7 +88,7 @@ public sealed partial class LearnerStudyPlanService
 
             var copy = new LearnerStudyTask
             {
-                Id = Guid.NewGuid(), WeekId = week.Id, ScheduledOn = date.Value, OriginallyScheduledOn = date.Value,
+                Id = Guid.NewGuid(), WeekId = week.Id, ScheduledOn = date.Value, OriginallyScheduledOn = task.OriginallyScheduledOn,
                 EligibleFrom = StartUtc(date.Value), EditedAt = now
             };
             var activity = options?.Single() ?? new PlannedActivity(
@@ -152,9 +149,8 @@ public sealed partial class LearnerStudyPlanService
     private async Task<List<LearnerStudyWeek>> LoadBacklogWeeksAsync(Guid planId, DateOnly today, CancellationToken ct, bool readOnly)
     {
         var current = Monday(today);
-        var since = current.AddDays(-7 * CarryOverWeeks);
         var query = db.LearnerStudyWeeks.AsSplitQuery().Where(week => week.PlanId == planId
-            && week.StartsOn >= since && week.StartsOn <= current);
+            && week.StartsOn == current);
         if (readOnly)
             query = query.AsNoTracking();
         return await query.Include(week => week.Tasks).ThenInclude(task => task.Changes).ToListAsync(ct);

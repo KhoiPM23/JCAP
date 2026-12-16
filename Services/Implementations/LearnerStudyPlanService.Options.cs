@@ -43,8 +43,6 @@ public sealed partial class LearnerStudyPlanService
             throw StudyPlanError.Conflict();
         var week = await LoadWeekAsync(plan.Id, current, ct) ?? throw StudyPlanError.Invalid("Hãy tải lại tuần hiện tại.");
 
-        if (week.Tasks.Count(task => task.ScheduledOn == request.Date && task.SkippedAt == null) >= MaxTasksInDay)
-            throw StudyPlanError.Invalid("Ngày này đã có tối đa 4 việc.");
 
         var activity = await ResolveOptionAsync(userId, request.Kind, request.Option, plan.TargetLevel, ct);
         if (week.Tasks.Any(task => task.ScheduledOn == request.Date && task.Kind == activity.Kind

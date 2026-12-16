@@ -15,8 +15,8 @@ export const activities: Record<StudyKind, { name: string; icon: string }> = {
 export const goals: Record<StudyGoal, { title: string; summary: string; icon: string }> = {
   balanced: { title: 'Học đều', summary: 'Đan xen học liệu và luyện nói.', icon: 'balance' },
   conversation: { title: 'Giao tiếp', summary: 'Tập nói và phản xạ trong tình huống.', icon: 'forum' },
-  shadowing: { title: 'Nghe và nói theo', summary: 'Luyện bắt nhịp và đọc theo câu mẫu.', icon: 'record_voice_over' },
-  knowledge: { title: 'Kiến thức JLPT', summary: 'Ưu tiên từ vựng, ngữ pháp và tự kiểm tra.', icon: 'school' },
+  shadowing: { title: 'Phát âm và ngữ điệu', summary: 'Luyện bắt nhịp và đọc theo câu mẫu.', icon: 'record_voice_over' },
+  knowledge: { title: 'Kiến thức tiếng Nhật', summary: 'Ưu tiên từ vựng, ngữ pháp và tự kiểm tra.', icon: 'school' },
 };
 
 export const weekdays = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];

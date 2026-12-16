@@ -19,6 +19,7 @@ internal static class LearnerStudyPlanModelConfiguration
         plan.HasMany(entry => entry.Weeks).WithOne().HasForeignKey(entry => entry.PlanId).OnDelete(DeleteBehavior.Cascade);
 
         var task = builder.Entity<LearnerStudyTask>();
+        task.Property(entry => entry.EstimatedMinutes).HasPrecision(5, 1);
         task.HasIndex(entry => new { entry.WeekId, entry.ScheduledOn });
         task.HasIndex(entry => new { entry.WeekId, entry.EvidenceKey }).IsUnique().HasFilter("[EvidenceKey] IS NOT NULL");
         task.Property(entry => entry.Kind).HasMaxLength(24);

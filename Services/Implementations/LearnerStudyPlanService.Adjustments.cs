@@ -74,7 +74,7 @@ public sealed partial class LearnerStudyPlanService
         if (latest == null)
             return result;
 
-        if (latest.Score < 65 && !WasAppliedSince(week, "reinforce", latest.CompletedAt!.Value))
+        if (latest.Score < 60 && !WasAppliedSince(week, "reinforce", latest.CompletedAt!.Value))
         {
             var room = FindRoom(plan, week, today, latest.EstimatedMinutes, latest.Kind, latest.ContentId);
             var swap = room == null ? FindReplaceable(week, latest, today, requireDifferentContent: true) : null;
@@ -88,20 +88,20 @@ public sealed partial class LearnerStudyPlanService
         {
             var recent = byMostRecentScore.Where(task => task.Kind == latest.Kind && task.Level == latest.Level).Take(2).ToList();
             var next = latest.Level == "N5" ? "N4" : "N3";
-            if (recent.Count == 2 && recent.All(task => task.Score >= 85) && !WasAppliedSince(week, "stretch", latest.CompletedAt!.Value))
+            if (recent.Count == 2 && recent.All(task => task.Score > 80) && !WasAppliedSince(week, "stretch", latest.CompletedAt!.Value))
             {
                 var room = FindRoom(plan, week, today, latest.EstimatedMinutes, latest.Kind, null);
                 var swap = room == null ? FindReplaceable(week, latest, today, requireDifferentContent: false) : null;
                 if ((room ?? swap?.ScheduledOn) is { } stretch)
                     result.Add(new("stretch", latest.Id, stretch, latest.Kind, next, $"Thử một bài {next}",
-                        $"Hai lượt luyện {latest.Level} gần nhất của hoạt động này đều đạt ít nhất 85/100.", swap?.Id, swap?.Title));
+                        $"Hai lượt luyện {latest.Level} gần nhất của hoạt động này đều đạt trên 80/100.", swap?.Id, swap?.Title));
             }
         }
         return result;
     }
 
     private static DateOnly? FindRoom(
-        LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly today, int minutes, string kind, int? contentId)
+        LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly today, decimal minutes, string kind, int? contentId)
     {
         foreach (var day in Enumerable.Range(0, 7).Select(week.StartsOn.AddDays)
             .Where(date => date >= today && Preferred(week.PreferredDayMask, date)))
@@ -109,7 +109,7 @@ public sealed partial class LearnerStudyPlanService
             var tasks = week.Tasks.Where(task => task.ScheduledOn == day && task.SkippedAt == null).ToList();
             bool repeats = contentId.HasValue && tasks.Any(task =>
                 task.CompletedAt == null && task.Kind == kind && task.ContentId == contentId);
-            if (tasks.Count < MaxTasksInDay && !repeats && tasks.Sum(task => task.EstimatedMinutes) + minutes <= plan.MinutesPerDay)
+            if (!repeats && tasks.Sum(task => task.EstimatedMinutes) + minutes <= plan.MinutesPerDay)
                 return day;
         }
         return null;

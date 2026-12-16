@@ -6,7 +6,7 @@ import type { StudyWeekOutlook } from '../../../types/studyPlan';
 import { LevelBadge, useLearningResource } from '../LearningShared';
 import { activities, dayLabel, shortDate } from './studyPlanPresentation';
 
-const carryLimit = 6;
+
 
 export function StudyPlanUpcoming({ onSaved }: { onSaved: () => void }) {
   const { data, loading, error, reload } = useLearningResource<StudyWeekOutlook>('plan/next-week');
@@ -31,7 +31,7 @@ export function StudyPlanUpcoming({ onSaved }: { onSaved: () => void }) {
     setFailure('');
     setSelected(current => current.includes(id)
       ? current.filter(value => value !== id)
-      : current.length < carryLimit ? [...current, id] : current);
+      : [...current, id]);
   }
 
   async function send(mode: 'preview' | 'save') {
@@ -100,8 +100,8 @@ export function StudyPlanUpcoming({ onSaved }: { onSaved: () => void }) {
       <section className="sp-agenda" aria-labelledby="sp-backlog-title">
         <header className="sp-section-header">
           <div><h2 id="sp-backlog-title">Việc có thể chuyển</h2>
-            <p>Chọn tối đa {carryLimit} việc quá lịch từ tuần này và bốn tuần trước.</p></div>
-          <span className="sp-small-count">{selected.length}/{carryLimit} đã chọn</span>
+            <p>Chọn bài còn dở của tuần này để xếp vào thời gian trống tuần tới.</p></div>
+          <span className="sp-small-count">{selected.length} đã chọn</span>
         </header>
         {base.backlog.length > 0 && <>
           <label className="sp-field sp-backlog-filter"><span>Loại hoạt động</span>
@@ -115,7 +115,7 @@ export function StudyPlanUpcoming({ onSaved }: { onSaved: () => void }) {
               <li key={task.id}>
                 <label>
                   <input type="checkbox" checked={selected.includes(task.id)} onChange={() => toggle(task.id)}
-                    disabled={Boolean(busy) || (selected.length >= carryLimit && !selected.includes(task.id))} />
+                    disabled={Boolean(busy)} />
                   <span><strong>{task.title}</strong>
                     <small>{activities[task.kind].name} · Hạn cũ {shortDate(task.dueDate)} · {task.minutes} phút</small>
                     {rejected.has(task.id) && <small className="sp-backlog-warning">{rejected.get(task.id)}</small>}

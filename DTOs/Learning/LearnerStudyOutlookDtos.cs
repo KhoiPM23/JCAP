@@ -30,9 +30,9 @@ public sealed record StudyWeekOutlookDay(
     DateOnly Date, bool IsPreferredDay, List<StudyWeekOutlookTask> Tasks);
 
 public sealed record StudyWeekOutlookTask(
-    Guid Id, string Kind, string Title, string Reason, string Level, int Minutes, bool IsCarriedIn);
+    Guid Id, string Kind, string Title, string Reason, string Level, decimal Minutes, bool IsCarriedIn);
 
 public sealed record StudyCarryOverTask(
-    Guid Id, string Kind, string Title, string Level, DateOnly DueDate, int Minutes);
+    Guid Id, string Kind, string Title, string Level, DateOnly DueDate, decimal Minutes);
 
 public sealed record StudyCarryOverRejection(Guid TaskId, string Reason);

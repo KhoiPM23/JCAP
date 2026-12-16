@@ -43,14 +43,24 @@ export function StudyPlanSchedule({ week, today, selectedDate, onDay, onEdit }: 
           </div>
           <div className="sp-hero-actions">
             {day.date !== today && week.editable && <Button variant="ghost" size="sm" onClick={() => onDay(today)}>Về hôm nay</Button>}
-            {week.editable && day.date >= today && day.tasks.filter(task => task.status !== 'skipped').length < 4 && (
+            {week.editable && day.date >= today && (
               <Button variant="secondary" size="sm" icon="add" onClick={() => onEdit({ action: 'add', date: day.date })}>Thêm việc học</Button>
             )}
           </div>
         </header>
         {day.tasks.length > 0 ? (
           <ul className="sp-task-list">
-            {day.tasks.map(task => <TaskCard key={task.id} task={task} today={today} editable={week.editable} onEdit={onEdit} />)}
+            {day.tasks.filter(task => task.kind !== 'vocabulary' && task.kind !== 'grammar').map(task => <TaskCard key={task.id} task={task} today={today} editable={week.editable} onEdit={onEdit} />)}
+            {(['vocabulary', 'grammar'] as const).map(kind => {
+              const items = day.tasks.filter(task => task.kind === kind && task.status !== 'skipped' && task.status !== 'carried');
+              const completed = items.filter(task => task.status === 'completed').length;
+              const next = items.find(task => task.status === 'planned' || task.status === 'overdue');
+              const all = day.tasks.filter(task => task.kind === kind);
+              if (!all.length) return null;
+              return <li key={kind}><details className="sp-reading-group"><summary>{activities[kind].name} · {completed}/{items.length} · {items.reduce((sum, item) => sum + item.estimatedMinutes, 0)} phút</summary>
+                <ul className="sp-task-list">{all.map(task => <TaskCard key={task.id} task={task} today={today} editable={week.editable} onEdit={onEdit} />)}</ul></details>
+                {next && week.editable && day.date <= today && <Link className="jc-btn jc-btn--secondary jc-btn--sm" to={taskLocation(next).to} state={taskLocation(next).state}>Tiếp tục {kind === 'grammar' ? 'ngữ pháp' : 'từ vựng'}</Link>}</li>;
+            })}
           </ul>
         ) : (
           <div className="sp-empty-inline">
@@ -174,8 +184,9 @@ const labels: Record<TaskEdit['action'], { title: string; confirm: string; help:
   reviewed: { title: 'Xác nhận đã đọc', confirm: 'Đánh dấu đã đọc', help: 'Xác nhận này tính vào kế hoạch học. Kết quả ôn tập vẫn phụ thuộc vào bài bạn làm trong Flashcard hoặc Quiz.' },
 };
 
-export function TaskEditDialog({ edit, week, today, busy, error, onSave, onClose }: {
+export function TaskEditDialog({ edit, budget, week, today, busy, error, onSave, onClose }: {
   edit: TaskEdit;
+  budget: number;
   week: StudyWeek;
   today: string;
   busy: boolean;
@@ -186,8 +197,7 @@ export function TaskEditDialog({ edit, week, today, busy, error, onSave, onClose
   const panel = useRef<HTMLDialogElement>(null);
   const task = edit.action === 'add' ? null : edit.task;
   const choosesActivity = edit.action === 'add' || edit.action === 'replace';
-  const choices = week.days.filter(day => day.date >= today && day.date !== task?.scheduledOn
-    && day.tasks.filter(entry => entry.status !== 'skipped').length < 4);
+  const choices = week.days.filter(day => day.date >= today && day.date !== task?.scheduledOn);
   const [date, setDate] = useState(edit.action === 'add' ? edit.date : choices[0]?.date ?? '');
   const [kind, setKind] = useState<StudyKind>(task?.kind ?? 'vocabulary');
   const [option, setOption] = useState<StudyActivityOption | null>(null);
@@ -223,12 +233,13 @@ export function TaskEditDialog({ edit, week, today, busy, error, onSave, onClose
         {edit.action === 'move' && (
           <label className="sp-field"><span>Ngày mới</span>
             {choices.length ? <select value={date} disabled={busy} onChange={event => setDate(event.target.value)}>
-              {choices.map(day => <option key={day.date} value={day.date}>{dayLabel(day.date, { weekday: 'long', day: 'numeric', month: 'numeric' })}</option>)}
+              {choices.map(day => <option key={day.date} value={day.date}>{dayLabel(day.date, { weekday: 'long', day: 'numeric', month: 'numeric' })} · {day.tasks.filter(entry => entry.status !== 'skipped' && entry.status !== 'carried').reduce((sum, entry) => sum + entry.estimatedMinutes, task?.estimatedMinutes ?? 0)} phút · mục tiêu {budget} phút</option>)}
             </select> : <small>Tuần này không còn ngày phù hợp.</small>}
           </label>
         )}
         {choosesActivity && <StudyPlanActivityPicker kind={kind} selected={option?.key ?? ''} disabled={busy}
           onKind={value => { setKind(value); setOption(null); }} onSelect={setOption} />}
+        {edit.action === 'add' && option && <p aria-live="polite">Sau khi thêm: {(week.days.find(day => day.date === date)?.tasks ?? []).filter(item => item.status !== 'skipped' && item.status !== 'carried').reduce((sum, item) => sum + item.estimatedMinutes, option.estimatedMinutes)} phút · mục tiêu {budget} phút</p>}
         {error && <p className="sp-error" role="alert">{error}</p>}
         <footer>
           <Button type="button" variant="ghost" disabled={busy} onClick={onClose}>Hủy</Button>

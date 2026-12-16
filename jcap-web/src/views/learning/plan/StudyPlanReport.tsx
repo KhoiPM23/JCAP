@@ -6,7 +6,7 @@ const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 });
 
 export function StudyPlanReport({ week }: { week: StudyWeek }) {
   const report = week.summary;
-  const completion = report.plannedTasks > 0 ? Math.round(100 * report.completedTasks / report.plannedTasks) : 0;
+  const completion = report.plannedMinutes > 0 ? Math.round(100 * report.completedMinutes / report.plannedMinutes) : 0;
   return (
     <div className="sp-report">
       <div className="sp-report-tiles">
