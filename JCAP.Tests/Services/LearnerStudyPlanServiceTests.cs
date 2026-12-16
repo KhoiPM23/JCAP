@@ -143,6 +143,80 @@ public sealed class LearnerStudyPlanServiceTests
     }
 
     [Fact]
+    public async Task PreviewIsReadOnlyAndSavedCarryOverIsUsableWhenTheNewWeekBegins()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        var opening = await service.SavePreferencesAsync(Learner, Preferences(), Ct);
+        var due = opening.Week!.Days[0].Tasks.First();
+        clock.Now = Monday.AddDays(1);
+
+        var basePreview = await service.GetUpcomingAsync(Learner, Ct);
+        Assert.False(basePreview.IsSaved);
+        Assert.Equal(MondayDate.AddDays(7), basePreview.StartsOn);
+        Assert.Contains(basePreview.Backlog, item => item.Id == due.Id);
+        var request = new PrepareStudyWeekRequest(basePreview.Revision, basePreview.StartsOn, [due.Id], Rebuild: false);
+
+        var preview = await service.PrepareUpcomingAsync(Learner, request, save: false, Ct);
+        Assert.Equal(due.Id, Assert.Single(preview.PlacedCarryOverIds));
+        Assert.Single(preview.Days.SelectMany(day => day.Tasks), task => task.IsCarriedIn);
+        Assert.Equal(1, await db.LearnerStudyWeeks.CountAsync());
+        Assert.Empty(await db.Set<LearnerStudyTaskChange>().ToListAsync());
+
+        var saved = await service.PrepareUpcomingAsync(Learner, request, save: true, Ct);
+        Assert.True(saved.IsSaved);
+        Assert.Equal(due.Id, Assert.Single(saved.PlacedCarryOverIds));
+        Assert.DoesNotContain(saved.Backlog, item => item.Id == due.Id);
+        var originalWeek = await service.GetDashboardAsync(Learner, MondayDate, Ct);
+        Assert.Equal("carried", Assert.Single(originalWeek.Week!.Days[0].Tasks, task => task.Id == due.Id).Status);
+        Assert.Equal(409, (await Assert.ThrowsAsync<StudyPlanError>(() =>
+            service.PrepareUpcomingAsync(Learner, request, save: true, Ct))).Status);
+
+        var nextWeek = await service.GetDashboardAsync(Learner, saved.StartsOn, Ct);
+        Assert.False(nextWeek.Week!.Editable);
+        var copy = Assert.Single(saved.Days.SelectMany(day => day.Tasks), task => task.IsCarriedIn);
+        clock.Now = Monday.AddDays(7);
+        var reopened = await service.SyncAsync(Learner, Ct);
+        Assert.True(reopened.Week!.Editable);
+        Assert.Contains(reopened.Week.Days.SelectMany(day => day.Tasks), task => task.Id == copy.Id);
+        Assert.Equal(2, await db.LearnerStudyWeeks.CountAsync());
+    }
+
+    [Fact]
+    public async Task TracksPlanCompletionsAndPracticeOutsideThePlanAcrossVietnameseWeeks()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        await service.SavePreferencesAsync(Learner, Preferences(), Ct);
+        var week = await db.LearnerStudyWeeks.Include(entry => entry.Tasks).SingleAsync();
+        db.LearnerStudyTasks.RemoveRange(week.Tasks.ToArray());
+        var task = TaskFor(week, "vocabulary", 44);
+        task.CompletedAt = Monday.AddHours(1).UtcDateTime;
+        task.EvidenceKey = $"manual:{task.Id:N}";
+        db.LearnerStudyTasks.Add(task);
+        db.FlashcardQuizAttempts.AddRange(
+            AnsweredQuiz(Learner, Monday.AddDays(-1).UtcDateTime, 9, 60),
+            AnsweredQuiz(Learner, Monday.AddDays(1).UtcDateTime, 9, 86),
+            AnsweredQuiz("other", Monday.AddDays(2).UtcDateTime, 9, 100));
+        await db.SaveChangesAsync();
+        clock.Now = Monday.AddDays(2);
+
+        var trajectory = await service.GetTrajectoryAsync(Learner, 4, Ct);
+        Assert.Equal(4, trajectory.Timeline.Count);
+        Assert.Equal(3, trajectory.ActiveDays);
+        Assert.Equal(2, trajectory.CurrentWeekStreak);
+        Assert.Equal(1, trajectory.Completed);
+        Assert.Equal(2, trajectory.TotalPracticeSessions);
+        var quiz = Assert.Single(trajectory.Skills, skill => skill.Kind == "quiz");
+        Assert.Equal(73, quiz.AverageScore);
+        Assert.Equal(2, quiz.ScoreSamples);
+        Assert.Equal(MondayDate.AddDays(1), Assert.Single(trajectory.Calendar, day => day.Date == MondayDate.AddDays(1)).Date);
+        await Assert.ThrowsAsync<StudyPlanError>(() => service.GetTrajectoryAsync(Learner, 7, Ct));
+    }
+
+    [Fact]
     public async Task ShowsRecentRepairsAndDoesNotRevealAnotherLearnersAnswers()
     {
         await using var db = Context();
@@ -155,8 +229,11 @@ public sealed class LearnerStudyPlanServiceTests
         await db.SaveChangesAsync();
 
         Assert.Empty((await service.GetNotebookAsync(Learner, "pending", null, null, 1, Ct)).Items);
-        var reviewed = await service.GetNotebookAsync(Learner, "reviewed", "vocabulary", "ve tau", 1, Ct);
-        Assert.Equal(1, Assert.Single(reviewed.Items).Id);
+        var reviewed = await service.GetNotebookAsync(Learner, "reviewed", "vocabulary", "ve tau", 1, Ct, source: "quiz", level: "N5");
+        var repaired = Assert.Single(reviewed.Items);
+        Assert.Equal(1, repaired.Id);
+        Assert.Equal("quiz", Assert.Single(repaired.Sources));
+        Assert.Empty((await service.GetNotebookAsync(Learner, "reviewed", null, null, 1, Ct, source: "flashcard")).Items);
         var history = await service.GetNotebookHistoryAsync(Learner, "vocabulary", 1, Ct);
         Assert.Equal(new[] { "vé tàu", "sách" }, history.Select(entry => entry.UserAnswer));
         Assert.DoesNotContain(history, entry => entry.UserAnswer == "unrelated");

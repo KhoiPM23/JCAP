@@ -16,8 +16,8 @@ public sealed partial class LearnerStudyPlanService(
         var today = LocalDate(clock.GetUtcNow().UtcDateTime);
         var currentWeek = Monday(today);
         var requested = weekStart ?? currentWeek;
-        if (requested > currentWeek || requested.DayOfWeek != DayOfWeek.Monday || requested < new DateOnly(2020, 1, 6))
-            throw StudyPlanError.Invalid("Hãy chọn một tuần đã bắt đầu.");
+        if (requested > currentWeek.AddDays(7) || requested.DayOfWeek != DayOfWeek.Monday || requested < new DateOnly(2020, 1, 6))
+            throw StudyPlanError.Invalid("Chọn một tuần đã qua, tuần hiện tại hoặc tuần tới.");
 
         var plan = await db.LearnerStudyPlans.AsNoTracking().SingleOrDefaultAsync(entry => entry.UserId == userId, cancellationToken);
         return await DashboardAsync(plan, today, requested, cancellationToken);
@@ -33,7 +33,7 @@ public sealed partial class LearnerStudyPlanService(
             return new(today, current, null, [], null);
 
         var week = await LoadWeekAsync(plan.Id, current, cancellationToken);
-        var pastWeeks = await db.LearnerStudyWeeks.AsSplitQuery().Include(entry => entry.Tasks)
+        var pastWeeks = await db.LearnerStudyWeeks.AsSplitQuery().Include(entry => entry.Tasks).ThenInclude(task => task.Changes)
             .Where(entry => entry.PlanId == plan.Id && entry.StartsOn < current && !entry.IsClosed)
             .ToListAsync(cancellationToken);
         bool changed = await ReconcileWeeksAsync(userId, week == null ? pastWeeks : [week, .. pastWeeks], today, cancellationToken);
@@ -205,6 +205,8 @@ public sealed partial class LearnerStudyPlanService(
     {
         if (task.SkippedAt.HasValue)
             throw StudyPlanError.Invalid("Hãy khôi phục việc này trước khi chỉnh sửa.");
+        if (IsCarriedOver(task))
+            throw StudyPlanError.Invalid("Việc này đã được chuyển sang tuần khác.");
     }
 
     private static string Limit(string value, int length) => value.Length <= length ? value : value[..(length - 1)] + "…";

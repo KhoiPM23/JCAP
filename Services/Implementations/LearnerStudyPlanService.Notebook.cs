@@ -12,9 +12,11 @@ public sealed partial class LearnerStudyPlanService
     private const int ReviewedWindowDays = 90;
 
     public async Task<StudyNotebookPage> GetNotebookAsync(string userId, string? status, string? kind,
-        string? query, int page, CancellationToken ct)
+        string? query, int page, CancellationToken ct, string? source = null, string? level = null)
     {
         if (status is not (null or "pending" or "reviewed") || kind is not (null or "vocabulary" or "grammar")
+            || source is not (null or "quiz" or "flashcard" or "conversation")
+            || level is not (null or "N5" or "N4" or "N3" or "N2" or "N1")
             || page < 1 || query?.Length > 120)
             throw StudyPlanError.Invalid("Bộ lọc sổ lỗi chưa hợp lệ.");
 
@@ -25,10 +27,12 @@ public sealed partial class LearnerStudyPlanService
                 entry.IsGrammar ? "grammar" : "vocabulary", entry.Recommendation.Id, entry.Recommendation.Text,
                 entry.Recommendation.Reading, entry.Recommendation.Meaning, entry.Recommendation.JlptLevel,
                 entry.Recommendation.Reason, entry.Recommendation.LearnerSentence, entry.Recommendation.SuggestedSentence,
-                entry.Recommendation.ConversationResultId, null)).ToList();
+                entry.Recommendation.ConversationResultId, null,
+                entry.Recommendation.MistakeSources, entry.Recommendation.OutstandingMistakes)).ToList();
 
         var keyword = query?.Trim();
-        var results = available.Where(item => kind == null || item.Kind == kind)
+        var results = available.Where(item => (kind == null || item.Kind == kind)
+                && (level == null || item.Level == level) && (source == null || item.Sources.Contains(source)))
             .Where(item => string.IsNullOrEmpty(keyword)
                 || MatchesNotebookKeyword(item.Text, keyword) || MatchesNotebookKeyword(item.Meaning, keyword)
                 || (item.Reading != null && MatchesNotebookKeyword(item.Reading, keyword))).ToList();
@@ -82,13 +86,13 @@ public sealed partial class LearnerStudyPlanService
             .Where(item => item.UserId == userId && !item.IsSkipped && item.AnsweredAt >= since)
             .GroupBy(item => new { item.VocabularyId, item.GrammarId, item.IsCorrect })
             .Select(group => new { group.Key.VocabularyId, group.Key.GrammarId,
-                IsSuccess = group.Key.IsCorrect, At = group.Max(item => item.AnsweredAt) }).ToListAsync(ct);
+                IsSuccess = group.Key.IsCorrect, At = group.Max(item => item.AnsweredAt), Source = "quiz" }).ToListAsync(ct);
         var review = await db.FlashcardReviewLogs.AsNoTracking()
             .Where(item => item.UserId == userId && !item.Session.IsExtraPractice && item.ReviewedAt >= since
                 && (item.Rating == FlashcardRating.Again || item.Rating == FlashcardRating.Good || item.Rating == FlashcardRating.Easy))
             .GroupBy(item => new { item.VocabularyId, item.GrammarId, item.Rating })
             .Select(group => new { group.Key.VocabularyId, group.Key.GrammarId,
-                IsSuccess = group.Key.Rating != FlashcardRating.Again, At = group.Max(item => item.ReviewedAt) }).ToListAsync(ct);
+                IsSuccess = group.Key.Rating != FlashcardRating.Again, At = group.Max(item => item.ReviewedAt), Source = "flashcard" }).ToListAsync(ct);
 
         var corrections = await recommendations.GetNotebookConversationMistakesAsync(userId, ct);
         var conversation = corrections.Where(item => item.At >= since).Select(item => new
@@ -96,7 +100,8 @@ public sealed partial class LearnerStudyPlanService
             VocabularyId = item.IsGrammar ? (int?)null : item.ContentId,
             GrammarId = item.IsGrammar ? item.ContentId : (int?)null,
             IsSuccess = false,
-            item.At
+            item.At,
+            Source = "conversation"
         });
         var excluded = pending.Select(entry => (entry.IsGrammar, entry.Recommendation.Id)).ToHashSet();
         var repaired = quiz.Concat(review).Concat(conversation)
@@ -104,7 +109,9 @@ public sealed partial class LearnerStudyPlanService
             .GroupBy(item => (IsGrammar: item.GrammarId.HasValue, Id: (item.GrammarId ?? item.VocabularyId)!.Value))
             .Where(group => !excluded.Contains(group.Key) && group.Any(entry => !entry.IsSuccess)
                 && group.Any(entry => entry.IsSuccess && entry.At == group.Max(candidate => candidate.At)))
-            .ToDictionary(group => group.Key, group => Utc(group.Max(entry => entry.At)));
+            .ToDictionary(group => group.Key, group => (
+                At: Utc(group.Max(entry => entry.At)),
+                Sources: group.Where(entry => !entry.IsSuccess).Select(entry => entry.Source).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList()));
         var vocabulary = repaired.Keys.Where(key => !key.IsGrammar).Select(key => key.Id).ToArray();
         var grammar = repaired.Keys.Where(key => key.IsGrammar).Select(key => key.Id).ToArray();
 
@@ -114,9 +121,9 @@ public sealed partial class LearnerStudyPlanService
             .Select(item => new { item.Id, Text = item.Pattern, item.Reading, item.Meaning, item.JLPTLevel }).ToListAsync(ct);
 
         return words.Select(item => new StudyNotebookItem("vocabulary", item.Id, item.Text, item.Reading,
-                item.Meaning, item.JLPTLevel ?? "N5", "Đã trả lời đúng hoặc ôn thẻ thành công sau lần sai.", null, null, null, repaired[(false, item.Id)]))
+                item.Meaning, item.JLPTLevel ?? "N5", "Đã trả lời đúng hoặc ôn thẻ thành công sau lần sai.", null, null, null, repaired[(false, item.Id)].At, repaired[(false, item.Id)].Sources, null))
             .Concat(patterns.Select(item => new StudyNotebookItem("grammar", item.Id, item.Text, item.Reading,
-                item.Meaning, item.JLPTLevel ?? "N5", "Đã trả lời đúng hoặc ôn thẻ thành công sau lần sai.", null, null, null, repaired[(true, item.Id)])))
+                item.Meaning, item.JLPTLevel ?? "N5", "Đã trả lời đúng hoặc ôn thẻ thành công sau lần sai.", null, null, null, repaired[(true, item.Id)].At, repaired[(true, item.Id)].Sources, null)))
             .OrderByDescending(item => item.ReviewedAt).ThenBy(item => item.Kind).ThenBy(item => item.Id).ToList();
     }
 

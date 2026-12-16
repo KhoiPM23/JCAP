@@ -62,7 +62,7 @@ public sealed partial class LearnerStudyPlanService
     private static List<StudyPlanAdjustment> GetAdjustments(LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly today)
     {
         var result = new List<StudyPlanAdjustment>();
-        var due = week.Tasks.Where(task => task.CompletedAt == null && task.SkippedAt == null && task.ScheduledOn < today)
+        var due = week.Tasks.Where(task => IsUnfinished(task) && task.ScheduledOn < today)
             .OrderBy(task => task.ScheduledOn).ThenBy(task => task.Id).FirstOrDefault();
         if (due != null && FindRoom(plan, week, today, due.EstimatedMinutes, due.Kind, due.ContentId) is { } catchUp)
             result.Add(new("catch-up", due.Id, catchUp, due.Kind, due.Level, $"Dời «{due.Title}» để luyện bù",

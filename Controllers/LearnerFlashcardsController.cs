@@ -3,6 +3,7 @@ using System.Security.Claims;
 using System.Threading.Tasks;
 using JCAP.DTOs.Common;
 using JCAP.DTOs.Flashcard;
+using JCAP.Services.Implementations;
 using JCAP.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -109,7 +110,8 @@ namespace JCAP.Controllers
         [HttpGet("recommendation-cards")]
         [Authorize(Roles = JCAP.Data.Static.UserRoles.Learner)]
         public async Task<ActionResult<ApiResponse<List<FlashcardCardItemDto>>>> GetRecommendedQuizCards(
-            CancellationToken cancellationToken, [FromQuery] string? focusKind, [FromQuery] int? focusId)
+            CancellationToken cancellationToken, [FromQuery] string? focusKind, [FromQuery] int? focusId,
+            [FromQuery(Name = "card")] string[]? selectedCards)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (string.IsNullOrEmpty(userId))
@@ -122,10 +124,20 @@ namespace JCAP.Controllers
                     return BadRequest(ApiResponse<List<FlashcardCardItemDto>>.Fail("Mục cần ôn không hợp lệ."));
                 focusKey = focusKind == "grammar" ? $"g_{focusId}" : $"v_{focusId}";
             }
+            if (selectedCards is { Length: > 0 } &&
+                (focusKey != null || selectedCards.Length > FlashcardQuizService.RecommendationQuestionLimit || selectedCards.Any(card => !IsRecommendedCardKey(card))
+                    || selectedCards.Distinct(StringComparer.Ordinal).Count() != selectedCards.Length))
+                return BadRequest(ApiResponse<List<FlashcardCardItemDto>>.Fail("Hãy chọn tối đa 10 mục học liệu khác nhau."));
+
             Response.Headers.CacheControl = "no-store";
-            var cards = await _flashcardService.GetRecommendedQuizCardsAsync(userId, cancellationToken, focusKey);
+            var cards = await _flashcardService.GetRecommendedQuizCardsAsync(userId, cancellationToken, focusKey, selectedCards);
             return Ok(ApiResponse<List<FlashcardCardItemDto>>.Ok(cards));
         }
+
+        private static bool IsRecommendedCardKey(string? card) =>
+            card is { Length: >= 3 and <= 12 } && (card.StartsWith("v_", StringComparison.Ordinal) || card.StartsWith("g_", StringComparison.Ordinal))
+                && int.TryParse(card.AsSpan(2), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int id)
+                && id > 0 && card[2] != '0';
 
         /// <summary>
         /// UC-54 & UC-57: Bắt đầu một phiên học Flashcard (từ Bộ thẻ Topic, từ Bookmark, hoặc gom thẻ đến hạn DueReview).

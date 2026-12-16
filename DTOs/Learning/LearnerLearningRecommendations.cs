@@ -17,7 +17,9 @@ public sealed record LearnerContentRecommendation(
     string Reason,
     string? LearnerSentence,
     string? SuggestedSentence,
-    int? ConversationResultId);
+    int? ConversationResultId,
+    List<string> MistakeSources,
+    int OutstandingMistakes);
 
 public sealed record LearnerPracticeRecommendations<T>(
     string BaseLevel,

@@ -85,7 +85,8 @@ public sealed record StudyNotebookPage(List<StudyNotebookItem> Items, int Page, 
 
 public sealed record StudyNotebookItem(
     string Kind, int Id, string Text, string? Reading, string Meaning, string Level,
-    string Reason, string? LearnerSentence, string? SuggestedSentence, int? ConversationResultId, DateTime? ReviewedAt);
+    string Reason, string? LearnerSentence, string? SuggestedSentence, int? ConversationResultId, DateTime? ReviewedAt,
+    List<string> Sources, int? OutstandingMistakes);
 
 public sealed record StudyNotebookEvent(
     string Key, string Source, string Outcome, DateTime At, string? Prompt, string? UserAnswer, string? CorrectAnswer);

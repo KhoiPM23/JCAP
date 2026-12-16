@@ -136,6 +136,9 @@ public class LearnerFlashcardAndBookmarkServiceTests
         var focus = await service.GetRecommendedQuizCardsAsync(learner, CancellationToken.None, "v_309");
         Assert.Equal(309, Assert.Single(focus).ItemId);
         Assert.Empty(await service.GetRecommendedQuizCardsAsync("another-learner", CancellationToken.None, "v_309"));
+        var group = await service.GetRecommendedQuizCardsAsync(learner, CancellationToken.None,
+            selectedKeys: ["v_309", "g_201", "v_9999"]);
+        Assert.Equal(new[] { 309, 201 }, group.Select(item => item.ItemId));
         Assert.Empty(await db.FlashcardStudySessions.ToListAsync());
         Assert.Empty(await db.FlashcardReviewLogs.ToListAsync());
 

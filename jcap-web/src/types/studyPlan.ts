@@ -1,7 +1,7 @@
 export type StudyGoal = 'balanced' | 'conversation' | 'shadowing' | 'knowledge';
 export type StudyLevel = 'N5' | 'N4' | 'N3';
 export type StudyKind = 'vocabulary' | 'grammar' | 'flashcard' | 'quiz' | 'conversation' | 'shadowing';
-export type StudyTaskStatus = 'completed' | 'skipped' | 'overdue' | 'planned';
+export type StudyTaskStatus = 'completed' | 'skipped' | 'overdue' | 'planned' | 'carried';
 export type StudyTaskAction = 'move' | 'replace' | 'skip' | 'restore' | 'reviewed';
 
 export interface StudyPreferences {
@@ -19,7 +19,7 @@ export interface SaveStudyPreferences extends Omit<StudyPreferences, 'revision'>
 }
 
 export interface StudyTaskChange {
-  action: StudyTaskAction | 'add' | StudyPlanAdjustment['code'];
+  action: StudyTaskAction | 'add' | 'carried-in' | 'carried-out' | StudyPlanAdjustment['code'];
   detail: string;
   changedAt: string;
 }
@@ -98,6 +98,87 @@ export interface StudyWeek {
   days: StudyDay[];
   summary: StudyWeekSummary;
   adjustments: StudyPlanAdjustment[];
+}
+
+export interface StudyPlanTrajectoryData {
+  from: string;
+  through: string;
+  weeks: number;
+  activeDays: number;
+  currentWeekStreak: number;
+  bestWeekStreak: number;
+  completed: number;
+  planned: number;
+  totalPracticeSessions: number;
+  targetDate: string | null;
+  timeline: StudyTrajectoryWeek[];
+  calendar: StudyTrajectoryDay[];
+  skills: StudyTrajectorySkill[];
+  focus: { kind: StudyKind; reason: string } | null;
+}
+
+export interface StudyTrajectoryWeek {
+  startsOn: string;
+  isCurrent: boolean;
+  planned: number;
+  completed: number;
+  skipped: number;
+  carried: number;
+  activeDays: number;
+  practiceSessions: number;
+}
+
+export interface StudyTrajectoryDay {
+  date: string;
+  completed: number;
+  practiceSessions: number;
+}
+
+export interface StudyTrajectorySkill {
+  kind: StudyKind;
+  planned: number;
+  completed: number;
+  practiceSessions: number;
+  scoreSamples: number;
+  averageScore: number | null;
+  scores: { week: string; count: number; average: number | null }[];
+}
+
+export interface StudyWeekOutlook {
+  startsOn: string;
+  revision: string;
+  isSaved: boolean;
+  minutesPerDay: number;
+  days: { date: string; isPreferredDay: boolean; tasks: StudyWeekOutlookTask[] }[];
+  backlog: StudyCarryOverTask[];
+  placedCarryOverIds: string[];
+  unplaced: { taskId: string; reason: string }[];
+}
+
+export interface StudyWeekOutlookTask {
+  id: string;
+  kind: StudyKind;
+  title: string;
+  reason: string;
+  level: StudyLevel;
+  minutes: number;
+  isCarriedIn: boolean;
+}
+
+export interface StudyCarryOverTask {
+  id: string;
+  kind: StudyKind;
+  title: string;
+  level: StudyLevel;
+  dueDate: string;
+  minutes: number;
+}
+
+export interface PrepareStudyWeekRequest {
+  revision: string;
+  startsOn: string;
+  carryOverTaskIds: string[];
+  rebuild: boolean;
 }
 
 export interface StudyPlanAdjustment {

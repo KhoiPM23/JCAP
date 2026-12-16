@@ -21,7 +21,8 @@ namespace JCAP.Services.Interfaces
             int topicId,
             string contentType);
 
-        Task<List<FlashcardCardItemDto>> GetRecommendedQuizCardsAsync(string userId, CancellationToken cancellationToken, string? focusKey = null);
+        Task<List<FlashcardCardItemDto>> GetRecommendedQuizCardsAsync(string userId, CancellationToken cancellationToken, string? focusKey = null,
+            IReadOnlyCollection<string>? selectedKeys = null);
 
         Task<ApiResponse<FlashcardSessionDto>> StartSessionAsync(
             string userId,

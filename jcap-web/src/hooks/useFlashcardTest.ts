@@ -24,6 +24,7 @@ export interface TestSource {
   isBookmark: boolean;
   isRecommendation: boolean;
   focus?: { kind: 'vocabulary' | 'grammar'; id: number };
+  selectedCards?: string[];
   topicId: number;
   contentType: FlashcardContentType;
 }
@@ -41,6 +42,7 @@ export function readTestSource(topicId: string, contentType: string, query: URLS
     isBookmark,
     isRecommendation,
     focus,
+    selectedCards: isRecommendation && query.has('card') ? query.getAll('card') : undefined,
     topicId: !isDemo && !isBookmark && !isRecommendation ? parseInt(topicId, 10) : 101,
     contentType: contentType.toLowerCase() === 'grammar' ? 'Grammar' : 'Vocabulary',
   };
@@ -99,12 +101,13 @@ export function useFlashcardTest(source: TestSource) {
         setConfig(c => source.isRecommendation ? configureRecommendedQuiz(c, list) : { ...c, questionCount: count });
       };
       if (source.isRecommendation) {
-        const result = await flashcardService.getRecommendedQuizCards(controller.signal, source.focus);
+        const result = await flashcardService.getRecommendedQuizCards(controller.signal, source.focus, source.selectedCards);
         if (!alive) return;
         if (result.success && Array.isArray(result.data)) {
           const list = result.data.slice(0, 10);
           const levels = [...new Set(list.map(card => card.jlptLevel))];
-          accept(source.focus ? 'Quiz ôn một mục' : 'Quiz đề xuất', levels.length === 1 ? levels[0] : 'N5 - N3', list, list.length);
+          const name = source.selectedCards ? 'Quiz theo mục đã chọn' : source.focus ? 'Quiz ôn một mục' : 'Quiz đề xuất';
+          accept(name, levels.length === 1 ? levels[0] : 'N5 - N3', list, list.length);
         } else setError(result.message || 'Không tải được thẻ cho bài quiz đề xuất.');
       } else if (source.isDemo) {
         const demo = getDemoSetDetail(source.contentType);

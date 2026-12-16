@@ -32,7 +32,7 @@ public sealed partial class LearnerStudyPlanService
         var preferredSkill = previousFocus ?? order[0];
         // Activities already carried out or explicitly kept shape which new activities will be scheduled.
         var weeklyCount = Activities.Keys.ToDictionary(kind => kind,
-            kind => week.Tasks.Count(task => task.Kind == kind && task.SkippedAt == null));
+            kind => week.Tasks.Count(task => task.Kind == kind && task.SkippedAt == null && !IsCarriedOver(task)));
         var used = week.Tasks.Where(task => task.ContentId.HasValue && task.SkippedAt == null)
             .Select(task => (task.Kind, task.ContentId)).ToHashSet();
 

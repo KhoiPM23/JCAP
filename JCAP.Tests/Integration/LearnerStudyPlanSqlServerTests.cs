@@ -48,6 +48,14 @@ public sealed class LearnerStudyPlanSqlServerTests
             var added = await second.AddTaskAsync(user, new(retry.Preferences!.Revision, retry.Today.AddDays(1), "vocabulary", choice.Key), ct);
             Assert.Equal(word.Id, Assert.Single(added.Week!.Days[1].Tasks).ContentId);
             Assert.Empty((await second.GetNotebookAsync(user, "reviewed", null, null, 1, ct)).Items);
+            var preview = await second.GetUpcomingAsync(user, ct);
+            Assert.False(preview.IsSaved);
+            var prepared = await second.PrepareUpcomingAsync(user,
+                new(preview.Revision, preview.StartsOn, [], Rebuild: false), save: true, ct);
+            Assert.True(prepared.IsSaved);
+            var trajectory = await second.GetTrajectoryAsync(user, 8, ct);
+            Assert.Equal(8, trajectory.Timeline.Count);
+            Assert.Equal(0, trajectory.TotalPracticeSessions);
         }
         finally
         {

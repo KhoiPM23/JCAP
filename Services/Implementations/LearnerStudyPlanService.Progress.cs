@@ -12,7 +12,7 @@ public sealed partial class LearnerStudyPlanService
     private async Task<bool> ReconcileWeeksAsync(string userId, List<LearnerStudyWeek> weeks, DateOnly today, CancellationToken ct)
     {
         var open = weeks.SelectMany(week => week.Tasks
-                .Where(task => task.ScheduledOn <= today && task.CompletedAt == null && task.SkippedAt == null)
+                .Where(task => task.ScheduledOn <= today && IsUnfinished(task))
                 .Select(task => (Week: week, Task: task)))
             .ToList();
         if (open.Count == 0)
@@ -187,7 +187,7 @@ public sealed partial class LearnerStudyPlanService
         return new(task.Id, task.Kind, task.Title, task.Reason, task.Level, task.ContentId,
             task.UsesRecommendation, task.EstimatedMinutes, task.ScheduledOn, task.OriginallyScheduledOn,
             task.CompletedAt.HasValue ? "completed" : task.SkippedAt.HasValue ? "skipped"
-                : task.ScheduledOn < today ? "overdue" : "planned",
+                : IsCarriedOver(task) ? "carried" : task.ScheduledOn < today ? "overdue" : "planned",
             task.CompletedAt is { } completed ? Utc(completed) : null, source?[0], resultPath, task.Score,
             task.Changes.OrderByDescending(change => change.ChangedAt).ThenBy(change => change.Id)
                 .Select(change => new StudyTaskChangeDto(change.Action, change.Detail, Utc(change.ChangedAt))).ToList());

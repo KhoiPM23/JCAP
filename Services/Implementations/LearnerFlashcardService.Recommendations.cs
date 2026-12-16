@@ -97,11 +97,16 @@ public partial class LearnerFlashcardService
     }
 
     public async Task<List<FlashcardCardItemDto>> GetRecommendedQuizCardsAsync(
-        string userId, CancellationToken cancellationToken, string? focusKey = null)
+        string userId, CancellationToken cancellationToken, string? focusKey = null, IReadOnlyCollection<string>? selectedKeys = null)
     {
         var keys = await GetRecommendedCardKeysAsync(userId, cancellationToken);
         if (focusKey != null)
             keys = keys.Where(key => key == focusKey).ToArray();
+        else if (selectedKeys is { Count: > 0 })
+        {
+            var eligible = keys.ToHashSet(StringComparer.Ordinal);
+            keys = selectedKeys.Where(eligible.Contains).Distinct(StringComparer.Ordinal).ToArray();
+        }
         return await LoadRecommendationCardsAsync(userId, keys.Take(FlashcardQuizService.RecommendationQuestionLimit).ToArray(),
             DateTime.UtcNow, cancellationToken);
     }

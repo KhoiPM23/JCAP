@@ -22,7 +22,7 @@ export const goals: Record<StudyGoal, { title: string; summary: string; icon: st
 export const weekdays = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
 export const taskStatuses: Record<StudyTaskStatus, string> = {
-  completed: 'Hoàn thành', skipped: 'Đã bỏ qua', overdue: 'Quá lịch', planned: 'Đã lên lịch',
+  completed: 'Hoàn thành', skipped: 'Đã bỏ qua', overdue: 'Quá lịch', planned: 'Đã lên lịch', carried: 'Đã chuyển tuần',
 };
 
 export function dayLabel(date: string, options?: Intl.DateTimeFormatOptions) {

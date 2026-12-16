@@ -77,7 +77,7 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
             .AsAsyncEnumerable().WithCancellation(cancellationToken))
         {
             AddMistake(new ContentKey(item.VocabularyId, item.GrammarId),
-                new Mistake(item.AnsweredAt, 1, "Bạn từng trả lời sai mục này trong quiz."));
+                new Mistake(item.AnsweredAt, 1, "Bạn từng trả lời sai mục này trong quiz.", "quiz"));
         }
 
         await foreach (var review in flashcard.Where(review => review.Rating == FlashcardRating.Again)
@@ -85,7 +85,7 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
             .AsAsyncEnumerable().WithCancellation(cancellationToken))
         {
             AddMistake(new ContentKey(review.VocabularyId, review.GrammarId),
-                new Mistake(review.ReviewedAt, 1, "Bạn đã chọn Học lại khi ôn thẻ này."));
+                new Mistake(review.ReviewedAt, 1, "Bạn đã chọn Học lại khi ôn thẻ này.", "flashcard"));
         }
 
         foreach (var (key, mistake) in await ReadConversationMistakesAsync(userId, cancellationToken))
@@ -119,7 +119,8 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
                 return (IsGrammar: isGrammar, Recommendation: new LearnerContentRecommendation(
                     item.Id, item.Text, item.Reading, item.Meaning, item.JlptLevel ?? "N5",
                     item.Formation, history.Latest.Reason, evidence.LearnerSentence,
-                    evidence.SuggestedSentence, evidence.ConversationResultId));
+                    evidence.SuggestedSentence, evidence.ConversationResultId,
+                    history.Sources.Order(StringComparer.Ordinal).ToList(), history.Count));
             })
             .ToList();
     }
@@ -272,11 +273,11 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
         DateTime At, string LearnerSentence, string SuggestedSentence, int ResultId)
     {
         public Mistake ToMistake(int severity, string reason) =>
-            new(At, severity, reason, LearnerSentence, SuggestedSentence, ResultId);
+            new(At, severity, reason, "conversation", LearnerSentence, SuggestedSentence, ResultId);
     }
 
     private sealed record Mistake(
-        DateTime At, int Severity, string Reason, string? LearnerSentence = null,
+        DateTime At, int Severity, string Reason, string Source, string? LearnerSentence = null,
         string? SuggestedSentence = null, int? ConversationResultId = null);
 
     private sealed class MistakeHistory(Mistake first)
@@ -285,10 +286,12 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
         public Mistake? Feedback { get; private set; } = first.ConversationResultId.HasValue ? first : null;
         public int Severity { get; private set; } = first.Severity;
         public int Count { get; private set; } = 1;
+        public HashSet<string> Sources { get; } = new(StringComparer.Ordinal) { first.Source };
 
         public void Add(Mistake mistake)
         {
             Count++;
+            Sources.Add(mistake.Source);
             Severity = Math.Max(Severity, mistake.Severity);
             if (mistake.At > Latest.At)
                 Latest = mistake;

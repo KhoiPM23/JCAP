@@ -18,6 +18,22 @@ public sealed class LearnerStudyPlanController(LearnerStudyPlanService service) 
     public Task<ActionResult<ApiResponse<StudyPlanDashboard>>> Get([FromQuery] DateOnly? week, CancellationToken ct) =>
         ForLearner(userId => service.GetDashboardAsync(userId, week, ct));
 
+    [HttpGet("trajectory")]
+    public Task<ActionResult<ApiResponse<StudyPlanTrajectory>>> GetTrajectory([FromQuery] int weeks, CancellationToken ct) =>
+        ForLearner(userId => service.GetTrajectoryAsync(userId, weeks, ct));
+
+    [HttpGet("next-week")]
+    public Task<ActionResult<ApiResponse<StudyWeekOutlook>>> GetUpcoming(CancellationToken ct) =>
+        ForLearner(userId => service.GetUpcomingAsync(userId, ct));
+
+    [HttpPost("next-week/preview")]
+    public Task<ActionResult<ApiResponse<StudyWeekOutlook>>> PreviewUpcoming(PrepareStudyWeekRequest request, CancellationToken ct) =>
+        ForLearner(userId => service.PrepareUpcomingAsync(userId, request, save: false, ct));
+
+    [HttpPost("next-week")]
+    public Task<ActionResult<ApiResponse<StudyWeekOutlook>>> PrepareUpcoming(PrepareStudyWeekRequest request, CancellationToken ct) =>
+        ForLearner(userId => service.PrepareUpcomingAsync(userId, request, save: true, ct));
+
     [HttpPost("sync")]
     public Task<ActionResult<ApiResponse<StudyPlanDashboard>>> Sync(CancellationToken ct) =>
         ForLearner(userId => service.SyncAsync(userId, ct));
@@ -45,8 +61,9 @@ public sealed class LearnerStudyPlanController(LearnerStudyPlanService service) 
 
     [HttpGet("notebook")]
     public Task<ActionResult<ApiResponse<StudyNotebookPage>>> GetNotebook(
-        [FromQuery] string? status, [FromQuery] string? kind, [FromQuery] string? query, CancellationToken ct, [FromQuery] int page = 1) =>
-        ForLearner(userId => service.GetNotebookAsync(userId, status, kind, query, page, ct));
+        [FromQuery] string? status, [FromQuery] string? kind, [FromQuery] string? query, CancellationToken ct,
+        [FromQuery] int page = 1, [FromQuery] string? source = null, [FromQuery] string? level = null) =>
+        ForLearner(userId => service.GetNotebookAsync(userId, status, kind, query, page, ct, source, level));
 
     [HttpGet("notebook/{kind}/{contentId:int}")]
     public Task<ActionResult<ApiResponse<List<StudyNotebookEvent>>>> GetNotebookHistory(string kind, int contentId, CancellationToken ct) =>

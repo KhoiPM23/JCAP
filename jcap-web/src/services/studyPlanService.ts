@@ -1,8 +1,8 @@
 import { resolveApiUrl } from '../utils/apiBase';
 import { LearnerLearningError, getLearning } from './learnerLearningService';
-import type { AddStudyTask, ChangeStudyTask, SaveStudyPreferences, StudyPlanAdjustment, StudyPlanDashboard } from '../types/studyPlan';
+import type { AddStudyTask, ChangeStudyTask, SaveStudyPreferences, StudyPlanAdjustment, StudyPlanDashboard, PrepareStudyWeekRequest, StudyWeekOutlook } from '../types/studyPlan';
 
-async function writeStudyPlan(path: string, method: 'PUT' | 'POST', body?: unknown, signal?: AbortSignal) {
+async function writeStudyPlan<T = StudyPlanDashboard>(path: string, method: 'PUT' | 'POST', body?: unknown, signal?: AbortSignal) {
   const token = localStorage.getItem('jcap_token');
   const response = await fetch(resolveApiUrl(`/api/learning/plan${path}`), {
     method,
@@ -19,7 +19,7 @@ async function writeStudyPlan(path: string, method: 'PUT' | 'POST', body?: unkno
       ? Object.values(result.errors).flat().join(' ') : '';
     throw new LearnerLearningError(result?.message || validation || 'Không cập nhật được kế hoạch học.', response.status);
   }
-  return result.data as StudyPlanDashboard;
+  return result.data as T;
 }
 
 export const studyPlanService = {
@@ -31,6 +31,9 @@ export const studyPlanService = {
   },
   save(data: SaveStudyPreferences) {
     return writeStudyPlan('/preferences', 'PUT', data);
+  },
+  prepareUpcoming(data: PrepareStudyWeekRequest, preview: boolean) {
+    return writeStudyPlan<StudyWeekOutlook>(preview ? '/next-week/preview' : '/next-week', 'POST', data);
   },
   applyAdjustment(adjustment: StudyPlanAdjustment, revision: string) {
     return writeStudyPlan('/adjustments', 'POST', {

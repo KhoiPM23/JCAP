@@ -8,15 +8,18 @@ import { StudyPlanPreferencesForm } from './StudyPlanPreferencesForm';
 import { StudyPlanSchedule, TaskEditDialog, type TaskChangeInput, type TaskEdit } from './StudyPlanSchedule';
 import { StudyPlanReport } from './StudyPlanReport';
 import { StudyPlanNotebook } from './StudyPlanNotebook';
+import { StudyPlanUpcoming } from './StudyPlanUpcoming';
+import { StudyPlanTrajectory } from './StudyPlanTrajectory';
 import { goals, shortDate, weekDate } from './studyPlanPresentation';
 import './studyPlan.css';
 
 const sections = [
   { id: 'schedule', label: 'Lịch học', icon: 'calendar_month' },
+  { id: 'upcoming', label: 'Tuần tới', icon: 'event_upcoming' },
   { id: 'notebook', label: 'Sổ lỗi', icon: 'edit_note' },
   { id: 'report', label: 'Tổng kết tuần', icon: 'bar_chart' },
+  { id: 'trajectory', label: 'Tiến độ dài hạn', icon: 'monitoring' },
 ] as const;
-type Section = typeof sections[number]['id'];
 
 export function StudyPlanView() {
   const [search, setSearch] = useSearchParams();
@@ -198,7 +201,12 @@ export function StudyPlanView() {
             ))}
           </nav>
           {active === 'notebook' && <StudyPlanNotebook />}
-          {active !== 'notebook' && (
+          {active === 'upcoming' && <StudyPlanUpcoming onSaved={() => void refresh(true)} />}
+          {active === 'trajectory' && <StudyPlanTrajectory onOpenWeek={date => {
+            setSelectedDate('');
+            setSearch(date === data.currentWeek ? {} : { week: date });
+          }} />}
+          {(active === 'schedule' || active === 'report') && (
             <>
               <div className="sp-week-toolbar">
                 <label className="sp-field">
