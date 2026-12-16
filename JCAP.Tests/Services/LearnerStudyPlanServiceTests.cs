@@ -239,6 +239,29 @@ public sealed class LearnerStudyPlanServiceTests
         Assert.DoesNotContain(history, entry => entry.UserAnswer == "unrelated");
     }
 
+    [Fact]
+    public async Task AutomaticBudgetAllowsMultipleWordsButManualSchedulingCanExceedBudget()
+    {
+        await using var db = Context();
+        for (var index = 1; index <= 12; index++)
+            db.Vocabularies.Add(new Vocabulary { Word = $"単語{index}", Meaning = $"Từ {index}", JLPTLevel = "N5" });
+        await db.SaveChangesAsync();
+        var service = Service(db);
+        await Assert.ThrowsAsync<StudyPlanError>(() => service.SavePreferencesAsync(Learner, Preferences() with { MinutesPerDay = 20 }, Ct));
+        var plan = await service.SavePreferencesAsync(Learner, Preferences() with { MinutesPerDay = 60 }, Ct);
+        var monday = plan.Week!.Days[0];
+        var words = monday.Tasks.Where(task => task.Kind == "vocabulary").ToList();
+        Assert.Equal(10, words.Count);
+        Assert.Equal(10, words.Select(word => word.ContentId).Distinct().Count());
+        Assert.All(words, word => Assert.Equal(0.5m, word.EstimatedMinutes));
+        var manual = await service.SavePreferencesAsync(Learner, Preferences(plan.Preferences!.Revision) with { MinutesPerDay = 15 }, Ct);
+        var date = MondayDate.AddDays(1);
+        var withQuiz = await service.AddTaskAsync(Learner, new(manual.Preferences!.Revision, date, "quiz", "library"), Ct);
+        var scenario = monday.Tasks.Single(task => task.Kind == "conversation");
+        var moved = await service.ChangeTaskAsync(Learner, scenario.Id, new(withQuiz.Preferences!.Revision, "move", date, null), Ct);
+        Assert.Equal(25m, moved.Week!.Days[1].Tasks.Sum(task => task.EstimatedMinutes));
+    }
+
     internal static AppDbContext Context() => new(new DbContextOptionsBuilder<AppDbContext>()
         .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
 
