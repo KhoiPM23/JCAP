@@ -14,6 +14,26 @@ public sealed class LearningRecommendationServiceTests
     private static readonly DateTime FirstDay = new(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
 
     [Fact]
+    public async Task DeferringIsPersonalSurvivesReloadAndExpiresAtVietnamMidnight()
+    {
+        await using var db = CreateContext();
+        db.Vocabularies.Add(Word(1, "駅"));
+        db.FlashcardQuizAttemptItems.Add(Quiz(1, 0));
+        await db.SaveChangesAsync();
+        var service = new LearningRecommendationService(db);
+        var now = new DateTimeOffset(2026, 12, 2, 16, 59, 59, TimeSpan.Zero);
+        await service.DeferAsync(Learner, "vocabulary-1", now, default);
+        await service.DeferAsync(Learner, "vocabulary-1", now, default);
+        db.ChangeTracker.Clear();
+        var reopened = await new LearningRecommendationService(db).GetPageAsync(Learner, now, default);
+        Assert.Equal("vocabulary-1", Assert.Single(reopened.DeferredKeys));
+        Assert.Equal("vocabulary-1", reopened.TopContentKey);
+        Assert.Empty((await service.GetPageAsync("other", now, default)).DeferredKeys);
+        Assert.Empty((await service.GetPageAsync(Learner, now.AddSeconds(1), default)).DeferredKeys);
+        Assert.Single(await service.GetVocabulariesAsync(Learner));
+    }
+
+    [Fact]
     public async Task GoodOrCorrectQuizClearsPriorMistakesAndNewMistakesBringTheItemBack()
     {
         await using var db = CreateContext();

@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { SegmentedControl } from '../../components/jcap';
 import { Icon } from '../../components/jcap/Icon';
 import { JpText } from '../../components/jcap/JpText';
-import { getLearning } from '../../services/learnerLearningService';
+import { deferRecommendation, getLearning } from '../../services/learnerLearningService';
 import { LevelBadge } from './LearningShared';
 import { RECOMMENDATION_STUDY_URL, RECOMMENDATION_TEST_URL } from '../../components/flashcards/paths';
 
@@ -23,6 +23,9 @@ interface ContentRecommendation {
 interface LearningRecommendations {
   vocabularies: ContentRecommendation[];
   grammars: ContentRecommendation[];
+  deferredKeys?: string[];
+  resumeFlashcards?: boolean;
+  topContentKey?: string;
   pendingItemCount?: number;
   scenarios?: PracticeSuggestions<ScenarioSuggestion>;
   shadowing?: PracticeSuggestions<ShadowingSuggestion>;
@@ -47,7 +50,7 @@ interface PracticeSuggestion {
   reason: string;
 }
 
-type ScenarioSuggestion = PracticeSuggestion & { scenarioId: number };
+type ScenarioSuggestion = PracticeSuggestion & { scenarioId: number; creditCost?: number };
 type ShadowingSuggestion = PracticeSuggestion & { dialogueId: number };
 
 type PracticeMode = 'consolidate' | 'standard' | 'challenge';
@@ -91,8 +94,16 @@ export function LearningRecommendationsView() {
     }
 
     refresh();
+    let timer: number;
+    function refreshAtMidnight() {
+      const dayMs = 24 * 60 * 60 * 1000;
+      const elapsed = (Date.now() + 7 * 60 * 60 * 1000) % dayMs;
+      timer = window.setTimeout(() => { refresh(); refreshAtMidnight(); }, dayMs - elapsed);
+    }
+    refreshAtMidnight();
     window.addEventListener('focus', refresh);
     return () => {
+      window.clearTimeout(timer);
       window.removeEventListener('focus', refresh);
       request.abort();
     };
@@ -125,10 +136,7 @@ export function LearningRecommendationsView() {
       )}
       {state.status === 'ready' && (
         <div className="space-y-7">
-          {(state.items.scenarios || state.items.shadowing) &&
-            <PracticeRecommendations scenarios={state.items.scenarios} shadowing={state.items.shadowing} />}
-          <RecommendationSection kind="vocabularies" items={state.items.vocabularies} />
-          <RecommendationSection kind="grammars" items={state.items.grammars} />
+          <RecommendedActivities items={state.items} onRefresh={() => setReloadKey(key => key + 1)} />
           {suggestedQuestionCount > 0 && (
             <section aria-labelledby="recommended-flashcards" className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-paper-50 px-4 py-4 sm:px-6">
               <div className="flex items-center gap-3">
@@ -163,7 +171,73 @@ export function LearningRecommendationsView() {
   );
 }
 
-function PracticeRecommendations({ scenarios, shadowing }: Pick<LearningRecommendations, 'scenarios' | 'shadowing'>) {
+function RecommendedActivities({ items, onRefresh }: { items: LearningRecommendations; onRefresh: () => void }) {
+  const [search] = useSearchParams();
+  const mode = practiceModes.find(option => option.value === search.get('mode'))?.value ?? 'standard';
+  const returnPath = mode === 'standard' ? '/learning/recommendations' : `/learning/recommendations?mode=${mode}`;
+  const [chosen, setChosen] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState('');
+  const deferred = new Set(items.deferredKeys);
+  const words = items.vocabularies.filter(item => !deferred.has(`vocabulary-${item.id}`));
+  const patterns = items.grammars.filter(item => !deferred.has(`grammar-${item.id}`));
+  const candidates: { key: string; title: string; reason: string; to: string; action: string; cost?: number }[] = [];
+  if (items.resumeFlashcards && !deferred.has('flashcard-resume'))
+    candidates.push({ key: 'flashcard-resume', title: 'Phiên flashcard đang học', reason: 'Bạn còn thẻ trong phiên ôn trước.', to: RECOMMENDATION_STUDY_URL, action: 'Học tiếp flashcard' });
+  const content = [
+    ...words.map(item => ({ item, key: `vocabulary-${item.id}`, kind: 'vocabulary' })),
+    ...patterns.map(item => ({ item, key: `grammar-${item.id}`, kind: 'grammar' })),
+  ].sort((a,b) => Number(b.key === items.topContentKey) - Number(a.key === items.topContentKey));
+  for (const { key, item, kind } of content)
+    candidates.push({ key, title: item.text, reason: item.reason,
+      to: `${RECOMMENDATION_TEST_URL}?focusKind=${kind}&focusId=${item.id}`, action: 'Làm quiz ôn mục này' });
+  for (const item of items.scenarios?.[mode].items ?? []) {
+    const key = `scenario-${item.scenarioId}`;
+    if (!deferred.has(key)) candidates.push({ key, title: item.title, reason: item.reason, cost: item.creditCost,
+      to: `/scenarios/${item.scenarioId}?level=${item.jlptLevel}`, action: 'Xem tình huống' });
+  }
+  for (const item of items.shadowing?.[mode].items ?? []) {
+    const key = `shadowing-${item.dialogueId}`;
+    if (!deferred.has(key)) candidates.push({ key, title: item.title, reason: item.reason,
+      to: `/shadowing/dialogues/${item.dialogueId}?${new URLSearchParams({ return: returnPath })}`, action: 'Mở bài Shadowing' });
+  }
+  const index = Math.max(0, candidates.findIndex(item => item.key === chosen));
+  const pick = candidates[index];
+
+  async function defer() {
+    if (!pick || saving) return;
+    setSaving(true);
+    try {
+      await deferRecommendation(pick.key);
+      setNotice(`Đã để «${pick.title}» sang ngày mai.`);
+      onRefresh();
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Chưa thể để sau. Hãy thử lại.');
+    } finally { setSaving(false); }
+  }
+
+  return <>
+    <section className="rounded-2xl border border-line bg-paper-50 p-5 shadow-jc-sm" aria-labelledby="next-learning">
+      <h2 id="next-learning" className="m-0 text-xl font-bold text-sumi">Nên học tiếp</h2>
+      {pick ? <>
+        <h3 className="mt-3 text-lg font-semibold"><JpText text={pick.title} /></h3>
+        <p className="my-2 text-sm text-sumi-muted">{pick.reason}</p>
+        {pick.cost != null && <p className="text-sm">Chi phí luyện: {pick.cost} credit</p>}
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link className="jc-btn jc-btn--primary" to={pick.to} state={pick.key.startsWith('scenario-') ? { scenarioListUrl: returnPath } : undefined}>{pick.action}</Link>
+          {candidates.length > 1 && <button className="jc-btn jc-btn--secondary" disabled={saving} onClick={() => setChosen(candidates[(index + 1) % candidates.length].key)}>Đổi bài</button>}
+          <button className="jc-btn jc-btn--ghost" disabled={saving} onClick={() => void defer()}>Để sau</button>
+        </div>
+      </> : <p className="text-sm text-sumi-muted">Hiện chưa có bài đề xuất khác ở mức này.</p>}
+      {notice && <p role="status" className="text-sm text-sumi-muted">{notice}</p>}
+    </section>
+    {(items.scenarios || items.shadowing) && <PracticeRecommendations scenarios={items.scenarios} shadowing={items.shadowing} deferred={deferred} />}
+    <RecommendationSection kind="vocabularies" items={words} />
+    <RecommendationSection kind="grammars" items={patterns} />
+  </>;
+}
+
+function PracticeRecommendations({ scenarios, shadowing, deferred }: Pick<LearningRecommendations, 'scenarios' | 'shadowing'> & { deferred: Set<string> }) {
   const [search, setSearch] = useSearchParams();
   const mode = practiceModes.find(option => option.value === search.get('mode'))?.value ?? 'standard';
   const returnPath = mode === 'standard' ? '/learning/recommendations' : `/learning/recommendations?mode=${mode}`;
@@ -180,8 +254,8 @@ function PracticeRecommendations({ scenarios, shadowing }: Pick<LearningRecommen
           }, { replace: true })} />
         <p className="m-0 text-sm text-sumi-muted">Trình độ hiện tại {scenarios?.baseLevel ?? shadowing?.baseLevel}</p>
       </div>
-      {scenarios && <PracticeSection kind="scenarios" list={scenarios[mode]} returnPath={returnPath} />}
-      {shadowing && <PracticeSection kind="shadowing" list={shadowing[mode]} returnPath={returnPath} />}
+      {scenarios && <PracticeSection kind="scenarios" list={{ ...scenarios[mode], items: scenarios[mode].items.filter(item => !deferred.has(`scenario-${item.scenarioId}`)) }} returnPath={returnPath} />}
+      {shadowing && <PracticeSection kind="shadowing" list={{ ...shadowing[mode], items: shadowing[mode].items.filter(item => !deferred.has(`shadowing-${item.dialogueId}`)) }} returnPath={returnPath} />}
     </div>
   );
 }

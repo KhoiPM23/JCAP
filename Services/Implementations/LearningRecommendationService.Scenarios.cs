@@ -14,7 +14,7 @@ public sealed partial class LearningRecommendationService
                 && (level.JLPTLevel == "N5" || level.JLPTLevel == "N4" || level.JLPTLevel == "N3"))
             .Select(level => new
             {
-                level.Id, level.ScenarioId, level.JLPTLevel, level.Title, level.Scenario,
+                level.Id, level.ScenarioId, level.JLPTLevel, level.Title, level.CreditCost, level.Scenario,
                 Words = level.TargetVocabularies.Select(word => new { word.VocabularyId, word.Word }).ToList(),
                 Patterns = level.TargetGrammars.Select(grammar => new { grammar.GrammarId, grammar.Pattern }).ToList()
             })
@@ -53,7 +53,7 @@ public sealed partial class LearningRecommendationService
                 var title = string.IsNullOrWhiteSpace(level.Title) ? level.Scenario!.Title : level.Title;
                 return new PracticeCandidate<LearnerScenarioRecommendation>(level.ScenarioId, LevelRank(level.JLPTLevel),
                     weaknessIndex < 0 ? int.MaxValue : weaknessIndex, hasFailed, topicRank, kind, 0,
-                    new LearnerScenarioRecommendation(level.ScenarioId, title, level.JLPTLevel, kind, reason));
+                    new LearnerScenarioRecommendation(level.ScenarioId, title, level.JLPTLevel, kind, reason, level.CreditCost));
             })
             .ToList();
 

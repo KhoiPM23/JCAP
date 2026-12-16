@@ -11,12 +11,20 @@ namespace JCAP.Controllers;
 [ApiController]
 [Authorize(Roles = UserRoles.Learner)]
 [Route("api/learning/recommendations")]
-public sealed class LearningRecommendationsController(LearningRecommendationService service) : ControllerBase
+public sealed class LearningRecommendationsController(LearningRecommendationService service, TimeProvider clock) : ControllerBase
 {
     [HttpGet]
     public Task<ActionResult<ApiResponse<LearnerLearningRecommendations>>> GetRecommendations(
         CancellationToken cancellationToken) =>
-        ForLearner(userId => service.GetRecommendationsAsync(userId, cancellationToken));
+        ForLearner(userId => service.GetPageAsync(userId, clock.GetUtcNow(), cancellationToken));
+
+    [HttpPut("deferred/{key}")]
+    public Task<ActionResult<ApiResponse<bool>>> Defer(string key, CancellationToken cancellationToken)
+    {
+        if (!System.Text.RegularExpressions.Regex.IsMatch(key, @"\A(?:flashcard-resume|(?:scenario|shadowing|grammar|vocabulary)-[1-9][0-9]{0,9})\z"))
+            return Task.FromResult<ActionResult<ApiResponse<bool>>>(BadRequest(ApiResponse<bool>.Fail("Mục đề xuất không hợp lệ.")));
+        return ForLearner(userId => service.DeferAsync(userId, key, clock.GetUtcNow(), cancellationToken));
+    }
 
     [HttpGet("vocabularies")]
     public Task<ActionResult<ApiResponse<List<LearnerVocabularyRecommendation>>>> GetVocabularies(

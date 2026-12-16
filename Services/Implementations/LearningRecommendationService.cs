@@ -35,7 +35,10 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
             ranked.Where(row => row.IsGrammar).Take(GrammarLimit).Select(row => row.Recommendation).ToList(),
             ranked.Count,
             await GetScenarioRecommendationsAsync(history, ranked, cancellationToken),
-            await GetShadowingRecommendationsAsync(userId, history, cancellationToken));
+            await GetShadowingRecommendationsAsync(userId, history, cancellationToken))
+        {
+            TopContentKey = ranked.Count == 0 ? null : $"{(ranked[0].IsGrammar ? "grammar" : "vocabulary")}-{ranked[0].Recommendation.Id}"
+        };
     }
 
     internal async Task<List<(bool IsGrammar, LearnerContentRecommendation Recommendation)>> GetRankedRecommendationsAsync(

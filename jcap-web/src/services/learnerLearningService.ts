@@ -13,3 +13,11 @@ export async function getLearning<T>(path: string, signal?: AbortSignal): Promis
   }
   return json.data as T;
 }
+
+export async function deferRecommendation(key: string) {
+  const token = localStorage.getItem('jcap_token');
+  const response = await fetch(resolveApiUrl(`/api/learning/recommendations/deferred/${encodeURIComponent(key)}`), {
+    method: 'PUT', headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+  if (!response.ok) throw new LearnerLearningError('Chưa thể để sau. Hãy thử lại.', response.status);
+}

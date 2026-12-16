@@ -5,7 +5,12 @@ public sealed record LearnerLearningRecommendations(
     List<LearnerContentRecommendation> Grammars,
     int PendingItemCount,
     LearnerPracticeRecommendations<LearnerScenarioRecommendation> Scenarios,
-    LearnerPracticeRecommendations<LearnerShadowingRecommendation> Shadowing);
+    LearnerPracticeRecommendations<LearnerShadowingRecommendation> Shadowing)
+{
+    public string[] DeferredKeys { get; init; } = [];
+    public bool ResumeFlashcards { get; init; }
+    public string? TopContentKey { get; init; }
+}
 
 public sealed record LearnerContentRecommendation(
     int Id,
@@ -30,7 +35,7 @@ public sealed record LearnerPracticeRecommendations<T>(
 public sealed record LearnerPracticeSuggestionList<T>(string Level, List<T> Items);
 
 public sealed record LearnerScenarioRecommendation(int ScenarioId, string Title, string JlptLevel,
-    string ReasonKind, string Reason);
+    string ReasonKind, string Reason, int CreditCost = 0);
 
 public sealed record LearnerShadowingRecommendation(int DialogueId, string Title, string JlptLevel,
     string ReasonKind, string Reason);
