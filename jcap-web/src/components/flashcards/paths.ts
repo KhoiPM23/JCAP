@@ -36,6 +36,7 @@ export const dueUrl = (kind: 'mixed' | 'vocabulary' | 'grammar') => `/flashcards
 export const RECOMMENDATION_STUDY_URL = '/flashcards/study/recommendations/mixed';
 export const SAVED_STUDY_URL = '/flashcards/study/0/Mixed?source=bookmark';
 export const SAVED_EXTRA_URL = '/flashcards/study/0/Mixed?source=bookmark&extraPractice=true';
+export const RECOMMENDATION_TEST_URL = '/flashcards/test/recommendations/mixed';
 export const SAVED_TEST_URL = '/flashcards/test/bookmarks/mixed?source=bookmark';
 
 /** Trang chủ đề trong sổ: cấp, loại đang lọc và chủ đề đang mở nằm ở query để tải lại vẫn về đúng chỗ */
@@ -63,6 +64,7 @@ export function resumeSessionUrl(item: FlashcardSessionHistoryItem): string {
 }
 
 export function retakeUrl(item: FlashcardQuizHistoryItem): string {
+  if (item.sourceType === 'Recommendation') return RECOMMENDATION_TEST_URL;
   const ct = item.contentType?.toLowerCase() === 'grammar' ? 'grammar' : 'vocabulary';
   if (item.sourceType === 'Bookmark' || !item.topicId) return `/flashcards/test/bookmarks/${ct}?source=bookmark`;
   return `/flashcards/test/${item.topicId}/${ct}`;

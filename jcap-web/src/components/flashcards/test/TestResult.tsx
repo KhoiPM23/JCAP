@@ -21,7 +21,8 @@ export const TestScore: React.FC<{
   onHistory: () => void;
 }> = ({ test, typeText, demo, onStudy, onHistory }) => {
   const s = resultStats(test.questions, test.answers);
-  const missed = s.total - s.correct;
+  const missed = test.isRecommendation ? s.wrong : s.total - s.correct;
+  const busy = test.isRecommendation && test.save.status !== 'saved';
   return (
     <div className="pg-l tl res">
       <p className="tl-k">
@@ -101,23 +102,25 @@ export const TestScore: React.FC<{
       </div>
       <div className="acts">
         {missed > 0 && (
-          <Button variant="primary" icon="replay" block onClick={test.retakeMissed}>
-            Kiểm tra lại {missed} câu chưa đúng
+          <Button variant="primary" icon="replay" block disabled={busy} onClick={test.retakeMissed}>
+            Kiểm tra lại {missed} {test.isRecommendation ? 'câu sai' : 'câu chưa đúng'}
           </Button>
         )}
-        <Button variant={missed > 0 ? 'secondary' : 'primary'} icon="style" block onClick={onStudy}>
-          Học lại bằng thẻ lật
-        </Button>
+        {(!test.isRecommendation || s.wrong + s.skipped > 0) && (
+          <Button variant={missed > 0 ? 'secondary' : 'primary'} icon="style" block disabled={busy} onClick={onStudy}>
+            Học lại bằng thẻ lật
+          </Button>
+        )}
         {test.missedUnsaved.length > 0 && (
           <Button variant="secondary" icon="bookmark_add" block loading={test.bulkBusy} onClick={() => void test.saveMissed()}>
             Lưu tất cả câu sai vào kho ({test.missedUnsaved.length})
           </Button>
         )}
         <div className="acts-l">
-          <Button variant="ghost" size="sm" icon="refresh" onClick={test.start}>
+          <Button variant="ghost" size="sm" icon="refresh" disabled={busy} onClick={test.newQuiz}>
             Làm đề mới
           </Button>
-          <Button variant="ghost" size="sm" icon="tune" onClick={test.toSetup}>
+          <Button variant="ghost" size="sm" icon="tune" disabled={busy} onClick={test.toSetup}>
             Đổi cấu hình
           </Button>
           <Button variant="ghost" size="sm" icon="history" onClick={onHistory}>

@@ -1052,6 +1052,9 @@ namespace JCAP.Migrations
                         .HasColumnType("nvarchar(20)")
                         .HasDefaultValue("all");
 
+                    b.Property<Guid?>("ClientSubmissionId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("CompletedAt")
                         .HasColumnType("datetime2");
 
@@ -1114,6 +1117,10 @@ namespace JCAP.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId", "ClientSubmissionId")
+                        .IsUnique()
+                        .HasFilter("[ClientSubmissionId] IS NOT NULL");
 
                     b.HasIndex("UserId", "CompletedAt");
 

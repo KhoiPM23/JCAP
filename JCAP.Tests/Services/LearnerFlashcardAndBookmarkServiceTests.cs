@@ -130,6 +130,12 @@ public class LearnerFlashcardAndBookmarkServiceTests
         await db.SaveChangesAsync();
 
         var service = CreateFlashcardService(db);
+        var quizCards = await service.GetRecommendedQuizCardsAsync(learner, CancellationToken.None);
+        Assert.Equal(10, quizCards.Count);
+        Assert.Equal(201, quizCards[0].ItemId);
+        Assert.Empty(await db.FlashcardStudySessions.ToListAsync());
+        Assert.Empty(await db.FlashcardReviewLogs.ToListAsync());
+
         var request = new StartFlashcardSessionRequestDto { SourceType = FlashcardSessionSource.Recommendation };
         var opened = (await service.StartSessionAsync(learner, request)).Data!;
         Assert.Equal(10, opened.Cards.Count);

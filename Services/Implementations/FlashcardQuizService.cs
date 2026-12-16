@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace JCAP.Services.Implementations
 {
-    public class FlashcardQuizService : IFlashcardQuizService
+    public partial class FlashcardQuizService : IFlashcardQuizService
     {
         private readonly AppDbContext _db;
         private readonly ILearningTopicLookup _topicLookup;
@@ -36,6 +36,22 @@ namespace JCAP.Services.Implementations
                 return ApiResponse<FlashcardQuizHistoryItemDto>.Fail("Danh sách câu trả lời bài tự đánh giá không được để trống.");
             }
 
+            bool fromRecommendations = string.Equals(request.SourceType, FlashcardSessionSource.Recommendation, StringComparison.OrdinalIgnoreCase);
+            Guid? submissionId = null;
+            if (fromRecommendations)
+            {
+                if (request.ClientSubmissionId is not { } id || id == Guid.Empty)
+                    return ApiResponse<FlashcardQuizHistoryItemDto>.Fail("Không xác định được lượt nộp bài. Hãy mở lại bài quiz.");
+
+                submissionId = id;
+                var existing = await FindSubmittedAttemptAsync(userId, id);
+                if (existing != null)
+                    return ApiResponse<FlashcardQuizHistoryItemDto>.Ok(MapHistoryItemDto(existing));
+
+                if (request.Items.Count > RecommendationQuestionLimit || !HasUniqueRecommendationItems(request.Items))
+                    return ApiResponse<FlashcardQuizHistoryItemDto>.Fail("Bài đề xuất cần có các mục khác nhau và tối đa 10 câu.");
+            }
+
             var rawItems = request.Items.Take(200).ToList();
 
             var vocabIds = rawItems
@@ -50,19 +66,27 @@ namespace JCAP.Services.Implementations
                 .Distinct()
                 .ToList();
 
+            var vocabularies = fromRecommendations
+                ? LearnerLearningService.VisibleVocabulary(_db)
+                : _db.Vocabularies.AsNoTracking().Where(v => v.IsActive);
+            var grammars = fromRecommendations
+                ? LearnerLearningService.VisibleGrammar(_db)
+                : _db.Grammars.AsNoTracking().Where(g => g.IsActive);
+
             var vocabMap = vocabIds.Count > 0
-                ? await _db.Vocabularies
-                    .AsNoTracking()
-                    .Where(v => v.IsActive && vocabIds.Contains(v.Id))
+                ? await vocabularies
+                    .Where(v => vocabIds.Contains(v.Id))
                     .ToDictionaryAsync(v => v.Id)
                 : new Dictionary<int, Vocabulary>();
 
             var grammarMap = grammarIds.Count > 0
-                ? await _db.Grammars
-                    .AsNoTracking()
-                    .Where(g => g.IsActive && grammarIds.Contains(g.Id))
+                ? await grammars
+                    .Where(g => grammarIds.Contains(g.Id))
                     .ToDictionaryAsync(g => g.Id)
                 : new Dictionary<int, Grammar>();
+
+            if (fromRecommendations && vocabMap.Count + grammarMap.Count != rawItems.Count)
+                return ApiResponse<FlashcardQuizHistoryItemDto>.Fail("Một mục học liệu đã thay đổi. Hãy mở bài quiz đề xuất mới.");
 
             var nowUtc = DateTime.UtcNow;
             var entities = new List<FlashcardQuizAttemptItem>();
@@ -83,6 +107,7 @@ namespace JCAP.Services.Implementations
 
                 string frontSnapshot;
                 string meaningSnapshot;
+                string? readingOrFormation;
                 int? vocabId = null;
                 int? grammarId = null;
 
@@ -93,6 +118,7 @@ namespace JCAP.Services.Implementations
                     grammarId = g.Id;
                     frontSnapshot = Truncate(g.Pattern, 200);
                     meaningSnapshot = g.Meaning;
+                    readingOrFormation = g.Formation;
                 }
                 else
                 {
@@ -101,14 +127,12 @@ namespace JCAP.Services.Implementations
                     vocabId = v.Id;
                     frontSnapshot = Truncate(v.Word, 200);
                     meaningSnapshot = v.Meaning;
+                    readingOrFormation = v.Reading;
                 }
 
-                bool isSkipped = item.IsSkipped || (!item.IsCorrect && string.IsNullOrWhiteSpace(item.UserAnswer));
+                bool isSkipped = item.IsSkipped
+                    || ((fromRecommendations || !item.IsCorrect) && string.IsNullOrWhiteSpace(item.UserAnswer));
                 bool isCorrect = !isSkipped && item.IsCorrect;
-
-                if (isCorrect) correctCount++;
-                else if (isSkipped) skippedCount++;
-                else wrongCount++;
 
                 string promptText = string.IsNullOrWhiteSpace(item.PromptText)
                     ? (normalizedItemDir == "ja_to_vi" ? frontSnapshot : meaningSnapshot)
@@ -118,10 +142,26 @@ namespace JCAP.Services.Implementations
                     ? (normalizedItemDir == "ja_to_vi" ? meaningSnapshot : frontSnapshot)
                     : item.CorrectAnswer.Trim();
 
+                if (fromRecommendations)
+                {
+                    if (normalizedQType == "true_false" && string.IsNullOrWhiteSpace(item.DisplayedPairing))
+                        return ApiResponse<FlashcardQuizHistoryItemDto>.Fail("Câu đúng/sai bị thiếu nội dung. Hãy mở lại bài quiz.");
+
+                    var grade = GradeRecommendationItem(item, normalizedQType, normalizedItemDir, frontSnapshot, meaningSnapshot,
+                        readingOrFormation);
+                    isCorrect = !isSkipped && grade.IsCorrect;
+                    promptText = grade.Prompt;
+                    correctAnswer = grade.Answer;
+                }
+
+                if (isCorrect) correctCount++;
+                else if (isSkipped) skippedCount++;
+                else wrongCount++;
+
                 entities.Add(new FlashcardQuizAttemptItem
                 {
                     UserId = userId,
-                    QuestionIndex = item.QuestionIndex > 0 ? item.QuestionIndex : fallbackIndex,
+                    QuestionIndex = !fromRecommendations && item.QuestionIndex > 0 ? item.QuestionIndex : fallbackIndex,
                     QuestionType = normalizedQType,
                     Direction = normalizedItemDir,
                     VocabularyId = vocabId,
@@ -153,7 +193,12 @@ namespace JCAP.Services.Implementations
             int? resolvedTopicId = null;
             string resolvedTitle;
 
-            if (isBookmarkSource)
+            if (fromRecommendations)
+            {
+                resolvedSourceType = FlashcardSessionSource.Recommendation;
+                resolvedTitle = "Quiz đề xuất";
+            }
+            else if (isBookmarkSource)
             {
                 resolvedTitle = "Kho thẻ đã lưu (Bookmarks)";
             }
@@ -189,6 +234,7 @@ namespace JCAP.Services.Implementations
             {
                 UserId = userId,
                 SourceType = resolvedSourceType,
+                ClientSubmissionId = submissionId,
                 TopicId = resolvedTopicId,
                 SetTitleSnapshot = Truncate(resolvedTitle, 200),
                 ContentType = contentType,
@@ -207,7 +253,21 @@ namespace JCAP.Services.Implementations
             };
 
             _db.FlashcardQuizAttempts.Add(attempt);
-            await _db.SaveChangesAsync();
+            try
+            {
+                await _db.SaveChangesAsync();
+            }
+            catch (DbUpdateException) when (submissionId.HasValue)
+            {
+                var existing = await FindSubmittedAttemptAsync(userId, submissionId.Value);
+                if (existing == null)
+                    throw;
+
+                foreach (var item in entities)
+                    _db.Entry(item).State = EntityState.Detached;
+                _db.Entry(attempt).State = EntityState.Detached;
+                return ApiResponse<FlashcardQuizHistoryItemDto>.Ok(MapHistoryItemDto(existing));
+            }
 
             return ApiResponse<FlashcardQuizHistoryItemDto>.Ok(
                 MapHistoryItemDto(attempt),

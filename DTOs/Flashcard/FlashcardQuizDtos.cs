@@ -12,6 +12,7 @@ namespace JCAP.DTOs.Flashcard
         public int ItemId { get; set; }
         public string PromptText { get; set; } = string.Empty;
         public string CorrectAnswer { get; set; } = string.Empty;
+        public string? DisplayedPairing { get; set; }
         public string? UserAnswer { get; set; }
         public bool IsCorrect { get; set; }
         public bool IsSkipped { get; set; }
@@ -19,7 +20,8 @@ namespace JCAP.DTOs.Flashcard
 
     public class SubmitFlashcardQuizAttemptRequestDto
     {
-        public string SourceType { get; set; } = "TopicSet"; // "TopicSet" | "Bookmark"
+        public string SourceType { get; set; } = "TopicSet"; // "TopicSet" | "Bookmark" | "Recommendation"
+        public Guid? ClientSubmissionId { get; set; }
         public int? TopicId { get; set; }
         public string ContentType { get; set; } = "Vocabulary"; // "Vocabulary" | "Grammar" | "Mixed"
         public string? SetTitle { get; set; }

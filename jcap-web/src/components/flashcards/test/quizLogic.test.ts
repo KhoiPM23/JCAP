@@ -4,7 +4,9 @@ import {
   DEFAULT_CONFIG,
   buildAttemptPayload,
   buildQuestions,
+  configureRecommendedQuiz,
   eligibleCards,
+  recommendationQuestionTypes,
   evaluateAnswer,
   finalizeAnswers,
   resultStats,
@@ -71,4 +73,32 @@ test('chấm bài: câu trống là bỏ qua, điểm theo số câu đúng, d�
   assert.equal(payload.topicId, null);
   assert.equal(payload.durationSeconds, 1);
   assert.deepEqual(payload.items.map((i) => [i.isCorrect, i.isSkipped, i.userAnswer === null]), [[true, false, false], [false, false, false], [false, true, true]]);
+});
+
+test('a one-card recommendation uses the same written quiz and a stable submission source', () => {
+  const grammar = card(1, { itemType: 'Grammar', frontText: '〜てもいい', meaning: 'Được phép' });
+  const config = configureRecommendedQuiz(DEFAULT_CONFIG, [grammar]);
+  const questions = buildQuestions([grammar], [grammar], config, rng());
+  assert.deepEqual(recommendationQuestionTypes([grammar]), ['written']);
+  assert.equal(questions[0].type, 'written');
+  const answers = finalizeAnswers(questions, {
+    [questions[0].id]: { questionId: questions[0].id, userAnswer: 'Được phép', isSubmitted: true, isCorrect: false },
+  });
+  const request = buildAttemptPayload(questions, answers, config, {
+    isBookmark: false, isRecommendation: true, clientSubmissionId: 'quiz-attempt', topicId: 101, setTitle: 'Quiz đề xuất',
+  }, 1);
+  assert.equal(request.sourceType, 'Recommendation');
+  assert.equal(request.clientSubmissionId, 'quiz-attempt');
+  assert.equal(request.topicId, null);
+  assert.equal(request.items[0].isCorrect, true);
+});
+
+test('short mixed recommendations keep both card types and use only supported questions', () => {
+  const small = [card(1), card(1, { itemType: 'Grammar', frontText: '〜てください', meaning: 'Hãy làm' }), card(2)];
+  const config = configureRecommendedQuiz(DEFAULT_CONFIG, small);
+  const questions = buildQuestions(small, small, config, rng());
+  assert.equal(questions.length, 3);
+  assert.deepEqual(recommendationQuestionTypes(small), ['true_false', 'written']);
+  assert.ok(questions.every(q => q.type === 'true_false' && q.displayedPairing));
+  assert.ok(questions.some(q => q.card.itemType === 'Grammar'));
 });

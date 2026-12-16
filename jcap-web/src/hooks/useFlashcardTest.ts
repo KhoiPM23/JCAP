@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flashcardService } from '../services/flashcardService';
 import { flashcardQuizService } from '../services/flashcardQuizService';
 import { DEMO_GRAMMAR_SET, DEMO_VOCAB_SET, getDemoSetDetail } from '../views/self-study/demoFlashcardData';
@@ -6,7 +6,9 @@ import {
   DEFAULT_CONFIG,
   buildAttemptPayload,
   buildQuestions,
+  configureRecommendedQuiz,
   eligibleCards,
+  outcomeOf,
   evaluateAnswer,
   finalizeAnswers,
   isAnswered,
@@ -20,22 +22,34 @@ import type { FlashcardCardItem, FlashcardContentType } from '../types/flashcard
 export interface TestSource {
   isDemo: boolean;
   isBookmark: boolean;
+  isRecommendation: boolean;
   topicId: number;
   contentType: FlashcardContentType;
 }
 
 export function readTestSource(topicId: string, contentType: string, query: URLSearchParams): TestSource {
-  const isBookmark = query.get('source') === 'bookmark' || topicId === 'bookmarks';
+  const isRecommendation = topicId === 'recommendations';
+  const isBookmark = !isRecommendation && (query.get('source') === 'bookmark' || topicId === 'bookmarks');
   const isDemo = topicId === 'demo' || (topicId === '0' && !isBookmark);
   return {
     isDemo,
     isBookmark,
-    topicId: !isDemo && !isBookmark ? parseInt(topicId, 10) : 101,
+    isRecommendation,
+    topicId: !isDemo && !isBookmark && !isRecommendation ? parseInt(topicId, 10) : 101,
     contentType: contentType.toLowerCase() === 'grammar' ? 'Grammar' : 'Vocabulary',
   };
 }
 
 const same = (a: FlashcardCardItem, b: FlashcardCardItem) => a.itemId === b.itemId && a.itemType === b.itemType;
+
+function createSubmissionId(): string {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
 
 export type SaveState = { status: 'idle' } | { status: 'saving' } | { status: 'saved'; id: number } | { status: 'error'; message: string };
 
@@ -57,6 +71,8 @@ export function useFlashcardTest(source: TestSource) {
   const [elapsed, setElapsed] = useState(0);
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const [save, setSave] = useState<SaveState>({ status: 'idle' });
+  const submissionId = useRef<string | undefined>(undefined);
+  const saving = useRef(false);
   const [bulkBusy, setBulkBusy] = useState(false);
   const [bulkMessage, setBulkMessage] = useState('');
   /** Tăng mỗi lần sinh đề mới để giao diện quay về câu 1 */
@@ -64,6 +80,7 @@ export function useFlashcardTest(source: TestSource) {
 
   useEffect(() => {
     let alive = true;
+    const controller = new AbortController();
     const load = async () => {
       setLoading(true);
       setError('');
@@ -72,10 +89,18 @@ export function useFlashcardTest(source: TestSource) {
         setTitle(name);
         setLevel(jlpt);
         setCards(list);
-        setPool([...list, ...fallback]);
-        setConfig((c) => ({ ...c, questionCount: count }));
+        setPool(source.isRecommendation ? list : [...list, ...fallback]);
+        setConfig(c => source.isRecommendation ? configureRecommendedQuiz(c, list) : { ...c, questionCount: count });
       };
-      if (source.isDemo) {
+      if (source.isRecommendation) {
+        const result = await flashcardService.getRecommendedQuizCards(controller.signal);
+        if (!alive) return;
+        if (result.success && Array.isArray(result.data)) {
+          const list = result.data.slice(0, 10);
+          const levels = [...new Set(list.map(card => card.jlptLevel))];
+          accept('Quiz đề xuất', levels.length === 1 ? levels[0] : 'N5 - N3', list, list.length);
+        } else setError(result.message || 'Không tải được thẻ cho bài quiz đề xuất.');
+      } else if (source.isDemo) {
         const demo = getDemoSetDetail(source.contentType);
         accept(demo.summary.topicTitle, demo.summary.jlptLevel, demo.cards, demo.cards.length);
       } else if (source.isBookmark) {
@@ -115,6 +140,7 @@ export function useFlashcardTest(source: TestSource) {
     void load();
     return () => {
       alive = false;
+      controller.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reloadKey]);
@@ -135,6 +161,7 @@ export function useFlashcardTest(source: TestSource) {
   }, [eligible.length]);
 
   const build = (list: FlashcardCardItem[]) => {
+    if (source.isRecommendation) submissionId.current = createSubmissionId();
     setQuestions(buildQuestions(list, pool, config));
     setAnswers({});
     setStartedAt(Date.now());
@@ -148,8 +175,20 @@ export function useFlashcardTest(source: TestSource) {
 
   const start = () => eligible.length > 0 && build(eligible);
 
+  const newQuiz = () => {
+    if (!source.isRecommendation) {
+      start();
+      return;
+    }
+    setPhase('setup');
+    setReloadKey(key => key + 1);
+  };
+
   const retakeMissed = () => {
-    const missed = questions.filter((q) => !answers[q.id]?.isCorrect).map((q) => q.card);
+    if (source.isRecommendation && save.status !== 'saved') return;
+    const missed = questions.filter(q => source.isRecommendation
+      ? outcomeOf(answers[q.id]) === 'bad'
+      : !answers[q.id]?.isCorrect).map(q => q.card);
     if (missed.length === 0) return;
     setConfig((c) => ({ ...c, questionCount: missed.length }));
     build(missed);
@@ -187,12 +226,23 @@ export function useFlashcardTest(source: TestSource) {
   };
 
   const persist = async (list: QuizQuestion[], final: Answers, seconds: number) => {
-    if (source.isDemo || list.length === 0) return;
+    if (source.isDemo || list.length === 0 || saving.current) return;
+    saving.current = true;
     setSave({ status: 'saving' });
-    const res = await flashcardQuizService.submitAttempt(
-      buildAttemptPayload(list, final, config, { isBookmark: source.isBookmark, topicId: source.topicId, setTitle: title }, seconds),
-    );
-    setSave(res.success && res.data ? { status: 'saved', id: res.data.attemptId } : { status: 'error', message: res.message || 'Chưa lưu được kết quả.' });
+    try {
+      const res = await flashcardQuizService.submitAttempt(
+        buildAttemptPayload(list, final, config, {
+          isBookmark: source.isBookmark,
+          isRecommendation: source.isRecommendation,
+          clientSubmissionId: submissionId.current,
+          topicId: source.topicId,
+          setTitle: title,
+        }, seconds),
+      );
+      setSave(res.success && res.data ? { status: 'saved', id: res.data.attemptId } : { status: 'error', message: res.message || 'Chưa lưu được kết quả.' });
+    } finally {
+      saving.current = false;
+    }
   };
 
   const submit = () => {
@@ -226,11 +276,13 @@ export function useFlashcardTest(source: TestSource) {
   const missedUnsaved = useMemo(() => {
     const out: FlashcardCardItem[] = [];
     for (const q of questions) {
-      if (answers[q.id]?.isCorrect || q.card.isBookmarked || out.some((c) => same(c, q.card))) continue;
+      const answer = answers[q.id];
+      if (answer?.isCorrect || (source.isRecommendation && outcomeOf(answer) === 'skip')
+        || q.card.isBookmarked || out.some((c) => same(c, q.card))) continue;
       out.push(q.card);
     }
     return out;
-  }, [questions, answers]);
+  }, [questions, answers, source.isRecommendation]);
 
   const saveMissed = async () => {
     if (bulkBusy || missedUnsaved.length === 0) return;
@@ -244,11 +296,14 @@ export function useFlashcardTest(source: TestSource) {
   };
 
   return {
-    title, level, cards, loading, error, reload: () => setReloadKey((k) => k + 1),
+    title, level, cards, loading, error, isRecommendation: source.isRecommendation, reload: () => setReloadKey((k) => k + 1),
     config, setConfig, eligible, phase, questions, answers, round, elapsed, revealed,
     reveal: (id: string) => setRevealed((r) => ({ ...r, [id]: true })),
     answered: questions.filter((q) => isAnswered(answers[q.id])).length,
-    start, retakeMissed, toSetup: () => setPhase('setup'), select, clear, type, confirm, skip, isJudged, submit,
+    start, newQuiz, retakeMissed, toSetup: () => {
+      if (source.isRecommendation && phase === 'result') newQuiz();
+      else setPhase('setup');
+    }, select, clear, type, confirm, skip, isJudged, submit,
     save, retrySave: () => void persist(questions, answers, elapsed),
     toggleSave, missedUnsaved, saveMissed, bulkBusy, bulkMessage,
   };

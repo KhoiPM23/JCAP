@@ -106,6 +106,20 @@ namespace JCAP.Controllers
             return Ok(result);
         }
 
+        [HttpGet("recommendation-cards")]
+        [Authorize(Roles = JCAP.Data.Static.UserRoles.Learner)]
+        public async Task<ActionResult<ApiResponse<List<FlashcardCardItemDto>>>> GetRecommendedQuizCards(
+            CancellationToken cancellationToken)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized(ApiResponse<List<FlashcardCardItemDto>>.Fail("Chưa xác thực người dùng."));
+
+            Response.Headers.CacheControl = "no-store";
+            var cards = await _flashcardService.GetRecommendedQuizCardsAsync(userId, cancellationToken);
+            return Ok(ApiResponse<List<FlashcardCardItemDto>>.Ok(cards));
+        }
+
         /// <summary>
         /// UC-54 & UC-57: Bắt đầu một phiên học Flashcard (từ Bộ thẻ Topic, từ Bookmark, hoặc gom thẻ đến hạn DueReview).
         /// </summary>

@@ -22,10 +22,7 @@ public partial class LearnerFlashcardService
         string[] keys;
         if (session == null)
         {
-            var recommendations = await _recommendations.GetRankedRecommendationsAsync(userId);
-            keys = recommendations.Select(item => item.IsGrammar
-                ? $"g_{item.Recommendation.Id}"
-                : $"v_{item.Recommendation.Id}").ToArray();
+            keys = await GetRecommendedCardKeysAsync(userId);
         }
         else
         {
@@ -99,7 +96,24 @@ public partial class LearnerFlashcardService
         });
     }
 
-    private async Task<List<FlashcardCardItemDto>> LoadRecommendationCardsAsync(string userId, string[] keys, DateTime nowUtc)
+    public async Task<List<FlashcardCardItemDto>> GetRecommendedQuizCardsAsync(
+        string userId, CancellationToken cancellationToken)
+    {
+        var keys = await GetRecommendedCardKeysAsync(userId, cancellationToken);
+        return await LoadRecommendationCardsAsync(userId, keys.Take(FlashcardQuizService.RecommendationQuestionLimit).ToArray(),
+            DateTime.UtcNow, cancellationToken);
+    }
+
+    private async Task<string[]> GetRecommendedCardKeysAsync(string userId, CancellationToken cancellationToken = default)
+    {
+        var recommendations = await _recommendations.GetRankedRecommendationsAsync(userId, cancellationToken);
+        return recommendations.Select(item => item.IsGrammar
+            ? $"g_{item.Recommendation.Id}"
+            : $"v_{item.Recommendation.Id}").ToArray();
+    }
+
+    private async Task<List<FlashcardCardItemDto>> LoadRecommendationCardsAsync(
+        string userId, string[] keys, DateTime nowUtc, CancellationToken cancellationToken = default)
     {
         if (keys.Length == 0)
             return [];
@@ -113,20 +127,20 @@ public partial class LearnerFlashcardService
             .Where(item => item.UserId == userId && (
                 (item.VocabularyId.HasValue && vocabularyIds.Contains(item.VocabularyId.Value)) ||
                 (item.GrammarId.HasValue && grammarIds.Contains(item.GrammarId.Value))))
-            .ToDictionaryAsync(item => item.VocabularyId.HasValue ? $"v_{item.VocabularyId}" : $"g_{item.GrammarId}");
+            .ToDictionaryAsync(item => item.VocabularyId.HasValue ? $"v_{item.VocabularyId}" : $"g_{item.GrammarId}", cancellationToken);
 
         var bookmarks = await _db.LearnerBookmarks.AsNoTracking()
             .Where(item => item.UserId == userId && (
                 (item.VocabularyId.HasValue && vocabularyIds.Contains(item.VocabularyId.Value)) ||
                 (item.GrammarId.HasValue && grammarIds.Contains(item.GrammarId.Value))))
             .Select(item => new { item.VocabularyId, item.GrammarId })
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
         var saved = bookmarks.Select(item => item.VocabularyId.HasValue ? $"v_{item.VocabularyId}" : $"g_{item.GrammarId}").ToHashSet();
 
         var vocabularies = await LearnerLearningService.VisibleVocabulary(_db)
-            .Where(item => vocabularyIds.Contains(item.Id)).ToListAsync();
+            .Where(item => vocabularyIds.Contains(item.Id)).ToListAsync(cancellationToken);
         var grammars = await LearnerLearningService.VisibleGrammar(_db)
-            .Where(item => grammarIds.Contains(item.Id)).ToListAsync();
+            .Where(item => grammarIds.Contains(item.Id)).ToListAsync(cancellationToken);
         var cards = vocabularies.Select(item => MapVocabularyCard(
                 item, progresses.GetValueOrDefault($"v_{item.Id}"), saved.Contains($"v_{item.Id}"), nowUtc))
             .Concat(grammars.Select(item => MapGrammarCard(

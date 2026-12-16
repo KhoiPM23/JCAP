@@ -12,13 +12,15 @@ export interface SubmitFlashcardQuizAttemptItem {
   itemId: number;
   promptText: string;
   correctAnswer: string;
+  displayedPairing?: string;
   userAnswer?: string | null;
   isCorrect: boolean;
   isSkipped: boolean;
 }
 
 export interface SubmitFlashcardQuizAttemptRequest {
-  sourceType: 'TopicSet' | 'Bookmark';
+  sourceType: 'TopicSet' | 'Bookmark' | 'Recommendation';
+  clientSubmissionId?: string;
   topicId?: number | null;
   contentType: FlashcardContentType | 'Mixed';
   setTitle?: string;
