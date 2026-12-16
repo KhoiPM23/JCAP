@@ -12,85 +12,110 @@ namespace JCAP.Services.Implementations;
 public sealed partial class LearningRecommendationService(AppDbContext db)
 {
     private const int VocabularyLimit = 10;
+    private const int GrammarLimit = 5;
     private static readonly JsonSerializerOptions FeedbackJson = new(JsonSerializerDefaults.Web);
 
     public async Task<List<LearnerVocabularyRecommendation>> GetVocabulariesAsync(
         string userId, CancellationToken cancellationToken = default)
     {
+        var recommendations = await GetRecommendationsAsync(userId, cancellationToken);
+        return recommendations.Vocabularies.Select(item => new LearnerVocabularyRecommendation(
+            item.Id, item.Text, item.Reading, item.Meaning, item.JlptLevel, item.Reason,
+            item.LearnerSentence, item.SuggestedSentence, item.ConversationResultId)).ToList();
+    }
+
+    public async Task<LearnerLearningRecommendations> GetRecommendationsAsync(
+        string userId, CancellationToken cancellationToken = default)
+    {
         var quiz = db.FlashcardQuizAttemptItems.AsNoTracking()
-            .Where(item => item.UserId == userId && item.VocabularyId.HasValue && !item.IsSkipped);
+            .Where(item => item.UserId == userId && !item.IsSkipped);
         var flashcard = db.FlashcardReviewLogs.AsNoTracking()
-            .Where(review => review.UserId == userId && review.VocabularyId.HasValue && !review.Session.IsExtraPractice);
+            .Where(review => review.UserId == userId && !review.Session.IsExtraPractice);
 
         var quizSuccesses = await quiz.Where(item => item.IsCorrect)
-            .GroupBy(item => item.VocabularyId!.Value)
-            .Select(group => new { Id = group.Key, At = group.Max(item => item.AnsweredAt) })
+            .GroupBy(item => new { item.VocabularyId, item.GrammarId })
+            .Select(group => new { group.Key.VocabularyId, group.Key.GrammarId, At = group.Max(item => item.AnsweredAt) })
             .ToListAsync(cancellationToken);
         var flashcardSuccesses = await flashcard
             .Where(review => review.Rating == FlashcardRating.Good || review.Rating == FlashcardRating.Easy)
-            .GroupBy(review => review.VocabularyId!.Value)
-            .Select(group => new { Id = group.Key, At = group.Max(review => review.ReviewedAt) })
+            .GroupBy(review => new { review.VocabularyId, review.GrammarId })
+            .Select(group => new { group.Key.VocabularyId, group.Key.GrammarId, At = group.Max(review => review.ReviewedAt) })
             .ToListAsync(cancellationToken);
         var resolvedAt = quizSuccesses.Concat(flashcardSuccesses)
-            .GroupBy(success => success.Id)
+            .GroupBy(success => new ContentKey(success.VocabularyId, success.GrammarId))
             .ToDictionary(group => group.Key, group => group.Max(success => success.At));
 
-        var outstanding = new Dictionary<int, VocabularyMistakes>();
-        void AddMistake(int id, Mistake mistake)
+        var outstanding = new Dictionary<ContentKey, MistakeHistory>();
+        void AddMistake(ContentKey key, Mistake mistake)
         {
-            if (resolvedAt.TryGetValue(id, out var successAt) && mistake.At <= successAt)
+            if (key.VocabularyId.HasValue == key.GrammarId.HasValue
+                || (resolvedAt.TryGetValue(key, out var successAt) && mistake.At <= successAt))
                 return;
 
-            if (outstanding.TryGetValue(id, out var history))
+            if (outstanding.TryGetValue(key, out var history))
                 history.Add(mistake);
             else
-                outstanding.Add(id, new VocabularyMistakes(mistake));
+                outstanding.Add(key, new MistakeHistory(mistake));
         }
 
         await foreach (var item in quiz.Where(item => !item.IsCorrect)
-            .Select(item => new { Id = item.VocabularyId!.Value, item.AnsweredAt })
+            .Select(item => new { item.VocabularyId, item.GrammarId, item.AnsweredAt })
             .AsAsyncEnumerable().WithCancellation(cancellationToken))
         {
-            AddMistake(item.Id, new Mistake(item.AnsweredAt, 1, "Bạn từng trả lời sai mục này trong quiz."));
+            AddMistake(new ContentKey(item.VocabularyId, item.GrammarId),
+                new Mistake(item.AnsweredAt, 1, "Bạn từng trả lời sai mục này trong quiz."));
         }
 
         await foreach (var review in flashcard.Where(review => review.Rating == FlashcardRating.Again)
-            .Select(review => new { Id = review.VocabularyId!.Value, review.ReviewedAt })
+            .Select(review => new { review.VocabularyId, review.GrammarId, review.ReviewedAt })
             .AsAsyncEnumerable().WithCancellation(cancellationToken))
         {
-            AddMistake(review.Id, new Mistake(review.ReviewedAt, 1, "Bạn đã chọn Học lại khi ôn thẻ này."));
+            AddMistake(new ContentKey(review.VocabularyId, review.GrammarId),
+                new Mistake(review.ReviewedAt, 1, "Bạn đã chọn Học lại khi ôn thẻ này."));
         }
 
-        foreach (var (id, mistake) in await ReadConversationMistakesAsync(userId, cancellationToken))
-            AddMistake(id, mistake);
+        foreach (var (key, mistake) in await ReadConversationMistakesAsync(userId, cancellationToken))
+            AddMistake(key, mistake);
 
-        if (outstanding.Count == 0)
-            return [];
+        var vocabularyIds = outstanding.Keys.Where(key => key.VocabularyId.HasValue).Select(key => key.VocabularyId!.Value).ToArray();
+        var grammarIds = outstanding.Keys.Where(key => key.GrammarId.HasValue).Select(key => key.GrammarId!.Value).ToArray();
+        List<CatalogItem> vocabulary = vocabularyIds.Length == 0 ? []
+            : await LearnerLearningService.VisibleVocabulary(db)
+                .Where(item => vocabularyIds.Contains(item.Id))
+                .Select(item => new CatalogItem(item.Id, item.Word, item.Reading, item.Meaning, item.JLPTLevel, null))
+                .ToListAsync(cancellationToken);
 
-        var ids = outstanding.Keys.ToArray();
-        var vocabulary = await LearnerLearningService.VisibleVocabulary(db)
-            .Where(item => ids.Contains(item.Id))
-            .Select(item => new { item.Id, item.Word, item.Reading, item.Meaning, item.JLPTLevel })
-            .ToListAsync(cancellationToken);
+        List<CatalogItem> grammar = grammarIds.Length == 0 ? []
+            : await LearnerLearningService.VisibleGrammar(db)
+                .Where(item => grammarIds.Contains(item.Id))
+                .Select(item => new CatalogItem(item.Id, item.Pattern, item.Reading, item.Meaning, item.JLPTLevel, item.Formation))
+                .ToListAsync(cancellationToken);
 
-        return vocabulary
-            .OrderByDescending(item => outstanding[item.Id].Severity)
-            .ThenByDescending(item => outstanding[item.Id].Count)
-            .ThenByDescending(item => outstanding[item.Id].LatestAt)
-            .ThenBy(item => item.Id)
-            .Take(VocabularyLimit)
-            .Select(item =>
-            {
-                var history = outstanding[item.Id];
-                var evidence = history.Feedback ?? history.Latest;
-                return new LearnerVocabularyRecommendation(
-                    item.Id, item.Word, item.Reading, item.Meaning, item.JLPTLevel ?? "N5",
-                    history.Latest.Reason, evidence.LearnerSentence, evidence.SuggestedSentence, evidence.ConversationResultId);
-            })
-            .ToList();
+        return new(
+            Rank(vocabulary, item => outstanding[new ContentKey(item.Id, null)], VocabularyLimit),
+            Rank(grammar, item => outstanding[new ContentKey(null, item.Id)], GrammarLimit));
     }
 
-    private async Task<List<(int Id, Mistake Mistake)>> ReadConversationMistakesAsync(
+    private static List<LearnerContentRecommendation> Rank(
+        List<CatalogItem> items, Func<CatalogItem, MistakeHistory> getHistory, int limit) =>
+        items.Select(item => (Item: item, History: getHistory(item)))
+            .OrderByDescending(row => row.History.Severity)
+            .ThenByDescending(row => row.History.Count)
+            .ThenByDescending(row => row.History.Latest.At)
+            .ThenBy(row => row.Item.Id)
+            .Take(limit)
+            .Select(row =>
+            {
+                var (item, history) = row;
+                var evidence = history.Feedback ?? history.Latest;
+                return new LearnerContentRecommendation(
+                    item.Id, item.Text, item.Reading, item.Meaning, item.JlptLevel ?? "N5",
+                    item.Formation, history.Latest.Reason, evidence.LearnerSentence,
+                    evidence.SuggestedSentence, evidence.ConversationResultId);
+            })
+            .ToList();
+
+    private async Task<List<(ContentKey Key, Mistake Mistake)>> ReadConversationMistakesAsync(
         string userId, CancellationToken cancellationToken)
     {
         var candidates = new List<ConversationMistake>();
@@ -123,72 +148,132 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
                 || string.IsNullOrWhiteSpace(feedback.NaturalAlternative) || feedback.NaturalAlternative == turn.JapaneseText)
                 continue;
 
-            var details = feedback.Details ?? [];
-            var matches = new Dictionary<string, int>(StringComparer.Ordinal);
-            foreach (var detail in details)
+            var vocabulary = new Dictionary<string, int>(StringComparer.Ordinal);
+            var grammar = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (var detail in feedback.Details ?? [])
             {
                 int severity = detail?.Type?.ToLowerInvariant() switch { "error" => 2, "warning" => 1, _ => 0 };
-                if (severity == 0 || detail?.Aspect?.Contains("từ vựng", StringComparison.OrdinalIgnoreCase) != true
-                    || string.IsNullOrWhiteSpace(detail.Comment))
+                if (severity == 0 || string.IsNullOrWhiteSpace(detail?.Aspect) || string.IsNullOrWhiteSpace(detail.Comment))
                     continue;
 
-                foreach (Match match in JapaneseWords().Matches(detail.Comment))
-                {
-                    var word = match.Value;
-                    if (feedback.NaturalAlternative.Contains(word, StringComparison.Ordinal)
-                        && !turn.JapaneseText.Contains(word, StringComparison.Ordinal))
-                        matches[word] = Math.Max(matches.GetValueOrDefault(word), severity);
-                }
+                var aspect = detail.Aspect;
+                if (aspect.Contains("kính ngữ", StringComparison.OrdinalIgnoreCase)
+                    || aspect.Contains("văn phong", StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                bool isVocabulary = aspect.Contains("từ vựng", StringComparison.OrdinalIgnoreCase);
+                bool isParticle = aspect.Contains("trợ từ", StringComparison.OrdinalIgnoreCase);
+                bool isGrammar = isParticle || aspect.Contains("ngữ pháp", StringComparison.OrdinalIgnoreCase)
+                    || aspect.Contains("cấu trúc", StringComparison.OrdinalIgnoreCase);
+
+                if (isVocabulary)
+                    FindCorrectedTerms(vocabulary, detail.Comment, turn.JapaneseText, feedback.NaturalAlternative, severity, false, true);
+
+                if (isGrammar)
+                    FindCorrectedTerms(grammar, detail.Comment, turn.JapaneseText, feedback.NaturalAlternative, severity, true, isParticle);
             }
 
-            if (matches.Count > 0)
-                candidates.Add(new ConversationMistake(matches, turn.At, turn.JapaneseText, feedback.NaturalAlternative, turn.ResultId));
+            if (vocabulary.Count > 0 || grammar.Count > 0)
+                candidates.Add(new ConversationMistake(vocabulary, grammar, turn.At, turn.JapaneseText, feedback.NaturalAlternative, turn.ResultId));
         }
 
-        var words = candidates.SelectMany(candidate => candidate.Words.Keys).Distinct().ToArray();
-        if (words.Length == 0)
-            return [];
+        var words = candidates.SelectMany(candidate => candidate.Vocabulary.Keys).ToHashSet(StringComparer.Ordinal);
+        var patterns = candidates.SelectMany(candidate => candidate.Grammar.Keys).ToHashSet(StringComparer.Ordinal);
+        var vocabularyMatches = new Dictionary<string, int>(StringComparer.Ordinal);
+        if (words.Count > 0)
+        {
+            var entries = await db.Vocabularies.AsNoTracking()
+                .Where(item => words.Contains(item.Word))
+                .Select(item => new { item.Id, item.Word })
+                .ToListAsync(cancellationToken);
+            vocabularyMatches = UniqueCatalogMatches(entries.Select(item => (item.Word, item.Id)));
+        }
 
-        // Resolve against the full catalog so hiding a homonym cannot make an ambiguous match look unique.
-        var entries = await db.Vocabularies.AsNoTracking()
-            .Where(item => words.Contains(item.Word))
-            .Select(item => new { item.Id, item.Word })
-            .ToListAsync(cancellationToken);
-        var exactMatches = entries.GroupBy(item => item.Word, StringComparer.Ordinal)
-            .Where(group => group.Count() == 1)
-            .ToDictionary(group => group.Key, group => group.Single().Id, StringComparer.Ordinal);
+        var grammarMatches = new Dictionary<string, int>(StringComparer.Ordinal);
+        if (patterns.Count > 0)
+        {
+            var entries = await db.Grammars.AsNoTracking()
+                .Select(item => new { item.Id, item.Pattern })
+                .ToListAsync(cancellationToken);
+            grammarMatches = UniqueCatalogMatches(entries
+                .Select(item => (Text: NormalizePattern(item.Pattern), item.Id))
+                .Where(item => patterns.Contains(item.Text)));
+        }
 
-        var mistakes = new List<(int, Mistake)>();
+        var mistakes = new List<(ContentKey, Mistake)>();
         foreach (var candidate in candidates)
         {
-            // A free-text correction mentioning several catalog words does not identify which one to practise.
-            var matchingWords = candidate.Words.Where(item => exactMatches.ContainsKey(item.Key)).ToList();
-            if (matchingWords.Count != 1)
-                continue;
+            var vocabulary = ResolveMistake(candidate.Vocabulary, vocabularyMatches);
+            if (vocabulary is { } word)
+                mistakes.Add((new ContentKey(word.Id, null),
+                    candidate.ToMistake(word.Severity, "Từ này xuất hiện trong câu sửa ở buổi hội thoại.")));
 
-            var matched = matchingWords[0];
-            mistakes.Add((exactMatches[matched.Key], new Mistake(
-                candidate.At, matched.Value, "Từ này xuất hiện trong câu sửa ở buổi hội thoại.",
-                candidate.LearnerSentence, candidate.SuggestedSentence, candidate.ResultId)));
+            var grammar = ResolveMistake(candidate.Grammar, grammarMatches);
+            if (grammar is { } pattern)
+                mistakes.Add((new ContentKey(null, pattern.Id),
+                    candidate.ToMistake(pattern.Severity, "Mẫu này xuất hiện trong câu sửa ở buổi hội thoại.")));
         }
         return mistakes;
     }
 
+    private static void FindCorrectedTerms(
+        Dictionary<string, int> matches, string comment, string original, string correction,
+        int severity, bool grammar, bool allowSingleCharacter)
+    {
+        var terms = grammar ? JapaneseGrammarTerms() : JapaneseTerms();
+        foreach (Match match in terms.Matches(comment))
+        {
+            var term = grammar ? NormalizePattern(match.Value) : match.Value;
+            if (term.Length == 0 || (!allowSingleCharacter && term.Length == 1)
+                || !correction.Contains(term, StringComparison.Ordinal) || original.Contains(term, StringComparison.Ordinal))
+                continue;
+
+            matches[term] = Math.Max(matches.GetValueOrDefault(term), severity);
+        }
+    }
+
+    // Leading and trailing placeholders are notation. Internal ones carry meaning and remain significant.
+    private static string NormalizePattern(string value) => value.Trim().Trim('〜', '～', '~');
+
+    private static Dictionary<string, int> UniqueCatalogMatches(IEnumerable<(string Text, int Id)> entries) =>
+        entries.GroupBy(item => item.Text, StringComparer.Ordinal)
+            .Where(group => group.Count() == 1)
+            .ToDictionary(group => group.Key, group => group.Single().Id, StringComparer.Ordinal);
+
+    private static (int Id, int Severity)? ResolveMistake(
+        Dictionary<string, int> candidates, Dictionary<string, int> catalog)
+    {
+        // A free-text correction can support a recommendation only if it identifies one catalog entry.
+        var match = candidates.Where(item => catalog.ContainsKey(item.Key)).Take(2).ToArray();
+        return match.Length == 1 ? (catalog[match[0].Key], match[0].Value) : null;
+    }
+
     [GeneratedRegex(@"[\p{IsCJKUnifiedIdeographs}\p{IsHiragana}\p{IsKatakana}々]+", RegexOptions.CultureInvariant)]
-    private static partial Regex JapaneseWords();
+    private static partial Regex JapaneseTerms();
+
+    [GeneratedRegex(@"[\p{IsCJKUnifiedIdeographs}\p{IsHiragana}\p{IsKatakana}々〜～~…]+", RegexOptions.CultureInvariant)]
+    private static partial Regex JapaneseGrammarTerms();
+
+    private readonly record struct ContentKey(int? VocabularyId, int? GrammarId);
+
+    private sealed record CatalogItem(int Id, string Text, string? Reading, string Meaning, string? JlptLevel, string? Formation);
 
     private sealed record ConversationMistake(
-        Dictionary<string, int> Words, DateTime At, string LearnerSentence, string SuggestedSentence, int ResultId);
+        Dictionary<string, int> Vocabulary, Dictionary<string, int> Grammar,
+        DateTime At, string LearnerSentence, string SuggestedSentence, int ResultId)
+    {
+        public Mistake ToMistake(int severity, string reason) =>
+            new(At, severity, reason, LearnerSentence, SuggestedSentence, ResultId);
+    }
 
     private sealed record Mistake(
         DateTime At, int Severity, string Reason, string? LearnerSentence = null,
         string? SuggestedSentence = null, int? ConversationResultId = null);
 
-    private sealed class VocabularyMistakes(Mistake first)
+    private sealed class MistakeHistory(Mistake first)
     {
         public Mistake Latest { get; private set; } = first;
         public Mistake? Feedback { get; private set; } = first.ConversationResultId.HasValue ? first : null;
-        public DateTime LatestAt => Latest.At;
         public int Severity { get; private set; } = first.Severity;
         public int Count { get; private set; } = 1;
 

@@ -97,6 +97,79 @@ public sealed class LearningRecommendationServiceTests
         Assert.Equal(12, suggestions[1].Id);
     }
 
+
+    [Fact]
+    public async Task SeparatesGrammarFromVocabularyWithTheSameIdAndReopensAfterNewMistake()
+    {
+        await using var db = CreateContext();
+        db.Vocabularies.Add(Word(1, "飲む"));
+        db.Grammars.Add(new Grammar
+        {
+            Id = 1, Pattern = "〜てもいい", Meaning = "Được phép", Formation = "Vて + もいい", JLPTLevel = "N5"
+        });
+        db.FlashcardQuizAttemptItems.Add(Quiz(1, 0));
+        db.FlashcardQuizAttemptItems.Add(new FlashcardQuizAttemptItem
+        {
+            GrammarId = 1, UserId = Learner, AnsweredAt = FirstDay, IsCorrect = true
+        });
+        db.RoleplaySessions.Add(Conversation(201, "てもいい", "てください", "Standard", aspect: "Ngữ pháp"));
+        await db.SaveChangesAsync();
+        var service = new LearningRecommendationService(db);
+
+        var initial = await service.GetRecommendationsAsync(Learner);
+        var grammar = Assert.Single(initial.Grammars);
+        Assert.Equal("〜てもいい", grammar.Text);
+        Assert.Equal("Vて + もいい", grammar.Formation);
+        Assert.Equal(201, grammar.ConversationResultId);
+        Assert.Single(initial.Vocabularies);
+
+        var session = new FlashcardStudySession { UserId = Learner };
+        db.FlashcardReviewLogs.Add(new FlashcardReviewLog
+        {
+            GrammarId = 1, UserId = Learner, ReviewedAt = FirstDay.AddDays(2), Rating = FlashcardRating.Good, Session = session
+        });
+        await db.SaveChangesAsync();
+        var reviewed = await service.GetRecommendationsAsync(Learner);
+        Assert.Empty(reviewed.Grammars);
+        Assert.Single(reviewed.Vocabularies);
+
+        db.FlashcardReviewLogs.Add(new FlashcardReviewLog
+        {
+            GrammarId = 1, UserId = Learner, ReviewedAt = FirstDay.AddDays(3), Rating = FlashcardRating.Again, Session = session
+        });
+        await db.SaveChangesAsync();
+        var reopened = Assert.Single((await service.GetRecommendationsAsync(Learner)).Grammars);
+        Assert.Contains("Học lại", reopened.Reason);
+        Assert.Null(reopened.ConversationResultId);
+    }
+
+    [Fact]
+    public async Task LimitsGrammarToFiveAndSkipsAmbiguousOrStylisticCorrections()
+    {
+        await using var db = CreateContext();
+        db.Grammars.AddRange(Enumerable.Range(1, 8).Select(id => new Grammar
+        {
+            Id = id, Pattern = $"pattern {id}", Meaning = $"meaning {id}", IsActive = id != 8
+        }));
+        db.Grammars.AddRange(
+            new Grammar { Id = 11, Pattern = "〜ので", Meaning = "Vì" },
+            new Grammar { Id = 12, Pattern = "～ので", Meaning = "Do" },
+            new Grammar { Id = 13, Pattern = "〜です", Meaning = "Là" });
+        db.RoleplaySessions.AddRange(
+            Conversation(210, "ので", "から", "Standard", aspect: "Ngữ pháp"),
+            Conversation(211, "です", "だ", "Standard", aspect: "Văn phong"));
+        db.FlashcardQuizAttemptItems.AddRange(Enumerable.Range(1, 8).Select(id => new FlashcardQuizAttemptItem
+        {
+            GrammarId = id, UserId = Learner, AnsweredAt = FirstDay.AddDays(id)
+        }));
+        await db.SaveChangesAsync();
+
+        var suggestions = await new LearningRecommendationService(db).GetRecommendationsAsync(Learner);
+        Assert.Equal(new[] { 7, 6, 5, 4, 3 }, suggestions.Grammars.Select(item => item.Id));
+        Assert.Empty(suggestions.Vocabularies);
+    }
+
+
     private static AppDbContext CreateContext() => new(new DbContextOptionsBuilder<AppDbContext>()
         .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
 

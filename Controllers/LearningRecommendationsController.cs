@@ -13,16 +13,23 @@ namespace JCAP.Controllers;
 [Route("api/learning/recommendations")]
 public sealed class LearningRecommendationsController(LearningRecommendationService service) : ControllerBase
 {
+    [HttpGet]
+    public Task<ActionResult<ApiResponse<LearnerLearningRecommendations>>> GetRecommendations(
+        CancellationToken cancellationToken) =>
+        ForLearner(userId => service.GetRecommendationsAsync(userId, cancellationToken));
+
     [HttpGet("vocabularies")]
-    public async Task<ActionResult<ApiResponse<List<LearnerVocabularyRecommendation>>>> GetVocabularies(
-        CancellationToken cancellationToken)
+    public Task<ActionResult<ApiResponse<List<LearnerVocabularyRecommendation>>>> GetVocabularies(
+        CancellationToken cancellationToken) =>
+        ForLearner(userId => service.GetVocabulariesAsync(userId, cancellationToken));
+
+    private async Task<ActionResult<ApiResponse<T>>> ForLearner<T>(Func<string, Task<T>> get)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (string.IsNullOrWhiteSpace(userId))
-            return Unauthorized(ApiResponse<List<LearnerVocabularyRecommendation>>.Fail("Phiên đăng nhập không hợp lệ."));
+            return Unauthorized(ApiResponse<T>.Fail("Phiên đăng nhập không hợp lệ."));
 
         Response.Headers.CacheControl = "no-store";
-        return Ok(ApiResponse<List<LearnerVocabularyRecommendation>>.Ok(
-            await service.GetVocabulariesAsync(userId, cancellationToken)));
+        return Ok(ApiResponse<T>.Ok(await get(userId)));
     }
 }

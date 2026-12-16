@@ -74,6 +74,12 @@ public class LearnerLearningService(AppDbContext db)
                 v.TopicVocabularies.Any(l => (topicId == null || l.TopicId == topicId) &&
                     l.Topic.IsActive && (v.JLPTLevel ?? "N5") == l.Topic.JLPTLevel)));
 
+    internal static IQueryable<Grammar> VisibleGrammar(AppDbContext db, int? topicId = null) =>
+        db.Grammars.AsNoTracking()
+            .Where(g => g.IsActive && ((topicId == null && !g.TopicGrammars.Any()) ||
+                g.TopicGrammars.Any(l => (topicId == null || l.TopicId == topicId) &&
+                    l.Topic.IsActive && (g.JLPTLevel ?? "N5") == l.Topic.JLPTLevel)));
+
     private IQueryable<Entry> Entries(int? topicId, string kind, string? search, string? level = null, bool matchKeyword = true)
     {
         var keyword = Keyword(search);
@@ -94,10 +100,7 @@ public class LearnerLearningService(AppDbContext db)
                     PartOfSpeech = v.PartOfSpeech,
                     ExampleCount = v.Examples.Count
                 }),
-            "grammars" => db.Grammars.AsNoTracking()
-                .Where(g => g.IsActive && ((topicId == null && !g.TopicGrammars.Any()) ||
-                    g.TopicGrammars.Any(l => (topicId == null || l.TopicId == topicId) &&
-                        l.Topic.IsActive && (g.JLPTLevel ?? "N5") == l.Topic.JLPTLevel)))
+            "grammars" => VisibleGrammar(db, topicId)
                 .Select(g => new Entry
                 {
                     Id = g.Id,
