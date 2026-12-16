@@ -68,16 +68,19 @@ public class LearnerLearningService(AppDbContext db)
         public string? Formation { get; set; }
         public int ExampleCount { get; set; }
     }
+    internal static IQueryable<Vocabulary> VisibleVocabulary(AppDbContext db, int? topicId = null) =>
+        db.Vocabularies.AsNoTracking()
+            .Where(v => v.IsActive && ((topicId == null && !v.TopicVocabularies.Any()) ||
+                v.TopicVocabularies.Any(l => (topicId == null || l.TopicId == topicId) &&
+                    l.Topic.IsActive && (v.JLPTLevel ?? "N5") == l.Topic.JLPTLevel)));
+
     private IQueryable<Entry> Entries(int? topicId, string kind, string? search, string? level = null, bool matchKeyword = true)
     {
         var keyword = Keyword(search);
         // Unassigned active entries are searchable. An assigned entry needs a visible same-level topic.
         IQueryable<Entry> entries = kind switch
         {
-            "vocabularies" => db.Vocabularies.AsNoTracking()
-                .Where(v => v.IsActive && ((topicId == null && !v.TopicVocabularies.Any()) ||
-                    v.TopicVocabularies.Any(l => (topicId == null || l.TopicId == topicId) &&
-                        l.Topic.IsActive && (v.JLPTLevel ?? "N5") == l.Topic.JLPTLevel)))
+            "vocabularies" => VisibleVocabulary(db, topicId)
                 .Select(v => new Entry
                 {
                     Id = v.Id,

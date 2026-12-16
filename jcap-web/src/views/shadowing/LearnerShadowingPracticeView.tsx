@@ -1170,12 +1170,23 @@ export const LearnerShadowingPracticeView: React.FC = () => {
                 Đổi sang vai ({opponentRole})
               </button>
             </div>
-            <button
-              onClick={handleBackToDialogueList}
-              className="w-full sm:w-auto text-xs font-extrabold text-white bg-ai hover:bg-ai-hover px-6 py-2.5 rounded-xl shadow-xs transition-all cursor-pointer"
-            >
-              Xong
-            </button>
+            <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
+              {historySaveState === 'saved' && (
+                <Link
+                  to="/learning/recommendations"
+                  onClick={stopAllAudio}
+                  className="flex min-h-11 flex-1 items-center justify-center rounded-xl border border-line px-3 text-center text-xs font-bold text-ai no-underline hover:bg-ai-soft sm:flex-initial"
+                >
+                  Xem bài đề xuất
+                </Link>
+              )}
+              <button
+                onClick={handleBackToDialogueList}
+                className="min-h-11 flex-1 rounded-xl bg-ai px-6 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-ai-hover sm:flex-initial"
+              >
+                Xong
+              </button>
+            </div>
           </div>
         </div>
       </div>
