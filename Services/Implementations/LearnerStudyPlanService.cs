@@ -1,0 +1,273 @@
+using JCAP.Data;
+using JCAP.DTOs.Learning;
+using JCAP.Models;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+
+namespace JCAP.Services.Implementations;
+
+public sealed partial class LearnerStudyPlanService(
+    AppDbContext db, LearningRecommendationService recommendations, TimeProvider clock)
+{
+    private const int MaxTasksInDay = 4;
+
+    public async Task<StudyPlanDashboard> GetDashboardAsync(string userId, DateOnly? weekStart, CancellationToken cancellationToken)
+    {
+        var today = LocalDate(clock.GetUtcNow().UtcDateTime);
+        var currentWeek = Monday(today);
+        var requested = weekStart ?? currentWeek;
+        if (requested > currentWeek || requested.DayOfWeek != DayOfWeek.Monday || requested < new DateOnly(2020, 1, 6))
+            throw StudyPlanError.Invalid("Hãy chọn một tuần đã bắt đầu.");
+
+        var plan = await db.LearnerStudyPlans.AsNoTracking().SingleOrDefaultAsync(entry => entry.UserId == userId, cancellationToken);
+        return await DashboardAsync(plan, today, requested, cancellationToken);
+    }
+
+    public async Task<StudyPlanDashboard> SyncAsync(string userId, CancellationToken cancellationToken)
+    {
+        var now = clock.GetUtcNow().UtcDateTime;
+        var today = LocalDate(now);
+        var current = Monday(today);
+        var plan = await FindPlanAsync(userId, cancellationToken);
+        if (plan == null)
+            return new(today, current, null, [], null);
+
+        var week = await LoadWeekAsync(plan.Id, current, cancellationToken);
+        var pastWeeks = await db.LearnerStudyWeeks.AsSplitQuery().Include(entry => entry.Tasks)
+            .Where(entry => entry.PlanId == plan.Id && entry.StartsOn < current && !entry.IsClosed)
+            .ToListAsync(cancellationToken);
+        bool changed = await ReconcileWeeksAsync(userId, week == null ? pastWeeks : [week, .. pastWeeks], today, cancellationToken);
+        foreach (var past in pastWeeks)
+            past.IsClosed = true;
+        changed |= pastWeeks.Count > 0;
+
+        if (week == null)
+        {
+            var previous = pastWeeks.FirstOrDefault(entry => entry.StartsOn == current.AddDays(-7))
+                ?? await LoadWeekAsync(plan.Id, current.AddDays(-7), cancellationToken);
+            var previousFocus = previous != null ? Summarize(previous.Tasks, []).NextFocusKind : null;
+            week = NewWeek(plan, current);
+            await GenerateDaysAsync(userId, plan, week, today, now, cancellationToken, previousFocus);
+            db.LearnerStudyWeeks.Add(week);
+            changed = true;
+        }
+
+        if (changed)
+            await SavePlanMutationAsync(plan, now, cancellationToken);
+
+        return await DashboardAsync(plan, today, current, cancellationToken, week);
+    }
+
+    public async Task<StudyPlanDashboard> SavePreferencesAsync(
+        string userId, SaveStudyPlanRequest request, CancellationToken cancellationToken)
+    {
+        var now = clock.GetUtcNow().UtcDateTime;
+        var today = LocalDate(now);
+        var current = Monday(today);
+        var plan = await FindPlanAsync(userId, cancellationToken);
+        ValidatePreferences(request, today, plan?.TargetDate);
+        var isNew = plan == null;
+        if ((isNew && request.Revision != null) || (!isNew && request.Revision != plan!.Revision))
+            throw StudyPlanError.Conflict();
+
+        plan ??= new LearnerStudyPlan { Id = Guid.NewGuid(), UserId = userId, CreatedAt = now };
+        plan.Goal = request.Goal;
+        plan.TargetLevel = request.TargetLevel;
+        plan.TargetDate = request.TargetDate;
+        plan.MinutesPerDay = request.MinutesPerDay;
+        plan.WeekdayMask = request.Days.Aggregate(0, (mask, day) => mask | (1 << day));
+        if (isNew)
+            db.LearnerStudyPlans.Add(plan);
+
+        var week = isNew ? null : await LoadWeekAsync(plan.Id, current, cancellationToken);
+        if (week == null)
+        {
+            week = NewWeek(plan, current);
+            await GenerateDaysAsync(userId, plan, week, today, now, cancellationToken);
+            db.LearnerStudyWeeks.Add(week);
+        }
+        else
+        {
+            await ReconcileAsync(userId, week, today, cancellationToken);
+            if (request.RebuildUpcomingDays)
+            {
+                var tomorrow = today.AddDays(1);
+                var replaceable = week.Tasks.Where(task => task.ScheduledOn >= tomorrow
+                    && task.CompletedAt == null && task.SkippedAt == null && task.EditedAt == null).ToList();
+                db.LearnerStudyTasks.RemoveRange(replaceable);
+                foreach (var task in replaceable)
+                    week.Tasks.Remove(task);
+                week.PreferredDayMask = plan.WeekdayMask;
+                int retainedTasks = week.Tasks.Count;
+                await GenerateDaysAsync(userId, plan, week, tomorrow, now, cancellationToken);
+                db.LearnerStudyTasks.AddRange(week.Tasks.Skip(retainedTasks));
+            }
+        }
+
+        await SavePlanMutationAsync(plan, now, cancellationToken);
+        return await DashboardAsync(plan, today, current, cancellationToken, week);
+    }
+
+    public async Task<StudyPlanDashboard> ChangeTaskAsync(
+        string userId, Guid taskId, ChangeStudyTaskRequest request, CancellationToken cancellationToken)
+    {
+        var now = clock.GetUtcNow().UtcDateTime;
+        var today = LocalDate(now);
+        var current = Monday(today);
+        var plan = await FindPlanAsync(userId, cancellationToken);
+        if (plan == null)
+            throw StudyPlanError.Missing();
+
+        var week = await LoadWeekAsync(plan.Id, current, cancellationToken);
+        var task = week?.Tasks.SingleOrDefault(entry => entry.Id == taskId);
+        if (week == null || task == null)
+            throw StudyPlanError.Missing();
+        if (plan.Revision != request.Revision)
+            throw StudyPlanError.Conflict();
+
+        bool reconciled = await ReconcileAsync(userId, week, today, cancellationToken);
+        if (task.CompletedAt.HasValue)
+        {
+            if (reconciled)
+                await SavePlanMutationAsync(plan, now, cancellationToken);
+            throw StudyPlanError.Invalid("Việc này đã hoàn thành.");
+        }
+
+        var action = request.Action;
+        string detail;
+        switch (action)
+        {
+            case "move":
+                EnsureOpen(task);
+                if (request.Date is not { } date || date < today || date >= current.AddDays(7) || date == task.ScheduledOn)
+                    throw StudyPlanError.Invalid("Hãy chọn một ngày khác trong phần còn lại của tuần.");
+                if (week.Tasks.Count(entry => entry.ScheduledOn == date && entry.SkippedAt == null) >= MaxTasksInDay)
+                    throw StudyPlanError.Invalid("Ngày này đã có tối đa 4 việc.");
+                detail = $"Dời từ {task.ScheduledOn:dd/MM} sang {date:dd/MM}.";
+                task.ScheduledOn = date;
+                task.EligibleFrom = now;
+                break;
+            case "replace":
+                EnsureOpen(task);
+                ValidateKind(request.Kind);
+                if (request.Option == null)
+                    throw StudyPlanError.Invalid("Hãy chọn một bài thay thế.");
+                var replacement = await ResolveOptionAsync(userId, request.Kind!, request.Option, plan.TargetLevel, cancellationToken);
+                if (replacement.Kind == task.Kind && replacement.ContentId == task.ContentId
+                    && replacement.UsesRecommendation == task.UsesRecommendation)
+                    throw StudyPlanError.Invalid("Hiện chưa có bài khác cho hoạt động này.");
+                if (week.Tasks.Any(entry => entry.Id != task.Id && entry.ScheduledOn == task.ScheduledOn
+                    && entry.Kind == replacement.Kind && entry.ContentId == replacement.ContentId
+                    && entry.UsesRecommendation == replacement.UsesRecommendation && entry.SkippedAt == null))
+                    throw StudyPlanError.Invalid("Bài này đã nằm trong lịch của ngày đã chọn.");
+                detail = $"Đổi từ {task.Title} sang {replacement.Title}.";
+                AssignActivity(task, replacement);
+                task.EligibleFrom = now;
+                break;
+            case "skip":
+                EnsureOpen(task);
+                task.SkippedAt = now;
+                detail = "Bỏ qua việc này trong tuần.";
+                break;
+            case "restore":
+                if (!task.SkippedAt.HasValue)
+                    throw StudyPlanError.Invalid("Việc này chưa bị bỏ qua.");
+                if (week.Tasks.Count(entry => entry.ScheduledOn == task.ScheduledOn && entry.SkippedAt == null) >= MaxTasksInDay)
+                    throw StudyPlanError.Invalid("Ngày này đã có tối đa 4 việc.");
+                task.SkippedAt = null;
+                task.EligibleFrom = now;
+                detail = "Khôi phục việc đã bỏ qua.";
+                break;
+            case "reviewed":
+                EnsureOpen(task);
+                if (task.Kind is not ("vocabulary" or "grammar") || task.ScheduledOn > today)
+                    throw StudyPlanError.Invalid("Bạn có thể xác nhận đã đọc học liệu của hôm nay hoặc ngày trước đó.");
+                task.CompletedAt = now;
+                task.EvidenceKey = $"manual:{task.Id:N}";
+                // An unlinked self-reported reading has no score and does not clear the recommendation engine's mistakes.
+                detail = "Bạn xác nhận đã đọc học liệu.";
+                break;
+            default:
+                throw StudyPlanError.Invalid("Thao tác lịch học không hợp lệ.");
+        }
+
+        task.EditedAt = now;
+        var change = new LearnerStudyTaskChange
+        {
+            Id = Guid.NewGuid(), TaskId = task.Id, Action = action, Detail = Limit(detail, 300), ChangedAt = now
+        };
+        db.Set<LearnerStudyTaskChange>().Add(change);
+        await SavePlanMutationAsync(plan, now, cancellationToken);
+        return await DashboardAsync(plan, today, current, cancellationToken, week);
+    }
+
+    private static void EnsureOpen(LearnerStudyTask task)
+    {
+        if (task.SkippedAt.HasValue)
+            throw StudyPlanError.Invalid("Hãy khôi phục việc này trước khi chỉnh sửa.");
+    }
+
+    private static string Limit(string value, int length) => value.Length <= length ? value : value[..(length - 1)] + "…";
+
+    private static void ValidatePreferences(SaveStudyPlanRequest request, DateOnly today, DateOnly? currentTarget)
+    {
+        if (request.Goal is not ("balanced" or "conversation" or "shadowing" or "knowledge")
+            || request.TargetLevel is not ("N5" or "N4" or "N3"))
+            throw StudyPlanError.Invalid("Mục tiêu hoặc trình độ chưa hợp lệ.");
+        if (request.MinutesPerDay is < 10 or > 60 || request.MinutesPerDay % 5 != 0)
+            throw StudyPlanError.Invalid("Thời lượng mỗi ngày phải từ 10 đến 60 phút, theo bước 5 phút.");
+        if (request.Days == null || request.Days.Length is < 1 or > 7
+            || request.Days.Any(day => day is < 1 or > 7) || request.Days.Distinct().Count() != request.Days.Length)
+            throw StudyPlanError.Invalid("Hãy chọn ít nhất một ngày học trong tuần.");
+        if (request.TargetDate is { } target && target != currentTarget && (target < today || target > today.AddYears(2)))
+            throw StudyPlanError.Invalid("Ngày mục tiêu phải nằm trong hai năm tới.");
+    }
+
+    private static LearnerStudyWeek NewWeek(LearnerStudyPlan plan, DateOnly start) =>
+        new() { Id = Guid.NewGuid(), PlanId = plan.Id, StartsOn = start, PreferredDayMask = plan.WeekdayMask };
+
+    private Task<LearnerStudyPlan?> FindPlanAsync(string userId, CancellationToken cancellationToken) =>
+        db.LearnerStudyPlans.SingleOrDefaultAsync(entry => entry.UserId == userId, cancellationToken);
+
+    private Task<LearnerStudyWeek?> LoadWeekAsync(Guid planId, DateOnly start, CancellationToken cancellationToken, bool readOnly = false)
+    {
+        var query = db.LearnerStudyWeeks.AsSplitQuery();
+        if (readOnly)
+            query = query.AsNoTracking();
+        return query.Include(week => week.Tasks).ThenInclude(task => task.Changes)
+            .SingleOrDefaultAsync(week => week.PlanId == planId && week.StartsOn == start, cancellationToken);
+    }
+
+    private async Task SavePlanMutationAsync(LearnerStudyPlan plan, DateTime now, CancellationToken cancellationToken)
+    {
+        plan.UpdatedAt = now;
+        plan.Revision = Guid.NewGuid();
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            throw StudyPlanError.Conflict();
+        }
+        catch (DbUpdateException error) when (error.InnerException is SqlException { Number: 2601 or 2627 })
+        {
+            throw StudyPlanError.Conflict();
+        }
+    }
+
+    private static DateOnly LocalDate(DateTime utc) => DateOnly.FromDateTime(utc.AddHours(7));
+    private static DateTime StartUtc(DateOnly date) => date.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc).AddHours(-7);
+    private static int DayNumber(DateOnly date) => ((int)date.DayOfWeek + 6) % 7 + 1;
+    private static DateOnly Monday(DateOnly date) => date.AddDays(1 - DayNumber(date));
+    private static bool Preferred(int mask, DateOnly date) => (mask & (1 << DayNumber(date))) != 0;
+}
+
+public sealed class StudyPlanError(int status, string message) : Exception(message)
+{
+    public int Status { get; } = status;
+
+    internal static StudyPlanError Invalid(string message) => new(400, message);
+    internal static StudyPlanError Missing() => new(404, "Không tìm thấy việc học trong kế hoạch tuần này.");
+    internal static StudyPlanError Conflict() => new(409, "Kế hoạch vừa thay đổi. Hãy tải lại dữ liệu và thử lại.");
+}

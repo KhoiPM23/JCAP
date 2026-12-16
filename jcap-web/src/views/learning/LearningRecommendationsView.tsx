@@ -105,7 +105,12 @@ export function LearningRecommendationsView() {
   return (
     <div className="mx-auto w-full max-w-5xl pb-10" aria-busy={state.status === 'loading'}>
       <header className="mb-6 border-b border-line pb-5">
-        <h1 className="m-0 text-2xl font-extrabold tracking-tight text-sumi sm:text-4xl">Đề xuất luyện tập</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="m-0 text-2xl font-extrabold tracking-tight text-sumi sm:text-4xl">Đề xuất luyện tập</h1>
+          <Link to="/learning/plan" className="jc-btn jc-btn--secondary min-h-11 no-underline">
+            <Icon name="calendar_month" size={18} /> Kế hoạch học
+          </Link>
+        </div>
       </header>
 
       {state.status === 'loading' && <p role="status" className="text-sm text-sumi-muted">Đang tải đề xuất…</p>}

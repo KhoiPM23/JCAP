@@ -1,0 +1,189 @@
+using JCAP.Data;
+using JCAP.DTOs.Learning;
+using JCAP.Models;
+using JCAP.Services.Implementations;
+using Microsoft.EntityFrameworkCore;
+
+namespace JCAP.Tests.Services;
+
+public sealed class LearnerStudyPlanServiceTests
+{
+    private const string Learner = "study-learner";
+    private static readonly DateTimeOffset Monday = new(2026, 12, 14, 3, 0, 0, TimeSpan.Zero);
+    private static readonly DateOnly MondayDate = new(2026, 12, 14);
+    private static readonly CancellationToken Ct = CancellationToken.None;
+
+    [Fact]
+    public async Task BuildsAWeekWithinBudgetAndPreservesManualChangesWhenUpdatingThePlan()
+    {
+        await using var db = Context();
+        var service = Service(db);
+        var empty = await service.GetDashboardAsync(Learner, null, Ct);
+        Assert.Null(empty.Preferences);
+
+        var created = await service.SavePreferencesAsync(Learner, Preferences(), Ct);
+        var week = created.Week!;
+        Assert.Equal(MondayDate, week.StartsOn);
+        Assert.Equal(new[] { MondayDate, MondayDate.AddDays(2), MondayDate.AddDays(4) },
+            week.Days.Where(day => day.Tasks.Count > 0).Select(day => day.Date));
+        Assert.All(week.Days, day => Assert.InRange(day.Tasks.Sum(task => task.EstimatedMinutes), 0, 25));
+        var task = week.Days[0].Tasks.First();
+        var moved = await service.ChangeTaskAsync(Learner, task.Id, new(created.Preferences!.Revision, "move", MondayDate.AddDays(1), null), Ct);
+        var afterMove = Assert.Single(moved.Week!.Days[1].Tasks);
+        Assert.Equal(task.Id, afterMove.Id);
+        Assert.Equal(MondayDate, afterMove.OriginallyScheduledOn);
+        Assert.Single(afterMove.Changes);
+        await Assert.ThrowsAsync<StudyPlanError>(() => service.ChangeTaskAsync(Learner, task.Id,
+            new(created.Preferences.Revision, "skip", null, null), Ct));
+        var unauthorized = await Assert.ThrowsAsync<StudyPlanError>(() => service.ChangeTaskAsync("another", task.Id,
+            new(moved.Preferences!.Revision, "skip", null, null), Ct));
+        Assert.Equal(404, unauthorized.Status);
+
+        var rebuilt = await service.SavePreferencesAsync(Learner,
+            Preferences(moved.Preferences!.Revision) with { Days = [4], RebuildUpcomingDays = true }, Ct);
+        Assert.Equal(afterMove.Id, Assert.Single(rebuilt.Week!.Days[1].Tasks).Id);
+        Assert.Empty(rebuilt.Week.Days[2].Tasks);
+        Assert.NotEmpty(rebuilt.Week.Days[3].Tasks);
+        Assert.Empty(rebuilt.Week.Days[4].Tasks);
+        Assert.Equal(rebuilt.Preferences!.Revision, (await service.SyncAsync(Learner, Ct)).Preferences!.Revision);
+        Assert.Equal(1, await db.LearnerStudyWeeks.CountAsync());
+    }
+
+    [Fact]
+    public async Task CountsOnlyNewOwnedEvidenceAndNeverAwardsTheSameQuizTwice()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        var created = await service.SavePreferencesAsync(Learner, Preferences(), Ct);
+        var week = await db.LearnerStudyWeeks.Include(entry => entry.Tasks).SingleAsync();
+        db.LearnerStudyTasks.RemoveRange(week.Tasks.ToArray());
+        var quizOne = TaskFor(week, "quiz", 9);
+        var quizTwo = TaskFor(week, "quiz", 9);
+        var manual = TaskFor(week, "vocabulary", 1);
+        db.LearnerStudyTasks.AddRange(quizOne, quizTwo, manual);
+        db.FlashcardQuizAttempts.AddRange(
+            AnsweredQuiz(Learner, Monday.UtcDateTime.AddMinutes(-1), 9, 80),
+            AnsweredQuiz("other", Monday.UtcDateTime.AddMinutes(1), 9, 80),
+            AnsweredQuiz(Learner, Monday.UtcDateTime.AddMinutes(1), 12, 80),
+            AnsweredQuiz(Learner, Monday.UtcDateTime.AddMinutes(2), 9, 94));
+        await db.SaveChangesAsync();
+        clock.Now = Monday.AddMinutes(3);
+
+        var first = await service.SyncAsync(Learner, Ct);
+        var completed = Assert.Single(first.Week!.Days[0].Tasks, task => task.Status == "completed");
+        Assert.Equal(94, completed.Score);
+        Assert.Equal("quiz", completed.CompletionSource);
+        Assert.Equal(first.Preferences!.Revision, (await service.SyncAsync(Learner, Ct)).Preferences!.Revision);
+
+        var marked = await service.ChangeTaskAsync(Learner, manual.Id, new(first.Preferences.Revision, "reviewed", null, null), Ct);
+        Assert.Equal("manual", Assert.Single(marked.Week!.Days[0].Tasks, task => task.Id == manual.Id).CompletionSource);
+        Assert.Equal(2, marked.Week.Summary.CompletedTasks);
+        Assert.Equal(94, Assert.Single(marked.Week.Summary.Skills, skill => skill.Kind == "quiz").AverageScore);
+    }
+
+    [Fact]
+    public async Task WeekRolloverUsesVietnamTimeAndKeepsWorkCompletedOnSunday()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        await service.SavePreferencesAsync(Learner, Preferences(), Ct);
+        var week = await db.LearnerStudyWeeks.Include(entry => entry.Tasks).SingleAsync();
+        db.LearnerStudyTasks.RemoveRange(week.Tasks.ToArray());
+        var quiz = TaskFor(week, "quiz", 9);
+        db.LearnerStudyTasks.Add(quiz);
+        clock.Now = new DateTimeOffset(2026, 12, 20, 23, 0, 0, TimeSpan.Zero);
+        db.FlashcardQuizAttempts.Add(AnsweredQuiz(Learner, clock.Now.UtcDateTime.AddHours(-10), 9, 92));
+        await db.SaveChangesAsync();
+
+        var next = await service.SyncAsync(Learner, Ct);
+        Assert.Equal(MondayDate.AddDays(7), next.CurrentWeek);
+        var history = await service.GetDashboardAsync(Learner, MondayDate, Ct);
+        Assert.False(history.Week!.Editable);
+        Assert.Equal(1, history.Week.Summary.CompletedTasks);
+        Assert.True(week.IsClosed);
+        Assert.Equal(2, next.AvailableWeeks.Count);
+    }
+
+    [Fact]
+    public async Task SuggestsReinforcementFromANewLowScoreAndAppliesItOnlyOnce()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        var topic = new LearningTopic { Id = 9, Code = "TRAVEL", Name = "Di chuyển", JLPTLevel = "N5" };
+        topic.TopicVocabularies.Add(new TopicVocabulary
+        {
+            Vocabulary = new Vocabulary { Word = "切符", Meaning = "Vé tàu", JLPTLevel = "N5" }
+        });
+        db.LearningTopics.Add(topic);
+        await db.SaveChangesAsync();
+        await service.SavePreferencesAsync(Learner, Preferences(), Ct);
+
+        var week = await db.LearnerStudyWeeks.Include(entry => entry.Tasks).SingleAsync();
+        db.LearnerStudyTasks.RemoveRange(week.Tasks.ToArray());
+        db.LearnerStudyTasks.Add(TaskFor(week, "quiz", topic.Id));
+        clock.Now = Monday.AddHours(2);
+        db.FlashcardQuizAttempts.Add(AnsweredQuiz(Learner, clock.Now.UtcDateTime.AddMinutes(-1), topic.Id, 40));
+        await db.SaveChangesAsync();
+
+        var synced = await service.SyncAsync(Learner, Ct);
+        var adjustment = Assert.Single(synced.Week!.Adjustments);
+        Assert.Equal("reinforce", adjustment.Code);
+        var request = new ApplyStudyPlanAdjustmentRequest(synced.Preferences!.Revision,
+            adjustment.Code, adjustment.BasedOnTaskId, adjustment.ScheduledOn);
+        var applied = await service.ApplyAdjustmentAsync(Learner, request, Ct);
+        Assert.Empty(applied.Week!.Adjustments);
+        var added = Assert.Single(applied.Week.Days.SelectMany(day => day.Tasks), task => task.Status == "planned");
+        Assert.Equal(topic.Id, added.ContentId);
+        Assert.Contains("40/100", added.Reason);
+        Assert.Single(added.Changes);
+        Assert.Equal(409, (await Assert.ThrowsAsync<StudyPlanError>(() => service.ApplyAdjustmentAsync(Learner, request, Ct))).Status);
+    }
+
+    [Fact]
+    public async Task ShowsRecentRepairsAndDoesNotRevealAnotherLearnersAnswers()
+    {
+        await using var db = Context();
+        var service = Service(db);
+        db.Vocabularies.Add(new Vocabulary { Id = 1, Word = "切符", Reading = "きっぷ", Meaning = "Vé tàu", JLPTLevel = "N5" });
+        db.FlashcardQuizAttemptItems.AddRange(
+            new FlashcardQuizAttemptItem { VocabularyId = 1, UserId = Learner, UserAnswer = "sách", AnsweredAt = Monday.AddDays(-2).UtcDateTime },
+            new FlashcardQuizAttemptItem { VocabularyId = 1, UserId = Learner, UserAnswer = "vé tàu", IsCorrect = true, AnsweredAt = Monday.AddDays(-1).UtcDateTime },
+            new FlashcardQuizAttemptItem { VocabularyId = 1, UserId = "other", UserAnswer = "unrelated", AnsweredAt = Monday.UtcDateTime });
+        await db.SaveChangesAsync();
+
+        Assert.Empty((await service.GetNotebookAsync(Learner, "pending", null, null, 1, Ct)).Items);
+        var reviewed = await service.GetNotebookAsync(Learner, "reviewed", "vocabulary", "ve tau", 1, Ct);
+        Assert.Equal(1, Assert.Single(reviewed.Items).Id);
+        var history = await service.GetNotebookHistoryAsync(Learner, "vocabulary", 1, Ct);
+        Assert.Equal(new[] { "vé tàu", "sách" }, history.Select(entry => entry.UserAnswer));
+        Assert.DoesNotContain(history, entry => entry.UserAnswer == "unrelated");
+    }
+
+    internal static AppDbContext Context() => new(new DbContextOptionsBuilder<AppDbContext>()
+        .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
+
+    internal static LearnerStudyPlanService Service(AppDbContext db, StudyClock? clock = null) =>
+        new(db, new LearningRecommendationService(db), clock ?? new StudyClock(Monday));
+
+    internal static SaveStudyPlanRequest Preferences(Guid? revision = null) =>
+        new(revision, "balanced", "N5", null, 25, [1, 3, 5], false);
+
+    private static FlashcardQuizAttempt AnsweredQuiz(string userId, DateTime at, int topic, int score) =>
+        new() { UserId = userId, CompletedAt = at, TopicId = topic, CorrectCount = 1, TotalQuestions = 1, ScorePercent = score };
+
+    private static LearnerStudyTask TaskFor(LearnerStudyWeek week, string kind, int contentId) =>
+        new()
+        {
+            Id = Guid.NewGuid(), WeekId = week.Id, Kind = kind, ContentId = contentId, Title = kind, Level = "N5",
+            ScheduledOn = MondayDate, OriginallyScheduledOn = MondayDate, EligibleFrom = Monday.UtcDateTime, EstimatedMinutes = 10
+        };
+
+    internal sealed class StudyClock(DateTimeOffset now) : TimeProvider
+    {
+        public DateTimeOffset Now { get; set; } = now;
+        public override DateTimeOffset GetUtcNow() => Now;
+    }
+}

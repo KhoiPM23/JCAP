@@ -101,7 +101,8 @@ export const ScenarioDetailsView: React.FC = () => {
   const scenarioListUrl = (location.state as { scenarioListUrl?: string } | null)?.scenarioListUrl;
   const backToList = returnUrl || scenarioListUrl || '/scenarios';
   const isRecommendationReturn = backToList.split('?')[0] === '/learning/recommendations';
-  const backLabel = isRecommendationReturn ? 'Đề xuất luyện tập' : returnUrl ? 'Bản đồ Khám phá' : 'Thư viện tình huống';
+  const isPlanReturn = backToList === '/learning/plan';
+  const backLabel = isPlanReturn ? 'Kế hoạch học' : isRecommendationReturn ? 'Đề xuất luyện tập' : returnUrl ? 'Bản đồ Khám phá' : 'Thư viện tình huống';
 
   const [scenario, setScenario] = useState<ScenarioDetails | null>(null);
   const [activeSession, setActiveSession] = useState<ActiveRoleplaySessionDto | null>(null);
@@ -369,7 +370,7 @@ export const ScenarioDetailsView: React.FC = () => {
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <Button type="button" onClick={() => navigate(backToList)} className="shadow-xs">
-              ← Quay lại {isRecommendationReturn || returnUrl ? backLabel : 'Thư viện kịch bản'}
+              ← Quay lại {isPlanReturn || isRecommendationReturn || returnUrl ? backLabel : 'Thư viện kịch bản'}
             </Button>
           </div>
         </div>

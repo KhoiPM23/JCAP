@@ -23,6 +23,7 @@ export interface TestSource {
   isDemo: boolean;
   isBookmark: boolean;
   isRecommendation: boolean;
+  focus?: { kind: 'vocabulary' | 'grammar'; id: number };
   topicId: number;
   contentType: FlashcardContentType;
 }
@@ -31,10 +32,15 @@ export function readTestSource(topicId: string, contentType: string, query: URLS
   const isRecommendation = topicId === 'recommendations';
   const isBookmark = !isRecommendation && (query.get('source') === 'bookmark' || topicId === 'bookmarks');
   const isDemo = topicId === 'demo' || (topicId === '0' && !isBookmark);
+  const kind = query.get('focusKind');
+  const id = Number(query.get('focusId'));
+  const focus: TestSource['focus'] = isRecommendation && (kind === 'vocabulary' || kind === 'grammar') && Number.isSafeInteger(id) && id > 0
+    ? { kind, id } : undefined;
   return {
     isDemo,
     isBookmark,
     isRecommendation,
+    focus,
     topicId: !isDemo && !isBookmark && !isRecommendation ? parseInt(topicId, 10) : 101,
     contentType: contentType.toLowerCase() === 'grammar' ? 'Grammar' : 'Vocabulary',
   };
@@ -93,12 +99,12 @@ export function useFlashcardTest(source: TestSource) {
         setConfig(c => source.isRecommendation ? configureRecommendedQuiz(c, list) : { ...c, questionCount: count });
       };
       if (source.isRecommendation) {
-        const result = await flashcardService.getRecommendedQuizCards(controller.signal);
+        const result = await flashcardService.getRecommendedQuizCards(controller.signal, source.focus);
         if (!alive) return;
         if (result.success && Array.isArray(result.data)) {
           const list = result.data.slice(0, 10);
           const levels = [...new Set(list.map(card => card.jlptLevel))];
-          accept('Quiz đề xuất', levels.length === 1 ? levels[0] : 'N5 - N3', list, list.length);
+          accept(source.focus ? 'Quiz ôn một mục' : 'Quiz đề xuất', levels.length === 1 ? levels[0] : 'N5 - N3', list, list.length);
         } else setError(result.message || 'Không tải được thẻ cho bài quiz đề xuất.');
       } else if (source.isDemo) {
         const demo = getDemoSetDetail(source.contentType);

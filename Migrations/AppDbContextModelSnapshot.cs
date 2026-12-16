@@ -1845,6 +1845,182 @@ namespace JCAP.Migrations
                     b.ToTable("LearnerSkillMasteries");
                 });
 
+            modelBuilder.Entity("JCAP.Models.LearnerStudyPlan", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Goal")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<int>("MinutesPerDay")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("Revision")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly?>("TargetDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("TargetLevel")
+                        .IsRequired()
+                        .HasMaxLength(2)
+                        .HasColumnType("nvarchar(2)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("WeekdayMask")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("LearnerStudyPlans");
+                });
+
+            modelBuilder.Entity("JCAP.Models.LearnerStudyTask", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("ContentId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("EditedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("EligibleFrom")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EstimatedMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<string>("EvidenceKey")
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<string>("Level")
+                        .IsRequired()
+                        .HasMaxLength(2)
+                        .HasColumnType("nvarchar(2)");
+
+                    b.Property<DateOnly>("OriginallyScheduledOn")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
+
+                    b.Property<DateOnly>("ScheduledOn")
+                        .HasColumnType("date");
+
+                    b.Property<int?>("Score")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("SkippedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(240)
+                        .HasColumnType("nvarchar(240)");
+
+                    b.Property<bool>("UsesRecommendation")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("WeekId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WeekId", "EvidenceKey")
+                        .IsUnique()
+                        .HasFilter("[EvidenceKey] IS NOT NULL");
+
+                    b.HasIndex("WeekId", "ScheduledOn");
+
+                    b.ToTable("LearnerStudyTasks");
+                });
+
+            modelBuilder.Entity("JCAP.Models.LearnerStudyTaskChange", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<DateTime>("ChangedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Detail")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<Guid>("TaskId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TaskId");
+
+                    b.ToTable("LearnerStudyTaskChange");
+                });
+
+            modelBuilder.Entity("JCAP.Models.LearnerStudyWeek", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsClosed")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("PlanId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("PreferredDayMask")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("StartsOn")
+                        .HasColumnType("date");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlanId", "StartsOn")
+                        .IsUnique();
+
+                    b.ToTable("LearnerStudyWeeks");
+                });
+
             modelBuilder.Entity("JCAP.Models.LearningContentSeedState", b =>
                 {
                     b.Property<string>("Key")
@@ -3775,6 +3951,42 @@ namespace JCAP.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("JCAP.Models.LearnerStudyPlan", b =>
+                {
+                    b.HasOne("JCAP.Models.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("JCAP.Models.LearnerStudyTask", b =>
+                {
+                    b.HasOne("JCAP.Models.LearnerStudyWeek", null)
+                        .WithMany("Tasks")
+                        .HasForeignKey("WeekId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("JCAP.Models.LearnerStudyTaskChange", b =>
+                {
+                    b.HasOne("JCAP.Models.LearnerStudyTask", null)
+                        .WithMany("Changes")
+                        .HasForeignKey("TaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("JCAP.Models.LearnerStudyWeek", b =>
+                {
+                    b.HasOne("JCAP.Models.LearnerStudyPlan", null)
+                        .WithMany("Weeks")
+                        .HasForeignKey("PlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("JCAP.Models.Mission", b =>
                 {
                     b.HasOne("JCAP.Models.ScenarioLevelConfiguration", "ScenarioLevelConfiguration")
@@ -4275,6 +4487,21 @@ namespace JCAP.Migrations
                     b.Navigation("Sources");
 
                     b.Navigation("TopicGrammars");
+                });
+
+            modelBuilder.Entity("JCAP.Models.LearnerStudyPlan", b =>
+                {
+                    b.Navigation("Weeks");
+                });
+
+            modelBuilder.Entity("JCAP.Models.LearnerStudyTask", b =>
+                {
+                    b.Navigation("Changes");
+                });
+
+            modelBuilder.Entity("JCAP.Models.LearnerStudyWeek", b =>
+                {
+                    b.Navigation("Tasks");
                 });
 
             modelBuilder.Entity("JCAP.Models.LearningContentSource", b =>

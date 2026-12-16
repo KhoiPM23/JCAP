@@ -109,14 +109,21 @@ namespace JCAP.Controllers
         [HttpGet("recommendation-cards")]
         [Authorize(Roles = JCAP.Data.Static.UserRoles.Learner)]
         public async Task<ActionResult<ApiResponse<List<FlashcardCardItemDto>>>> GetRecommendedQuizCards(
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken, [FromQuery] string? focusKind, [FromQuery] int? focusId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (string.IsNullOrEmpty(userId))
                 return Unauthorized(ApiResponse<List<FlashcardCardItemDto>>.Fail("Chưa xác thực người dùng."));
 
+            string? focusKey = null;
+            if (focusKind != null || focusId.HasValue)
+            {
+                if (focusKind is not ("vocabulary" or "grammar") || focusId is null or <= 0)
+                    return BadRequest(ApiResponse<List<FlashcardCardItemDto>>.Fail("Mục cần ôn không hợp lệ."));
+                focusKey = focusKind == "grammar" ? $"g_{focusId}" : $"v_{focusId}";
+            }
             Response.Headers.CacheControl = "no-store";
-            var cards = await _flashcardService.GetRecommendedQuizCardsAsync(userId, cancellationToken);
+            var cards = await _flashcardService.GetRecommendedQuizCardsAsync(userId, cancellationToken, focusKey);
             return Ok(ApiResponse<List<FlashcardCardItemDto>>.Ok(cards));
         }
 

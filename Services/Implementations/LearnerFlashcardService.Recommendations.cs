@@ -97,9 +97,11 @@ public partial class LearnerFlashcardService
     }
 
     public async Task<List<FlashcardCardItemDto>> GetRecommendedQuizCardsAsync(
-        string userId, CancellationToken cancellationToken)
+        string userId, CancellationToken cancellationToken, string? focusKey = null)
     {
         var keys = await GetRecommendedCardKeysAsync(userId, cancellationToken);
+        if (focusKey != null)
+            keys = keys.Where(key => key == focusKey).ToArray();
         return await LoadRecommendationCardsAsync(userId, keys.Take(FlashcardQuizService.RecommendationQuestionLimit).ToArray(),
             DateTime.UtcNow, cancellationToken);
     }

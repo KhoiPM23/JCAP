@@ -32,10 +32,12 @@ export const TestBook: React.FC<{ topicId: string; contentType: string; savedCou
 
   const set = { topicId: source.isDemo ? ('demo' as const) : source.topicId, contentType: source.contentType };
   const fromState = (location.state as { from?: string } | null)?.from;
-  const back = fromState ?? (source.isRecommendation
+  const fromPlan = query.get('from') === 'plan' || query.get('from') === 'plan-notebook';
+  const planReturn = query.get('from') === 'plan-notebook' ? '/learning/plan?tab=notebook' : '/learning/plan';
+  const back = fromState ?? (fromPlan ? planReturn : source.isRecommendation
     ? '/learning/recommendations'
     : source.isBookmark ? '/flashcards/bookmarks' : source.isDemo ? '/flashcards' : bookUrl({ topic: set }));
-  const backLabel = source.isRecommendation ? 'Về trang đề xuất' : 'Về sổ từ vựng';
+  const backLabel = fromPlan ? 'Về kế hoạch học' : source.isRecommendation ? 'Về trang đề xuất' : 'Về sổ từ vựng';
   const typeText = source.isRecommendation ? 'Thẻ đề xuất' : source.isBookmark ? 'Kho cá nhân' : typeLabel(source.contentType);
   const doing = test.phase === 'testing' && test.questions.length > 0;
   const total = test.questions.length;
@@ -120,7 +122,7 @@ export const TestBook: React.FC<{ topicId: string; contentType: string; savedCou
         </Button>
       </PageMessage>
     ) : (
-      <PageMessage big icon="inbox" title="Chưa có thẻ nào để kiểm tra" text={source.isRecommendation ? 'Các mục cần ôn sẽ xuất hiện sau khi bạn luyện tập.' : source.isBookmark ? 'Lưu vài thẻ rồi quay lại làm bài.' : 'Bộ này chưa có thẻ.'}>
+      <PageMessage big icon="inbox" title="Chưa có thẻ nào để kiểm tra" text={source.focus ? 'Mục này đã được ôn hoặc không còn trong sổ lỗi.' : source.isRecommendation ? 'Các mục cần ôn sẽ xuất hiện sau khi bạn luyện tập.' : source.isBookmark ? 'Lưu vài thẻ rồi quay lại làm bài.' : 'Bộ này chưa có thẻ.'}>
         <Button variant="primary" icon="menu_book" onClick={() => navigate(back)}>
           {backLabel}
         </Button>

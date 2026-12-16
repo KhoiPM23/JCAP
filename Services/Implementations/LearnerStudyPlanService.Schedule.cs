@@ -1,0 +1,178 @@
+using JCAP.DTOs.Learning;
+using JCAP.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace JCAP.Services.Implementations;
+
+public sealed partial class LearnerStudyPlanService
+{
+    private static readonly Dictionary<string, (string Title, int Minutes)> Activities = new(StringComparer.Ordinal)
+    {
+        ["vocabulary"] = ("Ôn từ vựng", 5),
+        ["grammar"] = ("Ôn mẫu ngữ pháp", 5),
+        ["flashcard"] = ("Ôn bằng flashcard", 10),
+        ["quiz"] = ("Tự kiểm tra bằng quiz", 10),
+        ["conversation"] = ("Luyện hội thoại AI", 15),
+        ["shadowing"] = ("Luyện Shadowing", 12)
+    };
+
+    private async Task GenerateDaysAsync(
+        string userId, LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly from, DateTime now, CancellationToken ct,
+        string? previousFocus = null)
+    {
+        var days = Enumerable.Range(0, 7).Select(week.StartsOn.AddDays)
+            .Where(date => date >= from && Preferred(plan.WeekdayMask, date)).ToList();
+        if (days.Count == 0)
+            return;
+
+        var pool = await BuildPoolAsync(userId, plan.TargetLevel, ct);
+        var order = ActivityOrder(plan.Goal);
+        if (plan.TargetDate is { } target && target >= from && target <= from.AddDays(14))
+            previousFocus ??= plan.Goal switch { "conversation" => "conversation", "shadowing" => "shadowing", _ => "quiz" };
+        var preferredSkill = previousFocus ?? order[0];
+        // Activities already carried out or explicitly kept shape which new activities will be scheduled.
+        var weeklyCount = Activities.Keys.ToDictionary(kind => kind,
+            kind => week.Tasks.Count(task => task.Kind == kind && task.SkippedAt == null));
+        var used = week.Tasks.Where(task => task.ContentId.HasValue && task.SkippedAt == null)
+            .Select(task => (task.Kind, task.ContentId)).ToHashSet();
+
+        foreach (var day in days)
+        {
+            var sameDay = week.Tasks.Where(task => task.ScheduledOn == day && task.SkippedAt == null).ToList();
+            int budget = plan.MinutesPerDay - sameDay.Sum(task => task.EstimatedMinutes);
+            var scheduled = sameDay.Select(task => task.Kind).ToHashSet(StringComparer.Ordinal);
+
+            for (int slot = sameDay.Count; slot < MaxTasksInDay; slot++)
+            {
+                var kind = order.Where(item => !scheduled.Contains(item) && Activities[item].Minutes <= budget)
+                    .OrderBy(item => weeklyCount[item] - (item == preferredSkill ? 1 : 0))
+                    .ThenByDescending(item => pool[item].Any(candidate => candidate.UsesRecommendation))
+                    .FirstOrDefault();
+                if (kind == null)
+                    break;
+
+                var candidate = ChooseCandidate(kind, pool, used, plan.TargetLevel);
+                var task = new LearnerStudyTask
+                {
+                    Id = Guid.NewGuid(),
+                    WeekId = week.Id,
+                    ScheduledOn = day,
+                    OriginallyScheduledOn = day,
+                    EligibleFrom = now
+                };
+                AssignActivity(task, candidate);
+                week.Tasks.Add(task);
+                weeklyCount[kind]++;
+                scheduled.Add(kind);
+                budget -= task.EstimatedMinutes;
+                used.Add((kind, candidate.ContentId));
+            }
+        }
+    }
+
+    private async Task<Dictionary<string, List<PlannedActivity>>> BuildPoolAsync(string userId, string level, CancellationToken ct)
+    {
+        var suggested = await recommendations.GetRecommendationsAsync(userId, ct);
+        var pool = Activities.Keys.ToDictionary(kind => kind, _ => new List<PlannedActivity>());
+        pool["vocabulary"].AddRange(suggested.Vocabularies.Where(item => item.JlptLevel == level)
+            .Select(item => new PlannedActivity("vocabulary", $"Ôn từ {item.Text}", item.Reason, item.JlptLevel, item.Id, true)));
+        pool["grammar"].AddRange(suggested.Grammars.Where(item => item.JlptLevel == level)
+            .Select(item => new PlannedActivity("grammar", $"Ôn mẫu {item.Text}", item.Reason, item.JlptLevel, item.Id, true)));
+
+        // Learners can plan before the first mistake is recorded. Offer actual visible catalog items as a fallback.
+        var keepWords = pool["vocabulary"].Select(item => item.ContentId!.Value).ToArray();
+        var words = await LearnerLearningService.VisibleVocabulary(db)
+            .Where(item => (item.JLPTLevel ?? "N5") == level && !keepWords.Contains(item.Id))
+            .OrderBy(item => item.Id).Take(8)
+            .Select(item => new { item.Id, item.Word }).ToListAsync(ct);
+        pool["vocabulary"].AddRange(words.Select(item =>
+            new PlannedActivity("vocabulary", $"Ôn từ {item.Word}", "Từ vựng theo trình độ trong kế hoạch.", level, item.Id, false)));
+
+        var keepPatterns = pool["grammar"].Select(item => item.ContentId!.Value).ToArray();
+        var patterns = await LearnerLearningService.VisibleGrammar(db)
+            .Where(item => (item.JLPTLevel ?? "N5") == level && !keepPatterns.Contains(item.Id))
+            .OrderBy(item => item.Id).Take(8)
+            .Select(item => new { item.Id, item.Pattern }).ToListAsync(ct);
+        pool["grammar"].AddRange(patterns.Select(item =>
+            new PlannedActivity("grammar", $"Ôn mẫu {item.Pattern}", "Mẫu ngữ pháp theo trình độ trong kế hoạch.", level, item.Id, false)));
+
+        if (suggested.PendingItemCount > 0)
+        {
+            pool["flashcard"].Add(new("flashcard", "Ôn thẻ cần luyện", "Ôn lại các mục đánh dấu cần luyện từ những buổi trước.", level, null, true));
+            pool["quiz"].Add(new("quiz", "Quiz từ các mục cần ôn", "Tự kiểm tra lại những mục gần đây còn trả lời sai.", level, null, true));
+        }
+
+        pool["conversation"].AddRange(ForLevel(suggested.Scenarios, level)
+            .Select(item => new PlannedActivity("conversation", item.Title, item.Reason, level, item.ScenarioId, true))
+            .DistinctBy(item => item.ContentId));
+        pool["shadowing"].AddRange(ForLevel(suggested.Shadowing, level)
+            .Select(item => new PlannedActivity("shadowing", item.Title, item.Reason, level, item.DialogueId, true))
+            .DistinctBy(item => item.ContentId));
+
+        var conversationIds = pool["conversation"].Select(item => item.ContentId!.Value).ToArray();
+        var scenarios = await db.ScenarioLevelConfigurations.AsNoTracking()
+            .Where(item => item.Status == "Published" && item.JLPTLevel == level && item.Scenario!.IsActive
+                && !conversationIds.Contains(item.ScenarioId))
+            .OrderBy(item => item.ScenarioId).Take(6)
+            .Select(item => new { item.ScenarioId, Title = item.Title == "" ? item.Scenario!.Title : item.Title }).ToListAsync(ct);
+        pool["conversation"].AddRange(scenarios.Select(item =>
+            new PlannedActivity("conversation", item.Title, "Kịch bản trong thư viện ở trình độ mục tiêu.", level, item.ScenarioId, false)));
+
+        var dialogueIds = pool["shadowing"].Select(item => item.ContentId!.Value).ToArray();
+        var dialogues = await db.ShadowingDialogues.AsNoTracking()
+            .Where(item => item.IsActive && item.JLPTLevel == level && (item.Scenario == null || item.Scenario.IsActive)
+                && !dialogueIds.Contains(item.Id) && item.Sentences.Any())
+            .OrderBy(item => item.Id).Take(6)
+            .Select(item => new { item.Id, item.Title }).ToListAsync(ct);
+        pool["shadowing"].AddRange(dialogues.Select(item =>
+            new PlannedActivity("shadowing", item.Title, "Bài Shadowing trong thư viện ở trình độ mục tiêu.", level, item.Id, false)));
+
+        var topics = await db.LearningTopics.AsNoTracking()
+            .Where(item => item.IsActive && item.JLPTLevel == level
+                && item.TopicVocabularies.Any(link => link.Vocabulary.IsActive))
+            .OrderBy(item => item.Id).Take(6).Select(item => new { item.Id, item.Name }).ToListAsync(ct);
+        foreach (var topic in topics)
+        {
+            pool["flashcard"].Add(new("flashcard", $"Flashcard · {topic.Name}",
+                "Luyện thẻ của chủ đề ở trình độ mục tiêu.", level, topic.Id, false));
+            pool["quiz"].Add(new("quiz", $"Quiz · {topic.Name}",
+                "Kiểm tra vốn từ của một chủ đề trong kế hoạch.", level, topic.Id, false));
+        }
+
+        return pool;
+    }
+
+    private static IEnumerable<T> ForLevel<T>(LearnerPracticeRecommendations<T> recommendations, string level) =>
+        new[] { recommendations.Standard, recommendations.Consolidate, recommendations.Challenge }
+            .Where(list => list.Level == level).SelectMany(list => list.Items);
+
+    private static PlannedActivity ChooseCandidate(
+        string kind, Dictionary<string, List<PlannedActivity>> pool, HashSet<(string Kind, int? Id)> used, string level)
+    {
+        var options = pool[kind];
+        return options.FirstOrDefault(item => !used.Contains((item.Kind, item.ContentId)))
+            ?? options.FirstOrDefault()
+            ?? new(kind, Activities[kind].Title, "Tự chọn bài phù hợp trong thư viện.", level, null, false);
+    }
+
+    private static void AssignActivity(LearnerStudyTask task, PlannedActivity activity)
+    {
+        task.Kind = activity.Kind;
+        task.Title = Limit(activity.Title, 240);
+        task.Reason = Limit(activity.Reason, 400);
+        task.Level = activity.Level;
+        task.ContentId = activity.ContentId;
+        task.UsesRecommendation = activity.UsesRecommendation;
+        task.EstimatedMinutes = Activities[activity.Kind].Minutes;
+    }
+
+    private static string[] ActivityOrder(string goal) => goal switch
+    {
+        "conversation" => ["conversation", "vocabulary", "grammar", "shadowing", "quiz", "flashcard"],
+        "shadowing" => ["shadowing", "vocabulary", "flashcard", "conversation", "grammar", "quiz"],
+        "knowledge" => ["vocabulary", "grammar", "quiz", "flashcard", "conversation", "shadowing"],
+        _ => ["vocabulary", "conversation", "grammar", "shadowing", "flashcard", "quiz"]
+    };
+
+    private sealed record PlannedActivity(string Kind, string Title, string Reason, string Level, int? ContentId, bool UsesRecommendation);
+}

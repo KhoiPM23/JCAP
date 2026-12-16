@@ -1,0 +1,266 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Button, Icon } from '../../../components/jcap';
+import { studyPlanService } from '../../../services/studyPlanService';
+import { LearnerLearningError } from '../../../services/learnerLearningService';
+import type { StudyPlanAdjustment, StudyPlanDashboard } from '../../../types/studyPlan';
+import { StudyPlanPreferencesForm } from './StudyPlanPreferencesForm';
+import { StudyPlanSchedule, TaskEditDialog, type TaskChangeInput, type TaskEdit } from './StudyPlanSchedule';
+import { StudyPlanReport } from './StudyPlanReport';
+import { StudyPlanNotebook } from './StudyPlanNotebook';
+import { goals, shortDate, weekDate } from './studyPlanPresentation';
+import './studyPlan.css';
+
+const sections = [
+  { id: 'schedule', label: 'Lịch học', icon: 'calendar_month' },
+  { id: 'notebook', label: 'Sổ lỗi', icon: 'edit_note' },
+  { id: 'report', label: 'Tổng kết tuần', icon: 'bar_chart' },
+] as const;
+type Section = typeof sections[number]['id'];
+
+export function StudyPlanView() {
+  const [search, setSearch] = useSearchParams();
+  const viewedWeek = weekDate(search.get('week'));
+  const active = sections.find(section => section.id === search.get('tab'))?.id ?? 'schedule';
+  const [data, setData] = useState<StudyPlanDashboard | null>(null);
+  const [selectedDate, setSelectedDate] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [readError, setReadError] = useState('');
+  const [actionError, setActionError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [taskEdit, setTaskEdit] = useState<TaskEdit | null>(null);
+  const [notice, setNotice] = useState('');
+  const [adjustmentError, setAdjustmentError] = useState('');
+  const pendingRead = useRef<AbortController | null>(null);
+  const pendingWrite = useRef(false);
+
+  const refresh = useCallback(async (quiet = false) => {
+    if (pendingWrite.current) return;
+    pendingRead.current?.abort();
+    const request = new AbortController();
+    pendingRead.current = request;
+    if (!quiet) setLoading(true);
+    setReadError('');
+    try {
+      const result = await (viewedWeek ? studyPlanService.get(viewedWeek, request.signal) : studyPlanService.sync(request.signal));
+      if (!request.signal.aborted) setData(result);
+    } catch (error) {
+      if (request.signal.aborted) return;
+      if (error instanceof LearnerLearningError && error.status === 409 && !viewedWeek) {
+        // Two tabs can prepare a week at the same time. The winning request already saved it.
+        try {
+          const next = await studyPlanService.sync(request.signal);
+          if (!request.signal.aborted) setData(next);
+          return;
+        } catch (retryError) {
+          if (!request.signal.aborted) setReadError(messageOf(retryError));
+        }
+      } else setReadError(messageOf(error));
+    } finally {
+      if (!request.signal.aborted) setLoading(false);
+    }
+  }, [viewedWeek]);
+
+  useEffect(() => {
+    void refresh();
+    const focus = () => { if (!viewedWeek) void refresh(true); };
+    window.addEventListener('focus', focus);
+    return () => {
+      pendingRead.current?.abort();
+      window.removeEventListener('focus', focus);
+    };
+  }, [refresh, viewedWeek]);
+
+  function updateLocation(key: 'week' | 'tab', value: string) {
+    setSearch(current => {
+      const next = new URLSearchParams(current);
+      if (value) next.set(key, value);
+      else next.delete(key);
+      return next;
+    });
+  }
+
+  async function run(
+    operation: () => Promise<StudyPlanDashboard>, done: (state: StudyPlanDashboard) => void,
+  ) {
+    if (pendingWrite.current) return;
+    pendingWrite.current = true;
+    pendingRead.current?.abort();
+    setLoading(false);
+    setBusy(true);
+    setActionError('');
+    setNotice('');
+    let conflict = false;
+    try {
+      const result = await operation();
+      setData(result);
+      setReadError('');
+      done(result);
+    } catch (error) {
+      setActionError(messageOf(error));
+      conflict = error instanceof LearnerLearningError && error.status === 409;
+    } finally {
+      pendingWrite.current = false;
+      setBusy(false);
+      if (conflict) void refresh(true);
+    }
+  }
+
+  function changeTask(input: TaskChangeInput) {
+    if (!taskEdit || !data?.preferences) return;
+    const revision = data.preferences.revision;
+    if (input.action === 'add') {
+      void run(() => studyPlanService.add({ ...input, revision }), () => {
+        setSelectedDate(input.date);
+        setTaskEdit(null);
+        setNotice('Đã thêm việc vào lịch.');
+      });
+      return;
+    }
+    if (taskEdit.action === 'add') return;
+    void run(() => studyPlanService.change(taskEdit.task.id, { ...input, revision }), () => {
+      if (input.date) setSelectedDate(input.date);
+      setTaskEdit(null);
+      setNotice(input.action === 'reviewed' ? 'Đã ghi nhận việc đọc học liệu.' : 'Đã cập nhật lịch học.');
+    });
+  }
+
+  function applyAdjustment(adjustment: StudyPlanAdjustment) {
+    if (!data?.preferences || pendingWrite.current) return;
+    const revision = data.preferences.revision;
+    setAdjustmentError('');
+    void run(async () => {
+      try {
+        return await studyPlanService.applyAdjustment(adjustment, revision);
+      } catch (error) {
+        setAdjustmentError(messageOf(error));
+        throw error;
+      }
+    }, () => {
+      setSelectedDate(adjustment.scheduledOn);
+      setNotice('Đã áp dụng đề xuất vào lịch.');
+    });
+  }
+
+  const prefs = data?.preferences;
+  const week = data?.week;
+  const currentDisplayedWeek = viewedWeek || data?.currentWeek || '';
+  const summary = week?.summary;
+  const activeWeek = week?.startsOn === currentDisplayedWeek ? week : null;
+
+  return (
+    <div className="study-plan" aria-busy={loading}>
+      <header className="sp-hero">
+        <div className="sp-hero-content">
+          <h1>Kế hoạch học</h1>
+          {prefs ? (
+            <p>{goals[prefs.goal].title} · {prefs.targetLevel} · {prefs.minutesPerDay} phút/ngày
+              {prefs.targetDate && <> · Mục tiêu {shortDate(prefs.targetDate)}</>}</p>
+          ) : <p>Sắp lịch luyện tiếng Nhật theo mục tiêu và thời gian của bạn.</p>}
+        </div>
+        <div className="sp-hero-actions">
+          {prefs && <Button variant="secondary" icon="tune" disabled={busy}
+            onClick={() => { setEditing(value => !value); setActionError(''); }}>
+            {editing ? 'Đóng cài đặt' : 'Chỉnh kế hoạch'}
+          </Button>}
+          {prefs && !viewedWeek && <Button variant="ghost" icon="sync" disabled={loading || busy}
+            onClick={() => void refresh()}>Cập nhật tiến độ</Button>}
+          {!prefs && <Link to="/learning/recommendations" className="jc-btn jc-btn--ghost sp-action-link">
+            <Icon name="lightbulb" size={18} /> Đề xuất luyện tập</Link>}
+        </div>
+      </header>
+
+      {readError && <div className="sp-error-panel" role="alert">
+        <p>{readError}</p><Button size="sm" variant="ghost" onClick={() => void refresh()}>Thử lại</Button></div>}
+      {loading && <p role="status" className="sp-loading">Đang tải kế hoạch…</p>}
+      {notice && <p className="sp-notice" role="status"><Icon name="check_circle" size={18} /> {notice}</p>}
+
+      {data && (!prefs || editing) && (
+        <StudyPlanPreferencesForm preferences={prefs ?? null} today={data.today} busy={busy} error={actionError}
+          onCancel={prefs ? () => { setEditing(false); setActionError(''); } : undefined}
+          onSave={input => void run(() => studyPlanService.save(input), result => {
+            setEditing(false);
+            setSelectedDate(result.today);
+            setNotice(prefs ? 'Đã lưu cài đặt kế hoạch.' : 'Đã tạo kế hoạch tuần này.');
+            if (viewedWeek) setSearch({});
+          })} />
+      )}
+
+      {data && prefs && !editing && (
+        <>
+          <nav className="sp-tabs" aria-label="Các mục của kế hoạch">
+            {sections.map(section => (
+              <button key={section.id} type="button" onClick={() => updateLocation('tab', section.id === 'schedule' ? '' : section.id)}
+                aria-current={active === section.id ? 'page' : undefined} disabled={busy}>
+                <Icon name={section.icon} size={19} /> {section.label}
+              </button>
+            ))}
+          </nav>
+          {active === 'notebook' && <StudyPlanNotebook />}
+          {active !== 'notebook' && (
+            <>
+              <div className="sp-week-toolbar">
+                <label className="sp-field">
+                  <span>Tuần đang xem</span>
+                  <select value={viewedWeek} disabled={loading || busy} onChange={event => {
+                    setSelectedDate('');
+                    updateLocation('week', event.target.value);
+                  }}>
+                    <option value="">Tuần hiện tại · {shortDate(data.currentWeek)}</option>
+                    {data.availableWeeks.filter(start => start !== data.currentWeek || start === viewedWeek).map(start =>
+                      <option key={start} value={start}>Tuần từ {shortDate(start)} · {start.slice(0, 4)}</option>)}
+                    {viewedWeek && !data.availableWeeks.includes(viewedWeek) &&
+                      <option value={viewedWeek}>Tuần từ {shortDate(viewedWeek)}</option>}
+                  </select>
+                </label>
+                {active === 'schedule' && activeWeek && summary && (
+                  <div className="sp-week-progress">
+                    <span>{summary.completedTasks}/{summary.plannedTasks} việc đã xong</span>
+                    <progress max={Math.max(1, summary.plannedTasks)} value={summary.completedTasks} aria-label="Tiến độ tuần" />
+                  </div>
+                )}
+              </div>
+
+              {active === 'schedule' && activeWeek && (activeWeek.adjustments?.length > 0 || adjustmentError) && (
+                <section className="sp-agenda sp-adjustments" aria-labelledby="sp-adjustments-title">
+                  <header className="sp-section-header"><div><h2 id="sp-adjustments-title">Gợi ý điều chỉnh lịch</h2>
+                    <p>Dựa trên việc quá lịch và kết quả luyện trong tuần.</p></div></header>
+                  {adjustmentError && <p className="sp-error" role="alert">{adjustmentError}</p>}
+                  <ul className="sp-task-list">
+                    {activeWeek.adjustments?.map(adjustment => (
+                      <li className="sp-adjustment-row" key={adjustment.code}>
+                        <div>
+                          <strong>{adjustment.title}</strong>
+                          <p>{adjustment.reason}</p>
+                          <small>{shortDate(adjustment.scheduledOn)} · {adjustment.level}
+                            {adjustment.replacesTitle && <> · Thay «{adjustment.replacesTitle}»</>}</small>
+                        </div>
+                        <Button variant="secondary" size="sm" disabled={busy}
+                          onClick={() => applyAdjustment(adjustment)}>Áp dụng</Button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {!activeWeek && !loading && !readError && <p className="sp-empty-inline">Chưa có dữ liệu kế hoạch cho tuần này.</p>}
+              {activeWeek && (active === 'schedule'
+                ? <StudyPlanSchedule week={activeWeek} today={data.today} selectedDate={selectedDate} onDay={setSelectedDate}
+                  onEdit={edit => { setTaskEdit(edit); setActionError(''); }} />
+                : <StudyPlanReport week={activeWeek} />)}
+            </>
+          )}
+        </>
+      )}
+
+      {taskEdit && activeWeek && data && (
+        <TaskEditDialog key={taskEdit.action === 'add' ? `add-${taskEdit.date}` : `${taskEdit.task.id}-${taskEdit.action}`} edit={taskEdit} week={activeWeek} today={data.today}
+          busy={busy} error={actionError} onSave={changeTask} onClose={() => setTaskEdit(null)} />
+      )}
+    </div>
+  );
+}
+
+function messageOf(error: unknown) {
+  return error instanceof Error ? error.message : 'Chưa thể tải kế hoạch học. Hãy thử lại.';
+}

@@ -1,0 +1,91 @@
+namespace JCAP.DTOs.Learning;
+
+public sealed record SaveStudyPlanRequest(
+    Guid? Revision,
+    string Goal,
+    string TargetLevel,
+    DateOnly? TargetDate,
+    int MinutesPerDay,
+    int[] Days,
+    bool RebuildUpcomingDays);
+
+public sealed record ChangeStudyTaskRequest(Guid Revision, string Action, DateOnly? Date, string? Kind, string? Option = null);
+
+public sealed record AddStudyTaskRequest(Guid Revision, DateOnly Date, string Kind, string Option);
+
+public sealed record StudyActivityOption(string Key, string Title, string Reason, string Level, int EstimatedMinutes);
+
+public sealed record StudyPlanDashboard(
+    DateOnly Today,
+    DateOnly CurrentWeek,
+    StudyPlanPreferences? Preferences,
+    List<DateOnly> AvailableWeeks,
+    StudyPlanWeekDto? Week);
+
+public sealed record StudyPlanPreferences(
+    Guid Revision,
+    string Goal,
+    string TargetLevel,
+    DateOnly? TargetDate,
+    int MinutesPerDay,
+    int[] Days);
+
+public sealed record StudyPlanWeekDto(
+    DateOnly StartsOn,
+    bool Editable,
+    List<StudyPlanDayDto> Days,
+    StudyPlanWeekSummary Summary,
+    List<StudyPlanAdjustment> Adjustments);
+
+public sealed record StudyPlanAdjustment(
+    string Code, Guid BasedOnTaskId, DateOnly ScheduledOn, string Kind, string Level, string Title, string Reason,
+    Guid? ReplacesTaskId = null, string? ReplacesTitle = null);
+
+public sealed record ApplyStudyPlanAdjustmentRequest(Guid Revision, string Code, Guid BasedOnTaskId, DateOnly Date);
+
+public sealed record StudyPlanDayDto(
+    DateOnly Date,
+    bool IsPreferredDay,
+    List<StudyPlanTaskDto> Tasks);
+
+public sealed record StudyPlanTaskDto(
+    Guid Id,
+    string Kind,
+    string Title,
+    string Reason,
+    string Level,
+    int? ContentId,
+    bool UsesRecommendation,
+    int EstimatedMinutes,
+    DateOnly ScheduledOn,
+    DateOnly OriginallyScheduledOn,
+    string Status,
+    DateTime? CompletedAt,
+    string? CompletionSource,
+    string? ResultPath,
+    int? Score,
+    List<StudyTaskChangeDto> Changes);
+
+public sealed record StudyTaskChangeDto(string Action, string Detail, DateTime ChangedAt);
+
+public sealed record StudyPlanWeekSummary(
+    int CompletedTasks,
+    int PlannedTasks,
+    int SkippedTasks,
+    int CompletedMinutes,
+    int PlannedMinutes,
+    int ActiveDays,
+    List<StudyPlanSkillSummary> Skills,
+    string? NextFocusKind);
+
+public sealed record StudyPlanSkillSummary(
+    string Kind, int Planned, int Completed, double? AverageScore, int ScoredAttempts, double? PreviousAverageScore);
+
+public sealed record StudyNotebookPage(List<StudyNotebookItem> Items, int Page, int Pages, int Total, int ReviewedWindowDays);
+
+public sealed record StudyNotebookItem(
+    string Kind, int Id, string Text, string? Reading, string Meaning, string Level,
+    string Reason, string? LearnerSentence, string? SuggestedSentence, int? ConversationResultId, DateTime? ReviewedAt);
+
+public sealed record StudyNotebookEvent(
+    string Key, string Source, string Outcome, DateTime At, string? Prompt, string? UserAnswer, string? CorrectAnswer);

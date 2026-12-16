@@ -54,6 +54,8 @@ export function LearningContentDetailView() {
   const { topicId, kind: routeKind, contentId } = useParams();
   const [params] = useSearchParams();
   const [furigana, setFurigana] = useState(true);
+  const origin = params.get('from');
+  const planReturn = origin === 'plan-notebook' ? '/learning/plan?tab=notebook' : origin === 'plan' ? '/learning/plan' : null;
   const kind = contentKind(routeKind ?? null);
   const isVocabulary = kind === 'vocabularies';
   const validKind = routeKind === 'vocabularies' || routeKind === 'grammars';
@@ -83,6 +85,10 @@ export function LearningContentDetailView() {
           className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-sumi-muted"
           aria-label="Đường dẫn"
         >
+          {planReturn && <>
+            <Link to={planReturn} className="font-semibold text-ai no-underline hover:underline">{origin === 'plan-notebook' ? 'Sổ lỗi' : 'Kế hoạch học'}</Link>
+            <Icon name="chevron_right" size={16} />
+          </>}
           <Link to={topicId ? catalogHref(params) : list} className="font-semibold text-ai no-underline hover:underline">
             Kho học liệu
           </Link>

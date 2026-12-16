@@ -31,9 +31,10 @@ export const LearnerShadowingPracticeView: React.FC = () => {
   const navigate = useNavigate();
   const returnParam = searchParams.get('return');
   const returnToRecommendations = shadowingRecommendationReturn(returnParam);
-  const returnTo = returnToRecommendations
+  const returnToPlan = returnParam === '/learning/plan' ? returnParam : null;
+  const returnTo = returnToPlan ?? returnToRecommendations
     ?? (returnParam?.startsWith('/explore') || returnParam?.startsWith('/roleplay/results') ? returnParam : null);
-  const backLabel = returnToRecommendations ? 'Quay lại Đề xuất luyện tập'
+  const backLabel = returnToPlan ? 'Quay lại kế hoạch học' : returnToRecommendations ? 'Quay lại Đề xuất luyện tập'
     : returnParam?.startsWith('/roleplay/results') ? 'Quay lại Kết quả hội thoại'
     : returnTo ? 'Quay lại Khám phá' : 'Quay lại Thư viện Shadowing';
   const initialLevel = (searchParams.get('level')?.toUpperCase() as 'N5' | 'N4' | 'N3') || 'N4';

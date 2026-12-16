@@ -62,9 +62,10 @@ class FlashcardService {
   // 1. Quota & Credit Unlocking
   // ============================================================
 
-  public async getRecommendedQuizCards(signal?: AbortSignal): Promise<{ success: boolean; data?: FlashcardCardItem[]; message?: string }> {
+  public async getRecommendedQuizCards(signal?: AbortSignal, focus?: { kind: string; id: number }): Promise<{ success: boolean; data?: FlashcardCardItem[]; message?: string }> {
     try {
-      const response = await fetch(`${BASE_URL}/recommendation-cards`, { headers: this.getHeaders(), signal });
+      const query = focus ? `?${new URLSearchParams({ focusKind: focus.kind, focusId: String(focus.id) })}` : '';
+      const response = await fetch(`${BASE_URL}/recommendation-cards${query}`, { headers: this.getHeaders(), signal });
       const json = await response.json().catch(() => null);
       return response.ok
         ? this.unwrapResponse<FlashcardCardItem[]>(json)

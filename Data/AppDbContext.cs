@@ -99,6 +99,10 @@ namespace JCAP.Data
         public DbSet<SystemNotification> SystemNotifications { get; set; } = null!;
         public DbSet<SystemNotificationRead> SystemNotificationReads { get; set; } = null!;
 
+        public DbSet<LearnerStudyPlan> LearnerStudyPlans { get; set; } = null!;
+        public DbSet<LearnerStudyWeek> LearnerStudyWeeks { get; set; } = null!;
+        public DbSet<LearnerStudyTask> LearnerStudyTasks { get; set; } = null!;
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -470,6 +474,7 @@ namespace JCAP.Data
 
             // Apply self-study extensions after the legacy master-field mappings.
             LearningContentModelConfiguration.Configure(modelBuilder);
+            LearnerStudyPlanModelConfiguration.Configure(modelBuilder);
 
             // ShadowingDialogueVocabulary join configuration
             modelBuilder.Entity<ShadowingDialogueVocabulary>(entity =>

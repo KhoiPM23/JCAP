@@ -11,9 +11,11 @@ export const LearnerShadowingDetailView: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [search] = useSearchParams();
-  const returnTo = shadowingRecommendationReturn(search.get('return'));
+  const requestedReturn = search.get('return');
+  const fromPlan = requestedReturn === '/learning/plan';
+  const returnTo = fromPlan ? requestedReturn : shadowingRecommendationReturn(requestedReturn);
   const backTo = returnTo ?? '/shadowing';
-  const backLabel = returnTo ? 'Đề xuất luyện tập' : 'Thư viện Shadowing';
+  const backLabel = fromPlan ? 'Kế hoạch học' : returnTo ? 'Đề xuất luyện tập' : 'Thư viện Shadowing';
 
   const [dialogue, setDialogue] = useState<ShadowingDialogueDetail | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);

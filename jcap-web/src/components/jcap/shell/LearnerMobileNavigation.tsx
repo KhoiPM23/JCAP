@@ -16,6 +16,7 @@ const tabs = [
 
 const moreLinks = [
   { to: '/learning/recommendations', label: 'Đề xuất luyện tập', icon: 'lightbulb' },
+  { to: '/learning/plan', label: 'Kế hoạch học', icon: 'calendar_month' },
   { to: '/flashcards', label: 'Flashcard', icon: 'style' },
   { to: '/roleplay/results', label: 'Kết quả luyện tập', icon: 'insights', aliases: ['/placement-test/history'] },
   { to: '/stamps', label: 'Sổ con dấu', icon: 'approval' },

@@ -30,14 +30,15 @@ export const StudyBook: React.FC<{ topicId: string; contentType?: string; savedC
 
   const set = { topicId: params.isDemo ? ('demo' as const) : params.topicId, contentType: params.contentType === 'Grammar' ? ('Grammar' as const) : ('Vocabulary' as const) };
   const fromState = (location.state as { from?: string } | null)?.from;
+  const fromPlan = query.get('from') === 'plan';
   const back =
-    fromState ??
+    fromState ?? (fromPlan ? '/learning/plan' : undefined) ??
     (params.isRecommendation
       ? '/learning/recommendations'
       : params.isBookmarkSource
         ? '/flashcards/bookmarks'
         : params.isDueReview || params.isDemo ? '/flashcards' : bookUrl({ topic: set }));
-  const backLabel = back.startsWith('/flashcards/history')
+  const backLabel = fromPlan ? 'Về kế hoạch học' : back.startsWith('/flashcards/history')
     ? 'Về lịch sử'
     : back.startsWith('/flashcards/bookmarks')
       ? 'Về thẻ đã lưu'
