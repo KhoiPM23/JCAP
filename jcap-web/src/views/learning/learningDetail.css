@@ -4,10 +4,14 @@
   padding-bottom: 12px;
 }
 .ld-article {
-  padding: 36px 44px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--paper-50);
+  position: relative;
+  padding: 32px 44px;
+}
+.ld-article::before {
+  right: 44px;
+}
+.ld-article .ld-word h1 {
+  font-family: var(--font-mincho);
 }
 .ld-hero {
   padding-bottom: 30px;
@@ -18,18 +22,9 @@
   align-items: center;
   gap: 12px;
 }
-.ld-kind {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--sumi-muted);
-  font-size: 12px;
-  font-weight: 600;
-}
 .ld-word h1 {
   margin: 18px 0 5px;
   color: var(--sumi);
-  font-family: var(--font-jp);
   font-size: clamp(30px, 3.8vw, 48px);
   line-height: 1.65;
   letter-spacing: .01em;
@@ -59,12 +54,6 @@
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
-.ld-page .ld-pos {
-  margin-top: 10px;
-  font-size: 12px;
-  color: var(--sumi-muted);
-  overflow-wrap: anywhere;
-}
 .ld-panel {
   min-width: 0;
   padding: 28px 0;
@@ -74,14 +63,14 @@
 .ld-panel:last-child {
   padding-bottom: 0;
 }
-.ld-panel h2 {
+.ld-article .ld-panel h2 {
   display: flex;
   align-items: center;
   gap: 9px;
   margin-bottom: 16px;
   font-size: 15px;
   line-height: 1.5;
-  font-weight: 600;
+  font-weight: 700;
 }
 .ld-prose {
   color: var(--sumi-muted);
@@ -92,7 +81,8 @@
 }
 .ld-formation {
   padding: 8px 18px;
-  border-left: 3px solid var(--ai);
+  border-left: 3px solid var(--shu);
+  background: var(--paper-100);
   color: var(--sumi);
   font-size: 16px;
   line-height: 1.9;
@@ -107,58 +97,8 @@
   gap: 12px;
   margin-bottom: 20px;
 }
-.ld-section-heading h2 {
+.ld-article .ld-section-heading h2 {
   margin-bottom: 0;
-}
-.ld-count {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--sumi-muted);
-}
-.ld-reading-toggle {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 32px;
-  font-size: 12px;
-  color: var(--sumi-muted);
-  cursor: pointer;
-}
-.ld-reading-toggle input {
-  position: absolute;
-  width: 34px;
-  height: 24px;
-  opacity: 0;
-  cursor: pointer;
-}
-.ld-switch {
-  display: block;
-  width: 32px;
-  height: 19px;
-  padding: 3px;
-  border-radius: 20px;
-  background: var(--line-strong);
-  pointer-events: none;
-}
-.ld-switch::after {
-  content: '';
-  display: block;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--paper-50);
-}
-.ld-reading-toggle input:checked + .ld-switch {
-  background: var(--ai);
-}
-.ld-reading-toggle input:checked + .ld-switch::after {
-  transform: translateX(13px);
-  background: var(--on-ai);
-}
-.ld-reading-toggle input:focus-visible + .ld-switch {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
 }
 .ld-examples {
   padding: 0;
@@ -189,32 +129,16 @@
   color: var(--sumi-muted);
   overflow-wrap: anywhere;
 }
-.ld-pagination {
+.ld-navigation {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 10px;
-  padding-top: 14px;
+  gap: 6px;
+  margin-top: 22px;
 }
-.ld-pagination a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 12px 0;
-  font-size: 12px;
-  color: var(--ai);
-  text-decoration: none;
-}
-.ld-pagination a:first-child {
-  justify-self: start;
-}
-.ld-pagination a:last-child {
-  justify-self: end;
-}
-.ld-pagination a:hover {
-  text-decoration: underline;
-}
+.ld-navigation > :first-child { justify-self: start; }
+.ld-navigation > :last-child { justify-self: end; }
+.ld-navigation .jc-btn { border-radius: 99px; min-height: 40px; }
 .ld-sources > summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -291,20 +215,14 @@
     margin-top: 16px;
     font-size: 34px;
   }
-  .ld-panel {
-    padding: 24px 0;
-  }
   .ld-examples .jc-jp {
     font-size: 18px;
   }
-  .ld-pagination {
-    gap: 6px;
-  }
-  .ld-pagination a {
-    font-size: 11px;
-    gap: 4px;
-  }
-  .ld-return > .jc-icon {
-    display: none;
-  }
+  .ld-article::before { right: 22px; }
+  .ld-navigation .jc-btn { min-height: 44px; min-width: 44px; }
+  .ld-navigation a:not(:nth-child(2)) .jc-btn__label { display: none; }
+  .ld-section-heading { gap: 8px; }
+  .ld-section-heading h2 { font-size: 14px; }
+  .ld-panel { padding-block: 20px; }
+  .ld-section-heading .jc-switch { min-height: 44px; }
 }

@@ -80,9 +80,9 @@ export function LearningContentDetailView() {
 
   return (
     <LearningPage>
-      <div className="mx-auto flex max-w-[920px] flex-col gap-5 pb-4 font-sans text-sumi">
+      <div className="ld-page">
         <nav
-          className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-sumi-muted"
+          className="lc-breadcrumb"
           aria-label="Đường dẫn"
         >
           {planReturn && <>
@@ -115,7 +115,7 @@ export function LearningContentDetailView() {
         ) : (
           data && (
             <>
-              <article className="rounded-2xl border border-line bg-paper-50 p-6 shadow-jc-sm sm:p-9">
+              <article className="lc-paper ld-article">
                 <header className="ld-hero">
                   <div className="ld-word">
                     <div className="ld-labels">
@@ -216,13 +216,13 @@ export function LearningContentDetailView() {
               </article>
 
               <nav
-                className="flex flex-wrap items-center justify-between gap-3"
+                className="ld-navigation"
                 aria-label="Chuyển học liệu"
               >
                 {data.previousId !== null ? (
                   <Link
                     to={neighbor(data.previousId, data.previousPage)}
-                    className="jc-btn jc-btn--secondary jc-btn--sm no-underline"
+                    aria-label="Mục trước" className="jc-btn jc-btn--secondary jc-btn--sm no-underline"
                   >
                     <Icon name="arrow_back" size={18} />
                     <span className="jc-btn__label">Mục trước</span>
@@ -239,7 +239,7 @@ export function LearningContentDetailView() {
                 {data.nextId !== null ? (
                   <Link
                     to={neighbor(data.nextId, data.nextPage)}
-                    className="jc-btn jc-btn--secondary jc-btn--sm no-underline"
+                    aria-label="Mục tiếp theo" className="jc-btn jc-btn--primary jc-btn--sm no-underline"
                   >
                     <span className="jc-btn__label">Mục tiếp theo</span>
                     <Icon name="arrow_forward" size={18} />

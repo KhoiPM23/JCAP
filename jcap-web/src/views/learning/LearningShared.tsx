@@ -5,6 +5,7 @@ import { Icon } from '../../components/jcap/Icon';
 import { JlptBadge } from '../../components/jcap/Badge';
 import { getLearning, LearnerLearningError } from '../../services/learnerLearningService';
 import { pageNumbers } from './learningNavigation';
+import { useLearningSearchInput } from './useLearningSearchInput';
 import './learning.css';
 
 const listScrollPositions = new Map<string, number>();
@@ -29,7 +30,7 @@ export function LearningPage({ children, rememberScroll = false }: { children: R
   const content = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    const scroller = content.current?.closest<HTMLElement>('.jx-app.is-mobile .jx-page');
+    const scroller = content.current?.closest<HTMLElement>('.jx-page');
     if (!scroller || !rememberScroll) return;
 
     const filters = new URLSearchParams(search);
@@ -46,6 +47,29 @@ export function LearningPage({ children, rememberScroll = false }: { children: R
 
   return <div ref={content} className="lc-page"><div className="lc-container">{children}</div></div>;
 }
+export function LearningSearch({ keyword, onSearch, label, placeholder }: {
+  keyword: string;
+  onSearch: (value: string) => void;
+  label: string;
+  placeholder: string;
+}) {
+  const input = useLearningSearchInput(keyword, onSearch);
+  return (
+    <div className="lc-search">
+      <Icon name="search" size={20} />
+      <input type="text" {...input} aria-label={label} placeholder={placeholder} maxLength={200} />
+      {keyword && (
+        <button type="button" aria-label="Xóa tìm kiếm" onClick={() => {
+          onSearch('');
+          input.ref.current?.focus();
+        }}>
+          <Icon name="close" size={18} />
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function LevelBadge({ level }: { level: string }) {
   const upper = String(level || 'N5').toUpperCase();
   if (upper === 'N5' || upper === 'N4' || upper === 'N3') {
@@ -64,5 +88,33 @@ export function LearningFailure({ error, reload, back }: { error: LearnerLearnin
 }
 export function Pagination({ page, pageSize, total, label, busy, onPage }: { page: number; pageSize: number; total: number; label: string; busy: boolean; onPage: (page: number) => void }) {
   const last = Math.max(1, Math.ceil(total / pageSize));
-  return <nav className="lc-pagination" aria-label={`Phân trang ${label}`}><span className="lc-pageinfo">{total ? `${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, total)} / ` : ''}{total} {label} · Trang {page}/{last}</span><div className="lc-pages"><Button size="sm" icon="chevron_left" disabled={busy || page <= 1} onClick={() => onPage(page - 1)} aria-label="Trang trước" /><div className="lc-page-numbers">{pageNumbers(page, last).map((p, i) => p === null ? <span key={`gap-${i}`} className="lc-page-gap">…</span> : <Button key={p} size="sm" variant={p === page ? 'primary' : 'ghost'} aria-current={p === page ? 'page' : undefined} aria-label={`Trang ${p}`} disabled={busy} onClick={() => onPage(p)}>{p}</Button>)}</div><Button size="sm" icon="chevron_right" disabled={busy || page >= last} onClick={() => onPage(page + 1)} aria-label="Trang sau" /></div></nav>;
+  if (last === 1) return null;
+  return (
+    <nav className="lc-pagination" aria-label={`Phân trang ${label}`}>
+      <span className="lc-pageinfo">
+        {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, total)} / {total} {label} · Trang {page}/{last}
+      </span>
+      <div className="lc-pages">
+        <Button size="sm" icon="chevron_left" disabled={busy || page <= 1} onClick={() => onPage(page - 1)} aria-label="Trang trước" />
+        <div className="lc-page-numbers">
+          {pageNumbers(page, last).map((p, i) => p === null ? (
+            <span key={`gap-${i}`}>…</span>
+          ) : (
+            <Button
+              key={p}
+              size="sm"
+              variant={p === page ? 'primary' : 'ghost'}
+              aria-current={p === page ? 'page' : undefined}
+              aria-label={`Trang ${p}`}
+              disabled={busy}
+              onClick={() => onPage(p)}
+            >
+              {p}
+            </Button>
+          ))}
+        </div>
+        <Button size="sm" icon="chevron_right" disabled={busy || page >= last} onClick={() => onPage(page + 1)} aria-label="Trang sau" />
+      </div>
+    </nav>
+  );
 }
