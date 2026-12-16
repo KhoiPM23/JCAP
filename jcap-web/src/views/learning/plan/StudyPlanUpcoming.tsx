@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { usePhoneViewport } from '../../../hooks/usePhoneViewport';
 import { Button, Icon } from '../../../components/jcap';
 import { LearnerLearningError } from '../../../services/learnerLearningService';
 import { studyPlanService } from '../../../services/studyPlanService';
@@ -9,6 +10,7 @@ import { activities, dayLabel, shortDate } from './studyPlanPresentation';
 
 
 export function StudyPlanUpcoming({ onSaved }: { onSaved: () => void }) {
+  const mobile = usePhoneViewport();
   const { data, loading, error, reload } = useLearningResource<StudyWeekOutlook>('plan/next-week');
   const [saved, setSaved] = useState<StudyWeekOutlook | null>(null);
   const [preview, setPreview] = useState<{ key: string; plan: StudyWeekOutlook } | null>(null);
@@ -146,15 +148,27 @@ export function StudyPlanUpcoming({ onSaved }: { onSaved: () => void }) {
             {pendingChanges && <p role="status">Lựa chọn đã đổi. Hãy xem trước lại để biết các việc nào xếp được.</p>}</div>
         </header>
         <div className="sp-outlook-days">
-          {shown.days.map(day => (
-            <div key={day.date} className={`sp-outlook-day${day.isPreferredDay ? ' preferred' : ''}`}>
-              <h3>{dayLabel(day.date, { weekday: 'long', day: 'numeric', month: 'numeric' })}</h3>
-              {day.tasks.length ? <ul>{day.tasks.map(task => <li key={task.id}>
-                <span><Icon name={activities[task.kind].icon} size={18} /> <strong>{task.title}</strong></span>
-                <small>{task.level} · {task.minutes} phút{task.isCarriedIn && <> · Luyện bù</>}</small>
-              </li>)}</ul> : <p>{day.isPreferredDay ? 'Chưa xếp việc' : 'Ngày nghỉ'}</p>}
-            </div>
-          ))}
+          {shown.days.map(day => {
+            const date = dayLabel(day.date, { weekday: 'long', day: 'numeric', month: 'numeric' });
+            const tasks = day.tasks.length ? <ul>{day.tasks.map(task => <li key={task.id}>
+              <span><Icon name={activities[task.kind].icon} size={18} /> <strong>{task.title}</strong></span>
+              <small>{task.level} · {task.minutes} phút{task.isCarriedIn && <> · Luyện bù</>}</small>
+            </li>)}</ul> : <p>{day.isPreferredDay ? 'Chưa xếp việc' : 'Ngày nghỉ'}</p>;
+            if (mobile && day.tasks.length) {
+              return (
+                <details key={day.date} className="sp-outlook-day preferred">
+                  <summary>{date}<span>{day.tasks.length} việc · {day.tasks.reduce((sum, task) => sum + task.minutes, 0)} phút</span></summary>
+                  {tasks}
+                </details>
+              );
+            }
+            return (
+              <div key={day.date} className={`sp-outlook-day${day.isPreferredDay ? ' preferred' : ''}`}>
+                <h3>{date}</h3>
+                {tasks}
+              </div>
+            );
+          })}
         </div>
         {freshPreview && freshPreview.unplaced.length > 0 && <p className="sp-notebook-note" role="status">
           {freshPreview.unplaced.length} việc chưa xếp được. Bản lưu chỉ chuyển các việc có chỗ trong lịch.

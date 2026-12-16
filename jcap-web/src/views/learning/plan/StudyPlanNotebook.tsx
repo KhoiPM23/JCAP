@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { usePhoneViewport } from '../../../hooks/usePhoneViewport';
 import { Link } from 'react-router-dom';
 import { Button, Icon, JpText, SegmentedControl } from '../../../components/jcap';
 import { RECOMMENDATION_TEST_URL } from '../../../components/flashcards/paths';
@@ -47,10 +48,13 @@ const quizCardKey = (item: NotebookItem) => `${item.kind === 'grammar' ? 'g' : '
 const statuses = [{ value: 'pending', label: 'Cần ôn' }, { value: 'reviewed', label: 'Đã sửa gần đây' }];
 
 export function StudyPlanNotebook() {
+  const mobile = usePhoneViewport();
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [status, setStatus] = useState('pending');
   const [kind, setKind] = useState('');
   const [source, setSource] = useState('');
   const [level, setLevel] = useState('');
+  const filterCount = [kind, source, level].filter(Boolean).length;
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [expanded, setExpanded] = useState('');
@@ -95,35 +99,45 @@ export function StudyPlanNotebook() {
           setSelected([]);
           reset();
         }} />
-        <label className="sp-field">
-          <span>Loại học liệu</span>
-          <select value={kind} onChange={event => { setKind(event.target.value); reset(); }}>
-            <option value="">Tất cả</option><option value="vocabulary">Từ vựng</option><option value="grammar">Ngữ pháp</option>
-          </select>
-        </label>
-        <label className="sp-field">
-          <span>Nguồn lỗi</span>
-          <select value={source} onChange={event => { setSource(event.target.value); reset(); }}>
-            <option value="">Tất cả</option>
-            {Object.entries(sourceNames).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-          </select>
-        </label>
-        <label className="sp-field">
-          <span>Trình độ</span>
-          <select value={level} onChange={event => { setLevel(event.target.value); reset(); }}>
-            <option value="">Tất cả</option>
-            {['N5', 'N4', 'N3', 'N2', 'N1'].map(value => <option key={value}>{value}</option>)}
-          </select>
-        </label>
+        {mobile && (
+          <Button variant="secondary" icon="filter_list" aria-expanded={filtersOpen}
+            onClick={() => setFiltersOpen(value => !value)}>
+            Lọc{filterCount > 0 && ` (${filterCount})`}
+          </Button>
+        )}
+        {(!mobile || filtersOpen) && (
+          <>
+            <label className="sp-field">
+              <span>Loại học liệu</span>
+              <select value={kind} onChange={event => { setKind(event.target.value); reset(); }}>
+                <option value="">Tất cả</option><option value="vocabulary">Từ vựng</option><option value="grammar">Ngữ pháp</option>
+              </select>
+            </label>
+            <label className="sp-field">
+              <span>Nguồn lỗi</span>
+              <select value={source} onChange={event => { setSource(event.target.value); reset(); }}>
+                <option value="">Tất cả</option>
+                {Object.entries(sourceNames).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+              </select>
+            </label>
+            <label className="sp-field">
+              <span>Trình độ</span>
+              <select value={level} onChange={event => { setLevel(event.target.value); reset(); }}>
+                <option value="">Tất cả</option>
+                {['N5', 'N4', 'N3', 'N2', 'N1'].map(value => <option key={value}>{value}</option>)}
+              </select>
+            </label>
+          </>
+        )}
         <label className="sp-field">
           <span>Tìm trong sổ lỗi</span>
-          <input type="search" placeholder="Từ, cách đọc hoặc nghĩa" maxLength={120} value={search} onChange={event => {
+          <input type="search" placeholder={mobile ? 'Tìm từ hoặc mẫu' : 'Từ, cách đọc hoặc nghĩa'} maxLength={120} value={search} onChange={event => {
             setSearch(event.target.value);
             reset();
           }} />
         </label>
       </div>
-      {status === 'pending' && (
+      {status === 'pending' && (!mobile || selected.length > 0 || !!data?.items.length) && (
         <div className="sp-quiz-selection" aria-label="Chọn nhóm ôn tập">
           <div>
             <strong>{selected.length}/{maxQuizItems} mục được chọn</strong>
@@ -134,9 +148,9 @@ export function StudyPlanNotebook() {
               data.items.every(item => selectedKeys.has(quizCardKey(item)))} onClick={selectPage}>Chọn mục trên trang</Button>
             {selected.length > 0 && <>
               <Button size="sm" variant="ghost" onClick={() => setSelected([])}>Bỏ chọn hết</Button>
-              <Link className="jc-btn jc-btn--primary jc-btn--sm sp-action-link" to={`${RECOMMENDATION_TEST_URL}?${quizQuery}`}>
+              {!mobile && <Link className="jc-btn jc-btn--primary jc-btn--sm sp-action-link" to={`${RECOMMENDATION_TEST_URL}?${quizQuery}`}>
                 <Icon name="quiz" size={18} /> Làm quiz đã chọn
-              </Link>
+              </Link>}
             </>}
           </div>
           {selected.length > 0 && <ul aria-label="Các mục đã chọn">
@@ -166,6 +180,13 @@ export function StudyPlanNotebook() {
               onSelect={status === 'pending' ? () => toggleItem(item) : undefined} />;
           })}
         </ul>
+      )}
+      {mobile && selected.length > 0 && (
+        <div className="sp-quiz-dock">
+          <Link className="jc-btn jc-btn--primary" to={`${RECOMMENDATION_TEST_URL}?${quizQuery}`}>
+            <Icon name="quiz" size={18} /> Làm quiz · {selected.length} mục
+          </Link>
+        </div>
       )}
       {data && data.pages > 1 && <nav className="sp-pagination" aria-label="Phân trang sổ lỗi">
         <Button variant="secondary" size="sm" disabled={data.page === 1} onClick={() => setPage(data.page - 1)}>Trang trước</Button>

@@ -3,9 +3,11 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { SegmentedControl } from '../../components/jcap';
 import { Icon } from '../../components/jcap/Icon';
 import { JpText } from '../../components/jcap/JpText';
+import { usePhoneViewport } from '../../hooks/usePhoneViewport';
 import { deferRecommendation, getLearning } from '../../services/learnerLearningService';
 import { LevelBadge } from './LearningShared';
 import { RECOMMENDATION_STUDY_URL, RECOMMENDATION_TEST_URL } from '../../components/flashcards/paths';
+import './learningRecommendations.css';
 
 interface ContentRecommendation {
   id: number;
@@ -73,6 +75,7 @@ type LoadState =
   | { status: 'ready'; items: LearningRecommendations };
 
 export function LearningRecommendationsView() {
+  const mobile = usePhoneViewport();
   const [state, setState] = useState<LoadState>({ status: 'loading' });
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -114,13 +117,17 @@ export function LearningRecommendationsView() {
     ? Math.min(10, state.items.pendingItemCount ?? (state.items.vocabularies.length + state.items.grammars.length))
     : 0;
 
-  const suggestedFlashcardCount = state.status === "ready" ? Math.min(10, state.items.recallItemCount ?? suggestedQuestionCount) : 0;
+  const suggestedFlashcardCount = state.status === 'ready'
+    ? Math.min(10, state.items.recallItemCount ?? suggestedQuestionCount)
+    : 0;
+  const level = state.status === 'ready' ? state.items.scenarios?.baseLevel ?? state.items.shadowing?.baseLevel : null;
 
   return (
-    <div className="mx-auto w-full max-w-5xl pb-10" aria-busy={state.status === 'loading'}>
+    <div className="learning-recommendations mx-auto w-full max-w-5xl pb-10" aria-busy={state.status === 'loading'}>
       <header className="mb-6 border-b border-line pb-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="m-0 text-2xl font-extrabold tracking-tight text-sumi sm:text-4xl">Đề xuất luyện tập</h1>
+          <h1 className={mobile ? 'sr-only' : 'm-0 text-2xl font-extrabold tracking-tight text-sumi sm:text-4xl'}>Đề xuất luyện tập</h1>
+          {mobile && level && <span className="text-sm font-semibold text-sumi">Trình độ <LevelBadge level={level} /></span>}
           <Link to="/learning/plan" className="jc-btn jc-btn--secondary min-h-11 no-underline">
             <Icon name="calendar_month" size={18} /> Kế hoạch học
           </Link>
@@ -138,9 +145,27 @@ export function LearningRecommendationsView() {
         </div>
       )}
       {state.status === 'ready' && (
-        <div className="space-y-7">
-          <RecommendedActivities items={state.items} onRefresh={() => setReloadKey(key => key + 1)} />
-          {suggestedFlashcardCount > 0 && (
+        <div className="lr-body space-y-7">
+          {mobile && level && <PracticeModeSelector />}
+          <RecommendedActivities items={state.items} onRefresh={() => setReloadKey(key => key + 1)}>
+            {mobile && (suggestedFlashcardCount > 0 || suggestedQuestionCount > 0) && (
+              <nav className="lr-quick" aria-label="Ôn các mục đề xuất">
+                {suggestedFlashcardCount > 0 && (
+                  <Link to={RECOMMENDATION_STUDY_URL}>
+                    <Icon name="style" size={21} />
+                    <span>Flashcard<small>Tối đa {suggestedFlashcardCount} thẻ</small></span>
+                  </Link>
+                )}
+                {suggestedQuestionCount > 0 && (
+                  <Link to={RECOMMENDATION_TEST_URL}>
+                    <Icon name="quiz" size={21} />
+                    <span>Quiz<small>Tối đa {suggestedQuestionCount} câu</small></span>
+                  </Link>
+                )}
+              </nav>
+            )}
+          </RecommendedActivities>
+          {!mobile && suggestedFlashcardCount > 0 && (
             <section aria-labelledby="recommended-flashcards" className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-paper-50 px-4 py-4 sm:px-6">
               <div className="flex items-center gap-3">
                 <Icon name="style" size={21} className="text-ai" />
@@ -154,7 +179,7 @@ export function LearningRecommendationsView() {
               </Link>
             </section>
           )}
-          {suggestedQuestionCount > 0 && (
+          {!mobile && suggestedQuestionCount > 0 && (
             <section aria-labelledby="recommended-quiz" className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-paper-50 px-4 py-4 sm:px-6">
               <div className="flex items-center gap-3">
                 <Icon name="quiz" size={21} className="text-ai" />
@@ -174,7 +199,11 @@ export function LearningRecommendationsView() {
   );
 }
 
-function RecommendedActivities({ items, onRefresh }: { items: LearningRecommendations; onRefresh: () => void }) {
+function RecommendedActivities({ items, onRefresh, children }: {
+  items: LearningRecommendations;
+  onRefresh: () => void;
+  children: React.ReactNode;
+}) {
   const [search] = useSearchParams();
   const mode = practiceModes.find(option => option.value === search.get('mode'))?.value ?? 'standard';
   const returnPath = mode === 'standard' ? '/learning/recommendations' : `/learning/recommendations?mode=${mode}`;
@@ -220,13 +249,13 @@ function RecommendedActivities({ items, onRefresh }: { items: LearningRecommenda
   }
 
   return <>
-    <section className="rounded-2xl border border-line bg-paper-50 p-5 shadow-jc-sm" aria-labelledby="next-learning">
+    <section className="lr-next rounded-2xl border border-line bg-paper-50 p-5 shadow-jc-sm" aria-labelledby="next-learning">
       <h2 id="next-learning" className="m-0 text-xl font-bold text-sumi">Nên học tiếp</h2>
       {pick ? <>
         <h3 className="mt-3 text-lg font-semibold"><JpText text={pick.title} /></h3>
         <p className="my-2 text-sm text-sumi-muted">{pick.reason}</p>
         {pick.cost != null && <p className="text-sm">Chi phí luyện: {pick.cost} credit</p>}
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="lr-actions mt-4 flex flex-wrap gap-2">
           <Link className="jc-btn jc-btn--primary" to={pick.to} state={pick.key.startsWith('scenario-') ? { scenarioListUrl: returnPath } : undefined}>{pick.action}</Link>
           {candidates.length > 1 && <button className="jc-btn jc-btn--secondary" disabled={saving} onClick={() => setChosen(candidates[(index + 1) % candidates.length].key)}>Đổi bài</button>}
           <button className="jc-btn jc-btn--ghost" disabled={saving} onClick={() => void defer()}>Để sau</button>
@@ -234,29 +263,39 @@ function RecommendedActivities({ items, onRefresh }: { items: LearningRecommenda
       </> : <p className="text-sm text-sumi-muted">Hiện chưa có bài đề xuất khác ở mức này.</p>}
       {notice && <p role="status" className="text-sm text-sumi-muted">{notice}</p>}
     </section>
+    {children}
     {(items.scenarios || items.shadowing) && <PracticeRecommendations scenarios={items.scenarios} shadowing={items.shadowing} deferred={deferred} />}
     <RecommendationSection kind="vocabularies" items={words} />
     <RecommendationSection kind="grammars" items={patterns} />
   </>;
 }
 
-function PracticeRecommendations({ scenarios, shadowing, deferred }: Pick<LearningRecommendations, 'scenarios' | 'shadowing'> & { deferred: Set<string> }) {
+function PracticeModeSelector() {
   const [search, setSearch] = useSearchParams();
+  const mode = practiceModes.find(option => option.value === search.get('mode'))?.value ?? 'standard';
+  return (
+    <SegmentedControl ariaLabel="Mức luyện tập" size="sm" options={practiceModes} value={mode}
+      onChange={next => setSearch(params => {
+        const updated = new URLSearchParams(params);
+        if (next === 'standard') updated.delete('mode');
+        else updated.set('mode', next);
+        return updated;
+      }, { replace: true })} />
+  );
+}
+
+function PracticeRecommendations({ scenarios, shadowing, deferred }: Pick<LearningRecommendations, 'scenarios' | 'shadowing'> & { deferred: Set<string> }) {
+  const mobile = usePhoneViewport();
+  const [search] = useSearchParams();
   const mode = practiceModes.find(option => option.value === search.get('mode'))?.value ?? 'standard';
   const returnPath = mode === 'standard' ? '/learning/recommendations' : `/learning/recommendations?mode=${mode}`;
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <SegmentedControl ariaLabel="Mức luyện tập" size="sm" options={practiceModes} value={mode}
-          onChange={next => setSearch(params => {
-            const updated = new URLSearchParams(params);
-            if (next === 'standard') updated.delete('mode');
-            else updated.set('mode', next);
-            return updated;
-          }, { replace: true })} />
+      {!mobile && <div className="flex flex-wrap items-center justify-between gap-2">
+        <PracticeModeSelector />
         <p className="m-0 text-sm text-sumi-muted">Trình độ hiện tại {scenarios?.baseLevel ?? shadowing?.baseLevel}</p>
-      </div>
+      </div>}
       {scenarios && <PracticeSection kind="scenarios" list={{ ...scenarios[mode], items: scenarios[mode].items.filter(item => !deferred.has(`scenario-${item.scenarioId}`)) }} returnPath={returnPath} />}
       {shadowing && <PracticeSection kind="shadowing" list={{ ...shadowing[mode], items: shadowing[mode].items.filter(item => !deferred.has(`shadowing-${item.dialogueId}`)) }} returnPath={returnPath} />}
     </div>
@@ -361,7 +400,7 @@ function RecommendationSection({ kind, items }: {
 function RecommendationItem({ item, kind }: { item: ContentRecommendation; kind: keyof LearningRecommendations }) {
   return (
     <li className="px-4 py-4 sm:px-6 sm:py-5">
-      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
+      <div className="lr-content flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2.5">
             <JpText text={item.text} className="break-words text-xl font-bold leading-relaxed text-sumi" />

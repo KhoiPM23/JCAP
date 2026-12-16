@@ -394,29 +394,149 @@
 .sp-score-chart i { display: block; width: 100%; border-radius: .25rem; background: var(--sp-accent); }
 .sp-score-chart small { white-space: nowrap; }
 
-@media (max-width: 720px) {
-  .sp-hero { align-items: flex-start; flex-direction: column; gap: .65rem; }
-  .sp-hero-actions { justify-content: flex-start; }
-  .sp-goal-grid { grid-template-columns: 1fr 1fr; }
-  .sp-field-grid { grid-template-columns: 1fr 1fr; }
-  .sp-target-date { grid-column: 1 / -1; }
-  .sp-task { grid-template-columns: auto minmax(0, 1fr); }
+.jx-app.is-mobile .study-plan {
+  padding-bottom: 0;
+  overflow-wrap: anywhere;
+
+  & :is(.jc-btn, .jc-seg__opt, .sp-pick-quiz-item, .sp-quiz-selection ul button) {
+    min-height: 44px;
+    height: auto;
+    font-size: .875rem;
+    font-weight: 600;
+    padding-inline: .7rem;
+    white-space: normal;
+    text-align: center;
+  }
+  .jc-seg { width: 100%; }
+  .jc-seg__opt { flex: 1; padding-inline: .25rem; }
+  .sp-field :is(input, select) { min-height: 44px; font-size: 16px; }
+  & :is(fieldset, .sp-picker-options, .sp-field, .sp-metric) { min-width: 0; }
+  & :is(.sp-schedule, .sp-report, .sp-trajectory, .sp-outlook) { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+
+  .sp-hero { padding: 0; margin: 0 0 .8rem; gap: .45rem; background: transparent; border: 0; }
+  .sp-hero h1 { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .sp-hero p { margin: 0; font-size: .83rem; }
+  .sp-hero strong { display: block; color: var(--sp-text); font-size: 1.05rem; }
+  .sp-hero-actions { gap: .25rem; }
+  .sp-hero .sp-hero-actions { flex: none; }
+  .sp-hero .sp-hero-actions button { padding: 0; width: 44px; }
+  .sp-hero:has(a) { flex-wrap: wrap; }
+  .sp-hero a { padding-inline: 0; }
+  .sp-pause { display: flex; gap: .5rem; align-items: end; margin-bottom: .75rem; }
+  .sp-pause .sp-field { flex: 1; }
+
+  .sp-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0 -.5rem .85rem; }
+  .sp-tabs button {
+    flex-direction: column;
+    gap: .16rem;
+    padding: .45rem 0;
+    font-size: clamp(.69rem, 3.1vw, .82rem);
+    line-height: 1.45;
+    min-width: 0;
+  }
+  .sp-tabs button:hover { text-decoration: none; }
+  .sp-tabs button[aria-current] { background: var(--ai-soft); border-radius: .6rem .6rem 0 0; }
+  .sp-week-toolbar { align-items: center; gap: .6rem; }
+  .sp-week-toolbar .sp-field { flex: 1 0 min(12.5rem, 100%); width: auto; }
+  .sp-week-toolbar select { padding-inline: .4rem; }
+  .sp-week-progress { flex: 1 1 6.5rem; gap: .25rem; font-variant-numeric: tabular-nums; }
+  & progress { appearance: none; background: var(--paper-200); height: .4rem; border: 0; border-radius: 1rem; overflow: hidden; }
+  & progress::-webkit-progress-bar { background: var(--paper-200); }
+  & progress::-webkit-progress-value { background: var(--sp-accent); }
+  & progress::-moz-progress-bar { background: var(--sp-accent); }
+  .sp-week-strip { gap: clamp(2px, 1vw, 6px); }
+  .sp-day { padding: .36rem 0; }
+  .sp-day-count { font-size: .7rem; }
+  .sp-agenda { padding: .9rem .8rem; }
+  .sp-section-header { flex-wrap: wrap; align-items: center; gap: .45rem; }
+  .sp-section-header > div:first-child { flex: 1 1 10rem; }
+  .sp-section-header > .sp-status { white-space: nowrap; }
+  .sp-section-header > .sp-hero-actions { justify-content: start; }
+  .sp-section-header p { font-size: .81rem; }
+  .sp-task { position: relative; gap: .45rem .65rem; grid-template-columns: auto minmax(0, 1fr); }
+  .sp-task-options + .sp-task-main :is(.sp-task-meta, h3) { margin-right: 2.65rem; }
   .sp-task-side { grid-column: 2; justify-content: flex-start; }
   .sp-task-side:empty { display: none; }
-  .sp-row-actions button, .sp-task-side .jc-btn { min-height: 44px; }
-  .sp-report-tiles { grid-template-columns: 1fr; }
+  .sp-task-options { position: absolute; right: 0; top: .6rem; width: 44px; border-color: var(--sp-border); }
+  .sp-task-side > .sp-action-link { width: 100%; }
+  .sp-row-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+  .sp-row-actions button { min-height: 44px; background: var(--sp-subtle); border-radius: .55rem; }
+  .sp-row-actions button:last-child { color: var(--danger); }
+  .sp-reading-group { border-top: 1px solid var(--sp-border); }
+  .sp-reading-group summary, .sp-changes summary { padding-block: .75rem; min-height: 44px; cursor: pointer; }
+  .sp-reading-group summary { font-size: .92rem; font-weight: 650; }
+  .sp-reading-group + a { width: 100%; margin-bottom: .8rem; }
+
+  .sp-goal-grid, .sp-field-grid, .sp-picker-controls, .sp-trajectory-metrics, .sp-report-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+  .sp-goal { padding: .6rem; }
+  .sp-field-grid { align-items: end; }
+  .sp-target-date, .sp-report-tiles .sp-metric:last-child { grid-column: 1 / -1; }
+  .sp-weekdays { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .sp-weekdays label { padding-inline: .2rem; justify-content: center; }
+  .sp-form-actions .jc-btn { flex: 1 0 auto; max-width: 100%; }
+  .sp-dialog {
+    position: fixed;
+    inset: auto 0 0;
+    width: min(100%, 32rem);
+    max-width: none;
+    max-height: calc(100dvh - 1rem - env(safe-area-inset-top, 0px));
+    border-radius: 1.25rem 1.25rem 0 0;
+    overscroll-behavior: contain;
+    overflow: auto;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  .sp-dialog header, .sp-dialog footer { position: sticky; z-index: 1; background: var(--sp-surface); padding-block: .65rem; }
+  .sp-dialog header { top: 0; }
+  .sp-dialog footer { bottom: 0; padding-bottom: calc(.75rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--sp-border); }
+  .sp-dialog footer p { flex-basis: 100%; margin: 0; font-size: .81rem; }
+  .sp-dialog footer .jc-btn { flex: 1; }
+  @media (max-height: 500px) {
+    .sp-dialog header { position: static; }
+    .sp-picker-help { display: none; }
+    .sp-dialog { scroll-padding-bottom: 7rem; }
+  }
+  .sp-dialog footer .jc-btn--primary { flex: 2; }
+  .sp-picker-options { max-height: min(42dvh, 23rem); }
+  .sp-picker-options small { font-size: .79rem; }
+
+  .sp-notebook-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .45rem; }
+  .sp-notebook-filters .jc-seg { grid-column: 1 / -1; }
+  .sp-notebook-filters .sp-field { grid-column: 1 / -1; }
+  .sp-notebook-filters .sp-field:last-child { grid-area: 2 / 1; min-width: 0; }
+  .sp-notebook-filters > button { grid-area: 2 / 2; }
   .sp-notebook-item { flex-direction: column; }
-  .sp-notebook-links { justify-content: flex-start; }
-  .sp-outlook-days { grid-template-columns: 1fr; }
-  .sp-trajectory-metrics { grid-template-columns: 1fr 1fr; }
+  .sp-notebook-links { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .sp-pick-quiz-item { justify-content: center; }
+  .sp-notebook-links .jc-btn { padding-inline: .3rem; }
+  .sp-correction { grid-template-columns: minmax(0,1fr); }
+  .sp-quiz-selection li, .sp-quiz-selection ul button { max-width: 100%; }
+  .sp-quiz-dock {
+    position: sticky;
+    bottom: 0;
+    padding-block: .6rem;
+    background: var(--sp-surface);
+    border-top: 1px solid var(--sp-border);
+  }
+  .sp-quiz-dock a { width: 100%; }
+  .sp-notebook:has(.sp-quiz-dock) .sp-notebook-links .jc-btn--primary { color: var(--sp-accent); background: var(--ai-soft); border-color: transparent; }
+  .sp-pagination { gap: .25rem; text-align: center; }
+  .sp-pagination .jc-btn { padding-inline: .4rem; }
+  .sp-outlook-days { grid-template-columns: minmax(0,1fr); }
+  .sp-outlook-day { padding: .65rem; }
+  details.sp-outlook-day { padding-block: 0; }
+  .sp-outlook-day summary { display: flow-root list-item; padding-block: .78rem; font-size: .86rem; font-weight: 680; }
+  .sp-outlook-day summary span { float: right; font-size: .79rem; color: var(--sp-muted); font-weight: 500; }
+  .sp-outlook-day ul { padding-block: .35rem .85rem; }
+  .sp-week-bars { gap: .2rem; }
+  .sp-week-bar { font-size: .68rem; overflow-wrap: normal; }
+  .sp-metric { padding: .75rem; }
+  .sp-skill-score { max-width: 8rem; }
   .sp-week-comparison li { grid-template-columns: minmax(0, 1fr) 4.5rem; align-items: start; }
   .sp-week-comparison li .jc-btn { justify-self: start; }
-  .sp-activity-grid button, .sp-pick-quiz-item { min-height: 44px; }
-}
-@media (max-width: 375px) {
-  .sp-tabs { gap: 0; }
-  .sp-tabs button { padding-inline: .4rem; }
-  .sp-tabs button .material-symbols-outlined { display: none; }
-  .sp-week-strip { gap: .22rem; }
-  .sp-day { padding-inline: 0; }
+  .sp-activity-grid { grid-template-columns: 2.4rem repeat(7, minmax(0,1fr)); gap: .18rem; }
+  .sp-activity-grid button { min-height: 44px; }
 }

@@ -11,17 +11,19 @@ import { StudyPlanNotebook } from './StudyPlanNotebook';
 import { StudyPlanUpcoming } from './StudyPlanUpcoming';
 import { StudyPlanTrajectory } from './StudyPlanTrajectory';
 import { goals, shortDate, weekDate } from './studyPlanPresentation';
+import { usePhoneViewport } from '../../../hooks/usePhoneViewport';
 import './studyPlan.css';
 
 const sections = [
   { id: 'schedule', label: 'Lịch học', icon: 'calendar_month' },
   { id: 'upcoming', label: 'Tuần tới', icon: 'event_upcoming' },
   { id: 'notebook', label: 'Sổ lỗi', icon: 'edit_note' },
-  { id: 'report', label: 'Tổng kết tuần', icon: 'bar_chart' },
-  { id: 'trajectory', label: 'Tiến độ dài hạn', icon: 'monitoring' },
+  { id: 'report', label: 'Tổng kết tuần', short: 'Tổng kết', icon: 'bar_chart' },
+  { id: 'trajectory', label: 'Tiến độ dài hạn', short: 'Tiến độ', icon: 'monitoring' },
 ] as const;
 
 export function StudyPlanView() {
+  const mobile = usePhoneViewport();
   const [search, setSearch] = useSearchParams();
   const viewedWeek = weekDate(search.get('week'));
   const active = sections.find(section => section.id === search.get('tab'))?.id ?? 'schedule';
@@ -160,27 +162,35 @@ export function StudyPlanView() {
         <div className="sp-hero-content">
           <h1>Kế hoạch học</h1>
           {prefs ? (
-            <p>{goals[prefs.goal].title} · {prefs.targetLevel} · {prefs.minutesPerDay} phút/ngày
+            <p>{mobile ? <strong>{goals[prefs.goal].title}</strong> : goals[prefs.goal].title + ' · '}{prefs.targetLevel} · {prefs.minutesPerDay} phút/ngày
               {prefs.targetDate && <> · Mục tiêu {shortDate(prefs.targetDate)}</>}</p>
           ) : <p>Sắp lịch luyện tiếng Nhật theo mục tiêu và thời gian của bạn.</p>}
         </div>
         <div className="sp-hero-actions">
-          {prefs && <Button variant="secondary" icon="tune" disabled={busy}
-            onClick={() => { setEditing(value => !value); setActionError(''); }}>
-            {editing ? 'Đóng cài đặt' : 'Chỉnh kế hoạch'}
+          {prefs && <Button variant="secondary" icon={editing && mobile ? "close" : "tune"} disabled={busy}
+            aria-label={editing ? "Đóng cài đặt" : "Chỉnh kế hoạch"} aria-expanded={editing}
+            onClick={() => { setEditing(value => !value); setShowPause(false); setActionError(''); }}>
+            {!mobile && (editing ? 'Đóng cài đặt' : 'Chỉnh kế hoạch')}
           </Button>}
-          {prefs && !viewedWeek && <Button variant="ghost" disabled={busy} onClick={() => prefs.pausedThrough
-            ? void run(() => studyPlanService.pause(prefs.revision, null), () => setNotice('Đã tiếp tục kế hoạch.'))
-            : setShowPause(value => !value)}>{prefs.pausedThrough ? 'Tiếp tục kế hoạch' : 'Tạm nghỉ'}</Button>}
-          {prefs && !viewedWeek && <Button variant="ghost" icon="sync" disabled={loading || busy}
-            onClick={() => void refresh()}>Cập nhật tiến độ</Button>}
+          {prefs && !viewedWeek && <Button variant="ghost" disabled={busy}
+            icon={mobile ? (prefs.pausedThrough ? 'play_arrow' : 'pause') : undefined}
+            aria-label={prefs.pausedThrough ? 'Tiếp tục kế hoạch' : 'Tạm nghỉ'} onClick={() => {
+              if (prefs.pausedThrough) {
+                void run(() => studyPlanService.pause(prefs.revision, null), () => setNotice('Đã tiếp tục kế hoạch.'));
+              } else {
+                setEditing(false);
+                setShowPause(value => !value);
+              }
+            }}>{!mobile && (prefs.pausedThrough ? 'Tiếp tục kế hoạch' : 'Tạm nghỉ')}</Button>}
+          {prefs && !viewedWeek && <Button variant="ghost" icon="sync" aria-label="Cập nhật tiến độ" disabled={loading || busy}
+            onClick={() => void refresh()}>{!mobile && 'Cập nhật tiến độ'}</Button>}
           {!prefs && <Link to="/learning/recommendations" className="jc-btn jc-btn--ghost sp-action-link">
             <Icon name="lightbulb" size={18} /> Đề xuất luyện tập</Link>}
         </div>
       </header>
 
       {prefs?.pausedThrough && <p className="sp-notice" role="status">Tạm nghỉ đến hết {shortDate(prefs.pausedThrough)}.</p>}
-      {showPause && prefs && data && !viewedWeek && !prefs.pausedThrough && <form className="sp-form" onSubmit={event => {
+      {showPause && prefs && data && !viewedWeek && !prefs.pausedThrough && <form className="sp-form sp-pause" onSubmit={event => {
         event.preventDefault();
         void run(() => studyPlanService.pause(prefs.revision, pauseDate), () => setShowPause(false));
       }}>
@@ -209,12 +219,15 @@ export function StudyPlanView() {
           <nav className="sp-tabs" aria-label="Các mục của kế hoạch">
             {sections.map(section => (
               <button key={section.id} type="button" onClick={() => updateLocation('tab', section.id === 'schedule' ? '' : section.id)}
-                aria-current={active === section.id ? 'page' : undefined} disabled={busy}>
-                <Icon name={section.icon} size={19} /> {section.label}
+                aria-label={section.label} aria-current={active === section.id ? 'page' : undefined} disabled={busy}>
+                <Icon name={section.icon} size={19} /> {mobile && 'short' in section ? section.short : section.label}
               </button>
             ))}
           </nav>
           {active === 'notebook' && <StudyPlanNotebook />}
+          {mobile && active === 'upcoming' && prefs.pausedThrough && (
+            <p className="sp-empty-inline">Tiếp tục kế hoạch để chuẩn bị lịch tuần tới.</p>
+          )}
           {active === 'upcoming' && !prefs.pausedThrough && <StudyPlanUpcoming onSaved={() => void refresh(true)} />}
           {active === 'trajectory' && <StudyPlanTrajectory onOpenWeek={date => {
             setSelectedDate('');
@@ -224,7 +237,7 @@ export function StudyPlanView() {
             <>
               <div className="sp-week-toolbar">
                 <label className="sp-field">
-                  <span>Tuần đang xem</span>
+                  <span className={mobile ? "sr-only" : undefined}>Tuần đang xem</span>
                   <select value={viewedWeek} disabled={loading || busy} onChange={event => {
                     setSelectedDate('');
                     updateLocation('week', event.target.value);
@@ -238,7 +251,7 @@ export function StudyPlanView() {
                 </label>
                 {active === 'schedule' && activeWeek && summary && (
                   <div className="sp-week-progress">
-                    <span>{summary.completedMinutes}/{summary.plannedMinutes} phút kế hoạch</span>
+                    <span>{summary.completedMinutes}/{summary.plannedMinutes} {mobile ? 'phút' : 'phút kế hoạch'}</span>
                     <progress max={Math.max(1, summary.plannedMinutes)} value={summary.completedMinutes} aria-label="Tiến độ tuần" />
                   </div>
                 )}

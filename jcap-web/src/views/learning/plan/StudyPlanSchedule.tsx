@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { usePhoneViewport } from '../../../hooks/usePhoneViewport';
 import { Link } from 'react-router-dom';
 import { Button, Icon, IconButton } from '../../../components/jcap';
 import type { AddStudyTask, ChangeStudyTask, StudyActivityOption, StudyDay, StudyKind, StudyTask, StudyTaskAction, StudyWeek } from '../../../types/studyPlan';
@@ -18,6 +19,7 @@ interface ScheduleProps {
 }
 
 export function StudyPlanSchedule({ week, today, selectedDate, onDay, onEdit }: ScheduleProps) {
+  const mobile = usePhoneViewport();
   const day = week.days.find(entry => entry.date === selectedDate) ?? week.days.find(entry => entry.date === today) ?? week.days[0];
   const openToday = day.tasks.filter(task => task.status === 'planned' || task.status === 'overdue');
   const catchUp = week.editable && day.date === today
@@ -44,7 +46,7 @@ export function StudyPlanSchedule({ week, today, selectedDate, onDay, onEdit }: 
           <div className="sp-hero-actions">
             {day.date !== today && week.editable && <Button variant="ghost" size="sm" onClick={() => onDay(today)}>Về hôm nay</Button>}
             {week.editable && day.date >= today && (
-              <Button variant="secondary" size="sm" icon="add" onClick={() => onEdit({ action: 'add', date: day.date })}>Thêm việc học</Button>
+              <Button variant="secondary" size="sm" icon="add" aria-label="Thêm việc học" onClick={() => onEdit({ action: 'add', date: day.date })}>{mobile ? 'Thêm' : 'Thêm việc học'}</Button>
             )}
           </div>
         </header>
@@ -116,6 +118,8 @@ function TaskCard({ task, today, editable, onEdit }: {
   editable: boolean;
   onEdit: (edit: TaskEdit) => void;
 }) {
+  const mobile = usePhoneViewport();
+  const [showActions, setShowActions] = useState(false);
   const activity = activities[task.kind];
   const location = taskLocation(task);
   const isOpen = task.status === 'planned' || task.status === 'overdue';
@@ -124,6 +128,12 @@ function TaskCard({ task, today, editable, onEdit }: {
   return (
     <li className={`sp-task sp-task--${task.status}`}>
       <span className="sp-task-icon" data-kind={task.kind} aria-hidden="true"><Icon name={activity.icon} size={21} /></span>
+      {mobile && editable && isOpen && !task.contentUnavailable && (
+        <button type="button" className="jc-btn jc-btn--secondary sp-task-options"
+          aria-expanded={showActions} aria-label={`Tùy chọn cho ${task.title}`} onClick={() => setShowActions(value => !value)}>
+          <Icon name={showActions ? 'close' : 'more_horiz'} size={21} />
+        </button>
+      )}
       <div className="sp-task-main">
         <div className="sp-task-meta">
           <span>{activity.name}</span>
@@ -150,7 +160,7 @@ function TaskCard({ task, today, editable, onEdit }: {
             ))}</ul>
           </details>
         )}
-        {editable && isOpen && (
+        {editable && isOpen && (!mobile || showActions || task.contentUnavailable) && (
           <div className="sp-row-actions" aria-label={`Chỉnh ${task.title}`}>
             <button type="button" onClick={() => onEdit({ task, action: 'move' })}>Dời ngày</button>
             <button type="button" onClick={() => onEdit({ task, action: 'replace' })}>{task.contentUnavailable ? 'Chọn bài khác' : 'Đổi hoạt động'}</button>
@@ -204,6 +214,14 @@ export function TaskEditDialog({ edit, budget, week, today, busy, error, onSave,
   const [kind, setKind] = useState<StudyKind>(task?.kind ?? 'vocabulary');
   const [option, setOption] = useState<StudyActivityOption | null>(null);
   const label = labels[edit.action];
+  const mobile = usePhoneViewport();
+  const destination = week.days.find(day => day.date === date);
+  const minutesAfterChange = (day: StudyDay) => day.tasks
+    .filter(entry => entry.status !== 'skipped' && entry.status !== 'carried')
+    .reduce((sum, entry) => sum + entry.estimatedMinutes, task?.estimatedMinutes ?? option?.estimatedMinutes ?? 0);
+  const addSummary = edit.action === 'add' && option && destination && (
+    <p aria-live="polite">Sau khi thêm: {minutesAfterChange(destination)} phút · mục tiêu {budget} phút</p>
+  );
 
   useEffect(() => {
     panel.current?.showModal();
@@ -231,19 +249,24 @@ export function TaskEditDialog({ edit, budget, week, today, busy, error, onSave,
           <IconButton type="button" icon="close" label="Đóng" disabled={busy} onClick={onClose} />
         </header>
         <p className="sp-dialog-item">{edit.action === 'add' ? dayLabel(edit.date, { weekday: 'long', day: 'numeric', month: 'numeric' }) : task?.title}</p>
-        <p>{label.help}</p>
+        <p className={choosesActivity ? "sp-picker-help" : undefined}>{label.help}</p>
         {edit.action === 'move' && (
           <label className="sp-field"><span>Ngày mới</span>
             {choices.length ? <select value={date} disabled={busy} onChange={event => setDate(event.target.value)}>
-              {choices.map(day => <option key={day.date} value={day.date}>{dayLabel(day.date, { weekday: 'long', day: 'numeric', month: 'numeric' })} · {day.tasks.filter(entry => entry.status !== 'skipped' && entry.status !== 'carried').reduce((sum, entry) => sum + entry.estimatedMinutes, task?.estimatedMinutes ?? 0)} phút · mục tiêu {budget} phút</option>)}
+              {choices.map(day => <option key={day.date} value={day.date}>
+                {dayLabel(day.date, { weekday: 'long', day: 'numeric', month: 'numeric' })} · {minutesAfterChange(day)} phút{!mobile && ` · mục tiêu ${budget} phút`}
+              </option>)}
             </select> : <small>Tuần này không còn ngày phù hợp.</small>}
+            {mobile && destination && <small aria-live="polite">Sau khi dời: {minutesAfterChange(destination)} phút · mục tiêu {budget} phút</small>}
           </label>
         )}
         {choosesActivity && <StudyPlanActivityPicker kind={kind} selected={option?.key ?? ''} disabled={busy}
           onKind={value => { setKind(value); setOption(null); }} onSelect={setOption} />}
-        {edit.action === 'add' && option && <p aria-live="polite">Sau khi thêm: {(week.days.find(day => day.date === date)?.tasks ?? []).filter(item => item.status !== 'skipped' && item.status !== 'carried').reduce((sum, item) => sum + item.estimatedMinutes, option.estimatedMinutes)} phút · mục tiêu {budget} phút</p>}
+
         {error && <p className="sp-error" role="alert">{error}</p>}
+        {!mobile && addSummary}
         <footer>
+          {mobile && addSummary}
           <Button type="button" variant="ghost" disabled={busy} onClick={onClose}>Hủy</Button>
           <Button type="submit" variant="primary" disabled={busy || (edit.action === 'move' && !date) || (choosesActivity && !option)}>
             {busy ? 'Đang lưu…' : label.confirm}
