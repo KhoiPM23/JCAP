@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { SegmentedControl } from '../../components/jcap';
 import { Icon } from '../../components/jcap/Icon';
 import { JpText } from '../../components/jcap/JpText';
 import { getLearning } from '../../services/learnerLearningService';
@@ -23,7 +24,39 @@ interface LearningRecommendations {
   vocabularies: ContentRecommendation[];
   grammars: ContentRecommendation[];
   pendingItemCount?: number;
+  scenarios?: ScenarioRecommendations;
 }
+
+interface ScenarioRecommendations {
+  baseLevel: string;
+  consolidate: ScenarioSuggestionList;
+  standard: ScenarioSuggestionList;
+  challenge: ScenarioSuggestionList;
+}
+
+interface ScenarioSuggestionList {
+  level: string;
+  items: {
+    scenarioId: number;
+    title: string;
+    jlptLevel: string;
+    reasonKind: 'review' | 'related' | 'level';
+    reason: string;
+  }[];
+}
+
+type PracticeMode = 'consolidate' | 'standard' | 'challenge';
+const practiceModes = [
+  { value: 'consolidate', label: 'Củng cố' },
+  { value: 'standard', label: 'Bình thường' },
+  { value: 'challenge', label: 'Thử thách' },
+] satisfies { value: PracticeMode; label: string }[];
+
+const scenarioReasons = {
+  review: 'Cần ôn',
+  related: 'Chủ đề liên quan',
+  level: 'Theo trình độ',
+};
 
 type LoadState =
   | { status: 'loading' }
@@ -82,6 +115,7 @@ export function LearningRecommendationsView() {
       )}
       {state.status === 'ready' && (
         <div className="space-y-7">
+          {state.items.scenarios && <ScenarioSuggestions scenarios={state.items.scenarios} />}
           <RecommendationSection kind="vocabularies" items={state.items.vocabularies} />
           <RecommendationSection kind="grammars" items={state.items.grammars} />
           {suggestedQuestionCount > 0 && (
@@ -118,8 +152,67 @@ export function LearningRecommendationsView() {
   );
 }
 
+function ScenarioSuggestions({ scenarios }: { scenarios: ScenarioRecommendations }) {
+  const [search, setSearch] = useSearchParams();
+  const requestedMode = search.get('mode');
+  const mode = practiceModes.find(option => option.value === requestedMode)?.value ?? 'standard';
+  const { level, items } = scenarios[mode];
+  const returnPath = mode === 'standard' ? '/learning/recommendations' : `/learning/recommendations?mode=${mode}`;
+
+  return (
+    <section id="recommended-scenarios" aria-labelledby="recommended-scenarios-title">
+      <div className="mb-3 flex items-center gap-3">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ai-soft text-ai" aria-hidden="true">
+          <Icon name="forum" size={19} />
+        </div>
+        <h2 id="recommended-scenarios-title" className="m-0 text-lg font-bold text-sumi">Hội thoại AI</h2>
+      </div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <SegmentedControl ariaLabel="Mức luyện hội thoại" size="sm" options={practiceModes} value={mode}
+          onChange={next => setSearch(params => {
+            const updated = new URLSearchParams(params);
+            if (next === 'standard') updated.delete('mode');
+            else updated.set('mode', next);
+            return updated;
+          }, { replace: true })} />
+        <p className="m-0 text-sm text-sumi-muted" aria-live="polite">
+          Trình độ hiện tại {scenarios.baseLevel} · Mức bài gợi ý {level}
+        </p>
+      </div>
+      {items.length === 0 ? (
+        <p className="m-0 rounded-xl border border-line bg-paper-50 px-4 py-3 text-sm text-sumi-muted">
+          Hiện chưa có kịch bản phù hợp ở mức này.{' '}
+          <Link className="font-semibold text-ai" to="/scenarios">Mở thư viện tình huống</Link>
+        </p>
+      ) : (
+        <ul className="m-0 list-none divide-y divide-line overflow-hidden rounded-xl border border-line bg-paper-50 p-0">
+          {items.map(item => (
+            <li key={item.scenarioId}>
+              <Link to={`/scenarios/${item.scenarioId}?level=${encodeURIComponent(item.jlptLevel)}`}
+                state={{ scenarioListUrl: returnPath }}
+                className="flex min-h-14 items-center gap-3 px-4 py-3 text-sumi no-underline hover:bg-paper-100 sm:px-5">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="font-semibold">{item.title}</span>
+                    <LevelBadge level={item.jlptLevel} />
+                  </div>
+                  <p className="m-0 mt-1 text-sm leading-5 text-sumi-muted">
+                    <span className="font-medium text-ai">{scenarioReasons[item.reasonKind]}</span>
+                    {' · '}{item.reason}
+                  </p>
+                </div>
+                <Icon name="chevron_right" size={20} className="shrink-0 text-sumi-muted" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 function RecommendationSection({ kind, items }: {
-  kind: keyof LearningRecommendations;
+  kind: 'vocabularies' | 'grammars';
   items: ContentRecommendation[];
 }) {
   const vocabulary = kind === 'vocabularies';

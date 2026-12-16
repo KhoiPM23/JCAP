@@ -170,6 +170,87 @@ public sealed class LearningRecommendationServiceTests
     }
 
 
+    [Fact]
+    public async Task ScenarioDifficultyBeginsAtPlacementAndUsesOnlyPublishedActiveVersions()
+    {
+        await using var db = CreateContext();
+        db.Users.AddRange(
+            new ApplicationUser { Id = Learner, PlacementTestStatus = "Completed", InitialEstimatedLevel = "N4-N3" },
+            new ApplicationUser { Id = "new", JLPTLevel = "N3", PlacementTestStatus = "Skipped" });
+        var scenario = new Scenario { Id = 101, Title = "Gọi món", ScenarioCode = "RAMEN" };
+        db.ScenarioLevelConfigurations.AddRange(
+            Level(101, scenario, "N5"), Level(102, scenario, "N4"), Level(103, scenario, "N3"),
+            Level(104, new Scenario { Title = "Kịch bản đã ẩn", IsActive = false }, "N4"),
+            Level(105, new Scenario { Title = "Kịch bản bản nháp" }, "N4", "Draft"));
+        db.RoleplaySessions.Add(ScenarioPractice(102, true, 1, "PlacementTest"));
+        await db.SaveChangesAsync();
+
+        var service = new LearningRecommendationService(db);
+        var scenarios = (await service.GetRecommendationsAsync(Learner)).Scenarios;
+        Assert.Equal("N4", scenarios.BaseLevel);
+        Assert.Equal("N5", Assert.Single(scenarios.Consolidate.Items).JlptLevel);
+        var standard = Assert.Single(scenarios.Standard.Items);
+        Assert.Equal("N4", standard.JlptLevel);
+        Assert.Equal("level", standard.ReasonKind);
+        Assert.Equal("N3", Assert.Single(scenarios.Challenge.Items).JlptLevel);
+
+        var beginner = (await service.GetRecommendationsAsync("new")).Scenarios;
+        Assert.Equal("N5", beginner.BaseLevel);
+        Assert.Equal("N5", Assert.Single(beginner.Standard.Items).JlptLevel);
+    }
+
+    [Fact]
+    public async Task ScenarioRecommendationsUsePendingMistakesAndRecentTopicsUntilLearnerReviewsOrPasses()
+    {
+        await using var db = CreateContext();
+        db.Users.Add(new ApplicationUser { Id = Learner, PlacementTestStatus = "Completed", InitialEstimatedLevel = "N3" });
+        db.LearnerIntelligenceProfiles.Add(new LearnerIntelligenceProfile { UserId = Learner });
+        db.Vocabularies.Add(Word(1, "切符"));
+        var matched = Level(201, new Scenario { Id = 201, Title = "Mua vé tàu", ScenarioCode = "TRAIN" }, "N4");
+        matched.TargetVocabularies.Add(new TargetVocabulary { VocabularyId = 1, Word = "切符" });
+        var otherMatch = Level(202, new Scenario { Id = 202, Title = "Đổi vé tàu", ScenarioCode = "TRAIN" }, "N4");
+        otherMatch.TargetVocabularies.Add(new TargetVocabulary { Word = "切符" });
+        var passed = Level(203, new Scenario { Id = 203, Title = "Gọi món ramen", ScenarioCode = "RAMEN" }, "N4");
+        var related = Level(204, new Scenario { Id = 204, Title = "Gọi thêm món", ScenarioCode = "DINING" }, "N4");
+        var failed = Level(205, new Scenario { Id = 205, Title = "Mua đồ", ScenarioCode = "SHOPPING" }, "N4");
+        db.ScenarioLevelConfigurations.AddRange(matched, otherMatch, passed, related, failed);
+        db.RoleplaySessions.AddRange(ScenarioPractice(203, true, 1), ScenarioPractice(205, false, 2));
+        db.FlashcardQuizAttemptItems.Add(Quiz(1, 2));
+        await db.SaveChangesAsync();
+
+        var service = new LearningRecommendationService(db);
+        var first = (await service.GetRecommendationsAsync(Learner)).Scenarios;
+        Assert.Equal("N4", first.BaseLevel);
+        Assert.Collection(first.Standard.Items,
+            item => { Assert.Equal(201, item.ScenarioId); Assert.Contains("切符", item.Reason); },
+            item => { Assert.Equal(202, item.ScenarioId); Assert.Equal("review", item.ReasonKind); },
+            item => { Assert.Equal(204, item.ScenarioId); Assert.Equal("related", item.ReasonKind); });
+        Assert.DoesNotContain(first.Standard.Items, item => item.ScenarioId == 203);
+        Assert.Equal("N4", first.Consolidate.Level);
+        Assert.All(first.Consolidate.Items, item => Assert.Equal("N4", item.JlptLevel));
+
+        db.FlashcardQuizAttemptItems.Add(Quiz(1, 3, correct: true));
+        db.RoleplaySessions.Add(ScenarioPractice(201, true, 3));
+        await db.SaveChangesAsync();
+
+        var updated = (await service.GetRecommendationsAsync(Learner)).Scenarios.Standard.Items;
+        Assert.Equal(new[] { 205, 202, 204 }, updated.Select(item => item.ScenarioId));
+        Assert.DoesNotContain(updated, item => item.Reason.Contains("切符"));
+    }
+
+    private static ScenarioLevelConfiguration Level(int id, Scenario scenario, string jlptLevel, string status = "Published") =>
+        new() { Id = id, Scenario = scenario, Title = scenario.Title, JLPTLevel = jlptLevel, Status = status };
+
+    private static RoleplaySession ScenarioPractice(int configurationId, bool passed, int days, string type = "Standard") =>
+        new()
+        {
+            UserId = Learner,
+            SessionType = type,
+            Status = "Completed",
+            ScenarioLevelConfigurationId = configurationId,
+            Result = new RoleplayResult { UserId = Learner, PassStatus = passed, CompletedAt = FirstDay.AddDays(days) }
+        };
+
     private static AppDbContext CreateContext() => new(new DbContextOptionsBuilder<AppDbContext>()
         .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
 

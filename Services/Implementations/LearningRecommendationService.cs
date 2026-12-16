@@ -18,8 +18,9 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
     public async Task<List<LearnerVocabularyRecommendation>> GetVocabulariesAsync(
         string userId, CancellationToken cancellationToken = default)
     {
-        var recommendations = await GetRecommendationsAsync(userId, cancellationToken);
-        return recommendations.Vocabularies.Select(item => new LearnerVocabularyRecommendation(
+        var ranked = await GetRankedRecommendationsAsync(userId, cancellationToken);
+        return ranked.Where(row => !row.IsGrammar).Take(VocabularyLimit).Select(row => row.Recommendation)
+            .Select(item => new LearnerVocabularyRecommendation(
             item.Id, item.Text, item.Reading, item.Meaning, item.JlptLevel, item.Reason,
             item.LearnerSentence, item.SuggestedSentence, item.ConversationResultId)).ToList();
     }
@@ -31,7 +32,8 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
         return new(
             ranked.Where(row => !row.IsGrammar).Take(VocabularyLimit).Select(row => row.Recommendation).ToList(),
             ranked.Where(row => row.IsGrammar).Take(GrammarLimit).Select(row => row.Recommendation).ToList(),
-            ranked.Count);
+            ranked.Count,
+            await GetScenarioRecommendationsAsync(userId, ranked, cancellationToken));
     }
 
     internal async Task<List<(bool IsGrammar, LearnerContentRecommendation Recommendation)>> GetRankedRecommendationsAsync(

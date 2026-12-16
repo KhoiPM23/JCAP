@@ -100,6 +100,8 @@ export const ScenarioDetailsView: React.FC = () => {
     : ((location.state as any)?.returnUrl ?? null);
   const scenarioListUrl = (location.state as { scenarioListUrl?: string } | null)?.scenarioListUrl;
   const backToList = returnUrl || scenarioListUrl || '/scenarios';
+  const isRecommendationReturn = backToList.split('?')[0] === '/learning/recommendations';
+  const backLabel = isRecommendationReturn ? 'Đề xuất luyện tập' : returnUrl ? 'Bản đồ Khám phá' : 'Thư viện tình huống';
 
   const [scenario, setScenario] = useState<ScenarioDetails | null>(null);
   const [activeSession, setActiveSession] = useState<ActiveRoleplaySessionDto | null>(null);
@@ -367,7 +369,7 @@ export const ScenarioDetailsView: React.FC = () => {
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <Button type="button" onClick={() => navigate(backToList)} className="shadow-xs">
-              ← {returnUrl ? 'Quay lại Bản đồ Khám phá' : 'Quay lại Thư viện kịch bản'}
+              ← Quay lại {isRecommendationReturn || returnUrl ? backLabel : 'Thư viện kịch bản'}
             </Button>
           </div>
         </div>
@@ -510,7 +512,7 @@ export const ScenarioDetailsView: React.FC = () => {
             className="group inline-flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--paper-50)] px-3 py-1.5 text-xs font-semibold text-[var(--sumi-muted)] transition-all hover:border-[var(--ai)] hover:text-[var(--ai)] shadow-2xs active:scale-95 cursor-pointer"
           >
             <span className="transition-transform group-hover:-translate-x-0.5" aria-hidden="true">←</span>
-            <span>{returnUrl ? 'Bản đồ Khám phá' : 'Thư viện tình huống'}</span>
+            <span>{backLabel}</span>
           </button>
           <span className="text-xs text-[var(--sumi-faint)]">/</span>
           <span className="text-xs font-semibold text-[var(--sumi-muted)] truncate max-w-[220px] sm:max-w-sm">
