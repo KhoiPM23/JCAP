@@ -9,6 +9,14 @@ export type LessonState = 'none' | 'progress' | 'done';
 export const lessonState = (p: ShadowingProgress | null | undefined): LessonState =>
   p?.status === 'COMPLETED' ? 'done' : p?.status === 'IN_PROGRESS' && p.completedSentenceCount > 0 ? 'progress' : 'none';
 
+export const SHADOWING_RECOMMENDATIONS_URL = '/learning/recommendations#recommended-shadowing';
+
+export function shadowingRecommendationReturn(value: string | null): string | null {
+  return value && /^\/learning\/recommendations(?:\?mode=(?:consolidate|standard|challenge))?#recommended-shadowing$/.test(value)
+    ? value
+    : null;
+}
+
 export const DEFAULT_TOPIC = 'Giao tiếp tình huống';
 export const topicOf = (item: ShadowingDialogueItem) => item.scenarioTitle || DEFAULT_TOPIC;
 

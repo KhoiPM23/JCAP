@@ -4,7 +4,8 @@ public sealed record LearnerLearningRecommendations(
     List<LearnerContentRecommendation> Vocabularies,
     List<LearnerContentRecommendation> Grammars,
     int PendingItemCount,
-    LearnerScenarioRecommendations Scenarios);
+    LearnerPracticeRecommendations<LearnerScenarioRecommendation> Scenarios,
+    LearnerPracticeRecommendations<LearnerShadowingRecommendation> Shadowing);
 
 public sealed record LearnerContentRecommendation(
     int Id,
@@ -18,13 +19,16 @@ public sealed record LearnerContentRecommendation(
     string? SuggestedSentence,
     int? ConversationResultId);
 
-public sealed record LearnerScenarioRecommendations(
+public sealed record LearnerPracticeRecommendations<T>(
     string BaseLevel,
-    LearnerScenarioSuggestionList Consolidate,
-    LearnerScenarioSuggestionList Standard,
-    LearnerScenarioSuggestionList Challenge);
+    LearnerPracticeSuggestionList<T> Consolidate,
+    LearnerPracticeSuggestionList<T> Standard,
+    LearnerPracticeSuggestionList<T> Challenge);
 
-public sealed record LearnerScenarioSuggestionList(string Level, List<LearnerScenarioRecommendation> Items);
+public sealed record LearnerPracticeSuggestionList<T>(string Level, List<T> Items);
 
 public sealed record LearnerScenarioRecommendation(int ScenarioId, string Title, string JlptLevel,
+    string ReasonKind, string Reason);
+
+public sealed record LearnerShadowingRecommendation(int DialogueId, string Title, string JlptLevel,
     string ReasonKind, string Reason);

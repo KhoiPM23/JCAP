@@ -1,14 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { shadowingService } from '../../services/shadowingService';
 import type { ShadowingDialogueDetail, ShadowingSentenceItem } from '../../types/shadowing';
 import { Button } from '../../components/ui/Button';
 import { RoleSelectionModal } from '../../components/shadowing/RoleSelectionModal';
+import { shadowingRecommendationReturn } from '../../components/shadowing/library';
 import { resolveMediaUrl } from '../../utils/apiBase';
 
 export const LearnerShadowingDetailView: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const [search] = useSearchParams();
+  const returnTo = shadowingRecommendationReturn(search.get('return'));
+  const backTo = returnTo ?? '/shadowing';
+  const backLabel = returnTo ? 'Đề xuất luyện tập' : 'Thư viện Shadowing';
 
   const [dialogue, setDialogue] = useState<ShadowingDialogueDetail | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -128,7 +133,9 @@ export const LearnerShadowingDetailView: React.FC = () => {
 
   const handleConfirmRole = (selectedRole: 'A' | 'B') => {
     setIsRoleModalOpen(false);
-    navigate(`/shadowing/practice/${dialogue?.id}?role=${selectedRole}`);
+    const params = new URLSearchParams({ role: selectedRole });
+    if (returnTo) params.set('return', returnTo);
+    navigate(`/shadowing/practice/${dialogue?.id}?${params}`);
   };
 
   if (isLoading) {
@@ -145,8 +152,8 @@ export const LearnerShadowingDetailView: React.FC = () => {
     return (
       <div className="max-w-lg mx-auto bg-white p-8 rounded-xl border border-red-200 text-center space-y-4">
         <p className="text-red-600 font-medium">{errorMessage || 'Không tìm thấy bài học.'}</p>
-        <Button variant="secondary" onClick={() => navigate('/shadowing')}>
-          Quay lại Thư viện
+        <Button variant="secondary" onClick={() => navigate(backTo)}>
+          Quay lại {backLabel}
         </Button>
       </div>
     );
@@ -156,8 +163,8 @@ export const LearnerShadowingDetailView: React.FC = () => {
     <div className="jx-touch-page max-w-4xl mx-auto space-y-6">
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-xs text-[#71809A]">
-        <Link to="/shadowing" className="jx-mobile-hit inline-flex items-center hover:text-[#0878EE]">
-          Thư viện Shadowing
+        <Link to={backTo} className="jx-mobile-hit inline-flex items-center hover:text-[#0878EE]">
+          {backLabel}
         </Link>
         <span>/</span>
         <span className="text-[#071A44] font-medium truncate">{dialogue.title}</span>

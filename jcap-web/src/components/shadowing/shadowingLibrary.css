@@ -225,6 +225,7 @@
   .shl-head h1 { font-size: 22px; line-height: 30px; }
   .shl-head .kj { font-size: 13px; }
   .shl-head .hist { width: 40px; padding: 0; justify-content: center; }
+  .shl-head .recommendation-link { width: 44px; min-height: 44px; flex-shrink: 0; }
   .shl-head .hist span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .shl-cols { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 12px; }
   .shl-nav { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }

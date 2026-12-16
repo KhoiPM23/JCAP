@@ -41,10 +41,29 @@ public sealed class ScenarioRecommendationSqlServerTests
             db.RoleplaySessions.AddRange(
                 Practice(userId, first, false, 3), Practice(userId, first, true, 2),
                 Practice(otherId, first, false, 1), Practice(otherId, related, true, 1));
+            var shadowing = new ShadowingDialogue { Scenario = scenario, Title = "Gọi món Shadowing" };
+            var shadowingSentence = new ShadowingSentence { JapaneseText = "きってです。" };
+            shadowing.Sentences.Add(shadowingSentence);
+            db.ShadowingDialogues.Add(shadowing);
+            db.ShadowingPracticeSessions.Add(new ShadowingPracticeSession
+            {
+                UserId = userId, ShadowingDialogue = shadowing, ScoredSentenceCount = 1,
+                LearnerSentenceCount = 1, WeightedOverallScore = 50
+            });
+            db.ShadowingSentenceEvaluations.Add(new ShadowingSentenceEvaluation
+            {
+                UserId = userId, ShadowingSentence = shadowingSentence, OverallScore = 50,
+                DiffTokensJson = """[{"status":"mismatched","errorType":"sokuon"}]"""
+            });
             await db.SaveChangesAsync();
             db.ChangeTracker.Clear();
 
-            var suggestions = (await new LearningRecommendationService(db).GetRecommendationsAsync(userId)).Scenarios;
+            var recommendationSet = await new LearningRecommendationService(db).GetRecommendationsAsync(userId);
+            var suggestions = recommendationSet.Scenarios;
+            var shadowingSuggestion = Assert.Single(recommendationSet.Shadowing.Standard.Items);
+            Assert.Equal(shadowing.Id, shadowingSuggestion.DialogueId);
+            Assert.Equal("review", shadowingSuggestion.ReasonKind);
+            Assert.DoesNotContain("âm ngắt", shadowingSuggestion.Reason);
             var recommendation = Assert.Single(suggestions.Standard.Items);
             Assert.Equal(related.ScenarioId, recommendation.ScenarioId);
             Assert.Equal("related", recommendation.ReasonKind);

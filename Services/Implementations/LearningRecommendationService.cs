@@ -29,11 +29,13 @@ public sealed partial class LearningRecommendationService(AppDbContext db)
         string userId, CancellationToken cancellationToken = default)
     {
         var ranked = await GetRankedRecommendationsAsync(userId, cancellationToken);
+        var history = await GetPracticeHistoryAsync(userId, cancellationToken);
         return new(
             ranked.Where(row => !row.IsGrammar).Take(VocabularyLimit).Select(row => row.Recommendation).ToList(),
             ranked.Where(row => row.IsGrammar).Take(GrammarLimit).Select(row => row.Recommendation).ToList(),
             ranked.Count,
-            await GetScenarioRecommendationsAsync(userId, ranked, cancellationToken));
+            await GetScenarioRecommendationsAsync(history, ranked, cancellationToken),
+            await GetShadowingRecommendationsAsync(userId, history, cancellationToken));
     }
 
     internal async Task<List<(bool IsGrammar, LearnerContentRecommendation Recommendation)>> GetRankedRecommendationsAsync(

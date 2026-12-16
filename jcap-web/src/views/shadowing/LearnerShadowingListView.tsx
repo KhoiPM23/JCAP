@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button, EmptyState, Icon } from '../../components/jcap';
-import { bestScores, buildTopics, lessonState, SAVED, topicOf } from '../../components/shadowing/library';
+import { bestScores, buildTopics, lessonState, SAVED, SHADOWING_RECOMMENDATIONS_URL, topicOf } from '../../components/shadowing/library';
 import { ShadowingContinueStrip } from '../../components/shadowing/ShadowingContinueStrip';
 import { ShadowingLessonList, type LessonRowData } from '../../components/shadowing/ShadowingLessonList';
 import { ShadowingLessonPreview } from '../../components/shadowing/ShadowingLessonPreview';
@@ -179,6 +179,12 @@ export const LearnerShadowingListView: React.FC = () => {
             <Button variant="ghost" size="sm" icon="settings" onClick={() => navigate('/admin/shadowing')}>
               Quản lý Shadowing
             </Button>
+          )}
+          {user?.role?.toLowerCase() === 'learner' && (
+            <Link className="hist recommendation-link" to={SHADOWING_RECOMMENDATIONS_URL} title="Xem bài đề xuất">
+              <Icon name="lightbulb" size={18} />
+              <span>Xem bài đề xuất</span>
+            </Link>
           )}
           <Link className="hist" to={RESULTS_SHADOWING}>
             <Icon name="history" size={18} />

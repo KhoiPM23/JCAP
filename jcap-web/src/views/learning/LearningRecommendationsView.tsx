@@ -24,26 +24,31 @@ interface LearningRecommendations {
   vocabularies: ContentRecommendation[];
   grammars: ContentRecommendation[];
   pendingItemCount?: number;
-  scenarios?: ScenarioRecommendations;
+  scenarios?: PracticeSuggestions<ScenarioSuggestion>;
+  shadowing?: PracticeSuggestions<ShadowingSuggestion>;
 }
 
-interface ScenarioRecommendations {
+interface PracticeSuggestions<T> {
   baseLevel: string;
-  consolidate: ScenarioSuggestionList;
-  standard: ScenarioSuggestionList;
-  challenge: ScenarioSuggestionList;
+  consolidate: PracticeSuggestionList<T>;
+  standard: PracticeSuggestionList<T>;
+  challenge: PracticeSuggestionList<T>;
 }
 
-interface ScenarioSuggestionList {
+interface PracticeSuggestionList<T> {
   level: string;
-  items: {
-    scenarioId: number;
-    title: string;
-    jlptLevel: string;
-    reasonKind: 'review' | 'related' | 'level';
-    reason: string;
-  }[];
+  items: T[];
 }
+
+interface PracticeSuggestion {
+  title: string;
+  jlptLevel: string;
+  reasonKind: 'review' | 'related' | 'level';
+  reason: string;
+}
+
+type ScenarioSuggestion = PracticeSuggestion & { scenarioId: number };
+type ShadowingSuggestion = PracticeSuggestion & { dialogueId: number };
 
 type PracticeMode = 'consolidate' | 'standard' | 'challenge';
 const practiceModes = [
@@ -52,7 +57,7 @@ const practiceModes = [
   { value: 'challenge', label: 'Thử thách' },
 ] satisfies { value: PracticeMode; label: string }[];
 
-const scenarioReasons = {
+const practiceReasons = {
   review: 'Cần ôn',
   related: 'Chủ đề liên quan',
   level: 'Theo trình độ',
@@ -115,7 +120,8 @@ export function LearningRecommendationsView() {
       )}
       {state.status === 'ready' && (
         <div className="space-y-7">
-          {state.items.scenarios && <ScenarioSuggestions scenarios={state.items.scenarios} />}
+          {(state.items.scenarios || state.items.shadowing) &&
+            <PracticeRecommendations scenarios={state.items.scenarios} shadowing={state.items.shadowing} />}
           <RecommendationSection kind="vocabularies" items={state.items.vocabularies} />
           <RecommendationSection kind="grammars" items={state.items.grammars} />
           {suggestedQuestionCount > 0 && (
@@ -152,59 +158,81 @@ export function LearningRecommendationsView() {
   );
 }
 
-function ScenarioSuggestions({ scenarios }: { scenarios: ScenarioRecommendations }) {
+function PracticeRecommendations({ scenarios, shadowing }: Pick<LearningRecommendations, 'scenarios' | 'shadowing'>) {
   const [search, setSearch] = useSearchParams();
-  const requestedMode = search.get('mode');
-  const mode = practiceModes.find(option => option.value === requestedMode)?.value ?? 'standard';
-  const { level, items } = scenarios[mode];
+  const mode = practiceModes.find(option => option.value === search.get('mode'))?.value ?? 'standard';
   const returnPath = mode === 'standard' ? '/learning/recommendations' : `/learning/recommendations?mode=${mode}`;
 
   return (
-    <section id="recommended-scenarios" aria-labelledby="recommended-scenarios-title">
-      <div className="mb-3 flex items-center gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ai-soft text-ai" aria-hidden="true">
-          <Icon name="forum" size={19} />
-        </div>
-        <h2 id="recommended-scenarios-title" className="m-0 text-lg font-bold text-sumi">Hội thoại AI</h2>
-      </div>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <SegmentedControl ariaLabel="Mức luyện hội thoại" size="sm" options={practiceModes} value={mode}
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <SegmentedControl ariaLabel="Mức luyện tập" size="sm" options={practiceModes} value={mode}
           onChange={next => setSearch(params => {
             const updated = new URLSearchParams(params);
             if (next === 'standard') updated.delete('mode');
             else updated.set('mode', next);
             return updated;
           }, { replace: true })} />
-        <p className="m-0 text-sm text-sumi-muted" aria-live="polite">
-          Trình độ hiện tại {scenarios.baseLevel} · Mức bài gợi ý {level}
-        </p>
+        <p className="m-0 text-sm text-sumi-muted">Trình độ hiện tại {scenarios?.baseLevel ?? shadowing?.baseLevel}</p>
       </div>
-      {items.length === 0 ? (
+      {scenarios && <PracticeSection kind="scenarios" list={scenarios[mode]} returnPath={returnPath} />}
+      {shadowing && <PracticeSection kind="shadowing" list={shadowing[mode]} returnPath={returnPath} />}
+    </div>
+  );
+}
+
+function PracticeSection({ kind, list, returnPath }: {
+  kind: 'scenarios' | 'shadowing';
+  list: PracticeSuggestionList<ScenarioSuggestion | ShadowingSuggestion>;
+  returnPath: string;
+}) {
+  const scenario = kind === 'scenarios';
+  const id = `recommended-${kind}`;
+  return (
+    <section id={id} aria-labelledby={`${id}-title`}>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ai-soft text-ai" aria-hidden="true">
+            <Icon name={scenario ? 'forum' : 'record_voice_over'} size={19} />
+          </div>
+          <h2 id={`${id}-title`} className="m-0 text-lg font-bold text-sumi">{scenario ? 'Hội thoại AI' : 'Shadowing'}</h2>
+        </div>
+        <span className="text-sm text-sumi-muted" aria-live="polite">Mức bài gợi ý {list.level}</span>
+      </div>
+      {list.items.length === 0 ? (
         <p className="m-0 rounded-xl border border-line bg-paper-50 px-4 py-3 text-sm text-sumi-muted">
-          Hiện chưa có kịch bản phù hợp ở mức này.{' '}
-          <Link className="font-semibold text-ai" to="/scenarios">Mở thư viện tình huống</Link>
+          {scenario ? 'Hiện chưa có kịch bản phù hợp ở mức này.' : 'Hiện chưa có bài Shadowing phù hợp ở mức này.'}{' '}
+          <Link className="font-semibold text-ai" to={scenario ? '/scenarios' : '/shadowing'}>
+            {scenario ? 'Mở thư viện tình huống' : 'Mở thư viện Shadowing'}
+          </Link>
         </p>
       ) : (
         <ul className="m-0 list-none divide-y divide-line overflow-hidden rounded-xl border border-line bg-paper-50 p-0">
-          {items.map(item => (
-            <li key={item.scenarioId}>
-              <Link to={`/scenarios/${item.scenarioId}?level=${encodeURIComponent(item.jlptLevel)}`}
-                state={{ scenarioListUrl: returnPath }}
-                className="flex min-h-14 items-center gap-3 px-4 py-3 text-sumi no-underline hover:bg-paper-100 sm:px-5">
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="font-semibold">{item.title}</span>
-                    <LevelBadge level={item.jlptLevel} />
+          {list.items.map(item => {
+            const isScenario = 'scenarioId' in item;
+            const key = isScenario ? item.scenarioId : item.dialogueId;
+            const target = isScenario
+              ? `/scenarios/${key}?level=${encodeURIComponent(item.jlptLevel)}`
+              : `/shadowing/dialogues/${key}?${new URLSearchParams({ return: `${returnPath}#recommended-shadowing` })}`;
+            return (
+              <li key={key}>
+                <Link to={target} state={isScenario ? { scenarioListUrl: returnPath } : undefined}
+                  className="flex min-h-14 items-center gap-3 px-4 py-3 text-sumi no-underline hover:bg-paper-100 sm:px-5">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="font-semibold">{item.title}</span>
+                      <LevelBadge level={item.jlptLevel} />
+                    </div>
+                    <p className="m-0 mt-1 text-sm leading-5 text-sumi-muted">
+                      <span className="font-medium text-ai">{practiceReasons[item.reasonKind]}</span>
+                      {' · '}{item.reason}
+                    </p>
                   </div>
-                  <p className="m-0 mt-1 text-sm leading-5 text-sumi-muted">
-                    <span className="font-medium text-ai">{scenarioReasons[item.reasonKind]}</span>
-                    {' · '}{item.reason}
-                  </p>
-                </div>
-                <Icon name="chevron_right" size={20} className="shrink-0 text-sumi-muted" />
-              </Link>
-            </li>
-          ))}
+                  <Icon name="chevron_right" size={20} className="shrink-0 text-sumi-muted" />
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </section>
