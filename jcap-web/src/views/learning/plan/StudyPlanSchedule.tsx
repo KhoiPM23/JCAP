@@ -132,6 +132,7 @@ function TaskCard({ task, today, editable, onEdit }: {
           {task.status !== 'planned' && <span className={`sp-status ${task.status}`}>{taskStatuses[task.status]}</span>}
         </div>
         <h3>{task.title}</h3>
+        {editable && isOpen && task.autoMovedFrom && <p className="sp-task-evidence">Chuyển từ {shortDate(task.autoMovedFrom)} · <button type="button" className="jc-btn jc-btn--ghost jc-btn--sm" onClick={() => onEdit({ task, action: 'undo-move' })}>Hoàn tác</button></p>}
         <p>{task.reason}</p>
         {task.status === 'completed' && (
           <p className="sp-task-evidence">
@@ -181,6 +182,7 @@ const labels: Record<TaskEdit['action'], { title: string; confirm: string; help:
   replace: { title: 'Đổi hoạt động', confirm: 'Đổi hoạt động', help: 'Hệ thống chọn một bài phù hợp với hoạt động bạn muốn luyện.' },
   skip: { title: 'Bỏ qua việc học', confirm: 'Bỏ qua', help: 'Việc này sẽ được loại khỏi tiến độ tuần. Bạn có thể khôi phục lại.' },
   restore: { title: 'Khôi phục việc học', confirm: 'Khôi phục', help: 'Đưa hoạt động này trở lại kế hoạch tuần.' },
+  'undo-move': { title: 'Hoàn tác dời tự động', confirm: 'Hoàn tác', help: 'Trả bài về ngày trước đó và giữ ngày này cho bạn tự sắp xếp.' },
   reviewed: { title: 'Xác nhận đã đọc', confirm: 'Đánh dấu đã đọc', help: 'Xác nhận này tính vào kế hoạch học. Kết quả ôn tập vẫn phụ thuộc vào bài bạn làm trong Flashcard hoặc Quiz.' },
 };
 

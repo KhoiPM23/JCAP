@@ -20,6 +20,7 @@ public sealed partial class LearnerStudyPlanService
         string userId, LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly from, DateTime now, CancellationToken ct,
         string? previousFocus = null)
     {
+        if (plan.PausedThrough >= LocalDate(now)) return;
         var days = Enumerable.Range(0, 7).Select(week.StartsOn.AddDays)
             .Where(date => date >= from && Preferred(plan.WeekdayMask, date)).ToList();
         if (days.Count == 0)

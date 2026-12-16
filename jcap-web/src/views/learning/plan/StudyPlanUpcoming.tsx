@@ -12,15 +12,16 @@ export function StudyPlanUpcoming({ onSaved }: { onSaved: () => void }) {
   const { data, loading, error, reload } = useLearningResource<StudyWeekOutlook>('plan/next-week');
   const [saved, setSaved] = useState<StudyWeekOutlook | null>(null);
   const [preview, setPreview] = useState<{ key: string; plan: StudyWeekOutlook } | null>(null);
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selection, setSelected] = useState<string[] | null>(null);
   const [rebuild, setRebuild] = useState(false);
   const [busy, setBusy] = useState<'preview' | 'save' | null>(null);
   const [message, setMessage] = useState('');
   const [failure, setFailure] = useState('');
   const [filter, setFilter] = useState('');
   const base = saved ?? data;
+  const selected = selection ?? (saved ? [] : base?.placedCarryOverIds ?? []);
   const settingsKey = `${[...selected].sort().join(',')}|${rebuild}`;
-  const needsPreview = selected.length > 0 || rebuild;
+  const needsPreview = selection !== null || rebuild;
   const freshPreview = base && preview?.key === settingsKey && preview.plan.revision === base.revision
     && preview.plan.startsOn === base.startsOn ? preview.plan : null;
   const shown = freshPreview ?? base;
@@ -29,9 +30,7 @@ export function StudyPlanUpcoming({ onSaved }: { onSaved: () => void }) {
   function toggle(id: string) {
     setMessage('');
     setFailure('');
-    setSelected(current => current.includes(id)
-      ? current.filter(value => value !== id)
-      : [...current, id]);
+    setSelected(selected.includes(id) ? selected.filter(value => value !== id) : [...selected, id]);
   }
 
   async function send(mode: 'preview' | 'save') {
@@ -47,7 +46,7 @@ export function StudyPlanUpcoming({ onSaved }: { onSaved: () => void }) {
         setPreview({ key: settingsKey, plan: result });
       } else {
         setSaved(result);
-        setSelected([]);
+        setSelected(null);
         setRebuild(false);
         setPreview(null);
         setMessage(result.placedCarryOverIds.length
@@ -59,7 +58,7 @@ export function StudyPlanUpcoming({ onSaved }: { onSaved: () => void }) {
       setFailure(cause instanceof Error ? cause.message : 'Chưa thể chuẩn bị lịch tuần tới.');
       if (cause instanceof LearnerLearningError && cause.status === 409) {
         setSaved(null);
-        setSelected([]);
+        setSelected(null);
         setRebuild(false);
         setPreview(null);
         reload();

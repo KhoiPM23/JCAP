@@ -1879,6 +1879,9 @@ namespace JCAP.Migrations
                     b.Property<int>("MinutesPerDay")
                         .HasColumnType("int");
 
+                    b.Property<DateOnly?>("PausedThrough")
+                        .HasColumnType("date");
+
                     b.Property<Guid>("Revision")
                         .IsConcurrencyToken()
                         .HasColumnType("uniqueidentifier");
@@ -1914,6 +1917,9 @@ namespace JCAP.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly?>("AutoMovedFrom")
+                        .HasColumnType("date");
 
                     b.Property<DateTime?>("CompletedAt")
                         .HasColumnType("datetime2");

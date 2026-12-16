@@ -149,7 +149,7 @@ public sealed partial class LearnerStudyPlanService
 
         var preferred = Enumerable.Range(1, 7).Where(day => (plan.WeekdayMask & (1 << day)) != 0).ToArray();
         var preferences = new StudyPlanPreferences(plan.Revision, plan.Goal, plan.TargetLevel,
-            plan.TargetDate, plan.MinutesPerDay, preferred);
+            plan.TargetDate, plan.MinutesPerDay, preferred, plan.PausedThrough >= today ? plan.PausedThrough : null);
         var available = await db.LearnerStudyWeeks.AsNoTracking().Where(week => week.PlanId == plan.Id)
             .OrderByDescending(week => week.StartsOn).Select(week => week.StartsOn).ToListAsync(ct);
         var week = loadedWeek ?? await LoadWeekAsync(plan.Id, requested, ct, readOnly: true);
@@ -190,7 +190,7 @@ public sealed partial class LearnerStudyPlanService
                 : IsCarriedOver(task) ? "carried" : task.ScheduledOn < today ? "overdue" : "planned",
             task.CompletedAt is { } completed ? Utc(completed) : null, source?[0], resultPath, task.Score,
             task.Changes.OrderByDescending(change => change.ChangedAt).ThenBy(change => change.Id)
-                .Select(change => new StudyTaskChangeDto(change.Action, change.Detail, Utc(change.ChangedAt))).ToList());
+                .Select(change => new StudyTaskChangeDto(change.Action, change.Detail, Utc(change.ChangedAt))).ToList(), task.AutoMovedFrom);
     }
 
     private static StudyPlanWeekSummary Summarize(List<LearnerStudyTask> tasks, Dictionary<string, double> previousScores)

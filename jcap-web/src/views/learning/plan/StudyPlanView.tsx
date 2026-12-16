@@ -33,6 +33,8 @@ export function StudyPlanView() {
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
   const [taskEdit, setTaskEdit] = useState<TaskEdit | null>(null);
+  const [pauseDate, setPauseDate] = useState('');
+  const [showPause, setShowPause] = useState(false);
   const [notice, setNotice] = useState('');
   const [adjustmentError, setAdjustmentError] = useState('');
   const pendingRead = useRef<AbortController | null>(null);
@@ -167,6 +169,9 @@ export function StudyPlanView() {
             onClick={() => { setEditing(value => !value); setActionError(''); }}>
             {editing ? 'Đóng cài đặt' : 'Chỉnh kế hoạch'}
           </Button>}
+          {prefs && !viewedWeek && <Button variant="ghost" disabled={busy} onClick={() => prefs.pausedThrough
+            ? void run(() => studyPlanService.pause(prefs.revision, null), () => setNotice('Đã tiếp tục kế hoạch.'))
+            : setShowPause(value => !value)}>{prefs.pausedThrough ? 'Tiếp tục kế hoạch' : 'Tạm nghỉ'}</Button>}
           {prefs && !viewedWeek && <Button variant="ghost" icon="sync" disabled={loading || busy}
             onClick={() => void refresh()}>Cập nhật tiến độ</Button>}
           {!prefs && <Link to="/learning/recommendations" className="jc-btn jc-btn--ghost sp-action-link">
@@ -174,6 +179,15 @@ export function StudyPlanView() {
         </div>
       </header>
 
+      {prefs?.pausedThrough && <p className="sp-notice" role="status">Tạm nghỉ đến hết {shortDate(prefs.pausedThrough)}.</p>}
+      {showPause && prefs && data && !viewedWeek && !prefs.pausedThrough && <form className="sp-form" onSubmit={event => {
+        event.preventDefault();
+        void run(() => studyPlanService.pause(prefs.revision, pauseDate), () => setShowPause(false));
+      }}>
+        <label className="sp-field">Tạm nghỉ đến hết ngày<input type="date" required min={data.today} value={pauseDate} onChange={event => setPauseDate(event.target.value)} /></label>
+        <Button type="submit" disabled={busy}>Lưu</Button>
+      </form>}
+      {actionError && !taskEdit && !editing && <p role="alert" className="sp-error">{actionError}</p>}
       {readError && <div className="sp-error-panel" role="alert">
         <p>{readError}</p><Button size="sm" variant="ghost" onClick={() => void refresh()}>Thử lại</Button></div>}
       {loading && <p role="status" className="sp-loading">Đang tải kế hoạch…</p>}
@@ -201,7 +215,7 @@ export function StudyPlanView() {
             ))}
           </nav>
           {active === 'notebook' && <StudyPlanNotebook />}
-          {active === 'upcoming' && <StudyPlanUpcoming onSaved={() => void refresh(true)} />}
+          {active === 'upcoming' && !prefs.pausedThrough && <StudyPlanUpcoming onSaved={() => void refresh(true)} />}
           {active === 'trajectory' && <StudyPlanTrajectory onOpenWeek={date => {
             setSelectedDate('');
             setSearch(date === data.currentWeek ? {} : { week: date });

@@ -2,10 +2,11 @@ export type StudyGoal = 'balanced' | 'conversation' | 'shadowing' | 'knowledge';
 export type StudyLevel = 'N5' | 'N4' | 'N3';
 export type StudyKind = 'vocabulary' | 'grammar' | 'flashcard' | 'quiz' | 'conversation' | 'shadowing';
 export type StudyTaskStatus = 'completed' | 'skipped' | 'overdue' | 'planned' | 'carried';
-export type StudyTaskAction = 'move' | 'replace' | 'skip' | 'restore' | 'reviewed';
+export type StudyTaskAction = 'move' | 'replace' | 'skip' | 'restore' | 'reviewed' | 'undo-move';
 
 export interface StudyPreferences {
   revision: string;
+  pausedThrough?: string | null;
   goal: StudyGoal;
   targetLevel: StudyLevel;
   targetDate: string | null;
@@ -19,7 +20,7 @@ export interface SaveStudyPreferences extends Omit<StudyPreferences, 'revision'>
 }
 
 export interface StudyTaskChange {
-  action: StudyTaskAction | 'add' | 'carried-in' | 'carried-out' | StudyPlanAdjustment['code'];
+  action: StudyTaskAction | 'auto-move' | 'add' | 'carried-in' | 'carried-out' | StudyPlanAdjustment['code'];
   detail: string;
   changedAt: string;
 }
@@ -35,6 +36,7 @@ export interface StudyTask {
   estimatedMinutes: number;
   scheduledOn: string;
   originallyScheduledOn: string;
+  autoMovedFrom?: string | null;
   status: StudyTaskStatus;
   completedAt: string | null;
   completionSource: string | null;

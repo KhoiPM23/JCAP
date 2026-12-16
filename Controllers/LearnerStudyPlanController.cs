@@ -38,6 +38,10 @@ public sealed class LearnerStudyPlanController(LearnerStudyPlanService service) 
     public Task<ActionResult<ApiResponse<StudyPlanDashboard>>> Sync(CancellationToken ct) =>
         ForLearner(userId => service.SyncAsync(userId, ct));
 
+    [HttpPut("pause")]
+    public Task<ActionResult<ApiResponse<StudyPlanDashboard>>> Pause(StudyPlanPauseRequest request, CancellationToken ct) =>
+        ForLearner(userId => service.SetPauseAsync(userId, request, ct));
+
     [HttpPut("preferences")]
     public Task<ActionResult<ApiResponse<StudyPlanDashboard>>> SavePreferences(SaveStudyPlanRequest request, CancellationToken ct) =>
         ForLearner(userId => service.SavePreferencesAsync(userId, request, ct));

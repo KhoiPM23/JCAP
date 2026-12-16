@@ -18,8 +18,12 @@ public sealed partial class LearnerStudyPlanService
         var existing = await LoadWeekAsync(plan.Id, next, ct, readOnly: true);
         var previous = await LoadBacklogWeeksAsync(plan.Id, today, ct, readOnly: true);
 
+        var suggested = previous.SelectMany(week => week.Tasks.Where(task => task.ScheduledOn < today
+                && task.EditedAt == null && IsUnfinished(task) && task.OriginallyScheduledOn >= week.StartsOn
+                && FindRoom(plan, week, today, task.EstimatedMinutes, task.Kind, task.ContentId) == null))
+            .Select(task => task.Id).ToArray();
         return await BuildUpcomingAsync(userId, plan, existing, previous, today, now,
-            ids: [], rebuild: false, save: false, ct);
+            ids: plan.PausedThrough >= today ? [] : suggested, rebuild: false, save: false, ct);
     }
 
     public async Task<StudyWeekOutlook> PrepareUpcomingAsync(
@@ -36,6 +40,8 @@ public sealed partial class LearnerStudyPlanService
             throw StudyPlanError.Invalid("Chọn các việc khác nhau để chuyển sang tuần tới.");
 
         var plan = await FindPlanAsync(userId, ct) ?? throw StudyPlanError.Invalid("Bạn cần tạo kế hoạch trước.");
+        if (plan.PausedThrough >= today)
+            throw StudyPlanError.Invalid("Tiếp tục kế hoạch trước khi xếp lịch tuần tới.");
         if (request.Revision != plan.Revision)
             throw StudyPlanError.Conflict();
 
@@ -112,7 +118,7 @@ public sealed partial class LearnerStudyPlanService
             }
         }
 
-        if (existing == null || rebuild)
+        if ((existing == null || rebuild) && !(plan.PausedThrough >= today))
         {
             var fromCurrent = previous.FirstOrDefault(entry => entry.StartsOn == current);
             var focus = fromCurrent == null ? null : Summarize(fromCurrent.Tasks, []).NextFocusKind;

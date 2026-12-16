@@ -262,6 +262,76 @@ public sealed class LearnerStudyPlanServiceTests
         Assert.Equal(25m, moved.Week!.Days[1].Tasks.Sum(task => task.EstimatedMinutes));
     }
 
+    [Fact]
+    public async Task PauseBlocksAutomaticMovesAndUndoKeepsTheOriginalDateAfterReload()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        var opening = await service.SavePreferencesAsync(Learner, Preferences(), Ct);
+        var week = await db.LearnerStudyWeeks.Include(item => item.Tasks).SingleAsync();
+        db.LearnerStudyTasks.RemoveRange(week.Tasks.ToArray());
+        var automatic = TaskFor(week, "quiz", 17);
+        var manual = TaskFor(week, "quiz", 18);
+        manual.EditedAt = clock.Now.UtcDateTime;
+        db.LearnerStudyTasks.AddRange(automatic, manual);
+        await db.SaveChangesAsync();
+
+        var paused = await service.SetPauseAsync(Learner, new(opening.Preferences!.Revision, MondayDate.AddDays(1)), Ct);
+        clock.Now = Monday.AddDays(1);
+        var tuesday = await service.SyncAsync(Learner, Ct);
+        Assert.Equal(paused.Preferences!.Revision, tuesday.Preferences!.Revision);
+        Assert.Equal(2, tuesday.Week!.Days[0].Tasks.Count);
+
+        clock.Now = Monday.AddDays(2);
+        var resumed = await service.SyncAsync(Learner, Ct);
+        Assert.Null(resumed.Preferences!.PausedThrough);
+        var moved = Assert.Single(resumed.Week!.Days[2].Tasks);
+        Assert.Equal(MondayDate, moved.AutoMovedFrom);
+        Assert.Equal(manual.Id, Assert.Single(resumed.Week.Days[0].Tasks).Id);
+        db.ChangeTracker.Clear();
+        await service.ChangeTaskAsync(Learner, moved.Id, new(resumed.Preferences.Revision, "undo-move", null, null), Ct);
+        var afterUndo = await service.SyncAsync(Learner, Ct);
+        Assert.Equal(2, afterUndo.Week!.Days[0].Tasks.Count);
+        Assert.Empty(afterUndo.Week.Days[2].Tasks);
+    }
+
+    [Fact]
+    public async Task PauseAcrossWeeksResumesFromTodayWithoutFillingMissedDays()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        var start = await service.SavePreferencesAsync(Learner, Preferences(), Ct);
+        await service.SetPauseAsync(Learner, new(start.Preferences!.Revision, MondayDate.AddDays(15)), Ct);
+        clock.Now = Monday.AddDays(7);
+        Assert.Null((await service.SyncAsync(Learner, Ct)).Week);
+        clock.Now = Monday.AddDays(16);
+        var resumed = await service.SyncAsync(Learner, Ct);
+        Assert.Empty(resumed.Week!.Days[0].Tasks);
+        Assert.NotEmpty(resumed.Week.Days[2].Tasks);
+    }
+
+    [Fact]
+    public async Task OverflowAppearsInDraftOnlyAndCannotBeCarriedThroughTwoWeekBoundaries()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        await service.SavePreferencesAsync(Learner, Preferences() with { Days = [1] }, Ct);
+        clock.Now = Monday.AddDays(1);
+        var preview = await service.GetUpcomingAsync(Learner, Ct);
+        Assert.NotEmpty(preview.PlacedCarryOverIds);
+        Assert.Single(await db.LearnerStudyWeeks.ToListAsync());
+        await service.PrepareUpcomingAsync(Learner,
+            new(preview.Revision, preview.StartsOn, preview.PlacedCarryOverIds.ToArray(), false), true, Ct);
+        clock.Now = Monday.AddDays(8);
+        var following = await service.GetUpcomingAsync(Learner, Ct);
+        var expiredIds = await db.LearnerStudyTasks.Where(task => task.OriginallyScheduledOn == MondayDate)
+            .Select(task => task.Id).ToListAsync();
+        Assert.DoesNotContain(following.Backlog, item => expiredIds.Contains(item.Id));
+    }
+
     internal static AppDbContext Context() => new(new DbContextOptionsBuilder<AppDbContext>()
         .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
 

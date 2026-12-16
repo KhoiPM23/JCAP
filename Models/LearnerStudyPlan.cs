@@ -7,6 +7,7 @@ public sealed class LearnerStudyPlan
     public string Goal { get; set; } = "balanced";
     public string TargetLevel { get; set; } = "N5";
     public DateOnly? TargetDate { get; set; }
+    public DateOnly? PausedThrough { get; set; }
     public int MinutesPerDay { get; set; }
     public int WeekdayMask { get; set; }
     public Guid Revision { get; set; }
@@ -30,6 +31,7 @@ public sealed class LearnerStudyTask
     public Guid Id { get; set; }
     public Guid WeekId { get; set; }
     public DateOnly ScheduledOn { get; set; }
+    public DateOnly? AutoMovedFrom { get; set; }
     public DateOnly OriginallyScheduledOn { get; set; }
     public string Kind { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;

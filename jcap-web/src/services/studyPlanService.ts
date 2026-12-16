@@ -29,6 +29,9 @@ export const studyPlanService = {
   sync(signal: AbortSignal) {
     return writeStudyPlan('/sync', 'POST', undefined, signal);
   },
+  pause(revision: string, through: string | null) {
+    return writeStudyPlan('/pause', 'PUT', { revision, through });
+  },
   save(data: SaveStudyPreferences) {
     return writeStudyPlan('/preferences', 'PUT', data);
   },

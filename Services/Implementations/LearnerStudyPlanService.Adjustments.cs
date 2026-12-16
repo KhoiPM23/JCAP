@@ -62,6 +62,7 @@ public sealed partial class LearnerStudyPlanService
     private static List<StudyPlanAdjustment> GetAdjustments(LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly today)
     {
         var result = new List<StudyPlanAdjustment>();
+        if (plan.PausedThrough >= today) return result;
         var due = week.Tasks.Where(task => IsUnfinished(task) && task.ScheduledOn < today)
             .OrderBy(task => task.ScheduledOn).ThenBy(task => task.Id).FirstOrDefault();
         if (due != null && FindRoom(plan, week, today, due.EstimatedMinutes, due.Kind, due.ContentId) is { } catchUp)
@@ -104,11 +105,13 @@ public sealed partial class LearnerStudyPlanService
         LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly today, decimal minutes, string kind, int? contentId)
     {
         foreach (var day in Enumerable.Range(0, 7).Select(week.StartsOn.AddDays)
-            .Where(date => date >= today && Preferred(week.PreferredDayMask, date)))
+            .Where(date => date >= today && !(plan.PausedThrough >= date) && Preferred(week.PreferredDayMask, date)))
         {
             var tasks = week.Tasks.Where(task => task.ScheduledOn == day && task.SkippedAt == null).ToList();
             bool repeats = contentId.HasValue && tasks.Any(task =>
                 task.CompletedAt == null && task.Kind == kind && task.ContentId == contentId);
+            int? readingLimit = kind switch { "vocabulary" => 10, "grammar" => 5, _ => null };
+            if (readingLimit.HasValue && tasks.Count(task => task.Kind == kind) >= readingLimit.Value) continue;
             if (!repeats && tasks.Sum(task => task.EstimatedMinutes) + minutes <= plan.MinutesPerDay)
                 return day;
         }

@@ -40,7 +40,7 @@ public sealed partial class LearnerStudyPlanService(
             past.IsClosed = true;
         changed |= pastWeeks.Count > 0;
 
-        if (week == null)
+        if (week == null && !(plan.PausedThrough >= today))
         {
             var previous = pastWeeks.FirstOrDefault(entry => entry.StartsOn == current.AddDays(-7))
                 ?? await LoadWeekAsync(plan.Id, current.AddDays(-7), cancellationToken);
@@ -51,10 +51,47 @@ public sealed partial class LearnerStudyPlanService(
             changed = true;
         }
 
+        if (week != null && !(plan.PausedThrough >= today))
+            changed |= RescheduleOverdue(plan, week, today, now);
+
         if (changed)
             await SavePlanMutationAsync(plan, now, cancellationToken);
 
         return await DashboardAsync(plan, today, current, cancellationToken, week);
+    }
+
+    public async Task<StudyPlanDashboard> SetPauseAsync(string userId, StudyPlanPauseRequest request, CancellationToken ct)
+    {
+        var now = clock.GetUtcNow().UtcDateTime;
+        var today = LocalDate(now);
+        var plan = await FindPlanAsync(userId, ct) ?? throw StudyPlanError.Missing();
+        if (request.Revision != plan.Revision)
+            throw StudyPlanError.Conflict();
+        if (request.Through < today)
+            throw StudyPlanError.Invalid("Ngày kết thúc tạm nghỉ phải từ hôm nay trở đi.");
+        plan.PausedThrough = request.Through;
+        await SavePlanMutationAsync(plan, now, ct);
+        return await SyncAsync(userId, ct);
+    }
+
+    private bool RescheduleOverdue(LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly today, DateTime now)
+    {
+        bool changed = false;
+        foreach (var task in week.Tasks.Where(task => task.ScheduledOn < today && task.EditedAt == null && IsUnfinished(task))
+            .OrderBy(task => task.ScheduledOn).ThenBy(task => task.Id).ToList())
+        {
+            var day = FindRoom(plan, week, today, task.EstimatedMinutes, task.Kind, task.ContentId);
+            if (day == null) continue;
+            task.AutoMovedFrom = task.ScheduledOn;
+            task.ScheduledOn = day.Value;
+            db.Set<LearnerStudyTaskChange>().Add(new LearnerStudyTaskChange
+            {
+                Id = Guid.NewGuid(), TaskId = task.Id, Action = "auto-move", ChangedAt = now,
+                Detail = $"Tự dời từ {task.AutoMovedFrom:dd/MM} sang {day:dd/MM}."
+            });
+            changed = true;
+        }
+        return changed;
     }
 
     public async Task<StudyPlanDashboard> SavePreferencesAsync(
@@ -79,16 +116,16 @@ public sealed partial class LearnerStudyPlanService(
             db.LearnerStudyPlans.Add(plan);
 
         var week = isNew ? null : await LoadWeekAsync(plan.Id, current, cancellationToken);
-        if (week == null)
+        if (week == null && !(plan.PausedThrough >= today))
         {
             week = NewWeek(plan, current);
             await GenerateDaysAsync(userId, plan, week, today, now, cancellationToken);
             db.LearnerStudyWeeks.Add(week);
         }
-        else
+        else if (week != null)
         {
             await ReconcileAsync(userId, week, today, cancellationToken);
-            if (request.RebuildUpcomingDays)
+            if (request.RebuildUpcomingDays && !(plan.PausedThrough >= today))
             {
                 var tomorrow = today.AddDays(1);
                 var replaceable = week.Tasks.Where(task => task.ScheduledOn >= tomorrow
@@ -136,6 +173,12 @@ public sealed partial class LearnerStudyPlanService(
         string detail;
         switch (action)
         {
+            case "undo-move":
+                EnsureOpen(task);
+                if (task.AutoMovedFrom is not { } prior) throw StudyPlanError.Conflict();
+                detail = $"Hoàn tác dời tự động, trở lại ngày {prior:dd/MM}.";
+                task.ScheduledOn = prior;
+                break;
             case "move":
                 EnsureOpen(task);
                 if (request.Date is not { } date || date < today || date >= current.AddDays(7) || date == task.ScheduledOn)
@@ -186,6 +229,7 @@ public sealed partial class LearnerStudyPlanService(
                 throw StudyPlanError.Invalid("Thao tác lịch học không hợp lệ.");
         }
 
+        task.AutoMovedFrom = null;
         task.EditedAt = now;
         var change = new LearnerStudyTaskChange
         {
