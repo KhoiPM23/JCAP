@@ -9,7 +9,12 @@ import { voicevoxService, type VoiceOption } from './voicevoxService';
  * Wraps voicevoxService and Web Speech API synthesis to ensure complete isolation
  * from the Shadowing module.
  */
+const SILENT_WAV_DATA_URI =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
 class ScenarioVoiceService {
+  private sharedAudio: HTMLAudioElement | null = null;
+  private isAudioUnlocked = false;
   private currentAudio: HTMLAudioElement | null = null;
   private isSpeechCancelled = false;
   private currentPlaySessionId = 0;
@@ -24,6 +29,79 @@ class ScenarioVoiceService {
   private onVisemeCallback: ((v: any) => void) | null = null;
   private whisperOfflineUntil = 0;
   private isAutoStartingWhisper = false;
+
+  constructor() {
+    if (typeof window !== 'undefined') {
+      const handleFirstGesture = () => {
+        this.unlockAudio();
+        if (this.isAudioUnlocked) {
+          window.removeEventListener('pointerdown', handleFirstGesture, true);
+          window.removeEventListener('keydown', handleFirstGesture, true);
+        }
+      };
+      window.addEventListener('pointerdown', handleFirstGesture, { capture: true, passive: true });
+      window.addEventListener('keydown', handleFirstGesture, { capture: true, passive: true });
+    }
+  }
+
+  /**
+   * Mở khóa 1 đối tượng HTMLAudioElement dùng chung ngay trong user gesture (click/phím),
+   * giúp trình duyệt cho phép phát giọng AI kể cả khi phải chờ Gemini + VOICEVOX lâu (>5–10s).
+   */
+  public unlockAudio(): void {
+    if (typeof window === 'undefined' || typeof Audio === 'undefined') return;
+    if (!this.sharedAudio) {
+      this.sharedAudio = new Audio();
+      this.sharedAudio.preload = 'auto';
+    }
+    if (this.isAudioUnlocked) return;
+    if (this.currentAudio === this.sharedAudio && !this.sharedAudio.paused) {
+      this.isAudioUnlocked = true;
+      return;
+    }
+
+    try {
+      const el = this.sharedAudio;
+      el.muted = true;
+      el.src = SILENT_WAV_DATA_URI;
+      const playPromise = el.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            if (this.currentAudio !== el) {
+              el.pause();
+              el.currentTime = 0;
+            }
+            el.muted = false;
+            this.isAudioUnlocked = true;
+          })
+          .catch(() => {
+            el.muted = false;
+          });
+      } else {
+        el.muted = false;
+        this.isAudioUnlocked = true;
+      }
+    } catch {
+      // Ignore if Audio API is unsupported
+    }
+  }
+
+  private prepareAudioElement(audioUrl: string, playbackRate: number): HTMLAudioElement {
+    if (!this.sharedAudio) {
+      this.sharedAudio = new Audio();
+    }
+    const audio = this.sharedAudio;
+    audio.onplay = null;
+    audio.onended = null;
+    audio.onerror = null;
+    audio.pause();
+    audio.muted = false;
+    audio.src = audioUrl;
+    audio.currentTime = 0;
+    audio.playbackRate = playbackRate;
+    return audio;
+  }
 
   /**
    * Lấy danh sách giọng đọc từ VOICEVOX
@@ -135,6 +213,7 @@ class ScenarioVoiceService {
     }
 
     if (this.currentAudio) {
+      this.currentAudio.onplay = null;
       this.currentAudio.onended = null;
       this.currentAudio.onerror = null;
       this.currentAudio.pause();
@@ -271,8 +350,7 @@ class ScenarioVoiceService {
       if (this.isSpeechCancelled || playSessionId !== this.currentPlaySessionId) {
         return;
       }
-      const audio = new Audio(audioUrl);
-      audio.playbackRate = resolvedRate;
+      const audio = this.prepareAudioElement(audioUrl, resolvedRate);
       this.currentAudio = audio;
 
       audio.onplay = () => {
@@ -466,8 +544,7 @@ class ScenarioVoiceService {
         };
         this.cancelPendingChunkPlayback = cancelThisChunk;
 
-        const audio = new Audio(audioUrl);
-        audio.playbackRate = resolvedRate;
+        const audio = this.prepareAudioElement(audioUrl, resolvedRate);
         this.currentAudio = audio;
 
         let waitingForAutoplayResume = false;
