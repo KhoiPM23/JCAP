@@ -255,6 +255,49 @@ public sealed class LearningRecommendationServiceTests
     }
 
     [Fact]
+    public async Task ExplicitRefreshRecoversOnlyExhaustedPracticeAtSelectedDifficulty()
+    {
+        await using var db = CreateContext();
+        db.Users.Add(new ApplicationUser { Id = Learner, InitialEstimatedLevel = "N5", PlacementTestStatus = "Completed" });
+        for (int id = 1; id <= 4; id++)
+        {
+            var level = id == 1 ? "N5" : "N4";
+            db.ScenarioLevelConfigurations.Add(Level(id, new Scenario { Id = id, Title = $"Lesson {id}", ScenarioCode = $"S{id}" }, level));
+            db.ShadowingDialogues.Add(new ShadowingDialogue
+            {
+                Id = id, Title = $"Dialogue {id}", JLPTLevel = level,
+                Sentences = [new ShadowingSentence { Id = id, OrderIndex = 1, JapaneseText = "こんにちは。" }]
+            });
+        }
+        db.RoleplaySessions.Add(ScenarioPractice(4, true, 1));
+        await db.SaveChangesAsync();
+        var service = new LearningRecommendationService(db);
+        var now = new DateTimeOffset(FirstDay.AddDays(2));
+        foreach (var key in new[] { "scenario-1", "scenario-2", "scenario-3", "shadowing-2", "shadowing-3", "shadowing-4", "vocabulary-1" })
+            await service.DeferAsync(Learner, key, now, default);
+        await service.DeferAsync("other", "scenario-2", now, default);
+
+        var before = await service.GetPageAsync(Learner, now, default, 1);
+        Assert.Empty(before.Scenarios.Challenge.Items);
+        Assert.Empty(before.Shadowing.Challenge.Items);
+
+        var refreshed = await service.RefreshPageAsync(Learner, now, "challenge", 1, default);
+        Assert.Equal(new[] { 2, 3 }, refreshed.Scenarios.Challenge.Items.Select(item => item.ScenarioId).Order());
+        Assert.Equal(new[] { 2, 3, 4 }, refreshed.Shadowing.Challenge.Items.Select(item => item.DialogueId).Order());
+        Assert.Equal(new[] { "scenario-1", "vocabulary-1" }, refreshed.DeferredKeys.Order());
+        Assert.Empty(refreshed.Scenarios.Standard.Items);
+        Assert.Contains("scenario-2", (await service.GetPageAsync("other", now, default)).DeferredKeys);
+
+        var reopened = await service.GetPageAsync(Learner, now, default, 1);
+        Assert.Equal(refreshed.Scenarios.Challenge.Items, reopened.Scenarios.Challenge.Items);
+        var next = await service.RefreshPageAsync(Learner, now, "challenge", 2, default);
+        Assert.NotEqual(refreshed.Shadowing.Challenge.Items[0].DialogueId, next.Shadowing.Challenge.Items[0].DialogueId);
+        await service.DeferAsync(Learner, "scenario-2", now, default);
+        var partial = await service.RefreshPageAsync(Learner, now, "challenge", 3, default);
+        Assert.Equal(3, Assert.Single(partial.Scenarios.Challenge.Items).ScenarioId);
+    }
+
+    [Fact]
     public async Task RefreshReadsLatestQuizAndFillsTheRemainingVocabularySlots()
     {
         await using var db = CreateContext();

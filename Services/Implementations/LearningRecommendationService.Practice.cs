@@ -99,26 +99,41 @@ public sealed partial class LearningRecommendationService
     private LearnerPracticeRecommendations<T> GroupPracticeSuggestions<T>(int baseRank, List<PracticeCandidate<T>> eligible,
         RecommendationWindow window, string kind)
     {
+        int MatchRank(int desired, int min = 1, int max = 3) =>
+            eligible.Select(item => item.Rank).Distinct()
+                .Where(rank => rank >= min && rank <= max)
+                .OrderBy(rank => Math.Abs(rank - desired)).ThenBy(rank => rank)
+                .FirstOrDefault(desired);
+
+        var consolidate = MatchRank(Math.Max(1, baseRank - 1), max: baseRank);
+        var standard = MatchRank(baseRank);
+        var challenge = MatchRank(Math.Min(3, baseRank + 1), min: baseRank);
+
+        // Reopen only a fully deferred group at the requested difficulty, before building all three tabs.
+        if (window.RefreshMode != null && window.Deferred is { Count: > 0 } deferred)
+        {
+            var selectedRank = window.RefreshMode switch
+            {
+                "challenge" => challenge,
+                "consolidate" => consolidate,
+                _ => standard
+            };
+            var group = eligible.Where(item => item.Rank == selectedRank).ToList();
+            if (group.Count > 0 && group.All(item => !window.IsVisible(kind, item.Id)))
+                foreach (var item in group) deferred.Remove($"{kind}-{item.Id}");
+        }
+
         return new(
             PracticeLevel(baseRank),
-            PickPracticeSuggestions(eligible, window, kind, Math.Max(1, baseRank - 1), maxRank: baseRank),
-            PickPracticeSuggestions(eligible, window, kind, baseRank),
-            PickPracticeSuggestions(eligible, window, kind, Math.Min(3, baseRank + 1), minRank: baseRank));
+            PickPracticeSuggestions(eligible, window, kind, consolidate),
+            PickPracticeSuggestions(eligible, window, kind, standard),
+            PickPracticeSuggestions(eligible, window, kind, challenge));
     }
 
     private LearnerPracticeSuggestionList<T> PickPracticeSuggestions<T>(
-        List<PracticeCandidate<T>> eligible, RecommendationWindow window, string kind, int desiredRank, int minRank = 1, int maxRank = 3)
+        List<PracticeCandidate<T>> eligible, RecommendationWindow window, string kind, int desiredRank)
     {
         var matching = eligible.Where(item => item.Rank == desiredRank).ToList();
-        if (matching.Count == 0)
-        {
-            var fallbackRank = eligible.Select(item => item.Rank).Distinct()
-                .Where(rank => rank >= minRank && rank <= maxRank)
-                .OrderBy(rank => Math.Abs(rank - desiredRank)).ThenBy(rank => rank)
-                .FirstOrDefault();
-            matching = eligible.Where(item => item.Rank == fallbackRank).ToList();
-        }
-
         var day = DateOnly.FromDateTime((clock ?? TimeProvider.System).GetUtcNow().UtcDateTime.AddHours(7)).DayNumber;
         var ids = matching.Select(item => item.Id).Distinct().Order().ToArray();
         var dailyOrder = ids.Select((id, index) => (id, index))
@@ -140,8 +155,8 @@ public sealed partial class LearningRecommendationService
             ordered.Insert(PracticeSuggestionLimit - 1, related);
         }
 
-        var selected = window.SelectPage(ordered, PracticeSuggestionLimit);
-        return new(PracticeLevel(matching.Count == 0 ? desiredRank : matching[0].Rank),
+        var selected = window.SelectPage(ordered, PracticeSuggestionLimit, rotateShortList: true);
+        return new(PracticeLevel(desiredRank),
             selected.Select(item => item.Suggestion).ToList());
     }
 

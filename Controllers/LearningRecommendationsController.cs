@@ -18,6 +18,17 @@ public sealed class LearningRecommendationsController(LearningRecommendationServ
         CancellationToken cancellationToken, [FromQuery] uint round = 0) =>
         ForLearner(userId => service.GetPageAsync(userId, clock.GetUtcNow(), cancellationToken, round));
 
+    [HttpPost("refresh")]
+    public Task<ActionResult<ApiResponse<LearnerLearningRecommendations>>> Refresh(
+        [FromQuery] string mode, CancellationToken cancellationToken, [FromQuery] uint round = 1)
+    {
+        if (mode is not ("standard" or "consolidate" or "challenge"))
+            return Task.FromResult<ActionResult<ApiResponse<LearnerLearningRecommendations>>>(
+                BadRequest(ApiResponse<LearnerLearningRecommendations>.Fail("Mức luyện tập không hợp lệ.")));
+
+        return ForLearner(userId => service.RefreshPageAsync(userId, clock.GetUtcNow(), mode, round, cancellationToken));
+    }
+
     [HttpPut("deferred/{key}")]
     public Task<ActionResult<ApiResponse<bool>>> Defer(string key, CancellationToken cancellationToken)
     {

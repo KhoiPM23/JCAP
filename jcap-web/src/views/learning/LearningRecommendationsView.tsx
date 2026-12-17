@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { SegmentedControl } from '../../components/jcap';
 import { Icon } from '../../components/jcap/Icon';
 import { JpText } from '../../components/jcap/JpText';
-import { deferRecommendation, getLearning } from '../../services/learnerLearningService';
+import { deferRecommendation, getLearning, refreshRecommendations } from '../../services/learnerLearningService';
 import { LevelBadge } from './LearningShared';
 import { RECOMMENDATION_STUDY_URL, RECOMMENDATION_TEST_URL } from '../../components/flashcards/paths';
 import './learningRecommendations.css';
@@ -76,12 +76,16 @@ type LoadState =
 type RefreshState = 'idle' | 'pending' | 'done' | 'failed';
 
 export function LearningRecommendationsView() {
+  const [search] = useSearchParams();
+  const mode = practiceModes.find(option => option.value === search.get('mode'))?.value ?? 'standard';
+  const [saving, setSaving] = useState(false);
   const [state, setState] = useState<LoadState>({ status: 'loading' });
   const [refreshState, setRefreshState] = useState<RefreshState>('idle');
   const activeRequest = useRef<AbortController | null>(null);
   const round = useRef(0);
 
-  const load = useCallback(async (advance = false) => {
+  const load = useCallback(async (refreshMode?: PracticeMode) => {
+    const advance = !!refreshMode;
     activeRequest.current?.abort();
     const request = new AbortController();
     activeRequest.current = request;
@@ -89,7 +93,9 @@ export function LearningRecommendationsView() {
     setRefreshState(advance ? 'pending' : 'idle');
     try {
       const path = nextRound ? `recommendations?round=${nextRound}` : 'recommendations';
-      const items = await getLearning<LearningRecommendations>(path, request.signal);
+      const items = refreshMode
+        ? await refreshRecommendations<LearningRecommendations>(refreshMode, nextRound, request.signal)
+        : await getLearning<LearningRecommendations>(path, request.signal);
       if (request.signal.aborted) return;
       round.current = nextRound;
       setState({ status: 'ready', items, round: nextRound });
@@ -145,7 +151,15 @@ export function LearningRecommendationsView() {
     <div className="learning-recommendations lc-page" aria-busy={state.status === 'loading'}>
       <header className="lc-header">
         <h1>Đề xuất luyện tập <span lang="ja">おすすめの練習</span></h1>
-        {level && <div className="lr-toolbar"><PracticeModeSelector /></div>}
+        {state.status === 'ready' && <div className="lr-toolbar">
+          {level && <PracticeModeSelector />}
+          <button type="button" className="jc-btn jc-btn--secondary jc-btn--sm lr-refresh"
+            disabled={saving || refreshState === 'pending'} onClick={() => void load(mode)}
+            aria-label="Làm mới đề xuất" title="Làm mới đề xuất. Nếu đã để sau toàn bộ nhóm bài, nhóm đó sẽ hiện lại.">
+            <Icon name={refreshState === 'done' ? 'check' : 'refresh'} spin={refreshState === 'pending'} size={18} />
+            <span className="lr-refresh-label" aria-live="polite">{refreshState === 'pending' ? 'Đang tải' : refreshState === 'done' ? 'Đã cập nhật' : 'Làm mới'}</span>
+          </button>
+        </div>}
       </header>
 
       {state.status === 'loading' && <p role="status" className="text-sm text-sumi-muted">Đang tải đề xuất…</p>}
@@ -161,7 +175,7 @@ export function LearningRecommendationsView() {
       {state.status === 'ready' && (
         <div className="lr-body">
           <RecommendedActivities key={state.round} items={state.items} level={level}
-            refreshState={refreshState} onReload={load}>
+            refreshState={refreshState} saving={saving} setSaving={setSaving} onReload={load}>
             {(suggestedFlashcardCount > 0 || suggestedQuestionCount > 0) && (
               <nav className="lr-quick" aria-label="Ôn các mục đề xuất">
                 {suggestedFlashcardCount > 0 && (
@@ -187,18 +201,19 @@ export function LearningRecommendationsView() {
   );
 }
 
-function RecommendedActivities({ items, level, refreshState, onReload, children }: {
+function RecommendedActivities({ items, level, refreshState, saving, setSaving, onReload, children }: {
   items: LearningRecommendations;
   level: string | null;
   refreshState: RefreshState;
-  onReload: (advance?: boolean) => Promise<void>;
+  saving: boolean;
+  setSaving: (value: boolean) => void;
+  onReload: () => Promise<void>;
   children: React.ReactNode;
 }) {
   const [search] = useSearchParams();
   const mode = practiceModes.find(option => option.value === search.get('mode'))?.value ?? 'standard';
   const returnPath = mode === 'standard' ? '/learning/recommendations' : `/learning/recommendations?mode=${mode}`;
   const [chosen, setChosen] = useState('');
-  const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
   const deferred = new Set(items.deferredKeys);
   const words = items.vocabularies.filter(item => !deferred.has(`vocabulary-${item.id}`));
@@ -244,12 +259,6 @@ function RecommendedActivities({ items, level, refreshState, onReload, children 
         <div className="lr-next-header">
           <h2 id="next-learning">Nên học tiếp</h2>
           {level && <span className="lr-level"><span>Trình độ hiện tại</span> <LevelBadge level={level} /></span>}
-          <button type="button" className="jc-btn jc-btn--ghost jc-btn--sm lr-refresh"
-            disabled={saving || refreshState === 'pending'} onClick={() => void onReload(true)}
-            aria-label="Làm mới đề xuất" title="Cập nhật kết quả và tìm bài luyện khác">
-            <Icon name={refreshState === 'done' ? 'check' : 'refresh'} spin={refreshState === 'pending'} size={18} />
-            <span aria-live="polite">{refreshState === 'pending' ? 'Đang tải' : refreshState === 'done' ? 'Đã cập nhật' : 'Làm mới'}</span>
-          </button>
         </div>
         {refreshState === 'failed' && <p role="alert">Chưa thể làm mới đề xuất. Bạn có thể thử lại.</p>}
         {pick ? <>
