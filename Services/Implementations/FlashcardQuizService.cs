@@ -49,7 +49,7 @@ namespace JCAP.Services.Implementations
                     return ApiResponse<FlashcardQuizHistoryItemDto>.Ok(MapHistoryItemDto(existing));
 
                 if (request.Items.Count > RecommendationQuestionLimit || !HasUniqueRecommendationItems(request.Items))
-                    return ApiResponse<FlashcardQuizHistoryItemDto>.Fail("Bài đề xuất cần có các mục khác nhau và tối đa 10 câu.");
+                    return ApiResponse<FlashcardQuizHistoryItemDto>.Fail($"Bài đề xuất cần có các mục khác nhau và tối đa {RecommendationQuestionLimit} câu.");
             }
 
             var rawItems = request.Items.Take(200).ToList();

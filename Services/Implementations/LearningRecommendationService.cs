@@ -34,11 +34,13 @@ public sealed partial class LearningRecommendationService(AppDbContext db, TimeP
     {
         var ranked = await GetRankedRecommendationsAsync(userId, cancellationToken);
         var history = await GetPracticeHistoryAsync(userId, cancellationToken);
-        return new(
-            window.SelectPage(ranked.Where(row => !row.IsGrammar && window.IsVisible("vocabulary", row.Recommendation.Id))
-                .Select(row => row.Recommendation), VocabularyLimit),
-            window.SelectPage(ranked.Where(row => row.IsGrammar && window.IsVisible("grammar", row.Recommendation.Id))
-                .Select(row => row.Recommendation), GrammarLimit),
+        var words = ranked.Where(row => !row.IsGrammar && window.IsVisible("vocabulary", row.Recommendation.Id))
+            .Select(row => row.Recommendation).ToList();
+        var patterns = ranked.Where(row => row.IsGrammar && window.IsVisible("grammar", row.Recommendation.Id))
+            .Select(row => row.Recommendation).ToList();
+        var result = new LearnerLearningRecommendations(
+            window.SelectPage(words, VocabularyLimit),
+            window.SelectPage(patterns, GrammarLimit),
             ranked.Count,
             await GetScenarioRecommendationsAsync(history, ranked, window, cancellationToken),
             await GetShadowingRecommendationsAsync(userId, history, window, cancellationToken))
@@ -46,6 +48,16 @@ public sealed partial class LearningRecommendationService(AppDbContext db, TimeP
             RecallItemCount = ranked.Count(row => row.Recommendation.NeedsRecall),
             TopContentKey = ranked.Count == 0 ? null : $"{(ranked[0].IsGrammar ? "grammar" : "vocabulary")}-{ranked[0].Recommendation.Id}"
         };
+        if (!window.IsPage) return result;
+
+        var challengeLevel = PracticeLevel(Math.Min(3, history.BaseRank + 1));
+        result = result with
+        {
+            ChallengeVocabularies = window.SelectPage(words.Where(w => w.JlptLevel == challengeLevel), VocabularyLimit),
+            ChallengeGrammars = window.SelectPage(patterns.Where(g => g.JlptLevel == challengeLevel), GrammarLimit)
+        };
+        await FillCatalogSuggestionsAsync(userId, history, window, result, cancellationToken);
+        return result;
     }
 
     internal async Task<List<(bool IsGrammar, LearnerContentRecommendation Recommendation)>> GetRankedRecommendationsAsync(

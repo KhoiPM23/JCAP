@@ -313,6 +313,27 @@ public sealed class LearnerStudyPlanServiceTests
     }
 
     [Fact]
+    public async Task SyncCarriesUnfinishedWorkOnceAndStaysWithinBudget()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        await service.SavePreferencesAsync(Learner, Preferences() with { Days = [1], MinutesPerDay = 15 }, Ct);
+        clock.Now = Monday.AddDays(7);
+        var week = (await service.SyncAsync(Learner, Ct)).Week!;
+        var carried = await db.LearnerStudyTasks.Where(task => task.ScheduledOn == MondayDate.AddDays(7) && task.OriginallyScheduledOn == MondayDate).ToListAsync();
+        Assert.NotEmpty(carried);
+        Assert.True(week.Days[0].Tasks.Sum(task => task.EstimatedMinutes) <= 15);
+        var count = await db.LearnerStudyTasks.CountAsync();
+        await service.SyncAsync(Learner, Ct);
+        Assert.Equal(count, await db.LearnerStudyTasks.CountAsync());
+        clock.Now = Monday.AddDays(14);
+        await service.SyncAsync(Learner, Ct);
+        Assert.False(await db.LearnerStudyTasks.AnyAsync(task => task.OriginallyScheduledOn == MondayDate
+            && task.ScheduledOn >= MondayDate.AddDays(14)));
+    }
+
+    [Fact]
     public async Task OverflowAppearsInDraftOnlyAndCannotBeCarriedThroughTwoWeekBoundaries()
     {
         await using var db = Context();

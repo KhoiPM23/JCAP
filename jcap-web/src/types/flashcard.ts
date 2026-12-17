@@ -69,6 +69,7 @@ export interface FlashcardSetDetail {
 }
 
 export interface StartFlashcardSessionRequest {
+  dailyMode?: string;
   sourceType?: FlashcardSessionSource;
   topicId?: number | null;
   contentType?: FlashcardContentType | 'Mixed';

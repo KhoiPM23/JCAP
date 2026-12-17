@@ -36,3 +36,6 @@ public sealed record StudyCarryOverTask(
     Guid Id, string Kind, string Title, string Level, DateOnly DueDate, decimal Minutes);
 
 public sealed record StudyCarryOverRejection(Guid TaskId, string Reason);
+
+public sealed record StudyActivityHistory(DateOnly From, DateOnly Through, string Unit, List<StudyActivityBucket> Buckets);
+public sealed record StudyActivityBucket(DateOnly StartsOn, int Sessions);

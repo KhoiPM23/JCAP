@@ -388,6 +388,141 @@ public sealed class LearningRecommendationServiceTests
         Assert.DoesNotContain(updated, item => item.Reason.Contains("切符"));
     }
 
+    [Fact]
+    public async Task PageUsesCurrentLevelForConsolidationAndNextLevelForChallenge()
+    {
+        await using var db = CreateContext();
+        db.Users.Add(new ApplicationUser { Id = Learner, PlacementTestStatus = "Completed", InitialEstimatedLevel = "N4" });
+        var scenario = new Scenario { Id = 1, Title = "Ở ga", ScenarioCode = "STATION" };
+        for (int id = 1; id <= 3; id++)
+        {
+            var level = $"N{6 - id}";
+            db.ScenarioLevelConfigurations.Add(Level(id, scenario, level));
+            db.ShadowingDialogues.Add(new ShadowingDialogue
+            {
+                Id = id, Title = $"Dialogue {id}", JLPTLevel = level,
+                Sentences = [new ShadowingSentence { Id = id, OrderIndex = 1, JapaneseText = "こんにちは。" }]
+            });
+            db.Vocabularies.Add(new() { Id = id, JLPTLevel = level, Word = $"語{id}" });
+            db.Grammars.Add(new() { Id = id, JLPTLevel = level, Pattern = $"型{id}" });
+        }
+        await db.SaveChangesAsync();
+        var service = new LearningRecommendationService(db);
+        var page = await service.GetPageAsync(Learner, FirstDay, default);
+        Assert.Equal("N4", page.Scenarios.Consolidate.Level);
+        Assert.Equal("N4", page.Shadowing.Consolidate.Level);
+        Assert.Equal("N3", page.Scenarios.Challenge.Level);
+        Assert.Equal("N3", page.Shadowing.Challenge.Level);
+        Assert.Equal("N4", Assert.Single(page.Vocabularies).JlptLevel);
+        Assert.Equal("N4", Assert.Single(page.Grammars).JlptLevel);
+        Assert.Equal("N3", Assert.Single(page.ChallengeVocabularies).JlptLevel);
+        Assert.Equal("N3", Assert.Single(page.ChallengeGrammars).JlptLevel);
+        Assert.Equal(0, page.PendingItemCount);
+        Assert.Equal(0, page.RecallItemCount);
+        Assert.Null(page.TopContentKey);
+        Assert.Empty((await service.GetRecommendationsAsync(Learner)).Vocabularies);
+        Assert.Empty(await service.GetRankedRecommendationsAsync(Learner));
+        Assert.DoesNotContain("\"standard\":", JsonSerializer.Serialize(page, new JsonSerializerOptions(JsonSerializerDefaults.Web)));
+        db.Users.Single().InitialEstimatedLevel = "N3";
+        await db.SaveChangesAsync();
+        var advanced = await service.GetPageAsync(Learner, FirstDay, default);
+        Assert.Equal("N3", Assert.Single(advanced.ChallengeGrammars).JlptLevel);
+    }
+
+    [Fact]
+    public async Task RefreshRotatesSupplementaryItemsWithoutInventingMistakesOrRevealingHiddenContent()
+    {
+        await using var db = CreateContext();
+        for (int id = 1; id <= 23; id++)
+        {
+            db.Vocabularies.Add(Word(id, $"語{id}", active: id != 22));
+            db.Grammars.Add(new() { Id = id, JLPTLevel = "N5", Pattern = $"型{id}", IsActive = id <= 12 });
+        }
+        db.LearningTopics.Add(new LearningTopic { Id = 1, IsActive = false });
+        db.TopicVocabularies.Add(new() { TopicId = 1, VocabularyId = 23 });
+        db.TopicGrammars.Add(new() { TopicId = 1, GrammarId = 12 });
+        db.FlashcardQuizAttemptItems.Add(Quiz(1, 0));
+        await db.SaveChangesAsync();
+        var service = new LearningRecommendationService(db);
+        var now = new DateTimeOffset(FirstDay.AddDays(1));
+        await service.DeferAsync(Learner, "vocabulary-21", now, default);
+        await service.DeferAsync(Learner, "grammar-11", now, default);
+        var first = await service.GetPageAsync(Learner, now, default);
+        var next = await service.RefreshPageAsync(Learner, now, "consolidate", 1, default);
+        foreach (var page in new[] { first, next })
+        {
+            Assert.Equal(10, page.Vocabularies.Count);
+            Assert.Equal(5, page.Grammars.Count);
+            Assert.Equal(1, page.PendingItemCount);
+            Assert.Equal(1, page.Vocabularies[0].Id);
+            Assert.Equal("review", page.Vocabularies[0].ReasonKind);
+            Assert.All(page.Vocabularies, item => Assert.InRange(item.Id, 1, 20));
+            Assert.All(page.Grammars, item => Assert.InRange(item.Id, 1, 10));
+            Assert.All(page.Vocabularies.Skip(1).Concat(page.Grammars), item =>
+            {
+                Assert.Equal("new", item.ReasonKind);
+                Assert.Empty(item.MistakeSources);
+                Assert.Equal(0, item.OutstandingMistakes);
+            });
+        }
+        Assert.Equal(19, first.Vocabularies.Concat(next.Vocabularies).Select(i => i.Id).Distinct().Count());
+        Assert.Equal(10, first.Grammars.Concat(next.Grammars).Select(i => i.Id).Distinct().Count());
+        var reload = await service.GetPageAsync(Learner, now, default, 1);
+        Assert.Equal(next.Vocabularies.Select(i => i.Id), reload.Vocabularies.Select(i => i.Id));
+    }
+
+    [Fact]
+    public async Task RelatedPracticeTargetsThenTopicsPrecedeFreshAndOldContent()
+    {
+        await using var db = CreateContext();
+        for (int i = 1; i <= 6; i++) db.Vocabularies.Add(Word(i, $"語{i}"));
+        db.Grammars.AddRange(new Grammar { Id = 1, Pattern = "〜てもいい" }, new Grammar { Id = 2, Pattern = "〜たい" });
+        db.ScenarioLevelConfigurations.Add(Level(1, new Scenario { Title = "Quán ăn", ScenarioCode = "MEAL" }, "N5"));
+        db.RoleplaySessions.Add(ScenarioPractice(1, true, 9));
+        db.TargetVocabularies.Add(new() { ScenarioLevelConfigurationId = 1, VocabularyId = 2 });
+        db.ShadowingDialogues.Add(new() { Id = 1, Title = "Ăn trưa", JLPTLevel = "N5" });
+        db.ShadowingPracticeSessions.Add(new() { UserId = Learner, ShadowingDialogueId = 1, IsActive = true, CompletedAt = FirstDay });
+        db.ShadowingDialogueGrammars.Add(new() { ShadowingDialogueId = 1, GrammarId = 2 });
+        db.LearningTopics.Add(new() { Id = 1, Name = "Ăn uống" });
+        db.TopicVocabularies.AddRange(new TopicVocabulary { TopicId = 1, VocabularyId = 3 },
+            new TopicVocabulary { TopicId = 1, VocabularyId = 4 });
+        db.FlashcardQuizAttemptItems.AddRange(Quiz(1, 9), Quiz(3, 9, correct: true), Quiz(5, 10, userId: "other"));
+        db.FlashcardReviewLogs.Add(Review(6, 1, FlashcardRating.Good));
+        await db.SaveChangesAsync();
+
+        var page = await new LearningRecommendationService(db).GetPageAsync(Learner, FirstDay.AddDays(10), default);
+        Assert.Equal(new[] { 1, 2, 4, 5, 6 }, page.Vocabularies.Select(x => x.Id));
+        Assert.Equal(new[] { "review", "related", "related", "new", "revision" }, page.Vocabularies.Select(x => x.ReasonKind));
+        Assert.Equal(2, page.Grammars[0].Id);
+        Assert.Equal("related", page.Grammars[0].ReasonKind);
+        Assert.Equal("new", page.Grammars[1].ReasonKind);
+    }
+
+    [Fact]
+    public async Task DailyCardsStayFixedAfterStudyAndChangeAtVietnamMidnight()
+    {
+        await using var db = CreateContext();
+        db.Vocabularies.Add(Word(1, "駅"));
+        await db.SaveChangesAsync();
+        var now = new DateTimeOffset(FirstDay.AddHours(16).AddMinutes(59));
+        var service = new LearningRecommendationService(db);
+        var initial = await service.GetDailyAsync(Learner, now, default);
+        Assert.Equal(1, Assert.Single(initial.Vocabularies).Id);
+        Assert.Empty(initial.CompletedKeys);
+        Assert.True(await service.CompleteContentAsync(Learner, "vocabulary", 1, now, default));
+        db.Vocabularies.Add(Word(2, "月"));
+        await db.SaveChangesAsync();
+        var reload = await new LearningRecommendationService(db).GetDailyAsync(Learner, now, default);
+        Assert.Equal(1, Assert.Single(reload.Vocabularies).Id);
+        Assert.Contains("vocabulary-1", reload.CompletedKeys);
+        var other = await service.GetDailyAsync("other", now, default);
+        Assert.Empty(other.CompletedKeys);
+        var tomorrow = await service.GetDailyAsync(Learner, now.AddMinutes(1), default);
+        Assert.NotEqual(initial.Day, tomorrow.Day);
+        Assert.Equal(2, Assert.Single(tomorrow.Vocabularies).Id);
+        Assert.Empty(tomorrow.CompletedKeys);
+    }
+
     private static ScenarioLevelConfiguration Level(int id, Scenario scenario, string jlptLevel, string status = "Published") =>
         new() { Id = id, Scenario = scenario, Title = scenario.Title, JLPTLevel = jlptLevel, Status = status };
 

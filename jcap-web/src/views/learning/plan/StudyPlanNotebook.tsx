@@ -201,7 +201,6 @@ function NotebookRow({ item, open, onToggle, checked, selectionFull, onSelect }:
   item: NotebookItem; open: boolean; onToggle: () => void;
   checked: boolean; selectionFull: boolean; onSelect?: () => void;
 }) {
-  const query = new URLSearchParams({ focusKind: item.kind, focusId: String(item.id), from: 'plan-notebook' });
   const segment = item.kind === 'vocabulary' ? 'vocabularies' : 'grammars';
   return (
     <li className="sp-notebook-row">
@@ -223,8 +222,6 @@ function NotebookRow({ item, open, onToggle, checked, selectionFull, onSelect }:
             <input type="checkbox" checked={checked} disabled={selectionFull} onChange={onSelect} aria-label={`Chọn ${item.text} cho quiz`} />
             <span>Chọn</span>
           </label>}
-          {!item.reviewedAt && <Link className="jc-btn jc-btn--primary jc-btn--sm sp-action-link"
-            to={`${RECOMMENDATION_TEST_URL}?${query}`}>Kiểm tra mục này</Link>}
           <Link to={`/learning/${segment}/${item.id}?from=plan-notebook`} className="jc-btn jc-btn--ghost jc-btn--sm sp-action-link">
             Mở học liệu
           </Link>

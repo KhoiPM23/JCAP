@@ -55,6 +55,8 @@ public sealed partial class LearningRecommendationService
 
         var (baseRank, levelReason) = await GetPracticeLevelAsync(userId, cancellationToken);
         return new(baseRank, levelReason, recentTopics,
+            roleplayHistory.OrderByDescending(entry => entry.Latest.CompletedAt).Take(6).Select(entry => entry.ConfigurationId).ToArray(),
+            shadowing.OrderByDescending(entry => entry.Latest.CompletedAt).Take(6).Select(entry => entry.DialogueId).ToArray(),
             roleplayHistory.ToDictionary(entry => entry.ConfigurationId, entry => entry.Latest.PassStatus),
             shadowing.ToDictionary(entry => entry.DialogueId, entry => new ShadowingOutcome(
                 entry.Latest.WeightedOverallScore, entry.Latest.ScoredSentenceCount, entry.Latest.LearnerSentenceCount,
@@ -105,11 +107,12 @@ public sealed partial class LearningRecommendationService
                 .OrderBy(rank => Math.Abs(rank - desired)).ThenBy(rank => rank)
                 .FirstOrDefault(desired);
 
-        var consolidate = MatchRank(Math.Max(1, baseRank - 1), max: baseRank);
         var standard = MatchRank(baseRank);
+        // The planner still needs lower-level alternatives for its own target level.
+        var consolidate = window.IsPage ? standard : MatchRank(Math.Max(1, baseRank - 1), max: baseRank);
         var challenge = MatchRank(Math.Min(3, baseRank + 1), min: baseRank);
 
-        // Reopen only a fully deferred group at the requested difficulty, before building all three tabs.
+        // Reopen only a fully deferred group at the requested difficulty, before building the suggestions.
         if (window.RefreshMode != null && window.Deferred is { Count: > 0 } deferred)
         {
             var selectedRank = window.RefreshMode switch
@@ -123,10 +126,11 @@ public sealed partial class LearningRecommendationService
                 foreach (var item in group) deferred.Remove($"{kind}-{item.Id}");
         }
 
+        var current = PickPracticeSuggestions(eligible, window, kind, standard);
         return new(
             PracticeLevel(baseRank),
-            PickPracticeSuggestions(eligible, window, kind, consolidate),
-            PickPracticeSuggestions(eligible, window, kind, standard),
+            consolidate == standard ? current : PickPracticeSuggestions(eligible, window, kind, consolidate),
+            current,
             PickPracticeSuggestions(eligible, window, kind, challenge));
     }
 
@@ -164,6 +168,7 @@ public sealed partial class LearningRecommendationService
     private static string PracticeLevel(int rank) => rank switch { 2 => "N4", 3 => "N3", _ => "N5" };
 
     private sealed record PracticeHistory(int BaseRank, string LevelReason, Dictionary<string, int> RecentTopics,
+        int[] RecentConfigurations, int[] RecentDialogues,
         Dictionary<int, bool> RoleplayPasses, Dictionary<int, ShadowingOutcome> ShadowingResults);
 
     private static string ShadowingTopic(Scenario? scenario) =>

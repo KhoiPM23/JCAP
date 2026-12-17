@@ -1,3 +1,4 @@
+import { completeContentStudy } from '../../services/learnerLearningService';
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Badge, Icon, JpText, Switch } from '../../components/jcap';
@@ -50,12 +51,29 @@ function LearningSources({ sources, examples }: Pick<LearnerContentDetail, 'sour
   </details>;
 }
 
+function FinishReading({ kind, id }: { kind: 'vocabulary' | 'grammar'; id: number }) {
+  const [status, setStatus] = useState<'ready' | 'saving' | 'done' | 'error'>('ready');
+  async function finish() {
+    setStatus('saving');
+    try { setStatus(await completeContentStudy(kind, id) ? 'done' : 'error'); }
+    catch { setStatus('error'); }
+  }
+  return <div className="mt-4">
+    <button className="jc-btn jc-btn--primary" disabled={status === 'saving' || status === 'done'}
+      onClick={() => void finish()}>{status === 'done' ? 'Đã học' : status === 'saving' ? 'Đang lưu…' : 'Đánh dấu đã học'}</button>
+    {status === 'error' && <p role="alert">Chưa lưu được. Bạn có thể thử lại.</p>}
+  </div>;
+}
+
 export function LearningContentDetailView() {
   const { topicId, kind: routeKind, contentId } = useParams();
   const [params] = useSearchParams();
   const [furigana, setFurigana] = useState(true);
   const origin = params.get('from');
-  const planReturn = origin === 'plan-notebook' ? '/learning/plan?tab=notebook' : origin === 'plan' ? '/learning/plan' : null;
+  const back = origin === 'recommendations'
+    ? { label: 'Đề xuất luyện tập', to: params.get('mode') === 'challenge' ? '/learning/recommendations?mode=challenge' : '/learning/recommendations' }
+    : origin === 'plan-notebook' ? { label: 'Sổ lỗi', to: '/learning/plan?tab=notebook' }
+    : origin === 'plan' ? { label: 'Kế hoạch học', to: '/learning/plan' } : null;
   const kind = contentKind(routeKind ?? null);
   const isVocabulary = kind === 'vocabularies';
   const validKind = routeKind === 'vocabularies' || routeKind === 'grammars';
@@ -85,8 +103,8 @@ export function LearningContentDetailView() {
           className="lc-breadcrumb"
           aria-label="Đường dẫn"
         >
-          {planReturn && <>
-            <Link to={planReturn} className="font-semibold text-ai no-underline hover:underline">{origin === 'plan-notebook' ? 'Sổ lỗi' : 'Kế hoạch học'}</Link>
+          {back && <>
+            <Link to={back.to} className="font-semibold text-ai no-underline hover:underline">{back.label}</Link>
             <Icon name="chevron_right" size={16} />
           </>}
           <Link to={topicId ? catalogHref(params) : list} className="font-semibold text-ai no-underline hover:underline">
@@ -213,6 +231,7 @@ export function LearningContentDetailView() {
                 )}
 
                 <LearningSources sources={data.sources} examples={data.examples} />
+                <FinishReading key={kind + data.item.id} kind={isVocabulary ? 'vocabulary' : 'grammar'} id={data.item.id} />
               </article>
 
               <nav

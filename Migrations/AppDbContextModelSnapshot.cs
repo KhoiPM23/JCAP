@@ -1579,6 +1579,26 @@ namespace JCAP.Migrations
                         });
                 });
 
+            modelBuilder.Entity("JCAP.Models.LearnerContentStudy", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Kind")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<int>("ContentId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StudiedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("UserId", "Kind", "ContentId");
+
+                    b.ToTable("ContentStudies");
+                });
+
             modelBuilder.Entity("JCAP.Models.LearnerDailyFlashcardQuota", b =>
                 {
                     b.Property<int>("Id")
@@ -1607,6 +1627,23 @@ namespace JCAP.Migrations
                         .IsUnique();
 
                     b.ToTable("LearnerDailyFlashcardQuotas");
+                });
+
+            modelBuilder.Entity("JCAP.Models.LearnerDailyRecommendations", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date");
+
+                    b.Property<string>("SuggestionsJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserId", "Day");
+
+                    b.ToTable("DailyRecommendations");
                 });
 
             modelBuilder.Entity("JCAP.Models.LearnerDeferredRecommendation", b =>
@@ -3906,7 +3943,29 @@ namespace JCAP.Migrations
                     b.Navigation("Vocabulary");
                 });
 
+            modelBuilder.Entity("JCAP.Models.LearnerContentStudy", b =>
+                {
+                    b.HasOne("JCAP.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("JCAP.Models.LearnerDailyFlashcardQuota", b =>
+                {
+                    b.HasOne("JCAP.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("JCAP.Models.LearnerDailyRecommendations", b =>
                 {
                     b.HasOne("JCAP.Models.ApplicationUser", "User")
                         .WithMany()

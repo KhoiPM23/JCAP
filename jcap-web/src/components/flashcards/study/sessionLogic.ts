@@ -21,7 +21,15 @@ export const speakable = (text: string) => text.replace(/\{([^|}]+)\|[^}]+\}/g, 
 
 export const cardKey = (c: Pick<FlashcardCardItem, 'itemType' | 'itemId'>) => `${c.itemType}_${c.itemId}`;
 
+export type DailyMode = 'consolidate' | 'challenge';
+
+export function readDailyMode(query: URLSearchParams): DailyMode | undefined {
+  const value = query.get('dailyMode');
+  return value === 'consolidate' || value === 'challenge' ? value : undefined;
+}
+
 export interface StudyParams {
+  dailyMode?: DailyMode;
   isDemo: boolean;
   isDueReview: boolean;
   isBookmarkSource: boolean;
@@ -42,6 +50,7 @@ export function readStudyParams(topicId: string, contentType: string | undefined
   const isDueReview = topicId === 'due';
   const rawType = (contentType || query.get('type') || query.get('contentType') || '').toLowerCase();
   return {
+    dailyMode: isRecommendation ? readDailyMode(query) : undefined,
     isDemo,
     isDueReview,
     isBookmarkSource,

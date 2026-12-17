@@ -11,7 +11,7 @@ public partial class LearnerFlashcardService
     private const int RecommendationSessionLimit = 10;
     private const string RecommendationSessionTitle = "Ôn thẻ đề xuất";
 
-    private async Task<ApiResponse<FlashcardSessionDto>> StartRecommendedSessionAsync(string userId)
+    private async Task<ApiResponse<FlashcardSessionDto>> StartRecommendedSessionAsync(string userId, string? dailyMode)
     {
         var nowUtc = DateTime.UtcNow;
         var quota = await BuildQuotaDtoAsync(userId, nowUtc);
@@ -19,21 +19,26 @@ public partial class LearnerFlashcardService
             return ApiResponse<FlashcardSessionDto>.Fail("Không tìm thấy thông tin người dùng.");
 
         var session = await PickOpenSessionAsync(userId, FlashcardSessionSource.Recommendation, null, FlashcardContentType.Mixed);
+        bool useDailyCards = dailyMode is "consolidate" or "challenge";
+        var sessionLimit = useDailyCards ? FlashcardQuizService.RecommendationQuestionLimit : RecommendationSessionLimit;
         string[] keys;
-        if (session == null)
+        bool selectNewCards = session == null || (session.ReviewLogs.Count == 0 && useDailyCards);
+        if (selectNewCards)
         {
-            keys = await GetRecommendedCardKeysAsync(userId, recallOnly: true);
+            keys = dailyMode is "consolidate" or "challenge"
+                ? await GetDailyCardKeysAsync(userId, dailyMode, default)
+                : await GetRecommendedCardKeysAsync(userId, recallOnly: true);
         }
         else
         {
-            keys = ReadRecommendationCardKeys(session);
+            keys = ReadRecommendationCardKeys(session!);
         }
 
         var reviewed = session?.ReviewLogs
             .Select(review => review.VocabularyId.HasValue ? $"v_{review.VocabularyId}" : $"g_{review.GrammarId}")
             .ToHashSet() ?? [];
         var candidates = await LoadRecommendationCardsAsync(userId, keys.Where(key => !reviewed.Contains(key)).ToArray(), nowUtc);
-        var selected = new List<FlashcardCardItemDto>(RecommendationSessionLimit);
+        var selected = new List<FlashcardCardItemDto>(sessionLimit);
         var remainingNew = quota.RemainingNewCardsToday;
         foreach (var card in candidates)
         {
@@ -45,7 +50,7 @@ public partial class LearnerFlashcardService
             }
 
             selected.Add(card);
-            if (selected.Count == RecommendationSessionLimit)
+            if (selectNewCards && selected.Count == sessionLimit)
                 break;
         }
 
@@ -97,8 +102,14 @@ public partial class LearnerFlashcardService
     }
 
     public async Task<List<FlashcardCardItemDto>> GetRecommendedQuizCardsAsync(
-        string userId, CancellationToken cancellationToken, string? focusKey = null, IReadOnlyCollection<string>? selectedKeys = null)
+        string userId, CancellationToken cancellationToken, string? focusKey = null, IReadOnlyCollection<string>? selectedKeys = null, string? dailyMode = null)
     {
+        if ((dailyMode is "consolidate" or "challenge") && focusKey == null && selectedKeys is not { Count: > 0 })
+        {
+            var dailyKeys = await GetDailyCardKeysAsync(userId, dailyMode, cancellationToken);
+            var visible = await LoadRecommendationCardsAsync(userId, dailyKeys, DateTime.UtcNow, cancellationToken);
+            return visible.Take(FlashcardQuizService.RecommendationQuestionLimit).ToList();
+        }
         var keys = await GetRecommendedCardKeysAsync(userId, cancellationToken);
         if (focusKey != null)
             keys = keys.Where(key => key == focusKey).ToArray();
@@ -107,8 +118,20 @@ public partial class LearnerFlashcardService
             var eligible = keys.ToHashSet(StringComparer.Ordinal);
             keys = selectedKeys.Where(eligible.Contains).Distinct(StringComparer.Ordinal).ToArray();
         }
-        return await LoadRecommendationCardsAsync(userId, keys.Take(FlashcardQuizService.RecommendationQuestionLimit).ToArray(),
+        return await LoadRecommendationCardsAsync(userId, keys.Take(RecommendationSessionLimit).ToArray(),
             DateTime.UtcNow, cancellationToken);
+    }
+
+    private async Task<string[]> GetDailyCardKeysAsync(string userId, string mode, CancellationToken ct)
+    {
+        var page = await _recommendations.GetDailyAsync(userId, DateTimeOffset.UtcNow, ct);
+        var words = mode == "challenge" ? page.ChallengeVocabularies : page.Vocabularies;
+        var patterns = mode == "challenge" ? page.ChallengeGrammars : page.Grammars;
+        var done = page.CompletedKeys.ToHashSet();
+        var mixed = words.Select((w, i) => new { Key = $"v_{w.Id}", Done = done.Contains($"vocabulary-{w.Id}"), Review = w.ReasonKind == "review", Order = i * 2 })
+            .Concat(patterns.Select((g, i) => new { Key = $"g_{g.Id}", Done = done.Contains($"grammar-{g.Id}"), Review = g.ReasonKind == "review", Order = i * 2 + 1 }));
+        return mixed.OrderBy(item => item.Done).ThenByDescending(item => item.Review).ThenBy(item => item.Order)
+            .Select(item => item.Key).ToArray();
     }
 
     private async Task<string[]> GetRecommendedCardKeysAsync(string userId, CancellationToken cancellationToken = default, bool recallOnly = false)

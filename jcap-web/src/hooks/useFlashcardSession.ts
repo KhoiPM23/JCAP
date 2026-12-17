@@ -108,6 +108,7 @@ export function useFlashcardSession(params: StudyParams) {
 
       const request = {
         sourceType: params.sourceType,
+        dailyMode: params.dailyMode,
         topicId: isDueReview || params.isRecommendation ? null : isBookmarkSource ? undefined : topicId,
         contentType,
         isExtraPractice,

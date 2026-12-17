@@ -11,8 +11,9 @@ public sealed partial class LearningRecommendationService
         DateOnly.FromDateTime(at.ToOffset(TimeSpan.FromHours(7)).DateTime);
 
     // Only the recommendation page rotates. Plans and practice sessions keep the original ranking.
-    private readonly record struct RecommendationWindow(uint Round, HashSet<string>? Deferred, string? RefreshMode)
+    private readonly record struct RecommendationWindow(uint Round, HashSet<string>? Deferred, string? RefreshMode, DateTimeOffset Now)
     {
+        public bool IsPage => Deferred != null;
         public bool IsVisible(string kind, int id) => Deferred?.Contains($"{kind}-{id}") != true;
 
         public List<T> SelectPage<T>(IEnumerable<T> ranked, int limit, bool rotateShortList = false)
@@ -42,7 +43,7 @@ public sealed partial class LearningRecommendationService
         var todayRows = db.DeferredRecommendations.Where(item => item.UserId == userId && item.Day == today);
         var deferred = await todayRows.AsNoTracking().Select(item => item.ItemKey).ToArrayAsync(ct);
         var remaining = deferred.ToHashSet();
-        var recommendations = await BuildRecommendationsAsync(userId, new(round, remaining, refreshMode), ct);
+        var recommendations = await BuildRecommendationsAsync(userId, new(round, remaining, refreshMode, now), ct);
 
         // Automatic reloads are read-only. Only the explicit refresh can undo today's exhausted groups.
         if (refreshMode != null && remaining.Count < deferred.Length)

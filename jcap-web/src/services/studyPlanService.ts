@@ -1,6 +1,6 @@
 import { resolveApiUrl } from '../utils/apiBase';
 import { LearnerLearningError, getLearning } from './learnerLearningService';
-import type { AddStudyTask, ChangeStudyTask, SaveStudyPreferences, StudyPlanAdjustment, StudyPlanDashboard, PrepareStudyWeekRequest, StudyWeekOutlook } from '../types/studyPlan';
+import type { AddStudyTask, ChangeStudyTask, SaveStudyPreferences, StudyPlanAdjustment, StudyPlanDashboard } from '../types/studyPlan';
 
 async function writeStudyPlan<T = StudyPlanDashboard>(path: string, method: 'PUT' | 'POST', body?: unknown, signal?: AbortSignal) {
   const token = localStorage.getItem('jcap_token');
@@ -34,9 +34,6 @@ export const studyPlanService = {
   },
   save(data: SaveStudyPreferences) {
     return writeStudyPlan('/preferences', 'PUT', data);
-  },
-  prepareUpcoming(data: PrepareStudyWeekRequest, preview: boolean) {
-    return writeStudyPlan<StudyWeekOutlook>(preview ? '/next-week/preview' : '/next-week', 'POST', data);
   },
   applyAdjustment(adjustment: StudyPlanAdjustment, revision: string) {
     return writeStudyPlan('/adjustments', 'POST', {

@@ -47,9 +47,15 @@ public sealed partial class LearnerStudyPlanService(
                 ?? await LoadWeekAsync(plan.Id, current.AddDays(-7), cancellationToken);
             var previousFocus = previous != null ? Summarize(previous.Tasks, []).NextFocusKind : null;
             week = NewWeek(plan, current);
+            await CarryOverAsync(plan, week, previous, today, now, cancellationToken);
             await GenerateDaysAsync(userId, plan, week, today, now, cancellationToken, previousFocus);
             db.LearnerStudyWeeks.Add(week);
             changed = true;
+        }
+
+        else if (week != null && !(plan.PausedThrough >= today))
+        {
+            changed |= await CarryOverAsync(plan, week, pastWeeks.FirstOrDefault(entry => entry.StartsOn == current.AddDays(-7)), today, now, cancellationToken);
         }
 
         if (week != null && !(plan.PausedThrough >= today))
@@ -164,6 +170,9 @@ public sealed partial class LearnerStudyPlanService(
         if (week == null && !(plan.PausedThrough >= today))
         {
             week = NewWeek(plan, current);
+            var previous = isNew ? null : await LoadWeekAsync(plan.Id, current.AddDays(-7), cancellationToken);
+            if (previous != null) await ReconcileAsync(userId, previous, today, cancellationToken);
+            await CarryOverAsync(plan, week, previous, today, now, cancellationToken);
             await GenerateDaysAsync(userId, plan, week, today, now, cancellationToken);
             db.LearnerStudyWeeks.Add(week);
         }

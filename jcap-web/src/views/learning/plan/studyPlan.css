@@ -560,7 +560,7 @@
   .sp-pause { display: flex; gap: .5rem; align-items: end; margin-bottom: .75rem; }
   .sp-pause .sp-field { flex: 1; }
 
-  .sp-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0 0 .85rem; }
+  .sp-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0 0 .85rem; }
   .sp-tabs button {
     flex-direction: column;
     gap: .16rem;
@@ -673,3 +673,28 @@
   .sp-activity-grid { grid-template-columns: 2.4rem repeat(7, minmax(0,1fr)); gap: .18rem; }
   .sp-activity-grid button { min-height: 44px; }
 }
+
+.sp-process-filter { width: min(100%, 18rem); }
+
+.sp-process-line { display: grid; grid-template-columns: 2rem minmax(0, 1fr); margin-block: 1rem .25rem; }
+.sp-process-scale { display: flex; flex-direction: column; justify-content: space-between; padding-right: .45rem; text-align: right; }
+.sp-process-scale span, .sp-process-dates { color: var(--sp-muted); font-size: .8rem; }
+.sp-process-plot { position: relative; height: clamp(10rem, 30vw, 17rem); }
+.sp-process-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sp-process-plot line { stroke: var(--sp-border); }
+.sp-process-plot polyline { fill: none; stroke: var(--sp-accent); stroke-width: 2.5px; stroke-linejoin: round; }
+.sp-process-point { position: absolute; width: .48rem; height: .48rem; transform: translate(-50%, -50%); border-radius: 50%; background: var(--sp-accent); }
+.sp-process-dates { grid-column: 2; display: flex; justify-content: space-between; margin-top: .45rem; }
+
+.sp-process-axis-title, .sp-process-caption { grid-column: 2; font-size: .8rem; color: var(--sp-muted); }
+.sp-process-axis-title { margin: 0 0 .65rem; font-weight: 600; }
+.sp-process-plot .sp-process-time-grid { stroke-dasharray: 3 4; }
+.sp-process-dates { position: relative; height: 1.2rem; font-size: clamp(.68rem, 2.6vw, .8rem); }
+.sp-process-dates span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.sp-process-dates [data-edge="start"] { transform: none; }
+.sp-process-dates [data-edge="end"] { transform: translateX(-100%); }
+.sp-process-point { border: 0; padding: 0; cursor: pointer; }
+.sp-process-point::after { content: ""; position: absolute; inset: -5px -2px; }
+.sp-process-point[aria-pressed="true"], .sp-process-point:focus-visible { outline: 2px solid var(--sp-accent); outline-offset: 3px; z-index: 1; }
+.sp-process-caption { margin-top: .25rem; }
+.sp-process-caption p { margin: .3rem 0 0; }

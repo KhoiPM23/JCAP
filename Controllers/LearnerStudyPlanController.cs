@@ -22,17 +22,9 @@ public sealed class LearnerStudyPlanController(LearnerStudyPlanService service) 
     public Task<ActionResult<ApiResponse<StudyPlanTrajectory>>> GetTrajectory([FromQuery] int weeks, CancellationToken ct) =>
         ForLearner(userId => service.GetTrajectoryAsync(userId, weeks, ct));
 
-    [HttpGet("next-week")]
-    public Task<ActionResult<ApiResponse<StudyWeekOutlook>>> GetUpcoming(CancellationToken ct) =>
-        ForLearner(userId => service.GetUpcomingAsync(userId, ct));
-
-    [HttpPost("next-week/preview")]
-    public Task<ActionResult<ApiResponse<StudyWeekOutlook>>> PreviewUpcoming(PrepareStudyWeekRequest request, CancellationToken ct) =>
-        ForLearner(userId => service.PrepareUpcomingAsync(userId, request, save: false, ct));
-
-    [HttpPost("next-week")]
-    public Task<ActionResult<ApiResponse<StudyWeekOutlook>>> PrepareUpcoming(PrepareStudyWeekRequest request, CancellationToken ct) =>
-        ForLearner(userId => service.PrepareUpcomingAsync(userId, request, save: true, ct));
+    [HttpGet("activity-history")]
+    public Task<ActionResult<ApiResponse<StudyActivityHistory>>> GetActivityHistory([FromQuery] string range, CancellationToken ct) =>
+        ForLearner(userId => service.GetActivityHistoryAsync(userId, range, ct));
 
     [HttpPost("sync")]
     public Task<ActionResult<ApiResponse<StudyPlanDashboard>>> Sync(CancellationToken ct) =>

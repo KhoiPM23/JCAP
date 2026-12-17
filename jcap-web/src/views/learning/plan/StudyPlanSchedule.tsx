@@ -219,6 +219,8 @@ export function TaskEditDialog({ edit, budget, week, today, busy, error, onSave,
   const minutesAfterChange = (day: StudyDay) => day.tasks
     .filter(entry => entry.status !== 'skipped' && entry.status !== 'carried')
     .reduce((sum, entry) => sum + entry.estimatedMinutes, task?.estimatedMinutes ?? option?.estimatedMinutes ?? 0);
+  const moveTotal = edit.action === 'move' && destination ? minutesAfterChange(destination) : null;
+  const formatMinutes = (value: number) => value.toLocaleString('vi-VN') + ' phút';
   const addSummary = edit.action === 'add' && option && destination && (
     <p aria-live="polite">Sau khi thêm: {minutesAfterChange(destination)} phút · mục tiêu {budget} phút</p>
   );
@@ -251,14 +253,17 @@ export function TaskEditDialog({ edit, budget, week, today, busy, error, onSave,
         <p className="sp-dialog-item">{edit.action === 'add' ? dayLabel(edit.date, { weekday: 'long', day: 'numeric', month: 'numeric' }) : task?.title}</p>
         <p className={choosesActivity ? "sp-picker-help" : undefined}>{label.help}</p>
         {edit.action === 'move' && (
-          <label className="sp-field"><span>Ngày mới</span>
-            {choices.length ? <select value={date} disabled={busy} onChange={event => setDate(event.target.value)}>
+          <div className="sp-field">
+            <label htmlFor="sp-move-date">Dời bài sang ngày</label>
+            {choices.length ? <select id="sp-move-date" value={date} disabled={busy} onChange={event => setDate(event.target.value)}>
               {choices.map(day => <option key={day.date} value={day.date}>
-                {dayLabel(day.date, { weekday: 'long', day: 'numeric', month: 'numeric' })} · {minutesAfterChange(day)} phút{!mobile && ` · mục tiêu ${budget} phút`}
+                {dayLabel(day.date, { weekday: 'long', day: 'numeric', month: 'numeric' })}
               </option>)}
             </select> : <small>Tuần này không còn ngày phù hợp.</small>}
-            {mobile && destination && <small aria-live="polite">Sau khi dời: {minutesAfterChange(destination)} phút · mục tiêu {budget} phút</small>}
-          </label>
+            {moveTotal !== null && <div aria-live="polite" aria-atomic="true">
+              <p>Sau khi dời bài, tổng thời gian học dự kiến của ngày này là <strong>{formatMinutes(moveTotal)}</strong>.</p>
+            </div>}
+          </div>
         )}
         {choosesActivity && <StudyPlanActivityPicker kind={kind} selected={option?.key ?? ''} disabled={busy}
           onKind={value => { setKind(value); setOption(null); }} onSelect={setOption} />}

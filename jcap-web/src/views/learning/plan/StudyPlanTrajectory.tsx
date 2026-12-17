@@ -1,174 +1,109 @@
 import { useState } from 'react';
-import { Button, Icon, SegmentedControl } from '../../../components/jcap';
-import type { StudyPlanTrajectoryData, StudyTrajectoryDay, StudyTrajectorySkill } from '../../../types/studyPlan';
+import { Button } from '../../../components/jcap';
 import { useLearningResource } from '../LearningShared';
-import { activities, dayLabel, shortDate, weekdays } from './studyPlanPresentation';
+import { dayLabel } from './studyPlanPresentation';
 
-const periods = [4, 8, 12].map(value => ({ value: String(value), label: `${value} tuần` }));
-const viNumber = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 });
+const ranges = [
+  ['all', 'Từ khi bắt đầu dùng app'],
+  ['year', '1 năm gần nhất'],
+  ['six-months', '6 tháng gần nhất'],
+  ['three-months', '3 tháng gần nhất'],
+  ['month', '1 tháng gần nhất'],
+] as const;
 
-export function StudyPlanTrajectory({ onOpenWeek }: { onOpenWeek: (date: string) => void }) {
-  const [period, setPeriod] = useState('4');
-  const [chosenDate, setChosenDate] = useState('');
-  const [skill, setSkill] = useState('quiz');
-  const { data, loading, error, reload } = useLearningResource<StudyPlanTrajectoryData>(`plan/trajectory?weeks=${period}`);
-  const picked = data?.calendar.find(day => day.date === chosenDate) ?? data?.calendar[data.calendar.length - 1];
-  const scored = data?.skills.filter(item => item.scoreSamples > 0) ?? [];
-  const focusedSkill = scored.find(item => item.kind === skill) ?? scored[0];
+interface ActivityHistory {
+  from: string;
+  through: string;
+  unit: 'day' | 'week' | 'month';
+  buckets: { startsOn: string; sessions: number }[];
+}
+
+export function StudyPlanTrajectory() {
+  const [range, setRange] = useState<string>('all');
+  const { data, loading, error, reload } = useLearningResource<ActivityHistory>(`plan/activity-history?range=${range}`);
+  const dateLabel = (date: string) => dayLabel(date, { day: 'numeric', month: 'numeric', year: 'numeric' });
 
   return (
-    <section className="sp-trajectory" aria-labelledby="sp-trajectory-title">
-      <header className="sp-trajectory-intro">
+    <section className="sp-agenda" aria-labelledby="sp-process-title">
+      <header className="sp-section-header">
         <div>
-          <h2 id="sp-trajectory-title">Tiến độ theo thời gian</h2>
-          {data && <p>{dayLabel(data.from, { day: 'numeric', month: 'numeric', year: 'numeric' })} – {dayLabel(data.through, { day: 'numeric', month: 'numeric', year: 'numeric' })}</p>}
+          <h2 id="sp-process-title">Hoạt động học tập</h2>
+          <p>Số buổi luyện đã lưu từ Hội thoại AI, Shadowing, Flashcard và Quiz.</p>
         </div>
-        <SegmentedControl ariaLabel="Khoảng xem tiến độ" options={periods} value={period} onChange={value => {
-          setPeriod(value);
-          setChosenDate('');
-        }} />
+        <label className="sp-field sp-process-filter">
+          <span>Khoảng thời gian</span>
+          <select value={range} onChange={event => setRange(event.target.value)}>
+            {ranges.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </label>
       </header>
-      {loading && <p className="sp-loading" role="status">Đang tổng hợp tiến độ…</p>}
-      {error && <div className="sp-error-panel" role="alert"><p>{error.message}</p>
-        <Button variant="ghost" onClick={reload}>Thử lại</Button></div>}
-      {data && <>
-        <div className="sp-trajectory-metrics lc-paper">
-          <TrajectoryMetric icon="task_alt" value={`${data.completed}/${data.planned}`} label="Việc trong lịch đã hoàn thành" />
-          <TrajectoryMetric icon="event_available" value={String(data.activeDays)} label="Ngày có luyện tập" />
-          <TrajectoryMetric icon="local_fire_department" value={`${data.currentWeekStreak} tuần`} label={`Chuỗi học hiện tại · dài nhất ${data.bestWeekStreak}`} />
-          <TrajectoryMetric icon="insights" value={String(data.totalPracticeSessions)} label="Buổi luyện đã lưu" />
-        </div>
-
-        {data.targetDate && <TargetDate target={data.targetDate} today={data.through} />}
-
-        <section className="sp-agenda" aria-labelledby="sp-learning-calendar">
-          <header className="sp-section-header"><div>
-            <h2 id="sp-learning-calendar">Lịch hoạt động</h2>
-            <p>Bấm một ngày để xem việc đã hoàn thành và số buổi luyện đã lưu.</p>
-          </div></header>
-          <ActivityCalendar data={data} picked={picked} onPick={setChosenDate} />
-        </section>
-
-        <section className="sp-agenda" aria-labelledby="sp-week-comparison">
-          <header className="sp-section-header"><div>
-            <h2 id="sp-week-comparison">Các tuần học</h2>
-            <p>Mở lại lịch của từng tuần để xem những việc đã hoàn thành, bỏ qua hoặc chuyển tiếp.</p>
-          </div></header>
-          <ul className="sp-week-comparison">
-            {[...data.timeline].reverse().map(week => (
-              <li key={week.startsOn}>
-                <div>
-                  <strong>Tuần {shortDate(week.startsOn)}{week.isCurrent ? ' · hiện tại' : ''}</strong>
-                  <small>{week.activeDays} ngày luyện · {week.practiceSessions} buổi đã lưu
-                    {week.carried > 0 && <> · {week.carried} việc đã chuyển</>}
-                    {week.skipped > 0 && <> · {week.skipped} việc bỏ qua</>}</small>
-                </div>
-                <div>
-                  <span>{week.completed}/{week.planned}</span>
-                  <progress aria-label={`Hoàn thành tuần ${shortDate(week.startsOn)}`} max={Math.max(1, week.planned)} value={week.completed} />
-                </div>
-                {week.planned + week.skipped > 0 && <Button size="sm" variant="ghost" onClick={() => onOpenWeek(week.startsOn)}>Mở lịch</Button>}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="sp-agenda" aria-labelledby="sp-trajectory-skills">
-          <header className="sp-section-header"><div>
-            <h2 id="sp-trajectory-skills">Theo hoạt động</h2>
-            <p>Kết quả đã lưu trong và ngoài kế hoạch đều được tính vào số buổi và điểm trung bình.</p>
-          </div></header>
-          <ul className="sp-trajectory-skills">
-            {data.skills.map(item => (
-              <li key={item.kind}><Icon name={activities[item.kind].icon} size={21} className="sp-heading-icon" />
-                <span><strong>{activities[item.kind].name}</strong>
-                  <small>{item.completed}/{item.planned} việc trong lịch
-                    {item.practiceSessions > 0 && <> · {item.practiceSessions} buổi đã lưu</>}</small></span>
-                <span>{item.averageScore == null ? '—' : `${viNumber.format(item.averageScore)}/100`}</span>
-              </li>
-            ))}
-          </ul>
-          {focusedSkill ? <div className="sp-trajectory-score">
-            <label className="sp-field">
-              <span>Xu hướng điểm</span>
-              <select value={focusedSkill.kind} onChange={event => setSkill(event.target.value)}>
-                {scored.map(item => <option key={item.kind} value={item.kind}>{activities[item.kind].name}</option>)}
-              </select>
-            </label>
-            <ScoreChart skill={focusedSkill} />
-          </div> : <p className="sp-empty-inline">Chưa có kết quả chấm điểm trong khoảng thời gian này.</p>}
-        </section>
-
-        {data.focus && <aside className="sp-next-focus">
-          <Icon name="target" size={26} />
-          <div><h2>Nên luyện thêm {activities[data.focus.kind].name}</h2><p>{data.focus.reason}</p></div>
-        </aside>}
+      {loading && <p className="sp-loading" role="status">Đang tổng hợp hoạt động…</p>}
+      {error && <div className="sp-error-panel" role="alert">
+        <p>{error.message}</p>
+        <Button variant="ghost" onClick={reload}>Thử lại</Button>
+      </div>}
+      {data && !loading && !error && <>
+        <p className="sp-notebook-note">{dateLabel(data.from)} – {dateLabel(data.through)}</p>
+        {data.buckets.some(bucket => bucket.sessions > 0) ? (
+          <ActivityLineChart key={range} data={data} />
+        ) : <p className="sp-empty-inline">Chưa có buổi luyện nào trong khoảng này.</p>}
       </>}
     </section>
   );
 }
 
-function TrajectoryMetric({ icon, value, label }: { icon: string; value: string; label: string }) {
-  return <div className="sp-metric"><Icon name={icon} size={21} /><strong>{value}</strong><span>{label}</span></div>;
-}
+function ActivityLineChart({ data }: { data: ActivityHistory }) {
+  const [pickedDate, setPickedDate] = useState<string>();
+  const max = Math.max(1, ...data.buckets.map(bucket => bucket.sessions));
+  const step = Math.max(1, Math.ceil(max / 4));
+  const ceiling = 4 * step;
+  const points = data.buckets.map((bucket, index) => ({
+    ...bucket,
+    x: data.buckets.length === 1 ? 50 : 2 + (index * 96) / (data.buckets.length - 1),
+    y: 100 - (bucket.sessions * 100) / ceiling,
+    label: data.unit === 'month'
+      ? dayLabel(bucket.startsOn, { month: 'numeric', year: 'numeric' })
+      : dayLabel(bucket.startsOn, { day: 'numeric', month: 'numeric' }),
+  }));
+  const ticks = [0, 1, 2, 3, 4];
+  const timeTicks = [...new Set(ticks.map(tick => Math.round(tick * (points.length - 1) / 4)))]
+    .map(index => points[index]);
+  const picked = points.find(point => point.startsOn === pickedDate);
+  const periodLabel = { day: 'Ngày', week: 'Tuần bắt đầu từ', month: 'Tháng' }[data.unit];
 
-function TargetDate({ target, today }: { target: string; today: string }) {
-  const days = Math.round((Date.parse(target) - Date.parse(today)) / 86400000);
-  return <p className="sp-trajectory-target">
-    <Icon name="flag" size={22} /> Ngày mục tiêu {dayLabel(target, { day: 'numeric', month: 'numeric', year: 'numeric' })}
-    <strong>{days > 0 ? `Còn ${days} ngày` : days === 0 ? 'Hôm nay' : `Đã qua ${Math.abs(days)} ngày`}</strong>
-  </p>;
-}
-
-function ActivityCalendar({ data, picked, onPick }: {
-  data: StudyPlanTrajectoryData; picked?: StudyTrajectoryDay; onPick: (date: string) => void;
-}) {
-  return <div className="sp-activity-calendar">
-    <div className="sp-activity-grid">
-      <div className="sp-calendar-label" aria-hidden="true">Tuần</div>
-      {weekdays.map(day => <div className="sp-calendar-label" key={day} aria-hidden="true">{day}</div>)}
-      {data.timeline.map((week, index) => {
-        const days = data.calendar.slice(index * 7, index * 7 + 7);
-        return <CalendarWeek key={week.startsOn} startsOn={week.startsOn} days={days} picked={picked?.date} onPick={onPick} />;
-      })}
-    </div>
-    {picked && <div className="sp-calendar-picked" aria-live="polite">
-      <strong>{dayLabel(picked.date, { weekday: 'long', day: 'numeric', month: 'numeric' })}</strong>
-      <span>{picked.completed} việc đã xong · {picked.practiceSessions} buổi luyện đã lưu</span>
-    </div>}
-  </div>;
-}
-
-function CalendarWeek({ startsOn, days, picked, onPick }: {
-  startsOn: string; days: StudyTrajectoryDay[]; picked?: string; onPick: (date: string) => void;
-}) {
-  return <>
-    <div className="sp-calendar-week">{shortDate(startsOn)}</div>
-    {Array.from({ length: 7 }, (_, index) => {
-      const day = days[index];
-      return day ? (
-        <button type="button" key={day.date} aria-pressed={day.date === picked}
-          aria-label={`${shortDate(day.date)}: ${day.completed} việc đã xong, ${day.practiceSessions} buổi luyện`}
-          data-active={day.completed + day.practiceSessions > 0 || undefined} onClick={() => onPick(day.date)}>
-          {day.date.slice(-2)}
-        </button>
-      ) : <span className="sp-calendar-future" key={`future-${index}`} aria-hidden="true">·</span>;
-    })}
-  </>;
-}
-
-function ScoreChart({ skill }: { skill: StudyTrajectorySkill }) {
   return (
-    <div className="sp-score-chart" aria-label={`Điểm trung bình ${activities[skill.kind].name} từng tuần`}>
-      <ul>
-        {skill.scores.map(point => (
-          <li key={point.week} title={point.average == null ? 'Chưa có điểm' : `${point.count} lượt có điểm`}
-            aria-label={`Tuần ${shortDate(point.week)}: ${point.average == null ? 'chưa có điểm' : `${viNumber.format(point.average)}/100 từ ${point.count} lượt`}`}>
-            <span>{point.average == null ? '—' : viNumber.format(point.average)}</span>
-            <div aria-hidden="true"><i style={{ height: `${point.average ?? 0}%` }} /></div>
-            <small>{shortDate(point.week)}</small>
-          </li>
-        ))}
+    <div className="sp-process-line">
+      <p className="sp-process-axis-title">Số buổi luyện đã lưu</p>
+      <div className="sp-process-scale" aria-hidden="true">
+        {[...ticks].reverse().map(tick => <span key={tick}>{tick * step}</span>)}
+      </div>
+      <div className="sp-process-plot">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {ticks.map(tick => <line key={tick} x1="0" x2="100" y1={tick * 25} y2={tick * 25}
+            vectorEffect="non-scaling-stroke" />)}
+          {timeTicks.map(point => <line className="sp-process-time-grid" key={point.startsOn}
+            x1={point.x} x2={point.x} y1="0" y2="100" vectorEffect="non-scaling-stroke" />)}
+          <polyline points={points.map(point => point.x + ',' + point.y).join(' ')}
+            vectorEffect="non-scaling-stroke" />
+        </svg>
+        {points.map(point => <button key={point.startsOn} type="button" className="sp-process-point"
+          aria-label={periodLabel + ' ' + point.label + ', ' + point.sessions + ' buổi luyện'}
+          aria-pressed={point === picked} onClick={() => setPickedDate(point.startsOn)}
+          style={{ left: point.x + '%', top: point.y + '%' }} />)}
+      </div>
+      <div className="sp-process-dates" aria-hidden="true">
+        {timeTicks.map((point, index) => <span key={point.startsOn}
+          data-edge={timeTicks.length === 1 ? undefined : index === 0 ? 'start' : index === timeTicks.length - 1 ? 'end' : undefined}
+          style={{ left: point.x + '%' }}>{point.label}</span>)}
+      </div>
+      <div className="sp-process-caption">
+        <span>{periodLabel === 'Tuần bắt đầu từ' ? 'Mốc bắt đầu tuần' : 'Thời gian theo ' + periodLabel.toLowerCase()}</span>
+        <p aria-live="polite">{picked
+          ? <>{periodLabel} {picked.label} · <strong>{picked.sessions} buổi luyện</strong></>
+          : 'Chạm hoặc bấm vào một điểm để xem số buổi luyện tại mốc đó.'}</p>
+      </div>
+      <ul className="sr-only" aria-label="Số buổi luyện theo thời gian">
+        {points.map(point => <li key={point.startsOn}>{point.label} · {point.sessions} buổi</li>)}
       </ul>
     </div>
   );

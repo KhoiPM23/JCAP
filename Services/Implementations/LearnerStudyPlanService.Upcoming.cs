@@ -92,19 +92,8 @@ public sealed partial class LearnerStudyPlanService
                 continue;
             }
 
-            var copy = new LearnerStudyTask
-            {
-                Id = Guid.NewGuid(), WeekId = week.Id, ScheduledOn = date.Value, OriginallyScheduledOn = task.OriginallyScheduledOn,
-                EligibleFrom = StartUtc(date.Value), EditedAt = now
-            };
-            var activity = options?.Single() ?? new PlannedActivity(
-                task.Kind, task.Title, task.Reason, task.Level, task.ContentId, task.UsesRecommendation);
-            AssignActivity(copy, activity with { Reason = $"Luyện bù việc từng lên lịch ngày {task.ScheduledOn:dd/MM}." });
-            copy.Changes.Add(new LearnerStudyTaskChange
-            {
-                Id = Guid.NewGuid(), TaskId = copy.Id, Action = CarriedInAction, Detail = copy.Reason, ChangedAt = now
-            });
-            week.Tasks.Add(copy);
+            AddCarryOver(week, task, date.Value, now, options?.Single() ?? new PlannedActivity(
+                task.Kind, task.Title, task.Reason, task.Level, task.ContentId, task.UsesRecommendation));
             placed.Add(task.Id);
 
             if (save)
@@ -150,6 +139,50 @@ public sealed partial class LearnerStudyPlanService
             backlog.Where(task => !save || !placed.Contains(task.Id))
                 .Select(task => new StudyCarryOverTask(task.Id, task.Kind, task.Title, task.Level, task.ScheduledOn, task.EstimatedMinutes)).ToList(),
             placed, unplaced);
+    }
+
+    private static void AddCarryOver(LearnerStudyWeek week, LearnerStudyTask task, DateOnly date, DateTime now, PlannedActivity activity)
+    {
+        var copy = new LearnerStudyTask
+        {
+            Id = Guid.NewGuid(), WeekId = week.Id, ScheduledOn = date, OriginallyScheduledOn = task.OriginallyScheduledOn,
+            EligibleFrom = StartUtc(date), EditedAt = now
+        };
+        AssignActivity(copy, activity with { Reason = $"Luyện bù việc từng lên lịch ngày {task.ScheduledOn:dd/MM}." });
+        copy.Changes.Add(new LearnerStudyTaskChange
+        {
+            Id = Guid.NewGuid(), TaskId = copy.Id, Action = CarriedInAction, Detail = copy.Reason, ChangedAt = now
+        });
+        week.Tasks.Add(copy);
+    }
+
+    private async Task<bool> CarryOverAsync(LearnerStudyPlan plan, LearnerStudyWeek week, LearnerStudyWeek? previous,
+        DateOnly today, DateTime now, CancellationToken ct)
+    {
+        if (previous == null) return false;
+        var changed = false;
+        foreach (var task in previous.Tasks.Where(task => IsUnfinished(task) && task.OriginallyScheduledOn >= previous.StartsOn)
+            .OrderBy(task => task.ScheduledOn).ThenBy(task => task.Id))
+        {
+            var date = FindRoom(plan, week, today, task.EstimatedMinutes, task.Kind, task.ContentId);
+            if (date == null) continue;
+            var activity = new PlannedActivity(task.Kind, task.Title, task.Reason, task.Level, task.ContentId, task.UsesRecommendation);
+            if (task.ContentId is int id)
+            {
+                var options = await CatalogOptionsAsync(task.Kind, task.Level, null, id, ct);
+                if (options.Count == 0) continue;
+                activity = options[0];
+            }
+            AddCarryOver(week, task, date.Value, now, activity);
+            db.LearnerStudyTasks.Add(week.Tasks[^1]);
+            db.Set<LearnerStudyTaskChange>().Add(new LearnerStudyTaskChange
+            {
+                Id = Guid.NewGuid(), TaskId = task.Id, Action = CarriedOutAction, ChangedAt = now,
+                Detail = $"Tự chuyển sang ngày {date.Value:dd/MM/yyyy}."
+            });
+            changed = true;
+        }
+        return changed;
     }
 
     private async Task<List<LearnerStudyWeek>> LoadBacklogWeeksAsync(Guid planId, DateOnly today, CancellationToken ct, bool readOnly)

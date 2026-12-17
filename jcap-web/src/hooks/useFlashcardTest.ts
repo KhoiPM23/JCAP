@@ -19,7 +19,10 @@ import {
 } from '../components/flashcards/test/quizLogic';
 import type { FlashcardCardItem, FlashcardContentType } from '../types/flashcard';
 
+import { readDailyMode, type DailyMode } from '../components/flashcards/study/sessionLogic';
+
 export interface TestSource {
+  dailyMode?: DailyMode;
   isDemo: boolean;
   isBookmark: boolean;
   isRecommendation: boolean;
@@ -38,6 +41,7 @@ export function readTestSource(topicId: string, contentType: string, query: URLS
   const focus: TestSource['focus'] = isRecommendation && (kind === 'vocabulary' || kind === 'grammar') && Number.isSafeInteger(id) && id > 0
     ? { kind, id } : undefined;
   return {
+    dailyMode: isRecommendation ? readDailyMode(query) : undefined,
     isDemo,
     isBookmark,
     isRecommendation,
@@ -98,13 +102,13 @@ export function useFlashcardTest(source: TestSource) {
         setLevel(jlpt);
         setCards(list);
         setPool(source.isRecommendation ? list : [...list, ...fallback]);
-        setConfig(c => source.isRecommendation ? configureRecommendedQuiz(c, list) : { ...c, questionCount: count });
+        setConfig(c => source.isRecommendation ? configureRecommendedQuiz(c, list, source.dailyMode ? 15 : 10) : { ...c, questionCount: count });
       };
       if (source.isRecommendation) {
-        const result = await flashcardService.getRecommendedQuizCards(controller.signal, source.focus, source.selectedCards);
+        const result = await flashcardService.getRecommendedQuizCards(controller.signal, source.focus, source.selectedCards, source.dailyMode);
         if (!alive) return;
         if (result.success && Array.isArray(result.data)) {
-          const list = result.data.slice(0, 10);
+          const list = source.dailyMode ? result.data : result.data.slice(0, 10);
           const levels = [...new Set(list.map(card => card.jlptLevel))];
           const name = source.selectedCards ? 'Quiz theo mục đã chọn' : source.focus ? 'Quiz ôn một mục' : 'Quiz đề xuất';
           accept(name, levels.length === 1 ? levels[0] : 'N5 - N3', list, list.length);

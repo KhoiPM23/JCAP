@@ -7,6 +7,10 @@ public sealed record LearnerLearningRecommendations(
     LearnerPracticeRecommendations<LearnerScenarioRecommendation> Scenarios,
     LearnerPracticeRecommendations<LearnerShadowingRecommendation> Shadowing)
 {
+    public List<LearnerContentRecommendation> ChallengeVocabularies { get; init; } = [];
+    public List<LearnerContentRecommendation> ChallengeGrammars { get; init; } = [];
+    public DateOnly? Day { get; init; }
+    public string[] CompletedKeys { get; init; } = [];
     public string[] DeferredKeys { get; init; } = [];
     public int RecallItemCount { get; init; }
     public bool ResumeFlashcards { get; init; }
@@ -27,6 +31,7 @@ public sealed record LearnerContentRecommendation(
     List<string> MistakeSources,
     int OutstandingMistakes)
 {
+    public string ReasonKind { get; init; } = "review";
     [System.Text.Json.Serialization.JsonIgnore]
     public bool NeedsRecall { get; init; }
 }
@@ -34,7 +39,7 @@ public sealed record LearnerContentRecommendation(
 public sealed record LearnerPracticeRecommendations<T>(
     string BaseLevel,
     LearnerPracticeSuggestionList<T> Consolidate,
-    LearnerPracticeSuggestionList<T> Standard,
+    [property: System.Text.Json.Serialization.JsonIgnore] LearnerPracticeSuggestionList<T> Standard,
     LearnerPracticeSuggestionList<T> Challenge);
 
 public sealed record LearnerPracticeSuggestionList<T>(string Level, List<T> Items);

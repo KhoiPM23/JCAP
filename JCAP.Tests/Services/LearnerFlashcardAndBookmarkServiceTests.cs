@@ -109,6 +109,31 @@ public class LearnerFlashcardAndBookmarkServiceTests
 
 
     [Fact]
+    public async Task DailyQuizAndStudyUseTheSelectedLevelsSnapshotEvenWithoutMistakes()
+    {
+        using var db = CreateInMemoryContext();
+        await SeedTestEntitiesAsync(db);
+        db.Grammars.Add(new Grammar { Id = 203, Pattern = "そうです", Meaning = "Có vẻ", JLPTLevel = "N4" });
+        await db.SaveChangesAsync();
+        const string learner = "learner-1";
+        var service = CreateFlashcardService(db);
+        var page = await new LearningRecommendationService(db).GetDailyAsync(learner, DateTimeOffset.UtcNow, default);
+        Assert.Equal(0, page.PendingItemCount);
+        var quiz = await service.GetRecommendedQuizCardsAsync(learner, default, dailyMode: "consolidate");
+        Assert.Equal(3, quiz.Count);
+        Assert.Contains(quiz, c => page.Grammars.Any(g => g.Id == c.ItemId));
+        Assert.All(quiz, c => Assert.Equal("N5", c.JLPTLevel));
+        var hardQuiz = await service.GetRecommendedQuizCardsAsync(learner, default, dailyMode: "challenge");
+        Assert.Equal(203, Assert.Single(hardQuiz).ItemId);
+        var request = new StartFlashcardSessionRequestDto { SourceType = FlashcardSessionSource.Recommendation, DailyMode = "consolidate" };
+        var study = await service.StartSessionAsync(learner, request);
+        Assert.Equal(quiz.Select(c => c.ItemId), study.Data!.Cards.Select(c => c.ItemId));
+        request.DailyMode = "challenge";
+        var hardStudy = await service.StartSessionAsync(learner, request);
+        Assert.Equal(203, Assert.Single(hardStudy.Data!.Cards).ItemId);
+    }
+
+    [Fact]
     public async Task RecommendedSessionKeepsItsTenCardsWhenResumedAndRejectsOtherItems()
     {
         using var db = CreateInMemoryContext();

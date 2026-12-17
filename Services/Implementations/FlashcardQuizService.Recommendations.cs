@@ -7,7 +7,7 @@ namespace JCAP.Services.Implementations;
 
 public partial class FlashcardQuizService
 {
-    internal const int RecommendationQuestionLimit = 10;
+    internal const int RecommendationQuestionLimit = 15;
 
     private Task<FlashcardQuizAttempt?> FindSubmittedAttemptAsync(string userId, Guid submissionId) =>
         _db.FlashcardQuizAttempts.AsNoTracking()

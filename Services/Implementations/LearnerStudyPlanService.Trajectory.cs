@@ -7,6 +7,46 @@ public sealed partial class LearnerStudyPlanService
 {
     private static readonly string[] ScoredActivities = ["quiz", "conversation", "shadowing"];
 
+    public async Task<StudyActivityHistory> GetActivityHistoryAsync(string userId, string range, CancellationToken ct)
+    {
+        var today = LocalDate(clock.GetUtcNow().UtcDateTime);
+        var from = range switch
+        {
+            "all" => LocalDate(await db.Users.Where(user => user.Id == userId)
+                .Select(user => user.CreatedAt).SingleAsync(ct)),
+            "year" => today.AddYears(-1).AddDays(1),
+            "six-months" => today.AddMonths(-6).AddDays(1),
+            "three-months" => today.AddMonths(-3).AddDays(1),
+            "month" => today.AddMonths(-1).AddDays(1),
+            _ => throw StudyPlanError.Invalid("Khoảng thời gian không hợp lệ.")
+        };
+        if (from > today) from = today;
+        var unit = range switch { "month" => "day", "three-months" => "week", _ => "month" };
+        DateOnly BucketStart(DateOnly date) => unit switch
+        {
+            "day" => date,
+            "week" => Monday(date),
+            _ => new DateOnly(date.Year, date.Month, 1)
+        };
+
+        var kinds = new HashSet<string>(ScoredActivities, StringComparer.Ordinal) { "flashcard" };
+        var queryFrom = range == "all" ? new DateTime(1900, 1, 1, 0, 0, 0, DateTimeKind.Utc) : StartUtc(from);
+        var practice = await ReadActivityAsync(userId, queryFrom, StartUtc(today.AddDays(1)), kinds, ct);
+        if (range == "all" && practice.Count > 0)
+        {
+            var firstPractice = LocalDate(practice.Min(entry => entry.At));
+            if (firstPractice < from) from = firstPractice;
+        }
+        var counts = practice.ToLookup(entry => BucketStart(LocalDate(entry.At)));
+        var buckets = new List<StudyActivityBucket>();
+        for (var date = BucketStart(from); date <= today;)
+        {
+            buckets.Add(new(date, counts[date].Count()));
+            date = unit switch { "day" => date.AddDays(1), "week" => date.AddDays(7), _ => date.AddMonths(1) };
+        }
+        return new(from, today, unit, buckets);
+    }
+
     public async Task<StudyPlanTrajectory> GetTrajectoryAsync(string userId, int period, CancellationToken ct)
     {
         if (period is not (4 or 8 or 12))

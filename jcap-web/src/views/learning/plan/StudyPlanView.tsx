@@ -8,7 +8,6 @@ import { StudyPlanPreferencesForm } from './StudyPlanPreferencesForm';
 import { StudyPlanSchedule, TaskEditDialog, type TaskChangeInput, type TaskEdit } from './StudyPlanSchedule';
 import { StudyPlanReport } from './StudyPlanReport';
 import { StudyPlanNotebook } from './StudyPlanNotebook';
-import { StudyPlanUpcoming } from './StudyPlanUpcoming';
 import { StudyPlanTrajectory } from './StudyPlanTrajectory';
 import { goals, shortDate, weekDate } from './studyPlanPresentation';
 import { usePhoneViewport } from '../../../hooks/usePhoneViewport';
@@ -16,17 +15,17 @@ import './studyPlan.css';
 
 const sections = [
   { id: 'schedule', label: 'Lịch học', icon: 'calendar_month' },
-  { id: 'upcoming', label: 'Tuần tới', icon: 'event_upcoming' },
   { id: 'notebook', label: 'Sổ lỗi', icon: 'edit_note' },
-  { id: 'report', label: 'Tổng kết tuần', short: 'Tổng kết', icon: 'bar_chart' },
-  { id: 'trajectory', label: 'Tiến độ dài hạn', short: 'Tiến độ', icon: 'monitoring' },
+  { id: 'report', label: 'Tổng kết tuần', icon: 'bar_chart' },
+  { id: 'trajectory', label: 'Tổng kết quá trình', icon: 'monitoring' },
 ] as const;
 
 export function StudyPlanView() {
   const mobile = usePhoneViewport();
   const [search, setSearch] = useSearchParams();
   const viewedWeek = weekDate(search.get('week'));
-  const active = sections.find(section => section.id === search.get('tab'))?.id ?? 'schedule';
+  const requestedTab = search.get('tab');
+  const active = sections.find(section => section.id === requestedTab)?.id ?? 'schedule';
   const [data, setData] = useState<StudyPlanDashboard | null>(null);
   const [selectedDate, setSelectedDate] = useState('');
   const [loading, setLoading] = useState(true);
@@ -82,6 +81,8 @@ export function StudyPlanView() {
   function updateLocation(key: 'week' | 'tab', value: string) {
     setSearch(current => {
       const next = new URLSearchParams(current);
+      if (next.get('tab') === 'upcoming') next.delete('tab');
+      if (key === 'tab' && next.get('week') === 'next') next.delete('week');
       if (value) next.set(key, value);
       else next.delete(key);
       return next;
@@ -160,7 +161,7 @@ export function StudyPlanView() {
     <div className="study-plan" aria-busy={loading}>
       <header className="sp-hero">
         <div className="sp-hero-content">
-          <h1>Kế hoạch học <span lang="ja">学習計画</span></h1>
+          <h1>Tự học theo kế hoạch <span lang="ja">学習計画</span></h1>
           {prefs ? (
             <p><strong>{goals[prefs.goal].title}</strong>{!mobile && ' · '}{prefs.targetLevel} · {prefs.minutesPerDay} phút/ngày
               {prefs.targetDate && <> · Mục tiêu {shortDate(prefs.targetDate)}</>}</p>
@@ -185,7 +186,7 @@ export function StudyPlanView() {
           {prefs && !viewedWeek && <Button variant="ghost" icon="sync" aria-label="Cập nhật tiến độ" disabled={loading || busy}
             onClick={() => void refresh()}>{!mobile && 'Cập nhật tiến độ'}</Button>}
           {!prefs && <Link to="/learning/recommendations" className="jc-btn jc-btn--ghost sp-action-link">
-            <Icon name="lightbulb" size={18} /> Đề xuất luyện tập</Link>}
+            <Icon name="lightbulb" size={18} /> Đề xuất nội dung</Link>}
         </div>
       </header>
 
@@ -220,19 +221,12 @@ export function StudyPlanView() {
             {sections.map(section => (
               <button key={section.id} type="button" onClick={() => updateLocation('tab', section.id === 'schedule' ? '' : section.id)}
                 aria-label={section.label} aria-current={active === section.id ? 'page' : undefined} disabled={busy}>
-                <Icon name={section.icon} size={19} /> {'short' in section ? <><span className="sp-long">{section.label}</span><span className="sp-short">{section.short}</span></> : section.label}
+                <Icon name={section.icon} size={19} /> {section.label}
               </button>
             ))}
           </nav>
+          {active === 'trajectory' && <StudyPlanTrajectory />}
           {active === 'notebook' && <StudyPlanNotebook />}
-          {active === 'upcoming' && prefs.pausedThrough && (
-            <p className="sp-empty-inline">Tiếp tục kế hoạch để chuẩn bị lịch tuần tới.</p>
-          )}
-          {active === 'upcoming' && !prefs.pausedThrough && <StudyPlanUpcoming onSaved={() => void refresh(true)} />}
-          {active === 'trajectory' && <StudyPlanTrajectory onOpenWeek={date => {
-            setSelectedDate('');
-            setSearch(date === data.currentWeek ? {} : { week: date });
-          }} />}
           {(active === 'schedule' || active === 'report') && (
             <>
               <div className="sp-week-toolbar">
