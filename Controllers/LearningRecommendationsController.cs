@@ -15,8 +15,8 @@ public sealed class LearningRecommendationsController(LearningRecommendationServ
 {
     [HttpGet]
     public Task<ActionResult<ApiResponse<LearnerLearningRecommendations>>> GetRecommendations(
-        CancellationToken cancellationToken) =>
-        ForLearner(userId => service.GetPageAsync(userId, clock.GetUtcNow(), cancellationToken));
+        CancellationToken cancellationToken, [FromQuery] uint round = 0) =>
+        ForLearner(userId => service.GetPageAsync(userId, clock.GetUtcNow(), cancellationToken, round));
 
     [HttpPut("deferred/{key}")]
     public Task<ActionResult<ApiResponse<bool>>> Defer(string key, CancellationToken cancellationToken)

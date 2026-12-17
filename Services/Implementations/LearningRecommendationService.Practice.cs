@@ -96,17 +96,18 @@ public sealed partial class LearningRecommendationService
         };
     }
 
-    private LearnerPracticeRecommendations<T> GroupPracticeSuggestions<T>(int baseRank, List<PracticeCandidate<T>> eligible)
+    private LearnerPracticeRecommendations<T> GroupPracticeSuggestions<T>(int baseRank, List<PracticeCandidate<T>> eligible,
+        RecommendationWindow window, string kind)
     {
         return new(
             PracticeLevel(baseRank),
-            PickPracticeSuggestions(eligible, Math.Max(1, baseRank - 1), maxRank: baseRank),
-            PickPracticeSuggestions(eligible, baseRank),
-            PickPracticeSuggestions(eligible, Math.Min(3, baseRank + 1), minRank: baseRank));
+            PickPracticeSuggestions(eligible, window, kind, Math.Max(1, baseRank - 1), maxRank: baseRank),
+            PickPracticeSuggestions(eligible, window, kind, baseRank),
+            PickPracticeSuggestions(eligible, window, kind, Math.Min(3, baseRank + 1), minRank: baseRank));
     }
 
     private LearnerPracticeSuggestionList<T> PickPracticeSuggestions<T>(
-        List<PracticeCandidate<T>> eligible, int desiredRank, int minRank = 1, int maxRank = 3)
+        List<PracticeCandidate<T>> eligible, RecommendationWindow window, string kind, int desiredRank, int minRank = 1, int maxRank = 3)
     {
         var matching = eligible.Where(item => item.Rank == desiredRank).ToList();
         if (matching.Count == 0)
@@ -122,7 +123,7 @@ public sealed partial class LearningRecommendationService
         var ids = matching.Select(item => item.Id).Distinct().Order().ToArray();
         var dailyOrder = ids.Select((id, index) => (id, index))
             .ToDictionary(pair => pair.id, pair => (pair.index + day) % ids.Length);
-        var ordered = matching
+        var ordered = matching.Where(item => window.IsVisible(kind, item.Id))
             .OrderBy(item => item.FocusPriority)
             .ThenByDescending(item => item.NeedsReview)
             .ThenByDescending(item => item.MatchingSentences)
@@ -131,11 +132,15 @@ public sealed partial class LearningRecommendationService
             .DistinctBy(item => item.Id)
             .ToList();
 
-        var selected = ordered.Take(PracticeSuggestionLimit).ToList();
-        if (selected.Count == PracticeSuggestionLimit && selected.All(item => item.ReasonKind == "review")
+        // Keep the related item in the first batch without losing the displaced review on refresh.
+        if (ordered.Count > PracticeSuggestionLimit && ordered.Take(PracticeSuggestionLimit).All(item => item.ReasonKind == "review")
             && ordered.FirstOrDefault(item => item.ReasonKind == "related") is { } related)
-            selected[^1] = related;
+        {
+            ordered.Remove(related);
+            ordered.Insert(PracticeSuggestionLimit - 1, related);
+        }
 
+        var selected = window.SelectPage(ordered, PracticeSuggestionLimit);
         return new(PracticeLevel(matching.Count == 0 ? desiredRank : matching[0].Rank),
             selected.Select(item => item.Suggestion).ToList());
     }

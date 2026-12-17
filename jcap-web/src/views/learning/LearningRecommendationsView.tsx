@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { SegmentedControl } from '../../components/jcap';
 import { Icon } from '../../components/jcap/Icon';
@@ -71,45 +71,66 @@ const practiceReasons = {
 type LoadState =
   | { status: 'loading' }
   | { status: 'error'; message: string }
-  | { status: 'ready'; items: LearningRecommendations };
+  | { status: 'ready'; items: LearningRecommendations; round: number };
+
+type RefreshState = 'idle' | 'pending' | 'done' | 'failed';
 
 export function LearningRecommendationsView() {
   const [state, setState] = useState<LoadState>({ status: 'loading' });
-  const [reloadKey, setReloadKey] = useState(0);
+  const [refreshState, setRefreshState] = useState<RefreshState>('idle');
+  const activeRequest = useRef<AbortController | null>(null);
+  const round = useRef(0);
+
+  const load = useCallback(async (advance = false) => {
+    activeRequest.current?.abort();
+    const request = new AbortController();
+    activeRequest.current = request;
+    const nextRound = round.current + (advance ? 1 : 0);
+    setRefreshState(advance ? 'pending' : 'idle');
+    try {
+      const path = nextRound ? `recommendations?round=${nextRound}` : 'recommendations';
+      const items = await getLearning<LearningRecommendations>(path, request.signal);
+      if (request.signal.aborted) return;
+      round.current = nextRound;
+      setState({ status: 'ready', items, round: nextRound });
+      if (advance) setRefreshState('done');
+    } catch (error) {
+      if (request.signal.aborted) return;
+      if (advance) setRefreshState('failed');
+      else setState({
+        status: 'error',
+        message: error instanceof Error ? error.message : 'Không tải được đề xuất luyện tập.',
+      });
+    }
+  }, []);
 
   useEffect(() => {
-    let request: AbortController;
-    function refresh() {
-      request?.abort();
-      request = new AbortController();
-      const signal = request.signal;
-      void getLearning<LearningRecommendations>('recommendations', signal)
-        .then(items => {
-          if (!signal.aborted) setState({ status: 'ready', items });
-        })
-        .catch((error: unknown) => {
-          if (!signal.aborted) setState({
-            status: 'error',
-            message: error instanceof Error ? error.message : 'Không tải được đề xuất luyện tập.',
-          });
-        });
-    }
+    if (refreshState !== 'done') return;
+    const timer = window.setTimeout(() => setRefreshState('idle'), 2200);
+    return () => window.clearTimeout(timer);
+  }, [refreshState]);
 
+  useEffect(() => {
+    const refresh = () => void load();
     refresh();
     let timer: number;
     function refreshAtMidnight() {
       const dayMs = 24 * 60 * 60 * 1000;
       const elapsed = (Date.now() + 7 * 60 * 60 * 1000) % dayMs;
-      timer = window.setTimeout(() => { refresh(); refreshAtMidnight(); }, dayMs - elapsed);
+      timer = window.setTimeout(() => {
+        round.current = 0;
+        refresh();
+        refreshAtMidnight();
+      }, dayMs - elapsed);
     }
     refreshAtMidnight();
     window.addEventListener('focus', refresh);
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener('focus', refresh);
-      request.abort();
+      activeRequest.current?.abort();
     };
-  }, [reloadKey]);
+  }, [load]);
 
   const suggestedQuestionCount = state.status === 'ready'
     ? Math.min(10, state.items.pendingItemCount ?? (state.items.vocabularies.length + state.items.grammars.length))
@@ -124,10 +145,7 @@ export function LearningRecommendationsView() {
     <div className="learning-recommendations lc-page" aria-busy={state.status === 'loading'}>
       <header className="lc-header">
         <h1>Đề xuất luyện tập <span lang="ja">おすすめの練習</span></h1>
-        {level && <span className="lr-mobile-level">Trình độ <LevelBadge level={level} /></span>}
-        <Link to="/learning/plan" className="jc-btn jc-btn--secondary lr-plan" title="Kế hoạch học">
-          <Icon name="calendar_month" size={18} /><span className="lr-plan-text">Kế hoạch học</span>
-        </Link>
+        {level && <div className="lr-toolbar"><PracticeModeSelector /></div>}
       </header>
 
       {state.status === 'loading' && <p role="status" className="text-sm text-sumi-muted">Đang tải đề xuất…</p>}
@@ -136,19 +154,14 @@ export function LearningRecommendationsView() {
           <p role="alert" className="m-0 mb-3 text-sm text-sumi">{state.message}</p>
           <button type="button" className="jc-btn jc-btn--ghost jc-btn--sm" onClick={() => {
             setState({ status: 'loading' });
-            setReloadKey(key => key + 1);
+            void load();
           }}>Thử lại</button>
         </div>
       )}
       {state.status === 'ready' && (
         <div className="lr-body">
-          {level && (
-            <div className="lr-toolbar">
-              <PracticeModeSelector />
-              <span>Trình độ hiện tại <LevelBadge level={level} /></span>
-            </div>
-          )}
-          <RecommendedActivities items={state.items} onRefresh={() => setReloadKey(key => key + 1)}>
+          <RecommendedActivities key={state.round} items={state.items} level={level}
+            refreshState={refreshState} onReload={load}>
             {(suggestedFlashcardCount > 0 || suggestedQuestionCount > 0) && (
               <nav className="lr-quick" aria-label="Ôn các mục đề xuất">
                 {suggestedFlashcardCount > 0 && (
@@ -174,9 +187,11 @@ export function LearningRecommendationsView() {
   );
 }
 
-function RecommendedActivities({ items, onRefresh, children }: {
+function RecommendedActivities({ items, level, refreshState, onReload, children }: {
   items: LearningRecommendations;
-  onRefresh: () => void;
+  level: string | null;
+  refreshState: RefreshState;
+  onReload: (advance?: boolean) => Promise<void>;
   children: React.ReactNode;
 }) {
   const [search] = useSearchParams();
@@ -217,7 +232,7 @@ function RecommendedActivities({ items, onRefresh, children }: {
     try {
       await deferRecommendation(pick.key);
       setNotice(`Đã để «${pick.title}» sang ngày mai.`);
-      onRefresh();
+      await onReload();
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Chưa thể để sau. Hãy thử lại.');
     } finally { setSaving(false); }
@@ -226,7 +241,17 @@ function RecommendedActivities({ items, onRefresh, children }: {
   return <>
     <div className="lr-feature lc-paper">
       <section className="lr-next" aria-labelledby="next-learning">
-        <h2 id="next-learning">Nên học tiếp</h2>
+        <div className="lr-next-header">
+          <h2 id="next-learning">Nên học tiếp</h2>
+          {level && <span className="lr-level"><span>Trình độ hiện tại</span> <LevelBadge level={level} /></span>}
+          <button type="button" className="jc-btn jc-btn--ghost jc-btn--sm lr-refresh"
+            disabled={saving || refreshState === 'pending'} onClick={() => void onReload(true)}
+            aria-label="Làm mới đề xuất" title="Cập nhật kết quả và tìm bài luyện khác">
+            <Icon name={refreshState === 'done' ? 'check' : 'refresh'} spin={refreshState === 'pending'} size={18} />
+            <span aria-live="polite">{refreshState === 'pending' ? 'Đang tải' : refreshState === 'done' ? 'Đã cập nhật' : 'Làm mới'}</span>
+          </button>
+        </div>
+        {refreshState === 'failed' && <p role="alert">Chưa thể làm mới đề xuất. Bạn có thể thử lại.</p>}
         {pick ? <>
           <h3 aria-live="polite">{pick.key.startsWith('vocabulary-') || pick.key.startsWith('grammar-')
             ? <JpText text={pick.title} /> : pick.title}</h3>
@@ -236,10 +261,10 @@ function RecommendedActivities({ items, onRefresh, children }: {
             <Link className="jc-btn jc-btn--primary" to={pick.to} state={pick.key.startsWith('scenario-') ? { scenarioListUrl: returnPath } : undefined}>
               <Icon name="play_arrow" size={19} fill />{pick.action}
             </Link>
-            {candidates.length > 1 && <button className="jc-btn jc-btn--secondary" disabled={saving} onClick={() => setChosen(candidates[(index + 1) % candidates.length].key)}>
+            {candidates.length > 1 && <button className="jc-btn jc-btn--secondary" disabled={saving || refreshState === 'pending'} onClick={() => setChosen(candidates[(index + 1) % candidates.length].key)}>
               <Icon name="swap_horiz" size={18} />Đổi bài
             </button>}
-            <button className="jc-btn jc-btn--ghost" disabled={saving} onClick={() => void defer()}>
+            <button className="jc-btn jc-btn--ghost" disabled={saving || refreshState === 'pending'} onClick={() => void defer()}>
               <Icon name="schedule" size={18} />Để sau
             </button>
           </div>
@@ -300,7 +325,7 @@ function PracticeSection({ kind, list, returnPath }: {
       {list.items.length === 0 ? (
         <p className="lr-empty">
           {scenario ? 'Hiện chưa có kịch bản phù hợp ở mức này.' : 'Hiện chưa có bài Shadowing phù hợp ở mức này.'}{' '}
-          <Link className="font-semibold text-ai" to={scenario ? '/scenarios' : '/shadowing'}>
+          <Link className="jc-btn jc-btn--ghost jc-btn--sm no-underline" to={scenario ? '/scenarios' : '/shadowing'}>
             {scenario ? 'Mở thư viện tình huống' : 'Mở thư viện Shadowing'}
           </Link>
         </p>

@@ -10,7 +10,7 @@ public sealed partial class LearningRecommendationService
     private const int RequiredShadowingSentences = 2;
 
     private async Task<LearnerPracticeRecommendations<LearnerShadowingRecommendation>> GetShadowingRecommendationsAsync(
-        string userId, PracticeHistory history, CancellationToken cancellationToken)
+        string userId, PracticeHistory history, RecommendationWindow window, CancellationToken cancellationToken)
     {
         var dialogues = await db.ShadowingDialogues.AsNoTracking()
             .Where(dialogue => dialogue.IsActive && (dialogue.Scenario == null || dialogue.Scenario.IsActive)
@@ -20,7 +20,7 @@ public sealed partial class LearningRecommendationService
             .ToListAsync(cancellationToken);
 
         if (dialogues.Count == 0)
-            return GroupPracticeSuggestions<LearnerShadowingRecommendation>(history.BaseRank, []);
+            return GroupPracticeSuggestions<LearnerShadowingRecommendation>(history.BaseRank, [], window, "shadowing");
 
         var dialogueIds = dialogues.Select(dialogue => dialogue.Id).ToArray();
         var evaluations = db.ShadowingSentenceEvaluations.AsNoTracking()
@@ -133,7 +133,7 @@ public sealed partial class LearningRecommendationService
                 new(dialogue.Id, dialogue.Title, dialogue.JLPTLevel, reasonKind, reason)));
         }
 
-        return GroupPracticeSuggestions(history.BaseRank, candidates);
+        return GroupPracticeSuggestions(history.BaseRank, candidates, window, "shadowing");
     }
 
     private static bool TryReadShadowingComparison(string value, out List<ShadowingDiffTokenDto> tokens)

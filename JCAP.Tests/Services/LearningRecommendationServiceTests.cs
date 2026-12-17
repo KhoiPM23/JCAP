@@ -229,6 +229,55 @@ public sealed class LearningRecommendationServiceTests
 
 
     [Fact]
+    public async Task RefreshRotatesEligibleLessonsWithoutChangingThePlanRankingOrRestoringDeferredItems()
+    {
+        await using var db = CreateContext();
+        db.Users.Add(new ApplicationUser { Id = Learner });
+        for (int id = 1; id <= 8; id++)
+            db.ScenarioLevelConfigurations.Add(Level(id, new Scenario { Id = id, Title = $"Lesson {id}", ScenarioCode = $"S{id}" }, "N5"));
+        db.RoleplaySessions.Add(ScenarioPractice(1, true, 1));
+        await db.SaveChangesAsync();
+
+        var service = new LearningRecommendationService(db);
+        var now = new DateTimeOffset(FirstDay);
+        await service.DeferAsync(Learner, "scenario-2", now, default);
+        var original = (await service.GetRecommendationsAsync(Learner)).Scenarios.Standard.Items;
+        async Task<int[]> Read(uint round) => (await service.GetPageAsync(Learner, now, default, round))
+            .Scenarios.Standard.Items.Select(item => item.ScenarioId).ToArray();
+
+        var first = await Read(0);
+        var next = await Read(1);
+        Assert.Equal(3, first.Length);
+        Assert.Equal(3, next.Length);
+        Assert.Equal(Enumerable.Range(3, 6), first.Concat(next).Order());
+        Assert.Equal(first, await Read(2));
+        Assert.Equal(original, (await service.GetRecommendationsAsync(Learner)).Scenarios.Standard.Items);
+    }
+
+    [Fact]
+    public async Task RefreshReadsLatestQuizAndFillsTheRemainingVocabularySlots()
+    {
+        await using var db = CreateContext();
+        for (int id = 1; id <= 13; id++)
+        {
+            db.Vocabularies.Add(Word(id, $"単語{id}"));
+            db.FlashcardQuizAttemptItems.Add(Quiz(id, 1));
+        }
+        await db.SaveChangesAsync();
+        var service = new LearningRecommendationService(db);
+        var now = new DateTimeOffset(FirstDay.AddDays(3));
+        var first = await service.GetPageAsync(Learner, now, default);
+        Assert.Equal(10, first.Vocabularies.Count);
+        foreach (var item in first.Vocabularies)
+            db.FlashcardQuizAttemptItems.Add(Quiz(item.Id, 2, correct: true));
+        await db.SaveChangesAsync();
+
+        var refreshed = await service.GetPageAsync(Learner, now, default, 1);
+        Assert.Equal(3, refreshed.Vocabularies.Count);
+        Assert.DoesNotContain(refreshed.Vocabularies, item => first.Vocabularies.Any(old => old.Id == item.Id));
+    }
+
+    [Fact]
     public async Task ScenarioDifficultyBeginsAtPlacementAndUsesOnlyPublishedActiveVersions()
     {
         await using var db = CreateContext();

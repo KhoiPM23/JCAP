@@ -25,17 +25,23 @@ public sealed partial class LearningRecommendationService(AppDbContext db, TimeP
             item.LearnerSentence, item.SuggestedSentence, item.ConversationResultId)).ToList();
     }
 
-    public async Task<LearnerLearningRecommendations> GetRecommendationsAsync(
-        string userId, CancellationToken cancellationToken = default)
+    public Task<LearnerLearningRecommendations> GetRecommendationsAsync(
+        string userId, CancellationToken cancellationToken = default) =>
+        BuildRecommendationsAsync(userId, default, cancellationToken);
+
+    private async Task<LearnerLearningRecommendations> BuildRecommendationsAsync(
+        string userId, RecommendationWindow window, CancellationToken cancellationToken)
     {
         var ranked = await GetRankedRecommendationsAsync(userId, cancellationToken);
         var history = await GetPracticeHistoryAsync(userId, cancellationToken);
         return new(
-            ranked.Where(row => !row.IsGrammar).Take(VocabularyLimit).Select(row => row.Recommendation).ToList(),
-            ranked.Where(row => row.IsGrammar).Take(GrammarLimit).Select(row => row.Recommendation).ToList(),
+            window.SelectPage(ranked.Where(row => !row.IsGrammar && window.IsVisible("vocabulary", row.Recommendation.Id))
+                .Select(row => row.Recommendation), VocabularyLimit),
+            window.SelectPage(ranked.Where(row => row.IsGrammar && window.IsVisible("grammar", row.Recommendation.Id))
+                .Select(row => row.Recommendation), GrammarLimit),
             ranked.Count,
-            await GetScenarioRecommendationsAsync(history, ranked, cancellationToken),
-            await GetShadowingRecommendationsAsync(userId, history, cancellationToken))
+            await GetScenarioRecommendationsAsync(history, ranked, window, cancellationToken),
+            await GetShadowingRecommendationsAsync(userId, history, window, cancellationToken))
         {
             RecallItemCount = ranked.Count(row => row.Recommendation.NeedsRecall),
             TopContentKey = ranked.Count == 0 ? null : $"{(ranked[0].IsGrammar ? "grammar" : "vocabulary")}-{ranked[0].Recommendation.Id}"
