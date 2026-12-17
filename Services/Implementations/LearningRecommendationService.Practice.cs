@@ -126,16 +126,17 @@ public sealed partial class LearningRecommendationService
                 foreach (var item in group) deferred.Remove($"{kind}-{item.Id}");
         }
 
-        var current = PickPracticeSuggestions(eligible, window, kind, standard);
+        var split = window.IsPage && baseRank == 3 && standard == challenge;
+        var current = PickPracticeSuggestions(eligible, window, kind, standard, reserveChallenge: split);
         return new(
             PracticeLevel(baseRank),
             consolidate == standard ? current : PickPracticeSuggestions(eligible, window, kind, consolidate),
             current,
-            PickPracticeSuggestions(eligible, window, kind, challenge));
+            PickPracticeSuggestions(eligible, window, kind, challenge, split));
     }
 
     private LearnerPracticeSuggestionList<T> PickPracticeSuggestions<T>(
-        List<PracticeCandidate<T>> eligible, RecommendationWindow window, string kind, int desiredRank)
+        List<PracticeCandidate<T>> eligible, RecommendationWindow window, string kind, int desiredRank, bool challengeAtSameLevel = false, bool reserveChallenge = false)
     {
         var matching = eligible.Where(item => item.Rank == desiredRank).ToList();
         var day = DateOnly.FromDateTime((clock ?? TimeProvider.System).GetUtcNow().UtcDateTime.AddHours(7)).DayNumber;
@@ -157,6 +158,14 @@ public sealed partial class LearningRecommendationService
         {
             ordered.Remove(related);
             ordered.Insert(PracticeSuggestionLimit - 1, related);
+        }
+
+        if (reserveChallenge || challengeAtSameLevel)
+        {
+            var basicCount = Math.Min(PracticeSuggestionLimit, (ordered.Count + 1) / 2);
+            ordered = challengeAtSameLevel
+                ? ordered.Skip(basicCount).OrderBy(item => item.NeedsReview).ThenByDescending(item => item.Workload).ToList()
+                : ordered.Take(basicCount).ToList();
         }
 
         var selected = window.SelectPage(ordered, PracticeSuggestionLimit, rotateShortList: true);
@@ -182,5 +191,5 @@ public sealed partial class LearningRecommendationService
     }
 
     private sealed record PracticeCandidate<T>(int Id, int Rank, int FocusPriority, bool NeedsReview, int TopicRank,
-        string ReasonKind, int MatchingSentences, T Suggestion);
+        string ReasonKind, int MatchingSentences, T Suggestion, int Workload = 0);
 }

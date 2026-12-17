@@ -18,6 +18,10 @@ public sealed class LearnerStudyPlanController(LearnerStudyPlanService service) 
     public Task<ActionResult<ApiResponse<StudyPlanDashboard>>> Get([FromQuery] DateOnly? week, CancellationToken ct) =>
         ForLearner(userId => service.GetDashboardAsync(userId, week, ct));
 
+    [HttpGet("reminder")]
+    public Task<ActionResult<ApiResponse<StudyReminder?>>> GetReminder(CancellationToken ct) =>
+        ForLearner(userId => service.GetReminderAsync(userId, ct));
+
     [HttpGet("trajectory")]
     public Task<ActionResult<ApiResponse<StudyPlanTrajectory>>> GetTrajectory([FromQuery] int weeks, CancellationToken ct) =>
         ForLearner(userId => service.GetTrajectoryAsync(userId, weeks, ct));

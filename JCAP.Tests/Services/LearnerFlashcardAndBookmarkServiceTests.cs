@@ -128,6 +128,14 @@ public class LearnerFlashcardAndBookmarkServiceTests
         var request = new StartFlashcardSessionRequestDto { SourceType = FlashcardSessionSource.Recommendation, DailyMode = "consolidate" };
         var study = await service.StartSessionAsync(learner, request);
         Assert.Equal(quiz.Select(c => c.ItemId), study.Data!.Cards.Select(c => c.ItemId));
+        var card = study.Data.Cards[0];
+        var review = await service.SubmitCardReviewAsync(learner, study.Data.SessionId, new()
+        {
+            VocabularyId = card.ItemType == FlashcardContentType.Vocabulary ? card.ItemId : null,
+            GrammarId = card.ItemType == FlashcardContentType.Grammar ? card.ItemId : null,
+            Rating = FlashcardRating.Good
+        });
+        Assert.True(review.Success);
         request.DailyMode = "challenge";
         var hardStudy = await service.StartSessionAsync(learner, request);
         Assert.Equal(203, Assert.Single(hardStudy.Data!.Cards).ItemId);

@@ -8,6 +8,7 @@ internal static class LearnerStudyPlanModelConfiguration
     public static void Configure(ModelBuilder builder)
     {
         var plan = builder.Entity<LearnerStudyPlan>();
+        plan.Property(entry => entry.StartMinute).HasDefaultValue(1200).HasSentinel(-1);
         plan.HasIndex(entry => entry.UserId).IsUnique();
         plan.HasOne<ApplicationUser>().WithMany().HasForeignKey(entry => entry.UserId).OnDelete(DeleteBehavior.Cascade);
         plan.Property(entry => entry.Goal).HasMaxLength(24);

@@ -51,11 +51,11 @@ function LearningSources({ sources, examples }: Pick<LearnerContentDetail, 'sour
   </details>;
 }
 
-function FinishReading({ kind, id }: { kind: 'vocabulary' | 'grammar'; id: number }) {
+function FinishReading({ kind, id, taskId }: { kind: 'vocabulary' | 'grammar'; id: number; taskId?: string | null }) {
   const [status, setStatus] = useState<'ready' | 'saving' | 'done' | 'error'>('ready');
   async function finish() {
     setStatus('saving');
-    try { setStatus(await completeContentStudy(kind, id) ? 'done' : 'error'); }
+    try { setStatus(await completeContentStudy(kind, id, taskId) ? 'done' : 'error'); }
     catch { setStatus('error'); }
   }
   return <div className="mt-4">
@@ -87,6 +87,7 @@ export function LearningContentDetailView() {
     `${validKind ? detailPath : 'invalid'}/${contentId}?${request}`
   );
   const listParams = new URLSearchParams(params);
+  listParams.delete('task');
   if (topicId) listParams.set('tab', kind);
   const list = topicId ? `/learning/topics/${topicId}?${listParams}` : libraryHref(kind, params);
   function neighbor(id: number, page: number) {
@@ -231,7 +232,7 @@ export function LearningContentDetailView() {
                 )}
 
                 <LearningSources sources={data.sources} examples={data.examples} />
-                <FinishReading key={kind + data.item.id} kind={isVocabulary ? 'vocabulary' : 'grammar'} id={data.item.id} />
+                <FinishReading taskId={origin === 'plan' ? params.get('task') : null} key={kind + data.item.id} kind={isVocabulary ? 'vocabulary' : 'grammar'} id={data.item.id} />
               </article>
 
               <nav

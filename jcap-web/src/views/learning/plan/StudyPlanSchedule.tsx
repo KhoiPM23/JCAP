@@ -61,7 +61,7 @@ export function StudyPlanSchedule({ week, today, selectedDate, onDay, onEdit }: 
               if (!all.length) return null;
               return <li key={kind}><details className="sp-reading-group"><summary>{activities[kind].name} · {completed}/{items.length} · {items.reduce((sum, item) => sum + item.estimatedMinutes, 0)} phút</summary>
                 <ul className="sp-task-list">{all.map(task => <TaskCard key={task.id} task={task} today={today} editable={week.editable} onEdit={onEdit} />)}</ul></details>
-                {next && week.editable && day.date <= today && <Link className="jc-btn jc-btn--secondary jc-btn--sm" to={taskLocation(next).to} state={taskLocation(next).state}>Tiếp tục {kind === 'grammar' ? 'ngữ pháp' : 'từ vựng'}</Link>}</li>;
+                {next && week.editable && <Link className="jc-btn jc-btn--secondary jc-btn--sm" to={taskLocation(next).to} state={taskLocation(next).state}>Tiếp tục {kind === 'grammar' ? 'ngữ pháp' : 'từ vựng'}</Link>}</li>;
             })}
           </ul>
         ) : (
@@ -164,15 +164,15 @@ function TaskCard({ task, today, editable, onEdit }: {
           <div className="sp-row-actions" aria-label={`Chỉnh ${task.title}`}>
             <button type="button" onClick={() => onEdit({ task, action: 'move' })}>Dời ngày</button>
             <button type="button" onClick={() => onEdit({ task, action: 'replace' })}>{task.contentUnavailable ? 'Chọn bài khác' : 'Đổi hoạt động'}</button>
-            {isDue && isReading && !task.contentUnavailable && <button type="button" onClick={() => onEdit({ task, action: 'reviewed' })}>Đã đọc</button>}
+            {isReading && !task.contentUnavailable && <button type="button" onClick={() => onEdit({ task, action: 'reviewed' })}>Đã đọc</button>}
             <button type="button" onClick={() => onEdit({ task, action: 'skip' })}>Bỏ qua</button>
           </div>
         )}
       </div>
       <div className="sp-task-side">
-        {editable && isOpen && isDue && !task.contentUnavailable && (
+        {editable && isOpen && !task.contentUnavailable && (
           <Link className="jc-btn jc-btn--primary jc-btn--sm sp-action-link" to={location.to} state={location.state}>
-            {isReading ? 'Mở học liệu' : 'Bắt đầu'} <Icon name="arrow_forward" size={17} />
+            {!isDue ? 'Học trước' : isReading ? 'Mở học liệu' : 'Bắt đầu'} <Icon name="arrow_forward" size={17} />
           </Link>
         )}
         {task.status === 'completed' && task.resultPath && (
@@ -213,6 +213,16 @@ export function TaskEditDialog({ edit, budget, week, today, busy, error, onSave,
   const [date, setDate] = useState(edit.action === 'add' ? edit.date : choices[0]?.date ?? '');
   const [kind, setKind] = useState<StudyKind>(task?.kind ?? 'vocabulary');
   const [option, setOption] = useState<StudyActivityOption | null>(null);
+  const targetDate = edit.action === 'undo-move' ? task?.autoMovedFrom :
+    edit.action === 'add' || edit.action === 'move' ? date : task?.scheduledOn;
+  const targetDay = week.days.find(day => day.date === targetDate);
+  const baseMinutes = targetDay?.tasks.filter(t => t.id !== task?.id && t.status !== 'skipped' && t.status !== 'carried')
+    .reduce((sum, t) => sum + t.estimatedMinutes, 0) ?? 0;
+  const projected = baseMinutes + (choosesActivity ? option?.estimatedMinutes ?? 0 : task?.estimatedMinutes ?? 0);
+  const needsConfirmation = !['skip', 'reviewed'].includes(edit.action) && projected > budget && (!choosesActivity || !!option);
+  const confirmationKey = [targetDate, option?.key, projected].join(':');
+  const [confirmedKey, setConfirmedKey] = useState('');
+  const confirmOverBudget = needsConfirmation && confirmedKey === confirmationKey;
   const label = labels[edit.action];
   const mobile = usePhoneViewport();
   const destination = week.days.find(day => day.date === date);
@@ -231,11 +241,11 @@ export function TaskEditDialog({ edit, budget, week, today, busy, error, onSave,
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (busy || (choosesActivity && !option)) return;
+    if (busy || (needsConfirmation && !confirmOverBudget) || (choosesActivity && !option)) return;
     if (edit.action === 'add' && option) {
-      onSave({ action: 'add', date, kind, option: option.key });
+      onSave({ action: 'add', date, kind, option: option.key, confirmOverBudget });
     } else if (edit.action !== 'add') {
-      onSave({ action: edit.action, ...(edit.action === 'move' ? { date } : {}),
+      onSave({ action: edit.action, confirmOverBudget, ...(edit.action === 'move' ? { date } : {}),
         ...(edit.action === 'replace' && option ? { kind, option: option.key } : {}) });
     }
   }
@@ -268,12 +278,14 @@ export function TaskEditDialog({ edit, budget, week, today, busy, error, onSave,
         {choosesActivity && <StudyPlanActivityPicker kind={kind} selected={option?.key ?? ''} disabled={busy}
           onKind={value => { setKind(value); setOption(null); }} onSelect={setOption} />}
 
+        {needsConfirmation && <label><input type="checkbox" checked={confirmOverBudget}
+          onChange={e => setConfirmedKey(e.target.checked ? confirmationKey : '')} /> Tôi đồng ý học {projected} phút ngày này (mức đã chọn {budget} phút).</label>}
         {error && <p className="sp-error" role="alert">{error}</p>}
         {!mobile && addSummary}
         <footer>
           {mobile && addSummary}
           <Button type="button" variant="ghost" disabled={busy} onClick={onClose}>Hủy</Button>
-          <Button type="submit" variant="primary" disabled={busy || (edit.action === 'move' && !date) || (choosesActivity && !option)}>
+          <Button type="submit" variant="primary" disabled={busy || (needsConfirmation && !confirmOverBudget) || (edit.action === 'move' && !date) || (choosesActivity && !option)}>
             {busy ? 'Đang lưu…' : label.confirm}
           </Button>
         </footer>

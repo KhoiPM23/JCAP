@@ -64,7 +64,7 @@ public sealed partial class LearningRecommendationService
     private static bool IsUniqueConflict(DbUpdateException ex) =>
         ex.InnerException is SqlException { Number: 2601 or 2627 };
 
-    public async Task<bool> CompleteContentAsync(string userId, string kind, int id, DateTimeOffset now, CancellationToken ct)
+    public async Task<bool> CompleteContentAsync(string userId, string kind, int id, DateTimeOffset now, CancellationToken ct, Guid? taskId = null)
     {
         var visible = kind switch
         {
@@ -73,6 +73,20 @@ public sealed partial class LearningRecommendationService
             _ => false
         };
         if (!visible) return false;
+        if (taskId.HasValue)
+        {
+            var day = RecommendationDay(now);
+            var monday = day.AddDays(-(((int)day.DayOfWeek + 6) % 7));
+            var task = await db.LearnerStudyTasks.SingleOrDefaultAsync(t => t.Id == taskId && t.Kind == kind
+                && t.ContentId == id && t.SkippedAt == null && !t.Changes.Any(c => c.Action == "carried-out")
+                && db.LearnerStudyWeeks.Any(w => w.Id == t.WeekId && w.StartsOn == monday &&
+                    db.LearnerStudyPlans.Any(p => p.Id == w.PlanId && p.UserId == userId &&
+                        (p.PausedThrough == null || p.PausedThrough < day))), ct);
+            if (task == null) return false;
+            if (task.CompletedAt.HasValue) return true;
+            task.CompletedAt = now.UtcDateTime;
+            task.EvidenceKey = $"reading:{kind}:{id}:{now.UtcDateTime.Ticks}";
+        }
         var row = await db.ContentStudies.FindAsync([userId, kind, id], ct);
         if (row == null)
         {
@@ -86,6 +100,7 @@ public sealed partial class LearningRecommendationService
             db.Entry(row).State = EntityState.Detached;
             await db.ContentStudies.Where(s => s.UserId == userId && s.Kind == kind && s.ContentId == id && s.StudiedAt < now.UtcDateTime)
                 .ExecuteUpdateAsync(u => u.SetProperty(s => s.StudiedAt, now.UtcDateTime), ct);
+            if (taskId.HasValue) await db.SaveChangesAsync(ct);
         }
         return true;
     }

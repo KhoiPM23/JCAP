@@ -16,7 +16,7 @@ public sealed partial class LearningRecommendationService
             .Where(dialogue => dialogue.IsActive && (dialogue.Scenario == null || dialogue.Scenario.IsActive)
                 && dialogue.Sentences.Any(sentence => sentence.JapaneseText != "")
                 && (dialogue.JLPTLevel == "N5" || dialogue.JLPTLevel == "N4" || dialogue.JLPTLevel == "N3"))
-            .Select(dialogue => new { dialogue.Id, dialogue.JLPTLevel, dialogue.Title, dialogue.Scenario })
+            .Select(dialogue => new { dialogue.Id, dialogue.JLPTLevel, dialogue.Title, dialogue.Scenario, SentenceCount = dialogue.Sentences.Count })
             .ToListAsync(cancellationToken);
 
         if (dialogues.Count == 0)
@@ -130,7 +130,7 @@ public sealed partial class LearningRecommendationService
 
             candidates.Add(new(dialogue.Id, LevelRank(dialogue.JLPTLevel), focusRank < 0 ? int.MaxValue : focusRank,
                 needsReview, topicRank, reasonKind, soundCount,
-                new(dialogue.Id, dialogue.Title, dialogue.JLPTLevel, reasonKind, reason)));
+                new(dialogue.Id, dialogue.Title, dialogue.JLPTLevel, reasonKind, reason), dialogue.SentenceCount));
         }
 
         return GroupPracticeSuggestions(history.BaseRank, candidates, window, "shadowing");

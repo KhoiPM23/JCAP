@@ -12,13 +12,13 @@ public sealed partial class LearnerStudyPlanService
     private async Task<bool> ReconcileWeeksAsync(string userId, List<LearnerStudyWeek> weeks, DateOnly today, CancellationToken ct)
     {
         var open = weeks.SelectMany(week => week.Tasks
-                .Where(task => task.ScheduledOn <= today && IsUnfinished(task))
+                .Where(task => week.StartsOn <= today && IsUnfinished(task))
                 .Select(task => (Week: week, Task: task)))
             .ToList();
         if (open.Count == 0)
             return false;
 
-        var from = open.Min(entry => StartUtc(entry.Task.ScheduledOn));
+        var from = open.Min(entry => StartUtc(entry.Week.StartsOn));
         var until = StartUtc(today.AddDays(1));
         var kinds = open.Select(entry => entry.Task.Kind).ToHashSet(StringComparer.Ordinal);
         var events = await ReadActivityAsync(userId, from, until, kinds, ct);
@@ -33,7 +33,7 @@ public sealed partial class LearnerStudyPlanService
 
             var activityDate = LocalDate(activity.At);
             var task = open.Where(entry => entry.Task.CompletedAt == null
-                    && activityDate >= entry.Task.ScheduledOn && activityDate < entry.Week.StartsOn.AddDays(7)
+                    && activityDate >= entry.Week.StartsOn && activityDate < entry.Week.StartsOn.AddDays(7)
                     && activity.At >= entry.Task.EligibleFrom && Matches(entry.Task, activity))
                 .OrderByDescending(entry => entry.Task.ContentId.HasValue)
                 .ThenBy(entry => entry.Task.ScheduledOn)
@@ -91,6 +91,13 @@ public sealed partial class LearnerStudyPlanService
         {
             bool words = kinds.Contains("vocabulary");
             bool patterns = kinds.Contains("grammar");
+            var readings = await db.ContentStudies.AsNoTracking()
+                .Where(item => item.UserId == userId && item.StudiedAt >= from && item.StudiedAt < until
+                    && ((words && item.Kind == "vocabulary") || (patterns && item.Kind == "grammar")))
+                .ToListAsync(ct);
+            evidence.AddRange(readings.Select(item => new ActivityEvidence(
+                $"reading:{item.Kind}:{item.ContentId}:{item.StudiedAt.Ticks}", item.Kind, item.ContentId,
+                null, null, Utc(item.StudiedAt))));
             var quizItems = await db.FlashcardQuizAttemptItems.AsNoTracking()
                 .Where(item => item.UserId == userId && item.AnsweredAt >= from && item.AnsweredAt < until
                     && item.IsCorrect && !item.IsSkipped
@@ -149,7 +156,7 @@ public sealed partial class LearnerStudyPlanService
 
         var preferred = Enumerable.Range(1, 7).Where(day => (plan.WeekdayMask & (1 << day)) != 0).ToArray();
         var preferences = new StudyPlanPreferences(plan.Revision, plan.Goal, plan.TargetLevel,
-            plan.TargetDate, plan.MinutesPerDay, preferred, plan.PausedThrough >= today ? plan.PausedThrough : null);
+            plan.TargetDate, plan.MinutesPerDay, preferred, plan.PausedThrough >= today ? plan.PausedThrough : null, plan.StartMinute);
         var available = await db.LearnerStudyWeeks.AsNoTracking().Where(week => week.PlanId == plan.Id)
             .OrderByDescending(week => week.StartsOn).Select(week => week.StartsOn).ToListAsync(ct);
         var week = loadedWeek ?? await LoadWeekAsync(plan.Id, requested, ct, readOnly: true);
@@ -160,6 +167,10 @@ public sealed partial class LearnerStudyPlanService
             .Where(task => db.LearnerStudyWeeks.Any(entry => entry.Id == task.WeekId && entry.PlanId == plan.Id
                 && entry.StartsOn == requested.AddDays(-7)) && task.CompletedAt != null && task.Score != null)
             .Select(task => new { task.Kind, Score = task.Score!.Value }).ToListAsync(ct);
+        var previousMissed = requested == currentWeek ? await db.LearnerStudyTasks.AsNoTracking()
+            .Where(t => t.CompletedAt == null && t.SkippedAt == null && !t.Changes.Any(c => c.Action == CarriedOutAction)
+                && db.LearnerStudyWeeks.Any(w => w.Id == t.WeekId && w.PlanId == plan.Id && w.StartsOn == requested.AddDays(-7)))
+            .Select(t => t.OriginallyScheduledOn).Distinct().CountAsync(ct) : 0;
         var previousScores = previous.GroupBy(task => task.Kind)
             .ToDictionary(group => group.Key, group => Math.Round(group.Average(task => task.Score), 1));
         var byDate = week.Tasks.ToLookup(task => task.ScheduledOn);
@@ -170,7 +181,7 @@ public sealed partial class LearnerStudyPlanService
             .ToList();
         return new(today, currentWeek, preferences, available,
             new(requested, requested == currentWeek, days, Summarize(week.Tasks, previousScores),
-                requested == currentWeek ? GetAdjustments(plan, week, today) : []));
+                requested == currentWeek ? GetAdjustments(plan, week, today) : [], previousMissed));
     }
 
     private static StudyPlanTaskDto ToTaskDto(LearnerStudyTask task, DateOnly today)

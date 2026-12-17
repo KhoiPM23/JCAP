@@ -146,7 +146,7 @@ export function useFlashcardSession(params: StudyParams) {
       alive = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reloadKey]);
+  }, [reloadKey, params.dailyMode]);
 
   const card: FlashcardCardItem | undefined = queue[index];
   const isGrammarCard = card ? card.itemType === 'Grammar' : contentType === 'Grammar';

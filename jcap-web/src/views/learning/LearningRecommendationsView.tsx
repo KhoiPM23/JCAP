@@ -158,7 +158,7 @@ export function LearningRecommendationsView() {
           <nav className="lr-quick" aria-label="Luyện học liệu đề xuất hôm nay">
             {([
               { title: 'Học Flashcard', icon: 'style', url: RECOMMENDATION_STUDY_URL,
-                enabled: available > 0 || state.items.resumeFlashcards },
+                enabled: available > 0 },
               { title: 'Làm Quiz', icon: 'quiz', url: RECOMMENDATION_TEST_URL,
                 enabled: available > 0 },
             ] as const).map(action => {

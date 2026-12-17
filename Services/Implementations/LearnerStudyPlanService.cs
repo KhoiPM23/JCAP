@@ -79,7 +79,30 @@ public sealed partial class LearnerStudyPlanService(
             throw StudyPlanError.Conflict();
         if (request.Through < today)
             throw StudyPlanError.Invalid("Ngày kết thúc tạm nghỉ phải từ hôm nay trở đi.");
+        var currentWeekStart = Monday(today);
+        var weeks = await db.LearnerStudyWeeks.AsSplitQuery().Include(w => w.Tasks).ThenInclude(t => t.Changes)
+            .Where(w => w.PlanId == plan.Id && w.StartsOn >= currentWeekStart).ToListAsync(ct);
+        await ReconcileWeeksAsync(userId, weeks, today, ct);
+        var wasPaused = plan.PausedThrough >= today;
         plan.PausedThrough = request.Through;
+        foreach (var week in weeks)
+        {
+            if (request.Through is { } through)
+            {
+                foreach (var task in week.Tasks.Where(t => IsUnfinished(t) && t.ScheduledOn <= through))
+                {
+                    task.SkippedAt = now;
+                    db.Set<LearnerStudyTaskChange>().Add(new() { Id = Guid.NewGuid(), TaskId = task.Id, Action = "pause",
+                        Detail = "Miễn bài trong thời gian tạm nghỉ.", ChangedAt = now });
+                }
+            }
+            else if (wasPaused)
+            {
+                var retained = week.Tasks.Count;
+                await GenerateDaysAsync(userId, plan, week, today, now, ct);
+                db.LearnerStudyTasks.AddRange(week.Tasks.Skip(retained));
+            }
+        }
         await SavePlanMutationAsync(plan, now, ct);
         return await SyncAsync(userId, ct);
     }
@@ -125,8 +148,34 @@ public sealed partial class LearnerStudyPlanService(
         return changed;
     }
 
+    private static int MissedDays(LearnerStudyWeek week, DateOnly today) =>
+        week.Tasks.Where(t => IsUnfinished(t) && t.OriginallyScheduledOn < today)
+            .Select(t => t.OriginallyScheduledOn).Distinct().Count();
+
+    public async Task<StudyReminder?> GetReminderAsync(string userId, CancellationToken ct)
+    {
+        var local = clock.GetUtcNow().UtcDateTime.AddHours(7);
+        var day = DateOnly.FromDateTime(local.AddMinutes(10));
+        var plan = await db.LearnerStudyPlans.AsNoTracking().SingleOrDefaultAsync(p => p.UserId == userId, ct);
+        if (plan == null) return null;
+        var start = day.ToDateTime(TimeOnly.MinValue).AddMinutes(plan.StartMinute);
+        if (local < start.AddMinutes(-10) && day > DateOnly.FromDateTime(local))
+        {
+            day = DateOnly.FromDateTime(local);
+            start = start.AddDays(-1);
+        }
+        if (plan.PausedThrough >= day || local < start.AddMinutes(-10) || local >= start.AddMinutes(plan.MinutesPerDay))
+            return null;
+        var monday = Monday(day);
+        var week = await db.LearnerStudyWeeks.Where(w => w.PlanId == plan.Id && w.StartsOn == monday)
+            .Select(w => new { Pending = w.Tasks.Count(t => t.ScheduledOn == day && t.CompletedAt == null && t.SkippedAt == null
+                && !t.Changes.Any(c => c.Action == CarriedOutAction)) }).SingleOrDefaultAsync(ct);
+        return (week == null ? Preferred(plan.WeekdayMask, day) : week.Pending > 0) ? new(day, plan.StartMinute) : null;
+    }
+
     private bool RescheduleOverdue(LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly today, DateTime now)
     {
+        if (MissedDays(week, today) >= 2) return false;
         bool changed = false;
         foreach (var task in week.Tasks.Where(task => task.ScheduledOn < today && task.EditedAt == null && IsUnfinished(task))
             .OrderBy(task => task.ScheduledOn).ThenBy(task => task.Id).ToList())
@@ -158,11 +207,15 @@ public sealed partial class LearnerStudyPlanService(
             throw StudyPlanError.Conflict();
 
         plan ??= new LearnerStudyPlan { Id = Guid.NewGuid(), UserId = userId, CreatedAt = now };
+        int mask = request.Days.Aggregate(0, (bits, day) => bits | (1 << day));
+        bool rebuild = request.RebuildUpcomingDays || plan.Goal != request.Goal || plan.TargetLevel != request.TargetLevel
+            || plan.TargetDate != request.TargetDate || plan.MinutesPerDay != request.MinutesPerDay || plan.WeekdayMask != mask;
+        plan.StartMinute = request.StartMinute;
         plan.Goal = request.Goal;
         plan.TargetLevel = request.TargetLevel;
         plan.TargetDate = request.TargetDate;
         plan.MinutesPerDay = request.MinutesPerDay;
-        plan.WeekdayMask = request.Days.Aggregate(0, (mask, day) => mask | (1 << day));
+        plan.WeekdayMask = mask;
         if (isNew)
             db.LearnerStudyPlans.Add(plan);
 
@@ -179,17 +232,17 @@ public sealed partial class LearnerStudyPlanService(
         else if (week != null)
         {
             await ReconcileAsync(userId, week, today, cancellationToken);
-            if (request.RebuildUpcomingDays && !(plan.PausedThrough >= today))
+            if (rebuild && !(plan.PausedThrough >= today))
             {
-                var tomorrow = today.AddDays(1);
-                var replaceable = week.Tasks.Where(task => task.ScheduledOn >= tomorrow
+                var from = today;
+                var replaceable = week.Tasks.Where(task => task.ScheduledOn >= from
                     && task.CompletedAt == null && task.SkippedAt == null && task.EditedAt == null).ToList();
                 db.LearnerStudyTasks.RemoveRange(replaceable);
                 foreach (var task in replaceable)
                     week.Tasks.Remove(task);
                 week.PreferredDayMask = plan.WeekdayMask;
                 int retainedTasks = week.Tasks.Count;
-                await GenerateDaysAsync(userId, plan, week, tomorrow, now, cancellationToken);
+                await GenerateDaysAsync(userId, plan, week, from, now, cancellationToken);
                 db.LearnerStudyTasks.AddRange(week.Tasks.Skip(retainedTasks));
             }
         }
@@ -224,6 +277,7 @@ public sealed partial class LearnerStudyPlanService(
         }
 
         var action = request.Action;
+        if (plan.PausedThrough >= today) throw StudyPlanError.Invalid("Hãy tiếp tục kế hoạch trước khi chỉnh bài.");
         string detail;
         switch (action)
         {
@@ -231,6 +285,7 @@ public sealed partial class LearnerStudyPlanService(
                 EnsureOpen(task);
                 if (task.AutoMovedFrom is not { } prior) throw StudyPlanError.Conflict();
                 detail = $"Hoàn tác dời tự động, trở lại ngày {prior:dd/MM}.";
+                CheckRoom(plan, week, prior, task.EstimatedMinutes, task.Id, request.ConfirmOverBudget);
                 task.ScheduledOn = prior;
                 break;
             case "move":
@@ -238,6 +293,7 @@ public sealed partial class LearnerStudyPlanService(
                 if (request.Date is not { } date || date < today || date >= current.AddDays(7) || date == task.ScheduledOn)
                     throw StudyPlanError.Invalid("Hãy chọn một ngày khác trong phần còn lại của tuần.");
                 detail = $"Dời từ {task.ScheduledOn:dd/MM} sang {date:dd/MM}.";
+                CheckRoom(plan, week, date, task.EstimatedMinutes, task.Id, request.ConfirmOverBudget);
                 task.ScheduledOn = date;
                 task.EligibleFrom = now;
                 break;
@@ -255,6 +311,7 @@ public sealed partial class LearnerStudyPlanService(
                     && entry.UsesRecommendation == replacement.UsesRecommendation && entry.SkippedAt == null))
                     throw StudyPlanError.Invalid("Bài này đã nằm trong lịch của ngày đã chọn.");
                 detail = $"Đổi từ {task.Title} sang {replacement.Title}.";
+                CheckRoom(plan, week, task.ScheduledOn, Activities[replacement.Kind].Minutes, task.Id, request.ConfirmOverBudget);
                 AssignActivity(task, replacement);
                 task.EligibleFrom = now;
                 break;
@@ -266,14 +323,15 @@ public sealed partial class LearnerStudyPlanService(
             case "restore":
                 if (!task.SkippedAt.HasValue)
                     throw StudyPlanError.Invalid("Việc này chưa bị bỏ qua.");
+                CheckRoom(plan, week, task.ScheduledOn, task.EstimatedMinutes, task.Id, request.ConfirmOverBudget);
                 task.SkippedAt = null;
                 task.EligibleFrom = now;
                 detail = "Khôi phục việc đã bỏ qua.";
                 break;
             case "reviewed":
                 EnsureOpen(task);
-                if (task.Kind is not ("vocabulary" or "grammar") || task.ScheduledOn > today)
-                    throw StudyPlanError.Invalid("Bạn có thể xác nhận đã đọc học liệu của hôm nay hoặc ngày trước đó.");
+                if (task.Kind is not ("vocabulary" or "grammar"))
+                    throw StudyPlanError.Invalid("Bạn có thể xác nhận đã đọc học liệu từ vựng hoặc ngữ pháp.");
                 task.CompletedAt = now;
                 task.EvidenceKey = $"manual:{task.Id:N}";
                 // An unlinked self-reported reading has no score and does not clear the recommendation engine's mistakes.
@@ -294,6 +352,16 @@ public sealed partial class LearnerStudyPlanService(
         return await DashboardAsync(plan, today, current, cancellationToken, week);
     }
 
+    private static void CheckRoom(LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly date, decimal minutes, Guid? exclude, bool confirmed)
+    {
+        if (plan.PausedThrough >= date)
+            throw StudyPlanError.Invalid("Ngày này nằm trong thời gian tạm nghỉ.");
+        var total = week.Tasks.Where(t => t.Id != exclude && t.ScheduledOn == date && t.SkippedAt == null && !IsCarriedOver(t))
+            .Sum(t => t.EstimatedMinutes) + minutes;
+        if (total > plan.MinutesPerDay && !confirmed)
+            throw StudyPlanError.Invalid($"Ngày {date:dd/MM} sẽ có {total:0.#} phút học, vượt mức {plan.MinutesPerDay} phút. Hãy chọn ngày khác hoặc chỉnh thời lượng.");
+    }
+
     private static void EnsureOpen(LearnerStudyTask task)
     {
         if (task.SkippedAt.HasValue)
@@ -309,6 +377,7 @@ public sealed partial class LearnerStudyPlanService(
         if (request.Goal is not ("balanced" or "conversation" or "shadowing" or "knowledge")
             || request.TargetLevel is not ("N5" or "N4" or "N3"))
             throw StudyPlanError.Invalid("Mục tiêu hoặc trình độ chưa hợp lệ.");
+        if (request.StartMinute is < 0 or >= 1440) throw StudyPlanError.Invalid("Giờ học không hợp lệ.");
         if (request.MinutesPerDay is not (15 or 30 or 60))
             throw StudyPlanError.Invalid("Thời lượng mỗi ngày phải là 15, 30 hoặc 60 phút.");
         if (request.Days == null || request.Days.Length is < 1 or > 7

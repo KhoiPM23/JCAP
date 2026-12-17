@@ -146,7 +146,7 @@ public sealed partial class LearnerStudyPlanService
         var copy = new LearnerStudyTask
         {
             Id = Guid.NewGuid(), WeekId = week.Id, ScheduledOn = date, OriginallyScheduledOn = task.OriginallyScheduledOn,
-            EligibleFrom = StartUtc(date), EditedAt = now
+            EligibleFrom = now, EditedAt = now
         };
         AssignActivity(copy, activity with { Reason = $"Luyện bù việc từng lên lịch ngày {task.ScheduledOn:dd/MM}." });
         copy.Changes.Add(new LearnerStudyTaskChange
@@ -159,7 +159,7 @@ public sealed partial class LearnerStudyPlanService
     private async Task<bool> CarryOverAsync(LearnerStudyPlan plan, LearnerStudyWeek week, LearnerStudyWeek? previous,
         DateOnly today, DateTime now, CancellationToken ct)
     {
-        if (previous == null) return false;
+        if (previous == null || MissedDays(previous, today) >= 2) return false;
         var changed = false;
         foreach (var task in previous.Tasks.Where(task => IsUnfinished(task) && task.OriginallyScheduledOn >= previous.StartsOn)
             .OrderBy(task => task.ScheduledOn).ThenBy(task => task.Id))

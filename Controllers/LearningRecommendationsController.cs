@@ -19,8 +19,8 @@ public sealed class LearningRecommendationsController(LearningRecommendationServ
         ForLearner(userId => service.GetDailyAsync(userId, clock.GetUtcNow(), cancellationToken));
 
     [HttpPost("study/{kind}/{id:int:min(1)}")]
-    public Task<ActionResult<ApiResponse<bool>>> Study(string kind, int id, CancellationToken ct) =>
-        ForLearner(userId => service.CompleteContentAsync(userId, kind, id, clock.GetUtcNow(), ct));
+    public Task<ActionResult<ApiResponse<bool>>> Study(string kind, int id, CancellationToken ct, [FromQuery] Guid? taskId = null) =>
+        ForLearner(userId => service.CompleteContentAsync(userId, kind, id, clock.GetUtcNow(), ct, taskId));
 
     [HttpGet("vocabularies")]
     public Task<ActionResult<ApiResponse<List<LearnerVocabularyRecommendation>>>> GetVocabularies(

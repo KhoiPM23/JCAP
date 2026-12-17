@@ -10,6 +10,7 @@ export interface StudyPreferences {
   goal: StudyGoal;
   targetLevel: StudyLevel;
   targetDate: string | null;
+  startMinute?: number;
   minutesPerDay: number;
   days: number[];
 }
@@ -47,6 +48,7 @@ export interface StudyTask {
 }
 
 export interface ChangeStudyTask {
+  confirmOverBudget?: boolean;
   revision: string;
   action: StudyTaskAction;
   date?: string;
@@ -55,6 +57,7 @@ export interface ChangeStudyTask {
 }
 
 export interface AddStudyTask {
+  confirmOverBudget?: boolean;
   revision: string;
   date: string;
   kind: StudyKind;
@@ -96,6 +99,7 @@ export interface StudyWeekSummary {
 }
 
 export interface StudyWeek {
+  previousMissedDays?: number;
   startsOn: string;
   editable: boolean;
   days: StudyDay[];

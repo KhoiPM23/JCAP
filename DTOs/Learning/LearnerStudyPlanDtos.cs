@@ -7,13 +7,15 @@ public sealed record SaveStudyPlanRequest(
     DateOnly? TargetDate,
     int MinutesPerDay,
     int[] Days,
-    bool RebuildUpcomingDays);
+    bool RebuildUpcomingDays, int StartMinute = 1200);
+
+public sealed record StudyReminder(DateOnly Day, int StartMinute);
 
 public sealed record StudyPlanPauseRequest(Guid Revision, DateOnly? Through);
 
-public sealed record ChangeStudyTaskRequest(Guid Revision, string Action, DateOnly? Date, string? Kind, string? Option = null);
+public sealed record ChangeStudyTaskRequest(Guid Revision, string Action, DateOnly? Date, string? Kind, string? Option = null, bool ConfirmOverBudget = false);
 
-public sealed record AddStudyTaskRequest(Guid Revision, DateOnly Date, string Kind, string Option);
+public sealed record AddStudyTaskRequest(Guid Revision, DateOnly Date, string Kind, string Option, bool ConfirmOverBudget = false);
 
 public sealed record StudyActivityOption(string Key, string Title, string Reason, string Level, decimal EstimatedMinutes);
 
@@ -30,14 +32,14 @@ public sealed record StudyPlanPreferences(
     string TargetLevel,
     DateOnly? TargetDate,
     int MinutesPerDay,
-    int[] Days, DateOnly? PausedThrough = null);
+    int[] Days, DateOnly? PausedThrough = null, int StartMinute = 1200);
 
 public sealed record StudyPlanWeekDto(
     DateOnly StartsOn,
     bool Editable,
     List<StudyPlanDayDto> Days,
     StudyPlanWeekSummary Summary,
-    List<StudyPlanAdjustment> Adjustments);
+    List<StudyPlanAdjustment> Adjustments, int PreviousMissedDays = 0);
 
 public sealed record StudyPlanAdjustment(
     string Code, Guid BasedOnTaskId, DateOnly ScheduledOn, string Kind, string Level, string Title, string Reason,

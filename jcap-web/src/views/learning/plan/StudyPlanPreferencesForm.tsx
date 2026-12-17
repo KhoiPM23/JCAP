@@ -17,9 +17,10 @@ export function StudyPlanPreferencesForm({ preferences, suggestedLevel, today, b
   const [goal, setGoal] = useState<StudyGoal>(preferences?.goal ?? 'balanced');
   const [level, setLevel] = useState<StudyLevel>(preferences?.targetLevel ?? suggestedLevel ?? 'N5');
   const [minutes, setMinutes] = useState(preferences?.minutesPerDay ?? 30);
+  const initialMinute = preferences?.startMinute ?? 1200;
+  const [time, setTime] = useState([Math.floor(initialMinute / 60), initialMinute % 60].map(n => String(n).padStart(2, '0')).join(':'));
   const [days, setDays] = useState(preferences?.days ?? [1, 3, 5]);
   const [targetDate, setTargetDate] = useState(preferences?.targetDate ?? '');
-  const [rebuild, setRebuild] = useState(false);
   const [formError, setFormError] = useState('');
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -34,9 +35,10 @@ export function StudyPlanPreferencesForm({ preferences, suggestedLevel, today, b
       goal,
       targetLevel: level,
       targetDate: targetDate || null,
+      startMinute: Number(time.slice(0, 2)) * 60 + Number(time.slice(3)),
       minutesPerDay: minutes,
       days: [...days].sort((a, b) => a - b),
-      rebuildUpcomingDays: rebuild,
+      rebuildUpcomingDays: false,
     });
   }
 
@@ -45,7 +47,7 @@ export function StudyPlanPreferencesForm({ preferences, suggestedLevel, today, b
       <div className="sp-form-head">
         <div>
           <h2 id="sp-preferences-title">{preferences ? 'Chỉnh kế hoạch' : 'Tạo kế hoạch học'}</h2>
-          <p>{preferences ? 'Cài đặt sẽ áp dụng từ tuần mới. Bạn cũng có thể xếp lại những ngày sắp tới.' : 'Chọn mục tiêu và thời gian bạn có thể dành cho mỗi buổi.'}</p>
+          <p>{preferences ? 'Khi lưu, hệ thống tự xếp lại các bài chưa học trong tuần theo mục tiêu và thời gian bạn chọn.' : 'Chọn mục tiêu và thời gian bạn có thể dành cho mỗi buổi.'}</p>
         </div>
         <Icon name="edit_calendar" size={27} className="sp-heading-icon" />
       </div>
@@ -79,6 +81,7 @@ export function StudyPlanPreferencesForm({ preferences, suggestedLevel, today, b
                 <option value={value} key={value}>{value} phút</option>)}
             </select>
           </label>
+          <label className="sp-field"><span>Giờ bắt đầu (Việt Nam) · nhắc trước 10 phút</span><input required type="time" value={time} onChange={event => setTime(event.target.value)} /></label>
           <label className="sp-field sp-target-date">
             <span>Ngày mục tiêu <small>không bắt buộc</small></span>
             <input type="date" min={targetDate && targetDate < today ? targetDate : today} value={targetDate}
@@ -107,13 +110,6 @@ export function StudyPlanPreferencesForm({ preferences, suggestedLevel, today, b
         </div>
       </fieldset>
 
-      {preferences && (
-        <label className="sp-rebuild">
-          <input type="checkbox" checked={rebuild} disabled={busy} onChange={event => setRebuild(event.target.checked)} />
-          <span><strong>Xếp lại từ ngày mai trong tuần này</strong>
-            <small>Giữ các việc đã hoàn thành, đã bỏ qua hoặc do bạn chỉnh riêng.</small></span>
-        </label>
-      )}
       {(formError || error) && <p className="sp-error" role="alert">{formError || error}</p>}
       <div className="sp-form-actions">
         {onCancel && <Button type="button" variant="ghost" disabled={busy} onClick={onCancel}>Hủy</Button>}

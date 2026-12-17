@@ -41,10 +41,12 @@ public sealed partial class LearnerStudyPlanService
         var plan = await FindPlanAsync(userId, ct) ?? throw StudyPlanError.Invalid("Bạn cần tạo kế hoạch trước.");
         if (plan.Revision != request.Revision)
             throw StudyPlanError.Conflict();
+        if (plan.PausedThrough >= today) throw StudyPlanError.Invalid("Hãy tiếp tục kế hoạch trước khi thêm bài.");
         var week = await LoadWeekAsync(plan.Id, current, ct) ?? throw StudyPlanError.Invalid("Hãy tải lại tuần hiện tại.");
 
 
         var activity = await ResolveOptionAsync(userId, request.Kind, request.Option, plan.TargetLevel, ct);
+        CheckRoom(plan, week, request.Date, Activities[activity.Kind].Minutes, null, request.ConfirmOverBudget);
         if (week.Tasks.Any(task => task.ScheduledOn == request.Date && task.Kind == activity.Kind
             && task.ContentId == activity.ContentId && task.UsesRecommendation == activity.UsesRecommendation && task.SkippedAt == null))
             throw StudyPlanError.Invalid("Hoạt động này đã nằm trong lịch của ngày đã chọn.");

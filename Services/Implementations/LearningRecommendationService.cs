@@ -53,8 +53,8 @@ public sealed partial class LearningRecommendationService(AppDbContext db, TimeP
         var challengeLevel = PracticeLevel(Math.Min(3, history.BaseRank + 1));
         result = result with
         {
-            ChallengeVocabularies = window.SelectPage(words.Where(w => w.JlptLevel == challengeLevel), VocabularyLimit),
-            ChallengeGrammars = window.SelectPage(patterns.Where(g => g.JlptLevel == challengeLevel), GrammarLimit)
+            ChallengeVocabularies = window.SelectPage(words.Where(w => w.JlptLevel == challengeLevel && (history.BaseRank < 3 || !result.Vocabularies.Any(b => b.Id == w.Id))), VocabularyLimit),
+            ChallengeGrammars = window.SelectPage(patterns.Where(g => g.JlptLevel == challengeLevel && (history.BaseRank < 3 || !result.Grammars.Any(b => b.Id == g.Id))), GrammarLimit)
         };
         await FillCatalogSuggestionsAsync(userId, history, window, result, cancellationToken);
         return result;
@@ -230,7 +230,7 @@ public sealed partial class LearningRecommendationService(AppDbContext db, TimeP
         var vocabularyMatches = new Dictionary<string, int>(StringComparer.Ordinal);
         if (words.Count > 0)
         {
-            var entries = await db.Vocabularies.AsNoTracking()
+            var entries = await LearnerLearningService.VisibleVocabulary(db)
                 .Where(item => words.Contains(item.Word))
                 .Select(item => new { item.Id, item.Word })
                 .ToListAsync(cancellationToken);
@@ -240,7 +240,7 @@ public sealed partial class LearningRecommendationService(AppDbContext db, TimeP
         var grammarMatches = new Dictionary<string, int>(StringComparer.Ordinal);
         if (patterns.Count > 0)
         {
-            var entries = await db.Grammars.AsNoTracking()
+            var entries = await LearnerLearningService.VisibleGrammar(db)
                 .Select(item => new { item.Id, item.Pattern })
                 .ToListAsync(cancellationToken);
             grammarMatches = UniqueCatalogMatches(entries

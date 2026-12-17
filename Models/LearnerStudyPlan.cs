@@ -9,6 +9,7 @@ public sealed class LearnerStudyPlan
     public DateOnly? TargetDate { get; set; }
     public DateOnly? PausedThrough { get; set; }
     public int MinutesPerDay { get; set; }
+    public int StartMinute { get; set; } = 1200; // Minutes after midnight in Vietnam.
     public int WeekdayMask { get; set; }
     public Guid Revision { get; set; }
     public DateTime CreatedAt { get; set; }

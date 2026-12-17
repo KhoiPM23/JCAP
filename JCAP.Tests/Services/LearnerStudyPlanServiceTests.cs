@@ -240,7 +240,7 @@ public sealed class LearnerStudyPlanServiceTests
     }
 
     [Fact]
-    public async Task AutomaticBudgetAllowsMultipleWordsButManualSchedulingCanExceedBudget()
+    public async Task ManualOverBudgetAdditionRequiresExplicitConsentAfterRegeneration()
     {
         await using var db = Context();
         for (var index = 1; index <= 12; index++)
@@ -257,13 +257,14 @@ public sealed class LearnerStudyPlanServiceTests
         var manual = await service.SavePreferencesAsync(Learner, Preferences(plan.Preferences!.Revision) with { MinutesPerDay = 15 }, Ct);
         var date = MondayDate.AddDays(1);
         var withQuiz = await service.AddTaskAsync(Learner, new(manual.Preferences!.Revision, date, "quiz", "library"), Ct);
-        var scenario = monday.Tasks.Single(task => task.Kind == "conversation");
-        var moved = await service.ChangeTaskAsync(Learner, scenario.Id, new(withQuiz.Preferences!.Revision, "move", date, null), Ct);
-        Assert.Equal(25m, moved.Week!.Days[1].Tasks.Sum(task => task.EstimatedMinutes));
+        var add = new AddStudyTaskRequest(withQuiz.Preferences!.Revision, date, "conversation", "library");
+        await Assert.ThrowsAsync<StudyPlanError>(() => service.AddTaskAsync(Learner, add, Ct));
+        var confirmed = await service.AddTaskAsync(Learner, add with { ConfirmOverBudget = true }, Ct);
+        Assert.Equal(25m, confirmed.Week!.Days[1].Tasks.Sum(task => task.EstimatedMinutes));
     }
 
     [Fact]
-    public async Task PauseBlocksAutomaticMovesAndUndoKeepsTheOriginalDateAfterReload()
+    public async Task PauseExemptsExistingTasksAndBlocksAdditions()
     {
         await using var db = Context();
         var clock = new StudyClock(Monday);
@@ -278,6 +279,7 @@ public sealed class LearnerStudyPlanServiceTests
         await db.SaveChangesAsync();
 
         var paused = await service.SetPauseAsync(Learner, new(opening.Preferences!.Revision, MondayDate.AddDays(1)), Ct);
+        await Assert.ThrowsAsync<StudyPlanError>(() => service.AddTaskAsync(Learner, new(paused.Preferences!.Revision, MondayDate, "quiz", "library"), Ct));
         clock.Now = Monday.AddDays(1);
         var tuesday = await service.SyncAsync(Learner, Ct);
         Assert.Equal(paused.Preferences!.Revision, tuesday.Preferences!.Revision);
@@ -286,14 +288,8 @@ public sealed class LearnerStudyPlanServiceTests
         clock.Now = Monday.AddDays(2);
         var resumed = await service.SyncAsync(Learner, Ct);
         Assert.Null(resumed.Preferences!.PausedThrough);
-        var moved = Assert.Single(resumed.Week!.Days[2].Tasks);
-        Assert.Equal(MondayDate, moved.AutoMovedFrom);
-        Assert.Equal(manual.Id, Assert.Single(resumed.Week.Days[0].Tasks).Id);
-        db.ChangeTracker.Clear();
-        await service.ChangeTaskAsync(Learner, moved.Id, new(resumed.Preferences.Revision, "undo-move", null, null), Ct);
-        var afterUndo = await service.SyncAsync(Learner, Ct);
-        Assert.Equal(2, afterUndo.Week!.Days[0].Tasks.Count);
-        Assert.Empty(afterUndo.Week.Days[2].Tasks);
+        Assert.All(resumed.Week!.Days[0].Tasks, task => Assert.Equal("skipped", task.Status));
+        Assert.Empty(resumed.Week.Days[2].Tasks);
     }
 
     [Fact]
@@ -416,6 +412,51 @@ public sealed class LearnerStudyPlanServiceTests
             Assert.Equal(level, task.Level);
             Assert.Equal(action, Assert.Single(task.Changes).Action);
         }
+    }
+
+    [Fact]
+    public async Task ReminderStartsTenMinutesBeforeTheVietnamStudyTimeAndPauseSuppressesIt()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        var plan = await service.SavePreferencesAsync(Learner, Preferences() with { StartMinute = 611 }, Ct);
+        Assert.Null(await service.GetReminderAsync(Learner, Ct)); // 10:00 Vietnam
+        clock.Now = Monday.AddMinutes(1);
+        Assert.Equal(611, (await service.GetReminderAsync(Learner, Ct))!.StartMinute);
+        await service.SetPauseAsync(Learner, new(plan.Preferences!.Revision, MondayDate), Ct);
+        Assert.Null(await service.GetReminderAsync(Learner, Ct));
+    }
+
+    [Fact]
+    public async Task MarkingReadingCompleteCanSatisfyAnUpcomingTaskOnce()
+    {
+        await using var db = Context();
+        db.Vocabularies.Add(new() { Id = 11, Word = "耳", JLPTLevel = "N5" });
+        await db.SaveChangesAsync();
+        var service = Service(db);
+        await service.SavePreferencesAsync(Learner, Preferences() with { Days = [3, 5] }, Ct);
+        await new LearningRecommendationService(db).CompleteContentAsync(Learner, "vocabulary", 11, Monday.AddMinutes(1), Ct);
+        var week = (await service.SyncAsync(Learner, Ct)).Week!;
+        var completed = Assert.Single(week.Days.SelectMany(d => d.Tasks), t => t.Status == "completed");
+        Assert.Equal(MondayDate.AddDays(2), completed.ScheduledOn);
+        Assert.Equal(11, completed.ContentId);
+    }
+
+    [Fact]
+    public async Task OpeningOneOfTwoIdenticalReadingsCompletesOnlyTheSelectedDay()
+    {
+        await using var db = Context();
+        db.Vocabularies.Add(new() { Id = 11, Word = "耳", JLPTLevel = "N5" });
+        await db.SaveChangesAsync();
+        var service = Service(db);
+        var plan = await service.SavePreferencesAsync(Learner, Preferences() with { Days = [3, 5] }, Ct);
+        var friday = plan.Week!.Days[4].Tasks.Single(task => task.Kind == "vocabulary" && task.ContentId == 11);
+        var recommendations = new LearningRecommendationService(db);
+        Assert.False(await recommendations.CompleteContentAsync("other-learner", "vocabulary", 11, Monday, Ct, friday.Id));
+        Assert.True(await recommendations.CompleteContentAsync(Learner, "vocabulary", 11, Monday, Ct, friday.Id));
+        var synced = await service.SyncAsync(Learner, Ct);
+        Assert.Equal(friday.Id, Assert.Single(synced.Week!.Days.SelectMany(day => day.Tasks), task => task.Status == "completed").Id);
     }
 
     internal static AppDbContext Context() => new(new DbContextOptionsBuilder<AppDbContext>()

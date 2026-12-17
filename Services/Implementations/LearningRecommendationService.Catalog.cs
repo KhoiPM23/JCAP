@@ -73,14 +73,14 @@ public sealed partial class LearningRecommendationService
             var random = new Random(RecommendationDay(window.Now).DayNumber);
             random.Shuffle(candidates);
             var basicPicks = Pick(current, basic);
-            var harderPicks = Pick(challenge, harder);
+            var harderPicks = Pick(challenge, harder, current == challenge ? basic.Select(b => b.Id).Concat(basicPicks.Select(b => b.Id)).ToHashSet() : null);
             var ids = basicPicks.Concat(harderPicks).Select(p => p.Id).Distinct().ToArray();
             if (ids.Length == 0) return;
             var details = (await load(ids)).ToDictionary(row => row.Id);
             Append(basic, basicPicks);
             Append(harder, harderPicks);
 
-            List<CatalogPick> Pick(string level, List<LearnerContentRecommendation> pending)
+            List<CatalogPick> Pick(string level, List<LearnerContentRecommendation> pending, HashSet<int>? excluded = null)
             {
                 var slots = limit - pending.Count;
                 if (slots <= 0) return [];
@@ -89,13 +89,15 @@ public sealed partial class LearningRecommendationService
                 var cutoff = window.Now.UtcDateTime.AddDays(-7);
                 foreach (var item in candidates)
                 {
-                    if (item.Level != level || !window.IsVisible(kind, item.Id) || pending.Any(p => p.Id == item.Id))
+                    if (excluded?.Contains(item.Id) == true || item.Level != level || !window.IsVisible(kind, item.Id) || pending.Any(p => p.Id == item.Id))
                         continue;
                     var key = kind == "grammar" ? new ContentKey(null, item.Id) : new ContentKey(item.Id, null);
                     if (!lastPractice.TryGetValue(key, out var last)) fresh.Add(item);
                     else if (last <= cutoff) older.Add((item.Id, last));
                 }
 
+                if (level == challenge && current == challenge && excluded == null)
+                    slots = Math.Min(slots, Math.Max(0, (fresh.Count + older.Count + 1) / 2));
                 var ordered = fresh.OrderByDescending(i => i.Direct).ThenByDescending(i => i.Related);
                 var picks = window.SelectPage(ordered, slots).Select(i => i.Direct
                     ? new CatalogPick(i.Id, "related", "Có trong tình huống hoặc bài Shadowing bạn đã luyện.")

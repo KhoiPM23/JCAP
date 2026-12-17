@@ -50,7 +50,10 @@ export function bookUrl(at: { level?: string; type?: string; topic?: SetRef } = 
 }
 
 export function resumeSessionUrl(item: FlashcardSessionHistoryItem): string {
-  if (item.sourceType === 'Recommendation') return RECOMMENDATION_STUDY_URL;
+  if (item.sourceType === 'Recommendation') {
+    const mode = item.setTitle.endsWith(' · Thử thách') ? 'challenge' : item.setTitle.endsWith(' · Củng cố') ? 'consolidate' : null;
+    return mode ? RECOMMENDATION_STUDY_URL + '?dailyMode=' + mode : RECOMMENDATION_STUDY_URL;
+  }
   const ct = item.contentType?.toLowerCase() || 'vocabulary';
   if (item.sourceType === 'DueReview') {
     if (item.topicId) return `/flashcards/study/${item.topicId}/${ct}?studyMode=due`;

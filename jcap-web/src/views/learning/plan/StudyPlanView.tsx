@@ -154,6 +154,12 @@ export function StudyPlanView() {
   const prefs = data?.preferences;
   const week = data?.week;
   const currentDisplayedWeek = viewedWeek || data?.currentWeek || '';
+  const [acknowledged, setAcknowledged] = useState('');
+  const backlogDays = new Set(week?.days.flatMap(day => day.tasks.filter(t =>
+    (t.status === 'overdue' || t.status === 'planned') && t.originallyScheduledOn < (data?.today ?? '')
+  ).map(t => t.originallyScheduledOn)));
+  const missedDays = Math.max(backlogDays.size, week?.previousMissedDays ?? 0);
+  const backlogKey = prefs && week ? 'jcap:missed:' + week.startsOn + ':' + prefs.revision : '';
   const summary = week?.summary;
   const activeWeek = week?.startsOn === currentDisplayedWeek ? week : null;
 
@@ -163,7 +169,7 @@ export function StudyPlanView() {
         <div className="sp-hero-content">
           <h1>Tự học theo kế hoạch <span lang="ja">学習計画</span></h1>
           {prefs ? (
-            <p><strong>{goals[prefs.goal].title}</strong>{!mobile && ' · '}{prefs.targetLevel} · {prefs.minutesPerDay} phút/ngày
+            <p><strong>{goals[prefs.goal].title}</strong>{!mobile && ' · '}{prefs.targetLevel} · {prefs.minutesPerDay} phút/ngày · {String(Math.floor((prefs.startMinute ?? 1200) / 60)).padStart(2, '0')}:{String((prefs.startMinute ?? 1200) % 60).padStart(2, '0')}
               {prefs.targetDate && <> · Mục tiêu {shortDate(prefs.targetDate)}</>}</p>
           ) : <p>Sắp lịch luyện tiếng Nhật theo mục tiêu và thời gian của bạn.</p>}
         </div>
@@ -229,6 +235,15 @@ export function StudyPlanView() {
           {active === 'notebook' && <StudyPlanNotebook />}
           {(active === 'schedule' || active === 'report') && (
             <>
+              {active === 'schedule' && !viewedWeek && !prefs.pausedThrough && missedDays >= 2 && acknowledged !== backlogKey && sessionStorage.getItem(backlogKey) !== 'keep' && (
+                <section className="sp-agenda">
+                  <h2>Bạn muốn giữ nhịp học hiện tại?</h2>
+                  <p>Bạn còn bài từ {missedDays} ngày học gần đây. Nếu lịch quá dày hoặc bài quá khó, bạn có thể giảm thời lượng hoặc đổi trình độ. Nếu đang bận, hãy chọn Tạm nghỉ.</p>
+                  <Button onClick={() => { sessionStorage.setItem(backlogKey, 'keep'); setAcknowledged(backlogKey); }}>Giữ lịch hiện tại</Button>
+                  <Button variant="secondary" onClick={() => setShowPause(true)}>Tôi đang bận · Tạm nghỉ</Button>
+                  <Button variant="secondary" onClick={() => setEditing(true)}>Bài quá dày hoặc khó · Chỉnh kế hoạch</Button>
+                </section>
+              )}
               <div className="sp-week-toolbar">
                 <label className="sp-field">
                   <span className="sr-only">Tuần đang xem</span>
@@ -274,7 +289,7 @@ export function StudyPlanView() {
               )}
               {!activeWeek && !loading && !readError && <p className="sp-empty-inline">Chưa có dữ liệu kế hoạch cho tuần này.</p>}
               {activeWeek && (active === 'schedule'
-                ? <StudyPlanSchedule week={activeWeek} today={data.today} selectedDate={selectedDate} onDay={setSelectedDate}
+                ? <StudyPlanSchedule week={prefs.pausedThrough ? { ...activeWeek, editable: false } : activeWeek} today={data.today} selectedDate={selectedDate} onDay={setSelectedDate}
                   onEdit={edit => { setTaskEdit(edit); setActionError(''); }} />
                 : <StudyPlanReport week={activeWeek} />)}
             </>

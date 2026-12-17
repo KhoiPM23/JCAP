@@ -47,7 +47,7 @@ export function taskLocation(task: StudyTask): { to: string; state?: { scenarioL
   const { kind, contentId: id, level, usesRecommendation } = task;
   if (kind === 'vocabulary' || kind === 'grammar') {
     const section = kind === 'vocabulary' ? 'vocabularies' : 'grammars';
-    return id ? { to: `/learning/${section}/${id}?from=plan` }
+    return id ? { to: `/learning/${section}/${id}?from=plan&task=${encodeURIComponent(task.id)}` }
       : { to: `/learning/topics?kind=${section}&level=${level}` };
   }
   if (kind === 'conversation') {
@@ -66,6 +66,7 @@ export function taskLocation(task: StudyTask): { to: string; state?: { scenarioL
 }
 
 export const completionLabels: Record<string, string> = {
+  reading: 'Đã đánh dấu học xong trong trang học liệu',
   manual: 'Bạn xác nhận đã đọc',
   'quiz-item': 'Trả lời đúng trong quiz',
   'flashcard-item': 'Ôn thẻ thành công',

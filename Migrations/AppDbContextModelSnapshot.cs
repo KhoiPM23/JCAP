@@ -1923,6 +1923,11 @@ namespace JCAP.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("StartMinute")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1200);
+
                     b.Property<DateOnly?>("TargetDate")
                         .HasColumnType("date");
 

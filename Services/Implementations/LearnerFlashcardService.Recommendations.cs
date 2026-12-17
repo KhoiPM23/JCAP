@@ -20,6 +20,20 @@ public partial class LearnerFlashcardService
 
         var session = await PickOpenSessionAsync(userId, FlashcardSessionSource.Recommendation, null, FlashcardContentType.Mixed);
         bool useDailyCards = dailyMode is "consolidate" or "challenge";
+        var title = dailyMode switch
+        {
+            "challenge" => RecommendationSessionTitle + " · Thử thách",
+            "consolidate" => RecommendationSessionTitle + " · Củng cố",
+            _ => RecommendationSessionTitle
+        };
+        if (session != null && (session.SetTitleSnapshot != title || (useDailyCards &&
+            session.StartedAt.AddHours(7).Date != nowUtc.AddHours(7).Date)))
+        {
+            session.EndedAt = nowUtc;
+            session.TotalCards = session.ReviewLogs.Count;
+            await _db.SaveChangesAsync();
+            session = null;
+        }
         var sessionLimit = useDailyCards ? FlashcardQuizService.RecommendationQuestionLimit : RecommendationSessionLimit;
         string[] keys;
         bool selectNewCards = session == null || (session.ReviewLogs.Count == 0 && useDailyCards);
@@ -62,7 +76,7 @@ public partial class LearnerFlashcardService
                 {
                     UserId = userId,
                     SourceType = FlashcardSessionSource.Recommendation,
-                    SetTitleSnapshot = RecommendationSessionTitle,
+                    SetTitleSnapshot = title,
                     ContentType = FlashcardContentType.Mixed,
                     StartedAt = nowUtc,
                 };
@@ -86,7 +100,7 @@ public partial class LearnerFlashcardService
         {
             SessionId = selected.Count > 0 ? session!.Id : 0,
             SourceType = FlashcardSessionSource.Recommendation,
-            SetTitle = RecommendationSessionTitle,
+            SetTitle = title,
             ContentType = FlashcardContentType.Mixed,
             StartedAt = DateTime.SpecifyKind(session?.StartedAt ?? nowUtc, DateTimeKind.Utc),
             IsResumedSession = reviewed.Count > 0 && selected.Count > 0,

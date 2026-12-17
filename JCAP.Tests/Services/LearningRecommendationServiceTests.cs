@@ -426,7 +426,7 @@ public sealed class LearningRecommendationServiceTests
         db.Users.Single().InitialEstimatedLevel = "N3";
         await db.SaveChangesAsync();
         var advanced = await service.GetPageAsync(Learner, FirstDay, default);
-        Assert.Equal("N3", Assert.Single(advanced.ChallengeGrammars).JlptLevel);
+        Assert.Empty(advanced.ChallengeGrammars); // The only N3 pattern is already in consolidation.
     }
 
     [Fact]

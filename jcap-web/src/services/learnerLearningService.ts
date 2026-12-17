@@ -7,8 +7,8 @@ export function getLearning<T>(path: string, signal?: AbortSignal): Promise<T> {
   return requestLearning<T>('GET', path, signal);
 }
 
-export function completeContentStudy(kind: 'vocabulary' | 'grammar', id: number) {
-  return requestLearning<boolean>('POST', `recommendations/study/${kind}/${id}`);
+export function completeContentStudy(kind: 'vocabulary' | 'grammar', id: number, taskId?: string | null) {
+  return requestLearning<boolean>('POST', `recommendations/study/${kind}/${id}${taskId ? '?taskId=' + encodeURIComponent(taskId) : ''}`);
 }
 
 async function requestLearning<T>(method: 'GET' | 'POST', path: string, signal?: AbortSignal): Promise<T> {
