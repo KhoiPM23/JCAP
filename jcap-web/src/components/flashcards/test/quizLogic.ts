@@ -98,7 +98,9 @@ export function recommendationQuestionTypes(cards: FlashcardCardItem[]): QuizQue
   return options < 4 ? ['true_false', 'written'] : ['true_false', 'multiple_choice', 'matching', 'written'];
 }
 
-export function configureRecommendedQuiz(config: QuizConfig, cards: FlashcardCardItem[], limit = 10): QuizConfig {
+export const RECOMMENDED_QUIZ_LIMIT = 15;
+
+export function configureRecommendedQuiz(config: QuizConfig, cards: FlashcardCardItem[], limit = RECOMMENDED_QUIZ_LIMIT): QuizConfig {
   const available = recommendationQuestionTypes(cards);
   const configured = {
     ...config,

@@ -148,11 +148,11 @@ public class LearnerFlashcardAndBookmarkServiceTests
         await SeedTestEntitiesAsync(db);
         const string learner = "learner-1";
         var now = DateTime.UtcNow;
-        db.Vocabularies.AddRange(Enumerable.Range(300, 10).Select(id => new Vocabulary
+        db.Vocabularies.AddRange(Enumerable.Range(300, 16).Select(id => new Vocabulary
         {
             Id = id, Word = $"Word {id}", Meaning = $"Meaning {id}", IsActive = true, JLPTLevel = "N5"
         }));
-        db.FlashcardQuizAttemptItems.AddRange(Enumerable.Range(300, 10).Select(id => new FlashcardQuizAttemptItem
+        db.FlashcardQuizAttemptItems.AddRange(Enumerable.Range(300, 16).Select(id => new FlashcardQuizAttemptItem
         {
             UserId = learner, VocabularyId = id, AnsweredAt = now.AddMinutes(-id)
         }));
@@ -164,7 +164,10 @@ public class LearnerFlashcardAndBookmarkServiceTests
 
         var service = CreateFlashcardService(db);
         var quizCards = await service.GetRecommendedQuizCardsAsync(learner, CancellationToken.None);
-        Assert.Equal(10, quizCards.Count);
+        Assert.Equal(15, quizCards.Count);
+        var selectedQuiz = await service.GetRecommendedQuizCardsAsync(learner, CancellationToken.None,
+            selectedKeys: Enumerable.Range(300, 15).Select(id => $"v_{id}").ToArray());
+        Assert.Equal(Enumerable.Range(300, 15), selectedQuiz.Select(card => card.ItemId));
         Assert.Equal(201, quizCards[0].ItemId);
         var focus = await service.GetRecommendedQuizCardsAsync(learner, CancellationToken.None, "v_309");
         Assert.Equal(309, Assert.Single(focus).ItemId);

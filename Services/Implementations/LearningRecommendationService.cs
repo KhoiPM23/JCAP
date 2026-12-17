@@ -11,6 +11,9 @@ namespace JCAP.Services.Implementations;
 /// <summary>Builds the learner's review list from recorded attempts, regardless of where the learner practised.</summary>
 public sealed partial class LearningRecommendationService(AppDbContext db, TimeProvider? clock = null)
 {
+    private static DateOnly RecommendationDay(DateTimeOffset at) =>
+        DateOnly.FromDateTime(at.ToOffset(TimeSpan.FromHours(7)).DateTime);
+
     private const int VocabularyLimit = 10;
     private const int GrammarLimit = 5;
     private static readonly JsonSerializerOptions FeedbackJson = new(JsonSerializerDefaults.Web);
@@ -30,33 +33,33 @@ public sealed partial class LearningRecommendationService(AppDbContext db, TimeP
         BuildRecommendationsAsync(userId, default, cancellationToken);
 
     private async Task<LearnerLearningRecommendations> BuildRecommendationsAsync(
-        string userId, RecommendationWindow window, CancellationToken cancellationToken)
+        string userId, DateTimeOffset? pageTime, CancellationToken cancellationToken)
     {
         var ranked = await GetRankedRecommendationsAsync(userId, cancellationToken);
         var history = await GetPracticeHistoryAsync(userId, cancellationToken);
-        var words = ranked.Where(row => !row.IsGrammar && window.IsVisible("vocabulary", row.Recommendation.Id))
+        var words = ranked.Where(row => !row.IsGrammar)
             .Select(row => row.Recommendation).ToList();
-        var patterns = ranked.Where(row => row.IsGrammar && window.IsVisible("grammar", row.Recommendation.Id))
+        var patterns = ranked.Where(row => row.IsGrammar)
             .Select(row => row.Recommendation).ToList();
         var result = new LearnerLearningRecommendations(
-            window.SelectPage(words, VocabularyLimit),
-            window.SelectPage(patterns, GrammarLimit),
+            words.Take(VocabularyLimit).ToList(),
+            patterns.Take(GrammarLimit).ToList(),
             ranked.Count,
-            await GetScenarioRecommendationsAsync(history, ranked, window, cancellationToken),
-            await GetShadowingRecommendationsAsync(userId, history, window, cancellationToken))
+            await GetScenarioRecommendationsAsync(history, ranked, pageTime, cancellationToken),
+            await GetShadowingRecommendationsAsync(userId, history, pageTime, cancellationToken))
         {
             RecallItemCount = ranked.Count(row => row.Recommendation.NeedsRecall),
             TopContentKey = ranked.Count == 0 ? null : $"{(ranked[0].IsGrammar ? "grammar" : "vocabulary")}-{ranked[0].Recommendation.Id}"
         };
-        if (!window.IsPage) return result;
+        if (!pageTime.HasValue) return result;
 
         var challengeLevel = PracticeLevel(Math.Min(3, history.BaseRank + 1));
         result = result with
         {
-            ChallengeVocabularies = window.SelectPage(words.Where(w => w.JlptLevel == challengeLevel && (history.BaseRank < 3 || !result.Vocabularies.Any(b => b.Id == w.Id))), VocabularyLimit),
-            ChallengeGrammars = window.SelectPage(patterns.Where(g => g.JlptLevel == challengeLevel && (history.BaseRank < 3 || !result.Grammars.Any(b => b.Id == g.Id))), GrammarLimit)
+            ChallengeVocabularies = words.Where(w => w.JlptLevel == challengeLevel && (history.BaseRank < 3 || !result.Vocabularies.Any(b => b.Id == w.Id))).Take(VocabularyLimit).ToList(),
+            ChallengeGrammars = patterns.Where(g => g.JlptLevel == challengeLevel && (history.BaseRank < 3 || !result.Grammars.Any(b => b.Id == g.Id))).Take(GrammarLimit).ToList()
         };
-        await FillCatalogSuggestionsAsync(userId, history, window, result, cancellationToken);
+        await FillCatalogSuggestionsAsync(userId, history, pageTime.Value, result, cancellationToken);
         return result;
     }
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { usePhoneViewport } from '../../../hooks/usePhoneViewport';
 import { Link } from 'react-router-dom';
 import { Button, Icon, JpText, SegmentedControl } from '../../../components/jcap';
+import { RECOMMENDED_QUIZ_LIMIT as maxQuizItems } from '../../../components/flashcards/test/quizLogic';
 import { RECOMMENDATION_TEST_URL } from '../../../components/flashcards/paths';
 import { LevelBadge, useLearningResource } from '../LearningShared';
 import { shortTime } from './studyPlanPresentation';
@@ -43,7 +44,7 @@ interface NotebookEvent {
 }
 
 const sourceNames: Record<string, string> = { quiz: 'Quiz', flashcard: 'Flashcard', conversation: 'Hội thoại AI' };
-const maxQuizItems = 10;
+
 const quizCardKey = (item: NotebookItem) => `${item.kind === 'grammar' ? 'g' : 'v'}_${item.id}`;
 const statuses = [{ value: 'pending', label: 'Cần ôn' }, { value: 'reviewed', label: 'Đã sửa gần đây' }];
 
@@ -124,7 +125,7 @@ export function StudyPlanNotebook() {
               <span>Trình độ</span>
               <select value={level} onChange={event => { setLevel(event.target.value); reset(); }}>
                 <option value="">Tất cả</option>
-                {['N5', 'N4', 'N3', 'N2', 'N1'].map(value => <option key={value}>{value}</option>)}
+                {['N5', 'N4', 'N3'].map(value => <option key={value}>{value}</option>)}
               </select>
             </label>
           </>

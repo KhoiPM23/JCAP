@@ -49,26 +49,6 @@ public sealed class LearningRecommendationServiceTests
     }
 
     [Fact]
-    public async Task DeferringIsPersonalSurvivesReloadAndExpiresAtVietnamMidnight()
-    {
-        await using var db = CreateContext();
-        db.Vocabularies.Add(Word(1, "駅"));
-        db.FlashcardQuizAttemptItems.Add(Quiz(1, 0));
-        await db.SaveChangesAsync();
-        var service = new LearningRecommendationService(db);
-        var now = new DateTimeOffset(2026, 12, 2, 16, 59, 59, TimeSpan.Zero);
-        await service.DeferAsync(Learner, "vocabulary-1", now, default);
-        await service.DeferAsync(Learner, "vocabulary-1", now, default);
-        db.ChangeTracker.Clear();
-        var reopened = await new LearningRecommendationService(db).GetPageAsync(Learner, now, default);
-        Assert.Equal("vocabulary-1", Assert.Single(reopened.DeferredKeys));
-        Assert.Equal("vocabulary-1", reopened.TopContentKey);
-        Assert.Empty((await service.GetPageAsync("other", now, default)).DeferredKeys);
-        Assert.Empty((await service.GetPageAsync(Learner, now.AddSeconds(1), default)).DeferredKeys);
-        Assert.Single(await service.GetVocabulariesAsync(Learner));
-    }
-
-    [Fact]
     public async Task FlashcardSuccessOnlyClearsRecallMistakesAndQuizSuccessClearsContent()
     {
         await using var db = CreateContext();
@@ -229,98 +209,6 @@ public sealed class LearningRecommendationServiceTests
 
 
     [Fact]
-    public async Task RefreshRotatesEligibleLessonsWithoutChangingThePlanRankingOrRestoringDeferredItems()
-    {
-        await using var db = CreateContext();
-        db.Users.Add(new ApplicationUser { Id = Learner });
-        for (int id = 1; id <= 8; id++)
-            db.ScenarioLevelConfigurations.Add(Level(id, new Scenario { Id = id, Title = $"Lesson {id}", ScenarioCode = $"S{id}" }, "N5"));
-        db.RoleplaySessions.Add(ScenarioPractice(1, true, 1));
-        await db.SaveChangesAsync();
-
-        var service = new LearningRecommendationService(db);
-        var now = new DateTimeOffset(FirstDay);
-        await service.DeferAsync(Learner, "scenario-2", now, default);
-        var original = (await service.GetRecommendationsAsync(Learner)).Scenarios.Standard.Items;
-        async Task<int[]> Read(uint round) => (await service.GetPageAsync(Learner, now, default, round))
-            .Scenarios.Standard.Items.Select(item => item.ScenarioId).ToArray();
-
-        var first = await Read(0);
-        var next = await Read(1);
-        Assert.Equal(3, first.Length);
-        Assert.Equal(3, next.Length);
-        Assert.Equal(Enumerable.Range(3, 6), first.Concat(next).Order());
-        Assert.Equal(first, await Read(2));
-        Assert.Equal(original, (await service.GetRecommendationsAsync(Learner)).Scenarios.Standard.Items);
-    }
-
-    [Fact]
-    public async Task ExplicitRefreshRecoversOnlyExhaustedPracticeAtSelectedDifficulty()
-    {
-        await using var db = CreateContext();
-        db.Users.Add(new ApplicationUser { Id = Learner, InitialEstimatedLevel = "N5", PlacementTestStatus = "Completed" });
-        for (int id = 1; id <= 4; id++)
-        {
-            var level = id == 1 ? "N5" : "N4";
-            db.ScenarioLevelConfigurations.Add(Level(id, new Scenario { Id = id, Title = $"Lesson {id}", ScenarioCode = $"S{id}" }, level));
-            db.ShadowingDialogues.Add(new ShadowingDialogue
-            {
-                Id = id, Title = $"Dialogue {id}", JLPTLevel = level,
-                Sentences = [new ShadowingSentence { Id = id, OrderIndex = 1, JapaneseText = "こんにちは。" }]
-            });
-        }
-        db.RoleplaySessions.Add(ScenarioPractice(4, true, 1));
-        await db.SaveChangesAsync();
-        var service = new LearningRecommendationService(db);
-        var now = new DateTimeOffset(FirstDay.AddDays(2));
-        foreach (var key in new[] { "scenario-1", "scenario-2", "scenario-3", "shadowing-2", "shadowing-3", "shadowing-4", "vocabulary-1" })
-            await service.DeferAsync(Learner, key, now, default);
-        await service.DeferAsync("other", "scenario-2", now, default);
-
-        var before = await service.GetPageAsync(Learner, now, default, 1);
-        Assert.Empty(before.Scenarios.Challenge.Items);
-        Assert.Empty(before.Shadowing.Challenge.Items);
-
-        var refreshed = await service.RefreshPageAsync(Learner, now, "challenge", 1, default);
-        Assert.Equal(new[] { 2, 3 }, refreshed.Scenarios.Challenge.Items.Select(item => item.ScenarioId).Order());
-        Assert.Equal(new[] { 2, 3, 4 }, refreshed.Shadowing.Challenge.Items.Select(item => item.DialogueId).Order());
-        Assert.Equal(new[] { "scenario-1", "vocabulary-1" }, refreshed.DeferredKeys.Order());
-        Assert.Empty(refreshed.Scenarios.Standard.Items);
-        Assert.Contains("scenario-2", (await service.GetPageAsync("other", now, default)).DeferredKeys);
-
-        var reopened = await service.GetPageAsync(Learner, now, default, 1);
-        Assert.Equal(refreshed.Scenarios.Challenge.Items, reopened.Scenarios.Challenge.Items);
-        var next = await service.RefreshPageAsync(Learner, now, "challenge", 2, default);
-        Assert.NotEqual(refreshed.Shadowing.Challenge.Items[0].DialogueId, next.Shadowing.Challenge.Items[0].DialogueId);
-        await service.DeferAsync(Learner, "scenario-2", now, default);
-        var partial = await service.RefreshPageAsync(Learner, now, "challenge", 3, default);
-        Assert.Equal(3, Assert.Single(partial.Scenarios.Challenge.Items).ScenarioId);
-    }
-
-    [Fact]
-    public async Task RefreshReadsLatestQuizAndFillsTheRemainingVocabularySlots()
-    {
-        await using var db = CreateContext();
-        for (int id = 1; id <= 13; id++)
-        {
-            db.Vocabularies.Add(Word(id, $"単語{id}"));
-            db.FlashcardQuizAttemptItems.Add(Quiz(id, 1));
-        }
-        await db.SaveChangesAsync();
-        var service = new LearningRecommendationService(db);
-        var now = new DateTimeOffset(FirstDay.AddDays(3));
-        var first = await service.GetPageAsync(Learner, now, default);
-        Assert.Equal(10, first.Vocabularies.Count);
-        foreach (var item in first.Vocabularies)
-            db.FlashcardQuizAttemptItems.Add(Quiz(item.Id, 2, correct: true));
-        await db.SaveChangesAsync();
-
-        var refreshed = await service.GetPageAsync(Learner, now, default, 1);
-        Assert.Equal(3, refreshed.Vocabularies.Count);
-        Assert.DoesNotContain(refreshed.Vocabularies, item => first.Vocabularies.Any(old => old.Id == item.Id));
-    }
-
-    [Fact]
     public async Task ScenarioDifficultyBeginsAtPlacementAndUsesOnlyPublishedActiveVersions()
     {
         await using var db = CreateContext();
@@ -408,7 +296,7 @@ public sealed class LearningRecommendationServiceTests
         }
         await db.SaveChangesAsync();
         var service = new LearningRecommendationService(db);
-        var page = await service.GetPageAsync(Learner, FirstDay, default);
+        var page = await service.GetDailyAsync(Learner, FirstDay, default);
         Assert.Equal("N4", page.Scenarios.Consolidate.Level);
         Assert.Equal("N4", page.Shadowing.Consolidate.Level);
         Assert.Equal("N3", page.Scenarios.Challenge.Level);
@@ -425,50 +313,19 @@ public sealed class LearningRecommendationServiceTests
         Assert.DoesNotContain("\"standard\":", JsonSerializer.Serialize(page, new JsonSerializerOptions(JsonSerializerDefaults.Web)));
         db.Users.Single().InitialEstimatedLevel = "N3";
         await db.SaveChangesAsync();
-        var advanced = await service.GetPageAsync(Learner, FirstDay, default);
-        Assert.Empty(advanced.ChallengeGrammars); // The only N3 pattern is already in consolidation.
-    }
-
-    [Fact]
-    public async Task RefreshRotatesSupplementaryItemsWithoutInventingMistakesOrRevealingHiddenContent()
-    {
-        await using var db = CreateContext();
-        for (int id = 1; id <= 23; id++)
-        {
-            db.Vocabularies.Add(Word(id, $"語{id}", active: id != 22));
-            db.Grammars.Add(new() { Id = id, JLPTLevel = "N5", Pattern = $"型{id}", IsActive = id <= 12 });
-        }
-        db.LearningTopics.Add(new LearningTopic { Id = 1, IsActive = false });
-        db.TopicVocabularies.Add(new() { TopicId = 1, VocabularyId = 23 });
-        db.TopicGrammars.Add(new() { TopicId = 1, GrammarId = 12 });
-        db.FlashcardQuizAttemptItems.Add(Quiz(1, 0));
+        db.Vocabularies.Single(w => w.Id == 2).IsActive = false;
+        db.Grammars.Single(w => w.Id == 3).IsActive = false;
+        db.ScenarioLevelConfigurations.Single(s => s.JLPTLevel == "N3").Status = "Draft";
+        db.ShadowingDialogues.Single(s => s.JLPTLevel == "N4").IsActive = false;
         await db.SaveChangesAsync();
-        var service = new LearningRecommendationService(db);
-        var now = new DateTimeOffset(FirstDay.AddDays(1));
-        await service.DeferAsync(Learner, "vocabulary-21", now, default);
-        await service.DeferAsync(Learner, "grammar-11", now, default);
-        var first = await service.GetPageAsync(Learner, now, default);
-        var next = await service.RefreshPageAsync(Learner, now, "consolidate", 1, default);
-        foreach (var page in new[] { first, next })
-        {
-            Assert.Equal(10, page.Vocabularies.Count);
-            Assert.Equal(5, page.Grammars.Count);
-            Assert.Equal(1, page.PendingItemCount);
-            Assert.Equal(1, page.Vocabularies[0].Id);
-            Assert.Equal("review", page.Vocabularies[0].ReasonKind);
-            Assert.All(page.Vocabularies, item => Assert.InRange(item.Id, 1, 20));
-            Assert.All(page.Grammars, item => Assert.InRange(item.Id, 1, 10));
-            Assert.All(page.Vocabularies.Skip(1).Concat(page.Grammars), item =>
-            {
-                Assert.Equal("new", item.ReasonKind);
-                Assert.Empty(item.MistakeSources);
-                Assert.Equal(0, item.OutstandingMistakes);
-            });
-        }
-        Assert.Equal(19, first.Vocabularies.Concat(next.Vocabularies).Select(i => i.Id).Distinct().Count());
-        Assert.Equal(10, first.Grammars.Concat(next.Grammars).Select(i => i.Id).Distinct().Count());
-        var reload = await service.GetPageAsync(Learner, now, default, 1);
-        Assert.Equal(next.Vocabularies.Select(i => i.Id), reload.Vocabularies.Select(i => i.Id));
+        var cached = await service.GetDailyAsync(Learner, FirstDay, default);
+        Assert.Empty(cached.Vocabularies);
+        Assert.Empty(cached.ChallengeGrammars);
+        Assert.Empty(cached.Scenarios.Challenge.Items);
+        Assert.Empty(cached.Shadowing.Consolidate.Items);
+        Assert.Single(cached.Scenarios.Consolidate.Items);
+        var advanced = await service.GetDailyAsync(Learner, FirstDay.AddDays(1), default);
+        Assert.Empty(advanced.ChallengeGrammars); // The only N3 pattern is already in consolidation.
     }
 
     [Fact]
@@ -490,7 +347,7 @@ public sealed class LearningRecommendationServiceTests
         db.FlashcardReviewLogs.Add(Review(6, 1, FlashcardRating.Good));
         await db.SaveChangesAsync();
 
-        var page = await new LearningRecommendationService(db).GetPageAsync(Learner, FirstDay.AddDays(10), default);
+        var page = await new LearningRecommendationService(db).GetDailyAsync(Learner, FirstDay.AddDays(10), default);
         Assert.Equal(new[] { 1, 2, 4, 5, 6 }, page.Vocabularies.Select(x => x.Id));
         Assert.Equal(new[] { "review", "related", "related", "new", "revision" }, page.Vocabularies.Select(x => x.ReasonKind));
         Assert.Equal(2, page.Grammars[0].Id);
@@ -521,6 +378,9 @@ public sealed class LearningRecommendationServiceTests
         Assert.NotEqual(initial.Day, tomorrow.Day);
         Assert.Equal(2, Assert.Single(tomorrow.Vocabularies).Id);
         Assert.Empty(tomorrow.CompletedKeys);
+        Assert.True(await service.IsContentStudiedAsync(Learner, "vocabulary", 1, null, false, now.AddDays(1), default));
+        Assert.False(await service.IsContentStudiedAsync(Learner, "vocabulary", 1, null, true, now.AddDays(1), default));
+        Assert.False(await service.IsContentStudiedAsync("other", "vocabulary", 1, null, false, now, default));
     }
 
     private static ScenarioLevelConfiguration Level(int id, Scenario scenario, string jlptLevel, string status = "Published") =>

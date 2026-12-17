@@ -17,6 +17,13 @@ import {
 const card = (i: number, over: Record<string, unknown> = {}) =>
   ({ itemType: 'Vocabulary', itemId: i, frontText: `語${i}`, readingOrFormation: `ご${i}`, meaning: `nghĩa ${i}`, jlptLevel: 'N5', srsState: i % 2 ? 'Due' : 'New', isBookmarked: i === 3, ...over }) as any;
 const cards = Array.from({ length: 12 }, (_, i) => card(i + 1));
+test('quiz đề xuất giữ đủ 15 mục khi có đủ học liệu', () => {
+  const items = Array.from({ length: 16 }, (_, i) => card(i + 1));
+  for (const size of [10, 11, 15, 16]) {
+    assert.equal(configureRecommendedQuiz(DEFAULT_CONFIG, items.slice(0, size)).questionCount, Math.min(size, 15));
+  }
+});
+
 /** Số giả ngẫu nhiên cố định để đề ổn định */
 const rng = () => {
   let s = 7;

@@ -10,7 +10,7 @@ public sealed partial class LearningRecommendationService
 
     // Supplement the page only. These items never become mistakes or enter a remedial quiz.
     private async Task FillCatalogSuggestionsAsync(string userId, PracticeHistory history,
-        RecommendationWindow window, LearnerLearningRecommendations page, CancellationToken ct)
+        DateTimeOffset pageTime, LearnerLearningRecommendations page, CancellationToken ct)
     {
         var needWords = page.Vocabularies.Count < VocabularyLimit || page.ChallengeVocabularies.Count < VocabularyLimit;
         var needPatterns = page.Grammars.Count < GrammarLimit || page.ChallengeGrammars.Count < GrammarLimit;
@@ -70,7 +70,7 @@ public sealed partial class LearningRecommendationService
         {
             // A stable daily shuffle makes focus reloads predictable. Refresh advances within the same order.
             Array.Sort(candidates, (a, b) => a.Id.CompareTo(b.Id));
-            var random = new Random(RecommendationDay(window.Now).DayNumber);
+            var random = new Random(RecommendationDay(pageTime).DayNumber);
             random.Shuffle(candidates);
             var basicPicks = Pick(current, basic);
             var harderPicks = Pick(challenge, harder, current == challenge ? basic.Select(b => b.Id).Concat(basicPicks.Select(b => b.Id)).ToHashSet() : null);
@@ -86,10 +86,10 @@ public sealed partial class LearningRecommendationService
                 if (slots <= 0) return [];
                 var fresh = new List<CatalogCandidate>();
                 var older = new List<(int Id, DateTime Last)>();
-                var cutoff = window.Now.UtcDateTime.AddDays(-7);
+                var cutoff = pageTime.UtcDateTime.AddDays(-7);
                 foreach (var item in candidates)
                 {
-                    if (excluded?.Contains(item.Id) == true || item.Level != level || !window.IsVisible(kind, item.Id) || pending.Any(p => p.Id == item.Id))
+                    if (excluded?.Contains(item.Id) == true || item.Level != level || pending.Any(p => p.Id == item.Id))
                         continue;
                     var key = kind == "grammar" ? new ContentKey(null, item.Id) : new ContentKey(item.Id, null);
                     if (!lastPractice.TryGetValue(key, out var last)) fresh.Add(item);
@@ -99,12 +99,12 @@ public sealed partial class LearningRecommendationService
                 if (level == challenge && current == challenge && excluded == null)
                     slots = Math.Min(slots, Math.Max(0, (fresh.Count + older.Count + 1) / 2));
                 var ordered = fresh.OrderByDescending(i => i.Direct).ThenByDescending(i => i.Related);
-                var picks = window.SelectPage(ordered, slots).Select(i => i.Direct
+                var picks = ordered.Take(slots).Select(i => i.Direct
                     ? new CatalogPick(i.Id, "related", "Có trong tình huống hoặc bài Shadowing bạn đã luyện.")
                     : i.Related ? new CatalogPick(i.Id, "related", "Cùng chủ đề với nội dung bạn đã luyện.")
                     : new CatalogPick(i.Id, "new", $"Học thêm kiến thức ở trình độ {level}.")).ToList();
                 if (picks.Count < slots)
-                    picks.AddRange(window.SelectPage(older.OrderBy(i => i.Last), slots - picks.Count)
+                    picks.AddRange(older.OrderBy(i => i.Last).Take(slots - picks.Count)
                         .Select(i => new CatalogPick(i.Id, "revision", "Bạn đã luyện mục này cách đây ít nhất 7 ngày.")));
                 return picks;
             }

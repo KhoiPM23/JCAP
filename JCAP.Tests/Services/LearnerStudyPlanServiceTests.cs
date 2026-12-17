@@ -143,47 +143,6 @@ public sealed class LearnerStudyPlanServiceTests
     }
 
     [Fact]
-    public async Task PreviewIsReadOnlyAndSavedCarryOverIsUsableWhenTheNewWeekBegins()
-    {
-        await using var db = Context();
-        var clock = new StudyClock(Monday);
-        var service = Service(db, clock);
-        var opening = await service.SavePreferencesAsync(Learner, Preferences(), Ct);
-        var due = opening.Week!.Days[0].Tasks.First();
-        clock.Now = Monday.AddDays(1);
-
-        var basePreview = await service.GetUpcomingAsync(Learner, Ct);
-        Assert.False(basePreview.IsSaved);
-        Assert.Equal(MondayDate.AddDays(7), basePreview.StartsOn);
-        Assert.Contains(basePreview.Backlog, item => item.Id == due.Id);
-        var request = new PrepareStudyWeekRequest(basePreview.Revision, basePreview.StartsOn, [due.Id], Rebuild: false);
-
-        var preview = await service.PrepareUpcomingAsync(Learner, request, save: false, Ct);
-        Assert.Equal(due.Id, Assert.Single(preview.PlacedCarryOverIds));
-        Assert.Single(preview.Days.SelectMany(day => day.Tasks), task => task.IsCarriedIn);
-        Assert.Equal(1, await db.LearnerStudyWeeks.CountAsync());
-        Assert.Empty(await db.Set<LearnerStudyTaskChange>().ToListAsync());
-
-        var saved = await service.PrepareUpcomingAsync(Learner, request, save: true, Ct);
-        Assert.True(saved.IsSaved);
-        Assert.Equal(due.Id, Assert.Single(saved.PlacedCarryOverIds));
-        Assert.DoesNotContain(saved.Backlog, item => item.Id == due.Id);
-        var originalWeek = await service.GetDashboardAsync(Learner, MondayDate, Ct);
-        Assert.Equal("carried", Assert.Single(originalWeek.Week!.Days[0].Tasks, task => task.Id == due.Id).Status);
-        Assert.Equal(409, (await Assert.ThrowsAsync<StudyPlanError>(() =>
-            service.PrepareUpcomingAsync(Learner, request, save: true, Ct))).Status);
-
-        var nextWeek = await service.GetDashboardAsync(Learner, saved.StartsOn, Ct);
-        Assert.False(nextWeek.Week!.Editable);
-        var copy = Assert.Single(saved.Days.SelectMany(day => day.Tasks), task => task.IsCarriedIn);
-        clock.Now = Monday.AddDays(7);
-        var reopened = await service.SyncAsync(Learner, Ct);
-        Assert.True(reopened.Week!.Editable);
-        Assert.Contains(reopened.Week.Days.SelectMany(day => day.Tasks), task => task.Id == copy.Id);
-        Assert.Equal(2, await db.LearnerStudyWeeks.CountAsync());
-    }
-
-    [Fact]
     public async Task TracksPlanCompletionsAndPracticeOutsideThePlanAcrossVietnameseWeeks()
     {
         await using var db = Context();
@@ -330,26 +289,6 @@ public sealed class LearnerStudyPlanServiceTests
     }
 
     [Fact]
-    public async Task OverflowAppearsInDraftOnlyAndCannotBeCarriedThroughTwoWeekBoundaries()
-    {
-        await using var db = Context();
-        var clock = new StudyClock(Monday);
-        var service = Service(db, clock);
-        await service.SavePreferencesAsync(Learner, Preferences() with { Days = [1] }, Ct);
-        clock.Now = Monday.AddDays(1);
-        var preview = await service.GetUpcomingAsync(Learner, Ct);
-        Assert.NotEmpty(preview.PlacedCarryOverIds);
-        Assert.Single(await db.LearnerStudyWeeks.ToListAsync());
-        await service.PrepareUpcomingAsync(Learner,
-            new(preview.Revision, preview.StartsOn, preview.PlacedCarryOverIds.ToArray(), false), true, Ct);
-        clock.Now = Monday.AddDays(8);
-        var following = await service.GetUpcomingAsync(Learner, Ct);
-        var expiredIds = await db.LearnerStudyTasks.Where(task => task.OriginallyScheduledOn == MondayDate)
-            .Select(task => task.Id).ToListAsync();
-        Assert.DoesNotContain(following.Backlog, item => expiredIds.Contains(item.Id));
-    }
-
-    [Fact]
     public async Task HiddenContentIsReplacedOnlyForAutomaticTasksAndCanBecomeAvailableAgain()
     {
         await using var db = Context();
@@ -455,8 +394,39 @@ public sealed class LearnerStudyPlanServiceTests
         var recommendations = new LearningRecommendationService(db);
         Assert.False(await recommendations.CompleteContentAsync("other-learner", "vocabulary", 11, Monday, Ct, friday.Id));
         Assert.True(await recommendations.CompleteContentAsync(Learner, "vocabulary", 11, Monday, Ct, friday.Id));
+        Assert.True(await recommendations.IsContentStudiedAsync(Learner, "vocabulary", 11, friday.Id, false, Monday, Ct));
+        Assert.False(await recommendations.IsContentStudiedAsync("other-learner", "vocabulary", 11, friday.Id, false, Monday, Ct));
         var synced = await service.SyncAsync(Learner, Ct);
         Assert.Equal(friday.Id, Assert.Single(synced.Week!.Days.SelectMany(day => day.Tasks), task => task.Status == "completed").Id);
+    }
+
+    [Theory]
+    [InlineData(15)]
+    [InlineData(30)]
+    [InlineData(60)]
+    public async Task FullStudyDayAndCatchUpReserveRespectTheSelectedBudget(int minutes)
+    {
+        await using var db = Context();
+        for (var id = 1; id <= 12; id++)
+        {
+            db.ScenarioLevelConfigurations.Add(new() { Id = id, Scenario = new() { Id = id, ScenarioCode = $"S{id}", Title = $"S{id}" }, JLPTLevel = "N5", Status = "Published" });
+            db.Vocabularies.Add(new() { Id = id, Word = $"語{id}", JLPTLevel = "N5" });
+            db.Grammars.Add(new() { Id = id, Pattern = $"型{id}", JLPTLevel = "N5" });
+            db.ShadowingDialogues.Add(new() { Id = id, Title = $"Bài {id}", JLPTLevel = "N5",
+                Sentences = [new() { JapaneseText = "テスト" }] });
+        }
+        await db.SaveChangesAsync();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        var plan = await service.SavePreferencesAsync(Learner, Preferences() with { Days = [1, 3, 5], MinutesPerDay = minutes }, Ct);
+        Assert.Equal((decimal)minutes, plan.Week!.Days[0].Tasks.Sum(t => t.EstimatedMinutes));
+        Assert.InRange(plan.Week.Days[4].Tasks.Sum(t => t.EstimatedMinutes), 0.5m, minutes - 5m);
+        await Assert.ThrowsAsync<StudyPlanError>(() => service.SetPauseAsync(Learner, new(plan.Preferences!.Revision, MondayDate.AddDays(30)), Ct));
+        clock.Now = Monday.AddDays(1);
+        var synced = await service.SyncAsync(Learner, Ct);
+        Assert.Contains(synced.Week!.Days.SelectMany(day => day.Tasks), task =>
+            task.OriginallyScheduledOn == MondayDate && task.ScheduledOn > MondayDate);
+        Assert.All(synced.Week.Days, day => Assert.True(day.Tasks.Sum(task => task.EstimatedMinutes) <= minutes));
     }
 
     internal static AppDbContext Context() => new(new DbContextOptionsBuilder<AppDbContext>()

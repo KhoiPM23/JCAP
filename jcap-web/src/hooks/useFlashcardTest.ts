@@ -102,13 +102,13 @@ export function useFlashcardTest(source: TestSource) {
         setLevel(jlpt);
         setCards(list);
         setPool(source.isRecommendation ? list : [...list, ...fallback]);
-        setConfig(c => source.isRecommendation ? configureRecommendedQuiz(c, list, source.dailyMode ? 15 : 10) : { ...c, questionCount: count });
+        setConfig(c => source.isRecommendation ? configureRecommendedQuiz(c, list) : { ...c, questionCount: count });
       };
       if (source.isRecommendation) {
         const result = await flashcardService.getRecommendedQuizCards(controller.signal, source.focus, source.selectedCards, source.dailyMode);
         if (!alive) return;
         if (result.success && Array.isArray(result.data)) {
-          const list = source.dailyMode ? result.data : result.data.slice(0, 10);
+          const list = result.data;
           const levels = [...new Set(list.map(card => card.jlptLevel))];
           const name = source.selectedCards ? 'Quiz theo mục đã chọn' : source.focus ? 'Quiz ôn một mục' : 'Quiz đề xuất';
           accept(name, levels.length === 1 ? levels[0] : 'N5 - N3', list, list.length);

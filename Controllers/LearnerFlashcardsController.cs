@@ -127,7 +127,7 @@ namespace JCAP.Controllers
             if (selectedCards is { Length: > 0 } &&
                 (focusKey != null || selectedCards.Length > FlashcardQuizService.RecommendationQuestionLimit || selectedCards.Any(card => !IsRecommendedCardKey(card))
                     || selectedCards.Distinct(StringComparer.Ordinal).Count() != selectedCards.Length))
-                return BadRequest(ApiResponse<List<FlashcardCardItemDto>>.Fail("Hãy chọn tối đa 10 mục học liệu khác nhau."));
+                return BadRequest(ApiResponse<List<FlashcardCardItemDto>>.Fail($"Hãy chọn tối đa {FlashcardQuizService.RecommendationQuestionLimit} mục học liệu khác nhau."));
 
             Response.Headers.CacheControl = "no-store";
             var cards = await _flashcardService.GetRecommendedQuizCardsAsync(userId, cancellationToken, focusKey, selectedCards, dailyMode);

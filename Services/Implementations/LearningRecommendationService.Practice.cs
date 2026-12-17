@@ -99,7 +99,7 @@ public sealed partial class LearningRecommendationService
     }
 
     private LearnerPracticeRecommendations<T> GroupPracticeSuggestions<T>(int baseRank, List<PracticeCandidate<T>> eligible,
-        RecommendationWindow window, string kind)
+        DateTimeOffset? pageTime)
     {
         int MatchRank(int desired, int min = 1, int max = 3) =>
             eligible.Select(item => item.Rank).Distinct()
@@ -109,41 +109,27 @@ public sealed partial class LearningRecommendationService
 
         var standard = MatchRank(baseRank);
         // The planner still needs lower-level alternatives for its own target level.
-        var consolidate = window.IsPage ? standard : MatchRank(Math.Max(1, baseRank - 1), max: baseRank);
+        var consolidate = pageTime.HasValue ? standard : MatchRank(Math.Max(1, baseRank - 1), max: baseRank);
         var challenge = MatchRank(Math.Min(3, baseRank + 1), min: baseRank);
 
-        // Reopen only a fully deferred group at the requested difficulty, before building the suggestions.
-        if (window.RefreshMode != null && window.Deferred is { Count: > 0 } deferred)
-        {
-            var selectedRank = window.RefreshMode switch
-            {
-                "challenge" => challenge,
-                "consolidate" => consolidate,
-                _ => standard
-            };
-            var group = eligible.Where(item => item.Rank == selectedRank).ToList();
-            if (group.Count > 0 && group.All(item => !window.IsVisible(kind, item.Id)))
-                foreach (var item in group) deferred.Remove($"{kind}-{item.Id}");
-        }
-
-        var split = window.IsPage && baseRank == 3 && standard == challenge;
-        var current = PickPracticeSuggestions(eligible, window, kind, standard, reserveChallenge: split);
+        var split = pageTime.HasValue && baseRank == 3 && standard == challenge;
+        var current = PickPracticeSuggestions(eligible, pageTime, standard, reserveChallenge: split);
         return new(
             PracticeLevel(baseRank),
-            consolidate == standard ? current : PickPracticeSuggestions(eligible, window, kind, consolidate),
+            consolidate == standard ? current : PickPracticeSuggestions(eligible, pageTime, consolidate),
             current,
-            PickPracticeSuggestions(eligible, window, kind, challenge, split));
+            PickPracticeSuggestions(eligible, pageTime, challenge, split));
     }
 
     private LearnerPracticeSuggestionList<T> PickPracticeSuggestions<T>(
-        List<PracticeCandidate<T>> eligible, RecommendationWindow window, string kind, int desiredRank, bool challengeAtSameLevel = false, bool reserveChallenge = false)
+        List<PracticeCandidate<T>> eligible, DateTimeOffset? pageTime, int desiredRank, bool challengeAtSameLevel = false, bool reserveChallenge = false)
     {
         var matching = eligible.Where(item => item.Rank == desiredRank).ToList();
-        var day = DateOnly.FromDateTime((clock ?? TimeProvider.System).GetUtcNow().UtcDateTime.AddHours(7)).DayNumber;
+        var day = RecommendationDay(pageTime ?? (clock ?? TimeProvider.System).GetUtcNow()).DayNumber;
         var ids = matching.Select(item => item.Id).Distinct().Order().ToArray();
         var dailyOrder = ids.Select((id, index) => (id, index))
             .ToDictionary(pair => pair.id, pair => (pair.index + day) % ids.Length);
-        var ordered = matching.Where(item => window.IsVisible(kind, item.Id))
+        var ordered = matching
             .OrderBy(item => item.FocusPriority)
             .ThenByDescending(item => item.NeedsReview)
             .ThenByDescending(item => item.MatchingSentences)
@@ -168,7 +154,7 @@ public sealed partial class LearningRecommendationService
                 : ordered.Take(basicCount).ToList();
         }
 
-        var selected = window.SelectPage(ordered, PracticeSuggestionLimit, rotateShortList: true);
+        var selected = ordered.Take(PracticeSuggestionLimit);
         return new(PracticeLevel(desiredRank),
             selected.Select(item => item.Suggestion).ToList());
     }

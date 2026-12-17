@@ -15,7 +15,7 @@ public sealed partial class LearningRecommendationService
         var saved = await snapshots.AsNoTracking().SingleOrDefaultAsync(s => s.Day == day, ct);
         if (saved == null)
         {
-            var suggestions = await BuildRecommendationsAsync(userId, new(0, [], null, now), ct);
+            var suggestions = await BuildRecommendationsAsync(userId, now, ct);
             saved = new() { UserId = userId, Day = day, SuggestionsJson = JsonSerializer.Serialize(suggestions) };
             db.DailyRecommendations.Add(saved);
             try { await db.SaveChangesAsync(ct); }
@@ -28,6 +28,7 @@ public sealed partial class LearningRecommendationService
                 await snapshots.Where(s => s.Day < day).ExecuteDeleteAsync(ct);
         }
         var page = JsonSerializer.Deserialize<LearnerLearningRecommendations>(saved.SuggestionsJson)!;
+        await FilterVisibleAsync(page, ct);
         var start = day.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc).AddHours(-7);
         var end = start.AddDays(1);
         var sessions = await db.RoleplayResults.AsNoTracking()
@@ -61,8 +62,49 @@ public sealed partial class LearningRecommendationService
             RecallItemCount = pending.Count(i => i.Recommendation.NeedsRecall) };
     }
 
+    private async Task FilterVisibleAsync(LearnerLearningRecommendations page, CancellationToken ct)
+    {
+        var wordIds = page.Vocabularies.Concat(page.ChallengeVocabularies).Select(i => i.Id).Distinct().ToArray();
+        var visibleWords = (await LearnerLearningService.VisibleVocabulary(db).Where(w => wordIds.Contains(w.Id))
+            .Select(w => w.Id).ToListAsync(ct)).ToHashSet();
+        page.Vocabularies.RemoveAll(w => !visibleWords.Contains(w.Id));
+        page.ChallengeVocabularies.RemoveAll(w => !visibleWords.Contains(w.Id));
+
+        var grammarIds = page.Grammars.Concat(page.ChallengeGrammars).Select(i => i.Id).Distinct().ToArray();
+        var visibleGrammars = (await LearnerLearningService.VisibleGrammar(db).Where(g => grammarIds.Contains(g.Id))
+            .Select(g => g.Id).ToListAsync(ct)).ToHashSet();
+        page.Grammars.RemoveAll(g => !visibleGrammars.Contains(g.Id));
+        page.ChallengeGrammars.RemoveAll(g => !visibleGrammars.Contains(g.Id));
+
+        var scenarioGroups = new[] { page.Scenarios.Consolidate.Items, page.Scenarios.Challenge.Items };
+        var scenarioIds = scenarioGroups.SelectMany(group => group).Select(s => s.ScenarioId).Distinct().ToArray();
+        var versions = await db.ScenarioLevelConfigurations.Where(s => scenarioIds.Contains(s.ScenarioId)
+                && s.Status == "Published" && s.Scenario!.IsActive)
+            .Select(s => new { s.ScenarioId, s.JLPTLevel }).ToListAsync(ct);
+        var visibleVersions = versions.Select(s => (s.ScenarioId, s.JLPTLevel)).ToHashSet();
+        foreach (var group in scenarioGroups) group.RemoveAll(s => !visibleVersions.Contains((s.ScenarioId, s.JlptLevel)));
+
+        var dialogueGroups = new[] { page.Shadowing.Consolidate.Items, page.Shadowing.Challenge.Items };
+        var dialogueIds = dialogueGroups.SelectMany(group => group).Select(s => s.DialogueId).Distinct().ToArray();
+        var dialogues = await db.ShadowingDialogues.Where(d => dialogueIds.Contains(d.Id) && d.IsActive
+                && (d.Scenario == null || d.Scenario.IsActive) && d.Sentences.Any(s => s.JapaneseText != ""))
+            .Select(d => new { d.Id, d.JLPTLevel }).ToListAsync(ct);
+        var visibleDialogues = dialogues.Select(d => (d.Id, d.JLPTLevel)).ToHashSet();
+        foreach (var group in dialogueGroups) group.RemoveAll(d => !visibleDialogues.Contains((d.DialogueId, d.JlptLevel)));
+    }
+
     private static bool IsUniqueConflict(DbUpdateException ex) =>
         ex.InnerException is SqlException { Number: 2601 or 2627 };
+
+    public Task<bool> IsContentStudiedAsync(string userId, string kind, int id, Guid? taskId, bool daily, DateTimeOffset now, CancellationToken ct)
+    {
+        if (taskId.HasValue)
+            return db.LearnerStudyTasks.AnyAsync(t => t.Id == taskId && t.Kind == kind && t.ContentId == id && t.CompletedAt != null
+                && db.LearnerStudyWeeks.Any(w => w.Id == t.WeekId && db.LearnerStudyPlans.Any(p => p.Id == w.PlanId && p.UserId == userId)), ct);
+        var start = RecommendationDay(now).ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc).AddHours(-7);
+        return db.ContentStudies.AnyAsync(s => s.UserId == userId && s.Kind == kind && s.ContentId == id
+            && (!daily || (s.StudiedAt >= start && s.StudiedAt < start.AddDays(1))), ct);
+    }
 
     public async Task<bool> CompleteContentAsync(string userId, string kind, int id, DateTimeOffset now, CancellationToken ct, Guid? taskId = null)
     {

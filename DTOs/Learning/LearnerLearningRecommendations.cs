@@ -11,7 +11,6 @@ public sealed record LearnerLearningRecommendations(
     public List<LearnerContentRecommendation> ChallengeGrammars { get; init; } = [];
     public DateOnly? Day { get; init; }
     public string[] CompletedKeys { get; init; } = [];
-    public string[] DeferredKeys { get; init; } = [];
     public int RecallItemCount { get; init; }
     public bool ResumeFlashcards { get; init; }
     public string? TopContentKey { get; init; }

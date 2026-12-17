@@ -1646,23 +1646,6 @@ namespace JCAP.Migrations
                     b.ToTable("DailyRecommendations");
                 });
 
-            modelBuilder.Entity("JCAP.Models.LearnerDeferredRecommendation", b =>
-                {
-                    b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<DateOnly>("Day")
-                        .HasColumnType("date");
-
-                    b.Property<string>("ItemKey")
-                        .HasMaxLength(64)
-                        .HasColumnType("nvarchar(64)");
-
-                    b.HasKey("UserId", "Day", "ItemKey");
-
-                    b.ToTable("DeferredRecommendations");
-                });
-
             modelBuilder.Entity("JCAP.Models.LearnerFlashcardProgress", b =>
                 {
                     b.Property<int>("Id")
@@ -3971,17 +3954,6 @@ namespace JCAP.Migrations
                 });
 
             modelBuilder.Entity("JCAP.Models.LearnerDailyRecommendations", b =>
-                {
-                    b.HasOne("JCAP.Models.ApplicationUser", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("JCAP.Models.LearnerDeferredRecommendation", b =>
                 {
                     b.HasOne("JCAP.Models.ApplicationUser", "User")
                         .WithMany()

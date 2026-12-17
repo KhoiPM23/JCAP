@@ -23,6 +23,10 @@ export function StudyPlanPreferencesForm({ preferences, suggestedLevel, today, b
   const [targetDate, setTargetDate] = useState(preferences?.targetDate ?? '');
   const [formError, setFormError] = useState('');
 
+  const maxTarget = new Date(today);
+  maxTarget.setUTCFullYear(maxTarget.getUTCFullYear() + 2);
+  if (maxTarget.getUTCDate() !== Number(today.slice(-2))) maxTarget.setUTCDate(0);
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
@@ -84,7 +88,7 @@ export function StudyPlanPreferencesForm({ preferences, suggestedLevel, today, b
           <label className="sp-field"><span>Giờ bắt đầu (Việt Nam) · nhắc trước 10 phút</span><input required type="time" value={time} onChange={event => setTime(event.target.value)} /></label>
           <label className="sp-field sp-target-date">
             <span>Ngày mục tiêu <small>không bắt buộc</small></span>
-            <input type="date" min={targetDate && targetDate < today ? targetDate : today} value={targetDate}
+            <input type="date" min={targetDate && targetDate < today ? targetDate : today} max={maxTarget.toISOString().slice(0, 10)} value={targetDate}
               onChange={event => setTargetDate(event.target.value)} />
           </label>
         </div>

@@ -132,7 +132,7 @@ public partial class LearnerFlashcardService
             var eligible = keys.ToHashSet(StringComparer.Ordinal);
             keys = selectedKeys.Where(eligible.Contains).Distinct(StringComparer.Ordinal).ToArray();
         }
-        return await LoadRecommendationCardsAsync(userId, keys.Take(RecommendationSessionLimit).ToArray(),
+        return await LoadRecommendationCardsAsync(userId, keys.Take(FlashcardQuizService.RecommendationQuestionLimit).ToArray(),
             DateTime.UtcNow, cancellationToken);
     }
 

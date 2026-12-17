@@ -19,23 +19,5 @@ public sealed record StudyTrajectorySkill(
 public sealed record StudyTrajectoryScore(DateOnly Week, int Count, double? Average);
 public sealed record StudyTrajectoryFocus(string Kind, string Reason);
 
-public sealed record PrepareStudyWeekRequest(
-    Guid Revision, DateOnly StartsOn, Guid[]? CarryOverTaskIds, bool Rebuild);
-
-public sealed record StudyWeekOutlook(
-    DateOnly StartsOn, Guid Revision, bool IsSaved, int MinutesPerDay, List<StudyWeekOutlookDay> Days,
-    List<StudyCarryOverTask> Backlog, List<Guid> PlacedCarryOverIds, List<StudyCarryOverRejection> Unplaced);
-
-public sealed record StudyWeekOutlookDay(
-    DateOnly Date, bool IsPreferredDay, List<StudyWeekOutlookTask> Tasks);
-
-public sealed record StudyWeekOutlookTask(
-    Guid Id, string Kind, string Title, string Reason, string Level, decimal Minutes, bool IsCarriedIn);
-
-public sealed record StudyCarryOverTask(
-    Guid Id, string Kind, string Title, string Level, DateOnly DueDate, decimal Minutes);
-
-public sealed record StudyCarryOverRejection(Guid TaskId, string Reason);
-
 public sealed record StudyActivityHistory(DateOnly From, DateOnly Through, string Unit, List<StudyActivityBucket> Buckets);
 public sealed record StudyActivityBucket(DateOnly StartsOn, int Sessions);

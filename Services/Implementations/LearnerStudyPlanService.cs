@@ -77,6 +77,8 @@ public sealed partial class LearnerStudyPlanService(
         var plan = await FindPlanAsync(userId, ct) ?? throw StudyPlanError.Missing();
         if (request.Revision != plan.Revision)
             throw StudyPlanError.Conflict();
+        if (request.Through > today.AddDays(29))
+            throw StudyPlanError.Invalid("Mỗi lần tạm nghỉ tối đa 30 ngày, tính cả hôm nay.");
         if (request.Through < today)
             throw StudyPlanError.Invalid("Ngày kết thúc tạm nghỉ phải từ hôm nay trở đi.");
         var currentWeekStart = Monday(today);

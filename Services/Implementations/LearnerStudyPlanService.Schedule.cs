@@ -38,17 +38,21 @@ public sealed partial class LearnerStudyPlanService
         var used = week.Tasks.Where(task => task.ContentId.HasValue && task.SkippedAt == null)
             .Select(task => (task.Kind, task.ContentId)).ToHashSet();
 
+        var studyDays = Enumerable.Range(0, 7).Select(week.StartsOn.AddDays)
+            .Where(day => Preferred(plan.WeekdayMask, day)).ToArray();
         foreach (var day in days)
         {
             var sameDay = week.Tasks.Where(task => task.ScheduledOn == day && task.SkippedAt == null).ToList();
-            decimal budget = plan.MinutesPerDay - sameDay.Sum(task => task.EstimatedMinutes);
+            // The first study day gets the full budget. Later days leave room for missed work.
+            var reserved = day == studyDays[0] ? 0 : plan.MinutesPerDay / (day == studyDays[^1] ? 3 : 5);
+            decimal budget = plan.MinutesPerDay - reserved - sameDay.Sum(task => task.EstimatedMinutes);
             var dailyCounts = sameDay.GroupBy(task => task.Kind).ToDictionary(group => group.Key, group => group.Count());
             var dailyItems = sameDay.Select(task => (task.Kind, task.ContentId)).ToHashSet();
 
             while (budget > 0)
             {
                 var kind = order.Where(item => Activities[item].Minutes <= budget
-                        && dailyCounts.GetValueOrDefault(item) < (item switch { "vocabulary" => 10, "grammar" => 5, _ => 1 })
+                        && dailyCounts.GetValueOrDefault(item) < (item switch { "vocabulary" => 10, "grammar" => 5, _ => plan.MinutesPerDay == 60 ? 2 : 1 })
                         && (dailyCounts.GetValueOrDefault(item) == 0 || pool[item].Any(candidate => !dailyItems.Contains((item, candidate.ContentId)))))
                     .OrderByDescending(item => priority?.Kind == item && !dailyItems.Contains((item, priority.ContentId)))
                     .ThenBy(item => weeklyCount[item] - (item == preferredSkill ? 1 : 0))

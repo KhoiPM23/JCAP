@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace JCAP.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261216204600_LearnerDeferredRecommendations")]
-    partial class LearnerDeferredRecommendations
+    [Migration("20261217085522_ConsolidateAdaptiveStudyPlans")]
+    partial class ConsolidateAdaptiveStudyPlans
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -1582,6 +1582,26 @@ namespace JCAP.Migrations
                         });
                 });
 
+            modelBuilder.Entity("JCAP.Models.LearnerContentStudy", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Kind")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<int>("ContentId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StudiedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("UserId", "Kind", "ContentId");
+
+                    b.ToTable("ContentStudies");
+                });
+
             modelBuilder.Entity("JCAP.Models.LearnerDailyFlashcardQuota", b =>
                 {
                     b.Property<int>("Id")
@@ -1612,7 +1632,7 @@ namespace JCAP.Migrations
                     b.ToTable("LearnerDailyFlashcardQuotas");
                 });
 
-            modelBuilder.Entity("JCAP.Models.LearnerDeferredRecommendation", b =>
+            modelBuilder.Entity("JCAP.Models.LearnerDailyRecommendations", b =>
                 {
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
@@ -1620,13 +1640,13 @@ namespace JCAP.Migrations
                     b.Property<DateOnly>("Day")
                         .HasColumnType("date");
 
-                    b.Property<string>("ItemKey")
-                        .HasMaxLength(64)
-                        .HasColumnType("nvarchar(64)");
+                    b.Property<string>("SuggestionsJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("UserId", "Day", "ItemKey");
+                    b.HasKey("UserId", "Day");
 
-                    b.ToTable("DeferredRecommendations");
+                    b.ToTable("DailyRecommendations");
                 });
 
             modelBuilder.Entity("JCAP.Models.LearnerFlashcardProgress", b =>
@@ -1882,9 +1902,17 @@ namespace JCAP.Migrations
                     b.Property<int>("MinutesPerDay")
                         .HasColumnType("int");
 
+                    b.Property<DateOnly?>("PausedThrough")
+                        .HasColumnType("date");
+
                     b.Property<Guid>("Revision")
                         .IsConcurrencyToken()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("StartMinute")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1200);
 
                     b.Property<DateOnly?>("TargetDate")
                         .HasColumnType("date");
@@ -1917,6 +1945,9 @@ namespace JCAP.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly?>("AutoMovedFrom")
+                        .HasColumnType("date");
 
                     b.Property<DateTime?>("CompletedAt")
                         .HasColumnType("datetime2");
@@ -3903,6 +3934,17 @@ namespace JCAP.Migrations
                     b.Navigation("Vocabulary");
                 });
 
+            modelBuilder.Entity("JCAP.Models.LearnerContentStudy", b =>
+                {
+                    b.HasOne("JCAP.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("JCAP.Models.LearnerDailyFlashcardQuota", b =>
                 {
                     b.HasOne("JCAP.Models.ApplicationUser", "User")
@@ -3914,7 +3956,7 @@ namespace JCAP.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("JCAP.Models.LearnerDeferredRecommendation", b =>
+            modelBuilder.Entity("JCAP.Models.LearnerDailyRecommendations", b =>
                 {
                     b.HasOne("JCAP.Models.ApplicationUser", "User")
                         .WithMany()

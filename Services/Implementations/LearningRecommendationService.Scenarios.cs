@@ -7,7 +7,7 @@ public sealed partial class LearningRecommendationService
 {
     private async Task<LearnerPracticeRecommendations<LearnerScenarioRecommendation>> GetScenarioRecommendationsAsync(
         PracticeHistory history, IReadOnlyList<(bool IsGrammar, LearnerContentRecommendation Recommendation)> pending,
-        RecommendationWindow window, CancellationToken cancellationToken)
+        DateTimeOffset? pageTime, CancellationToken cancellationToken)
     {
         var candidates = await db.ScenarioLevelConfigurations.AsNoTracking().AsSplitQuery()
             .Where(level => level.Status == "Published" && level.Scenario!.IsActive
@@ -57,6 +57,6 @@ public sealed partial class LearningRecommendationService
             })
             .ToList();
 
-        return GroupPracticeSuggestions(history.BaseRank, eligible, window, "scenario");
+        return GroupPracticeSuggestions(history.BaseRank, eligible, pageTime);
     }
 }

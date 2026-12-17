@@ -201,7 +201,7 @@ export function StudyPlanView() {
         event.preventDefault();
         void run(() => studyPlanService.pause(prefs.revision, pauseDate), () => setShowPause(false));
       }}>
-        <label className="sp-field">Tạm nghỉ đến hết ngày<input type="date" required min={data.today} value={pauseDate} onChange={event => setPauseDate(event.target.value)} /></label>
+        <label className="sp-field">Tạm nghỉ đến hết ngày<input type="date" required min={data.today} max={new Date(Date.parse(data.today) + 29 * 86400000).toISOString().slice(0, 10)} value={pauseDate} onChange={event => setPauseDate(event.target.value)} /></label>
         <Button type="submit" disabled={busy}>Lưu</Button>
       </form>}
       {actionError && !taskEdit && !editing && <p role="alert" className="sp-error">{actionError}</p>}

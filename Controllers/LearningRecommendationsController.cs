@@ -18,6 +18,11 @@ public sealed class LearningRecommendationsController(LearningRecommendationServ
         CancellationToken cancellationToken) =>
         ForLearner(userId => service.GetDailyAsync(userId, clock.GetUtcNow(), cancellationToken));
 
+    [HttpGet("study/{kind}/{id:int:min(1)}")]
+    [ResponseCache(NoStore = true)]
+    public Task<ActionResult<ApiResponse<bool>>> ReadingStatus(string kind, int id, CancellationToken ct, [FromQuery] Guid? taskId = null, [FromQuery] bool daily = false) =>
+        ForLearner(userId => service.IsContentStudiedAsync(userId, kind, id, taskId, daily, clock.GetUtcNow(), ct));
+
     [HttpPost("study/{kind}/{id:int:min(1)}")]
     public Task<ActionResult<ApiResponse<bool>>> Study(string kind, int id, CancellationToken ct, [FromQuery] Guid? taskId = null) =>
         ForLearner(userId => service.CompleteContentAsync(userId, kind, id, clock.GetUtcNow(), ct, taskId));

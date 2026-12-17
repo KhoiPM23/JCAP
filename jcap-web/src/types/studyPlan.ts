@@ -151,43 +151,6 @@ export interface StudyTrajectorySkill {
   scores: { week: string; count: number; average: number | null }[];
 }
 
-export interface StudyWeekOutlook {
-  startsOn: string;
-  revision: string;
-  isSaved: boolean;
-  minutesPerDay: number;
-  days: { date: string; isPreferredDay: boolean; tasks: StudyWeekOutlookTask[] }[];
-  backlog: StudyCarryOverTask[];
-  placedCarryOverIds: string[];
-  unplaced: { taskId: string; reason: string }[];
-}
-
-export interface StudyWeekOutlookTask {
-  id: string;
-  kind: StudyKind;
-  title: string;
-  reason: string;
-  level: StudyLevel;
-  minutes: number;
-  isCarriedIn: boolean;
-}
-
-export interface StudyCarryOverTask {
-  id: string;
-  kind: StudyKind;
-  title: string;
-  level: StudyLevel;
-  dueDate: string;
-  minutes: number;
-}
-
-export interface PrepareStudyWeekRequest {
-  revision: string;
-  startsOn: string;
-  carryOverTaskIds: string[];
-  rebuild: boolean;
-}
-
 export interface StudyPlanAdjustment {
   code: 'catch-up' | 'reinforce' | 'stretch';
   basedOnTaskId: string;

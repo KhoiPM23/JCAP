@@ -1,5 +1,6 @@
-import { completeContentStudy } from '../../services/learnerLearningService';
-import { useState } from 'react';
+import { useAuth } from '../../contexts/AuthContext';
+import { completeContentStudy, getLearning } from '../../services/learnerLearningService';
+import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Badge, Icon, JpText, Switch } from '../../components/jcap';
 import type { LearnerContentDetail } from '../../types/learnerLearning';
@@ -51,21 +52,33 @@ function LearningSources({ sources, examples }: Pick<LearnerContentDetail, 'sour
   </details>;
 }
 
-function FinishReading({ kind, id, taskId }: { kind: 'vocabulary' | 'grammar'; id: number; taskId?: string | null }) {
-  const [status, setStatus] = useState<'ready' | 'saving' | 'done' | 'error'>('ready');
+function FinishReading({ kind, id, taskId, daily }: { kind: 'vocabulary' | 'grammar'; id: number; daily: boolean; taskId?: string | null }) {
+  const [status, setStatus] = useState<'loading' | 'ready' | 'saving' | 'done' | 'error' | 'load-error'>('loading');
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    const query = new URLSearchParams({ daily: String(daily) });
+    if (taskId) query.set('taskId', taskId);
+    setStatus('loading');
+    getLearning<boolean>('recommendations/study/' + kind + '/' + id + '?' + query, controller.signal)
+      .then(done => { if (!controller.signal.aborted) setStatus(done ? 'done' : 'ready'); })
+      .catch(() => { if (!controller.signal.aborted) setStatus('load-error'); });
+    return () => controller.abort();
+  }, [kind, id, taskId, daily, attempt]);
   async function finish() {
     setStatus('saving');
     try { setStatus(await completeContentStudy(kind, id, taskId) ? 'done' : 'error'); }
     catch { setStatus('error'); }
   }
   return <div className="mt-4">
-    <button className="jc-btn jc-btn--primary" disabled={status === 'saving' || status === 'done'}
-      onClick={() => void finish()}>{status === 'done' ? 'Đã học' : status === 'saving' ? 'Đang lưu…' : 'Đánh dấu đã học'}</button>
+    <button className="jc-btn jc-btn--primary" disabled={status === 'loading' || status === 'saving' || status === 'done'}
+      onClick={() => status === 'load-error' ? setAttempt(value => value + 1) : void finish()}>{status === 'loading' ? 'Đang tải…' : status === 'load-error' ? 'Tải lại trạng thái đã học' : status === 'done' ? 'Đã học' : status === 'saving' ? 'Đang lưu…' : 'Đánh dấu đã học'}</button>
     {status === 'error' && <p role="alert">Chưa lưu được. Bạn có thể thử lại.</p>}
   </div>;
 }
 
 export function LearningContentDetailView() {
+  const { user } = useAuth();
   const { topicId, kind: routeKind, contentId } = useParams();
   const [params] = useSearchParams();
   const [furigana, setFurigana] = useState(true);
@@ -232,7 +245,7 @@ export function LearningContentDetailView() {
                 )}
 
                 <LearningSources sources={data.sources} examples={data.examples} />
-                <FinishReading taskId={origin === 'plan' ? params.get('task') : null} key={kind + data.item.id} kind={isVocabulary ? 'vocabulary' : 'grammar'} id={data.item.id} />
+                {user?.role?.toLowerCase() === 'learner' && <FinishReading daily={origin === 'recommendations'} taskId={origin === 'plan' ? params.get('task') : null} key={JSON.stringify([user.id, kind, data.item.id, origin, params.get('task')])} kind={isVocabulary ? 'vocabulary' : 'grammar'} id={data.item.id} />}
               </article>
 
               <nav
