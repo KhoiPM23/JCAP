@@ -7,7 +7,7 @@ backend kiểm tra phiên bản trong `LearningContentSeedStates`. Chỉ khi ch�
 nạp thành công phiên bản hiện tại, backend mới nạp bộ N5–N3 đóng gói trong
 `learning-n5-n3.json` và áp dụng các bản dịch đã biên soạn. Máy thành viên có thể chạy seed offline với bộ dữ liệu
 này. Seed đối chiếu nguồn, phiên bản và ID gốc để tái sử dụng nội dung đã
-import. Backend cũng nạp danh mục 124 chủ đề phẳng theo trình độ và các
+import. Backend cũng nạp danh mục 110 chủ đề (20 N5, 42 N4, 48 N3) phẳng theo trình độ và các
 liên kết đã chuẩn bị trong `tango-n5-topics.json` và
 `learning-topic-catalog-n5-n3.json`. Chủ đề đã có và chỉnh sửa riêng của
 admin được giữ lại; chạy seed lại không ghi đè danh sách đã gán.

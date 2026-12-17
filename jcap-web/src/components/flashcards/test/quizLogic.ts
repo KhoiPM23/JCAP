@@ -89,6 +89,30 @@ export function enabledTypes(config: QuizConfig): QuizQuestionType[] {
   return types;
 }
 
+/** Smaller recommendation decks still use the same quiz with viable question types. */
+export function recommendationQuestionTypes(cards: FlashcardCardItem[]): QuizQuestionType[] {
+  const distinctPrompt = new Set(cards.map(card => card.frontText)).size;
+  const distinctMeaning = new Set(cards.map(card => card.meaning)).size;
+  const options = Math.min(distinctPrompt, distinctMeaning);
+  if (options < 2) return ['written'];
+  return options < 4 ? ['true_false', 'written'] : ['true_false', 'multiple_choice', 'matching', 'written'];
+}
+
+export const RECOMMENDED_QUIZ_LIMIT = 15;
+
+export function configureRecommendedQuiz(config: QuizConfig, cards: FlashcardCardItem[], limit = RECOMMENDED_QUIZ_LIMIT): QuizConfig {
+  const available = recommendationQuestionTypes(cards);
+  const configured = {
+    ...config,
+    questionCount: Math.min(limit, cards.length),
+    includeTrueFalse: config.includeTrueFalse && available.includes('true_false'),
+    includeMultipleChoice: config.includeMultipleChoice && available.includes('multiple_choice'),
+    includeMatching: config.includeMatching && available.includes('matching'),
+  };
+  if (enabledTypes(configured).length === 0) configured.includeWritten = true;
+  return configured;
+}
+
 /** Số câu mỗi dạng của đề sẽ sinh (chia đều lần lượt) */
 export function typeCounts(count: number, config: QuizConfig): Partial<Record<QuizQuestionType, number>> {
   const types = enabledTypes(config);
@@ -151,9 +175,10 @@ export function buildQuestions(
     }
 
     // Đáp án nhiễu ưu tiên thẻ cùng loại
-    const differs = (d: FlashcardCardItem) => d.itemId !== card.itemId && answerOf(d) !== correctAnswer;
+    const differs = (d: FlashcardCardItem) =>
+      (d.itemId !== card.itemId || d.itemType !== card.itemType) && answerOf(d) !== correctAnswer;
     const sameType = distractorPool.filter((d) => d.itemType === card.itemType && differs(d));
-    const others = sameType.length >= 3 ? sameType : distractorPool.filter(differs);
+    const others = new Set(sameType.map(answerOf)).size >= 3 ? sameType : distractorPool.filter(differs);
 
     const base = {
       id: `q_${idx}_${card.itemId}`,
@@ -178,11 +203,11 @@ export function buildQuestions(
     }
     if (type === 'matching') {
       // Ngân hàng: đáp án của mọi câu ghép, thêm cho đủ ít nhất 4 mảnh
-      const bank = matchingCards.map(answerOf);
-      const extra = shuffle(others, random)
-        .slice(0, Math.max(0, 4 - bank.length))
-        .map(answerOf);
-      return { ...base, matchingOptions: shuffle(Array.from(new Set([...bank, ...extra])), random) };
+      const bank = Array.from(new Set(matchingCards.map(answerOf)));
+      const extra = Array.from(new Set(shuffle(others, random).map(answerOf)))
+        .filter(answer => !bank.includes(answer))
+        .slice(0, Math.max(0, 4 - bank.length));
+      return { ...base, matchingOptions: shuffle([...bank, ...extra], random) };
     }
     return base;
   });
@@ -242,15 +267,16 @@ export function buildAttemptPayload(
   questions: QuizQuestion[],
   answers: Answers,
   config: QuizConfig,
-  source: { isBookmark: boolean; topicId: number; setTitle: string },
+  source: { isBookmark: boolean; isRecommendation?: boolean; clientSubmissionId?: string; topicId: number; setTitle: string },
   durationSeconds: number,
 ): SubmitFlashcardQuizAttemptRequest {
   const vocab = questions.some((q) => q.card.itemType === 'Vocabulary');
   const grammar = questions.some((q) => q.card.itemType === 'Grammar');
   const contentType: FlashcardContentType | 'Mixed' = vocab && grammar ? 'Mixed' : grammar ? 'Grammar' : 'Vocabulary';
   return {
-    sourceType: source.isBookmark ? 'Bookmark' : 'TopicSet',
-    topicId: source.isBookmark ? null : source.topicId,
+    sourceType: source.isRecommendation ? 'Recommendation' : source.isBookmark ? 'Bookmark' : 'TopicSet',
+    clientSubmissionId: source.clientSubmissionId,
+    topicId: source.isBookmark || source.isRecommendation ? null : source.topicId,
     contentType,
     setTitle: source.setTitle,
     direction: config.direction,
@@ -268,6 +294,7 @@ export function buildAttemptPayload(
         itemId: q.card.itemId,
         promptText: q.promptText,
         correctAnswer: q.correctAnswer,
+        displayedPairing: q.displayedPairing,
         userAnswer: isSkipped ? null : rec.userAnswer,
         isCorrect: !isSkipped && !!rec?.isCorrect,
         isSkipped,

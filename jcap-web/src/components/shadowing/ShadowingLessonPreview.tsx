@@ -52,8 +52,10 @@ function useSentenceAudio() {
   const [playing, setPlaying] = useState<number | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const turn = useRef(0);
+  const [continuous, setContinuous] = useState(false);
   const stop = useCallback(() => {
     turn.current += 1;
+    setContinuous(false);
     audioRef.current?.pause();
     audioRef.current = null;
     window.speechSynthesis?.cancel();
@@ -61,13 +63,22 @@ function useSentenceAudio() {
   }, []);
   useEffect(() => stop, [stop]);
 
-  const play = async (s: ShadowingSentenceItem) => {
-    if (playing === s.id) return stop();
-    stop();
-    const mine = turn.current;
+  const playAt = async (queue: ShadowingSentenceItem[], index: number, mine: number) => {
+    if (mine !== turn.current) return;
+    const s = queue[index];
     setPlaying(s.id);
-    const done = () => mine === turn.current && setPlaying(null);
+    let fallback = false;
+    const done = () => {
+      if (mine !== turn.current) return;
+      if (index + 1 < queue.length) void playAt(queue, index + 1, ++turn.current);
+      else {
+        setPlaying(null);
+        setContinuous(false);
+      }
+    };
     const speak = () => {
+      if (fallback || mine !== turn.current) return;
+      fallback = true;
       if (!window.speechSynthesis) return done();
       const u = new SpeechSynthesisUtterance(s.japaneseText);
       u.lang = 'ja-JP';
@@ -90,7 +101,17 @@ function useSentenceAudio() {
       if (mine === turn.current) speak();
     }
   };
-  return { playing, play };
+  const play = (s: ShadowingSentenceItem) => {
+    stop();
+    if (playing !== s.id) void playAt([s], 0, turn.current);
+  };
+  const playAll = (sentences: ShadowingSentenceItem[]) => {
+    stop();
+    if (continuous || !sentences.length) return;
+    setContinuous(true);
+    void playAt(sentences, 0, turn.current);
+  };
+  return { playing, play, continuous, playAll };
 }
 
 /** Câu có furigana viết theo cú pháp của JpText: {漢字|かんじ} */
@@ -100,7 +121,8 @@ const rubyText = (text: string, segments?: FuriganaSegment[]) =>
     .join('') ?? text;
 
 export const ShadowingLessonPreview: React.FC<{
-  item: ShadowingDialogueItem;
+  item: ShadowingDialogueItem | number;
+  backLabel?: string;
   progress: ShadowingProgress | null;
   best?: number;
   saved: boolean;
@@ -111,18 +133,20 @@ export const ShadowingLessonPreview: React.FC<{
   onStart: (url: string) => void;
   /** Điện thoại: quay lại danh sách */
   onBack: () => void;
-}> = ({ item, progress, best, saved, furigana, onToggleFurigana, onToggleSave, onStart, onBack }) => {
+}> = ({ item: selection, backLabel, progress, best, saved, furigana, onToggleFurigana, onToggleSave, onStart, onBack }) => {
   const state = lessonState(progress);
   // Bài đang học chọn sẵn vai đang luyện, bài khác chọn A
   const [role, setRole] = useState<Role>(state === 'progress' && progress ? progress.role : 'A');
   const [meaning, setMeaning] = useState<boolean>(() => getPracticePrefs().translation);
-  const { data, error, retry } = useDialogue(item.id);
+  const id = typeof selection === 'number' ? selection : selection.id;
+  const { data, error, retry } = useDialogue(id);
+  const item = typeof selection === 'number' ? data?.detail : selection;
   const audio = useSentenceAudio();
 
   const sentences = data ? [...data.detail.sentences].sort((a, b) => a.orderIndex - b.orderIndex) : [];
   const sameRole = state === 'progress' && progress?.role === role;
   const current = sameRole && progress ? progress.currentSentenceIndex : -1;
-  const action = previewAction(item.id, role, progress);
+  const action = previewAction(id, role, progress);
 
   // Mở bài đang học: cuộn tới câu đang dừng
   const listRef = useRef<HTMLOListElement>(null);
@@ -133,16 +157,37 @@ export const ShadowingLessonPreview: React.FC<{
     if (list) list.scrollTop = row ? Math.max(0, row.offsetTop - 40) : 0;
   }, [data, current]);
 
+  const back = (
+    <span className="back">
+      <IconButton icon="arrow_back" label={backLabel ? 'Quay lại ' + backLabel : 'Quay lại danh sách'} onClick={onBack} />
+    </span>
+  );
+  if (!item) return (
+    <section className="shl-pv">
+      <header className="head">{back}{backLabel}</header>
+      <div className="script-state" role={error ? 'alert' : 'status'}>
+        {error || 'Đang tải kịch bản…'}
+        {error && <Button variant="secondary" size="sm" icon="refresh" onClick={retry}>Thử lại</Button>}
+      </div>
+    </section>
+  );
+
   const score = best === undefined ? null : Math.round(best);
 
   return (
     <section className="shl-pv" aria-label={`Xem trước bài ${item.title}`}>
       <header className="head">
-        <span className="back">
-          <IconButton icon="arrow_back" label="Quay lại danh sách" onClick={onBack} />
-        </span>
+        {back}
         <div className="tx">
           <h2>{item.title}</h2>
+          {backLabel && (
+            <div className="meta">
+              <b>JLPT {item.jlptLevel}</b>
+              <span>{sentences.length} câu</span>
+              {item.scenarioTitle && <span>{item.scenarioTitle}</span>}
+              {item.sourceDescription && <details><summary>Nguồn</summary>{item.sourceDescription}</details>}
+            </div>
+          )}
           {score !== null && (
             <p className="meta">
               <span className={`best ${scoreTone(score)}`}>
@@ -174,7 +219,12 @@ export const ShadowingLessonPreview: React.FC<{
       </div>
 
       <div className="bar">
-        <p className="cap">Kịch bản</p>
+        {backLabel ? (
+          <button type="button" className="tg listen" aria-pressed={audio.continuous} disabled={!sentences.length} onClick={() => audio.playAll(sentences)}>
+            <Icon name={audio.continuous ? 'stop_circle' : 'play_arrow'} size={18} />
+            {audio.continuous ? 'Dừng phát' : 'Nghe tất cả'}
+          </button>
+        ) : <p className="cap">Kịch bản</p>}
         <button type="button" className="tg" aria-pressed={furigana} onClick={onToggleFurigana}>
           Furigana
         </button>
@@ -201,13 +251,14 @@ export const ShadowingLessonPreview: React.FC<{
           {sentences.map((s, i) => {
             const mine = s.speakerRole === role;
             return (
-              <li key={s.id} className={`${mine ? 'mine' : 'other'} ${i === current ? 'cur' : ''}`}>
+              <li key={s.id} data-playing={backLabel && audio.playing === s.id || undefined} className={`${mine ? 'mine' : 'other'} ${i === current ? 'cur' : ''}`}>
                 <span className="who" aria-label={`Vai ${s.speakerRole}`}>
                   {s.speakerRole}
                 </span>
                 <div className="tx">
                   {i === current && <span className="now">Bạn dừng ở câu này</span>}
                   <JpText as="p" text={rubyText(s.japaneseText, data.furigana.get(s.id))} furigana={furigana} />
+                  {backLabel && s.romajiText && <p className="vi" lang="ja-Latn">{s.romajiText}</p>}
                   {meaning && <p className="vi">{s.vietnameseTranslation}</p>}
                 </div>
                 <span className="tail">

@@ -15,6 +15,8 @@ const tabs = [
 ];
 
 const moreLinks = [
+  { to: '/learning/recommendations', label: 'Đề xuất nội dung', icon: 'lightbulb' },
+  { to: '/learning/plan', label: 'Tự học theo kế hoạch', icon: 'calendar_month' },
   { to: '/flashcards', label: 'Flashcard', icon: 'style' },
   { to: '/roleplay/results', label: 'Kết quả luyện tập', icon: 'insights', aliases: ['/placement-test/history'] },
   { to: '/stamps', label: 'Sổ con dấu', icon: 'approval' },
@@ -49,7 +51,7 @@ export function LearnerMobileNavigation() {
     <>
       <header className="jx-mobile-header">
         <Link to="/" className="jx-mobile-home" aria-label="JCAP, về Hành trình"><Logo size={28} withName={false} /></Link>
-        <span className="jx-mobile-title">{title}</span>
+        <span className="jx-mobile-title" data-wrap={extra?.to === '/learning/plan' || undefined}>{title}</span>
         <Link className="jx-mobile-credit" to="/subscription" aria-label={`${credit} Credit, xem gói và Credit`}>
           <Icon name="toll" size={19} />
           {new Intl.NumberFormat('vi-VN', { notation: 'compact' }).format(credit)}

@@ -33,8 +33,10 @@ export const studyUrl = (set: SetRef, kind: StudyKind) => `/flashcards/study/${s
 export const testUrl = (set: SetRef) => `/flashcards/test/${slug(set)}`;
 export const cardsUrl = (set: SetRef) => `/flashcards/sets/${slug(set)}`;
 export const dueUrl = (kind: 'mixed' | 'vocabulary' | 'grammar') => `/flashcards/study/due/${kind}`;
+export const RECOMMENDATION_STUDY_URL = '/flashcards/study/recommendations/mixed';
 export const SAVED_STUDY_URL = '/flashcards/study/0/Mixed?source=bookmark';
 export const SAVED_EXTRA_URL = '/flashcards/study/0/Mixed?source=bookmark&extraPractice=true';
+export const RECOMMENDATION_TEST_URL = '/flashcards/test/recommendations/mixed';
 export const SAVED_TEST_URL = '/flashcards/test/bookmarks/mixed?source=bookmark';
 
 /** Trang chủ đề trong sổ: cấp, loại đang lọc và chủ đề đang mở nằm ở query để tải lại vẫn về đúng chỗ */
@@ -48,6 +50,10 @@ export function bookUrl(at: { level?: string; type?: string; topic?: SetRef } = 
 }
 
 export function resumeSessionUrl(item: FlashcardSessionHistoryItem): string {
+  if (item.sourceType === 'Recommendation') {
+    const mode = item.setTitle.endsWith(' · Thử thách') ? 'challenge' : item.setTitle.endsWith(' · Củng cố') ? 'consolidate' : null;
+    return mode ? RECOMMENDATION_STUDY_URL + '?dailyMode=' + mode : RECOMMENDATION_STUDY_URL;
+  }
   const ct = item.contentType?.toLowerCase() || 'vocabulary';
   if (item.sourceType === 'DueReview') {
     if (item.topicId) return `/flashcards/study/${item.topicId}/${ct}?studyMode=due`;
@@ -61,6 +67,7 @@ export function resumeSessionUrl(item: FlashcardSessionHistoryItem): string {
 }
 
 export function retakeUrl(item: FlashcardQuizHistoryItem): string {
+  if (item.sourceType === 'Recommendation') return RECOMMENDATION_TEST_URL;
   const ct = item.contentType?.toLowerCase() === 'grammar' ? 'grammar' : 'vocabulary';
   if (item.sourceType === 'Bookmark' || !item.topicId) return `/flashcards/test/bookmarks/${ct}?source=bookmark`;
   return `/flashcards/test/${item.topicId}/${ct}`;

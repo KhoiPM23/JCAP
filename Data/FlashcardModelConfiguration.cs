@@ -85,6 +85,7 @@ namespace JCAP.Data
                 entity.Property(e => e.UserId).IsRequired().HasMaxLength(450);
                 entity.Property(e => e.SourceType).IsRequired().HasMaxLength(30).HasDefaultValue(FlashcardSessionSource.TopicSet);
                 entity.Property(e => e.SetTitleSnapshot).IsRequired().HasMaxLength(200);
+                entity.Property(e => e.RecommendationCardKeysJson).HasMaxLength(256);
                 entity.Property(e => e.ContentType).IsRequired().HasMaxLength(30).HasDefaultValue(FlashcardContentType.Vocabulary);
 
                 entity.HasIndex(e => new { e.UserId, e.StartedAt });

@@ -77,9 +77,12 @@ public class FreshDatabaseMigrationTests(ITestOutputHelper output)
             db.Scenarios.Add(new() { Title = "Keep scenario", Description = "Existing module data", IsActive = true });
             await db.SaveChangesAsync(); db.ChangeTracker.Clear();
             var previous = (await db.Database.GetAppliedMigrationsAsync()).ToArray();
-            await db.Database.MigrateAsync();
+            const string seedMigration = "20261118052838_TrackLearningContentSeedVersion";
+            await db.GetService<IMigrator>().MigrateAsync(seedMigration);
             var added = (await db.Database.GetAppliedMigrationsAsync()).Except(previous).ToArray();
-            Assert.Equal("20261118052838_TrackLearningContentSeedVersion", Assert.Single(added));
+            Assert.Equal(seedMigration, Assert.Single(added));
+            await db.Database.MigrateAsync();
+            Assert.Empty(await db.Database.GetPendingMigrationsAsync());
             Assert.Equal("Nội dung admin đã sửa", (await db.Vocabularies.SingleAsync()).Meaning);
             Assert.Equal("Chủ đề cần giữ", (await db.LearningTopics.SingleAsync()).Name);
             Assert.Equal(3, (await db.TopicVocabularies.SingleAsync()).OrderIndex);

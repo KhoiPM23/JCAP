@@ -108,7 +108,8 @@ export function useFlashcardSession(params: StudyParams) {
 
       const request = {
         sourceType: params.sourceType,
-        topicId: isDueReview ? null : isBookmarkSource ? undefined : topicId,
+        dailyMode: params.dailyMode,
+        topicId: isDueReview || params.isRecommendation ? null : isBookmarkSource ? undefined : topicId,
         contentType,
         isExtraPractice,
         studyMode,
@@ -145,7 +146,7 @@ export function useFlashcardSession(params: StudyParams) {
       alive = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reloadKey]);
+  }, [reloadKey, params.dailyMode]);
 
   const card: FlashcardCardItem | undefined = queue[index];
   const isGrammarCard = card ? card.itemType === 'Grammar' : contentType === 'Grammar';
@@ -189,15 +190,19 @@ export function useFlashcardSession(params: StudyParams) {
           good: counts.good + (rating === 'Good' ? 1 : 0),
           easy: counts.easy + (rating === 'Easy' ? 1 : 0),
         };
-        setCounts(next);
-        setResults((r) => ({ ...r, [key]: rating }));
-
         // Bộ mẫu và ôn nhanh thẻ khó không ghi lịch ôn
         let preview = card.intervalPreview;
         if (!isDemo && !miniRound) {
           const res = await flashcardService.rateCard(session.sessionId, { itemType: card.itemType, itemId: card.itemId, rating });
-          if (res.success && res.data?.nextIntervalPreview) preview = res.data.nextIntervalPreview;
+          if (!res.success) {
+            setNotice(res.message || 'Không lưu được đánh giá. Vui lòng thử lại.');
+            return;
+          }
+          if (res.data?.nextIntervalPreview) preview = res.data.nextIntervalPreview;
         }
+
+        setCounts(next);
+        setResults((r) => ({ ...r, [key]: rating }));
 
         let requeue = false;
         let nextLeech = leech;

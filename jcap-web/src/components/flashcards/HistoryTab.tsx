@@ -11,7 +11,11 @@ import { SessionDetailModal, TestDetailModal } from './HistoryModals';
 import { resumeSessionUrl, retakeUrl } from './paths';
 
 type Content = 'All' | 'Vocabulary' | 'Grammar' | 'Mixed';
-const sourceName = (source: string) => (source === 'DueReview' ? 'Thẻ đến hạn' : source === 'Bookmark' ? 'Thẻ đã lưu' : 'Theo chủ đề');
+const sourceName = (source: string) => {
+  if (source === 'Recommendation') return 'Thẻ đề xuất';
+  if (source === 'DueReview') return 'Thẻ đến hạn';
+  return source === 'Bookmark' ? 'Thẻ đã lưu' : 'Theo chủ đề';
+};
 
 /** Thanh tỷ lệ ba đoạn, luôn kèm chữ và số */
 const RatioBar: React.FC<{ parts: { label: string; n: number; text: string; fill: string }[] }> = ({ parts }) => {

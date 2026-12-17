@@ -3,7 +3,7 @@ import type { FlashcardTestState } from '../../../hooks/useFlashcardTest';
 import { Button, Icon, JlptBadge, Switch } from '../../jcap';
 import type { Jlpt } from '../../jcap';
 import { QUESTION_TYPE_LABEL } from '../bookLogic';
-import { eligibleCards, enabledTypes, typeCounts, type AnswerDirection, type CardScope, type QuizConfig } from './quizLogic';
+import { eligibleCards, enabledTypes, recommendationQuestionTypes, typeCounts, type AnswerDirection, type CardScope, type QuizConfig } from './quizLogic';
 
 const KINDS: { key: keyof QuizConfig; type: keyof typeof QUESTION_TYPE_LABEL; hint: string }[] = [
   { key: 'includeTrueFalse', type: 'true_false', hint: 'Một thuật ngữ ghép với một nghĩa.' },
@@ -79,6 +79,7 @@ export const TestSummary: React.FC<{ test: FlashcardTestState; typeText: string 
 export const TestSetup: React.FC<{ test: FlashcardTestState; onHistory: () => void }> = ({ test, onHistory }) => {
   const { config, setConfig, cards, eligible } = test;
   const max = eligible.length;
+  const supported = test.isRecommendation ? recommendationQuestionTypes(cards) : null;
   const count = Math.min(config.questionCount, Math.max(1, max));
   const quick = [5, 10, 15, 20].filter((n) => n < max).concat(max ? [max] : []);
   const set = (patch: Partial<QuizConfig>) => setConfig((c) => ({ ...c, ...patch }));
@@ -151,8 +152,9 @@ export const TestSetup: React.FC<{ test: FlashcardTestState; onHistory: () => vo
         <div className="kinds" role="group" aria-label="Dạng câu">
           {KINDS.map((k) => {
             const on = !!config[k.key];
+            const unavailable = supported !== null && !supported.includes(k.type);
             return (
-              <button key={k.type} type="button" role="checkbox" aria-checked={on} className={`kd${on ? ' on' : ''}`} title={k.hint} onClick={() => set({ [k.key]: !on })}>
+              <button key={k.type} type="button" role="checkbox" aria-checked={on} disabled={unavailable} className={`kd${on ? ' on' : ''}`} title={unavailable ? 'Cần thêm thẻ có đáp án khác nhau.' : k.hint} onClick={() => set({ [k.key]: !on })}>
                 <span className="cb" aria-hidden="true">
                   {on && <Icon name="check" size={15} />}
                 </span>

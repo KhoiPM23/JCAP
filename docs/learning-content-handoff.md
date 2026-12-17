@@ -12,7 +12,7 @@ Nhánh: `feature/vocabulary-grammar`.
 | Tổng | 2.963 | 556 |
 
 - Có nghĩa tiếng Việt, từ loại, giải thích/cấu trúc và bản dịch ví dụ theo các lô đã biên soạn. Nguồn có 5.776 ví dụ từ vựng và 1.112 ví dụ ngữ pháp; 51 từ không có ví dụ trong nguồn.
-- Có 124 chủ đề phẳng theo trình độ và các liên kết đã chuẩn bị. Một số từ mơ hồ còn chưa gán; xem `learning-topics-review-n5-n3.csv` trong cùng thư mục.
+- Có 110 chủ đề (20 N5, 42 N4, 48 N3) phẳng theo trình độ và các liên kết đã chuẩn bị. Một số từ mơ hồ còn chưa gán; xem `learning-topics-review-n5-n3.csv` trong cùng thư mục.
 - Nguồn: OpenJLPT, Tatoeba và Nihongo Mono; phiên bản, ID gốc, giấy phép và ghi công được giữ trong dataset và các bảng nguồn.
 - Đây là bản phục vụ phát triển. Đã có bản tiếng Việt trong source nhưng vẫn cần rà soát nghĩa, từ loại và cách gán chủ đề; không coi tỷ lệ đã dịch là tỷ lệ nội dung đã được thẩm định.
 - DB có thể có nhiều mục hơn các số trên vì các seed Scenario/Shadowing cũng bổ sung nội dung riêng.

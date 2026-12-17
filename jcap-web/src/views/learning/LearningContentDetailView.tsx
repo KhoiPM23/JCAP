@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useAuth } from '../../contexts/AuthContext';
+import { completeContentStudy, getLearning } from '../../services/learnerLearningService';
+import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Badge, Icon, JpText, Switch } from '../../components/jcap';
 import type { LearnerContentDetail } from '../../types/learnerLearning';
@@ -50,10 +52,41 @@ function LearningSources({ sources, examples }: Pick<LearnerContentDetail, 'sour
   </details>;
 }
 
+function FinishReading({ kind, id, taskId, daily }: { kind: 'vocabulary' | 'grammar'; id: number; daily: boolean; taskId?: string | null }) {
+  const [status, setStatus] = useState<'loading' | 'ready' | 'saving' | 'done' | 'error' | 'load-error'>('loading');
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    const query = new URLSearchParams({ daily: String(daily) });
+    if (taskId) query.set('taskId', taskId);
+    setStatus('loading');
+    getLearning<boolean>('recommendations/study/' + kind + '/' + id + '?' + query, controller.signal)
+      .then(done => { if (!controller.signal.aborted) setStatus(done ? 'done' : 'ready'); })
+      .catch(() => { if (!controller.signal.aborted) setStatus('load-error'); });
+    return () => controller.abort();
+  }, [kind, id, taskId, daily, attempt]);
+  async function finish() {
+    setStatus('saving');
+    try { setStatus(await completeContentStudy(kind, id, taskId) ? 'done' : 'error'); }
+    catch { setStatus('error'); }
+  }
+  return <div className="mt-4">
+    <button className="jc-btn jc-btn--primary" disabled={status === 'loading' || status === 'saving' || status === 'done'}
+      onClick={() => status === 'load-error' ? setAttempt(value => value + 1) : void finish()}>{status === 'loading' ? 'Đang tải…' : status === 'load-error' ? 'Tải lại trạng thái đã học' : status === 'done' ? 'Đã học' : status === 'saving' ? 'Đang lưu…' : 'Đánh dấu đã học'}</button>
+    {status === 'error' && <p role="alert">Chưa lưu được. Bạn có thể thử lại.</p>}
+  </div>;
+}
+
 export function LearningContentDetailView() {
+  const { user } = useAuth();
   const { topicId, kind: routeKind, contentId } = useParams();
   const [params] = useSearchParams();
   const [furigana, setFurigana] = useState(true);
+  const origin = params.get('from');
+  const back = origin === 'recommendations'
+    ? { label: 'Đề xuất luyện tập', to: params.get('mode') === 'challenge' ? '/learning/recommendations?mode=challenge' : '/learning/recommendations' }
+    : origin === 'plan-notebook' ? { label: 'Sổ tra lỗi', to: '/learning/plan?tab=notebook' }
+    : origin === 'plan' ? { label: 'Kế hoạch học', to: '/learning/plan' } : null;
   const kind = contentKind(routeKind ?? null);
   const isVocabulary = kind === 'vocabularies';
   const validKind = routeKind === 'vocabularies' || routeKind === 'grammars';
@@ -67,6 +100,7 @@ export function LearningContentDetailView() {
     `${validKind ? detailPath : 'invalid'}/${contentId}?${request}`
   );
   const listParams = new URLSearchParams(params);
+  listParams.delete('task');
   if (topicId) listParams.set('tab', kind);
   const list = topicId ? `/learning/topics/${topicId}?${listParams}` : libraryHref(kind, params);
   function neighbor(id: number, page: number) {
@@ -78,11 +112,15 @@ export function LearningContentDetailView() {
 
   return (
     <LearningPage>
-      <div className="mx-auto flex max-w-[920px] flex-col gap-5 pb-4 font-sans text-sumi">
+      <div className="ld-page">
         <nav
-          className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-sumi-muted"
+          className="lc-breadcrumb"
           aria-label="Đường dẫn"
         >
+          {back && <>
+            <Link to={back.to} className="font-semibold text-ai no-underline hover:underline">{back.label}</Link>
+            <Icon name="chevron_right" size={16} />
+          </>}
           <Link to={topicId ? catalogHref(params) : list} className="font-semibold text-ai no-underline hover:underline">
             Kho học liệu
           </Link>
@@ -109,7 +147,7 @@ export function LearningContentDetailView() {
         ) : (
           data && (
             <>
-              <article className="rounded-2xl border border-line bg-paper-50 p-6 shadow-jc-sm sm:p-9">
+              <article className="lc-paper ld-article">
                 <header className="ld-hero">
                   <div className="ld-word">
                     <div className="ld-labels">
@@ -207,16 +245,17 @@ export function LearningContentDetailView() {
                 )}
 
                 <LearningSources sources={data.sources} examples={data.examples} />
+                {user?.role?.toLowerCase() === 'learner' && <FinishReading daily={origin === 'recommendations'} taskId={origin === 'plan' ? params.get('task') : null} key={JSON.stringify([user.id, kind, data.item.id, origin, params.get('task')])} kind={isVocabulary ? 'vocabulary' : 'grammar'} id={data.item.id} />}
               </article>
 
               <nav
-                className="flex flex-wrap items-center justify-between gap-3"
+                className="ld-navigation"
                 aria-label="Chuyển học liệu"
               >
                 {data.previousId !== null ? (
                   <Link
                     to={neighbor(data.previousId, data.previousPage)}
-                    className="jc-btn jc-btn--secondary jc-btn--sm no-underline"
+                    aria-label="Mục trước" className="jc-btn jc-btn--secondary jc-btn--sm no-underline"
                   >
                     <Icon name="arrow_back" size={18} />
                     <span className="jc-btn__label">Mục trước</span>
@@ -233,7 +272,7 @@ export function LearningContentDetailView() {
                 {data.nextId !== null ? (
                   <Link
                     to={neighbor(data.nextId, data.nextPage)}
-                    className="jc-btn jc-btn--secondary jc-btn--sm no-underline"
+                    aria-label="Mục tiếp theo" className="jc-btn jc-btn--primary jc-btn--sm no-underline"
                   >
                     <span className="jc-btn__label">Mục tiếp theo</span>
                     <Icon name="arrow_forward" size={18} />

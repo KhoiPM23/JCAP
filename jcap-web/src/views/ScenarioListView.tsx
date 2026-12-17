@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { Badge, Button, CreditBadge, EmptyState, Icon, JlptBadge, SegmentedControl, TextField } from '../components/jcap';
 import { useLearnerAccount } from '../components/jcap/shell/useLearnerAccount';
 import { usePhoneViewport } from '../hooks/usePhoneViewport';
@@ -220,7 +220,14 @@ export const ScenarioListView: React.FC<ScenarioListViewProps> = ({ onSelectScen
             </span>
           </div>
         </div>
-        <h1 className="m-0 text-[28px] font-bold leading-[38px] text-sumi font-serif">Hội thoại AI</h1>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="m-0 text-[28px] font-bold leading-[38px] text-sumi font-serif">Hội thoại AI</h1>
+          {user?.role?.toLowerCase() === 'learner' && (
+            <Link to="/learning/recommendations#recommended-scenarios" className="jc-btn jc-btn--secondary min-h-11 no-underline">
+              <Icon name="lightbulb" size={18} /> Xem bài đề xuất
+            </Link>
+          )}
+        </div>
         <p className="m-0 text-[14px] leading-6 text-sumi-muted">
           Chọn một tình huống nhiệm vụ, nhập vai đối thoại tự nhiên cùng AI. Rèn luyện từ vựng, ngữ pháp và hoàn thành mục tiêu giao tiếp thực tế.
         </p>

@@ -41,3 +41,12 @@ test('câu ví dụ: tách bản dịch và bỏ cách đọc khi đọc thành 
   assert.deepEqual(extractJapaneseSentence('わたしも ベトナムじんです。(Tôi cũng là người Việt Nam.)'), { ja: 'わたしも ベトナムじんです。', vi: 'Tôi cũng là người Việt Nam.' });
   assert.equal(speakable('{兄|あに}です。'), '兄です。');
 });
+test('a recommended session uses standard mixed review even with a stale extra-practice query', () => {
+  const selected = params('recommendations', 'mode=extra&studyMode=due&source=bookmark', 'grammar');
+  assert.equal(selected.sourceType, 'Recommendation');
+  assert.equal(selected.studyMode, 'All');
+  assert.equal(selected.contentType, 'Mixed');
+  assert.equal(selected.isExtraPractice, false);
+  assert.equal(selected.isBookmarkSource, false);
+  assert.equal(sessionModeLabel(selected, false), 'Ôn thẻ đề xuất');
+});

@@ -740,6 +740,9 @@ export const ConversationResultDetailView: React.FC = () => {
           <h2 id="kb-next-h">Bước tiếp theo</h2>
         </div>
       )}
+      <Link className="jc-btn jc-btn--ghost jc-btn--sm mb-3 no-underline" to="/learning/recommendations">
+        <Icon name="lightbulb" size={16} /> Xem bài đề xuất
+      </Link>
       {top && (
         <div className="kb-next">
           <span className="emb" aria-hidden="true" lang="ja">
