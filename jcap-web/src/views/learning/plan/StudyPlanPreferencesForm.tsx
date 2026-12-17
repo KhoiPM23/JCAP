@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { Button, Icon } from '../../../components/jcap';
 import type { SaveStudyPreferences, StudyGoal, StudyLevel, StudyPreferences } from '../../../types/studyPlan';
 import { goals, weekdays } from './studyPlanPresentation';
@@ -14,6 +14,7 @@ interface Props {
 }
 
 export function StudyPlanPreferencesForm({ preferences, suggestedLevel, today, busy, error, onSave, onCancel }: Props) {
+  const confirmation = useRef<HTMLDialogElement>(null);
   const [goal, setGoal] = useState<StudyGoal>(preferences?.goal ?? 'balanced');
   const [level, setLevel] = useState<StudyLevel>(preferences?.targetLevel ?? suggestedLevel ?? 'N5');
   const [minutes, setMinutes] = useState(preferences?.minutesPerDay ?? 30);
@@ -34,6 +35,15 @@ export function StudyPlanPreferencesForm({ preferences, suggestedLevel, today, b
       setFormError('Chọn ít nhất một ngày học trong tuần.');
       return;
     }
+    if (preferences && !preferences.pausedThrough) {
+      confirmation.current?.showModal();
+      return;
+    }
+    save();
+  }
+
+  function save() {
+    if (busy) return;
     onSave({
       revision: preferences?.revision ?? null,
       goal,
@@ -42,16 +52,16 @@ export function StudyPlanPreferencesForm({ preferences, suggestedLevel, today, b
       startMinute: Number(time.slice(0, 2)) * 60 + Number(time.slice(3)),
       minutesPerDay: minutes,
       days: [...days].sort((a, b) => a - b),
-      rebuildUpcomingDays: false,
+      rebuildUpcomingDays: Boolean(preferences),
     });
   }
 
-  return (
+  return (<>
     <form className="sp-form lc-paper" onSubmit={submit} aria-labelledby="sp-preferences-title" aria-busy={busy}>
       <div className="sp-form-head">
         <div>
           <h2 id="sp-preferences-title">{preferences ? 'Chỉnh kế hoạch' : 'Tạo kế hoạch học'}</h2>
-          <p>{preferences ? 'Khi lưu, hệ thống tự xếp lại các bài chưa học trong tuần theo mục tiêu và thời gian bạn chọn.' : 'Chọn mục tiêu và thời gian bạn có thể dành cho mỗi buổi.'}</p>
+          <p>{preferences ? 'Khi lưu, các bài tự động chưa học sẽ được xếp lại từ hôm nay đến hết Chủ nhật theo các ngày học bạn chọn. Bài đã hoàn thành và bài bạn tự xếp được giữ lại.' : 'Chọn mục tiêu và thời gian bạn có thể dành cho mỗi buổi.'}</p>
         </div>
         <Icon name="edit_calendar" size={27} className="sp-heading-icon" />
       </div>
@@ -85,7 +95,7 @@ export function StudyPlanPreferencesForm({ preferences, suggestedLevel, today, b
                 <option value={value} key={value}>{value} phút</option>)}
             </select>
           </label>
-          <label className="sp-field"><span>Giờ bắt đầu (Việt Nam) · nhắc trước 10 phút</span><input required type="time" value={time} onChange={event => setTime(event.target.value)} /></label>
+          <label className="sp-field"><span>Giờ bắt đầu (Việt Nam) · nhắc trước 30 phút</span><input required type="time" value={time} onChange={event => setTime(event.target.value)} /></label>
           <label className="sp-field sp-target-date">
             <span>Ngày mục tiêu <small>không bắt buộc</small></span>
             <input type="date" min={targetDate && targetDate < today ? targetDate : today} max={maxTarget.toISOString().slice(0, 10)} value={targetDate}
@@ -122,5 +132,16 @@ export function StudyPlanPreferencesForm({ preferences, suggestedLevel, today, b
         </Button>
       </div>
     </form>
-  );
+    <dialog ref={confirmation} className="sp-dialog" aria-labelledby="reschedule-title" aria-describedby="reschedule-description">
+      <h2 id="reschedule-title">Xếp lại lịch học?</h2>
+      <p id="reschedule-description">Các bài tự động chưa học từ hôm nay đến hết Chủ nhật sẽ được xếp lại theo lựa chọn của bạn.</p>
+      <footer className="sp-form-actions">
+        <Button type="button" variant="ghost" onClick={() => confirmation.current?.close()}>Quay lại</Button>
+        <Button type="button" variant="primary" onClick={() => {
+          confirmation.current?.close();
+          save();
+        }}>Xếp lại lịch</Button>
+      </footer>
+    </dialog>
+  </>);
 }

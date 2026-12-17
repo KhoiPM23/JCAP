@@ -354,17 +354,30 @@ public sealed class LearnerStudyPlanServiceTests
     }
 
     [Fact]
-    public async Task ReminderStartsTenMinutesBeforeTheVietnamStudyTimeAndPauseSuppressesIt()
+    public async Task ReminderStartsThirtyMinutesBeforeTheVietnamStudyTimeAndPauseSuppressesIt()
     {
         await using var db = Context();
         var clock = new StudyClock(Monday);
         var service = Service(db, clock);
-        var plan = await service.SavePreferencesAsync(Learner, Preferences() with { StartMinute = 611 }, Ct);
+        var plan = await service.SavePreferencesAsync(Learner, Preferences() with { StartMinute = 631 }, Ct);
         Assert.Null(await service.GetReminderAsync(Learner, Ct)); // 10:00 Vietnam
         clock.Now = Monday.AddMinutes(1);
-        Assert.Equal(611, (await service.GetReminderAsync(Learner, Ct))!.StartMinute);
+        Assert.Equal(631, (await service.GetReminderAsync(Learner, Ct))!.StartMinute);
         await service.SetPauseAsync(Learner, new(plan.Preferences!.Revision, MondayDate), Ct);
         Assert.Null(await service.GetReminderAsync(Learner, Ct));
+    }
+
+    [Fact]
+    public async Task ReminderForMidnightSessionAppearsOnPreviousVietnamDate()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        await service.SavePreferencesAsync(Learner, Preferences() with { Days = [2], StartMinute = 15 }, Ct);
+        clock.Now = Monday.AddHours(13).AddMinutes(44); // Monday 23:44 in Vietnam
+        Assert.Null(await service.GetReminderAsync(Learner, Ct));
+        clock.Now = clock.Now.AddMinutes(1);
+        Assert.Equal(MondayDate.AddDays(1), (await service.GetReminderAsync(Learner, Ct))!.Day);
     }
 
     [Fact]
@@ -427,6 +440,27 @@ public sealed class LearnerStudyPlanServiceTests
         Assert.Contains(synced.Week!.Days.SelectMany(day => day.Tasks), task =>
             task.OriginallyScheduledOn == MondayDate && task.ScheduledOn > MondayDate);
         Assert.All(synced.Week.Days, day => Assert.True(day.Tasks.Sum(task => task.EstimatedMinutes) <= minutes));
+    }
+
+    [Fact]
+    public async Task SavingMidweekRebuildsFromTodayEvenWhenOnlyStartTimeChanges()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        var original = await service.SavePreferencesAsync(Learner, Preferences(), Ct);
+        var before = original.Week!.Days;
+        clock.Now = Monday.AddDays(2);
+        var updated = await service.SavePreferencesAsync(Learner,
+            Preferences(original.Preferences!.Revision) with { StartMinute = 420 }, Ct);
+        var after = updated.Week!.Days;
+        Assert.Equal(before[0].Tasks.Select(t => t.Id).Order(), after[0].Tasks.Select(t => t.Id).Order());
+        foreach (var index in new[] { 2, 4 })
+        {
+            Assert.NotEmpty(before[index].Tasks);
+            Assert.NotEmpty(after[index].Tasks);
+            Assert.Empty(before[index].Tasks.Select(t => t.Id).Intersect(after[index].Tasks.Select(t => t.Id)));
+        }
     }
 
     internal static AppDbContext Context() => new(new DbContextOptionsBuilder<AppDbContext>()

@@ -154,19 +154,21 @@ public sealed partial class LearnerStudyPlanService(
         week.Tasks.Where(t => IsUnfinished(t) && t.OriginallyScheduledOn < today)
             .Select(t => t.OriginallyScheduledOn).Distinct().Count();
 
+    private const int ReminderLeadMinutes = 30;
+
     public async Task<StudyReminder?> GetReminderAsync(string userId, CancellationToken ct)
     {
         var local = clock.GetUtcNow().UtcDateTime.AddHours(7);
-        var day = DateOnly.FromDateTime(local.AddMinutes(10));
+        var day = DateOnly.FromDateTime(local.AddMinutes(ReminderLeadMinutes));
         var plan = await db.LearnerStudyPlans.AsNoTracking().SingleOrDefaultAsync(p => p.UserId == userId, ct);
         if (plan == null) return null;
         var start = day.ToDateTime(TimeOnly.MinValue).AddMinutes(plan.StartMinute);
-        if (local < start.AddMinutes(-10) && day > DateOnly.FromDateTime(local))
+        if (local < start.AddMinutes(-ReminderLeadMinutes) && day > DateOnly.FromDateTime(local))
         {
             day = DateOnly.FromDateTime(local);
             start = start.AddDays(-1);
         }
-        if (plan.PausedThrough >= day || local < start.AddMinutes(-10) || local >= start.AddMinutes(plan.MinutesPerDay))
+        if (plan.PausedThrough >= day || local < start.AddMinutes(-ReminderLeadMinutes) || local >= start.AddMinutes(plan.MinutesPerDay))
             return null;
         var monday = Monday(day);
         var week = await db.LearnerStudyWeeks.Where(w => w.PlanId == plan.Id && w.StartsOn == monday)
@@ -211,7 +213,8 @@ public sealed partial class LearnerStudyPlanService(
         plan ??= new LearnerStudyPlan { Id = Guid.NewGuid(), UserId = userId, CreatedAt = now };
         int mask = request.Days.Aggregate(0, (bits, day) => bits | (1 << day));
         bool rebuild = request.RebuildUpcomingDays || plan.Goal != request.Goal || plan.TargetLevel != request.TargetLevel
-            || plan.TargetDate != request.TargetDate || plan.MinutesPerDay != request.MinutesPerDay || plan.WeekdayMask != mask;
+            || plan.TargetDate != request.TargetDate || plan.MinutesPerDay != request.MinutesPerDay || plan.WeekdayMask != mask
+            || plan.StartMinute != request.StartMinute;
         plan.StartMinute = request.StartMinute;
         plan.Goal = request.Goal;
         plan.TargetLevel = request.TargetLevel;

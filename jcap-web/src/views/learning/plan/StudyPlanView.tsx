@@ -216,8 +216,8 @@ export function StudyPlanView() {
           onSave={input => void run(() => studyPlanService.save(input), result => {
             setEditing(false);
             setSelectedDate(result.today);
-            setNotice(prefs ? 'Đã lưu cài đặt kế hoạch.' : 'Đã tạo kế hoạch tuần này.');
-            if (viewedWeek) setSearch({});
+            setNotice(prefs ? (result.preferences?.pausedThrough ? 'Đã lưu cài đặt trong thời gian tạm nghỉ.' : 'Đã xếp lại lịch từ hôm nay đến hết tuần.') : 'Đã tạo kế hoạch tuần này.');
+            setSearch({});
           })} />
       )}
 
