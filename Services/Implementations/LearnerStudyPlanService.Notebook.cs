@@ -18,7 +18,7 @@ public sealed partial class LearnerStudyPlanService
             || source is not (null or "quiz" or "flashcard" or "conversation")
             || level is not (null or "N5" or "N4" or "N3" or "N2" or "N1")
             || page < 1 || query?.Length > 120)
-            throw StudyPlanError.Invalid("Bộ lọc sổ lỗi chưa hợp lệ.");
+            throw StudyPlanError.Invalid("Bộ lọc sổ tra lỗi chưa hợp lệ.");
 
         var ranked = await recommendations.GetRankedRecommendationsAsync(userId, ct);
         var available = status == "reviewed"

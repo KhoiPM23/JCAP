@@ -72,7 +72,7 @@ export function LearningContentDetailView() {
   const origin = params.get('from');
   const back = origin === 'recommendations'
     ? { label: 'Đề xuất luyện tập', to: params.get('mode') === 'challenge' ? '/learning/recommendations?mode=challenge' : '/learning/recommendations' }
-    : origin === 'plan-notebook' ? { label: 'Sổ lỗi', to: '/learning/plan?tab=notebook' }
+    : origin === 'plan-notebook' ? { label: 'Sổ tra lỗi', to: '/learning/plan?tab=notebook' }
     : origin === 'plan' ? { label: 'Kế hoạch học', to: '/learning/plan' } : null;
   const kind = contentKind(routeKind ?? null);
   const isVocabulary = kind === 'vocabularies';

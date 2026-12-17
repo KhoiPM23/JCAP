@@ -89,7 +89,7 @@ export function StudyPlanNotebook() {
   return (
     <section className="sp-agenda sp-notebook lc-paper" aria-labelledby="sp-notebook-title">
       <header className="sp-section-header">
-        <div><h2 id="sp-notebook-title">Sổ lỗi</h2>
+        <div><h2 id="sp-notebook-title">Sổ tra lỗi</h2>
           <p>Xem lại mục từng gặp khó, câu đã trả lời và quá trình sửa lỗi.</p></div>
         {data && <span className="sp-small-count">{data.total} mục</span>}
       </header>
@@ -130,7 +130,7 @@ export function StudyPlanNotebook() {
           </>
         )}
         <label className="sp-field">
-          <span>Tìm trong sổ lỗi</span>
+          <span>Tìm trong sổ tra lỗi</span>
           <input type="search" placeholder={mobile ? 'Tìm từ hoặc mẫu' : 'Từ, cách đọc hoặc nghĩa'} maxLength={120} value={search} onChange={event => {
             setSearch(event.target.value);
             reset();
@@ -163,7 +163,7 @@ export function StudyPlanNotebook() {
         </div>
       )}
       {status === 'reviewed' && data && <p className="sp-notebook-note">Các mục được ôn lại thành công trong {data.reviewedWindowDays} ngày gần đây.</p>}
-      {loading && <p className="sp-loading" role="status">Đang tải sổ lỗi…</p>}
+      {loading && <p className="sp-loading" role="status">Đang tải sổ tra lỗi…</p>}
       {error && <div className="sp-error-panel" role="alert"><p>{error.message}</p>
         <Button size="sm" variant="ghost" onClick={reload}>Thử lại</Button></div>}
       {data?.items.length === 0 && <div className="sp-empty-inline">
@@ -188,7 +188,7 @@ export function StudyPlanNotebook() {
           </Link>
         </div>
       )}
-      {data && data.pages > 1 && <nav className="sp-pagination" aria-label="Phân trang sổ lỗi">
+      {data && data.pages > 1 && <nav className="sp-pagination" aria-label="Phân trang sổ tra lỗi">
         <Button variant="secondary" size="sm" disabled={data.page === 1} onClick={() => setPage(data.page - 1)}>Trang trước</Button>
         <span>Trang {data.page}/{data.pages}</span>
         <Button variant="secondary" size="sm" disabled={data.page === data.pages} onClick={() => setPage(data.page + 1)}>Trang sau</Button>

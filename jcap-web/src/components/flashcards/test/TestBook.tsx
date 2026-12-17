@@ -122,7 +122,7 @@ export const TestBook: React.FC<{ topicId: string; contentType: string; savedCou
         </Button>
       </PageMessage>
     ) : (
-      <PageMessage big icon="inbox" title="Chưa có thẻ nào để kiểm tra" text={source.focus || source.selectedCards ? 'Các mục đã được ôn hoặc không còn trong sổ lỗi.' : source.isRecommendation ? 'Các mục cần ôn sẽ xuất hiện sau khi bạn luyện tập.' : source.isBookmark ? 'Lưu vài thẻ rồi quay lại làm bài.' : 'Bộ này chưa có thẻ.'}>
+      <PageMessage big icon="inbox" title="Chưa có thẻ nào để kiểm tra" text={source.focus || source.selectedCards ? 'Các mục đã được ôn hoặc không còn trong sổ tra lỗi.' : source.isRecommendation ? 'Các mục cần ôn sẽ xuất hiện sau khi bạn luyện tập.' : source.isBookmark ? 'Lưu vài thẻ rồi quay lại làm bài.' : 'Bộ này chưa có thẻ.'}>
         <Button variant="primary" icon="menu_book" onClick={() => navigate(back)}>
           {backLabel}
         </Button>

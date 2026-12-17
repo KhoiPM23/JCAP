@@ -15,7 +15,7 @@ import './studyPlan.css';
 
 const sections = [
   { id: 'schedule', label: 'Lịch học', icon: 'calendar_month' },
-  { id: 'notebook', label: 'Sổ lỗi', icon: 'edit_note' },
+  { id: 'notebook', label: 'Sổ tra lỗi', icon: 'edit_note' },
   { id: 'report', label: 'Tổng kết tuần', icon: 'bar_chart' },
   { id: 'trajectory', label: 'Tổng kết quá trình', icon: 'monitoring' },
 ] as const;
