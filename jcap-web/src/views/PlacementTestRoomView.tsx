@@ -678,9 +678,6 @@ export const PlacementTestRoomView: React.FC = () => {
                 <span className="nm truncate" title="Khách sạn Sakura (ホテルさくら)">
                   Khách sạn Sakura (ホテルさくら)
                 </span>
-                <span className="shrink-0 rounded-full bg-[var(--ai-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--ai)] whitespace-nowrap">
-                  {currentEvent}
-                </span>
               </p>
               <p className="s truncate" title="Lễ tân Yamada (フロント 山田)">
                 Đối thoại cùng: Lễ tân Yamada (フロント 山田)
