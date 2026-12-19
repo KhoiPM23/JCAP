@@ -2,6 +2,7 @@ namespace JCAP.Models;
 
 public sealed class LearnerStudyPlan
 {
+    public string? ProfileSignature { get; set; }
     public Guid Id { get; set; }
     public string UserId { get; set; } = string.Empty;
     public string Goal { get; set; } = "balanced";
@@ -57,4 +58,24 @@ public sealed class LearnerStudyTaskChange
     public string Action { get; set; } = string.Empty;
     public string Detail { get; set; } = string.Empty;
     public DateTime ChangedAt { get; set; }
+}
+
+[Microsoft.EntityFrameworkCore.PrimaryKey(nameof(UserId), nameof(Day), nameof(Kind), nameof(ContentId))]
+public sealed class StudyReadingDay
+{
+    public string UserId { get; set; } = "";
+    public DateOnly Day { get; set; }
+    [System.ComponentModel.DataAnnotations.MaxLength(12)]
+    public string Kind { get; set; } = "";
+    public int ContentId { get; set; }
+}
+
+[Microsoft.EntityFrameworkCore.PrimaryKey(nameof(PlanId), nameof(EffectiveOn))]
+public sealed class StudyScheduleRule
+{
+    public Guid PlanId { get; set; }
+    public LearnerStudyPlan Plan { get; set; } = null!;
+    public DateOnly EffectiveOn { get; set; }
+    public int Minutes { get; set; }
+    public int DayMask { get; set; }
 }

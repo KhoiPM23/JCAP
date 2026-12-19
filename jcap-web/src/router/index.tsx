@@ -68,7 +68,6 @@ const JapanMapView = React.lazy(() =>
 );
 // Landing cho khách (vẽ bản đồ từ dữ liệu 47 tỉnh) cũng tách chunk riêng
 const LandingView = React.lazy(() => import('../views/landing/LandingView').then((m) => ({ default: m.LandingView })));
-const LearningRecommendationsView = React.lazy(() => import('../views/learning/LearningRecommendationsView').then(m => ({ default: m.LearningRecommendationsView })));
 const StudyPlanView = React.lazy(() => import('../views/learning/plan/StudyPlanView').then(m => ({ default: m.StudyPlanView })));
 const LearningTopicsView = React.lazy(() => import('../views/learning/LearningTopicsView').then(m => ({ default: m.LearningTopicsView })));
 const LearningTopicContentsView = React.lazy(() => import('../views/learning/LearningTopicContentsView').then(m => ({ default: m.LearningTopicContentsView })));
@@ -504,7 +503,7 @@ export const AppRouter: React.FC = () => {
         {/* Kho học liệu (Learning Topics & Content) */}
         <Route path="/learning" element={<React.Suspense fallback={<div className="p-8 text-sumi-muted" role="status">Đang tải kho học liệu…</div>}><Outlet /></React.Suspense>}>
           <Route index element={<Navigate to="topics" replace />} />
-          <Route path="recommendations" element={<LearningRecommendationsView />} />
+          <Route path="recommendations" element={<Navigate to="/learning/plan" replace />} />
           <Route path="plan" element={<StudyPlanView />} />
           <Route path="topics" element={<LearningTopicsView />} />
           <Route path="topics/:topicId" element={<LearningTopicContentsView />} />

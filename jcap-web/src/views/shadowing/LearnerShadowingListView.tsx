@@ -181,9 +181,9 @@ export const LearnerShadowingListView: React.FC = () => {
             </Button>
           )}
           {user?.role?.toLowerCase() === 'learner' && (
-            <Link className="hist recommendation-link" to={SHADOWING_RECOMMENDATIONS_URL} title="Xem bài đề xuất">
+            <Link className="hist recommendation-link" to={SHADOWING_RECOMMENDATIONS_URL} title="Xem lịch học">
               <Icon name="lightbulb" size={18} />
-              <span>Xem bài đề xuất</span>
+              <span>Xem lịch học</span>
             </Link>
           )}
           <Link className="hist" to={RESULTS_SHADOWING}>

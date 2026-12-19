@@ -7,8 +7,31 @@ using Microsoft.EntityFrameworkCore;
 namespace JCAP.Services.Implementations;
 
 public sealed partial class LearnerStudyPlanService(
-    AppDbContext db, LearningRecommendationService recommendations, TimeProvider clock)
+    AppDbContext db, LearningRecommendationService recommendations, TimeProvider clock, JCAP.Services.Interfaces.IAdaptiveProfileService? profiles = null)
 {
+
+    private JCAP.DTOs.Roleplay.AdaptiveContextDto? adaptive;
+
+    private async Task<bool> ApplyProfileAsync(LearnerStudyPlan plan, CancellationToken ct)
+    {
+        if (profiles == null) return false;
+        adaptive = await profiles.GetAdaptiveContextAsync(plan.UserId, ct);
+        var scores = adaptive.SkillScores;
+        var weights = new[] { ("shadowing", scores.Pronunciation), ("conversation", scores.Fluency),
+            ("knowledge", Math.Min(scores.Vocabulary, scores.Grammar)), ("conversation", scores.Autonomy) };
+        var goal = adaptive.TotalCompletedSessions > 0 && weights.Max(w => w.Item2) > weights.Min(w => w.Item2)
+            ? weights.MinBy(w => w.Item2).Item1 : "balanced";
+        var level = adaptive.EstimatedJlptLevel;
+        if (adaptive.TotalCompletedSessions == 0 || level is not ("N3" or "N4" or "N5")) level = await recommendations.SuggestedLevelAsync(plan.UserId, ct);
+        var signature = System.Text.Json.JsonSerializer.Serialize(new { level, goal, scores, scenarios = adaptive.RecommendedScenarios.Select(r => new { r.ScenarioId, r.RecommendedLevel }), adaptive.RecommendedShadowingIds });
+        bool changed = plan.ProfileSignature != signature || plan.Goal != goal || plan.TargetLevel != level || plan.PausedThrough.HasValue;
+        plan.ProfileSignature = signature;
+        plan.Goal = goal;
+        plan.TargetLevel = level;
+        plan.PausedThrough = null;
+        plan.TargetDate = null;
+        return changed;
+    }
 
     public async Task<StudyPlanDashboard> GetDashboardAsync(string userId, DateOnly? weekStart, CancellationToken cancellationToken)
     {
@@ -32,6 +55,7 @@ public sealed partial class LearnerStudyPlanService(
         if (plan == null)
             return new(today, current, null, [], null, await recommendations.SuggestedLevelAsync(userId, cancellationToken));
 
+        var profileChanged = await ApplyProfileAsync(plan, cancellationToken);
         var week = await LoadWeekAsync(plan.Id, current, cancellationToken);
         var pastWeeks = await db.LearnerStudyWeeks.AsSplitQuery().Include(entry => entry.Tasks).ThenInclude(task => task.Changes)
             .Where(entry => entry.PlanId == plan.Id && entry.StartsOn < current && !entry.IsClosed)
@@ -41,6 +65,16 @@ public sealed partial class LearnerStudyPlanService(
             past.IsClosed = true;
         changed |= pastWeeks.Count > 0;
 
+        if (profileChanged && week != null)
+        {
+            var replace = week.Tasks.Where(t => t.ScheduledOn >= today && IsUnfinished(t)).ToList();
+            db.LearnerStudyTasks.RemoveRange(replace);
+            foreach (var t in replace) week.Tasks.Remove(t);
+            int retained = week.Tasks.Count;
+            await GenerateDaysAsync(userId, plan, week, today, now, cancellationToken);
+            db.LearnerStudyTasks.AddRange(week.Tasks.Skip(retained));
+            changed = true;
+        }
         if (week == null && !(plan.PausedThrough >= today))
         {
             var previous = pastWeeks.FirstOrDefault(entry => entry.StartsOn == current.AddDays(-7))
@@ -215,12 +249,22 @@ public sealed partial class LearnerStudyPlanService(
         bool rebuild = request.RebuildUpcomingDays || plan.Goal != request.Goal || plan.TargetLevel != request.TargetLevel
             || plan.TargetDate != request.TargetDate || plan.MinutesPerDay != request.MinutesPerDay || plan.WeekdayMask != mask
             || plan.StartMinute != request.StartMinute;
+        var effectiveDay = today;
+        var rule = await db.StudyScheduleRules.FindAsync([plan.Id, effectiveDay], cancellationToken);
+        if (rule == null)
+        {
+            rule = new StudyScheduleRule { Plan = plan, EffectiveOn = today };
+            db.StudyScheduleRules.Add(rule);
+        }
+        rule.Minutes = request.MinutesPerDay;
+        rule.DayMask = mask;
         plan.StartMinute = request.StartMinute;
         plan.Goal = request.Goal;
         plan.TargetLevel = request.TargetLevel;
         plan.TargetDate = request.TargetDate;
         plan.MinutesPerDay = request.MinutesPerDay;
         plan.WeekdayMask = mask;
+        rebuild |= await ApplyProfileAsync(plan, cancellationToken);
         if (isNew)
             db.LearnerStudyPlans.Add(plan);
 

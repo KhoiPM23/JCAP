@@ -15,8 +15,7 @@ const tabs = [
 ];
 
 const moreLinks = [
-  { to: '/learning/recommendations', label: 'Đề xuất nội dung', icon: 'lightbulb' },
-  { to: '/learning/plan', label: 'Tự học theo kế hoạch', icon: 'calendar_month' },
+  { to: '/learning/plan', label: 'Tự học theo lịch', icon: 'calendar_month' },
   { to: '/flashcards', label: 'Flashcard', icon: 'style' },
   { to: '/roleplay/results', label: 'Kết quả luyện tập', icon: 'insights', aliases: ['/placement-test/history'] },
   { to: '/stamps', label: 'Sổ con dấu', icon: 'approval' },

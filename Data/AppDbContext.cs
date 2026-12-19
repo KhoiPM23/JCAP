@@ -100,6 +100,8 @@ namespace JCAP.Data
         public DbSet<SystemNotificationRead> SystemNotificationReads { get; set; } = null!;
 
         public DbSet<LearnerDailyRecommendations> DailyRecommendations => Set<LearnerDailyRecommendations>();
+        public DbSet<StudyReadingDay> StudyReadingDays => Set<StudyReadingDay>();
+        public DbSet<StudyScheduleRule> StudyScheduleRules => Set<StudyScheduleRule>();
         public DbSet<LearnerContentStudy> ContentStudies => Set<LearnerContentStudy>();
         public DbSet<LearnerStudyPlan> LearnerStudyPlans { get; set; } = null!;
         public DbSet<LearnerStudyWeek> LearnerStudyWeeks { get; set; } = null!;

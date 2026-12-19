@@ -223,8 +223,8 @@ export const ScenarioListView: React.FC<ScenarioListViewProps> = ({ onSelectScen
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="m-0 text-[28px] font-bold leading-[38px] text-sumi font-serif">Hội thoại AI</h1>
           {user?.role?.toLowerCase() === 'learner' && (
-            <Link to="/learning/recommendations#recommended-scenarios" className="jc-btn jc-btn--secondary min-h-11 no-underline">
-              <Icon name="lightbulb" size={18} /> Xem bài đề xuất
+            <Link to="/learning/plan" className="jc-btn jc-btn--secondary min-h-11 no-underline">
+              <Icon name="lightbulb" size={18} /> Xem lịch học
             </Link>
           )}
         </div>

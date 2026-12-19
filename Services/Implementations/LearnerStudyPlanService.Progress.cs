@@ -179,9 +179,10 @@ public sealed partial class LearnerStudyPlanService
                 byDate[date].OrderBy(task => task.Kind, StringComparer.Ordinal).ThenBy(task => task.Id)
                     .Select(task => ToTaskDto(task, today)).ToList()))
             .ToList();
+        var (seconds, streak, activities) = await HabitActivityAsync(plan, requested, today, ct);
         return new(today, currentWeek, preferences, available,
             new(requested, requested == currentWeek, days, Summarize(week.Tasks, previousScores),
-                requested == currentWeek ? GetAdjustments(plan, week, today) : [], previousMissed));
+                requested == currentWeek ? GetAdjustments(plan, week, today) : [], previousMissed), plan.TargetLevel, streak, seconds, activities);
     }
 
     private static StudyPlanTaskDto ToTaskDto(LearnerStudyTask task, DateOnly today)
