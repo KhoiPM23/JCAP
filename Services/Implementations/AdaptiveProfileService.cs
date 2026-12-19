@@ -119,6 +119,13 @@ public class AdaptiveProfileService : IAdaptiveProfileService
             proficiencyIndex,
             consecutiveFails);
 
+        // Lọc từ vựng / ngữ pháp vượt quá trình độ ước lượng hiện tại (giữ nguyên mã lỗi E0x & mục không tra được level)
+        masteries = await MasteryLevelFilter.FilterByEstimatedLevelAsync(
+            _dbContext,
+            masteries,
+            estimatedLevel,
+            cancellationToken);
+
         double? recentAvg = recentResults.Count > 0
             ? Math.Round(recentResults.Average(r => r.OverallScore), 1)
             : null;
@@ -991,6 +998,7 @@ public class AdaptiveProfileService : IAdaptiveProfileService
         var scenarioRows = await _dbContext.Scenarios
             .AsNoTracking()
             .Where(s => s.IsActive)
+            .OrderBy(s => s.Id)
             .Select(s => new ScenarioCandidateRaw
             {
                 Id = s.Id,
@@ -1007,7 +1015,7 @@ public class AdaptiveProfileService : IAdaptiveProfileService
                     })
                     .ToList()
             })
-            .Take(60)
+            .Take(200)
             .ToListAsync(cancellationToken);
 
         var nonTestScenarios = scenarioRows
@@ -1283,19 +1291,33 @@ public class AdaptiveProfileService : IAdaptiveProfileService
         var shadowingRows = await _dbContext.ShadowingDialogues
             .AsNoTracking()
             .Where(d => d.IsActive)
+            .OrderBy(d => d.Id)
             .Select(d => new { d.Id, d.JLPTLevel, d.Title, Description = d.SourceDescription })
-            .Take(40)
+            .Take(200)
             .ToListAsync(cancellationToken);
 
-        var rankedShadowingItems = shadowingRows
+        const int ShadowingPassThreshold = 65; // Khớp ngưỡng "Hạng B - Đạt chuẩn" của ShadowingService
+        var shadowingCutoff = nowUtc.AddDays(-14);
+        var recentShadowingHistory = await _dbContext.ShadowingPracticeSessions
+            .AsNoTracking()
+            .Where(s => s.UserId == userId && s.IsActive && s.CompletedAt >= shadowingCutoff)
+            .OrderByDescending(s => s.CompletedAt)
+            .Select(s => new { s.ShadowingDialogueId, s.CompletedAt, s.WeightedOverallScore })
+            .ToListAsync(cancellationToken);
+
+        var latestShadowingByDialogue = recentShadowingHistory
+            .GroupBy(s => s.ShadowingDialogueId)
+            .ToDictionary(g => g.Key, g => g.First());
+
+        var shadowingCandidates = shadowingRows
             .Select(d =>
             {
                 string level = NormalizeJlptLevel(d.JLPTLevel);
                 double pPass = ComputeIrtPassProbability(thetaEff, level);
                 double zpdScore = 100.0 * Math.Max(0.0, 1.0 - Math.Abs(pPass - 0.72) / 0.50);
                 int literalMatched = weakKeywords.Count(kw =>
-                    (d.Title?.Contains(kw, StringComparison.OrdinalIgnoreCase) ?? false)
-                    || (d.Description?.Contains(kw, StringComparison.OrdinalIgnoreCase) ?? false));
+                    JapaneseTermMatcher.MatchesKeyword(d.Title, kw)
+                    || JapaneseTermMatcher.MatchesKeyword(d.Description, kw));
                 var shadDomains = ExtractSemanticDomainTags(new[] { d.Title ?? string.Empty, d.Description ?? string.Empty });
                 int domainMatched = weakDomainTags.Count > 0
                     ? weakDomainTags.Count(tag => shadDomains.Contains(tag))
@@ -1305,6 +1327,23 @@ public class AdaptiveProfileService : IAdaptiveProfileService
                     : Math.Min(100.0, 40.0 + literalMatched * 22.0 + domainMatched * 16.0);
                 double diffBonus = string.Equals(level, effectiveTargetDifficulty, StringComparison.OrdinalIgnoreCase) ? 100.0 : 50.0;
                 double totalScore = 0.45 * zpdScore + 0.35 * gapScore + 0.20 * diffBonus;
+
+                bool exclude24h = false;
+                if (latestShadowingByDialogue.TryGetValue(d.Id, out var latest)
+                    && latest.WeightedOverallScore >= ShadowingPassThreshold)
+                {
+                    var elapsed = nowUtc - latest.CompletedAt;
+                    if (elapsed < TimeSpan.FromHours(24))
+                    {
+                        exclude24h = true;
+                        totalScore -= 30.0;
+                    }
+                    else if (elapsed < TimeSpan.FromDays(3))
+                    {
+                        totalScore -= 18.0;
+                    }
+                }
+
                 int matchScore = (int)Math.Clamp(Math.Round(totalScore), 64, 97);
                 string fallbackReason = domainMatched > 0 || literalMatched > 0
                     ? $"Luyện nhịp nói chuẩn bản xứ bám sát điểm cần củng cố ở mức {level}."
@@ -1312,15 +1351,21 @@ public class AdaptiveProfileService : IAdaptiveProfileService
                 return new
                 {
                     d.Id,
+                    Exclude24h = exclude24h,
                     Score = totalScore,
                     Dto = new AdaptiveShadowingRecommendationDto
                     {
                         DialogueId = d.Id,
+                        Title = d.Title ?? string.Empty,
                         MatchScore = matchScore,
                         ReasonVi = fallbackReason
                     }
                 };
             })
+            .ToList();
+
+        var nonExcludedShadowing = shadowingCandidates.Where(x => !x.Exclude24h).ToList();
+        var rankedShadowingItems = (nonExcludedShadowing.Count > 0 ? nonExcludedShadowing : shadowingCandidates)
             .OrderByDescending(x => x.Score)
             .ThenBy(x => x.Id)
             .Take(3)

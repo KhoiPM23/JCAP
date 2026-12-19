@@ -3,6 +3,7 @@ using JCAP.DTOs.Learning;
 using JCAP.Models;
 using JCAP.Services.Implementations;
 using Microsoft.EntityFrameworkCore;
+using Moq;
 
 namespace JCAP.Tests.Services;
 
@@ -354,17 +355,30 @@ public sealed class LearnerStudyPlanServiceTests
     }
 
     [Fact]
-    public async Task ReminderStartsTenMinutesBeforeTheVietnamStudyTimeAndPauseSuppressesIt()
+    public async Task ReminderStartsThirtyMinutesBeforeTheVietnamStudyTimeAndPauseSuppressesIt()
     {
         await using var db = Context();
         var clock = new StudyClock(Monday);
         var service = Service(db, clock);
-        var plan = await service.SavePreferencesAsync(Learner, Preferences() with { StartMinute = 611 }, Ct);
+        var plan = await service.SavePreferencesAsync(Learner, Preferences() with { StartMinute = 631 }, Ct);
         Assert.Null(await service.GetReminderAsync(Learner, Ct)); // 10:00 Vietnam
         clock.Now = Monday.AddMinutes(1);
-        Assert.Equal(611, (await service.GetReminderAsync(Learner, Ct))!.StartMinute);
+        Assert.Equal(631, (await service.GetReminderAsync(Learner, Ct))!.StartMinute);
         await service.SetPauseAsync(Learner, new(plan.Preferences!.Revision, MondayDate), Ct);
         Assert.Null(await service.GetReminderAsync(Learner, Ct));
+    }
+
+    [Fact]
+    public async Task ReminderForMidnightSessionAppearsOnPreviousVietnamDate()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        await service.SavePreferencesAsync(Learner, Preferences() with { Days = [2], StartMinute = 15 }, Ct);
+        clock.Now = Monday.AddHours(13).AddMinutes(44); // Monday 23:44 in Vietnam
+        Assert.Null(await service.GetReminderAsync(Learner, Ct));
+        clock.Now = clock.Now.AddMinutes(1);
+        Assert.Equal(MondayDate.AddDays(1), (await service.GetReminderAsync(Learner, Ct))!.Day);
     }
 
     [Fact]
@@ -427,6 +441,83 @@ public sealed class LearnerStudyPlanServiceTests
         Assert.Contains(synced.Week!.Days.SelectMany(day => day.Tasks), task =>
             task.OriginallyScheduledOn == MondayDate && task.ScheduledOn > MondayDate);
         Assert.All(synced.Week.Days, day => Assert.True(day.Tasks.Sum(task => task.EstimatedMinutes) <= minutes));
+    }
+
+    [Fact]
+    public async Task SavingMidweekRebuildsFromTodayEvenWhenOnlyStartTimeChanges()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        var original = await service.SavePreferencesAsync(Learner, Preferences(), Ct);
+        var before = original.Week!.Days;
+        clock.Now = Monday.AddDays(2);
+        var updated = await service.SavePreferencesAsync(Learner,
+            Preferences(original.Preferences!.Revision) with { StartMinute = 420 }, Ct);
+        var after = updated.Week!.Days;
+        Assert.Equal(before[0].Tasks.Select(t => t.Id).Order(), after[0].Tasks.Select(t => t.Id).Order());
+        foreach (var index in new[] { 2, 4 })
+        {
+            Assert.NotEmpty(before[index].Tasks);
+            Assert.NotEmpty(after[index].Tasks);
+            Assert.Empty(before[index].Tasks.Select(t => t.Id).Intersect(after[index].Tasks.Select(t => t.Id)));
+        }
+    }
+
+    [Fact]
+    public async Task CountsIndependentPracticeByVolumeAndKeepsEarnedDaysAfterScheduleChanges()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        await service.SavePreferencesAsync(Learner, Preferences() with { MinutesPerDay = 15 }, Ct);
+        var quiz = AnsweredQuiz(Learner, Monday.UtcDateTime, 42, 50);
+        quiz.CorrectCount = 5;
+        quiz.WrongCount = 6;
+        quiz.SkippedCount = 3;
+        db.FlashcardQuizAttempts.Add(quiz);
+        db.StudyReadingDays.Add(new() { UserId = Learner, Kind = "vocabulary", Day = MondayDate, ContentId = 1 });
+        await db.SaveChangesAsync();
+        var below = await service.SyncAsync(Learner, Ct);
+        Assert.Equal(690, below.ActivitySeconds![MondayDate]);
+        Assert.Equal(0, below.Streak);
+        db.StudyReadingDays.Add(new() { UserId = Learner, Kind = "vocabulary", Day = MondayDate, ContentId = 2 });
+        await db.SaveChangesAsync();
+        Assert.Equal(1, (await service.SyncAsync(Learner, Ct)).Streak);
+        clock.Now = Monday.AddDays(1);
+        var outside = AnsweredQuiz(Learner, clock.Now.UtcDateTime, 99, 100);
+        outside.CorrectCount = 12;
+        db.FlashcardQuizAttempts.Add(outside);
+        await db.SaveChangesAsync();
+        var tuesday = await service.SyncAsync(Learner, Ct);
+        Assert.Equal(2, tuesday.Streak);
+        clock.Now = Monday.AddDays(2);
+        var changed = await service.SavePreferencesAsync(Learner, Preferences(tuesday.Preferences!.Revision) with { MinutesPerDay = 60 }, Ct);
+        Assert.Equal(2, changed.Streak);
+        clock.Now = Monday.AddDays(3);
+        Assert.Equal(0, (await service.SyncAsync(Learner, Ct)).Streak);
+    }
+
+    [Fact]
+    public async Task SyncRebuildsRemainingDaysOnlyWhenProfileChanges()
+    {
+        await using var db = Context();
+        var context = new JCAP.DTOs.Roleplay.AdaptiveContextDto {
+            TotalCompletedSessions = 3, EstimatedJlptLevel = "N4",
+            SkillScores = new() { Grammar = 70, Vocabulary = 75, Fluency = 70, Pronunciation = 30, Autonomy = 80 }
+        };
+        var profile = new Moq.Mock<JCAP.Services.Interfaces.IAdaptiveProfileService>();
+        profile.Setup(p => p.GetAdaptiveContextAsync(Learner, Ct)).ReturnsAsync(context);
+        var service = new LearnerStudyPlanService(db, new LearningRecommendationService(db), new StudyClock(Monday), profile.Object);
+        var opened = await service.SavePreferencesAsync(Learner, Preferences(), Ct);
+        Assert.Equal("shadowing", opened.Preferences!.Goal);
+        Assert.Equal("N4", opened.Preferences.TargetLevel);
+        Assert.Contains(opened.Week!.Days.SelectMany(d => d.Tasks), t => t.Kind == "shadowing");
+        Assert.Equal(opened.Preferences.Revision, (await service.SyncAsync(Learner, Ct)).Preferences!.Revision);
+        context.SkillScores.Vocabulary = 20;
+        var rebuilt = await service.SyncAsync(Learner, Ct);
+        Assert.Equal("knowledge", rebuilt.Preferences!.Goal);
+        Assert.NotEqual(opened.Preferences.Revision, rebuilt.Preferences.Revision);
     }
 
     internal static AppDbContext Context() => new(new DbContextOptionsBuilder<AppDbContext>()

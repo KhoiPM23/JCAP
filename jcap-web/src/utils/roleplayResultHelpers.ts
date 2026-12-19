@@ -29,6 +29,7 @@ export type AdaptiveContextSummary = {
   }>;
   recommendedShadowings?: Array<{
     dialogueId: number;
+    title?: string;
     matchScore: number;
     reasonVi: string;
   }>;

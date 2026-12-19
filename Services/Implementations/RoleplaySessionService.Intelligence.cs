@@ -313,40 +313,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                 focusAreas.Add("Thử thách tự diễn đạt trước khi mở thẻ gợi ý");
         }
 
-        string omikujiRank = profile.CommunicativeProficiencyIndex >= 85 ? "大吉 (Đại Cát)"
-            : profile.CommunicativeProficiencyIndex >= 70 ? "中吉 (Trung Cát)" : "吉 (Cát)";
-
         var nowUtc = DateTime.UtcNow;
-        var dueItemsQuery = await _dbContext.LearnerSkillMasteries
-            .AsNoTracking()
-            .Where(m => m.UserId == userId && m.NextRecommendedReviewUtc <= nowUtc)
-            .OrderBy(m => m.NextRecommendedReviewUtc)
-            .Take(20)
-            .ToListAsync(cancellationToken);
-
-        var masteredItemsQuery = await _dbContext.LearnerSkillMasteries
-            .AsNoTracking()
-            .Where(m => m.UserId == userId && m.NextRecommendedReviewUtc > nowUtc)
-            .OrderByDescending(m => m.Stability)
-            .ThenByDescending(m => m.LastPracticedUtc)
-            .Take(16)
-            .ToListAsync(cancellationToken);
-
-        var dueMasteries = dueItemsQuery
-            .Concat(masteredItemsQuery)
-            .Select(m => new LearnerSkillMasteryItemDto
-            {
-                SkillCode = m.SkillCode,
-                SkillName = m.SkillName,
-                Category = m.Category,
-                Stability = m.Stability,
-                Difficulty = m.Difficulty,
-                Repetitions = m.Repetitions,
-                Lapses = m.Lapses,
-                NextRecommendedReviewUtc = m.NextRecommendedReviewUtc,
-                IsDueForReview = m.NextRecommendedReviewUtc <= nowUtc
-            })
-            .ToList();
 
         // Đồng bộ chỉ số tổng quát với các trục năng lực thực sự đã đo
         double alignedProficiency = TelemetryEvaluatorService.ComputeEffectiveAlignedProficiency(
@@ -355,7 +322,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             hasVoiceData,
             unobservedAxes);
 
-        omikujiRank = alignedProficiency >= 85 ? "大吉 (Đại Cát)"
+        string omikujiRank = alignedProficiency >= 85 ? "大吉 (Đại Cát)"
             : alignedProficiency >= 70 ? "中吉 (Trung Cát)" : "吉 (Cát)";
 
         var recentResults = await TelemetryEvaluatorService.GetRecentStandardResultsAsync(
@@ -382,11 +349,54 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             alignedProficiency,
             consecutiveFailCount);
 
-        var recurringMistakes = await _dbContext.LearnerSkillMasteries
+        var dueItemsQuery = await _dbContext.LearnerSkillMasteries
+            .AsNoTracking()
+            .Where(m => m.UserId == userId && m.NextRecommendedReviewUtc <= nowUtc)
+            .OrderBy(m => m.NextRecommendedReviewUtc)
+            .Take(40)
+            .ToListAsync(cancellationToken);
+
+        var masteredItemsQuery = await _dbContext.LearnerSkillMasteries
+            .AsNoTracking()
+            .Where(m => m.UserId == userId && m.NextRecommendedReviewUtc > nowUtc)
+            .OrderByDescending(m => m.Stability)
+            .ThenByDescending(m => m.LastPracticedUtc)
+            .Take(32)
+            .ToListAsync(cancellationToken);
+
+        var recurringRaw = await _dbContext.LearnerSkillMasteries
             .AsNoTracking()
             .Where(m => m.UserId == userId && m.Lapses >= 2)
             .OrderByDescending(m => m.Lapses)
             .ThenByDescending(m => m.LastPracticedUtc)
+            .Take(12)
+            .ToListAsync(cancellationToken);
+
+        // Một lần tra level chung cho toàn bộ mastery hiển thị trên hồ sơ
+        var allProfileMasteries = dueItemsQuery.Concat(masteredItemsQuery).Concat(recurringRaw).ToList();
+        var levelRankMap = await MasteryLevelFilter.ResolveLowestLevelRanksAsync(_dbContext, allProfileMasteries, cancellationToken);
+        int maxJlptRank = MasteryLevelFilter.GetJlptRank(estimatedJlptLevel);
+        bool IsWithinEstimatedLevel(LearnerSkillMastery m) =>
+            maxJlptRank <= 0 || !levelRankMap.TryGetValue(m.SkillCode, out int rank) || rank <= maxJlptRank;
+
+        var dueMasteries = dueItemsQuery.Where(IsWithinEstimatedLevel).Take(20)
+            .Concat(masteredItemsQuery.Where(IsWithinEstimatedLevel).Take(16))
+            .Select(m => new LearnerSkillMasteryItemDto
+            {
+                SkillCode = m.SkillCode,
+                SkillName = m.SkillName,
+                Category = m.Category,
+                Stability = m.Stability,
+                Difficulty = m.Difficulty,
+                Repetitions = m.Repetitions,
+                Lapses = m.Lapses,
+                NextRecommendedReviewUtc = m.NextRecommendedReviewUtc,
+                IsDueForReview = m.NextRecommendedReviewUtc <= nowUtc
+            })
+            .ToList();
+
+        var recurringMistakes = recurringRaw
+            .Where(IsWithinEstimatedLevel)
             .Take(3)
             .Select(m => new RecurringMistakeDto
             {
@@ -394,7 +404,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                 SkillName = m.SkillName,
                 Lapses = m.Lapses
             })
-            .ToListAsync(cancellationToken);
+            .ToList();
 
         var coachingAlerts = new List<LearnerCoachingAlertDto>();
         if (consecutiveFailCount >= 2)
@@ -516,6 +526,37 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             catch (Exception ex)
             {
                 _logger.LogWarning("Không thể parse InferredTraitsJson: {Msg}", ex.Message);
+            }
+        }
+
+        // Đồng bộ đề xuất "bài kế tiếp" về nguồn AdaptiveProfileService thống nhất (giữ fallback traits JSON khi thiếu DI)
+        if (_adaptiveProfileService != null)
+        {
+            try
+            {
+                var adaptiveCtx = await _adaptiveProfileService.GetAdaptiveContextAsync(userId, cancellationToken);
+                var topPick = adaptiveCtx.RecommendedScenarios.FirstOrDefault(r => r.IsTopPick)
+                    ?? adaptiveCtx.RecommendedScenarios.FirstOrDefault(r => string.Equals(r.Tier, "Core", StringComparison.OrdinalIgnoreCase))
+                    ?? adaptiveCtx.RecommendedScenarios.FirstOrDefault();
+
+                if (topPick != null && topPick.ScenarioId > 0)
+                {
+                    var scenarioMeta = await _dbContext.Scenarios
+                        .AsNoTracking()
+                        .Where(s => s.Id == topPick.ScenarioId)
+                        .Select(s => new { s.ScenarioCode, s.Title })
+                        .FirstOrDefaultAsync(cancellationToken);
+
+                    dto.NextRecommendedScenarioId = topPick.ScenarioId;
+                    dto.NextRecommendedScenarioCode = scenarioMeta?.ScenarioCode;
+                    dto.NextRecommendedScenarioTitle = scenarioMeta?.Title;
+                    dto.NextRecommendedReason = topPick.ReasonVi;
+                    dto.PredictedSuccessRateNextScenario = topPick.PredictedPassRate;
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning("Không thể đồng bộ NextRecommendedScenario từ AdaptiveProfileService: {Msg}", ex.Message);
             }
         }
 

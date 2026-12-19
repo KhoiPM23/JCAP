@@ -127,7 +127,7 @@ public class PlacementAdaptiveBridgeServiceTests
     }
 
     [Theory]
-    [InlineData("N3", 90, "N3", "N3 (Thành thạo)")]
+    [InlineData("N3", 90, "N3", "N3 (Vững)")]
     [InlineData("N4-N3", 76, "N4", "N4 (Vững)")]
     [InlineData("N4", 80, "N4", "N4 (Vững)")]
     [InlineData("N4", 66, "N4", "N4 (Cơ bản)")]

@@ -1902,6 +1902,9 @@ namespace JCAP.Migrations
                     b.Property<DateOnly?>("PausedThrough")
                         .HasColumnType("date");
 
+                    b.Property<string>("ProfileSignature")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid>("Revision")
                         .IsConcurrencyToken()
                         .HasColumnType("uniqueidentifier");
@@ -2993,6 +2996,45 @@ namespace JCAP.Migrations
                     b.HasIndex("UserId", "ShadowingSentenceId", "CreatedAt");
 
                     b.ToTable("ShadowingSentenceEvaluations");
+                });
+
+            modelBuilder.Entity("JCAP.Models.StudyReadingDay", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Kind")
+                        .HasMaxLength(12)
+                        .HasColumnType("nvarchar(12)");
+
+                    b.Property<int>("ContentId")
+                        .HasColumnType("int");
+
+                    b.HasKey("UserId", "Day", "Kind", "ContentId");
+
+                    b.ToTable("StudyReadingDays");
+                });
+
+            modelBuilder.Entity("JCAP.Models.StudyScheduleRule", b =>
+                {
+                    b.Property<Guid>("PlanId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly>("EffectiveOn")
+                        .HasColumnType("date");
+
+                    b.Property<int>("DayMask")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Minutes")
+                        .HasColumnType("int");
+
+                    b.HasKey("PlanId", "EffectiveOn");
+
+                    b.ToTable("StudyScheduleRules");
                 });
 
             modelBuilder.Entity("JCAP.Models.SystemNotification", b =>
@@ -4293,6 +4335,17 @@ namespace JCAP.Migrations
                     b.Navigation("ShadowingSentence");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("JCAP.Models.StudyScheduleRule", b =>
+                {
+                    b.HasOne("JCAP.Models.LearnerStudyPlan", "Plan")
+                        .WithMany()
+                        .HasForeignKey("PlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Plan");
                 });
 
             modelBuilder.Entity("JCAP.Models.SystemNotificationRead", b =>
