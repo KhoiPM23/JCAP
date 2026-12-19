@@ -1,5 +1,6 @@
 using System.Data.Common;
 using System.Diagnostics;
+using System.Text.Json;
 using JCAP.Data;
 using JCAP.Data.Seeds;
 using Microsoft.Data.SqlClient;
@@ -21,6 +22,24 @@ public sealed class LearningSeedSqlFactAttribute : FactAttribute
 
 public class LearningContentSeedSqlServerTests(ITestOutputHelper output)
 {
+    private static async Task AssertBundledTopicsAsync(AppDbContext db)
+    {
+        var expected = new List<string>();
+        foreach (var file in new[] { "tango-n5-topics.json", "learning-topic-catalog-n5-n3.json" })
+        {
+            using var stream = typeof(LearningContentSeeder).Assembly.GetManifestResourceStream(
+                $"JCAP.Data.Seeds.LearningContentSample.{file}") ?? throw new FileNotFoundException(file);
+            using var catalog = await JsonDocument.ParseAsync(stream);
+            foreach (var topic in catalog.RootElement.EnumerateArray())
+            {
+                var level = topic.TryGetProperty("Level", out var value) ? value.GetString() : "N5";
+                expected.Add($"{level}:{topic.GetProperty("Code").GetString()}");
+            }
+        }
+        var actual = await db.LearningTopics.Select(t => t.JLPTLevel + ":" + t.Code).ToListAsync();
+        Assert.Equal(expected.Order(StringComparer.Ordinal), actual.Order(StringComparer.Ordinal));
+    }
+
     [LearningSeedSqlFact]
     public async Task FullSeed_IsAtomicVersionedAndFastOnRestart_WithTimeoutRestored()
     {
@@ -55,10 +74,10 @@ public class LearningContentSeedSqlServerTests(ITestOutputHelper output)
             Assert.Equal(17, db.Database.GetCommandTimeout());
             Assert.Equal(2963, await db.Vocabularies.CountAsync());
             Assert.Equal(556, await db.Grammars.CountAsync());
-            Assert.Equal(124, await db.LearningTopics.CountAsync());
+            await AssertBundledTopicsAsync(db);
             Assert.Equal(1112, await db.GrammarExamples.CountAsync());
             Assert.True(await db.VocabularyExamples.CountAsync() >= 5776);
-            var state = await db.LearningContentSeedStates.SingleAsync();
+            var state = await db.LearningContentSeedStates.SingleAsync(row => row.Key == LearningContentSeeder.SeedKey);
             Assert.Equal(LearningContentSeeder.CurrentVersion, state.Version);
             var completed = state.CompletedAtUtc;
 
@@ -77,7 +96,7 @@ public class LearningContentSeedSqlServerTests(ITestOutputHelper output)
             Assert.Equal(1, recorder.QueryCount);
             recorder.StampQueriesOnly = false;
             Assert.Equal(17, db.Database.GetCommandTimeout());
-            Assert.Equal(completed, (await db.LearningContentSeedStates.SingleAsync()).CompletedAtUtc);
+            Assert.Equal(completed, (await db.LearningContentSeedStates.SingleAsync(row => row.Key == LearningContentSeeder.SeedKey)).CompletedAtUtc);
             Assert.Equal("Nghĩa riêng do admin kiểm thử", (await db.Vocabularies.SingleAsync(item => item.Id == word.Id)).Meaning);
             Assert.False(await db.TopicVocabularies.AnyAsync(item => item.TopicId == topicId && item.VocabularyId == vocabularyId));
 
@@ -86,13 +105,13 @@ public class LearningContentSeedSqlServerTests(ITestOutputHelper output)
             output.WriteLine($"Explicit force rerun: {elapsed.Elapsed.TotalSeconds:F2}s.");
             Assert.Equal("Nghĩa riêng do admin kiểm thử", (await db.Vocabularies.SingleAsync(item => item.Id == word.Id)).Meaning);
             Assert.Equal(2963, await db.Vocabularies.CountAsync());
-            Assert.Equal(124, await db.LearningTopics.CountAsync());
+            await AssertBundledTopicsAsync(db);
 
-            state = await db.LearningContentSeedStates.SingleAsync();
+            state = await db.LearningContentSeedStates.SingleAsync(row => row.Key == LearningContentSeeder.SeedKey);
             state.Version = new string('0', 64);
             await db.SaveChangesAsync();
             Assert.Equal(LearningContentSeedStatus.Applied, await LearningContentSeeder.SeedAsync(db));
-            Assert.Equal(LearningContentSeeder.CurrentVersion, (await db.LearningContentSeedStates.SingleAsync()).Version);
+            Assert.Equal(LearningContentSeeder.CurrentVersion, (await db.LearningContentSeedStates.SingleAsync(row => row.Key == LearningContentSeeder.SeedKey)).Version);
             Assert.Equal(17, db.Database.GetCommandTimeout());
             output.WriteLine("Changed seed version applied, without replacing admin edits or duplicating content.");
         }

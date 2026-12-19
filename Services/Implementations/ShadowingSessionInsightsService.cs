@@ -27,7 +27,7 @@ namespace JCAP.Services.Implementations
         private const int MaxEvaluationsAnalyzed = 300;
 
         private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
-        private static readonly string[] FocusTypes = { "chouon", "sokuon", "hatsuon", "voicing" };
+        internal static IReadOnlyList<string> FocusTypes { get; } = Array.AsReadOnly(new[] { "chouon", "sokuon", "hatsuon", "voicing" });
 
         private readonly AppDbContext _context;
         public ShadowingSessionInsightsService(AppDbContext context) => _context = context;
@@ -212,17 +212,16 @@ namespace JCAP.Services.Implementations
             return result;
         }
 
-        private static string FocusMessage(string type, int occurrences, int sentences)
+        private static string FocusMessage(string type, int occurrences, int sentences) =>
+            $"Các lần chấm gần đây lệch ở {FocusLabel(type)} {occurrences} lần trên {sentences} câu. Hãy luyện thêm các câu có âm này.";
+
+        internal static string FocusLabel(string type) => type switch
         {
-            var what = type switch
-            {
-                "chouon" => "trường âm (âm kéo dài ー)",
-                "sokuon" => "âm ngắt っ",
-                "hatsuon" => "âm ん",
-                _ => "âm đục/trong (が/か, だ/た…)",
-            };
-            return $"Các lần chấm gần đây lệch ở {what} {occurrences} lần trên {sentences} câu. Hãy luyện thêm các câu có âm này.";
-        }
+            "chouon" => "trường âm (âm kéo dài ー)",
+            "sokuon" => "âm ngắt っ",
+            "hatsuon" => "âm ん",
+            _ => "âm đục/trong (が/か, だ/た…)",
+        };
 
         /// <summary>Loại lỗi của các từ chưa đúng (errorType, hoặc "missing" khi thiếu cả từ).</summary>
         internal static List<string> ErrorTypes(string diffTokensJson)
@@ -254,12 +253,13 @@ namespace JCAP.Services.Implementations
                 return false;
             }
             if (moras == null) return false;
+            var valid = moras.Where(mora => !string.IsNullOrEmpty(mora?.C));
             return errorType switch
             {
-                "chouon" => moras.Any(m => m.C == JapaneseMora.LongMark),
-                "sokuon" => moras.Any(m => m.C == "っ"),
-                "hatsuon" => moras.Any(m => m.C == "ん"),
-                "voicing" => moras.Any(m => m.C.Length > 0 && VoicedKana.Contains(m.C[0])),
+                "chouon" => valid.Any(m => m.C == JapaneseMora.LongMark),
+                "sokuon" => valid.Any(m => m.C == "っ"),
+                "hatsuon" => valid.Any(m => m.C == "ん"),
+                "voicing" => valid.Any(m => m.C.Length > 0 && VoicedKana.Contains(m.C[0])),
                 _ => false,
             };
         }

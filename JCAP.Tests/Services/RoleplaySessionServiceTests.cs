@@ -110,14 +110,21 @@ public class RoleplaySessionServiceTests
 
 
     [Fact]
-    public async Task StartSessionAsync_AllowsStarting_WithoutUpfrontCreditCost()
+    public async Task StartSessionAsync_RequiresMinimum5Credits_WithoutUpfrontCreditCost()
     {
         // Arrange
         using var dbContext = CreateInMemoryDbContext();
         var (_, levelConfig, _) = SeedBasicScenario(dbContext);
 
-        var user = new ApplicationUser { Id = "user-poor", CreditBalance = 2 };
-        var userManagerMock = CreateUserManagerMock(user);
+        var poorUser = new ApplicationUser { Id = "user-poor", CreditBalance = 2 };
+        var eligibleUser = new ApplicationUser { Id = "user-min5", CreditBalance = 5 };
+        var store = new Mock<IUserStore<ApplicationUser>>();
+        var userManagerMock = new Mock<UserManager<ApplicationUser>>(
+            store.Object, null!, null!, null!, null!, null!, null!, null!, null!);
+        userManagerMock.Setup(m => m.FindByIdAsync(poorUser.Id)).ReturnsAsync(poorUser);
+        userManagerMock.Setup(m => m.FindByIdAsync(eligibleUser.Id)).ReturnsAsync(eligibleUser);
+        userManagerMock.Setup(m => m.GetRolesAsync(It.IsAny<ApplicationUser>())).ReturnsAsync(new List<string> { "Learner" });
+
         var aiMock = new Mock<IAiRoleplayService>();
         aiMock.Setup(a => a.GenerateOpeningMessageAsync(It.IsAny<Scenario>(), It.IsAny<ScenarioLevelConfiguration>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new AiOpeningMessageResult
@@ -129,12 +136,15 @@ public class RoleplaySessionServiceTests
 
         var service = CreateRoleplaySessionService(dbContext, userManagerMock.Object, aiMock.Object, loggerMock.Object);
 
-        // Act
-        var result = await service.StartSessionAsync(user.Id, 1, "N5", new StartRoleplaySessionRequestDto());
+        // Act & Assert 1: Dưới 5 credit thì bị chặn khi khởi tạo phiên mới
+        var blockedResult = await service.StartSessionAsync(poorUser.Id, 1, "N5", new StartRoleplaySessionRequestDto());
+        Assert.False(blockedResult.Success);
+        Assert.Equal(2, poorUser.CreditBalance);
 
-        // Assert: Bắt đầu vào học là miễn phí, không trừ 5 credit
-        Assert.True(result.Success);
-        Assert.Equal(2, user.CreditBalance); // Không bị trừ
+        // Act & Assert 2: Đủ tối thiểu 5 credit thì khởi tạo phiên miễn phí (không trừ credit trước)
+        var allowedResult = await service.StartSessionAsync(eligibleUser.Id, 1, "N5", new StartRoleplaySessionRequestDto());
+        Assert.True(allowedResult.Success);
+        Assert.Equal(5, eligibleUser.CreditBalance);
         Assert.Empty(dbContext.CreditTransactions);
     }
 
@@ -1678,8 +1688,8 @@ public class RoleplaySessionServiceTests
         using (var seedDb = new AppDbContext(options))
         {
             var (_, levelConfig, mission) = SeedBasicScenario(seedDb);
-            // 6 credits: đủ mức tối thiểu (>= 5) cho đúng 1 lượt (trừ 2 -> còn 4 < 5, chặn lượt thứ 2)
-            seedDb.Users.Add(new ApplicationUser { Id = "user-race-exact", CreditBalance = 6 });
+            // 2 credits: vừa đủ cho đúng 1 lượt (trừ 2 -> về 0, lượt gửi đồng thời thứ 2 phải bị chặn)
+            seedDb.Users.Add(new ApplicationUser { Id = "user-race-exact", CreditBalance = 2 });
             seedDb.RoleplaySessions.Add(new RoleplaySession
             {
                 Id = 810,
@@ -1762,7 +1772,7 @@ public class RoleplaySessionServiceTests
 
         using var verifyDb = new AppDbContext(options);
         var finalUser = await verifyDb.Users.SingleAsync(u => u.Id == "user-race-exact");
-        Assert.Equal(4, finalUser.CreditBalance);
+        Assert.Equal(0, finalUser.CreditBalance);
 
         var txs = await verifyDb.CreditTransactions.Where(t => t.UserId == "user-race-exact").ToListAsync();
         Assert.Single(txs);
@@ -2078,12 +2088,12 @@ public class RoleplaySessionServiceTests
     }
 
     [Fact]
-    public async Task SendMessageAsync_BlocksNonSubscriptionUser_WhenCreditBalanceBelowMinimum5()
+    public async Task SendMessageAsync_BlocksNonSubscriptionUser_WhenCreditBalanceIsZero()
     {
         using var dbContext = CreateInMemoryDbContext();
         var (_, levelConfig, mission) = SeedBasicScenario(dbContext);
 
-        var user = new ApplicationUser { Id = "user-below-min", CreditBalance = 4 };
+        var user = new ApplicationUser { Id = "user-zero-credit", CreditBalance = 0 };
         var userManagerMock = CreateUserManagerMock(user);
 
         dbContext.RoleplaySessions.Add(new RoleplaySession
@@ -2119,8 +2129,8 @@ public class RoleplaySessionServiceTests
         });
 
         Assert.False(result.Success);
-        Assert.Contains("5", result.Message ?? string.Empty);
-        Assert.Equal(4, user.CreditBalance);
+        Assert.Contains("0", result.Message ?? string.Empty);
+        Assert.Equal(0, user.CreditBalance);
     }
 
     [Fact]

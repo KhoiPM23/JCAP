@@ -562,7 +562,7 @@ namespace JCAP.Services.Implementations
                         var sessDone = progress?.StandardSessionsSinceLastOfficial ?? 0;
                         var daysRem = progress?.DaysRemaining ?? RequiredDaysForReassessment;
                         return ApiResponse<PlacementTestStartResponseDto>.Fail(
-                            $"Bạn chưa đủ điều kiện mở khóa Đánh giá nâng trình ({sessDone}/{RequiredStandardSessionsForReassessment} phiên hội thoại thường hoặc còn {daysRem} ngày chờ).");
+                            $"Bạn chưa đủ điều kiện mở khóa Đánh giá lại trình độ ({sessDone}/{RequiredStandardSessionsForReassessment} phiên hội thoại thường hoặc còn {daysRem} ngày chờ).");
                     }
                     resolvedMode = ModeLevelUpReassessment;
                 }
@@ -1134,7 +1134,7 @@ namespace JCAP.Services.Implementations
             }
 
             var updatedStatus = await GetStatusAsync(userId, cancellationToken);
-            updatedStatus.Message = "Sandbox: Đã lùi mốc thời gian 15 ngày để mở khóa Đánh giá nâng trình.";
+            updatedStatus.Message = "Sandbox: Đã lùi mốc thời gian 15 ngày để mở khóa Đánh giá lại trình độ.";
             return updatedStatus;
         }
 

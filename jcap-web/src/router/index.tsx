@@ -32,8 +32,12 @@ const CreditPackagesView = React.lazy(() => import('../views/CreditPackagesView'
 const SubscriptionQuotaView = React.lazy(() => import('../views/SubscriptionQuotaView').then((m) => ({ default: m.SubscriptionQuotaView })));
 const CreditHistoryView = React.lazy(() => import('../views/CreditHistoryView').then((m) => ({ default: m.CreditHistoryView })));
 const PaymentReturnView = React.lazy(() => import('../views/PaymentReturnView').then((m) => ({ default: m.PaymentReturnView })));
-const DevShowcaseView = React.lazy(() => import('../views/DevShowcaseView').then((m) => ({ default: m.DevShowcaseView })));
-const VoiceVoxTestView = React.lazy(() => import('../views/VoiceVoxTestView').then((m) => ({ default: m.VoiceVoxTestView })));
+const DevShowcaseView = import.meta.env.DEV
+  ? React.lazy(() => import('../views/DevShowcaseView').then((m) => ({ default: m.DevShowcaseView })))
+  : null;
+const VoiceVoxTestView = import.meta.env.DEV
+  ? React.lazy(() => import('../views/VoiceVoxTestView').then((m) => ({ default: m.VoiceVoxTestView })))
+  : null;
 const AdminDashboardView = React.lazy(() => import('../views/admin/AdminDashboardView').then((m) => ({ default: m.AdminDashboardView })));
 const AdminSystemSettingsView = React.lazy(() => import('../views/admin/AdminSystemSettingsView').then((m) => ({ default: m.AdminSystemSettingsView })));
 const AdminCreditPackagesView = React.lazy(() => import('../views/admin/AdminCreditPackagesView').then((m) => ({ default: m.AdminCreditPackagesView })));
@@ -64,6 +68,7 @@ const JapanMapView = React.lazy(() =>
 );
 // Landing cho khách (vẽ bản đồ từ dữ liệu 47 tỉnh) cũng tách chunk riêng
 const LandingView = React.lazy(() => import('../views/landing/LandingView').then((m) => ({ default: m.LandingView })));
+const StudyPlanView = React.lazy(() => import('../views/learning/plan/StudyPlanView').then(m => ({ default: m.StudyPlanView })));
 const LearningTopicsView = React.lazy(() => import('../views/learning/LearningTopicsView').then(m => ({ default: m.LearningTopicsView })));
 const LearningTopicContentsView = React.lazy(() => import('../views/learning/LearningTopicContentsView').then(m => ({ default: m.LearningTopicContentsView })));
 const LearningContentDetailView = React.lazy(() => import('../views/learning/LearningContentDetailView').then(m => ({ default: m.LearningContentDetailView })));
@@ -498,6 +503,8 @@ export const AppRouter: React.FC = () => {
         {/* Kho học liệu (Learning Topics & Content) */}
         <Route path="/learning" element={<React.Suspense fallback={<div className="p-8 text-sumi-muted" role="status">Đang tải kho học liệu…</div>}><Outlet /></React.Suspense>}>
           <Route index element={<Navigate to="topics" replace />} />
+          <Route path="recommendations" element={<Navigate to="/learning/plan" replace />} />
+          <Route path="plan" element={<StudyPlanView />} />
           <Route path="topics" element={<LearningTopicsView />} />
           <Route path="topics/:topicId" element={<LearningTopicContentsView />} />
           <Route path="topics/:topicId/:kind/:contentId" element={<LearningContentDetailView />} />
@@ -534,15 +541,13 @@ export const AppRouter: React.FC = () => {
         <Route path="/forum" element={<CommunityForumView />} />
       </Route>
 
-      {/* Development-Only Showcase & Diagnostics Routes */}
-      <Route
-        path="/dev/ui-foundation"
-        element={import.meta.env.DEV ? <DevShowcaseView /> : <Navigate to="/" replace />}
-      />
-      <Route
-        path="/voicevox-test"
-        element={import.meta.env.DEV ? <VoiceVoxTestView /> : <Navigate to="/" replace />}
-      />
+      {/* Development-Only Showcase & Diagnostics Routes (excluded in production build) */}
+      {import.meta.env.DEV && DevShowcaseView && VoiceVoxTestView && (
+        <>
+          <Route path="/dev/ui-foundation" element={<DevShowcaseView />} />
+          <Route path="/voicevox-test" element={<VoiceVoxTestView />} />
+        </>
+      )}
 
       {/* Wildcard */}
       <Route path="*" element={<Navigate to="/login" replace />} />

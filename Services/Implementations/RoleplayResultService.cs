@@ -1034,7 +1034,47 @@ namespace JCAP.Services.Implementations
                 catch { }
             }
 
-            if (profileNextScenarioId.HasValue && profileNextScenarioId.Value > 0 && profileNextScenarioId.Value != scenarioId)
+            if (_adaptiveProfileService != null)
+            {
+                try
+                {
+                    var adaptiveCtx = await _adaptiveProfileService.GetAdaptiveContextAsync(
+                        userId,
+                        new AdaptiveContextQuery
+                        {
+                            ExcludeScenarioId = scenarioId > 0 ? scenarioId : null,
+                            SessionPassed = result.PassStatus,
+                            SessionLevel = result.JLPTLevel
+                        });
+                    var topPick = adaptiveCtx.RecommendedScenarios.FirstOrDefault(r => r.IsTopPick)
+                        ?? adaptiveCtx.RecommendedScenarios.FirstOrDefault(r => string.Equals(r.Tier, "Core", StringComparison.OrdinalIgnoreCase))
+                        ?? adaptiveCtx.RecommendedScenarios.FirstOrDefault();
+
+                    if (topPick != null && topPick.ScenarioId > 0 && topPick.ScenarioId != scenarioId)
+                    {
+                        var verifiedAdaptiveNext = await _dbContext.Scenarios
+                            .AsNoTracking()
+                            .Where(s => s.Id == topPick.ScenarioId && s.IsActive)
+                            .Select(s => new { s.Id, s.Title })
+                            .FirstOrDefaultAsync();
+                        if (verifiedAdaptiveNext != null)
+                        {
+                            nextScenarioId = verifiedAdaptiveNext.Id;
+                            nextScenarioTitle = verifiedAdaptiveNext.Title;
+                            nextReason = !string.IsNullOrWhiteSpace(topPick.ReasonVi)
+                                ? topPick.ReasonVi
+                                : $"Đề xuất thích ứng '{verifiedAdaptiveNext.Title}' phù hợp với năng lực hiện tại của bạn.";
+                            predictedSuccessRate = Math.Round(topPick.PredictedPassRate / 100.0, 2);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning("Không thể lấy NextRecommendedScenario từ AdaptiveProfileService: {Msg}", ex.Message);
+                }
+            }
+
+            if (!nextScenarioId.HasValue && profileNextScenarioId.HasValue && profileNextScenarioId.Value > 0 && profileNextScenarioId.Value != scenarioId)
             {
                 var verifiedProfileNext = await _dbContext.Scenarios
                     .AsNoTracking()

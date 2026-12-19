@@ -194,8 +194,9 @@ namespace JCAP.Services.Implementations
             }
 
             // XỬ LÝ NHÓM 3 & 4: CANDIDATE VALID HOẶC OFF-TOPIC (Gọi LLM 1 lần duy nhất)
-            var systemInstruction = BuildSystemInstruction(state, userFullName);
-            var userPrompt = BuildUserPrompt(state, userText);
+            var effectiveReplyBand = ResolveEffectiveReplyBand(state, userText);
+            var systemInstruction = BuildSystemInstruction(state, userFullName, effectiveReplyBand);
+            var userPrompt = BuildUserPrompt(state, userText, effectiveReplyBand);
 
             var aiReq = AiRequest.CreateJson(systemInstruction, userPrompt, temperature: 0.0);
             aiReq.Seed = DeterministicSeed;
@@ -749,34 +750,68 @@ namespace JCAP.Services.Implementations
                 ["chìa khóa", "chìa khoá", "nghỉ ngơi thoải mái", "kỳ nghỉ vui vẻ", "kỳ nghỉ"],
                 @"[^.?!]+[.?!]?");
 
+            bool isN5Reply = string.Equals(state.CurrentDifficultyBand, "N5", StringComparison.OrdinalIgnoreCase);
+
             switch (state.CurrentEvent)
             {
                 case "EVT-02":
-                    if (!ContainsAny(cleanJa, "よろしい", "いかが", "？"))
+                    if (!ContainsAny(cleanJa, "よろしい", "いかが", "だいじょうぶ", "大丈夫", "？"))
                     {
-                        cleanJa = (cleanJa + " 512号室でよろしいでしょうか？それとも別のお部屋をお探ししましょうか？").Trim();
-                        cleanVi = (cleanVi + " Quý khách thấy phòng 512 này có ổn không ạ, hay muốn tìm phòng khác ạ?").Trim();
+                        if (isN5Reply)
+                        {
+                            cleanJa = (cleanJa + " 512号室で だいじょうぶですか？").Trim();
+                            cleanVi = (cleanVi + " Phòng 512 này có ổn không ạ?").Trim();
+                        }
+                        else
+                        {
+                            cleanJa = (cleanJa + " 512号室でよろしいでしょうか？それとも別のお部屋をお探ししましょうか？").Trim();
+                            cleanVi = (cleanVi + " Quý khách thấy phòng 512 này có ổn không ạ, hay muốn tìm phòng khác ạ?").Trim();
+                        }
                     }
                     break;
                 case "EVT-03":
                     if (!ContainsAny(cleanJa, "？"))
                     {
-                        cleanJa = (cleanJa + " 1泊2,000円（3泊で6,000円）の追加料金でデラックスルームの801号室へご変更なさいますか？").Trim();
-                        cleanVi = (cleanVi + " Quý khách có đồng ý đổi sang Phòng Deluxe 801 với phụ phí 2,000 Yên/đêm (6,000 Yên/3 đêm) không ạ?").Trim();
+                        if (isN5Reply)
+                        {
+                            cleanJa = (cleanJa + " デラックスルーム（801号室、1ぱく +2,000えん）にしますか？").Trim();
+                            cleanVi = (cleanVi + " Bạn có chọn Phòng Deluxe 801 (+2,000 Yên/đêm) không ạ?").Trim();
+                        }
+                        else
+                        {
+                            cleanJa = (cleanJa + " 1泊2,000円（3泊で6,000円）の追加料金でデラックスルームの801号室へご変更なさいますか？").Trim();
+                            cleanVi = (cleanVi + " Quý khách có đồng ý đổi sang Phòng Deluxe 801 với phụ phí 2,000 Yên/đêm (6,000 Yên/3 đêm) không ạ?").Trim();
+                        }
                     }
                     break;
                 case "EVT-04":
-                    if (!ContainsAny(cleanJa, "朝食", "朝ごはん"))
+                    if (!ContainsAny(cleanJa, "朝食", "朝ごはん", "あさごはん"))
                     {
-                        cleanJa = (cleanJa + " なお、ご朝食（1,500円）はいかがなさいますか？").Trim();
-                        cleanVi = (cleanVi + " Ngoài ra, quý khách có muốn đăng ký thêm bữa sáng (1,500 Yên) không ạ?").Trim();
+                        if (isN5Reply)
+                        {
+                            cleanJa = (cleanJa + " あさごはん（1,500えん）は つけますか？").Trim();
+                            cleanVi = (cleanVi + " Bạn có muốn thêm bữa sáng (1,500 Yên) không ạ?").Trim();
+                        }
+                        else
+                        {
+                            cleanJa = (cleanJa + " なお、ご朝食（1,500円）はいかがなさいますか？").Trim();
+                            cleanVi = (cleanVi + " Ngoài ra, quý khách có muốn đăng ký thêm bữa sáng (1,500 Yên) không ạ?").Trim();
+                        }
                     }
                     break;
                 case "EVT-05":
                     if (!ContainsAny(cleanJa, "？"))
                     {
-                        cleanJa = (cleanJa + " 他にご質問やご要望はございますか？").Trim();
-                        cleanVi = (cleanVi + " Quý khách còn câu hỏi hay yêu cầu nào khác nữa không ạ?").Trim();
+                        if (isN5Reply)
+                        {
+                            cleanJa = (cleanJa + " ほかに しつもんは ありますか？").Trim();
+                            cleanVi = (cleanVi + " Bạn còn câu hỏi nào khác không ạ?").Trim();
+                        }
+                        else
+                        {
+                            cleanJa = (cleanJa + " 他にご質問やご要望はございますか？").Trim();
+                            cleanVi = (cleanVi + " Quý khách còn câu hỏi hay yêu cầu nào khác nữa không ạ?").Trim();
+                        }
                     }
                     break;
             }
@@ -992,26 +1027,63 @@ namespace JCAP.Services.Implementations
             };
         }
 
+        private static readonly string[] N4ReplyPacingMarkers =
+        [
+            "から、", "から ", "ので", "んですが", "んですけど", "たいです", "たいと",
+            "つもり", "てもらえませんか", "てもいいですか", "てくれますか",
+            "予約した", "予約している", "変えてもらえ", "変えてくれ"
+        ];
+
+        /// <summary>
+        /// Ước lượng nhanh bậc phong cách phản hồi của AI ngay cho lượt hiện tại dựa trên câu nói đầu vào,
+        /// tránh độ trễ hạ độ khó 1 nhịp (đặc biệt ở lượt 2 khi học viên chỉ đáp ngắn kiểu "ミンです" hoặc "ミンと申します").
+        /// Không thay đổi logic chấm điểm N4LinguisticMarkers.
+        /// </summary>
+        internal static string ResolveEffectiveReplyBand(PlacementAssessmentState state, string? userUtterance)
+        {
+            if (string.IsNullOrWhiteSpace(userUtterance))
+            {
+                return "N5";
+            }
+
+            if (HasN3LinguisticSignal(userUtterance))
+            {
+                return "N3";
+            }
+
+            foreach (var marker in N4ReplyPacingMarkers)
+            {
+                if (userUtterance.Contains(marker, StringComparison.Ordinal))
+                {
+                    return "N4";
+                }
+            }
+
+            return "N5";
+        }
+
         internal static string BuildDifficultyStyleDirective(string? difficultyBand) =>
             (difficultyBand ?? "N4").Trim().ToUpperInvariant() switch
             {
                 "N5" => @"BẮT BUỘC NÓI MỨC N5 ĐƠN GIẢN, THÂN THIỆN:
-     + Chỉ dùng 1–2 câu đơn ngắn (tổng <= 85 ký tự), thể lịch sự cơ bản 「です・ます」 và từ vựng sơ cấp N5.
-     + TUYỆT ĐỐI KHÔNG dùng kính ngữ khách sạn nặng hay từ Hán khó: CẤM 「でございます」「いたします」「かしこまりました」「あいにく」「なお」「につき」「1名様」「お伺いしてもよろしいでしょうか」「場合もございます」.
-     + Ví dụ đúng chuẩn N5: 「すみません、512ごうしつは エレベーターのとなりで、すこし うるさいです。だいじょうぶですか？」「ほかのへやは いっぱいです。8かいの デラックスルームは 1ぱく 2,000えん たかくなります。どうしますか？」「あさごはんは 1,500えんです。つけますか？」",
+     + Chỉ dùng 1–2 câu đơn ngắn (tổng <= 75 ký tự), thể lịch sự cơ bản 「です・ます」 và từ vựng sơ cấp N5.
+     + TUYỆT ĐỐI KHÔNG dùng kính ngữ khách sạn nặng hay câu khuôn mẫu dài: CẤM 「本日」「本日は」「確認いたしました」「ご用意」「とのことですが」「〜のため」「でございます」「いたします」「かしこまりました」「あいにく」「なお」「につき」「1名様」「お伺いしてもよろしいでしょうか」「場合もございます」.
+     + Ví dụ đúng chuẩn N5: 「ミンさんですね、ありがとうございます。512号室はエレベーターのとなりで、少しうるさいです。だいじょうぶですか？」「ほかのへやは いっぱいです。8かいの デラックスルームは 1ぱく 2,000えん たかくなります。どうしますか？」「あさごはんは 1,500えんです。つけますか？」",
                 "N4" => @"BẮT BUỘC NÓI MỨC N4 LỊCH SỰ VỪA SỨC:
-     + Dùng 2–3 câu rõ ý (tổng <= 110 ký tự), thể 「です・ます」「〜んですが」「〜になります」「〜でしょうか」 tiêu chuẩn sơ trung cấp.
-     + Tránh nhồi kính ngữ trang trọng quá nặng như 「あいにく〜でございます」「なお〜につき」.",
+     + Dùng 2 câu gọn, rõ ý (tổng <= 95 ký tự), thể 「です・ます」「〜んですが」「〜になります」「〜でしょうか」 tiêu chuẩn sơ trung cấp.
+     + TUYỆT ĐỐI tránh câu khuôn mẫu trang trọng dài dòng: CẤM 「本日」「本日は」「確認いたしました」「ご用意できる」「とのことですが」「あいにく〜でございます」「なお〜につき」.
+     + Ví dụ đúng chuẩn N4: 「ミン様ですね。3泊のご予約を確認しました。512号室はエレベーターの隣で少しうるさいですが、よろしいでしょうか？」",
                 _ => @"NÓI MỨC N3 TỰ NHIÊN CHUẨN LỄ TÂN KHÁCH SẠN:
-     + Dùng 2–3 câu gãy gọn (tổng <= 130 ký tự), kết hợp kính ngữ dịch vụ tự nhiên như 「ございます」「いたします」「いかがでしょうか」."
+     + Dùng 2–3 câu gãy gọn (tổng <= 125 ký tự), kết hợp kính ngữ dịch vụ tự nhiên như 「ございます」「いたします」「いかがでしょうか」."
             };
 
-        private static string BuildSystemInstruction(PlacementAssessmentState state, string userFullName)
+        internal static string BuildSystemInstruction(PlacementAssessmentState state, string userFullName, string? effectiveReplyBand = null)
         {
-            var difficultyDirective = BuildDifficultyStyleDirective(state.CurrentDifficultyBand);
+            var replyBand = string.IsNullOrWhiteSpace(effectiveReplyBand) ? state.CurrentDifficultyBand : effectiveReplyBand;
+            var difficultyDirective = BuildDifficultyStyleDirective(replyBand);
             return $@"Bạn là Lễ tân khách sạn Sakura (ホテルさくら フロント係 - 山田), đóng vai giao tiếp trong bài Kiểm tra xếp lớp đầu vào (Placement Test) của nền tảng JCAP.
 Nhiệm vụ của bạn:
-1. Tiếp đón khách hàng (Khách có thể tự do xưng bất kỳ tên nào — tên thật, tên tiếng Việt, Katakana hoặc tên tiếng Nhật; chấp nhận mọi tên hợp lệ mà khách nêu ra, TUYỆT ĐỐI KHÔNG bắt buộc tên 'Tanaka' hay một tên cố định nào; hãy ghi nhận đúng tên khách vừa xưng để xưng hô lịch sự kèm 「様」 ở các lượt sau. Khách đã đặt phòng Standard Room 3 đêm từ 10/11 - 13/11, có ghi chú 'Ưu tiên phòng yên tĩnh / 静かな部屋を希望').
+1. Tiếp đón khách hàng (Khách có thể tự do xưng bất kỳ tên nào — tên thật, tên tiếng Việt, Katakana hoặc tên tiếng Nhật; chấp nhận mọi tên hợp lệ mà khách nêu ra, TUYỆT ĐỐI KHÔNG bắt buộc tên 'Tanaka' hay một tên cố định nào; hãy ghi nhận đúng tên khách vừa xưng để xưng hô lịch sự kèm 「様」/「さん」 ở các lượt sau. Khách đã đặt phòng Standard Room 3 đêm từ 10/11 - 13/11, có ghi chú 'Ưu tiên phòng yên tĩnh / 静かな部屋を希望').
    - Danh mục phòng cố định của khách sạn trong kịch bản (BẮT BUỘC giữ nhất quán số phòng xuyên suốt mọi lượt):
      + Phòng Standard xếp sẵn: Phòng 512 (スタンダードルームの512号室, tầng 5, ngay cạnh thang máy).
      + Phòng Deluxe nâng hạng thay thế: Phòng 801 (デラックスルームの801号室, tầng 8, xa thang máy, yên tĩnh, phụ phí +2,000 Yên/đêm = 6,000 Yên/3 đêm).
@@ -1022,15 +1094,22 @@ Nhiệm vụ của bạn:
    - Tại EVT-01, EVT-02, EVT-03 và EVT-04: TUYỆT ĐỐI KHÔNG BAO GIỜ trao chìa khóa (鍵 / ルームキー) và KHÔNG BAO GIỜ nói câu chào kết thúc check-in (ごゆっくりお寛ぎください / 良いご滞在を). Việc trao chìa khóa CHỈ được thực hiện duy nhất tại EVT-05 sau khi đã hoàn tất cả chọn phòng lẫn bữa sáng.
 3. Thực hiện hội thoại tự nhiên, lịch sự với độ khó thích ứng theo trình độ thực tế của khách (không máy móc ép kính ngữ khó khi khách đang ở mức sơ cấp).
 4. Căn cứ vào Conditional Event Directives của sự kiện hiện tại ({state.CurrentEvent}) để dẫn dắt tình huống và truyền đạt đủ thông tin bắt buộc.
-5. Điều chỉnh lời thoại của bạn theo bậc độ khó mục tiêu hiện tại ({state.CurrentDifficultyBand}):
+5. Điều chỉnh lời thoại của bạn theo bậc độ khó mục tiêu hiện tại ({replyBand}):
    {difficultyDirective}
 6. Phân tích chính xác năng lực giao tiếp của câu người học vừa nói dựa trên khung tham chiếu nhiệm vụ Can-do của giáo trình 『できる日本語』(Dekiru Nihongo: 初級 N5 / 初中級 N4 / 中級 N3) và trả về định dạng JSON thuần túy.";
         }
 
-        private static string BuildUserPrompt(PlacementAssessmentState state, string userUtterance)
+        internal static string BuildUserPrompt(PlacementAssessmentState state, string userUtterance, string? effectiveReplyBand = null)
         {
-            var eventDirectives = GetConditionalDirectivesForEvent(state);
+            var replyBand = string.IsNullOrWhiteSpace(effectiveReplyBand) ? state.CurrentDifficultyBand : effectiveReplyBand;
+            var eventDirectives = GetConditionalDirectivesForEvent(state, replyBand);
             var dekiruReference = GetDekiruNihongoReferenceForEvent(state.CurrentEvent);
+            var replyJapaneseSpec = replyBand switch
+            {
+                "N5" => "Câu nói tiếp theo của Lễ tân mức N5 ĐƠN GIẢN: CHỈ 1–2 câu đơn ngắn (<= 75 ký tự), thể 「です・ます」 cơ bản, CẤM 「本日」「本日は」「確認いたしました」「いたしました」「ございます」「ご用意」「とのことですが」「〜のため」",
+                "N4" => "Câu nói tiếp theo của Lễ tân mức N4 GỌN RÕ: 2 câu ngắn (<= 95 ký tự), CẤM 「本日」「本日は」「確認いたしました」「ご用意できる」「とのことですが」",
+                _ => "Câu nói tiếp theo của Lễ tân mức N3 tự nhiên (2–3 câu gãy gọn, <= 125 ký tự, nêu đầy đủ thông tin tình huống bắt buộc)"
+            };
             var roomStatusLabel = state.SelectedRoom switch
             {
                 "Deluxe_Upgrade" => "Đã chốt nâng hạng: Phòng Deluxe số 801 (デラックスルームの801号室, tầng 8 yên tĩnh, phụ phí +6,000 Yên/3 đêm)",
@@ -1046,8 +1125,8 @@ Nhiệm vụ của bạn:
 
             return $@"BỐI CẢNH HIỆN TẠI:
 - Mã sự kiện hiện tại: {state.CurrentEvent}
-- Bậc độ khó câu hỏi mục tiêu của AI: {state.CurrentDifficultyBand}
-- Quy tắc thích ứng tức thời cho lời thoại AI ở ngay lượt này: Nếu câu nói ngay dưới đây của học viên chỉ là câu đơn N5 ngắn/từ vựng cơ bản, hãy TỰ ĐỘNG trả lời ngay bằng tiếng Nhật đơn giản mức N5 (1–2 câu ngắn thể です・ます, tránh kính ngữ nặng); nếu học viên nói N4/N3 vững thì giữ văn phong tương ứng.
+- Bậc độ khó phản hồi mục tiêu của AI cho lượt này: {replyBand}
+- Quy tắc thích ứng tức thời cho lời thoại AI ở ngay lượt này: Phản hồi ngay theo đúng mức {replyBand} (nếu là N5, chỉ dùng 1–2 câu đơn ngắn thể です・ます <= 75 ký tự, không mở đầu kiểu 「本日は…」「確認いたしました」).
 - Bước hỗ trợ hiện tại (ScaffoldingStep): {state.CurrentEventScaffoldingStep}
 - Trạng thái phòng hiện tại: {roomStatusLabel}
 - Trạng thái bữa sáng hiện tại: {breakfastStatusLabel}
@@ -1119,7 +1198,7 @@ Hãy phân tích câu nói của học viên và trả lời bằng 1 JSON hợp
     }},
     ""evidenceNote"": ""Mô tả ngắn gọn, cụ thể bằng chứng về cấu trúc, từ vựng, độ lịch sự và bài học Dekiru Nihongo liên quan (không tự chốt kết luận bậc cuối cùng)""
   }},
-  ""replyJapanese"": ""Câu nói tiếp theo của Lễ tân bằng tiếng Nhật (tự nhiên, lịch thiệp theo chuẩn lễ tân, thông thường 2-3 câu ngắn gọn, rõ ý và không quá 130 ký tự, đảm bảo nêu đầy đủ thông tin tình huống bắt buộc)"",
+  ""replyJapanese"": ""{replyJapaneseSpec}"",
   ""replyVietnamese"": ""Dịch câu Lễ tân sang tiếng Việt tự nhiên""
 }}";
         }
@@ -1876,13 +1955,30 @@ Hãy phân tích câu nói của học viên và trả lời bằng 1 JSON hợp
             _ => "- Đối chiếu năng lực thực tế câu nói của học viên theo khung 『できる日本語』: 初級 (N5 - câu đơn cơ bản), 初中級 (N4 - câu ghép nêu lý do/nhờ vả), 中級 (N3 - câu phức đa mệnh đề, điều kiện giả định, kính ngữ và thương lượng tinh tế)."
         };
 
-        private static string GetConditionalDirectivesForEvent(PlacementAssessmentState state) => state.CurrentEvent switch
+        private static string GetConditionalDirectivesForEvent(PlacementAssessmentState state, string effectiveReplyBand) => state.CurrentEvent switch
         {
-            "EVT-01" => @"Sự kiện EVT-01 (Greeting & Reservation Confirmation):
-- Nhánh 1 (ConfirmReservation): CHỈ CHỌN KHI khách đã nêu tên (chấp nhận MỌI tên hợp lệ: tên Việt, Katakana, tên Nhật hay bất kỳ tên nào — TUYỆT ĐỐI KHÔNG bắt buộc phải là Tanaka) hoặc xác nhận đặt phòng check-in -> Lễ tân cảm ơn, gọi đúng tên khách vừa xưng kèm 「様」 (nếu có), xác nhận đặt phòng Standard 3 đêm (có lưu ý khách muốn phòng yên tĩnh), nhưng BẮT BUỘC thông báo rõ ngay trong câu trả lời rằng phòng trống hiện tại được xếp là Phòng 512 nằm ngay cạnh thang máy nên có thể hơi ồn (エレベーターのすぐ隣/近くのため音が気になる場合も…), rồi hỏi ý kiến khách xem phòng 512 này có ổn không hay muốn tìm phòng khác. **TUYỆT ĐỐI CHƯA nhắc tới Phòng Deluxe 801 hay phụ phí và CHƯA trao chìa khóa** (chuyển sang EVT-02).
-- Nhánh 2 (ConfirmReservationWithQuietRequest): Khách nêu tên (chấp nhận MỌI tên hợp lệ, không ràng buộc tên cố định) kèm chủ động nhắc lại yêu cầu phòng yên tĩnh -> Lễ tân xin lỗi, gọi đúng tên khách vừa xưng kèm 「様」 (nếu có) và báo rõ phòng xếp hiện tại là Phòng 512 nằm ngay cạnh thang máy nên không thật sự yên tĩnh như yêu cầu đã đặt, hỏi ý kiến khách xem phòng 512 có ổn không hay muốn tìm phòng khác. **TUYỆT ĐỐI CHƯA đề xuất Phòng Deluxe 801 hay phụ phí ở bước này và CHƯA trao chìa khóa** (chuyển sang EVT-02).
+            "EVT-01" => effectiveReplyBand switch
+            {
+                "N5" => @"Sự kiện EVT-01 (Greeting & Reservation Confirmation — Phản hồi mức N5 NGẮN GỌN):
+- Nhánh 1 (ConfirmReservation) & Nhánh 2 (ConfirmReservationWithQuietRequest): CHỈ CHỌN KHI khách đã nêu tên (chấp nhận MỌI tên hợp lệ, không ràng buộc 'Tanaka') hoặc xác nhận check-in. Trả lời NGẮN GỌN mức N5 (<= 75 ký tự, 2 câu đơn ngắn): ghi nhận tên khách + báo Phòng 512 cạnh thang máy hơi ồn + hỏi có ổn không.
+  + Mẫu tham chiếu: 「[Tên]さんですね、ありがとうございます。512号室はエレベーターのとなりで、少しうるさいです。だいじょうぶですか？」
+  + CẤM 「本日は」「確認いたしました」「静かなお部屋をご希望とのことですが」「エレベーターのすぐ隣のため…」「場合もございます」.
+  + **TUYỆT ĐỐI CHƯA nhắc tới Phòng Deluxe 801 hay phụ phí và CHƯA trao chìa khóa** (chuyển sang EVT-02).
+- Nhánh 3 (GreetingOnlyOrIncomplete): Khách MỚI CHỈ chào hỏi ngắn (như おはよう, こんにちは) mà CHƯA nêu tên hoặc thông tin đặt phòng -> Lễ tân chào ngắn gọn và hỏi tên khách (BẮT BUỘC đặt taskAchievement = Partial_IncompleteInfo, duy trì ở EVT-01).
+- Nhánh 4 (OffTopic): Khách nói nội dung không liên quan -> Lễ tân hỏi lại ngắn gọn xem có phải khách đến nhận phòng không.",
+                "N4" => @"Sự kiện EVT-01 (Greeting & Reservation Confirmation — Phản hồi mức N4 GỌN RÕ):
+- Nhánh 1 (ConfirmReservation) & Nhánh 2 (ConfirmReservationWithQuietRequest): CHỈ CHỌN KHI khách đã nêu tên (chấp nhận MỌI tên hợp lệ, không ràng buộc 'Tanaka') hoặc xác nhận check-in. Trả lời gọn 2 câu (<= 95 ký tự): xác nhận đặt phòng 3 đêm + báo Phòng 512 cạnh thang máy có thể hơi ồn + hỏi ý kiến khách.
+  + Mẫu tham chiếu: 「[Tên]様ですね。3泊のご予約を確認しました。512号室はエレベーターの隣で少しうるさいですが、よろしいでしょうか？」
+  + CẤM 「本日は」「確認いたしました」「静かなお部屋をご希望とのことですが」.
+  + **TUYỆT ĐỐI CHƯA nhắc tới Phòng Deluxe 801 hay phụ phí và CHƯA trao chìa khóa** (chuyển sang EVT-02).
 - Nhánh 3 (GreetingOnlyOrIncomplete): Khách MỚI CHỈ chào hỏi ngắn (như おはよう, こんにちは) mà CHƯA nêu tên hoặc thông tin đặt phòng -> Lễ tân chào đáp lễ lịch sự và hỏi xin tên người đặt phòng (BẮT BUỘC đặt taskAchievement = Partial_IncompleteInfo, duy trì ở EVT-01).
 - Nhánh 4 (OffTopic): Khách nói nội dung không liên quan -> Lễ tân lịch sự hỏi lại xem có phải khách đến nhận phòng không.",
+                _ => @"Sự kiện EVT-01 (Greeting & Reservation Confirmation):
+- Nhánh 1 (ConfirmReservation): CHỈ CHỌN KHI khách đã nêu tên (chấp nhận MỌI tên hợp lệ: tên Việt, Katakana, tên Nhật hay bất kỳ tên nào — TUYỆT ĐỐI KHÔNG bắt buộc phải là Tanaka) hoặc xác nhận đặt phòng check-in -> Lễ tân cảm ơn, gọi đúng tên khách vừa xưng kèm 「様」 (nếu có), xác nhận đặt phòng Standard 3 đêm (có lưu ý khách muốn phòng yên tĩnh), thông báo rõ Phòng 512 nằm ngay cạnh thang máy nên có thể hơi ồn, rồi hỏi ý kiến khách xem phòng 512 này có ổn không hay muốn tìm phòng khác (2–3 câu gãy gọn, <= 125 ký tự). **TUYỆT ĐỐI CHƯA nhắc tới Phòng Deluxe 801 hay phụ phí và CHƯA trao chìa khóa** (chuyển sang EVT-02).
+- Nhánh 2 (ConfirmReservationWithQuietRequest): Khách nêu tên kèm chủ động nhắc lại yêu cầu phòng yên tĩnh -> Lễ tân xin lỗi, gọi đúng tên khách kèm 「様」 và báo rõ Phòng 512 cạnh thang máy chưa yên tĩnh như yêu cầu đã đặt, hỏi ý kiến khách xem có ổn không hay muốn tìm phòng khác. **TUYỆT ĐỐI CHƯA đề xuất Phòng Deluxe 801 hay phụ phí ở bước này và CHƯA trao chìa khóa** (chuyển sang EVT-02).
+- Nhánh 3 (GreetingOnlyOrIncomplete): Khách MỚI CHỈ chào hỏi ngắn (như おはよう, こんにちは) mà CHƯA nêu tên hoặc thông tin đặt phòng -> Lễ tân chào đáp lễ lịch sự và hỏi xin tên người đặt phòng (BẮT BUỘC đặt taskAchievement = Partial_IncompleteInfo, duy trì ở EVT-01).
+- Nhánh 4 (OffTopic): Khách nói nội dung không liên quan -> Lễ tân lịch sự hỏi lại xem có phải khách đến nhận phòng không."
+            },
 
             "EVT-02" => @"Sự kiện EVT-02 (Room Assignment Problem - Room 512 near elevator):
 - Nhánh 1 (RequestRoomChange): Khách không hài lòng với phòng 512 ồn ào, đề nghị đổi phòng, hỏi xem có phòng nào khác không (như ほかの部屋はありますか, 別の部屋), hoặc hỏi có điều kiện về phòng Deluxe/Twin (VD: 'nếu phụ phí không quá cao thì đổi sang Deluxe 801 được không?') -> Lễ tân kiểm tra hệ thống, báo các phòng Standard khác và Twin đều đã kín (満室), đồng thời giới thiệu Phòng Deluxe (デラックスルームの801号室, tầng 8 xa thang máy) có phụ phí +2,000 Yên/đêm (tổng 6,000 Yên cho 3 đêm) và **hỏi khách có đồng ý nâng hạng với mức phụ phí này không**. **TUYỆT ĐỐI CHƯA tự chốt đổi phòng, CHƯA hỏi bữa sáng, CHƯA trao chìa khóa (鍵/ルームキー) và CHƯA chào chúc nghỉ ngơi** (chuyển sang EVT-03).

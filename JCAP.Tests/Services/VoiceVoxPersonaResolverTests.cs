@@ -1,3 +1,4 @@
+using JCAP.DTOs.Tts;
 using JCAP.Services.Implementations;
 using Xunit;
 
@@ -113,5 +114,36 @@ public class VoiceVoxPersonaResolverTests
         Assert.Equal(VoiceVoxPersonaResolver.VoiceShikokuMetan, res.RecommendedAiVoiceId);
         Assert.True(res.RoleVoiceMappings.ContainsKey("Barista"));
         Assert.True(res.RoleVoiceMappings.ContainsKey("バリスタ"));
+    }
+
+    [Fact]
+    public void Resolve_WithLiveCatalog_SelectsFromWholeLibraryNotHardcodedIds()
+    {
+        var liveCatalog = new List<FlattenedVoiceDto>
+        {
+            new() { Id = 101, SpeakerUuid = "u1", SpeakerName = "SpeakerA", RomajiName = "Speaker A", Gender = "Male", StyleName = "ノーマル", StyleVietnamese = "Tiêu chuẩn", Description = "Giọng nam thanh niên trẻ, chuẩn mực" },
+            new() { Id = 102, SpeakerUuid = "u2", SpeakerName = "SpeakerB", RomajiName = "Speaker B", Gender = "Female", StyleName = "ノーマル", StyleVietnamese = "Tiêu chuẩn", Description = "Giọng nữ thanh lịch, tự nhiên" },
+            new() { Id = 103, SpeakerUuid = "u3", SpeakerName = "SpeakerC", RomajiName = "Speaker C", Gender = "Male", StyleName = "おちつき", StyleVietnamese = "Điềm đạm", Description = "Giọng nam chuẩn mực, tươi sáng" },
+            new() { Id = 104, SpeakerUuid = "u4", SpeakerName = "MascotD", RomajiName = "Mascot D", Gender = "Mascot", StyleName = "ノーマル", StyleVietnamese = "Tiêu chuẩn", Description = "Linh vật đậu nành đáng yêu" },
+        };
+
+        var assignedIds = new HashSet<int>();
+        for (var i = 0; i < 12; i++)
+        {
+            var res = VoiceVoxPersonaResolver.Resolve(
+                aiPersona: "Nhân viên cửa hàng",
+                scenarioTitle: $"Tình huống {i}",
+                scenarioContext: "Hội thoại mua sắm tại cửa hàng tiện lợi.",
+                jlptLevel: "N5",
+                availableVoices: liveCatalog,
+                seedKey: $"scenario-{i}");
+
+            Assert.Contains(res.RecommendedAiVoiceId, new[] { 101, 102, 103 });
+            Assert.NotEqual(104, res.RecommendedAiVoiceId); // không gán Mascot cho người lớn
+            assignedIds.Add(res.RecommendedAiVoiceId);
+        }
+
+        // Phải phân bổ đa dạng hơn 1 giọng duy nhất trong cùng nhóm vai trò
+        Assert.True(assignedIds.Count >= 2);
     }
 }

@@ -23,6 +23,9 @@ namespace JCAP.Data
                 entity.Property(e => e.CardScope).IsRequired().HasMaxLength(20).HasDefaultValue("all");
 
                 entity.HasIndex(e => new { e.UserId, e.CompletedAt });
+                entity.HasIndex(e => new { e.UserId, e.ClientSubmissionId })
+                    .IsUnique()
+                    .HasFilter("[ClientSubmissionId] IS NOT NULL");
 
                 entity.HasOne(e => e.User)
                     .WithMany()

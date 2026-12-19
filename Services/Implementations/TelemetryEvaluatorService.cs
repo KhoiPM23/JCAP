@@ -357,49 +357,6 @@ namespace JCAP.Services.Implementations
                 : profile.HintDependencyRate <= 45 ? "Fading_Assistance"
                 : "Scaffold_Active";
 
-            // Tìm kịch bản tối ưu tiếp theo cho người học dựa trên điểm yếu thực tế (Next Best Scenario Recommendation)
-            var currentScenarioId = session?.ScenarioLevelConfiguration?.ScenarioId ?? 0;
-            var availableScenarios = await _context.Scenarios
-                .AsNoTracking()
-                .Where(sc => sc.Id != currentScenarioId && sc.IsActive)
-                .ToListAsync();
-
-            Scenario? nextScenario = null;
-            if (dominantWeaknessCategory == "Particles")
-            {
-                nextScenario = availableScenarios.FirstOrDefault(sc =>
-                    (sc.ScenarioCode != null && (sc.ScenarioCode.Contains("RAMEN") || sc.ScenarioCode.Contains("TRANSIT") || sc.ScenarioCode.Contains("CAFE"))) ||
-                    sc.Title.Contains("Ramen") || sc.Title.Contains("tàu") || sc.Title.Contains("đường"));
-            }
-            else if (dominantWeaknessCategory == "Keigo")
-            {
-                nextScenario = availableScenarios.FirstOrDefault(sc =>
-                    (sc.ScenarioCode != null && (sc.ScenarioCode.Contains("BAITO") || sc.ScenarioCode.Contains("OFFICE"))) ||
-                    sc.Title.Contains("phỏng vấn") || sc.Title.Contains("công sở"));
-            }
-            else if (dominantWeaknessCategory == "Reflex_Latency")
-            {
-                nextScenario = availableScenarios.FirstOrDefault(sc =>
-                    (sc.ScenarioCode != null && (sc.ScenarioCode.Contains("KONBINI") || sc.ScenarioCode.Contains("CAFE"))) ||
-                    sc.Title.Contains("tiện lợi") || sc.Title.Contains("Cafe"));
-            }
-
-            nextScenario ??= availableScenarios.OrderBy(sc => sc.Id).FirstOrDefault();
-
-            int? nextScenarioId = nextScenario?.Id;
-            string? nextScenarioCode = nextScenario?.ScenarioCode;
-            string? nextScenarioTitle = nextScenario?.Title;
-
-            string nextReason = dominantWeaknessCategory switch
-            {
-                "Particles" => "AI nhận thấy bạn cần củng cố phản xạ trợ từ (は/が/に) qua bối cảnh giao tiếp tự nhiên tiếp theo.",
-                "Keigo" => "AI đề xuất luyện tập ngữ cảnh lịch sự chuẩn mực để nâng cao độ thành thạo Kính ngữ.",
-                "Reflex_Latency" => "AI gợi ý thử sức với nhịp đàm thoại ngắn để rèn luyện tốc độ phản xạ tức thì.",
-                _ => "Tiếp tục nâng cao vốn từ vựng và sự tự tin với bối cảnh đời sống thực tế mới."
-            };
-
-            double predictedSuccessRate = Math.Round(Math.Clamp(profile.CommunicativeConfidenceScore * 0.85 + 15.0, 65.0, 96.0), 1);
-
             string? existingAiCoachingRaw = null;
             if (!string.IsNullOrWhiteSpace(profile.InferredTraitsJson))
             {
@@ -425,11 +382,6 @@ namespace JCAP.Services.Implementations
                 preferredTone,
                 toneConsistencyScore,
                 dominantWeaknessCategory,
-                nextRecommendedScenarioId = nextScenarioId,
-                nextRecommendedScenarioCode = nextScenarioCode,
-                nextRecommendedScenarioTitle = nextScenarioTitle,
-                nextRecommendedReason = nextReason,
-                predictedSuccessRateNextScenario = predictedSuccessRate,
                 adaptiveLearningPathStatus = adaptivePathStatus,
                 estimatedJlptLevel,
                 consecutiveFailCount,
@@ -517,10 +469,7 @@ namespace JCAP.Services.Implementations
 
                 foreach (var vocab in distinctVocabs)
                 {
-                    var cleanWord = System.Text.RegularExpressions.Regex.Replace(vocab.Word, @"[\(（].*?[\)）]", "").Trim();
-                    bool userSpoke = combinedUserText.Contains(vocab.Word) ||
-                                     (!string.IsNullOrWhiteSpace(cleanWord) && combinedUserText.Contains(cleanWord)) ||
-                                     (!string.IsNullOrWhiteSpace(vocab.Reading) && combinedUserText.Contains(vocab.Reading));
+                    bool userSpoke = JapaneseTermMatcher.MatchesVocabulary(combinedUserText, vocab.Word, vocab.Reading);
 
                     var vCode = "VOCAB_" + vocab.Word.Trim();
                     if (vCode.Length > 100) vCode = vCode[..100];
@@ -581,9 +530,7 @@ namespace JCAP.Services.Implementations
                 {
                     var key = string.Concat(grammar.Pattern.Where(c => c != '～' && c != '~')).Trim();
                     if (string.IsNullOrWhiteSpace(key)) continue;
-                    bool userSpoke = combinedUserText.Contains(key) ||
-                                     (key == "をください" && (combinedUserText.Contains("をお願いします") || combinedUserText.Contains("ていただけますか"))) ||
-                                     (key == "をお願いします" && combinedUserText.Contains("をください"));
+                    bool userSpoke = JapaneseTermMatcher.MatchesGrammar(combinedUserText, grammar.Pattern);
 
                     var gCode = grammar.Id > 0 ? $"GRAMMAR_{grammar.Id}" : $"GRAMMAR_{key}";
                     if (gCode.Length > 100) gCode = gCode[..100];
@@ -790,8 +737,12 @@ namespace JCAP.Services.Implementations
             double proficiencyIndex,
             int consecutiveFailCount = 0)
         {
-            if (proficiencyIndex >= 80.0 && thetaEstimate >= 1.2 && consecutiveFailCount < 2)
+            if (proficiencyIndex >= 88.0 && thetaEstimate >= 1.8 && consecutiveFailCount < 2)
                 return ("N3", "N3 (Thành thạo)");
+            if (proficiencyIndex >= 80.0 && thetaEstimate >= 1.2 && consecutiveFailCount < 2)
+                return ("N3", "N3 (Vững)");
+            if (proficiencyIndex >= 76.0 && thetaEstimate >= 0.9 && consecutiveFailCount < 2)
+                return ("N3", "N3 (Cơ bản)");
             if (proficiencyIndex >= 72.0 && thetaEstimate >= 0.5 && consecutiveFailCount < 2)
                 return ("N4", "N4 (Vững)");
             if (proficiencyIndex >= 62.0 && thetaEstimate >= 0.0 && consecutiveFailCount < 2)

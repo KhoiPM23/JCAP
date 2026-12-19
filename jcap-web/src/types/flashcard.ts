@@ -1,5 +1,5 @@
 export type FlashcardContentType = 'Vocabulary' | 'Grammar';
-export type FlashcardSessionSource = 'TopicSet' | 'Bookmark' | 'DueReview';
+export type FlashcardSessionSource = 'TopicSet' | 'Bookmark' | 'DueReview' | 'Recommendation';
 export type FlashcardStudyMode = 'All' | 'DueOnly' | 'NewOnly';
 export type FlashcardSrsState = 'New' | 'Learning' | 'Due';
 export type FlashcardRating = 'Again' | 'Good' | 'Easy';
@@ -69,6 +69,7 @@ export interface FlashcardSetDetail {
 }
 
 export interface StartFlashcardSessionRequest {
+  dailyMode?: string;
   sourceType?: FlashcardSessionSource;
   topicId?: number | null;
   contentType?: FlashcardContentType | 'Mixed';

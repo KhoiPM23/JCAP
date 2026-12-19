@@ -1,6 +1,6 @@
 import { cleanJapaneseForTts, splitJapaneseSentencesForTts } from '../utils/japaneseSanitizer';
 import { resolveApiUrl } from '../utils/apiBase';
-import { voicevoxService, type VoiceOption } from './voicevoxService';
+import { voicevoxService, DEFAULT_VOICE_ID, type VoiceOption } from './voicevoxService';
 
 /**
  * ScenarioVoiceService
@@ -9,7 +9,12 @@ import { voicevoxService, type VoiceOption } from './voicevoxService';
  * Wraps voicevoxService and Web Speech API synthesis to ensure complete isolation
  * from the Shadowing module.
  */
+const SILENT_WAV_DATA_URI =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
 class ScenarioVoiceService {
+  private sharedAudio: HTMLAudioElement | null = null;
+  private isAudioUnlocked = false;
   private currentAudio: HTMLAudioElement | null = null;
   private isSpeechCancelled = false;
   private currentPlaySessionId = 0;
@@ -20,10 +25,88 @@ class ScenarioVoiceService {
   private audioStream: MediaStream | null = null;
   private audioChunks: Blob[] = [];
   private recordingStartedAt = 0;
+  // Web Audio RMS VAD (adaptive noise floor + hysteresis trên cùng audioStream đã pre-warm)
+  private vadAudioContext: AudioContext | null = null;
+  private vadAnalyser: AnalyserNode | null = null;
+  private vadSourceNode: MediaStreamAudioSourceNode | null = null;
+  private vadTimer: number | null = null;
   private visemeAnimFrame: number | null = null;
   private onVisemeCallback: ((v: any) => void) | null = null;
   private whisperOfflineUntil = 0;
   private isAutoStartingWhisper = false;
+
+  constructor() {
+    if (typeof window !== 'undefined') {
+      const handleFirstGesture = () => {
+        this.unlockAudio();
+        if (this.isAudioUnlocked) {
+          window.removeEventListener('pointerdown', handleFirstGesture, true);
+          window.removeEventListener('keydown', handleFirstGesture, true);
+        }
+      };
+      window.addEventListener('pointerdown', handleFirstGesture, { capture: true, passive: true });
+      window.addEventListener('keydown', handleFirstGesture, { capture: true, passive: true });
+    }
+  }
+
+  /**
+   * Mở khóa 1 đối tượng HTMLAudioElement dùng chung ngay trong user gesture (click/phím),
+   * giúp trình duyệt cho phép phát giọng AI kể cả khi phải chờ Gemini + VOICEVOX lâu (>5–10s).
+   */
+  public unlockAudio(): void {
+    if (typeof window === 'undefined' || typeof Audio === 'undefined') return;
+    if (!this.sharedAudio) {
+      this.sharedAudio = new Audio();
+      this.sharedAudio.preload = 'auto';
+    }
+    if (this.isAudioUnlocked) return;
+    if (this.currentAudio === this.sharedAudio && !this.sharedAudio.paused) {
+      this.isAudioUnlocked = true;
+      return;
+    }
+
+    try {
+      const el = this.sharedAudio;
+      el.muted = true;
+      el.src = SILENT_WAV_DATA_URI;
+      const playPromise = el.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            if (this.currentAudio !== el) {
+              el.pause();
+              el.currentTime = 0;
+            }
+            el.muted = false;
+            this.isAudioUnlocked = true;
+          })
+          .catch(() => {
+            el.muted = false;
+          });
+      } else {
+        el.muted = false;
+        this.isAudioUnlocked = true;
+      }
+    } catch {
+      // Ignore if Audio API is unsupported
+    }
+  }
+
+  private prepareAudioElement(audioUrl: string, playbackRate: number): HTMLAudioElement {
+    if (!this.sharedAudio) {
+      this.sharedAudio = new Audio();
+    }
+    const audio = this.sharedAudio;
+    audio.onplay = null;
+    audio.onended = null;
+    audio.onerror = null;
+    audio.pause();
+    audio.muted = false;
+    audio.src = audioUrl;
+    audio.currentTime = 0;
+    audio.playbackRate = playbackRate;
+    return audio;
+  }
 
   /**
    * Lấy danh sách giọng đọc từ VOICEVOX
@@ -37,10 +120,10 @@ class ScenarioVoiceService {
   }
 
   /**
-   * Lấy ID giọng đọc người dùng đã chọn trong phần Cài đặt từ localStorage (mặc định là 3 nếu chưa lưu)
+   * Lấy ID giọng đọc người dùng đã chọn trong phần Cài đặt từ localStorage (mặc định là DEFAULT_VOICE_ID)
    */
   public getSelectedVoiceId(): number {
-    if (typeof window === 'undefined') return 3;
+    if (typeof window === 'undefined') return DEFAULT_VOICE_ID;
     try {
       const raw = window.localStorage.getItem('jcap_voicevox_selected_id');
       if (raw !== null && raw.trim() !== '') {
@@ -52,7 +135,42 @@ class ScenarioVoiceService {
     } catch {
       // ignore storage errors
     }
-    return 3;
+    return DEFAULT_VOICE_ID;
+  }
+
+  /**
+   * Lấy giọng đọc AI người dùng đã tự đổi riêng cho một phiên hội thoại (không đè Setting chung)
+   */
+  public getSessionVoiceOverride(sessionId?: number | string | null): number | null {
+    if (typeof window === 'undefined' || sessionId === undefined || sessionId === null || `${sessionId}`.trim() === '') {
+      return null;
+    }
+    try {
+      const raw = window.localStorage.getItem(`jcap_session_voice_${sessionId}`);
+      if (raw !== null && raw.trim() !== '') {
+        const parsed = Number(raw);
+        if (!Number.isNaN(parsed) && parsed >= 0) {
+          return parsed;
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return null;
+  }
+
+  /**
+   * Lưu giọng đọc AI đổi tay riêng cho một phiên hội thoại (F5 vẫn giữ, không đè Setting chung)
+   */
+  public setSessionVoiceOverride(sessionId: number | string | null | undefined, voiceId: number): void {
+    if (typeof window === 'undefined' || sessionId === undefined || sessionId === null || `${sessionId}`.trim() === '') {
+      return;
+    }
+    try {
+      window.localStorage.setItem(`jcap_session_voice_${sessionId}`, String(voiceId));
+    } catch {
+      // ignore storage errors
+    }
   }
 
   /**
@@ -135,6 +253,7 @@ class ScenarioVoiceService {
     }
 
     if (this.currentAudio) {
+      this.currentAudio.onplay = null;
       this.currentAudio.onended = null;
       this.currentAudio.onerror = null;
       this.currentAudio.pause();
@@ -271,8 +390,7 @@ class ScenarioVoiceService {
       if (this.isSpeechCancelled || playSessionId !== this.currentPlaySessionId) {
         return;
       }
-      const audio = new Audio(audioUrl);
-      audio.playbackRate = resolvedRate;
+      const audio = this.prepareAudioElement(audioUrl, resolvedRate);
       this.currentAudio = audio;
 
       audio.onplay = () => {
@@ -466,8 +584,7 @@ class ScenarioVoiceService {
         };
         this.cancelPendingChunkPlayback = cancelThisChunk;
 
-        const audio = new Audio(audioUrl);
-        audio.playbackRate = resolvedRate;
+        const audio = this.prepareAudioElement(audioUrl, resolvedRate);
         this.currentAudio = audio;
 
         let waitingForAutoplayResume = false;
@@ -916,9 +1033,111 @@ class ScenarioVoiceService {
   }
 
   /**
+   * Bật VAD năng lượng âm thanh (RMS) trên luồng micro hiện có với ngưỡng nền thích nghi (adaptive noise floor) & hysteresis.
+   * Không xin lại quyền micro; báo hiệu tức thì khi học viên thực sự đang phát âm kể cả khi Web Speech API trả interim chậm.
+   */
+  public startRmsVad(callbacks: {
+    onSpeechFrame?: (rms: number) => void;
+    onSilenceFrame?: (rms: number) => void;
+  }): boolean {
+    this.stopRmsVad();
+    if (typeof window === 'undefined' || !this.audioStream) return false;
+    const activeTracks = this.audioStream.getAudioTracks().filter((t) => t.readyState === 'live' && t.enabled);
+    if (activeTracks.length === 0) return false;
+
+    const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+    if (!AudioCtx) return false;
+
+    try {
+      if (!this.vadAudioContext || this.vadAudioContext.state === 'closed') {
+        this.vadAudioContext = new AudioCtx();
+      }
+      if (this.vadAudioContext.state === 'suspended') {
+        void this.vadAudioContext.resume().catch(() => {});
+      }
+
+      const analyser = this.vadAudioContext.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.25;
+
+      const source = this.vadAudioContext.createMediaStreamSource(this.audioStream);
+      source.connect(analyser);
+
+      this.vadAnalyser = analyser;
+      this.vadSourceNode = source;
+
+      const data = new Float32Array(analyser.fftSize);
+      let noiseFloor = 0.008;
+      let consecutiveSpeech = 0;
+      let speaking = false;
+
+      this.vadTimer = window.setInterval(() => {
+        if (!this.vadAnalyser) return;
+        this.vadAnalyser.getFloatTimeDomainData(data);
+        let sumSq = 0;
+        for (let i = 0; i < data.length; i++) {
+          sumSq += data[i] * data[i];
+        }
+        const rms = Math.sqrt(sumSq / data.length);
+
+        const attackThreshold = Math.max(0.022, noiseFloor * 2.8);
+        const releaseThreshold = Math.max(0.015, noiseFloor * 1.9);
+
+        if (!speaking) {
+          if (rms >= attackThreshold) {
+            consecutiveSpeech += 1;
+            if (consecutiveSpeech >= 2) {
+              speaking = true;
+              callbacks.onSpeechFrame?.(rms);
+            }
+          } else {
+            consecutiveSpeech = 0;
+            // Cập nhật nền ồn chậm khi yên tĩnh
+            noiseFloor = noiseFloor * 0.96 + Math.min(rms, 0.04) * 0.04;
+            callbacks.onSilenceFrame?.(rms);
+          }
+        } else {
+          if (rms >= releaseThreshold) {
+            callbacks.onSpeechFrame?.(rms);
+          } else {
+            speaking = false;
+            consecutiveSpeech = 0;
+            callbacks.onSilenceFrame?.(rms);
+          }
+        }
+      }, 60);
+
+      return true;
+    } catch {
+      this.stopRmsVad();
+      return false;
+    }
+  }
+
+  /**
+   * Dừng theo dõi RMS VAD (không đóng AudioStream để lần thu sau vẫn mở tức thì).
+   */
+  public stopRmsVad(): void {
+    if (this.vadTimer !== null) {
+      window.clearInterval(this.vadTimer);
+      this.vadTimer = null;
+    }
+    if (this.vadSourceNode) {
+      try {
+        this.vadSourceNode.disconnect();
+      } catch {
+        // ignore
+      }
+      this.vadSourceNode = null;
+    }
+    this.vadAnalyser = null;
+  }
+
+  /**
    * Dọn dẹp luồng micro (nếu releaseHardware = true thì đóng hẳn phần cứng micro khi rời phòng)
    */
   public stopAudioRecordingSync(releaseHardware = false): void {
+    this.stopRmsVad();
     if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
       try {
         this.mediaRecorder.onstop = null;
@@ -935,6 +1154,10 @@ class ScenarioVoiceService {
         // ignore
       }
       this.audioStream = null;
+      if (this.vadAudioContext && this.vadAudioContext.state !== 'closed') {
+        void this.vadAudioContext.close().catch(() => {});
+        this.vadAudioContext = null;
+      }
     }
     this.audioChunks = [];
   }

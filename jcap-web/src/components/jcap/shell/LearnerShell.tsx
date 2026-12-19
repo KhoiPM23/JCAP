@@ -5,6 +5,7 @@ import { useTheme } from '../../../contexts/ThemeContext';
 import { placementTestService } from '../../../services/placementTestService';
 import { cx } from '../utils';
 import { AppSidebar } from './AppSidebar';
+import { StudyPlanReminder } from '../../learner/StudyPlanReminder';
 import { LearnerNotificationBell } from '../../learner/LearnerNotificationBell';
 import { usePhoneViewport } from '../../../hooks/usePhoneViewport';
 import { LearnerMobileNavigation } from './LearnerMobileNavigation';
@@ -34,13 +35,14 @@ export const isMapPath = (p: string) => p === '/' || p.startsWith('/explore');
  */
 const THEMED_PATHS = ['/stamps', '/scenarios', '/shadowing', '/shadowing/catalog', '/profile', '/subscription', '/credits', '/credits/history', '/credits/subscription', '/settings', '/flashcards', '/placement-test/history'];
 /**
- * Diễn đàn, Hỗ trợ, Thư viện Shadowing, Flashcard và Kết quả: sáng dùng giấy ấm của Khám phá (HANDOFF 9h–9l), tối dùng hoc-tap-dem.
+ * Diễn đàn, Hỗ trợ, Thư viện Shadowing, Kho học liệu, Đề xuất, Kế hoạch học, Flashcard và Kết quả: sáng dùng giấy ấm của Khám phá (HANDOFF 9h–9l), tối dùng hoc-tap-dem.
  * Nội dung Kết quả còn đè bảng màu riêng (ket-qua-theme.css); ở đây chỉ để thanh bên cùng tông giấy ấm.
  */
 const isPaperPath = (p: string) =>
   p.startsWith('/community') ||
   p.startsWith('/forum') ||
   p.startsWith('/feedback') ||
+  /^\/learning\/(topics|vocabularies|grammars|recommendations|plan)(\/|$)/.test(p) ||
   p.startsWith('/flashcards') ||
   p.startsWith('/roleplay/results') ||
   p === '/shadowing' ||
@@ -257,6 +259,7 @@ export const LearnerShell: React.FC = () => {
       {/* Bản sao mờ dần của trang vừa rời đi */}
       <div ref={ghostRef} className="jx-ghosts" aria-hidden="true" />
       {/* Chuông thông báo chỉ hiện ở góc trên bên trái của Trang chủ / Hành trình */}
+      {user?.role?.toLowerCase() === 'learner' && <StudyPlanReminder key={user.id} userId={user.id} />}
       {!mobile && <LearnerNotificationBell />}
       {/* Hộp thoại mời làm Placement Test khi người học mới đăng nhập lần đầu */}
       <PlacementTestInvitationModal

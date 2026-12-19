@@ -136,7 +136,8 @@ namespace JCAP.DTOs.Flashcard
 
     public class StartFlashcardSessionRequestDto
     {
-        public string SourceType { get; set; } = "TopicSet"; // "TopicSet" | "Bookmark" | "DueReview"
+        public string? DailyMode { get; set; }
+        public string SourceType { get; set; } = "TopicSet"; // "TopicSet" | "Bookmark" | "DueReview" | "Recommendation"
         public int? TopicId { get; set; }
         public string ContentType { get; set; } = "Vocabulary"; // "Vocabulary" | "Grammar" | "Mixed"
         public string? JLPTLevelFilter { get; set; }

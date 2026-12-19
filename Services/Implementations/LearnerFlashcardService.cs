@@ -12,7 +12,7 @@ using Microsoft.Extensions.Options;
 
 namespace JCAP.Services.Implementations
 {
-    public class LearnerFlashcardService : ILearnerFlashcardService
+    public partial class LearnerFlashcardService : ILearnerFlashcardService
     {
         private static readonly TimeSpan VietnamOffset = TimeSpan.FromHours(7);
 
@@ -20,17 +20,20 @@ namespace JCAP.Services.Implementations
         private readonly ISrsCalculationService _srs;
         private readonly ILearningTopicLookup _topicLookup;
         private readonly FlashcardQuotaOptions _options;
+        private readonly LearningRecommendationService _recommendations;
 
         public LearnerFlashcardService(
             AppDbContext db,
             ISrsCalculationService srs,
             ILearningTopicLookup topicLookup,
-            IOptions<FlashcardQuotaOptions> options)
+            IOptions<FlashcardQuotaOptions> options,
+            LearningRecommendationService? recommendations = null)
         {
             _db = db;
             _srs = srs;
             _topicLookup = topicLookup;
             _options = options.Value;
+            _recommendations = recommendations ?? new LearningRecommendationService(db);
         }
 
         public static (DateOnly DateVn, DateTime StartUtc, DateTime EndUtc) GetVietnamDayWindow(DateTime nowUtc)
@@ -319,6 +322,9 @@ namespace JCAP.Services.Implementations
             string userId,
             StartFlashcardSessionRequestDto request)
         {
+            if (string.Equals(request.SourceType, FlashcardSessionSource.Recommendation, StringComparison.OrdinalIgnoreCase))
+                return await WithReviewLockAsync(userId, () => StartRecommendedSessionAsync(userId, request.DailyMode));
+
             var nowUtc = DateTime.UtcNow;
             var quota = await BuildQuotaDtoAsync(userId, nowUtc);
             if (quota == null)
@@ -716,10 +722,14 @@ namespace JCAP.Services.Implementations
             });
         }
 
-        public async Task<ApiResponse<FlashcardReviewResultDto>> SubmitCardReviewAsync(
+        public Task<ApiResponse<FlashcardReviewResultDto>> SubmitCardReviewAsync(
             string userId,
             int sessionId,
-            SubmitFlashcardReviewRequestDto request)
+            SubmitFlashcardReviewRequestDto request) =>
+            WithReviewLockAsync(userId, () => SubmitCardReviewCoreAsync(userId, sessionId, request));
+
+        private async Task<ApiResponse<FlashcardReviewResultDto>> SubmitCardReviewCoreAsync(
+            string userId, int sessionId, SubmitFlashcardReviewRequestDto request)
         {
             var nowUtc = DateTime.UtcNow;
 
@@ -736,6 +746,13 @@ namespace JCAP.Services.Implementations
             if (hasVocab == hasGrammar)
             {
                 return ApiResponse<FlashcardReviewResultDto>.Fail("Vui lòng chỉ định đúng một trong hai: VocabularyId hoặc GrammarId.");
+            }
+
+            if (session.SourceType == FlashcardSessionSource.Recommendation)
+            {
+                string key = hasVocab ? $"v_{request.VocabularyId}" : $"g_{request.GrammarId}";
+                if (session.EndedAt.HasValue || !ReadRecommendationCardKeys(session).Contains(key))
+                    return ApiResponse<FlashcardReviewResultDto>.Fail("Thẻ này không còn thuộc phiên ôn đề xuất đang mở. Mở lại phiên để tiếp tục.");
             }
 
             string normalizedRating = NormalizeRating(request.Rating);
@@ -777,6 +794,12 @@ namespace JCAP.Services.Implementations
 
             int intervalBefore = progress?.IntervalDays ?? 0;
             bool isNewCard = progress == null && !session.IsExtraPractice;
+            if (isNewCard)
+            {
+                var (_, allowed, studied) = await GetNewCardUsageAsync(userId, nowUtc);
+                if (studied >= allowed)
+                    return ApiResponse<FlashcardReviewResultDto>.Fail("Đã hết hạn mức thẻ mới hôm nay. Mở lại phiên để tiếp tục ôn các thẻ đã học.");
+            }
             int intervalAfter = intervalBefore;
             DateTime nextReviewAt = progress?.NextReviewAt ?? nowUtc;
             SrsIntervalPreviewDto nextPreview;
@@ -960,10 +983,14 @@ namespace JCAP.Services.Implementations
             return keep;
         }
 
-        public async Task<ApiResponse<CompleteFlashcardSessionResponseDto>> CompleteSessionAsync(
+        public Task<ApiResponse<CompleteFlashcardSessionResponseDto>> CompleteSessionAsync(
             string userId,
             int sessionId,
-            bool isEarlyExit = false)
+            bool isEarlyExit = false) =>
+            WithReviewLockAsync(userId, () => CompleteSessionCoreAsync(userId, sessionId, isEarlyExit));
+
+        private async Task<ApiResponse<CompleteFlashcardSessionResponseDto>> CompleteSessionCoreAsync(
+            string userId, int sessionId, bool isEarlyExit)
         {
             var nowUtc = DateTime.UtcNow;
             var session = await _db.FlashcardStudySessions
@@ -1321,15 +1348,7 @@ namespace JCAP.Services.Implementations
             var user = await _db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == userId);
             if (user == null) return null;
 
-            var (dateVn, startUtc, endUtc) = GetVietnamDayWindow(nowUtc);
-
-            int studiedNewToday = await _db.FlashcardReviewLogs
-                .AsNoTracking()
-                .CountAsync(l => l.UserId == userId && l.IsNewCard && l.ReviewedAt >= startUtc && l.ReviewedAt < endUtc);
-
-            var dailyQuota = await _db.LearnerDailyFlashcardQuotas
-                .AsNoTracking()
-                .FirstOrDefaultAsync(q => q.UserId == userId && q.DateVn == dateVn);
+            var (extraUnlocked, totalAllowed, studiedNewToday) = await GetNewCardUsageAsync(userId, nowUtc);
 
             // Đếm chính xác số thẻ độc nhất (Unique) đang đến hạn trên toàn hệ thống (không bị nhân bản theo số chủ đề)
             int dueVocabCount = await _db.LearnerFlashcardProgresses
@@ -1357,8 +1376,6 @@ namespace JCAP.Services.Implementations
                     ((p.VocabularyId.HasValue && p.Vocabulary != null && p.Vocabulary.IsActive) ||
                      (p.GrammarId.HasValue && p.Grammar != null && p.Grammar.IsActive)));
 
-            int extraUnlocked = dailyQuota?.ExtraUnlockedCards ?? 0;
-            int totalAllowed = _options.FreeNewCardsPerDay + extraUnlocked;
             int remaining = Math.Max(0, totalAllowed - studiedNewToday);
 
             return new FlashcardQuotaDto

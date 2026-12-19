@@ -1,5 +1,8 @@
 import { resolveApiUrl } from '../utils/apiBase';
 
+/** Giọng đọc AI mặc định toàn hệ thống: Kurono Takehiro (玄野武宏 · Tiêu chuẩn, ID 5 trong VOICEVOX) */
+export const DEFAULT_VOICE_ID = 5;
+
 export interface VoiceOption {
   id: number;
   speakerName: string;

@@ -107,6 +107,174 @@ public class LearnerFlashcardAndBookmarkServiceTests
         return new LearnerFlashcardService(db, srs, lookup, opts);
     }
 
+
+    [Fact]
+    public async Task DailyQuizAndStudyUseTheSelectedLevelsSnapshotEvenWithoutMistakes()
+    {
+        using var db = CreateInMemoryContext();
+        await SeedTestEntitiesAsync(db);
+        db.Grammars.Add(new Grammar { Id = 203, Pattern = "そうです", Meaning = "Có vẻ", JLPTLevel = "N4" });
+        await db.SaveChangesAsync();
+        const string learner = "learner-1";
+        var service = CreateFlashcardService(db);
+        var page = await new LearningRecommendationService(db).GetDailyAsync(learner, DateTimeOffset.UtcNow, default);
+        Assert.Equal(0, page.PendingItemCount);
+        var quiz = await service.GetRecommendedQuizCardsAsync(learner, default, dailyMode: "consolidate");
+        Assert.Equal(3, quiz.Count);
+        Assert.Contains(quiz, c => page.Grammars.Any(g => g.Id == c.ItemId));
+        Assert.All(quiz, c => Assert.Equal("N5", c.JLPTLevel));
+        var hardQuiz = await service.GetRecommendedQuizCardsAsync(learner, default, dailyMode: "challenge");
+        Assert.Equal(203, Assert.Single(hardQuiz).ItemId);
+        var request = new StartFlashcardSessionRequestDto { SourceType = FlashcardSessionSource.Recommendation, DailyMode = "consolidate" };
+        var study = await service.StartSessionAsync(learner, request);
+        Assert.Equal(quiz.Select(c => c.ItemId), study.Data!.Cards.Select(c => c.ItemId));
+        var card = study.Data.Cards[0];
+        var review = await service.SubmitCardReviewAsync(learner, study.Data.SessionId, new()
+        {
+            VocabularyId = card.ItemType == FlashcardContentType.Vocabulary ? card.ItemId : null,
+            GrammarId = card.ItemType == FlashcardContentType.Grammar ? card.ItemId : null,
+            Rating = FlashcardRating.Good
+        });
+        Assert.True(review.Success);
+        request.DailyMode = "challenge";
+        var hardStudy = await service.StartSessionAsync(learner, request);
+        Assert.Equal(203, Assert.Single(hardStudy.Data!.Cards).ItemId);
+    }
+
+    [Fact]
+    public async Task RecommendedSessionKeepsItsTenCardsWhenResumedAndRejectsOtherItems()
+    {
+        using var db = CreateInMemoryContext();
+        await SeedTestEntitiesAsync(db);
+        const string learner = "learner-1";
+        var now = DateTime.UtcNow;
+        db.Vocabularies.AddRange(Enumerable.Range(300, 16).Select(id => new Vocabulary
+        {
+            Id = id, Word = $"Word {id}", Meaning = $"Meaning {id}", IsActive = true, JLPTLevel = "N5"
+        }));
+        db.FlashcardQuizAttemptItems.AddRange(Enumerable.Range(300, 16).Select(id => new FlashcardQuizAttemptItem
+        {
+            UserId = learner, VocabularyId = id, AnsweredAt = now.AddMinutes(-id)
+        }));
+        db.FlashcardQuizAttemptItems.Add(new FlashcardQuizAttemptItem
+        {
+            UserId = learner, GrammarId = 201, AnsweredAt = now.AddMinutes(-1)
+        });
+        await db.SaveChangesAsync();
+
+        var service = CreateFlashcardService(db);
+        var quizCards = await service.GetRecommendedQuizCardsAsync(learner, CancellationToken.None);
+        Assert.Equal(15, quizCards.Count);
+        var selectedQuiz = await service.GetRecommendedQuizCardsAsync(learner, CancellationToken.None,
+            selectedKeys: Enumerable.Range(300, 15).Select(id => $"v_{id}").ToArray());
+        Assert.Equal(Enumerable.Range(300, 15), selectedQuiz.Select(card => card.ItemId));
+        Assert.Equal(201, quizCards[0].ItemId);
+        var focus = await service.GetRecommendedQuizCardsAsync(learner, CancellationToken.None, "v_309");
+        Assert.Equal(309, Assert.Single(focus).ItemId);
+        Assert.Empty(await service.GetRecommendedQuizCardsAsync("another-learner", CancellationToken.None, "v_309"));
+        var group = await service.GetRecommendedQuizCardsAsync(learner, CancellationToken.None,
+            selectedKeys: ["v_309", "g_201", "v_9999"]);
+        Assert.Equal(new[] { 309, 201 }, group.Select(item => item.ItemId));
+        Assert.Empty(await db.FlashcardStudySessions.ToListAsync());
+        Assert.Empty(await db.FlashcardReviewLogs.ToListAsync());
+
+        var request = new StartFlashcardSessionRequestDto { SourceType = FlashcardSessionSource.Recommendation };
+        var opened = (await service.StartSessionAsync(learner, request)).Data!;
+        Assert.Equal(10, opened.Cards.Count);
+        Assert.Equal(FlashcardSessionSource.Recommendation, opened.SourceType);
+        Assert.Equal(FlashcardContentType.Mixed, opened.ContentType);
+        Assert.Equal(201, opened.Cards[0].ItemId);
+        Assert.Contains(opened.Cards, card => card.ItemType == FlashcardContentType.Vocabulary);
+        Assert.DoesNotContain(opened.Cards, card => card.ItemId == 309);
+
+        Assert.False((await service.SubmitCardReviewAsync(learner, opened.SessionId,
+            new SubmitFlashcardReviewRequestDto { VocabularyId = 309, Rating = FlashcardRating.Good })).Success);
+        Assert.True((await service.SubmitCardReviewAsync(learner, opened.SessionId,
+            new SubmitFlashcardReviewRequestDto { GrammarId = 201, Rating = FlashcardRating.Good })).Success);
+
+        await service.CompleteSessionAsync(learner, opened.SessionId, isEarlyExit: true);
+        var resumed = (await service.StartSessionAsync(learner, request)).Data!;
+        Assert.Equal(opened.SessionId, resumed.SessionId);
+        Assert.Equal(10, resumed.TotalCardsInSession);
+        Assert.Equal(1, resumed.PreviouslyReviewedCount);
+        Assert.Equal(opened.Cards.Skip(1).Select(card => card.ItemId), resumed.Cards.Select(card => card.ItemId));
+    }
+
+    [Fact]
+    public async Task RecommendedSessionSharesQuotaAndReschedulesPreviouslyLearnedCardsEarly()
+    {
+        using var db = CreateInMemoryContext();
+        var (first, second, grammar) = await SeedTestEntitiesAsync(db);
+        const string learner = "learner-1";
+        var now = DateTime.UtcNow;
+        var originalDue = now.AddDays(7);
+        db.LearnerFlashcardProgresses.Add(new LearnerFlashcardProgress
+        {
+            UserId = learner, GrammarId = grammar.Id, NextReviewAt = originalDue, IntervalDays = 7, Repetitions = 2
+        });
+        db.FlashcardQuizAttemptItems.AddRange(
+            new FlashcardQuizAttemptItem { UserId = learner, VocabularyId = second.Id, AnsweredAt = now.AddHours(-1) },
+            new FlashcardQuizAttemptItem { UserId = learner, GrammarId = grammar.Id, AnsweredAt = now.AddMinutes(-1) });
+        await db.SaveChangesAsync();
+
+        var service = CreateFlashcardService(db, new FlashcardQuotaOptions { FreeNewCardsPerDay = 1 });
+        var normal = (await service.StartSessionAsync(learner, new StartFlashcardSessionRequestDto
+        {
+            SourceType = FlashcardSessionSource.TopicSet, TopicId = 1, StudyMode = FlashcardStudyMode.NewOnly,
+        })).Data!;
+        var request = new StartFlashcardSessionRequestDto { SourceType = FlashcardSessionSource.Recommendation };
+        var recommendation = (await service.StartSessionAsync(learner, request)).Data!;
+        Assert.Equal(new[] { grammar.Id, second.Id }, recommendation.Cards.Select(card => card.ItemId));
+        Assert.Equal("Learning", recommendation.Cards[0].SrsState);
+
+        Assert.True((await service.SubmitCardReviewAsync(learner, normal.SessionId,
+            new SubmitFlashcardReviewRequestDto { VocabularyId = first.Id, Rating = FlashcardRating.Good })).Success);
+        Assert.False((await service.SubmitCardReviewAsync(learner, recommendation.SessionId,
+            new SubmitFlashcardReviewRequestDto { VocabularyId = second.Id, Rating = FlashcardRating.Good })).Success);
+
+        var earlyReview = await service.SubmitCardReviewAsync(learner, recommendation.SessionId,
+            new SubmitFlashcardReviewRequestDto { GrammarId = grammar.Id, Rating = FlashcardRating.Easy });
+        Assert.True(earlyReview.Success);
+        Assert.True(earlyReview.Data!.NextReviewAt > originalDue);
+        Assert.Equal(0, (await service.GetDailyQuotaAsync(learner)).Data!.RemainingNewCardsToday);
+        Assert.Equal(1, await db.FlashcardReviewLogs.CountAsync(log => log.IsNewCard));
+        Assert.Contains((await new LearningRecommendationService(db).GetRecommendationsAsync(learner)).Grammars,
+            item => item.Id == grammar.Id);
+
+        var resumed = (await service.StartSessionAsync(learner, request)).Data!;
+        Assert.Empty(resumed.Cards);
+        Assert.Equal("QuotaExhausted", resumed.EmptyReason);
+    }
+
+
+    [Fact]
+    public async Task RecommendedSessionUsesMoreGrammarThanItsPreviewLimit()
+    {
+        using var db = CreateInMemoryContext();
+        await SeedTestEntitiesAsync(db);
+        const string learner = "learner-1";
+        db.Grammars.AddRange(Enumerable.Range(600, 8).Select(id => new Grammar
+        {
+            Id = id, Pattern = $"Pattern {id}", Meaning = $"Meaning {id}", IsActive = true, JLPTLevel = "N5"
+        }));
+        db.FlashcardQuizAttemptItems.AddRange(Enumerable.Range(600, 8).Select(id => new FlashcardQuizAttemptItem
+        {
+            UserId = learner, GrammarId = id
+        }));
+        await db.SaveChangesAsync();
+
+        var preview = await new LearningRecommendationService(db).GetRecommendationsAsync(learner);
+        Assert.Equal(5, preview.Grammars.Count);
+        Assert.Equal(8, preview.PendingItemCount);
+
+        var opened = (await CreateFlashcardService(db).StartSessionAsync(learner, new StartFlashcardSessionRequestDto
+        {
+            SourceType = FlashcardSessionSource.Recommendation
+        })).Data!;
+        Assert.Equal(8, opened.Cards.Count);
+        Assert.All(opened.Cards, card => Assert.Equal(FlashcardContentType.Grammar, card.ItemType));
+    }
+
     [Fact]
     public async Task ToggleBookmark_AddAndRemove_WorksAndValidatesInput()
     {

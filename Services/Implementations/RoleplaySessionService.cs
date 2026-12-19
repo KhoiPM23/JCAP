@@ -2,6 +2,7 @@ using JCAP.Data;
 using JCAP.DTOs.Common;
 using JCAP.DTOs.Roleplay;
 using JCAP.DTOs.Scenario;
+using JCAP.DTOs.Tts;
 using JCAP.Models;
 using JCAP.Services.Interfaces;
 using JCAP.Services.Subscriptions;
@@ -217,8 +218,16 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             && user.SubscriptionExpiresAt.Value > DateTime.UtcNow;
 
         // Bỏ trừ 5 credit khi bắt đầu vào học: Bắt đầu phiên thoại hoàn toàn miễn phí (0 credit)
+        // Tuy nhiên khi tạo phiên MỚI mà không có gói tháng còn hạn mức, yêu cầu ví >= 5 credit để bắt đầu.
+        // (Phiên dở dang đã return sớm ở trên nên vẫn được tiếp tục nói cho tới khi về 0 credit.)
         int creditDeducted = 0;
         bool useSubQuotaForInit = false;
+
+        if (!isAdmin && !hasActiveSub && user.CreditBalance < MinCreditRequiredForTurn)
+        {
+            return ApiResponse<RoleplaySessionDetailsDto>.Fail(
+                $"Số dư credit của bạn chưa đủ để bắt đầu phiên mới (hiện có {user.CreditBalance}/{MinCreditRequiredForTurn} credits tối thiểu). Vui lòng nạp thêm Credit hoặc đăng ký Gói tháng để luyện tập.");
+        }
 
         if (!isAdmin && creditDeducted > 0)
         {
@@ -420,11 +429,14 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         // Pre-Synthesis Pipeline: Nạp sẵn giọng nói VOICEVOX vào RAM Cache server (0ms latency khi client gọi)
         if (_voiceVoxService != null && !string.IsNullOrWhiteSpace(sanitizedOpeningJa))
         {
+            var availableVoices = await TryGetLiveVoicesAsync(cancellationToken);
             var preSpeakerId = VoiceVoxPersonaResolver.Resolve(
                 levelConfig.AiPersona,
                 levelConfig.Scenario?.Title,
                 levelConfig.Description,
-                levelConfig.JLPTLevel).RecommendedAiVoiceId;
+                levelConfig.JLPTLevel,
+                availableVoices,
+                $"{levelConfig.ScenarioId}|{levelConfig.Id}|{levelConfig.AiPersona}").RecommendedAiVoiceId;
             _ = Task.Run(async () =>
             {
                 try
@@ -497,11 +509,14 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                 .FirstOrDefaultAsync(cancellationToken);
         }
 
+        var liveVoices = await TryGetLiveVoicesAsync(cancellationToken);
         var voiceResolution = VoiceVoxPersonaResolver.Resolve(
             session.ScenarioLevelConfiguration?.AiPersona,
             session.ScenarioLevelConfiguration?.Scenario?.Title,
             session.ScenarioLevelConfiguration?.Description,
-            session.ScenarioLevelConfiguration?.JLPTLevel);
+            session.ScenarioLevelConfiguration?.JLPTLevel,
+            liveVoices,
+            $"{session.ScenarioLevelConfiguration?.ScenarioId}|{session.ScenarioLevelConfigurationId}|{session.ScenarioLevelConfiguration?.AiPersona}");
 
         var dto = new RoleplaySessionDetailsDto
         {
@@ -617,5 +632,19 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         }
 
         return ApiResponse<RoleplaySessionDetailsDto>.Ok(dto);
+    }
+
+    private async Task<IReadOnlyList<FlattenedVoiceDto>?> TryGetLiveVoicesAsync(CancellationToken cancellationToken)
+    {
+        if (_voiceVoxService == null) return null;
+        try
+        {
+            return await _voiceVoxService.GetAvailableVoicesAsync(cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug("VOICEVOX live catalog unavailable, using offline persona fallback: {Msg}", ex.Message);
+            return null;
+        }
     }
 }

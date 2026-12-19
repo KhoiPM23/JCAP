@@ -2,7 +2,7 @@
 
 ## Trạng thái bàn giao 18/11/2026
 
-Đã hoàn tất dữ liệu trong source cho 2.963 từ vựng và 556 mẫu ngữ pháp N5–N3. `build.mjs --check` kiểm tra đạt 259 lô, không còn lô pending. Có 124 chủ đề đóng gói cùng seed. Đây là độ bao phủ dữ liệu, chưa phải xác nhận mọi nghĩa/từ loại/cách gán nhóm đều đã được thẩm định; đợt rà soát ngôn ngữ vẫn còn cần thực hiện.
+Đã hoàn tất dữ liệu trong source cho 2.963 từ vựng và 556 mẫu ngữ pháp N5–N3. `build.mjs --check` kiểm tra đạt 259 lô, không còn lô pending. Có 110 chủ đề (20 N5, 42 N4, 48 N3) đóng gói cùng seed. Đây là độ bao phủ dữ liệu, chưa phải xác nhận mọi nghĩa/từ loại/cách gán nhóm đều đã được thẩm định; đợt rà soát ngôn ngữ vẫn còn cần thực hiện.
 
 Kiểm tra trước khi chia sẻ: 84 test liên quan học liệu đạt, frontend build thành công. Import thật qua UI/API/SQL Server đạt các trường hợp hợp lệ, nhập lại không trùng, file thiếu dữ liệu/khác level/sai tham chiếu và đổi file sau preview. Dữ liệu kiểm thử đã được dọn, số bản ghi của 10 bảng liên quan trở về đúng ban đầu.
 

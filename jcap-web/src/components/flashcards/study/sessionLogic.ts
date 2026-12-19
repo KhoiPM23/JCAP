@@ -21,10 +21,19 @@ export const speakable = (text: string) => text.replace(/\{([^|}]+)\|[^}]+\}/g, 
 
 export const cardKey = (c: Pick<FlashcardCardItem, 'itemType' | 'itemId'>) => `${c.itemType}_${c.itemId}`;
 
+export type DailyMode = 'consolidate' | 'challenge';
+
+export function readDailyMode(query: URLSearchParams): DailyMode | undefined {
+  const value = query.get('dailyMode');
+  return value === 'consolidate' || value === 'challenge' ? value : undefined;
+}
+
 export interface StudyParams {
+  dailyMode?: DailyMode;
   isDemo: boolean;
   isDueReview: boolean;
   isBookmarkSource: boolean;
+  isRecommendation: boolean;
   isExtraPractice: boolean;
   studyMode: FlashcardStudyMode;
   topicId: number;
@@ -33,26 +42,30 @@ export interface StudyParams {
 }
 
 export function readStudyParams(topicId: string, contentType: string | undefined, query: URLSearchParams): StudyParams {
-  const isBookmarkSource = query.get('source') === 'bookmark';
+  const isRecommendation = topicId === 'recommendations';
+  const isBookmarkSource = !isRecommendation && query.get('source') === 'bookmark';
   const rawMode = query.get('studyMode')?.toLowerCase();
   // Thẻ đã lưu dùng đường dẫn /study/0/...?source=bookmark nên "0" chỉ là bộ mẫu khi không phải thẻ đã lưu
   const isDemo = topicId === 'demo' || (topicId === '0' && !isBookmarkSource);
   const isDueReview = topicId === 'due';
   const rawType = (contentType || query.get('type') || query.get('contentType') || '').toLowerCase();
   return {
+    dailyMode: isRecommendation ? readDailyMode(query) : undefined,
     isDemo,
     isDueReview,
     isBookmarkSource,
-    isExtraPractice: query.get('extraPractice') === 'true' || query.get('mode') === 'extra',
-    studyMode: rawMode === 'due' ? 'DueOnly' : rawMode === 'new' ? 'NewOnly' : 'All',
-    topicId: !isDemo && !isDueReview && !isBookmarkSource ? parseInt(topicId, 10) : 101,
-    contentType: rawType === 'grammar' ? 'Grammar' : rawType === 'mixed' ? 'Mixed' : 'Vocabulary',
-    sourceType: isDueReview ? 'DueReview' : isBookmarkSource ? 'Bookmark' : 'TopicSet',
+    isRecommendation,
+    isExtraPractice: !isRecommendation && (query.get('extraPractice') === 'true' || query.get('mode') === 'extra'),
+    studyMode: isRecommendation ? 'All' : rawMode === 'due' ? 'DueOnly' : rawMode === 'new' ? 'NewOnly' : 'All',
+    topicId: !isDemo && !isDueReview && !isBookmarkSource && !isRecommendation ? parseInt(topicId, 10) : 101,
+    contentType: isRecommendation || rawType === 'mixed' ? 'Mixed' : rawType === 'grammar' ? 'Grammar' : 'Vocabulary',
+    sourceType: isRecommendation ? 'Recommendation' : isDueReview ? 'DueReview' : isBookmarkSource ? 'Bookmark' : 'TopicSet',
   };
 }
 
 export function sessionModeLabel(p: StudyParams, miniRound: boolean): string {
   if (miniRound) return 'Ôn nhanh thẻ khó';
+  if (p.isRecommendation) return 'Ôn thẻ đề xuất';
   if (p.isExtraPractice) return 'Ôn thêm tự do';
   if (p.isDueReview || p.studyMode === 'DueOnly') return 'Ôn thẻ đến hạn';
   if (p.studyMode === 'NewOnly') return 'Học thẻ mới';

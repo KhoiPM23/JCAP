@@ -80,6 +80,83 @@ public class FlashcardQuizServiceTests
         return (vocab1, vocab2, grammar1);
     }
 
+
+    [Fact]
+    public async Task RecommendedQuizUpdatesOnlyAnsweredItemsAndSavesOnceOnRetry()
+    {
+        using var db = CreateInMemoryContext();
+        const string learner = "learner-quiz-1";
+        var (vocab1, vocab2, grammar) = await SeedEntitiesAsync(db);
+        var yesterday = DateTime.UtcNow.AddDays(-1);
+        db.FlashcardQuizAttemptItems.AddRange(
+            new FlashcardQuizAttemptItem { UserId = learner, VocabularyId = vocab1.Id, AnsweredAt = yesterday },
+            new FlashcardQuizAttemptItem { UserId = learner, GrammarId = grammar.Id, AnsweredAt = yesterday });
+        await db.SaveChangesAsync();
+        var service = new FlashcardQuizService(db, new DefaultLearningTopicLookup(db));
+        var request = new SubmitFlashcardQuizAttemptRequestDto
+        {
+            SourceType = FlashcardSessionSource.Recommendation,
+            ClientSubmissionId = Guid.NewGuid(),
+            Items =
+            [
+                new SubmitFlashcardQuizAttemptItemDto
+                {
+                    ItemId = vocab1.Id, QuestionType = "written", UserAnswer = "ĂN。", IsCorrect = false
+                },
+                new SubmitFlashcardQuizAttemptItemDto
+                {
+                    ItemId = vocab2.Id, QuestionType = "true_false", DisplayedPairing = vocab1.Meaning,
+                    UserAnswer = "TRUE", IsCorrect = true
+                },
+                new SubmitFlashcardQuizAttemptItemDto
+                {
+                    ItemId = grammar.Id, ItemType = FlashcardContentType.Grammar, QuestionType = "written", IsSkipped = true
+                },
+            ]
+        };
+
+        var response = await service.SubmitAttemptAsync(learner, request);
+        Assert.True(response.Success);
+        Assert.Equal(FlashcardSessionSource.Recommendation, response.Data!.SourceType);
+        Assert.Equal(1, response.Data.CorrectCount);
+        Assert.Equal(1, response.Data.WrongCount);
+        Assert.Equal(1, response.Data.SkippedCount);
+
+        request.Items[1].UserAnswer = "FALSE";
+        var retry = await service.SubmitAttemptAsync(learner, request);
+        Assert.Equal(response.Data.AttemptId, retry.Data!.AttemptId);
+        Assert.Single(await db.FlashcardQuizAttempts.ToListAsync());
+        Assert.Empty(await db.LearnerFlashcardProgresses.ToListAsync());
+
+        var recommendations = await new LearningRecommendationService(db).GetRecommendationsAsync(learner);
+        Assert.Equal(vocab2.Id, Assert.Single(recommendations.Vocabularies).Id);
+        Assert.Equal(grammar.Id, Assert.Single(recommendations.Grammars).Id);
+
+        var detail = await service.GetHistoryDetailAsync(learner, response.Data.AttemptId);
+        var booleanQuestion = detail.Data!.Items.Single(item => item.QuestionType == "true_false");
+        Assert.Equal("FALSE", booleanQuestion.CorrectAnswer);
+        Assert.Contains(vocab1.Meaning, booleanQuestion.PromptText);
+    }
+
+    [Fact]
+    public async Task RecommendedQuizRejectsRepeatedItemsAndMoreThanTenQuestions()
+    {
+        using var db = CreateInMemoryContext();
+        var (vocab, _, _) = await SeedEntitiesAsync(db);
+        var service = new FlashcardQuizService(db, new DefaultLearningTopicLookup(db));
+        var request = new SubmitFlashcardQuizAttemptRequestDto
+        {
+            SourceType = FlashcardSessionSource.Recommendation,
+            ClientSubmissionId = Guid.NewGuid(),
+            Items = [new() { ItemId = vocab.Id }, new() { ItemId = vocab.Id }]
+        };
+        Assert.False((await service.SubmitAttemptAsync("learner-quiz-1", request)).Success);
+
+        request.Items = Enumerable.Range(1, 11).Select(id => new SubmitFlashcardQuizAttemptItemDto { ItemId = id }).ToList();
+        Assert.False((await service.SubmitAttemptAsync("learner-quiz-1", request)).Success);
+        Assert.Empty(await db.FlashcardQuizAttempts.ToListAsync());
+    }
+
     [Fact]
     public async Task SubmitAttempt_And_GetHistoryAndDetail_WorkIndependentlyFromSrs()
     {

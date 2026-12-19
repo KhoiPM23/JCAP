@@ -7,7 +7,8 @@ namespace JCAP.Models
     {
         public int Id { get; set; }
         public string UserId { get; set; } = string.Empty;
-        public string SourceType { get; set; } = FlashcardSessionSource.TopicSet; // "TopicSet" | "Bookmark"
+        public string SourceType { get; set; } = FlashcardSessionSource.TopicSet;
+        public Guid? ClientSubmissionId { get; set; }
         public int? TopicId { get; set; }
         public string SetTitleSnapshot { get; set; } = string.Empty;
         public string ContentType { get; set; } = FlashcardContentType.Vocabulary; // "Vocabulary" | "Grammar" | "Mixed"

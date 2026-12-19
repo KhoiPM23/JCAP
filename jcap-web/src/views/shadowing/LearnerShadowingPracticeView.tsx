@@ -6,6 +6,7 @@ import { usePracticeViewport } from '../../hooks/usePracticeViewport';
 import { Badge as JBadge, Button as JButton, Icon as JIcon, IconButton as JIconButton, JlptBadge as JJlptBadge, Logo as JLogo } from '../../components/jcap';
 import type { ShadowingSentenceItem } from '../../types/shadowing';
 import { RoleSelectionModal } from '../../components/shadowing/RoleSelectionModal';
+import { SHADOWING_RECOMMENDATIONS_URL, shadowingRecommendationReturn } from '../../components/shadowing/library';
 import { AudioDeviceSettingsModal } from '../../components/shadowing/AudioDeviceSettingsModal';
 import RecordingBar from '../../components/shadowing/RecordingBar';
 import { describeDeviceStatus } from '../../utils/audioDevice';
@@ -28,15 +29,14 @@ export const LearnerShadowingPracticeView: React.FC = () => {
   const { id } = useParams<{ id?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
-  /**
-   * Mở từ trang Khám phá (?return=/explore?...): bấm "Xong"/"Quay lại" thì về lại đúng địa điểm trên bản đồ, nơi con dấu
-   * được cấp. Chỉ nhận đường dẫn nội bộ của Khám phá (không cho chuyển hướng ra ngoài).
-   */
   const returnParam = searchParams.get('return');
-  const returnTo =
-    returnParam && (returnParam.startsWith('/explore') || returnParam.startsWith('/roleplay/results'))
-      ? returnParam
-      : null;
+  const returnToRecommendations = shadowingRecommendationReturn(returnParam);
+  const returnToPlan = returnParam === '/learning/plan' ? returnParam : null;
+  const returnTo = returnToPlan ?? returnToRecommendations
+    ?? (returnParam?.startsWith('/explore') || returnParam?.startsWith('/roleplay/results') ? returnParam : null);
+  const backLabel = returnToPlan ? 'Quay lại kế hoạch học' : returnToRecommendations ? 'Quay lại Đề xuất luyện tập'
+    : returnParam?.startsWith('/roleplay/results') ? 'Quay lại Kết quả hội thoại'
+    : returnTo ? 'Quay lại Khám phá' : 'Quay lại Thư viện Shadowing';
   const initialLevel = (searchParams.get('level')?.toUpperCase() as 'N5' | 'N4' | 'N3') || 'N4';
   const [selectedLevel, setSelectedLevel] = useState<'N5' | 'N4' | 'N3'>(initialLevel);
   const roleParam = (searchParams.get('role')?.toUpperCase() as 'A' | 'B') || 'A';
@@ -187,7 +187,7 @@ export const LearnerShadowingPracticeView: React.FC = () => {
             onClick={handleBackToDialogueList}
             className="bg-ai text-white px-5 py-2 rounded-full font-bold text-xs hover:bg-ai-hover cursor-pointer"
           >
-            {returnTo ? 'Quay lại Khám phá' : 'Quay lại Thư viện Shadowing'}
+            {backLabel}
           </button>
         </div>
       </div>
@@ -304,7 +304,7 @@ export const LearnerShadowingPracticeView: React.FC = () => {
 
       {/* Thanh trên: logo, đường dẫn (kịch bản › bài), cấp độ của bài, cài đặt âm thanh */}
       <header className="jx-rm-bar">
-        {mobile ? <JIconButton icon="arrow_back" label="Quay lại" onClick={handleBackToDialogueList} /> : <Link to={returnTo ?? '/shadowing'} aria-label="JCAP, về thư viện Shadowing" className="flex-none">
+        {mobile ? <JIconButton icon="arrow_back" label="Quay lại" onClick={handleBackToDialogueList} /> : <Link to={returnTo ?? '/shadowing'} aria-label={backLabel} className="flex-none">
           <JLogo size={28} withName={false} />
         </Link>}
         <span className="jx-rm-div" aria-hidden="true" />
@@ -1170,12 +1170,23 @@ export const LearnerShadowingPracticeView: React.FC = () => {
                 Đổi sang vai ({opponentRole})
               </button>
             </div>
-            <button
-              onClick={handleBackToDialogueList}
-              className="w-full sm:w-auto text-xs font-extrabold text-white bg-ai hover:bg-ai-hover px-6 py-2.5 rounded-xl shadow-xs transition-all cursor-pointer"
-            >
-              Xong
-            </button>
+            <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
+              {historySaveState === 'saved' && (
+                <Link
+                  to={returnToRecommendations ?? SHADOWING_RECOMMENDATIONS_URL}
+                  onClick={stopAllAudio}
+                  className="flex min-h-11 flex-1 items-center justify-center rounded-xl border border-line px-3 text-center text-xs font-bold text-ai no-underline hover:bg-ai-soft sm:flex-initial"
+                >
+                  Xem lịch học
+                </Link>
+              )}
+              <button
+                onClick={handleBackToDialogueList}
+                className="min-h-11 flex-1 rounded-xl bg-ai px-6 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-ai-hover sm:flex-initial"
+              >
+                Xong
+              </button>
+            </div>
           </div>
         </div>
       </div>

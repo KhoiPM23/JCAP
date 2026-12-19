@@ -60,6 +60,7 @@ public sealed class AdaptiveScenarioRecommendationDto
 public sealed class AdaptiveShadowingRecommendationDto
 {
     public int DialogueId { get; set; }
+    public string Title { get; set; } = string.Empty;
     public int MatchScore { get; set; }
     public string ReasonVi { get; set; } = string.Empty;
 }

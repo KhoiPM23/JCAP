@@ -782,28 +782,31 @@ public class ScenarioService : IScenarioService
                     existingConfig.Status = "Published";
                     existingConfig.UpdatedAt = DateTime.UtcNow;
 
-                    // Update Missions in-place to preserve IDs and avoid FK constraint errors
+                    // Update existing Missions by exact ID (never reuse a deleted/unmatched mission's ID for a new mission,
+                    // which would both overwrite newly added missions when reordered and corrupt historical/in-progress sessions).
                     var existingMissions = existingConfig.Missions.ToList();
                     var incomingMissions = (levelDto.Missions ?? [])
                         .Where(m => !string.IsNullOrWhiteSpace(m.Content))
                         .ToList();
 
                     var handledExistingMissionIds = new HashSet<int>();
-                    int order = 1;
 
-                    foreach (var mDto in incomingMissions)
+                    for (int idx = 0; idx < incomingMissions.Count; idx++)
                     {
+                        var mDto = incomingMissions[idx];
+                        int normalizedOrder = mDto.Order > 0 ? mDto.Order : idx + 1;
+
                         Mission? mission = null;
                         if (mDto.Id.HasValue && mDto.Id.Value > 0)
                         {
-                            mission = existingMissions.FirstOrDefault(m => m.Id == mDto.Id.Value);
+                            mission = existingMissions.FirstOrDefault(m =>
+                                m.Id == mDto.Id.Value && !handledExistingMissionIds.Contains(m.Id));
                         }
-                        mission ??= existingMissions.FirstOrDefault(m => !handledExistingMissionIds.Contains(m.Id));
 
                         var criteria = new MissionCompletionCriteria
                         {
                             Intent = string.IsNullOrWhiteSpace(mDto.Intent) ? "CompleteMission" : mDto.Intent,
-                            Target = string.IsNullOrWhiteSpace(mDto.Target) ? mDto.Content : mDto.Target,
+                            Target = string.IsNullOrWhiteSpace(mDto.Target) ? mDto.Content.Trim() : mDto.Target.Trim(),
                             Conditions = mDto.Conditions ?? []
                         };
 
@@ -812,7 +815,7 @@ public class ScenarioService : IScenarioService
                             handledExistingMissionIds.Add(mission.Id);
                             mission.IsActive = true;
                             mission.Content = mDto.Content.Trim();
-                            mission.Order = mDto.Order > 0 ? mDto.Order : order++;
+                            mission.Order = normalizedOrder;
                             mission.CompletionCriteriaJson = JsonSerializer.Serialize(criteria, CriteriaJsonOptions);
                         }
                         else
@@ -822,14 +825,14 @@ public class ScenarioService : IScenarioService
                                 ScenarioLevelConfigurationId = existingConfig.Id,
                                 IsActive = true,
                                 Content = mDto.Content.Trim(),
-                                Order = mDto.Order > 0 ? mDto.Order : order++,
+                                Order = normalizedOrder,
                                 CompletionCriteriaJson = JsonSerializer.Serialize(criteria, CriteriaJsonOptions)
                             });
                         }
                     }
 
                     // Soft delete (deactivate) existing missions that are no longer in the updated list
-                    // This preserves all learner historical sessions, evaluations, and results in the database
+                    // This preserves all learner historical sessions, active in-progress sessions, evaluations, and results
                     var missionsToDeactivate = existingMissions.Where(m => !handledExistingMissionIds.Contains(m.Id)).ToList();
                     foreach (var missionToDeactivate in missionsToDeactivate)
                     {

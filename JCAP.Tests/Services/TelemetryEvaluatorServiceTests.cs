@@ -602,7 +602,9 @@ namespace JCAP.Tests.Services
         [Fact]
         public void DeriveDynamicJlptLevel_MatchesProfileThresholds()
         {
-            Assert.Equal(("N3", "N3 (Thành thạo)"), TelemetryEvaluatorService.DeriveDynamicJlptDetails(1.3, 82.0, 0));
+            Assert.Equal(("N3", "N3 (Thành thạo)"), TelemetryEvaluatorService.DeriveDynamicJlptDetails(1.9, 89.0, 0));
+            Assert.Equal(("N3", "N3 (Vững)"), TelemetryEvaluatorService.DeriveDynamicJlptDetails(1.3, 82.0, 0));
+            Assert.Equal(("N3", "N3 (Cơ bản)"), TelemetryEvaluatorService.DeriveDynamicJlptDetails(0.95, 77.0, 0));
             Assert.Equal(("N4", "N4 (Vững)"), TelemetryEvaluatorService.DeriveDynamicJlptDetails(0.6, 74.0, 0));
             Assert.Equal(("N4", "N4 (Cơ bản)"), TelemetryEvaluatorService.DeriveDynamicJlptDetails(0.1, 64.0, 1));
             Assert.Equal(("N5", "N5 (Vững)"), TelemetryEvaluatorService.DeriveDynamicJlptDetails(-0.2, 56.0, 0));

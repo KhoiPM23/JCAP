@@ -287,10 +287,10 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                     $"Bạn đã dùng hết hạn ngạch token của {plan.Name} trong chu kỳ này. Công tắc tự dùng Credit nạp thêm đang tắt — hãy chờ hồi phục hoặc bật công tắc trong mục Gói & Hạn mức (cần tối thiểu {MinCreditRequiredForTurn} credit) để tiếp tục.");
             }
 
-            if (user.CreditBalance < MinCreditRequiredForTurn)
+            if (user.CreditBalance <= 0)
             {
                 return (0, true,
-                    $"Token gói tháng đã hết và số dư Credit dự phòng không đủ (hiện có {user.CreditBalance} credit, cần tối thiểu {MinCreditRequiredForTurn} credit). Vui lòng chờ hạn ngạch hồi phục hoặc nạp thêm Credit để trò chuyện.");
+                    $"Token gói tháng đã hết và số dư Credit dự phòng đã về 0. Vui lòng chờ hạn ngạch hồi phục hoặc nạp thêm Credit để trò chuyện.");
             }
 
             if (user.CreditBalance <= LowCreditWarningThreshold)
@@ -302,11 +302,11 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             return (0, true, null);
         }
 
-        // Không có gói tháng -> chỉ dùng CreditBalance (yêu cầu tối thiểu 5 credits)
-        if (user.CreditBalance < MinCreditRequiredForTurn)
+        // Không có gói tháng -> chỉ chặn khi CreditBalance <= 0; từ 1..5 xu vẫn cho nói kèm cảnh báo sắp hết
+        if (user.CreditBalance <= 0)
         {
             return (null, false,
-                $"Bạn chưa có đủ Credit để trò chuyện (hiện có {user.CreditBalance} xu, cần tối thiểu {MinCreditRequiredForTurn} xu). Vui lòng nạp thêm Credit hoặc đăng ký Gói tháng để bắt đầu hội thoại.");
+                "Bạn đã hết Credit (0 xu). Vui lòng nạp thêm Credit hoặc đăng ký Gói tháng để tiếp tục hội thoại.");
         }
 
         if (user.CreditBalance <= LowCreditWarningThreshold)

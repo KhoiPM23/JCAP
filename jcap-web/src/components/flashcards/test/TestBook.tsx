@@ -7,7 +7,7 @@ import { Button, Modal } from '../../jcap';
 import { typeLabel } from '../bookLogic';
 import { edgeTabs } from '../edgeTabs';
 import { FlashcardBook, PageMessage, PageSkeleton } from '../FlashcardBook';
-import { SAVED_STUDY_URL, bookUrl } from '../paths';
+import { RECOMMENDATION_STUDY_URL, SAVED_STUDY_URL, bookUrl } from '../paths';
 import { speakJa } from '../speech';
 import { AnswerSheet, TestQuestion } from './TestDoing';
 import { PER_PAGE, TestReview, TestScore, type ReviewFilter } from './TestResult';
@@ -32,8 +32,13 @@ export const TestBook: React.FC<{ topicId: string; contentType: string; savedCou
 
   const set = { topicId: source.isDemo ? ('demo' as const) : source.topicId, contentType: source.contentType };
   const fromState = (location.state as { from?: string } | null)?.from;
-  const back = fromState ?? (source.isBookmark ? '/flashcards/bookmarks' : source.isDemo ? '/flashcards' : bookUrl({ topic: set }));
-  const typeText = source.isBookmark ? 'Kho cá nhân' : typeLabel(source.contentType);
+  const fromPlan = query.get('from') === 'plan' || query.get('from') === 'plan-notebook';
+  const planReturn = query.get('from') === 'plan-notebook' ? '/learning/plan?tab=notebook' : '/learning/plan';
+  const back = fromState ?? (fromPlan ? planReturn : source.isRecommendation
+    ? '/learning/recommendations'
+    : source.isBookmark ? '/flashcards/bookmarks' : source.isDemo ? '/flashcards' : bookUrl({ topic: set }));
+  const backLabel = fromPlan ? 'Về kế hoạch học' : source.isRecommendation ? 'Về trang đề xuất' : 'Về sổ từ vựng';
+  const typeText = source.isRecommendation ? 'Thẻ đề xuất' : source.isBookmark ? 'Kho cá nhân' : typeLabel(source.contentType);
   const doing = test.phase === 'testing' && test.questions.length > 0;
   const total = test.questions.length;
   const index = Math.min(current, Math.max(0, total - 1));
@@ -117,9 +122,9 @@ export const TestBook: React.FC<{ topicId: string; contentType: string; savedCou
         </Button>
       </PageMessage>
     ) : (
-      <PageMessage big icon="inbox" title="Chưa có thẻ nào để kiểm tra" text={source.isBookmark ? 'Lưu vài thẻ rồi quay lại làm bài.' : 'Bộ này chưa có thẻ.'}>
+      <PageMessage big icon="inbox" title="Chưa có thẻ nào để kiểm tra" text={source.focus || source.selectedCards ? 'Các mục đã được ôn hoặc không còn trong sổ tra lỗi.' : source.isRecommendation ? 'Các mục cần ôn sẽ xuất hiện sau khi bạn luyện tập.' : source.isBookmark ? 'Lưu vài thẻ rồi quay lại làm bài.' : 'Bộ này chưa có thẻ.'}>
         <Button variant="primary" icon="menu_book" onClick={() => navigate(back)}>
-          Về sổ từ vựng
+          {backLabel}
         </Button>
       </PageMessage>
     );
@@ -135,7 +140,9 @@ export const TestBook: React.FC<{ topicId: string; contentType: string; savedCou
         test={test}
         typeText={typeText}
         demo={source.isDemo}
-        onStudy={() => navigate(source.isBookmark ? SAVED_STUDY_URL : `/flashcards/study/${set.topicId}/${source.contentType.toLowerCase()}`, { state: { from: back } })}
+        onStudy={() => navigate(source.isRecommendation ? RECOMMENDATION_STUDY_URL : source.isBookmark
+          ? SAVED_STUDY_URL
+          : `/flashcards/study/${set.topicId}/${source.contentType.toLowerCase()}`, { state: { from: back } })}
         onHistory={() => navigate('/flashcards/test/history')}
       />
     );
@@ -161,8 +168,8 @@ export const TestBook: React.FC<{ topicId: string; contentType: string; savedCou
       turnBack={doing && index > 0 ? { label: `Về câu ${index}`, onClick: () => goTo(index - 1) } : undefined}
       strip={
         <div className="strip kt">
-          <Button size="sm" icon="arrow_back" aria-label={doing ? 'Thoát bài' : 'Về sổ từ vựng'} onClick={() => leave(back)}>
-            {phone ? undefined : doing ? 'Thoát bài' : 'Về sổ từ vựng'}
+          <Button size="sm" icon="arrow_back" aria-label={doing ? 'Thoát bài' : backLabel} onClick={() => leave(back)}>
+            {phone ? undefined : doing ? 'Thoát bài' : backLabel}
           </Button>
           <ol className="ksteps" aria-label="Các bước kiểm tra">
             {['Thiết lập', 'Làm bài', 'Kết quả'].map((label, i) => (

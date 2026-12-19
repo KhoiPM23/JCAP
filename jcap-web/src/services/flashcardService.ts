@@ -1,5 +1,6 @@
 import type {
   FlashcardContentType,
+  FlashcardCardItem,
   FlashcardQuota,
   FlashcardSetSummary,
   FlashcardSetDetail,
@@ -60,6 +61,22 @@ class FlashcardService {
   // ============================================================
   // 1. Quota & Credit Unlocking
   // ============================================================
+
+  public async getRecommendedQuizCards(signal?: AbortSignal, focus?: { kind: string; id: number }, cards?: string[], dailyMode?: string): Promise<{ success: boolean; data?: FlashcardCardItem[]; message?: string }> {
+    try {
+      const params = new URLSearchParams(focus ? { focusKind: focus.kind, focusId: String(focus.id) } : {});
+      if (dailyMode) params.set('dailyMode', dailyMode);
+      cards?.forEach(card => params.append('card', card));
+      const query = params.size > 0 ? `?${params}` : '';
+      const response = await fetch(`${BASE_URL}/recommendation-cards${query}`, { headers: this.getHeaders(), signal });
+      const json = await response.json().catch(() => null);
+      return response.ok
+        ? this.unwrapResponse<FlashcardCardItem[]>(json)
+        : { success: false, message: json?.message || 'Không tải được thẻ cho bài quiz đề xuất.' };
+    } catch {
+      return { success: false, message: 'Không kết nối được máy chủ để tải thẻ cho bài quiz.' };
+    }
+  }
 
   public async getDailyQuota(): Promise<{ success: boolean; data?: FlashcardQuota; message?: string }> {
     try {
