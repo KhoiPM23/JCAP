@@ -3,7 +3,7 @@ import { getPracticePrefs } from '../utils/practicePrefs';
 import { shadowingService } from '../services/shadowingService';
 import { shadowingStorageService } from '../services/shadowingStorageService';
 import type { ShadowingDialogueDetail, ShadowingSentenceItem, ShadowingSentencePracticeResult, ShadowingAudioEvaluationResult, ShadowingDiffToken, ShadowingFluencyMetrics } from '../types/shadowing';
-import { voicevoxService, type VoiceOption } from '../services/voicevoxService';
+import { voicevoxService, DEFAULT_VOICE_ID, type VoiceOption } from '../services/voicevoxService';
 import { audioMetricsService, measureRecordedBlob, type AudioQualityMetrics, type AudioGateStatus } from '../services/audioMetricsService';
 import { INPUT_DEVICE_STORAGE_KEY, INPUT_LABEL_STORAGE_KEY, OUTPUT_DEVICE_STORAGE_KEY, applyOutputDevice, describeDeviceStatus, describeMicError, filterSelectableDevices, newlyConnected, normalizeDeviceId } from '../utils/audioDevice';
 import { PREROLL_MS, WarmMic, isMicPermissionGranted } from '../utils/warmMic';
@@ -273,7 +273,7 @@ export function useShadowingSession(options: UseShadowingSessionOptions) {
 
   // VOICEVOX TTS Integration
   const [availableVoices, setAvailableVoices] = useState<VoiceOption[]>([]);
-  const initialSavedVoiceId = Number(localStorage.getItem('jcap_voicevox_selected_id')) || 3;
+  const initialSavedVoiceId = Number(localStorage.getItem('jcap_voicevox_selected_id')) || DEFAULT_VOICE_ID;
   const [selectedVoiceVoxId, setSelectedVoiceVoxId] = useState<number>(initialSavedVoiceId);
   const selectedVoiceVoxIdRef = useRef<number>(initialSavedVoiceId);
 

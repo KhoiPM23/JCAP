@@ -49,9 +49,6 @@ export const PlacementTestInvitationModal: React.FC<PlacementTestInvitationModal
       aria-labelledby="placement-invite-title"
     >
       <div className="w-full max-w-[460px] overflow-hidden rounded-2xl border border-line bg-paper-50 shadow-2xl">
-        {/* Dải màu nhấn mực đậm */}
-        <div className="h-1.5 w-full bg-[var(--sumi)]" />
-
         <div className="p-6 sm:p-7 space-y-5">
           <div className="space-y-2.5">
             <h2
