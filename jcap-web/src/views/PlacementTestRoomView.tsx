@@ -1229,14 +1229,11 @@ export const PlacementTestRoomView: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Huy hiệu trình độ ước tính */}
-                <div className="shrink-0 rounded-xl border border-[var(--line)] bg-[var(--ai-soft)] px-4 py-2.5 text-center">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--ai)]">
-                    Trình độ
-                  </div>
-                  <div className="text-2xl font-extrabold leading-tight tabular-nums text-[var(--ai)]">
+                {/* Huy hiệu trình độ ước tính (chỉ hiển thị N5/N4/N3 gọn đẹp) */}
+                <div className="flex min-w-[60px] shrink-0 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--ai-soft)] px-4 py-2.5 text-center">
+                  <span className="text-2xl font-extrabold leading-none tabular-nums text-[var(--ai)]">
                     {finalResult.initialEstimatedLevel}
-                  </div>
+                  </span>
                 </div>
               </div>
 
@@ -1322,7 +1319,8 @@ export const PlacementTestRoomView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('/')}
-                  className="rounded-lg bg-[var(--ai)] px-5 py-2 text-xs font-bold text-[var(--on-ai)] hover:bg-[var(--ai-hover)] transition cursor-pointer active:scale-95"
+                  className="so-btn pri"
+                  style={{ height: 38, borderRadius: 8, paddingInline: 20, fontSize: 12, fontWeight: 700 }}
                 >
                   Về trang chủ
                 </button>
