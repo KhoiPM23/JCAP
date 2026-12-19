@@ -164,6 +164,9 @@ export interface StudyPlanAdjustment {
 }
 
 export interface StudyPlanDashboard {
+  streak?: number;
+  weeklyActivities?: { kind: StudyKind; units: number; seconds: number }[];
+  activitySeconds?: Record<string, number>;
   suggestedLevel?: StudyLevel;
   today: string;
   currentWeek: string;

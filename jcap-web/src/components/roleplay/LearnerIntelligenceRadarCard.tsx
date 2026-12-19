@@ -1859,7 +1859,7 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
         {/* ===================================================================== */}
         {/* 4. GỢI Ý LUYỆN TẬP TIẾP THEO (CHỐNG TRÀN & CỐ ĐỊNH CHIỀU CAO)         */}
         {/* ===================================================================== */}
-        {adaptiveRecommendations.length > 0 && (
+        {(adaptiveRecommendations.length > 0 || !!adaptiveContext?.recommendedShadowings?.length) && (
           <div className="pt-6 border-t border-[var(--line)]">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
               <div className="flex items-start gap-3">
@@ -1871,7 +1871,7 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
                     Gợi ý luyện tập tiếp theo
                   </h4>
                   <p className="mt-0.5 text-xs text-[var(--sumi-muted)] leading-relaxed">
-                    3 tình huống phù hợp với năng lực hiện tại.
+                    Hội thoại và Shadowing phù hợp với năng lực hiện tại.
                   </p>
                 </div>
               </div>
@@ -1894,6 +1894,13 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
               </div>
             </div>
 
+            {!!adaptiveContext?.recommendedShadowings?.length && <ul className="mb-4 grid gap-2">
+              {adaptiveContext.recommendedShadowings.slice(0, 3).map(item => <li key={item.dialogueId}>
+                <Link className="block rounded-xl border border-teal-200 bg-teal-50 p-3 text-teal-900" to={'/shadowing/dialogues/' + item.dialogueId}>
+                  <strong>Shadowing · {item.title}</strong> · {item.reasonVi}
+                </Link>
+              </li>)}
+            </ul>}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
               {adaptiveRecommendations.map((item) => (
                 <div

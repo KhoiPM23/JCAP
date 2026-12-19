@@ -24,7 +24,9 @@ public sealed record StudyPlanDashboard(
     DateOnly CurrentWeek,
     StudyPlanPreferences? Preferences,
     List<DateOnly> AvailableWeeks,
-    StudyPlanWeekDto? Week, string SuggestedLevel = "N5");
+    StudyPlanWeekDto? Week, string SuggestedLevel = "N5", int Streak = 0, Dictionary<DateOnly, int>? ActivitySeconds = null, List<StudyActivityTotal>? WeeklyActivities = null);
+
+public sealed record StudyActivityTotal(string Kind, int Units, int Seconds);
 
 public sealed record StudyPlanPreferences(
     Guid Revision,

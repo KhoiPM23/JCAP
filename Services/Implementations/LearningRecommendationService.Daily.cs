@@ -115,9 +115,10 @@ public sealed partial class LearningRecommendationService
             _ => false
         };
         if (!visible) return false;
+        var dayKey = RecommendationDay(now);
         if (taskId.HasValue)
         {
-            var day = RecommendationDay(now);
+            var day = dayKey;
             var monday = day.AddDays(-(((int)day.DayOfWeek + 6) % 7));
             var task = await db.LearnerStudyTasks.SingleOrDefaultAsync(t => t.Id == taskId && t.Kind == kind
                 && t.ContentId == id && t.SkippedAt == null && !t.Changes.Any(c => c.Action == "carried-out")
@@ -125,24 +126,27 @@ public sealed partial class LearningRecommendationService
                     db.LearnerStudyPlans.Any(p => p.Id == w.PlanId && p.UserId == userId &&
                         (p.PausedThrough == null || p.PausedThrough < day))), ct);
             if (task == null) return false;
-            if (task.CompletedAt.HasValue) return true;
-            task.CompletedAt = now.UtcDateTime;
-            task.EvidenceKey = $"reading:{kind}:{id}:{now.UtcDateTime.Ticks}";
+            task.CompletedAt ??= now.UtcDateTime;
+            task.EvidenceKey ??= $"reading:{kind}:{id}:{now.UtcDateTime.Ticks}";
         }
+        var reading = await db.StudyReadingDays.FindAsync([userId, dayKey, kind, id], ct);
+        if (reading == null) db.StudyReadingDays.Add(new() { UserId = userId, Day = dayKey, Kind = kind, ContentId = id });
         var row = await db.ContentStudies.FindAsync([userId, kind, id], ct);
         if (row == null)
         {
             row = new() { UserId = userId, Kind = kind, ContentId = id, StudiedAt = now.UtcDateTime };
             db.ContentStudies.Add(row);
         }
-        else if (row.StudiedAt < now.UtcDateTime) row.StudiedAt = now.UtcDateTime;
+        else if (row.StudiedAt < dayKey.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc).AddHours(-7)) row.StudiedAt = now.UtcDateTime;
         try { await db.SaveChangesAsync(ct); }
         catch (DbUpdateException ex) when (IsUniqueConflict(ex))
         {
             db.Entry(row).State = EntityState.Detached;
             await db.ContentStudies.Where(s => s.UserId == userId && s.Kind == kind && s.ContentId == id && s.StudiedAt < now.UtcDateTime)
                 .ExecuteUpdateAsync(u => u.SetProperty(s => s.StudiedAt, now.UtcDateTime), ct);
-            if (taskId.HasValue) await db.SaveChangesAsync(ct);
+            if (reading == null && await db.StudyReadingDays.AsNoTracking().AnyAsync(r => r.UserId == userId && r.Day == dayKey && r.Kind == kind && r.ContentId == id, ct))
+                db.Entry(db.StudyReadingDays.Local.Single(r => r.UserId == userId && r.Day == dayKey && r.Kind == kind && r.ContentId == id)).State = EntityState.Detached;
+            await db.SaveChangesAsync(ct);
         }
         return true;
     }

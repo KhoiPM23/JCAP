@@ -1316,6 +1316,7 @@ public class AdaptiveProfileService : IAdaptiveProfileService
                     Dto = new AdaptiveShadowingRecommendationDto
                     {
                         DialogueId = d.Id,
+                        Title = d.Title ?? string.Empty,
                         MatchScore = matchScore,
                         ReasonVi = fallbackReason
                     }

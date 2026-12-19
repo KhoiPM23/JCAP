@@ -1177,7 +1177,7 @@ export const LearnerShadowingPracticeView: React.FC = () => {
                   onClick={stopAllAudio}
                   className="flex min-h-11 flex-1 items-center justify-center rounded-xl border border-line px-3 text-center text-xs font-bold text-ai no-underline hover:bg-ai-soft sm:flex-initial"
                 >
-                  Xem bài đề xuất
+                  Xem lịch học
                 </Link>
               )}
               <button
