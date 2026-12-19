@@ -324,7 +324,7 @@ export const LearnerProfileView: React.FC = () => {
                       </div>
                       <div>
                         <span className="block text-[11px] font-semibold uppercase tracking-wide text-sumi-muted">
-                          {latestReassessLevel ? 'Đánh giá nâng trình gần nhất' : 'Độ tin cậy / Điểm'}
+                          {latestReassessLevel ? 'Đánh giá lại trình độ gần nhất' : 'Độ tin cậy / Điểm'}
                         </span>
                         <span className="mt-0.5 block text-sm font-bold text-sumi">
                           {latestReassessLevel
@@ -359,9 +359,9 @@ export const LearnerProfileView: React.FC = () => {
                         <span className={`font-bold ${isReassessUnlocked ? 'text-emerald-800' : 'text-sumi'}`}>
                           {isReassessUnlocked
                             ? progress.unlockReason === 'Sessions'
-                              ? 'Đã mở khóa Đánh giá nâng trình (đủ số phiên hội thoại)'
-                              : 'Đã mở khóa Đánh giá nâng trình (đủ thời gian chờ)'
-                            : 'Tiến độ mở khóa Đánh giá nâng trình'}
+                              ? 'Đã mở khóa Đánh giá lại trình độ (đủ số phiên hội thoại)'
+                              : 'Đã mở khóa Đánh giá lại trình độ (đủ thời gian chờ)'
+                            : 'Tiến độ mở khóa Đánh giá lại trình độ'}
                         </span>
                         <span className="font-mono font-bold text-sumi-muted">
                           {progress.standardSessionsSinceLastOfficial}/{progress.requiredStandardSessions} phiên hội thoại
@@ -377,7 +377,7 @@ export const LearnerProfileView: React.FC = () => {
                       </div>
                       <p className="m-0 mt-1.5 text-[11px] text-sumi-muted">
                         {isReassessUnlocked
-                          ? 'Bài Đánh giá nâng trình lưu cột mốc tiến bộ chính thức mà không ghi đè mốc đầu vào hay hồ sơ thích ứng.'
+                          ? 'Bài Đánh giá lại trình độ lưu cột mốc tiến bộ chính thức mà không ghi đè mốc đầu vào hay hồ sơ thích ứng.'
                           : `Hoàn thành thêm ${Math.max(0, progress.requiredStandardSessions - progress.standardSessionsSinceLastOfficial)} phiên hội thoại thường hoặc tự mở khóa sau ${progress.daysRemaining} ngày nữa.`}
                       </p>
                     </div>
@@ -414,12 +414,12 @@ export const LearnerProfileView: React.FC = () => {
                           disabled={!isReassessUnlocked}
                           title={
                             isReassessUnlocked
-                              ? 'Thực hiện bài Đánh giá nâng trình chính thức'
+                              ? 'Thực hiện bài Đánh giá lại trình độ chính thức'
                               : `Cần hoàn thành ${progress?.requiredStandardSessions ?? 3} phiên hội thoại thường hoặc đợi ${progress?.daysRemaining ?? 14} ngày`
                           }
                           onClick={() => navigate('/placement-test?reset=1&mode=LevelUpReassessment')}
                         >
-                          Đánh giá nâng trình
+                          Đánh giá lại trình độ
                         </Button>
                         <Button
                           variant="secondary"
@@ -439,7 +439,7 @@ export const LearnerProfileView: React.FC = () => {
                     )}
 
                     <Button variant="ghost" size="sm" icon="history" onClick={() => navigate('/placement-test/history')}>
-                      Xem lịch sử xếp lớp
+                      Xem lịch sử đánh giá
                     </Button>
                   </div>
 

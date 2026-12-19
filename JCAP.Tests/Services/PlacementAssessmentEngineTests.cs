@@ -908,7 +908,64 @@ namespace JCAP.Tests.Services
             Assert.Contains("です・ます", n5Directive);
             Assert.Contains("でございます", n5Directive);
             Assert.Contains("あいにく", n5Directive);
-            Assert.Contains("<= 85 ký tự", n5Directive);
+            Assert.Contains("本日", n5Directive);
+            Assert.Contains("確認いたしました", n5Directive);
+            Assert.Contains("<= 75 ký tự", n5Directive);
+        }
+
+        [Fact]
+        public void BuildDifficultyStyleDirective_N4_ForbidsStiffHonjitsuBoilerplate()
+        {
+            var n4Directive = PlacementAssessmentEngine.BuildDifficultyStyleDirective("N4");
+
+            Assert.Contains("<= 95 ký tự", n4Directive);
+            Assert.Contains("本日", n4Directive);
+            Assert.Contains("確認いたしました", n4Directive);
+        }
+
+        [Theory]
+        [InlineData("ミンです", "N5")]
+        [InlineData("ミンと申します", "N5")]
+        [InlineData("チェックインをお願いします。ミンと申します。", "N5")]
+        [InlineData("ほかの部屋はありますか？", "N5")]
+        [InlineData("今日から3泊予約したミンと申します。チェックインをお願いします。", "N4")]
+        [InlineData("エレベーターの隣はちょっとうるさいですから、静かな部屋に変えてもらえませんか。", "N4")]
+        [InlineData("本日3泊で予約しているミンと申します。予約時に静かな部屋をお願いしたんですが、確認していただけますか。", "N3")]
+        public void ResolveEffectiveReplyBand_MatchesIncomingUtteranceImmediately(string utterance, string expectedBand)
+        {
+            var state = new PlacementAssessmentState
+            {
+                CurrentEvent = "EVT-01",
+                CurrentDifficultyBand = "N4"
+            };
+
+            var resolved = PlacementAssessmentEngine.ResolveEffectiveReplyBand(state, utterance);
+
+            Assert.Equal(expectedBand, resolved);
+        }
+
+        [Theory]
+        [InlineData("ミンです")]
+        [InlineData("ミンと申します")]
+        public void BuildPrompts_Evt01_SimpleOrMoushimasuUtterance_EnforcesShortN5ReplyWithoutHonjitsu(string utterance)
+        {
+            var state = new PlacementAssessmentState
+            {
+                CurrentEvent = "EVT-01",
+                CurrentDifficultyBand = "N4"
+            };
+
+            var replyBand = PlacementAssessmentEngine.ResolveEffectiveReplyBand(state, utterance);
+            var systemPrompt = PlacementAssessmentEngine.BuildSystemInstruction(state, "Minh", replyBand);
+            var userPrompt = PlacementAssessmentEngine.BuildUserPrompt(state, utterance, replyBand);
+
+            Assert.Equal("N5", replyBand);
+            Assert.Contains("bậc độ khó mục tiêu hiện tại (N5)", systemPrompt);
+            Assert.Contains("CẤM 「本日」「本日は」「確認いたしました」", systemPrompt);
+            Assert.Contains("Bậc độ khó phản hồi mục tiêu của AI cho lượt này: N5", userPrompt);
+            Assert.Contains("<= 75 ký tự", userPrompt);
+            Assert.Contains("CẤM 「本日は」「確認いたしました」", userPrompt);
+            Assert.DoesNotContain("エレベーターのすぐ隣/近くのため音が気になる場合も", userPrompt);
         }
     }
 }

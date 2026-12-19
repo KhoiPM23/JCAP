@@ -30,7 +30,7 @@ import type {
 
 const getModeBadgeMeta = (mode?: PlacementAssessmentMode | string | null) => {
   if (mode === 'LevelUpReassessment') {
-    return { label: 'Đánh giá nâng trình', cls: 'bg-emerald-100 text-emerald-800 border border-emerald-200' };
+    return { label: 'Đánh giá lại trình độ', cls: 'bg-emerald-100 text-emerald-800 border border-emerald-200' };
   }
   if (mode === 'PracticeRetake') {
     return { label: 'Luyện lại', cls: 'bg-amber-100 text-amber-800 border border-amber-200' };
@@ -763,7 +763,7 @@ export const PlacementTestRoomView: React.FC = () => {
               )}
               {assessmentMode === 'LevelUpReassessment' && (
                 <span className={`hidden sm:inline-flex shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap ${getModeBadgeMeta(assessmentMode).cls}`}>
-                  Đánh giá nâng trình
+                  Đánh giá lại trình độ
                 </span>
               )}
             </div>
@@ -938,7 +938,7 @@ export const PlacementTestRoomView: React.FC = () => {
                       onClick={() => navigate('/placement-test/history')}
                       className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--danger)]/30 bg-[var(--paper-50)] px-3 py-1.5 text-xs font-bold text-[var(--danger)] hover:opacity-90 cursor-pointer"
                     >
-                      <span>📜 Xem lịch sử xếp lớp</span>
+                      <span>📜 Xem lịch sử đánh giá</span>
                     </button>
                     <button
                       type="button"

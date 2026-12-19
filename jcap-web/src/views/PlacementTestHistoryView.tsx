@@ -172,12 +172,12 @@ export const PlacementTestHistoryView: React.FC = () => {
                 className="inline-flex items-center gap-2 rounded-xl bg-[var(--ai)] px-4 py-2.5 text-sm font-bold text-[var(--on-ai)] shadow-sm hover:bg-[var(--ai-hover)] transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
                 title={
                   ptStatus?.reassessmentProgress?.isReassessmentUnlocked
-                    ? 'Thực hiện Đánh giá nâng trình chính thức'
+                    ? 'Thực hiện Đánh giá lại trình độ chính thức'
                     : `Cần ${ptStatus?.reassessmentProgress?.requiredStandardSessions ?? 3} phiên hội thoại thường hoặc đợi ${ptStatus?.reassessmentProgress?.daysRemaining ?? 14} ngày`
                 }
               >
                 <span>✨</span>
-                <span>{retaking ? 'Đang khởi tạo…' : 'Đánh giá nâng trình'}</span>
+                <span>{retaking ? 'Đang khởi tạo…' : 'Đánh giá lại trình độ'}</span>
               </button>
               <button
                 type="button"
