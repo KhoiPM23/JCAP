@@ -36,7 +36,7 @@ export const SettingsView: React.FC = () => {
   const [availableVoices, setAvailableVoices] = useState<VoiceOption[]>([]);
   const [isVoiceListOpen, setIsVoiceListOpen] = useState<boolean>(false);
   const [isLoadingVoices, setIsLoadingVoices] = useState<boolean>(true);
-  const [selectedVoiceId, setSelectedVoiceId] = useState<number>(Number(localStorage.getItem('jcap_voicevox_selected_id')) || 3);
+  const [selectedVoiceId, setSelectedVoiceId] = useState<number>(Number(localStorage.getItem('jcap_voicevox_selected_id')) || 2);
 
   // Thiết bị âm thanh
   const [isAudioDeviceModalOpen, setIsAudioDeviceModalOpen] = useState<boolean>(false);
