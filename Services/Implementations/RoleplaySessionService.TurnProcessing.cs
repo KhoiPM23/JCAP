@@ -476,11 +476,14 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         // Backend Pre-Synthesis Pipeline: Kích hoạt tổng hợp âm thanh VOICEVOX song song ngay trong lúc lưu DB
         if (_voiceVoxService != null && !string.IsNullOrWhiteSpace(sanitizedJa))
         {
+            var liveVoices = await TryGetLiveVoicesAsync(cancellationToken);
             var preSpeakerId = VoiceVoxPersonaResolver.Resolve(
                 levelConfig.AiPersona,
                 levelConfig.Scenario?.Title,
                 levelConfig.Description,
-                levelConfig.JLPTLevel).RecommendedAiVoiceId;
+                levelConfig.JLPTLevel,
+                liveVoices,
+                $"{levelConfig.ScenarioId}|{levelConfig.Id}|{levelConfig.AiPersona}").RecommendedAiVoiceId;
             _ = Task.Run(async () =>
             {
                 try
