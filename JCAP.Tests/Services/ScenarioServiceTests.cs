@@ -587,4 +587,156 @@ public class ScenarioServiceTests
         Assert.NotNull(result.Data);
         Assert.StartsWith("SCN_", result.Data!.ScenarioCode);
     }
+
+    [Fact]
+    public async Task UpdateScenarioAsync_AddingNewMissionAndDraggingBeforeExisting_PreservesAllMissionsAndOrder()
+    {
+        // Arrange
+        using var dbContext = CreateInMemoryDbContext();
+        var scenario = new Scenario
+        {
+            Id = 50,
+            Title = "Đặt phòng khách sạn",
+            Description = "Mô tả",
+            ScenarioCode = "SCN_50",
+            IsActive = true,
+            LevelConfigurations =
+            [
+                new ScenarioLevelConfiguration
+                {
+                    Id = 500,
+                    JLPTLevel = "N5",
+                    Title = "Đặt phòng (N5)",
+                    AiPersona = "Lễ tân",
+                    Status = "Published",
+                    Missions =
+                    [
+                        new Mission { Id = 1001, Order = 1, Content = "Chào hỏi lễ tân", IsActive = true },
+                        new Mission { Id = 1002, Order = 2, Content = "Hỏi giá phòng", IsActive = true }
+                    ]
+                }
+            ]
+        };
+        dbContext.Scenarios.Add(scenario);
+        await dbContext.SaveChangesAsync();
+
+        var service = new ScenarioService(dbContext);
+
+        // Act: Thêm mới nhiệm vụ (Id = null) và kéo lên vị trí #1, đồng thời đảo thứ tự 2 nhiệm vụ cũ & sửa chữ
+        var updateDto = new JCAP.DTOs.Scenario.UpdateScenarioDto
+        {
+            Title = "Đặt phòng khách sạn",
+            Description = "Mô tả",
+            ScenarioCode = "SCN_50",
+            IsActive = true,
+            LevelConfigurations =
+            [
+                new JCAP.DTOs.Scenario.CreateScenarioLevelConfigDto
+                {
+                    JLPTLevel = "N5",
+                    Title = "Đặt phòng (N5)",
+                    AiPersona = "Lễ tân",
+                    Status = "Published",
+                    Missions =
+                    [
+                        new JCAP.DTOs.Scenario.CreateMissionDto { Id = null, Order = 1, Content = "Nhiệm vụ mới kéo lên đầu", Target = "Mới" },
+                        new JCAP.DTOs.Scenario.CreateMissionDto { Id = 1002, Order = 2, Content = "Hỏi giá phòng (đã sửa)", Target = "Giá" },
+                        new JCAP.DTOs.Scenario.CreateMissionDto { Id = 1001, Order = 3, Content = "Chào hỏi lễ tân", Target = "Chào" }
+                    ]
+                }
+            ]
+        };
+
+        var result = await service.UpdateScenarioAsync(50, updateDto);
+
+        // Assert
+        Assert.True(result.Success);
+        Assert.NotNull(result.Data);
+        var missions = result.Data!.LevelConfigurations.Single(lc => lc.JLPTLevel == "N5").Missions;
+        Assert.Equal(3, missions.Count);
+        Assert.Equal("Nhiệm vụ mới kéo lên đầu", missions[0].Content);
+        Assert.Equal(1, missions[0].Order);
+        Assert.Equal(1002, missions[1].Id);
+        Assert.Equal("Hỏi giá phòng (đã sửa)", missions[1].Content);
+        Assert.Equal(2, missions[1].Order);
+        Assert.Equal(1001, missions[2].Id);
+        Assert.Equal("Chào hỏi lễ tân", missions[2].Content);
+        Assert.Equal(3, missions[2].Order);
+    }
+
+    [Fact]
+    public async Task UpdateScenarioAsync_DeletingAndReplacingMission_SoftDeletesOldWithoutCorruptingHistory()
+    {
+        // Arrange
+        using var dbContext = CreateInMemoryDbContext();
+        var scenario = new Scenario
+        {
+            Id = 51,
+            Title = "Mua vé tàu",
+            Description = "Mô tả",
+            ScenarioCode = "SCN_51",
+            IsActive = true,
+            LevelConfigurations =
+            [
+                new ScenarioLevelConfiguration
+                {
+                    Id = 510,
+                    JLPTLevel = "N4",
+                    Title = "Mua vé (N4)",
+                    AiPersona = "Nhân viên ga",
+                    Status = "Published",
+                    Missions =
+                    [
+                        new Mission { Id = 2001, Order = 1, Content = "Nhiệm vụ cũ bị xóa", IsActive = true },
+                        new Mission { Id = 2002, Order = 2, Content = "Nhiệm vụ giữ lại", IsActive = true }
+                    ]
+                }
+            ]
+        };
+        dbContext.Scenarios.Add(scenario);
+        await dbContext.SaveChangesAsync();
+
+        var service = new ScenarioService(dbContext);
+
+        // Act: Xóa nhiệm vụ 2001, thêm nhiệm vụ mới ở vị trí #1, giữ lại 2002 ở vị trí #2
+        var updateDto = new JCAP.DTOs.Scenario.UpdateScenarioDto
+        {
+            Title = "Mua vé tàu",
+            Description = "Mô tả",
+            ScenarioCode = "SCN_51",
+            IsActive = true,
+            LevelConfigurations =
+            [
+                new JCAP.DTOs.Scenario.CreateScenarioLevelConfigDto
+                {
+                    JLPTLevel = "N4",
+                    Title = "Mua vé (N4)",
+                    AiPersona = "Nhân viên ga",
+                    Status = "Published",
+                    Missions =
+                    [
+                        new JCAP.DTOs.Scenario.CreateMissionDto { Id = null, Order = 1, Content = "Nhiệm vụ thêm mới", Target = "Mới" },
+                        new JCAP.DTOs.Scenario.CreateMissionDto { Id = 2002, Order = 2, Content = "Nhiệm vụ giữ lại", Target = "Giữ" }
+                    ]
+                }
+            ]
+        };
+
+        var result = await service.UpdateScenarioAsync(51, updateDto);
+
+        // Assert
+        Assert.True(result.Success);
+        var activeMissions = result.Data!.LevelConfigurations.Single(lc => lc.JLPTLevel == "N4").Missions;
+        Assert.Equal(2, activeMissions.Count);
+        Assert.Equal("Nhiệm vụ thêm mới", activeMissions[0].Content);
+        Assert.NotEqual(2001, activeMissions[0].Id); // Không cướp ID của nhiệm vụ cũ bị xóa
+        Assert.Equal(2002, activeMissions[1].Id);
+        Assert.Equal("Nhiệm vụ giữ lại", activeMissions[1].Content);
+
+        // Nhiệm vụ cũ 2001 được soft-delete và giữ nguyên nội dung gốc cho lịch sử / phiên đang dở
+        var deletedMission = await dbContext.Missions.FindAsync(2001);
+        Assert.NotNull(deletedMission);
+        Assert.False(deletedMission!.IsActive);
+        Assert.Equal("Nhiệm vụ cũ bị xóa", deletedMission.Content);
+    }
 }

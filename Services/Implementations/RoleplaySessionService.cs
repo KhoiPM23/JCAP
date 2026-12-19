@@ -217,8 +217,16 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             && user.SubscriptionExpiresAt.Value > DateTime.UtcNow;
 
         // Bỏ trừ 5 credit khi bắt đầu vào học: Bắt đầu phiên thoại hoàn toàn miễn phí (0 credit)
+        // Tuy nhiên khi tạo phiên MỚI mà không có gói tháng còn hạn mức, yêu cầu ví >= 5 credit để bắt đầu.
+        // (Phiên dở dang đã return sớm ở trên nên vẫn được tiếp tục nói cho tới khi về 0 credit.)
         int creditDeducted = 0;
         bool useSubQuotaForInit = false;
+
+        if (!isAdmin && !hasActiveSub && user.CreditBalance < MinCreditRequiredForTurn)
+        {
+            return ApiResponse<RoleplaySessionDetailsDto>.Fail(
+                $"Số dư credit của bạn chưa đủ để bắt đầu phiên mới (hiện có {user.CreditBalance}/{MinCreditRequiredForTurn} credits tối thiểu). Vui lòng nạp thêm Credit hoặc đăng ký Gói tháng để luyện tập.");
+        }
 
         if (!isAdmin && creditDeducted > 0)
         {

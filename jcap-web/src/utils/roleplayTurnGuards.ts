@@ -20,8 +20,10 @@ export interface RoleplayTurnQuotaInput {
  * - Admins are always allowed.
  * - If backend has explicitly blocked quota (HTTP 400 insufficient credit/quota), block until resolved.
  * - Active subscription learners with remaining token quota (> 0) are allowed even when creditBalance is 0.
- * - Active subscription learners whose token quota is exhausted MUST have allowAutoUseExtraCredits === true AND creditBalance >= 5.
- * - Non-subscription learners MUST have creditBalance >= 5.
+ * - Active subscription learners whose token quota is exhausted MUST have allowAutoUseExtraCredits === true AND creditBalance > 0.
+ *   (Enabling the toggle initially still requires >= 5 credits; once enabled, learners can continue down to 0.)
+ * - Non-subscription learners can continue an active session while creditBalance > 0.
+ *   (Starting a brand-new session requires >= 5 credits.)
  */
 export function canSendRoleplayTurn(input: RoleplayTurnQuotaInput): boolean {
   if (input.isAdmin) return true;
@@ -38,13 +40,13 @@ export function canSendRoleplayTurn(input: RoleplayTurnQuotaInput): boolean {
     if (!input.allowAutoUseExtraCredits) {
       return false;
     }
-    if (typeof input.creditBalance === 'number' && input.creditBalance < MIN_CREDITS_REQUIRED) {
+    if (typeof input.creditBalance === 'number' && input.creditBalance <= 0) {
       return false;
     }
     return true;
   }
 
-  if (typeof input.creditBalance === 'number' && input.creditBalance < MIN_CREDITS_REQUIRED) {
+  if (typeof input.creditBalance === 'number' && input.creditBalance <= 0) {
     return false;
   }
   return true;
@@ -76,7 +78,7 @@ export function resolveRoleplayCreditWarning(input: RoleplayTurnQuotaInput): str
     return null;
   }
 
-  if (typeof input.creditBalance === 'number' && input.creditBalance >= MIN_CREDITS_REQUIRED && input.creditBalance <= 5) {
+  if (typeof input.creditBalance === 'number' && input.creditBalance > 0 && input.creditBalance <= 5) {
     if (input.serverWarningMessage) return input.serverWarningMessage;
     return input.hasActiveSubscription
       ? `Token gói tháng đã hết, hệ thống đang dùng xu dự phòng và bạn sắp hết xu (chỉ còn ${input.creditBalance} xu). Vui lòng nạp thêm Credit.`
