@@ -3275,13 +3275,13 @@ const RoleplayPracticeViewInternal: React.FC = () => {
     }
     if (session.hasActiveSubscription && subQuotaExhausted) {
       return {
-        t: `Đã hết hạn mức của Gói tháng và không đủ Credit dự phòng (${bal}/5).`,
-        s: 'Cần tối thiểu 5 Credit cho một lượt nói. Tiến độ buổi này đã được lưu.',
+        t: 'Đã hết hạn mức của Gói tháng và ví Credit dự phòng đã về 0.',
+        s: 'Hãy nạp thêm Credit hoặc chờ hạn mức hồi phục để luyện tiếp. Tiến độ buổi này đã được lưu.',
       };
     }
     return {
-      t: `Bạn chưa đủ Credit để trò chuyện với AI (${bal}/5)`,
-      s: 'Cần tối thiểu 5 Credit cho một lượt nói. Tiến độ buổi này đã được lưu.',
+      t: `Bạn đã hết Credit để trò chuyện với AI (${bal} Credit)`,
+      s: 'Hãy nạp thêm Credit (tối thiểu 5 Credit cho phiên mới) hoặc đăng ký Gói tháng. Tiến độ buổi này đã được lưu.',
     };
   })();
   const lowCreditLine = (() => {
@@ -3594,15 +3594,29 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                     }
                   };
 
+                  const showSubWarningDot = hasActiveSub && primaryRem <= 20;
+                  const showCreditWarningDot = !hasActiveSub && currentExtra <= 5;
+                  const isSubEmpty = hasActiveSub && primaryRem <= 0;
+                  const isCreditEmpty = !hasActiveSub && currentExtra <= 0;
+                  const creditPillToneColor = isCreditEmpty
+                    ? 'var(--danger)'
+                    : showCreditWarningDot
+                    ? 'var(--warning)'
+                    : undefined;
+
                   return (
                     <span className="so-setw" ref={creditPopoverRef}>
                       <button
                         type="button"
-                        className={`so-stat credit${isOutOfCredits ? ' low' : lowCreditWarningMessage ? ' warn' : ''}`}
+                        className={`so-stat credit${isOutOfCredits || isSubEmpty || isCreditEmpty ? ' low' : lowCreditWarningMessage || showSubWarningDot || showCreditWarningDot ? ' warn' : ''}`}
                         aria-expanded={isCreditPopoverOpen}
                         title={
                           hasActiveSub
-                            ? `Còn ${primaryRem}% hạn mức gói tháng · bấm để xem chi tiết`
+                            ? showSubWarningDot
+                              ? `Cảnh báo: chỉ còn ${primaryRem}% hạn mức gói tháng · bấm để xem chi tiết`
+                              : `Còn ${primaryRem}% hạn mức gói tháng · bấm để xem chi tiết`
+                            : showCreditWarningDot
+                            ? `Cảnh báo: chỉ còn ${currentExtra} Credit · bấm để xem chi tiết`
                             : 'Credit còn lại · bấm để xem chi tiết'
                         }
                         onClick={() => {
@@ -3622,39 +3636,117 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                             <span className="u" style={{ color: primaryRem <= 20 ? ringColor : undefined }}>
                               còn lại
                             </span>
-                            <svg
-                              width="18"
-                              height="18"
-                              viewBox="0 0 18 18"
-                              aria-hidden="true"
-                              style={{ transform: 'rotate(-90deg)', flexShrink: 0 }}
+                            <span
+                              style={{
+                                position: 'relative',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                width: 18,
+                                height: 18,
+                                flexShrink: 0,
+                              }}
                             >
-                              <circle
-                                cx="9"
-                                cy="9"
-                                r={ringRadius}
-                                fill="none"
-                                stroke="var(--line)"
-                                strokeWidth="2.4"
-                              />
-                              <circle
-                                cx="9"
-                                cy="9"
-                                r={ringRadius}
-                                fill="none"
-                                stroke={ringColor}
-                                strokeWidth="2.4"
-                                strokeLinecap="round"
-                                strokeDasharray={ringCircumference}
-                                strokeDashoffset={ringDashOffset}
-                              />
-                            </svg>
+                              <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 18 18"
+                                aria-hidden="true"
+                                style={{ transform: 'rotate(-90deg)', flexShrink: 0 }}
+                              >
+                                <circle
+                                  cx="9"
+                                  cy="9"
+                                  r={ringRadius}
+                                  fill="none"
+                                  stroke="var(--line)"
+                                  strokeWidth="2.4"
+                                />
+                                {primaryRem > 0 && (
+                                  <circle
+                                    cx="9"
+                                    cy="9"
+                                    r={ringRadius}
+                                    fill="none"
+                                    stroke={ringColor}
+                                    strokeWidth="2.4"
+                                    strokeLinecap="round"
+                                    strokeDasharray={ringCircumference}
+                                    strokeDashoffset={ringDashOffset}
+                                  />
+                                )}
+                              </svg>
+                              {showSubWarningDot && (
+                                <span
+                                  aria-label="Sắp hết hạn mức"
+                                  style={{
+                                    position: 'absolute',
+                                    top: -4,
+                                    right: -4,
+                                    width: 12,
+                                    height: 12,
+                                    borderRadius: '999px',
+                                    background: '#dc2626',
+                                    color: '#ffffff',
+                                    fontSize: 9,
+                                    fontWeight: 800,
+                                    lineHeight: 1,
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    boxShadow: '0 1px 2px rgba(0,0,0,0.28)',
+                                  }}
+                                >
+                                  !
+                                </span>
+                              )}
+                            </span>
                           </>
                         ) : (
                           <>
-                            <Icon name="toll" size={16} />
-                            <b className="tn">{currentExtra}</b>
-                            <span className="u">Credit</span>
+                            <span
+                              style={{
+                                position: 'relative',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                width: 16,
+                                height: 16,
+                                flexShrink: 0,
+                              }}
+                            >
+                              <Icon name="toll" size={16} />
+                              {showCreditWarningDot && (
+                                <span
+                                  aria-label="Sắp hết Credit"
+                                  style={{
+                                    position: 'absolute',
+                                    top: -5,
+                                    right: -5,
+                                    width: 12,
+                                    height: 12,
+                                    borderRadius: '999px',
+                                    background: '#dc2626',
+                                    color: '#ffffff',
+                                    fontSize: 9,
+                                    fontWeight: 800,
+                                    lineHeight: 1,
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    boxShadow: '0 1px 2px rgba(0,0,0,0.28)',
+                                  }}
+                                >
+                                  !
+                                </span>
+                              )}
+                            </span>
+                            <b className="tn" style={{ color: creditPillToneColor }}>
+                              {currentExtra}
+                            </b>
+                            <span className="u" style={{ color: creditPillToneColor }}>
+                              Credit
+                            </span>
                           </>
                         )}
                       </button>

@@ -1,6 +1,6 @@
 import { cleanJapaneseForTts, splitJapaneseSentencesForTts } from '../utils/japaneseSanitizer';
 import { resolveApiUrl } from '../utils/apiBase';
-import { voicevoxService, type VoiceOption } from './voicevoxService';
+import { voicevoxService, DEFAULT_VOICE_ID, type VoiceOption } from './voicevoxService';
 
 /**
  * ScenarioVoiceService
@@ -120,10 +120,10 @@ class ScenarioVoiceService {
   }
 
   /**
-   * Lấy ID giọng đọc người dùng đã chọn trong phần Cài đặt từ localStorage (mặc định là 2 - Shikoku Metan chuẩn Tokyo)
+   * Lấy ID giọng đọc người dùng đã chọn trong phần Cài đặt từ localStorage (mặc định là DEFAULT_VOICE_ID)
    */
   public getSelectedVoiceId(): number {
-    if (typeof window === 'undefined') return 2;
+    if (typeof window === 'undefined') return DEFAULT_VOICE_ID;
     try {
       const raw = window.localStorage.getItem('jcap_voicevox_selected_id');
       if (raw !== null && raw.trim() !== '') {
@@ -135,7 +135,7 @@ class ScenarioVoiceService {
     } catch {
       // ignore storage errors
     }
-    return 2;
+    return DEFAULT_VOICE_ID;
   }
 
   /**

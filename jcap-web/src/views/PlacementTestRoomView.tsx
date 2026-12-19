@@ -1,6 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useTheme } from '../contexts/ThemeContext';
+import { Icon, Switch } from '../components/jcap';
+import '../components/roleplay/room/room.css';
+import { roomRootProps } from '../components/roleplay/room/RoomStates';
 import { PracticeConfirmation } from '../components/jcap/PracticeConfirmation';
 import { usePracticeViewport } from '../hooks/usePracticeViewport';
 import { LivingAvatar } from '../components/roleplay/LivingAvatar';
@@ -29,7 +33,7 @@ const getModeBadgeMeta = (mode?: PlacementAssessmentMode | string | null) => {
     return { label: 'Đánh giá nâng trình', cls: 'bg-emerald-100 text-emerald-800 border border-emerald-200' };
   }
   if (mode === 'PracticeRetake') {
-    return { label: 'Luyện lại (không tính nâng trình)', cls: 'bg-amber-100 text-amber-800 border border-amber-200' };
+    return { label: 'Luyện lại', cls: 'bg-amber-100 text-amber-800 border border-amber-200' };
   }
   return { label: 'Đánh giá đầu vào', cls: 'bg-blue-100 text-blue-800 border border-blue-200' };
 };
@@ -38,6 +42,8 @@ export const PlacementTestRoomView: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { refreshUser } = useAuth();
+  const { themeFor } = useTheme();
+  const roomTheme = themeFor('room');
   const [allowRetakeForTesting, setAllowRetakeForTesting] = useState(true);
 
   // 1. Trạng thái phiên kiểm tra
@@ -636,28 +642,27 @@ export const PlacementTestRoomView: React.FC = () => {
   return (
     <div
       ref={room}
-      data-theme="phong-luyen"
-      className={`flex h-screen flex-col overflow-hidden bg-[var(--paper-100)] text-[var(--sumi)] font-sans${mobile ? ' jx-mobile-practice' : ''}`}
+      {...roomRootProps(roomTheme, mobile ? 'jx-mobile-practice' : '')}
     >
       {/* ========================================================================= */}
-      {/* 1. TOP HEADER BAR                                                         */}
+      {/* 1. SPLIT-BOOK WORKSPACE (ĐỒNG BỘ VỚI PHÒNG HỘI THOẠI AI)                  */}
       {/* ========================================================================= */}
-      <header className="flex h-14 sm:h-16 shrink-0 items-center justify-between border-b border-[var(--line)] bg-[var(--paper-50)]/95 backdrop-blur-sm px-3 sm:px-4 md:px-6 shadow-xs z-30 flex-nowrap">
-        {/* Left: Nút rời phòng & Thông tin kịch bản */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 mr-2 sm:mr-4 overflow-hidden">
-          <button
-            type="button"
-            onClick={() => setShowLeaveModal(true)}
-            aria-label="Rời phòng"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-white px-2.5 py-1.5 text-xs font-semibold text-[var(--sumi-faint)] transition hover:border-[var(--ai)] hover:text-[var(--ai)] hover:shadow-xs whitespace-nowrap active:scale-95 cursor-pointer"
-            title="Tạm dừng và rời phòng"
-          >
-            <span>←</span>
-            <span className="hidden sm:inline">Rời phòng</span>
-          </button>
-
-          <div className="jx-practice-room-name flex items-center gap-2 sm:gap-3 min-w-0 overflow-hidden flex-1">
-            <div className="shrink-0 p-1 rounded-full border border-stone-200 bg-white shadow-2xs aspect-square flex items-center justify-center">
+      <div className="so-book" style={{ margin: mobile ? 0 : '12px auto', width: '100%' }}>
+        {/* ============================================================ */}
+        {/* TRANG TRÁI: Thông tin phòng & Bối cảnh (không có tab con dọc) */}
+        {/* ============================================================ */}
+        <aside className="so-page notes">
+          <header className="so-scene">
+            <button
+              type="button"
+              onClick={() => setShowLeaveModal(true)}
+              aria-label="Rời phòng"
+              title="Tạm dừng và rời phòng"
+              className="so-icb"
+            >
+              <Icon name="arrow_back" size={20} />
+            </button>
+            <div className="shrink-0">
               <LivingAvatar
                 size="sm"
                 avatarState={playingMessageId ? 'speaking' : 'idle'}
@@ -668,253 +673,254 @@ export const PlacementTestRoomView: React.FC = () => {
                 hideLabel
               />
             </div>
-            <div className="min-w-0 overflow-hidden flex-1">
-              <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                <h1
-                  className="text-xs sm:text-sm font-bold font-sans leading-tight text-[var(--sumi)] max-w-[220px] sm:max-w-xs md:max-w-md lg:max-w-lg truncate"
-                  title="Khách sạn Sakura (ホテルさくら)"
-                >
+            <div className="so-tt min-w-0">
+              <p className="t flex flex-wrap items-center gap-1.5">
+                <span className="nm truncate" title="Khách sạn Sakura (ホテルさくら)">
                   Khách sạn Sakura (ホテルさくら)
-                </h1>
-
-                {/* Badge trạng thái sự kiện & chế độ */}
-                <span className="shrink-0 rounded-full bg-[var(--ai-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--ai)] whitespace-nowrap">
-                  {currentEvent}
                 </span>
-                <span className={`hidden sm:inline-flex shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold whitespace-nowrap ${getModeBadgeMeta(assessmentMode).cls}`}>
-                  {getModeBadgeMeta(assessmentMode).label}
-                </span>
-              </div>
-              <div className="text-[11px] text-[var(--sumi-faint)] flex items-center gap-1.5 mt-0.5 min-w-0">
-                <span className="hidden sm:inline shrink-0">Đối thoại cùng:</span>
-                <span
-                  className="font-semibold text-[var(--sumi)] max-w-[180px] sm:max-w-[280px] truncate"
-                  title="フロント 山田"
-                >
-                  Lễ tân Yamada (フロント 山田)
-                </span>
-              </div>
+              </p>
+              <p className="s truncate" title="Lễ tân Yamada (フロント 山田)">
+                Đối thoại cùng: Lễ tân Yamada (フロント 山田)
+              </p>
             </div>
-          </div>
-        </div>
+          </header>
 
-        {/* Right: Controls chuẩn Scenario */}
-        <div className="jx-practice-tools flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Nút Làm lại bài mới (Huỷ phiên đang dở và khởi tạo lại từ EVT-01) */}
-          {allowRetakeForTesting && (
-            <button
-              type="button"
-              disabled={isLoading || isSending}
-              onClick={() => mobile ? setPendingAction('restart') : void loadPlacementSession(true)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[var(--line)] bg-white px-2 sm:px-2.5 py-1.5 text-xs font-semibold text-[var(--sumi)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition active:scale-95 cursor-pointer shadow-2xs disabled:opacity-50"
-              title="Huỷ phiên đang làm dở và bắt đầu lại bài kiểm tra từ đầu (Reset)"
-            >
-              <RefreshIcon className="w-3.5 h-3.5 text-[var(--ai)]" />
-              <span className="hidden md:inline">Làm lại</span>
-            </button>
-          )}
-
-          {/* Nút Rảnh tay */}
-          <button
-            type="button"
-            onClick={() => setIsHandsFreeMode(!isHandsFreeMode)}
-            className={`inline-flex items-center gap-1 sm:gap-1.5 rounded-xl border px-2 sm:px-2.5 py-1.5 text-xs font-bold transition whitespace-nowrap shrink-0 shadow-2xs cursor-pointer ${
-              isHandsFreeMode
-                ? 'border-[var(--ai)] bg-[var(--ai-soft)] text-[var(--ai)] ring-1 ring-[var(--ai)]/30'
-                : 'border-[var(--line)] bg-[var(--paper-50)] text-[var(--sumi-muted)] hover:border-[var(--ai)]'
-            }`}
-          >
-            {isHandsFreeMode ? (
-              <PhoneCallIcon className="w-3.5 h-3.5 animate-pulse text-[var(--ai)]" />
-            ) : (
-              <HandIcon className="w-3.5 h-3.5 text-[var(--sumi-muted)]" />
-            )}
-            <span className="hidden sm:inline">Rảnh tay</span>
-            <span
-              className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                isHandsFreeMode ? 'bg-[var(--ai)] text-white' : 'bg-slate-200 text-slate-600'
-              }`}
-            >
-              {isHandsFreeMode ? 'BẬT' : 'TẮT'}
-            </span>
-          </button>
-
-
-          {/* Dropdown Cài đặt */}
-          <div className="relative shrink-0">
-            <button
-              type="button"
-              onClick={() => setIsSettingsOpen(!isSettingsOpen)}
-              className={`inline-flex items-center gap-1 sm:gap-1.5 rounded-xl border px-2 sm:px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition cursor-pointer ${
-                isSettingsOpen
-                  ? 'border-[var(--ai)] bg-[var(--ai-soft)] text-[var(--ai)]'
-                  : 'border-[var(--line)] bg-white text-[var(--sumi-muted)] hover:border-[var(--ai)]'
-              }`}
-              title="Cài đặt hỗ trợ (Dịch nghĩa)"
-            >
-              <SettingsIcon className="w-3.5 h-3.5" />
-              <span className="hidden lg:inline">Cài đặt</span>
-              {showTranslation && (
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--ai)]" />
+          {/* Nội dung Bối cảnh trực tiếp trên trang giấy trái (không đóng hộp trắng rời rạc) */}
+          <div className="flex-1 overflow-y-auto px-5 py-5 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-bold text-[var(--shu)]">場面</span>
+                <h2 className="m-0 text-[15px] font-bold text-[var(--sumi)]">Bối cảnh phòng</h2>
+              </div>
+              {mobile && (
+                <button
+                  type="button"
+                  onClick={() => setIsContextExpanded((prev) => !prev)}
+                  className="rounded-lg border border-[var(--line)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sumi-muted)] cursor-pointer"
+                >
+                  {isContextExpanded ? 'Thu gọn' : 'Xem bối cảnh'}
+                </button>
               )}
-            </button>
+            </div>
 
-            {isSettingsOpen && (
-              <div className="jx-practice-settings absolute right-0 top-full mt-2 z-[200] w-72 rounded-2xl border border-[var(--line)] bg-white p-4 shadow-xl ring-1 ring-black/5 animate-fade-in text-xs space-y-3">
-                <div className="flex items-center justify-between border-b border-[var(--line)] pb-2">
-                  <span className="font-bold text-[var(--sumi)] text-sm">Cài đặt hiển thị</span>
-                  <button
-                    type="button"
-                    onClick={() => setIsSettingsOpen(false)}
-                    className="text-[var(--sumi-faint)] hover:text-[var(--sumi)] cursor-pointer font-bold"
-                  >
-                    ✕
-                  </button>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="font-semibold text-[var(--sumi)]">Dịch nghĩa tiếng Việt</p>
-                    <p className="text-[11px] text-[var(--sumi-faint)]">Hiển thị bản dịch dưới câu</p>
+            {(!mobile || isContextExpanded) && (
+              <div className="space-y-4">
+                <p className="m-0 text-[13.5px] leading-relaxed text-[var(--sumi)]">
+                  Bạn vừa đến sảnh <strong>Khách sạn Sakura (Tokyo)</strong> sau chuyến bay dài và đến quầy lễ tân làm thủ tục nhận phòng.
+                </p>
+
+                <div className="border-t border-[var(--line)]">
+                  <div className="border-b border-[var(--line)] py-3.5">
+                    <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[var(--sumi-faint)]">
+                      Thông tin đặt phòng
+                    </div>
+                    <p className="m-0 text-[13px] leading-relaxed text-[var(--sumi-muted)]">
+                      Phòng Standard cho 3 đêm, có ghi chú <em>ưu tiên phòng yên tĩnh</em> (bạn có thể tự do xưng tên thật hoặc bất kỳ tên nào).
+                    </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowTranslation(!showTranslation)}
-                    className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
-                      showTranslation ? 'bg-[var(--ai)]' : 'bg-slate-300'
-                    }`}
-                  >
-                    <span
-                      className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
-                        showTranslation ? 'translate-x-4' : 'translate-x-0'
-                      }`}
-                    />
-                  </button>
+
+                  <div className="border-b border-[var(--line)] py-3.5">
+                    <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[var(--sumi-faint)]">
+                      Tình huống phát sinh
+                    </div>
+                    <p className="m-0 text-[13px] leading-relaxed text-[var(--sumi-muted)]">
+                      Trong quá trình sắp xếp, lễ tân thông báo không còn trống phòng Standard yên tĩnh như yêu cầu ban đầu.
+                    </p>
+                  </div>
+
+                  <div className="py-3.5">
+                    <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[var(--shu)]">
+                      Nhiệm vụ của bạn
+                    </div>
+                    <p className="m-0 text-[13px] leading-relaxed text-[var(--sumi)]">
+                      Trao đổi với lễ tân để giải quyết việc nhận phòng, sau đó hỏi thêm thông tin về việc đăng ký bữa sáng tại khách sạn.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 pt-1 text-[11.5px] text-[var(--sumi-faint)]">
+                  <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--shu)]" />
+                  <span>Không giới hạn từ vựng hay ngữ pháp — bạn trả lời tự nhiên theo cách của mình.</span>
                 </div>
               </div>
             )}
           </div>
+        </aside>
 
-          {/* Nút Kết thúc sớm / Hoàn thành phiên */}
-          {isConcluded || currentEvent === 'EVT-05' || currentEvent === 'CONCLUDED' ? (
-            <button
-              type="button"
-              onClick={() => void handleConcludeAndFetchResult()}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-emerald-500 bg-emerald-600 px-3 sm:px-4 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 whitespace-nowrap cursor-pointer active:scale-95 animate-pulse"
-              title="Đã đến bước tổng kết cuối cùng! Bấm để hoàn tất phiên và nhận bảng điểm"
-            >
-              <span>✓</span>
-              <span className="hidden sm:inline">Hoàn thành phiên</span>
-              <span className="sm:hidden">Hoàn thành</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => mobile ? setPendingAction('finish') : void handleConcludeAndFetchResult()}
-              className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-red-200 bg-white px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50 whitespace-nowrap cursor-pointer active:scale-95"
-              title="Hoàn tất bài thi sớm để xem bảng điểm và trình độ ước tính"
-            >
-              <span className="hidden sm:inline">Kết thúc sớm</span>
-              <span className="sm:hidden">Kết thúc</span>
-            </button>
+        {/* ============================================================ */}
+        {/* TRANG PHẢI: Hội thoại AI                                      */}
+        {/* ============================================================ */}
+        <main className="so-page chat">
+          {/* Header trang phải: 会話 Hội thoại + nhãn Luyện lại (chỉ khi luyện lại) + các nút điều khiển */}
+          <header className="so-ph flex items-center justify-between gap-2 px-4 sm:px-6 border-b border-[var(--line)]">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-sm font-bold text-[var(--shu)] shrink-0">会話</span>
+              <span className="text-[15px] font-bold text-[var(--sumi)] shrink-0">Hội thoại</span>
+              {assessmentMode === 'PracticeRetake' && (
+                <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap ${getModeBadgeMeta(assessmentMode).cls}`}>
+                  Luyện lại
+                </span>
+              )}
+              {assessmentMode === 'LevelUpReassessment' && (
+                <span className={`hidden sm:inline-flex shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap ${getModeBadgeMeta(assessmentMode).cls}`}>
+                  Đánh giá nâng trình
+                </span>
+              )}
+            </div>
+
+            <div className="jx-practice-tools flex items-center gap-1.5 sm:gap-2 shrink-0">
+              {/* Nút Làm lại bài mới */}
+              {allowRetakeForTesting && (
+                <button
+                  type="button"
+                  disabled={isLoading || isSending}
+                  onClick={() => (mobile ? setPendingAction('restart') : void loadPlacementSession(true))}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[var(--line)] bg-[var(--paper-50)] px-2 sm:px-2.5 py-1.5 text-xs font-semibold text-[var(--sumi)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition active:scale-95 cursor-pointer disabled:opacity-50"
+                  title="Huỷ phiên đang làm dở và bắt đầu lại bài kiểm tra từ đầu (Reset)"
+                >
+                  <RefreshIcon className="w-3.5 h-3.5 text-[var(--ai)]" />
+                  <span className="hidden md:inline">Làm lại</span>
+                </button>
+              )}
+
+              {/* Nút Rảnh tay */}
+              <button
+                type="button"
+                onClick={() => setIsHandsFreeMode(!isHandsFreeMode)}
+                className={`inline-flex items-center gap-1 sm:gap-1.5 rounded-xl border px-2 sm:px-2.5 py-1.5 text-xs font-bold transition whitespace-nowrap shrink-0 cursor-pointer ${
+                  isHandsFreeMode
+                    ? 'border-[var(--ai)] bg-[var(--ai-soft)] text-[var(--ai)] ring-1 ring-[var(--ai)]/30'
+                    : 'border-[var(--line)] bg-[var(--paper-50)] text-[var(--sumi-muted)] hover:border-[var(--ai)]'
+                }`}
+              >
+                {isHandsFreeMode ? (
+                  <PhoneCallIcon className="w-3.5 h-3.5 animate-pulse text-[var(--ai)]" />
+                ) : (
+                  <HandIcon className="w-3.5 h-3.5 text-[var(--sumi-muted)]" />
+                )}
+                <span className="hidden sm:inline">Rảnh tay</span>
+                <span
+                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                    isHandsFreeMode ? 'bg-[var(--ai)] text-[var(--on-ai)]' : 'bg-[var(--paper-200)] text-[var(--sumi-muted)]'
+                  }`}
+                >
+                  {isHandsFreeMode ? 'BẬT' : 'TẮT'}
+                </span>
+              </button>
+
+              {/* Dropdown Cài đặt */}
+              <div className="relative shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setIsSettingsOpen(!isSettingsOpen)}
+                  className={`inline-flex items-center gap-1 sm:gap-1.5 rounded-xl border px-2 sm:px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition cursor-pointer ${
+                    isSettingsOpen
+                      ? 'border-[var(--ai)] bg-[var(--ai-soft)] text-[var(--ai)]'
+                      : 'border-[var(--line)] bg-[var(--paper-50)] text-[var(--sumi-muted)] hover:border-[var(--ai)]'
+                  }`}
+                  title="Cài đặt hỗ trợ (Dịch nghĩa)"
+                >
+                  <SettingsIcon className="w-3.5 h-3.5" />
+                  <span className="hidden lg:inline">Cài đặt</span>
+                  {showTranslation && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--ai)]" />
+                  )}
+                </button>
+
+                {isSettingsOpen && (
+                  <div className="jx-practice-settings absolute right-0 top-full mt-2 z-[200] w-72 rounded-2xl border border-[var(--line)] bg-[var(--paper-50)] p-4 shadow-xl text-xs space-y-3">
+                    <div className="flex items-center justify-between border-b border-[var(--line)] pb-2">
+                      <span className="font-bold text-[var(--sumi)] text-sm">Cài đặt hiển thị</span>
+                      <button
+                        type="button"
+                        onClick={() => setIsSettingsOpen(false)}
+                        className="text-[var(--sumi-faint)] hover:text-[var(--sumi)] cursor-pointer font-bold"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <p className="font-semibold text-[var(--sumi)] m-0">Dịch nghĩa tiếng Việt</p>
+                        <p className="text-[11px] text-[var(--sumi-faint)] m-0">Hiển thị bản dịch dưới câu</p>
+                      </div>
+                      <Switch checked={showTranslation} onChange={(checked) => setShowTranslation(checked)} />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Nút Kết thúc sớm / Hoàn thành phiên */}
+              {isConcluded || currentEvent === 'EVT-05' || currentEvent === 'CONCLUDED' ? (
+                <button
+                  type="button"
+                  onClick={() => void handleConcludeAndFetchResult()}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-emerald-500 bg-emerald-600 px-3 sm:px-4 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 whitespace-nowrap cursor-pointer active:scale-95 animate-pulse"
+                  title="Đã đến bước tổng kết cuối cùng! Bấm để hoàn tất phiên và nhận bảng điểm"
+                >
+                  <span>✓</span>
+                  <span className="hidden sm:inline">Hoàn thành phiên</span>
+                  <span className="sm:hidden">Hoàn thành</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => (mobile ? setPendingAction('finish') : void handleConcludeAndFetchResult())}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[var(--danger)]/30 bg-[var(--danger-soft)] px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[var(--danger)] transition hover:opacity-90 whitespace-nowrap cursor-pointer active:scale-95"
+                  title="Hoàn tất bài thi sớm để xem bảng điểm và trình độ ước tính"
+                >
+                  <span className="hidden sm:inline">Kết thúc sớm</span>
+                  <span className="sm:hidden">Kết thúc</span>
+                </button>
+              )}
+            </div>
+          </header>
+
+          {mobile && pendingAction && (
+            <PracticeConfirmation
+              title={pendingAction === 'restart' ? 'Làm lại bài kiểm tra?' : 'Kết thúc sớm bài kiểm tra?'}
+              description={pendingAction === 'restart' ? 'Bài đang làm sẽ bị hủy. Bài mới bắt đầu từ câu đầu tiên.' : 'Bạn sẽ dừng bài kiểm tra và xem kết quả hiện tại.'}
+              confirmLabel={pendingAction === 'restart' ? 'Làm lại từ đầu' : 'Kết thúc sớm'}
+              onCancel={() => setPendingAction(null)}
+              onConfirm={() => {
+                setPendingAction(null);
+                if (pendingAction === 'restart') void loadPlacementSession(true);
+                else void handleConcludeAndFetchResult();
+              }}
+            />
           )}
-        </div>
-      </header>
-      {mobile && pendingAction && (
-        <PracticeConfirmation
-          title={pendingAction === 'restart' ? 'Làm lại bài kiểm tra?' : 'Kết thúc sớm bài kiểm tra?'}
-          description={pendingAction === 'restart' ? 'Bài đang làm sẽ bị hủy. Bài mới bắt đầu từ câu đầu tiên.' : 'Bạn sẽ dừng bài kiểm tra và xem kết quả hiện tại.'}
-          confirmLabel={pendingAction === 'restart' ? 'Làm lại từ đầu' : 'Kết thúc sớm'}
-          onCancel={() => setPendingAction(null)}
-          onConfirm={() => {
-            setPendingAction(null);
-            if (pendingAction === 'restart') void loadPlacementSession(true);
-            else void handleConcludeAndFetchResult();
-          }}
-        />
-      )}
 
-      {/* ========================================================================= */}
-      {/* 2. BODY WORKSPACE (FOCUSED CHAT LAYOUT)                                   */}
-      {/* ========================================================================= */}
-      <div className="relative flex flex-1 overflow-hidden">
-        {/* ============================================================ */}
-        {/* 2.B. CENTER COLUMN: UNIFIED SCENARIO CHAT STREAM             */}
-        {/* ============================================================ */}
-        <main className="flex flex-1 flex-col overflow-hidden bg-[var(--paper-100)]">
           {/* Cảnh báo vi phạm / Lạc đề nếu có */}
           {strikeWarning && (
-            <div className="bg-amber-100/90 border-b border-amber-300 px-4 py-2.5 text-xs text-amber-950 flex items-center justify-between shadow-2xs z-20">
+            <div className="bg-[var(--warning-soft)] border-b border-[var(--warning)]/30 px-4 py-2.5 text-xs text-[var(--sumi)] flex items-center justify-between z-20">
               <div className="flex items-center gap-2">
-                <AlertCircleIcon className="w-4 h-4 text-amber-700 shrink-0" />
+                <AlertCircleIcon className="w-4 h-4 text-[var(--warning)] shrink-0" />
                 <span className="font-medium">{strikeWarning}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setStrikeWarning(null)}
-                className="text-amber-800 hover:text-black font-bold p-1 cursor-pointer"
+                className="text-[var(--sumi-muted)] hover:text-[var(--sumi)] font-bold p-1 cursor-pointer"
               >
                 ✕
               </button>
             </div>
           )}
 
-          {/* Context Summary Banner - Dán cứng phía trên vùng cuộn để luôn quan sát bối cảnh & nhiệm vụ */}
-          <div className="shrink-0 border-b border-[var(--line)] bg-[var(--paper-100)]/95 backdrop-blur-xs px-3 py-2.5 sm:px-4 md:px-6 z-10">
-            <div className="mx-auto w-full max-w-[800px] rounded-2xl border border-[var(--line)] bg-white/95 px-4 py-3 shadow-2xs text-xs font-sans space-y-2">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-bold text-[var(--ai)] text-[10.5px] tracking-wide uppercase shrink-0">
-                    Bối cảnh phòng
-                  </span>
-                  {!isContextExpanded && (
-                    <span className="truncate text-[11.5px] text-[var(--sumi-muted)]">
-                      Khách sạn Sakura (Tokyo) — Nhận phòng &amp; hỏi bữa sáng
-                    </span>
-                  )}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsContextExpanded((prev) => !prev)}
-                  className="shrink-0 rounded-lg border border-[var(--line)] bg-[var(--paper-50)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sumi-muted)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition cursor-pointer"
-                >
-                  {isContextExpanded ? 'Thu gọn ▲' : 'Xem bối cảnh ▼'}
-                </button>
-              </div>
-              {isContextExpanded && (
-                <div className="space-y-2">
-                  <p className="text-[var(--sumi)] text-xs leading-relaxed">
-                    Bạn vừa đến sảnh <strong>Khách sạn Sakura (Tokyo)</strong> sau chuyến bay dài và đến quầy lễ tân làm thủ tục nhận phòng.
-                  </p>
-                  <ul className="space-y-1.5 text-[11.5px] text-[var(--sumi-muted)] leading-relaxed pl-4 list-disc">
-                    <li>
-                      <strong className="text-[var(--sumi)]">Thông tin đặt phòng:</strong> Phòng Standard cho 3 đêm, có ghi chú <em>ưu tiên phòng yên tĩnh</em> (bạn có thể tự do xưng tên thật hoặc bất kỳ tên nào).
-                    </li>
-                    <li>
-                      <strong className="text-[var(--sumi)]">Tình huống phát sinh:</strong> Trong quá trình sắp xếp, lễ tân thông báo không còn trống phòng Standard yên tĩnh như yêu cầu ban đầu.
-                    </li>
-                    <li>
-                      <strong className="text-[var(--sumi)]">Nhiệm vụ của bạn:</strong> Trao đổi với lễ tân để giải quyết việc nhận phòng, sau đó hỏi thêm thông tin về việc đăng ký bữa sáng tại khách sạn.
-                    </li>
-                  </ul>
-                </div>
-              )}
-            </div>
-          </div>
-
           {/* Vùng cuộn tin nhắn */}
-          <div className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-6">
-            <div className="mx-auto w-full max-w-[800px] space-y-4">
+          <div className="so-chat">
+            <div className="so-chat-in">
               {/* Loading State Skeleton */}
               {isLoading && (
                 <div className="p-8 text-center text-xs text-[var(--sumi-muted)] space-y-2">
                   <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-[var(--ai)] border-t-transparent" />
-                  <p>Đang chuẩn bị phòng kiểm tra xếp lớp (0 Credit)...</p>
+                  <p>Đang chuẩn bị phòng kiểm tra năng lực...</p>
                 </div>
               )}
 
               {/* Load Error */}
               {loadError && (
-                <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-center text-xs text-red-700 space-y-3">
+                <div className="rounded-2xl border border-[var(--danger)]/30 bg-[var(--danger-soft)] p-4 text-center text-xs text-[var(--danger)] space-y-3">
                   <p className="font-bold">Không thể mở phiên kiểm tra:</p>
                   <p>{loadError}</p>
                   <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
@@ -922,7 +928,7 @@ export const PlacementTestRoomView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => void loadPlacementSession(true)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-3 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-red-700 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--danger)] px-3 py-1.5 text-xs font-bold text-white shadow-xs hover:opacity-90 cursor-pointer"
                       >
                         <span>🔄 Bắt đầu bài kiểm tra mới</span>
                       </button>
@@ -930,14 +936,14 @@ export const PlacementTestRoomView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => navigate('/placement-test/history')}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-red-300 bg-white px-3 py-1.5 text-xs font-bold text-red-800 hover:bg-red-100 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--danger)]/30 bg-[var(--paper-50)] px-3 py-1.5 text-xs font-bold text-[var(--danger)] hover:opacity-90 cursor-pointer"
                     >
                       <span>📜 Xem lịch sử xếp lớp</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => navigate('/')}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-white px-3 py-1.5 text-xs font-bold text-[var(--sumi)] hover:bg-[var(--paper-100)] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--paper-50)] px-3 py-1.5 text-xs font-bold text-[var(--sumi)] hover:bg-[var(--paper-100)] cursor-pointer"
                     >
                       <span>← Về trang chủ</span>
                     </button>
@@ -971,19 +977,19 @@ export const PlacementTestRoomView: React.FC = () => {
                       </div>
                     )}
 
-                    {/* Chat Bubble */}
+                    {/* Chat Bubble chuẩn sổ Hội thoại AI */}
                     <div
-                      className={`group relative max-w-[80%] rounded-2xl p-4 transition shadow-xs ${
+                      className={`group relative max-w-[82%] rounded-2xl p-4 transition ${
                         isAi
-                          ? 'rounded-tl-sm border border-[var(--line)] bg-white text-[var(--sumi)] shadow-xs'
-                          : 'rounded-tr-sm bg-[var(--ai)] text-white shadow-sm'
+                          ? 'rounded-tl-sm border-[1.5px] border-[var(--sumi)] bg-[var(--paper-50)] text-[var(--sumi)]'
+                          : 'rounded-tr-sm bg-[var(--ai)] text-[var(--on-ai)] shadow-sm'
                       }`}
                     >
                       {/* Bubble Header */}
-                      <div className="mb-1 flex items-center justify-between gap-2">
+                      <div className="mb-1.5 flex items-center justify-between gap-2">
                         <span
-                          className={`text-[10px] font-bold ${
-                            isAi ? 'text-[var(--sumi-faint)]' : 'text-blue-100'
+                          className={`text-[11px] font-semibold ${
+                            isAi ? 'text-[var(--sumi-muted)]' : 'opacity-80'
                           }`}
                         >
                           {isAi ? 'フロント 山田' : 'Bạn'}
@@ -992,11 +998,11 @@ export const PlacementTestRoomView: React.FC = () => {
                         {isAi && (
                           <div className="flex items-center gap-1.5">
                             {playingMessageId === msg.id ? (
-                              <span className="rounded bg-emerald-100 px-1.5 py-0.2 text-[9px] font-bold text-emerald-800">
+                              <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[9.5px] font-bold text-emerald-800">
                                 ĐANG NÓI
                               </span>
                             ) : synthesizingMessageId === msg.id ? (
-                              <span className="inline-flex items-center gap-1 rounded bg-[var(--ai-soft)] px-1.5 py-0.2 text-[9px] font-semibold text-[var(--ai)]">
+                              <span className="inline-flex items-center gap-1 rounded bg-[var(--ai-soft)] px-1.5 py-0.5 text-[9.5px] font-semibold text-[var(--ai)]">
                                 <span className="inline-block h-2.5 w-2.5 animate-spin rounded-full border border-[var(--ai)] border-t-transparent" />
                                 <span>Đang chuẩn bị giọng...</span>
                               </span>
@@ -1004,7 +1010,7 @@ export const PlacementTestRoomView: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => void handlePlayAiSpeech(msg.id, msg.japaneseText)}
-                              className="rounded-full bg-[var(--paper-100)] px-2 py-0.5 text-[10px] font-semibold text-[var(--sumi-muted)] hover:bg-[var(--line)] hover:text-[var(--sumi)] transition active:scale-95 cursor-pointer flex items-center gap-1"
+                              className="rounded-full border border-[var(--line)] bg-[var(--paper-100)] px-2.5 py-0.5 text-[10.5px] font-semibold text-[var(--sumi-muted)] hover:border-[var(--ai)] hover:text-[var(--sumi)] transition active:scale-95 cursor-pointer flex items-center gap-1"
                               title={playingMessageId === msg.id ? 'Dừng phát âm thanh' : 'Nghe lại câu nói này'}
                             >
                               <VolumeIcon className="w-3 h-3 text-[var(--ai)]" />
@@ -1015,9 +1021,9 @@ export const PlacementTestRoomView: React.FC = () => {
                       </div>
 
                       {/* Japanese Utterance */}
-                      <div className="text-base font-medium leading-relaxed tracking-wide min-h-[1.75rem]">
+                      <div className="text-[15.5px] font-medium leading-relaxed tracking-wide min-h-[1.6rem]">
                         {isAi && streamingAiMessageId === msg.id ? (
-                          <p>
+                          <p className="m-0">
                             <TypewriterText
                               text={msg.japaneseText}
                               baseSpeedMs={20}
@@ -1027,17 +1033,17 @@ export const PlacementTestRoomView: React.FC = () => {
                             />
                           </p>
                         ) : (
-                          <p>{msg.japaneseText}</p>
+                          <p className="m-0">{msg.japaneseText}</p>
                         )}
                       </div>
 
                       {/* Vietnamese Meaning */}
                       {showTranslation && msg.vietnameseMeaning && (
                         <div
-                          className={`mt-2 border-t pt-2 text-xs leading-relaxed transition-all duration-500 ease-out ${
+                          className={`mt-2 border-t pt-2 text-[13px] leading-relaxed transition-all duration-500 ease-out ${
                             isAi
                               ? 'border-[var(--line)] text-[var(--sumi-muted)]'
-                              : 'border-white/20 text-white/90'
+                              : 'border-white/25 opacity-95'
                           } ${
                             isAi && streamingAiMessageId === msg.id
                               ? 'opacity-0 translate-y-1 pointer-events-none'
@@ -1066,7 +1072,7 @@ export const PlacementTestRoomView: React.FC = () => {
                       hideLabel
                     />
                   </div>
-                  <div className="rounded-2xl rounded-tl-sm border border-[var(--line)] bg-white px-4 py-3 shadow-xs text-xs text-[var(--sumi-muted)] flex items-center gap-2">
+                  <div className="rounded-2xl rounded-tl-sm border border-[var(--line)] bg-[var(--paper-100)] px-4 py-3 text-xs text-[var(--sumi-muted)] flex items-center gap-2">
                     <span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-[var(--ai)] border-t-transparent" />
                     <span>Lễ tân Yamada đang lắng nghe và suy nghĩ câu phản hồi...</span>
                   </div>
@@ -1095,210 +1101,232 @@ export const PlacementTestRoomView: React.FC = () => {
             </div>
           </div>
 
-          {/* ============================================================ */}
-          {/* 2.C. BOTTOM STICKY INPUT BAR                                 */}
-          {/* ============================================================ */}
-          <div className="jx-practice-composer border-t border-[var(--line)] bg-[var(--paper-50)]/95 backdrop-blur-sm p-3 sm:p-4 shadow-lg">
-            <div className="mx-auto w-full max-w-[800px] space-y-2">
-              <form onSubmit={handleSendMessage} className="flex items-center gap-2 sm:gap-3">
-                {/* Button Micro thu âm (ở bên trái, chuẩn RoleplayPracticeView) */}
-                <div className="relative inline-flex shrink-0">
-                  <button
-                    type="button"
-                    onClick={handleToggleMic}
-                    disabled={isSending || isConcluded}
-                    className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-2xl px-3.5 py-2.5 text-xs font-bold transition-all shadow-xs cursor-pointer select-none overflow-hidden ${
-                      isRecordingMic
-                        ? 'border border-rose-500 bg-rose-600 text-white ring-4 ring-rose-400/25 shadow-md min-w-[96px] animate-pulse'
-                        : 'border border-[var(--line)] bg-white text-[var(--sumi)] hover:border-[var(--ai)] hover:text-[var(--ai)] hover:bg-[var(--ai-soft)] hover:shadow-sm active:scale-95 min-w-[80px]'
-                    }`}
-                    title="Bấm để nói tiếng Nhật bằng micro (tự động tắt sau 5s im lặng kể từ âm thanh cuối)"
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <MicIcon
-                        className={`w-3.5 h-3.5 shrink-0 ${
-                          isRecordingMic ? 'text-white' : 'text-[var(--ai)]'
-                        }`}
-                      />
-                      <span className="whitespace-nowrap flex items-center gap-1.5">
-                        <span>{isRecordingMic ? 'Đang nghe...' : 'Nói'}</span>
-                        {isRecordingMic && micSilenceProgress > 0 && (
-                          <span
-                            className="absolute bottom-0 left-0 h-1 bg-white/80 transition-all duration-75 ease-linear rounded-full pointer-events-none"
-                            style={{ width: `${Math.max(0, Math.min(100, (1 - micSilenceProgress) * 100))}%` }}
-                          />
-                        )}
-                        {isRecordingMic && micSilenceProgress > 0 && (
-                          <span
-                            className="absolute bottom-0 left-0 h-1 bg-white/80 transition-all duration-75 ease-linear rounded-full pointer-events-none"
-                            style={{ width: `${Math.max(0, Math.min(100, (1 - micSilenceProgress) * 100))}%` }}
-                          />
-                        )}
-                        {!isRecordingMic && (
-                          <span
-                            className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-xs"
-                            title="STT Sẵn sàng"
-                          />
-                        )}
-                      </span>
-                    </span>
-                  </button>
-                </div>
-
-                {/* Text input */}
-                <input
-                  type="text"
-                  value={inputText}
-                  onChange={(e) => {
-                    const nextVal = e.target.value;
-                    setInputText(nextVal);
-                    if (!isMicActiveRef.current) {
-                      committedTranscriptRef.current = nextVal;
-                      if (!nextVal.trim()) {
-                        usedVoiceInputRef.current = false;
-                      }
-                    }
-                  }}
-                  placeholder={
-                    isRecordingMic
-                      ? 'Đang lắng nghe giọng nói tiếng Nhật của bạn...'
-                      : 'Nhập câu trả lời bằng tiếng Nhật... (Enter để gửi)'
-                  }
-                  disabled={isSending || isConcluded}
-                  className={`flex-1 min-w-0 rounded-xl border px-3 sm:px-4 py-2.5 text-sm text-[var(--sumi)] outline-none transition ${
-                    isRecordingMic
-                      ? 'border-red-300 bg-red-50/40 ring-2 ring-red-200'
-                      : 'border-[var(--line)] bg-[var(--paper-50)] focus:border-[var(--ai)] focus:bg-white focus:ring-2 focus:ring-[var(--ai)]/20'
-                  }`}
-                />
-
-                {/* Send Button */}
+          {/* Bottom Composer (pill giống Hội thoại AI) */}
+          <div className="so-dock jx-practice-composer">
+            <form
+              onSubmit={handleSendMessage}
+              className={`flex items-center gap-2 rounded-full border p-1.5 pl-2 transition ${
+                isRecordingMic
+                  ? 'border-rose-400 bg-rose-50/40 ring-2 ring-rose-200/60'
+                  : 'border-[var(--line)] bg-[var(--paper-100)] focus-within:border-[var(--ai)]'
+              }`}
+            >
+              {/* Button Micro thu âm */}
+              <div className="relative inline-flex shrink-0">
                 <button
-                  type="submit"
-                  disabled={!inputText.trim() || isSending || isConcluded}
-                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--ai)] px-4 sm:px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--ai-hover)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-95"
+                  type="button"
+                  onClick={handleToggleMic}
+                  disabled={isSending || isConcluded}
+                  className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition-all cursor-pointer select-none overflow-hidden ${
+                    isRecordingMic
+                      ? 'bg-rose-600 text-white shadow-md min-w-[96px] animate-pulse'
+                      : 'bg-[var(--ai-soft)] text-[var(--ai)] hover:opacity-90 active:scale-95 min-w-[74px]'
+                  }`}
+                  title="Bấm để nói tiếng Nhật bằng micro (tự động tắt sau 5s im lặng kể từ âm thanh cuối)"
                 >
-                  {isSending ? (
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                  ) : (
-                    <>
-                      <span>Gửi</span>
-                      <span>➔</span>
-                    </>
-                  )}
+                  <span className="flex items-center gap-1.5">
+                    <MicIcon
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        isRecordingMic ? 'text-white' : 'text-[var(--ai)]'
+                      }`}
+                    />
+                    <span className="whitespace-nowrap flex items-center gap-1.5">
+                      <span>{isRecordingMic ? 'Đang nghe...' : 'Nói'}</span>
+                      {isRecordingMic && micSilenceProgress > 0 && (
+                        <span
+                          className="absolute bottom-0 left-0 h-1 bg-white/80 transition-all duration-75 ease-linear rounded-full pointer-events-none"
+                          style={{ width: `${Math.max(0, Math.min(100, (1 - micSilenceProgress) * 100))}%` }}
+                        />
+                      )}
+                      {!isRecordingMic && (
+                        <span
+                          className="w-1.5 h-1.5 rounded-full bg-emerald-500"
+                          title="STT Sẵn sàng"
+                        />
+                      )}
+                    </span>
+                  </span>
                 </button>
-              </form>
-
-              {/* Sub-bar helper text */}
-              <div className="flex items-center justify-between text-[11px] text-[var(--sumi-faint)]">
-                <span>Mẹo: Bạn có thể tự do gõ phím hoặc bấm Mic để nói. Hệ thống hỗ trợ cả hai phương thức.</span>
               </div>
+
+              {/* Text input */}
+              <input
+                type="text"
+                value={inputText}
+                onChange={(e) => {
+                  const nextVal = e.target.value;
+                  setInputText(nextVal);
+                  if (!isMicActiveRef.current) {
+                    committedTranscriptRef.current = nextVal;
+                    if (!nextVal.trim()) {
+                      usedVoiceInputRef.current = false;
+                    }
+                  }
+                }}
+                placeholder={
+                  isRecordingMic
+                    ? 'Đang lắng nghe giọng nói tiếng Nhật của bạn...'
+                    : 'Nhập câu trả lời bằng tiếng Nhật... (Enter để gửi)'
+                }
+                disabled={isSending || isConcluded}
+                className="flex-1 min-w-0 bg-transparent border-0 px-2 py-2 text-sm text-[var(--sumi)] placeholder:text-[var(--sumi-faint)] outline-none"
+              />
+
+              {/* Send Button (đồng bộ class .ht-send + icon send giống phòng Hội thoại AI) */}
+              <button
+                type="submit"
+                disabled={!inputText.trim() || isSending || isConcluded}
+                className="ht-send"
+                aria-label="Gửi"
+              >
+                {isSending ? (
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                ) : (
+                  <>
+                    <Icon name="send" size={18} />
+                    <span>Gửi</span>
+                  </>
+                )}
+              </button>
+            </form>
+
+            <div className="px-2 text-[11px] text-[var(--sumi-faint)]">
+              <span>Mẹo: Bạn có thể tự do gõ phím hoặc bấm Mic để nói. Hệ thống hỗ trợ cả hai phương thức.</span>
             </div>
           </div>
         </main>
-
       </div>
 
       {/* ========================================================================= */}
       {/* 3. MODAL KẾT QUẢ ĐÁNH GIÁ (PLACEMENT TEST RESULT MODAL)                    */}
       {/* ========================================================================= */}
       {showResultModal && finalResult && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="w-full max-w-lg rounded-3xl border border-[var(--line)] bg-white p-6 shadow-2xl space-y-5 animate-scale-up">
-            <div className="text-center space-y-1">
-              <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-100 text-2xl text-emerald-600 mb-1">
-                🎯
-              </span>
-              <div>
-                <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold ${getModeBadgeMeta(finalResult.assessmentMode ?? assessmentMode).cls}`}>
-                  {getModeBadgeMeta(finalResult.assessmentMode ?? assessmentMode).label}
-                </span>
-              </div>
-              <h2 className="text-lg font-bold text-[var(--sumi)]">Kết quả đánh giá xếp lớp sơ bộ</h2>
-              <p className="text-xs text-[var(--sumi-muted)]">
-                Dựa trên kịch bản đối thoại tại Khách sạn Sakura (0 Credit)
-              </p>
-            </div>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="placement-result-title"
+        >
+          <div className="w-full max-w-[560px] max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--paper-50)] shadow-2xl animate-scale-up">
+            <div className="p-6 sm:p-7 space-y-5">
+              {/* Đầu đề đồng bộ Giấy & Mực */}
+              <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] pb-4">
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold tracking-wide text-[var(--shu)]">結果</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--sumi-faint)]">
+                      {getModeBadgeMeta(finalResult.assessmentMode ?? assessmentMode).label}
+                    </span>
+                  </div>
+                  <h2
+                    id="placement-result-title"
+                    className="m-0 text-xl sm:text-[22px] font-bold leading-snug text-[var(--sumi)] font-serif"
+                  >
+                    Kết quả đánh giá xếp lớp sơ bộ
+                  </h2>
+                  <p className="m-0 text-xs text-[var(--sumi-muted)]">
+                    Dựa trên kịch bản đối thoại tại Khách sạn Sakura (0 Credit)
+                  </p>
+                </div>
 
-            {/* Estimated Level Highlight */}
-            <div className="rounded-2xl border border-[var(--ai)]/30 bg-[var(--ai-soft)]/60 p-4 text-center space-y-1">
-              <span className="text-[11px] font-bold text-[var(--ai)] uppercase tracking-wider">
-                Trình độ ước tính ban đầu
-              </span>
-              <div className="text-3xl font-black text-[var(--ai)] font-mono">
-                {finalResult.initialEstimatedLevel}
+                {/* Huy hiệu trình độ ước tính */}
+                <div className="shrink-0 rounded-xl border border-[var(--line)] bg-[var(--ai-soft)] px-4 py-2.5 text-center">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--ai)]">
+                    Trình độ
+                  </div>
+                  <div className="text-2xl font-extrabold leading-tight tabular-nums text-[var(--ai)]">
+                    {finalResult.initialEstimatedLevel}
+                  </div>
+                </div>
               </div>
-              <div className="text-xs text-[var(--sumi-muted)]">
-                Độ tin cậy: <span className="font-bold text-[var(--sumi)]">{finalResult.initialConfidenceTier}</span> • Điểm tổng thể: <span className="font-bold text-[var(--ai)]">{finalResult.overallScore}/100</span>
-              </div>
-            </div>
 
-            {/* 4 Rubric Criteria Grid */}
-            <div className="grid grid-cols-2 gap-2.5 text-xs">
-              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper-50)] p-2.5">
-                <p className="text-[10px] text-[var(--sumi-faint)]">Nhiệm vụ giao tiếp</p>
-                <p className="font-bold text-sm text-[var(--sumi)] font-mono mt-0.5">
-                  {finalResult.taskFulfillmentScore}/100
+              {/* Điểm tổng thể + Độ tin cậy */}
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-[var(--paper-100)] px-4 py-3">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-xs font-medium text-[var(--sumi-muted)]">Điểm tổng thể</span>
+                  <strong className="text-lg font-extrabold tabular-nums text-[var(--sumi)]">
+                    {finalResult.overallScore}/100
+                  </strong>
+                </div>
+                <div className="flex items-center gap-1.5 text-xs">
+                  <span className="text-[var(--sumi-muted)]">Độ tin cậy:</span>
+                  <span className="rounded-md border border-[var(--line)] bg-[var(--paper-50)] px-2 py-0.5 font-bold text-[var(--sumi)]">
+                    {finalResult.initialConfidenceTier}
+                  </span>
+                </div>
+              </div>
+
+              {/* 4 chỉ số đánh giá (đồng bộ 1 tông màu nhấn) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5 py-1">
+                {[
+                  { label: 'Nhiệm vụ giao tiếp', score: finalResult.taskFulfillmentScore },
+                  { label: 'Độ chuẩn ngữ pháp', score: finalResult.grammarAccuracyScore },
+                  { label: 'Vốn từ vựng', score: finalResult.vocabularyRangeScore },
+                  { label: 'Văn phong xã hội', score: finalResult.pragmaticsScore },
+                ].map((metric) => {
+                  const pct = Math.max(0, Math.min(100, Number(metric.score) || 0));
+                  return (
+                    <div key={metric.label}>
+                      <div className="mb-1.5 flex items-center justify-between text-xs">
+                        <span className="text-[var(--sumi-muted)]">{metric.label}</span>
+                        <strong className="tabular-nums text-[var(--sumi)]">{metric.score}/100</strong>
+                      </div>
+                      <div className="h-1.5 overflow-hidden rounded-full bg-[var(--line)]">
+                        <div
+                          className="h-full rounded-full bg-[var(--ai)] transition-all duration-300"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Nhận xét tổng hợp */}
+              {finalResult.summaryFeedback && (
+                <div className="space-y-1.5 border-t border-[var(--line)] pt-4">
+                  <div className="text-xs font-bold text-[var(--sumi)]">Nhận xét tổng hợp</div>
+                  <p className="m-0 text-[13px] leading-relaxed text-[var(--sumi-muted)]">
+                    {finalResult.summaryFeedback}
+                  </p>
+                </div>
+              )}
+
+              {/* Disclaimer */}
+              {finalResult.disclaimer && (
+                <p className="m-0 text-[11px] leading-relaxed text-[var(--sumi-faint)]">
+                  {finalResult.disclaimer}
                 </p>
-              </div>
-              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper-50)] p-2.5">
-                <p className="text-[10px] text-[var(--sumi-faint)]">Độ chuẩn ngữ pháp</p>
-                <p className="font-bold text-sm text-emerald-700 font-mono mt-0.5">
-                  {finalResult.grammarAccuracyScore}/100
-                </p>
-              </div>
-              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper-50)] p-2.5">
-                <p className="text-[10px] text-[var(--sumi-faint)]">Vốn từ vựng</p>
-                <p className="font-bold text-sm text-purple-700 font-mono mt-0.5">
-                  {finalResult.vocabularyRangeScore}/100
-                </p>
-              </div>
-              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper-50)] p-2.5">
-                <p className="text-[10px] text-[var(--sumi-faint)]">Văn phong xã hội</p>
-                <p className="font-bold text-sm text-amber-700 font-mono mt-0.5">
-                  {finalResult.pragmaticsScore}/100
-                </p>
-              </div>
-            </div>
+              )}
 
-            {/* Summary Feedback */}
-            {finalResult.summaryFeedback && (
-              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper-50)] p-3 text-xs text-[var(--sumi-muted)] leading-relaxed">
-                <p className="font-bold text-[var(--sumi)] mb-1">Nhận xét tổng hợp:</p>
-                <p>{finalResult.summaryFeedback}</p>
-              </div>
-            )}
-
-            {/* Disclaimer */}
-            <p className="text-[10.5px] text-[var(--sumi-faint)] italic leading-tight text-center">
-              {finalResult.disclaimer}
-            </p>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap gap-2.5 pt-1">
-              {allowRetakeForTesting && (
+              {/* 3 nút hành động */}
+              <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 border-t border-[var(--line)] pt-3">
+                <div className="flex items-center gap-2">
+                  {allowRetakeForTesting && (
+                    <button
+                      type="button"
+                      onClick={() => void loadPlacementSession(true)}
+                      className="flex-1 sm:flex-initial rounded-lg border border-[var(--line)] bg-transparent px-3.5 py-2 text-xs font-semibold text-[var(--sumi)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition cursor-pointer active:scale-95"
+                    >
+                      Thử lại bài mới
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => navigate('/placement-test/history')}
+                    className="flex-1 sm:flex-initial rounded-lg border border-[var(--line)] bg-transparent px-3.5 py-2 text-xs font-semibold text-[var(--sumi)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition cursor-pointer active:scale-95"
+                  >
+                    Xem lịch sử
+                  </button>
+                </div>
                 <button
                   type="button"
-                  onClick={() => void loadPlacementSession(true)}
-                  className="flex-1 rounded-xl border border-[var(--line)] py-2.5 px-3 text-xs font-bold text-[var(--sumi)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition active:scale-95 cursor-pointer"
+                  onClick={() => navigate('/')}
+                  className="rounded-lg bg-[var(--ai)] px-5 py-2 text-xs font-bold text-[var(--on-ai)] hover:bg-[var(--ai-hover)] transition cursor-pointer active:scale-95"
                 >
-                  🔄 Thử lại bài mới
+                  Về trang chủ
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={() => navigate('/placement-test/history')}
-                className="flex-1 rounded-xl border border-[var(--line)] py-2.5 px-3 text-xs font-bold text-[var(--sumi)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition active:scale-95 cursor-pointer"
-              >
-                📜 Xem lịch sử
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/')}
-                className="flex-1 rounded-xl bg-[var(--ai)] py-2.5 px-3 text-xs font-bold text-white shadow-sm hover:bg-[var(--ai-hover)] transition active:scale-95 cursor-pointer"
-              >
-                Về trang chủ
-              </button>
+              </div>
             </div>
           </div>
         </div>

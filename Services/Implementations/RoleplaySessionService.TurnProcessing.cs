@@ -106,11 +106,11 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                     return ApiResponse<RoleplayTurnResponseDto>.Fail(
                         $"{quotaErr} Công tắc tự dùng Credit dự phòng đang tắt — vui lòng bật công tắc trong mục Gói & Hạn mức (cần tối thiểu {MinCreditRequiredForTurn} credits) hoặc chờ hồi phục.");
                 }
-                else if (userForDeduct.CreditBalance < MinCreditRequiredForTurn)
+                else if (userForDeduct.CreditBalance <= 0)
                 {
-                    _logger.LogWarning("User {UserId} hết hạn ngạch gói tháng và số dư credit dự phòng < {Min} ({Bal}).", userId, MinCreditRequiredForTurn, userForDeduct.CreditBalance);
+                    _logger.LogWarning("User {UserId} hết hạn ngạch gói tháng và số dư credit dự phòng = 0 ({Bal}).", userId, userForDeduct.CreditBalance);
                     return ApiResponse<RoleplayTurnResponseDto>.Fail(
-                        $"Token gói tháng đã hết và số dư Credit dự phòng không đủ (hiện có {userForDeduct.CreditBalance}/{MinCreditRequiredForTurn} credits tối thiểu). Vui lòng chờ hạn ngạch hồi phục hoặc nạp thêm Credit.");
+                        $"Token gói tháng đã hết và số dư Credit dự phòng đã về 0. Vui lòng chờ hạn ngạch hồi phục hoặc nạp thêm Credit.");
                 }
             }
             else
@@ -121,11 +121,11 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                     await _userManager.UpdateAsync(userForDeduct);
                 }
 
-                if (userForDeduct.CreditBalance < MinCreditRequiredForTurn)
+                if (userForDeduct.CreditBalance <= 0)
                 {
-                    _logger.LogWarning("User {UserId} gửi tin nhắn nhưng số dư credit < {Min} ({Bal}). Đã chặn lượt nói.", userId, MinCreditRequiredForTurn, userForDeduct.CreditBalance);
+                    _logger.LogWarning("User {UserId} gửi tin nhắn nhưng số dư credit = 0 ({Bal}). Đã chặn lượt nói.", userId, userForDeduct.CreditBalance);
                     return ApiResponse<RoleplayTurnResponseDto>.Fail(
-                        $"Số dư credit của bạn không đủ để tiếp tục lượt nói (hiện có {userForDeduct.CreditBalance}/{MinCreditRequiredForTurn} credits tối thiểu). Vui lòng nạp thêm Credit hoặc đăng ký Gói tháng để tiếp tục kịch bản.");
+                        $"Số dư credit của bạn đã hết (0 credit). Vui lòng nạp thêm Credit hoặc đăng ký Gói tháng để tiếp tục kịch bản.");
                 }
             }
         }
@@ -681,7 +681,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                         }
                     }
 
-                    if (userForDeduct.CreditBalance < MinCreditRequiredForTurn)
+                    if (userForDeduct.CreditBalance <= 0)
                     {
                         DetachPendingEntities();
                         if (dbTransaction != null)
@@ -689,7 +689,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                             await dbTransaction.RollbackAsync(cancellationToken);
                         }
                         return ApiResponse<RoleplayTurnResponseDto>.Fail(
-                            $"Số dư credit của bạn không đủ để tiếp tục lượt nói (cần tối thiểu {MinCreditRequiredForTurn} credits). Vui lòng nạp thêm để tiếp tục kịch bản.");
+                            "Số dư credit của bạn đã hết (0 credit). Vui lòng nạp thêm để tiếp tục kịch bản.");
                     }
 
                     creditsSpentThisTurn = Math.Min(creditsDue, userForDeduct.CreditBalance);

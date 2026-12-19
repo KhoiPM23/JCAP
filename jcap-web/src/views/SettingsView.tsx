@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { voicevoxService, VoiceOption } from '../services/voicevoxService';
+import { voicevoxService, DEFAULT_VOICE_ID, type VoiceOption } from '../services/voicevoxService';
 import { scenarioVoiceService } from '../services/scenarioVoiceService';
 import { AudioDeviceSettingsModal } from '../components/shadowing/AudioDeviceSettingsModal';
 import { VoiceBrowser } from '../components/shadowing/VoiceBrowser';
@@ -36,7 +36,9 @@ export const SettingsView: React.FC = () => {
   const [availableVoices, setAvailableVoices] = useState<VoiceOption[]>([]);
   const [isVoiceListOpen, setIsVoiceListOpen] = useState<boolean>(false);
   const [isLoadingVoices, setIsLoadingVoices] = useState<boolean>(true);
-  const [selectedVoiceId, setSelectedVoiceId] = useState<number>(Number(localStorage.getItem('jcap_voicevox_selected_id')) || 2);
+  const [selectedVoiceId, setSelectedVoiceId] = useState<number>(
+    Number(localStorage.getItem('jcap_voicevox_selected_id')) || DEFAULT_VOICE_ID,
+  );
 
   // Thiết bị âm thanh
   const [isAudioDeviceModalOpen, setIsAudioDeviceModalOpen] = useState<boolean>(false);
@@ -66,7 +68,10 @@ export const SettingsView: React.FC = () => {
         if (!isMounted) return;
         setAvailableVoices(voices);
         const savedId = Number(localStorage.getItem('jcap_voicevox_selected_id'));
-        const current = voices.find((v) => v.id === (savedId || selectedVoiceId));
+        const current = savedId
+          ? voices.find((v) => v.id === savedId)
+          : voices.find((v) => v.id === DEFAULT_VOICE_ID) ||
+            voices.find((v) => /kurono|玄野武宏/i.test(`${v.romajiName} ${v.speakerName}`));
         if (current) {
           setSelectedVoiceId(current.id);
         } else if (voices.length > 0) setSelectedVoiceId(voices[0].id);

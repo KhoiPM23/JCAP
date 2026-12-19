@@ -7,6 +7,9 @@ import { usePhoneViewport } from '../hooks/usePhoneViewport';
 import { useAuth } from '../contexts/AuthContext';
 import { roleplayService } from '../services/roleplayService';
 import { scenarioService } from '../services/scenarioService';
+import { creditService } from '../services/creditService';
+import { MIN_CREDITS_REQUIRED } from '../utils/roleplayTurnGuards';
+import type { UserQuota } from '../types/credit';
 import { ukiyoSound } from '../utils/ukiyoSoundEngine';
 import { cleanPedagogicMeaning } from '../utils/japaneseSanitizer';
 import type { ActiveRoleplaySessionDto } from '../types/roleplay';
@@ -575,6 +578,8 @@ const InventoryPropBadge: React.FC<{
 /** Panel xem trước tình huống đang chọn, có nút bắt đầu / tiếp tục / làm lại */
 const ScenarioPreview: React.FC<{ scenarioId: number; credit: number; onOpenDetails: () => void }> = ({ scenarioId, credit, onOpenDetails }) => {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'Admin' || Boolean(user?.roles?.includes('Admin'));
   const [details, setDetails] = useState<ScenarioDetails | null>(null);
   const [active, setActive] = useState<ActiveRoleplaySessionDto | null>(null);
   const [level, setLevel] = useState<Level>('N5');
@@ -583,6 +588,16 @@ const ScenarioPreview: React.FC<{ scenarioId: number; credit: number; onOpenDeta
   const [startError, setStartError] = useState<string | null>(null);
   /** Đang hỏi xác nhận làm lại / đổi cấp (bấm lần hai để làm) */
   const [confirmRestart, setConfirmRestart] = useState(false);
+  /** Modal cảnh báo Credit / Hạn mức Gói tháng trước khi vào phòng */
+  const [preEntryWarning, setPreEntryWarning] = useState<{
+    severity: 'blocked' | 'warning';
+    title: string;
+    message: string;
+    targetLevel: string;
+    forceRestart: boolean;
+    isResume: boolean;
+    quota: UserQuota;
+  } | null>(null);
   /** Thu gọn mặc định Từ vựng & Ngữ pháp trọng tâm để tối ưu chiều dọc */
   const [isVocabOpen, setIsVocabOpen] = useState(false);
   const [isGrammarOpen, setIsGrammarOpen] = useState(false);
@@ -623,11 +638,96 @@ const ScenarioPreview: React.FC<{ scenarioId: number; credit: number; onOpenDeta
   const progressText = active?.totalMissionsCount ? `${active.completedMissionsCount ?? 0}/${active.totalMissionsCount}` : undefined;
   const cost = cfg?.creditCost ?? 0;
 
-  const start = async (forceRestart: boolean) => {
+  const evaluatePreEntryWarning = (
+    quota: UserQuota,
+    targetLevel: string,
+    forceRestart: boolean,
+    isResume: boolean,
+  ) => {
+    const hasSub = Boolean(quota.hasActiveSubscription);
+    const extra = typeof quota.extraCreditBalance === 'number' ? quota.extraCreditBalance : 0;
+    const autoUse = Boolean(quota.allowAutoUseExtraCredits);
+
+    if (hasSub) {
+      const remSub = Math.min(quota.fiveHourRemainingCredits ?? 0, quota.weeklyRemainingCredits ?? 0);
+      if (remSub <= 0) {
+        if (!autoUse) {
+          return {
+            severity: 'blocked' as const,
+            title: 'Đã hết hạn mức token Gói tháng',
+            message: isResume
+              ? `Bạn đã dùng hết hạn mức token của ${quota.planName} trong chu kỳ này và công tắc tự dùng Credit dự phòng đang TẮT. Bạn vẫn có thể tiếp tục vào xem phiên học dở hoặc qua nạp Credit.`
+              : `Bạn đã dùng hết hạn mức token của ${quota.planName} trong chu kỳ này và công tắc tự dùng Credit dự phòng đang TẮT. Bạn cần bật công tắc (yêu cầu ≥ ${MIN_CREDITS_REQUIRED} credit) hoặc chờ hạn mức hồi phục mới có thể bắt đầu phiên mới.`,
+            targetLevel,
+            forceRestart,
+            isResume,
+            quota,
+          };
+        }
+        if (extra < MIN_CREDITS_REQUIRED) {
+          return {
+            severity: 'blocked' as const,
+            title: 'Hết token Gói tháng & không đủ Credit dự phòng',
+            message: isResume
+              ? `Token gói tháng đã hết và ví Credit dự phòng đang ở dưới mức yêu cầu (${extra}/${MIN_CREDITS_REQUIRED} xu). Bạn có thể hủy, tiếp tục vào phiên học dở (nói tới khi về 0 xu) hoặc qua nạp Credit.`
+              : `Token gói tháng đã hết và ví Credit dự phòng chỉ còn ${extra} xu (cần tối thiểu ${MIN_CREDITS_REQUIRED} xu để bắt đầu phiên mới). Hãy nạp thêm Credit hoặc chờ hạn mức hồi phục.`,
+            targetLevel,
+            forceRestart,
+            isResume,
+            quota,
+          };
+        }
+        return null;
+      }
+
+      if (remSub <= 5) {
+        return {
+          severity: 'warning' as const,
+          title: 'Gói tháng sắp hết hạn mức token',
+          message: `Hạn mức gói tháng của bạn chỉ còn ${remSub} token trong chu kỳ này (mỗi lượt thoại tốn 1–4 token). Cuộc trò chuyện có thể bị tạm dừng khi chạm trần nếu bạn chưa bật tự dùng Credit dự phòng.`,
+          targetLevel,
+          forceRestart,
+          isResume,
+          quota,
+        };
+      }
+      return null;
+    }
+
+    if (extra < MIN_CREDITS_REQUIRED) {
+      return {
+        severity: 'blocked' as const,
+        title: isResume ? 'Bạn đang dưới mức Credit yêu cầu' : 'Chưa đủ Credit để bắt đầu phiên mới',
+        message: isResume
+          ? `Số dư ví hiện tại của bạn là ${extra} xu (dưới mức yêu cầu ${MIN_CREDITS_REQUIRED} xu). Vì bạn đang học dở phiên này, bạn vẫn có thể tiếp tục vào${extra > 0 ? ' (nói tiếp cho tới khi về 0 xu)' : ''} hoặc qua nạp thêm Credit.`
+          : `Số dư ví hiện tại của bạn là ${extra} xu (cần tối thiểu ${MIN_CREDITS_REQUIRED} xu khi không có gói tháng). Hãy nạp thêm Credit hoặc đăng ký Gói hội viên trước khi bắt đầu phiên mới.`,
+        targetLevel,
+        forceRestart,
+        isResume,
+        quota,
+      };
+    }
+
+    if (extra === MIN_CREDITS_REQUIRED) {
+      return {
+        severity: 'warning' as const,
+        title: 'Số dư Credit sắp chạm mức tối thiểu',
+        message: `Bạn hiện chỉ còn đúng ${extra} xu (mỗi lượt thoại AI tốn 1–4 xu; bạn vẫn có thể nói trong phiên cho đến khi về 0 xu). Bạn nên nạp thêm Credit hoặc đăng ký Gói tháng để tránh gián đoạn.`,
+        targetLevel,
+        forceRestart,
+        isResume,
+        quota,
+      };
+    }
+
+    return null;
+  };
+
+  const executeStart = async (forceRestart: boolean) => {
     if (!cfg) return;
-    ukiyoSound.playTaikoThud();
     setStarting(true);
     setStartError(null);
+    setPreEntryWarning(null);
     const result = await roleplayService.startSession(scenarioId, cfg.jlptLevel, forceRestart);
     if (result.success && result.data) {
       navigate(`/scenarios/practice/${result.data.sessionId || result.data.id}`);
@@ -636,6 +736,46 @@ const ScenarioPreview: React.FC<{ scenarioId: number; credit: number; onOpenDeta
       setStarting(false);
       setConfirmRestart(false);
     }
+  };
+
+  const handleResume = async () => {
+    if (!activeId || !cfg) return;
+    ukiyoSound.playTaikoThud();
+    if (!isAdmin) {
+      try {
+        const quotaRes = await creditService.getQuota();
+        if (quotaRes.success && quotaRes.data) {
+          const warn = evaluatePreEntryWarning(quotaRes.data, cfg.jlptLevel, false, true);
+          if (warn) {
+            setPreEntryWarning(warn);
+            return;
+          }
+        }
+      } catch {
+        // Bỏ qua lỗi mạng khi kiểm tra trước
+      }
+    }
+    navigate(`/scenarios/practice/${activeId}`);
+  };
+
+  const start = async (forceRestart: boolean) => {
+    if (!cfg) return;
+    ukiyoSound.playTaikoThud();
+    if (!isAdmin) {
+      try {
+        const quotaRes = await creditService.getQuota();
+        if (quotaRes.success && quotaRes.data) {
+          const warn = evaluatePreEntryWarning(quotaRes.data, cfg.jlptLevel, forceRestart, false);
+          if (warn) {
+            setPreEntryWarning(warn);
+            return;
+          }
+        }
+      } catch {
+        // Backend vẫn kiểm tra khi gọi startSession
+      }
+    }
+    await executeStart(forceRestart);
   };
 
   return (
@@ -905,7 +1045,7 @@ const ScenarioPreview: React.FC<{ scenarioId: number; credit: number; onOpenDeta
               </div>
               {cost === 0 && (
                 <span className="text-[10px] text-sumi-muted text-right">
-                  Phiên mở miễn phí · 1–4 credit mỗi lượt hội thoại AI
+                  Vào học miễn phí · tiêu hao credit hoặc token gói tháng theo mỗi lượt trả lời của AI
                 </span>
               )}
             </div>
@@ -924,7 +1064,7 @@ const ScenarioPreview: React.FC<{ scenarioId: number; credit: number; onOpenDeta
                 size="md"
                 block
                 icon="play_arrow"
-                onClick={() => navigate(`/scenarios/practice/${activeId}`)}
+                onClick={() => void handleResume()}
               >
                 {active?.completedMissionsCount && active.completedMissionsCount > 0
                   ? `Tiếp tục (${active.completedMissionsCount}/${active.totalMissionsCount ?? cfg.missions.length})`
@@ -966,6 +1106,118 @@ const ScenarioPreview: React.FC<{ scenarioId: number; credit: number; onOpenDeta
           )}
         </div>
       )}
+      {/* Modal Cảnh báo Credit / Hạn mức Gói tháng trước khi vào phòng */}
+      {preEntryWarning &&
+        createPortal(
+          <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 font-sans">
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="list-pre-entry-warning-title"
+              className="w-full max-w-md rounded-2xl border border-[var(--line)] bg-[var(--paper-50)] p-6 shadow-2xl space-y-4"
+            >
+              <div className="flex items-start gap-3">
+                <div
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
+                    preEntryWarning.severity === 'blocked'
+                      ? 'bg-[var(--danger-soft)] border-[var(--danger)]/30 text-[var(--danger)]'
+                      : 'bg-[var(--warning-soft)] border-[var(--warning)]/30 text-[var(--warning)]'
+                  }`}
+                >
+                  <Icon name={preEntryWarning.severity === 'blocked' ? 'block' : 'warning'} size={22} />
+                </div>
+                <div className="min-w-0">
+                  <h3 id="list-pre-entry-warning-title" className="m-0 text-base font-bold text-[var(--sumi)]">
+                    {preEntryWarning.title}
+                  </h3>
+                  <p className="m-0 mt-0.5 text-xs text-[var(--sumi-muted)]">
+                    Cảnh báo trước khi vào phòng hội thoại (JLPT {preEntryWarning.targetLevel})
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper-100)] p-3 text-xs space-y-1.5">
+                <div className="flex justify-between items-center">
+                  <span className="text-[var(--sumi-faint)]">Gói hội viên:</span>
+                  <span className="font-bold text-[var(--sumi)]">
+                    {preEntryWarning.quota.hasActiveSubscription
+                      ? preEntryWarning.quota.planName
+                      : 'Chưa kích hoạt gói tháng'}
+                  </span>
+                </div>
+                {preEntryWarning.quota.hasActiveSubscription && (
+                  <div className="flex justify-between items-center">
+                    <span className="text-[var(--sumi-faint)]">Token gói còn lại (5h / tuần):</span>
+                    <span className="font-bold text-[var(--warning)]">
+                      {preEntryWarning.quota.fiveHourRemainingCredits} / {preEntryWarning.quota.weeklyRemainingCredits} token
+                    </span>
+                  </div>
+                )}
+                <div className="flex justify-between items-center">
+                  <span className="text-[var(--sumi-faint)]">Số dư Credit ví:</span>
+                  <span className="font-bold text-[var(--sumi)]">
+                    {preEntryWarning.quota.extraCreditBalance} xu (tối thiểu {MIN_CREDITS_REQUIRED} xu)
+                  </span>
+                </div>
+                {preEntryWarning.quota.hasActiveSubscription && (
+                  <div className="flex justify-between items-center">
+                    <span className="text-[var(--sumi-faint)]">Tự dùng Credit dự phòng:</span>
+                    <span
+                      className={`font-bold ${
+                        preEntryWarning.quota.allowAutoUseExtraCredits ? 'text-[var(--success)]' : 'text-[var(--danger)]'
+                      }`}
+                    >
+                      {preEntryWarning.quota.allowAutoUseExtraCredits ? 'Đang BẬT' : 'Đang TẮT'}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <p className="m-0 text-xs text-[var(--sumi-muted)] leading-relaxed">
+                {preEntryWarning.message}
+              </p>
+
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setPreEntryWarning(null)}
+                  className="rounded-xl border border-[var(--line)] bg-[var(--paper-50)] px-3.5 py-2 text-xs font-semibold text-[var(--sumi-muted)] hover:bg-[var(--paper-100)] transition cursor-pointer"
+                >
+                  Hủy
+                </button>
+                {(preEntryWarning.isResume || preEntryWarning.severity === 'warning') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const { forceRestart, isResume } = preEntryWarning;
+                      setPreEntryWarning(null);
+                      if (isResume && activeId) {
+                        navigate(`/scenarios/practice/${activeId}`);
+                      } else {
+                        void executeStart(forceRestart);
+                      }
+                    }}
+                    disabled={starting}
+                    className="rounded-xl border border-[var(--line)] bg-[var(--paper-100)] px-3.5 py-2 text-xs font-semibold text-[var(--sumi)] hover:bg-[var(--paper-200)] transition cursor-pointer disabled:opacity-50"
+                  >
+                    Tiếp tục vào
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPreEntryWarning(null);
+                    navigate('/credits');
+                  }}
+                  className="rounded-xl bg-[var(--ai)] hover:bg-[var(--ai-hover)] px-3.5 py-2 text-xs font-bold text-[var(--on-ai)] shadow-xs transition cursor-pointer"
+                >
+                  Qua nạp credit
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </aside>
   );
 };

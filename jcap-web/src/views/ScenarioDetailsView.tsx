@@ -203,6 +203,7 @@ export const ScenarioDetailsView: React.FC = () => {
     message: string;
     targetLevel: string;
     forceRestart: boolean;
+    isResume: boolean;
     quota: UserQuota;
   } | null>(null);
 
@@ -229,13 +230,15 @@ export const ScenarioDetailsView: React.FC = () => {
   const evaluatePreEntryWarning = (
     quota: UserQuota,
     targetLevel: string,
-    forceRestart: boolean
+    forceRestart: boolean,
+    isResume: boolean = false,
   ): {
     severity: 'blocked' | 'warning';
     title: string;
     message: string;
     targetLevel: string;
     forceRestart: boolean;
+    isResume: boolean;
     quota: UserQuota;
   } | null => {
     const hasSub = Boolean(quota.hasActiveSubscription);
@@ -249,9 +252,12 @@ export const ScenarioDetailsView: React.FC = () => {
           return {
             severity: 'blocked',
             title: 'Đã hết hạn mức token Gói tháng',
-            message: `Bạn đã dùng hết hạn mức token của ${quota.planName} trong chu kỳ này và công tắc tự dùng Credit dự phòng đang TẮT. Bạn cần bật công tắc (yêu cầu ≥ ${MIN_CREDITS_REQUIRED} credit) hoặc chờ hạn mức hồi phục mới có thể gửi lượt thoại AI.`,
+            message: isResume
+              ? `Bạn đã dùng hết hạn mức token của ${quota.planName} trong chu kỳ này và công tắc tự dùng Credit dự phòng đang TẮT. Bạn vẫn có thể tiếp tục vào xem phiên học dở hoặc qua nạp Credit.`
+              : `Bạn đã dùng hết hạn mức token của ${quota.planName} trong chu kỳ này và công tắc tự dùng Credit dự phòng đang TẮT. Bạn cần bật công tắc (yêu cầu ≥ ${MIN_CREDITS_REQUIRED} credit) hoặc chờ hạn mức hồi phục mới có thể bắt đầu phiên mới.`,
             targetLevel,
             forceRestart,
+            isResume,
             quota,
           };
         }
@@ -259,9 +265,12 @@ export const ScenarioDetailsView: React.FC = () => {
           return {
             severity: 'blocked',
             title: 'Hết token Gói tháng & không đủ Credit dự phòng',
-            message: `Token gói tháng đã hết và ví Credit dự phòng chỉ còn ${extra} xu (cần tối thiểu ${MIN_CREDITS_REQUIRED} xu để trò chuyện). Hãy nạp thêm Credit hoặc chờ hạn mức hồi phục.`,
+            message: isResume
+              ? `Token gói tháng đã hết và ví Credit dự phòng đang ở dưới mức yêu cầu (${extra}/${MIN_CREDITS_REQUIRED} xu). Bạn có thể hủy, tiếp tục vào phiên học dở (nói tới khi về 0 xu) hoặc qua nạp Credit.`
+              : `Token gói tháng đã hết và ví Credit dự phòng chỉ còn ${extra} xu (cần tối thiểu ${MIN_CREDITS_REQUIRED} xu để bắt đầu phiên mới). Hãy nạp thêm Credit hoặc chờ hạn mức hồi phục.`,
             targetLevel,
             forceRestart,
+            isResume,
             quota,
           };
         }
@@ -275,20 +284,24 @@ export const ScenarioDetailsView: React.FC = () => {
           message: `Hạn mức gói tháng của bạn chỉ còn ${remSub} token trong chu kỳ này (mỗi lượt thoại tốn 1–4 token). Cuộc trò chuyện có thể bị tạm dừng khi chạm trần nếu bạn chưa bật tự dùng Credit dự phòng.`,
           targetLevel,
           forceRestart,
+          isResume,
           quota,
         };
       }
       return null;
     }
 
-    // Không có gói tháng (Free / hết hạn) -> cần tối thiểu 5 credits
+    // Không có gói tháng (Free / hết hạn) -> cần tối thiểu 5 credits để vào phiên mới
     if (extra < MIN_CREDITS_REQUIRED) {
       return {
         severity: 'blocked',
-        title: 'Chưa đủ Credit để trò chuyện với AI',
-        message: `Số dư ví hiện tại của bạn là ${extra} xu (cần tối thiểu ${MIN_CREDITS_REQUIRED} xu khi không có gói tháng). Hãy nạp thêm Credit hoặc đăng ký Gói hội viên trước khi bắt đầu luyện nói.`,
+        title: isResume ? 'Bạn đang dưới mức Credit yêu cầu' : 'Chưa đủ Credit để bắt đầu phiên mới',
+        message: isResume
+          ? `Số dư ví hiện tại của bạn là ${extra} xu (dưới mức yêu cầu ${MIN_CREDITS_REQUIRED} xu). Vì bạn đang học dở phiên này, bạn vẫn có thể tiếp tục vào${extra > 0 ? ' (nói tiếp cho tới khi về 0 xu)' : ''} hoặc qua nạp thêm Credit.`
+          : `Số dư ví hiện tại của bạn là ${extra} xu (cần tối thiểu ${MIN_CREDITS_REQUIRED} xu khi không có gói tháng). Hãy nạp thêm Credit hoặc đăng ký Gói hội viên trước khi bắt đầu phiên mới.`,
         targetLevel,
         forceRestart,
+        isResume,
         quota,
       };
     }
@@ -297,14 +310,37 @@ export const ScenarioDetailsView: React.FC = () => {
       return {
         severity: 'warning',
         title: 'Số dư Credit sắp chạm mức tối thiểu',
-        message: `Bạn hiện chỉ còn đúng ${extra} xu (mỗi lượt thoại AI tốn 1–4 xu; dưới ${MIN_CREDITS_REQUIRED} xu sẽ không thể gửi thêm lượt mới). Bạn nên nạp thêm Credit hoặc đăng ký Gói tháng để tránh gián đoạn.`,
+        message: `Bạn hiện chỉ còn đúng ${extra} xu (mỗi lượt thoại AI tốn 1–4 xu; bạn vẫn có thể nói trong phiên cho đến khi về 0 xu). Bạn nên nạp thêm Credit hoặc đăng ký Gói tháng để tránh gián đoạn.`,
         targetLevel,
         forceRestart,
+        isResume,
         quota,
       };
     }
 
     return null;
+  };
+
+  const handleResumePractice = async () => {
+    if (!activeSessionId || !selectedLevel) return;
+    const returnParam = returnUrl ? `?return=${encodeURIComponent(returnUrl)}` : '';
+
+    if (!isAdmin) {
+      try {
+        const quotaRes = await creditService.getQuota();
+        if (quotaRes.success && quotaRes.data) {
+          const warn = evaluatePreEntryWarning(quotaRes.data, selectedLevel.jlptLevel, false, true);
+          if (warn) {
+            setPreEntryWarning(warn);
+            return;
+          }
+        }
+      } catch {
+        // Không chặn nếu lỗi mạng kiểm tra trước
+      }
+    }
+
+    navigate(`/scenarios/practice/${activeSessionId}${returnParam}`);
   };
 
   const handleStartPractice = async (forceRestart: boolean = false, targetLevel?: string) => {
@@ -316,7 +352,7 @@ export const ScenarioDetailsView: React.FC = () => {
       try {
         const quotaRes = await creditService.getQuota();
         if (quotaRes.success && quotaRes.data) {
-          const warn = evaluatePreEntryWarning(quotaRes.data, levelToStart, forceRestart);
+          const warn = evaluatePreEntryWarning(quotaRes.data, levelToStart, forceRestart, false);
           if (warn) {
             setPreEntryWarning(warn);
             return;
@@ -453,8 +489,7 @@ export const ScenarioDetailsView: React.FC = () => {
             if (isActiveSessionMissionsDone) {
               void handleFinalizeCompletedActiveSession();
             } else if (isSelectedLevelActive) {
-              const returnParam = returnUrl ? `?return=${encodeURIComponent(returnUrl)}` : '';
-              navigate(`/scenarios/practice/${activeSessionId}${returnParam}`);
+              void handleResumePractice();
             } else if (hasActiveSession) {
               handleStartPractice(true, selectedLevel.jlptLevel);
             } else {
@@ -1155,40 +1190,38 @@ export const ScenarioDetailsView: React.FC = () => {
                   onClick={() => setPreEntryWarning(null)}
                   className="rounded-xl border border-[var(--line)] bg-[var(--paper-50)] px-3.5 py-2 text-xs font-semibold text-[var(--sumi-muted)] hover:bg-[var(--paper-100)] transition cursor-pointer"
                 >
-                  Đóng
+                  Hủy
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const { targetLevel, forceRestart } = preEntryWarning;
-                    setPreEntryWarning(null);
-                    if (forceRestart) {
-                      setConfirmModal({
-                        targetLevel,
-                        isSwitchingLevel: Boolean(activeSessionLevel && activeSessionLevel !== targetLevel),
-                      });
-                    } else {
-                      void executeStartSession(targetLevel, false);
-                    }
-                  }}
-                  disabled={isStarting}
-                  className="rounded-xl border border-[var(--line)] bg-[var(--paper-100)] px-3.5 py-2 text-xs font-semibold text-[var(--sumi)] hover:bg-[var(--paper-200)] transition cursor-pointer disabled:opacity-50"
-                >
-                  {preEntryWarning.severity === 'blocked' ? 'Vẫn vào xem phòng' : 'Tiếp tục vào phòng'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/subscription')}
-                  className="rounded-xl border border-[var(--ai)]/30 bg-[var(--ai-soft)] px-3.5 py-2 text-xs font-bold text-[var(--ai)] hover:opacity-90 transition cursor-pointer"
-                >
-                  Gói &amp; Công tắc
-                </button>
+                {(preEntryWarning.isResume || preEntryWarning.severity === 'warning') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const { targetLevel, forceRestart, isResume } = preEntryWarning;
+                      setPreEntryWarning(null);
+                      if (isResume && activeSessionId) {
+                        const returnParam = returnUrl ? `?return=${encodeURIComponent(returnUrl)}` : '';
+                        navigate(`/scenarios/practice/${activeSessionId}${returnParam}`);
+                      } else if (forceRestart) {
+                        setConfirmModal({
+                          targetLevel,
+                          isSwitchingLevel: Boolean(activeSessionLevel && activeSessionLevel !== targetLevel),
+                        });
+                      } else {
+                        void executeStartSession(targetLevel, false);
+                      }
+                    }}
+                    disabled={isStarting}
+                    className="rounded-xl border border-[var(--line)] bg-[var(--paper-100)] px-3.5 py-2 text-xs font-semibold text-[var(--sumi)] hover:bg-[var(--paper-200)] transition cursor-pointer disabled:opacity-50"
+                  >
+                    Tiếp tục vào
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => navigate('/credits')}
                   className="rounded-xl bg-[var(--ai)] hover:bg-[var(--ai-hover)] px-3.5 py-2 text-xs font-bold text-[var(--on-ai)] shadow-xs transition cursor-pointer"
                 >
-                  Nạp Credit
+                  Qua nạp credit
                 </button>
               </div>
             </div>
