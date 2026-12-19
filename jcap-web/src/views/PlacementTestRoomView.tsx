@@ -1172,16 +1172,20 @@ export const PlacementTestRoomView: React.FC = () => {
                 className="flex-1 min-w-0 bg-transparent border-0 px-2 py-2 text-sm text-[var(--sumi)] placeholder:text-[var(--sumi-faint)] outline-none"
               />
 
-              {/* Send Button */}
+              {/* Send Button (đồng bộ class .ht-send + icon send giống phòng Hội thoại AI) */}
               <button
                 type="submit"
                 disabled={!inputText.trim() || isSending || isConcluded}
-                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[var(--sumi)] px-5 py-2 text-xs font-bold text-[var(--paper-50)] transition hover:opacity-90 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer active:scale-95"
+                className="ht-send"
+                aria-label="Gửi"
               >
                 {isSending ? (
-                  <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                 ) : (
-                  <span>Gửi</span>
+                  <>
+                    <Icon name="send" size={18} />
+                    <span>Gửi</span>
+                  </>
                 )}
               </button>
             </form>
