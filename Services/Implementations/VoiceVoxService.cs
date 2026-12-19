@@ -100,10 +100,35 @@ namespace JCAP.Services.Implementations
             }
         }
 
+        // Cache danh sách /speakers từ VOICEVOX Engine để bộ tự gán giọng động phủ toàn bộ kho mà không spam HTTP
+        private static readonly SemaphoreSlim _voicesCacheLock = new(1, 1);
+        private static List<FlattenedVoiceDto>? _cachedVoices;
+        private static DateTime _cachedVoicesExpiresAtUtc = DateTime.MinValue;
+        private static DateTime _voicesOfflineUntilUtc = DateTime.MinValue;
+        private static readonly TimeSpan VoicesCacheTtl = TimeSpan.FromMinutes(5);
+        private static readonly TimeSpan VoicesOfflineCooldown = TimeSpan.FromSeconds(30);
+
         public async Task<List<FlattenedVoiceDto>> GetAvailableVoicesAsync(CancellationToken cancellationToken = default)
         {
+            if (_cachedVoices != null && DateTime.UtcNow < _cachedVoicesExpiresAtUtc)
+            {
+                return _cachedVoices;
+            }
+
+            if (DateTime.UtcNow < _voicesOfflineUntilUtc)
+            {
+                throw new InvalidOperationException(
+                    $"VOICEVOX Engine is not running at {_baseUrl}. Vui lòng đảm bảo VOICEVOX đang chạy và có thể truy cập được.");
+            }
+
+            await _voicesCacheLock.WaitAsync(cancellationToken);
             try
             {
+                if (_cachedVoices != null && DateTime.UtcNow < _cachedVoicesExpiresAtUtc)
+                {
+                    return _cachedVoices;
+                }
+
                 var response = await _httpClient.GetAsync("/speakers", cancellationToken);
                 response.EnsureSuccessStatusCode();
 
@@ -140,14 +165,28 @@ namespace JCAP.Services.Implementations
                     }
                 }
 
+                _cachedVoices = flattened;
+                _cachedVoicesExpiresAtUtc = DateTime.UtcNow.Add(VoicesCacheTtl);
+                _voicesOfflineUntilUtc = DateTime.MinValue;
                 return flattened;
             }
             catch (HttpRequestException ex)
             {
+                _voicesOfflineUntilUtc = DateTime.UtcNow.Add(VoicesOfflineCooldown);
                 _logger.LogWarning("Không thể kết nối đến VOICEVOX Engine tại {BaseUrl}: {Message}", _baseUrl, ex.Message);
                 throw new InvalidOperationException(
                     $"VOICEVOX Engine is not running at {_baseUrl}. Vui lòng đảm bảo VOICEVOX đang chạy và có thể truy cập được.",
                     ex);
+            }
+            catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
+            {
+                _voicesOfflineUntilUtc = DateTime.UtcNow.Add(VoicesOfflineCooldown);
+                throw new InvalidOperationException(
+                    $"VOICEVOX Engine timeout at {_baseUrl}.");
+            }
+            finally
+            {
+                _voicesCacheLock.Release();
             }
         }
 

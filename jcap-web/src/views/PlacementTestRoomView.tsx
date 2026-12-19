@@ -1201,102 +1201,130 @@ export const PlacementTestRoomView: React.FC = () => {
       {/* 3. MODAL KẾT QUẢ ĐÁNH GIÁ (PLACEMENT TEST RESULT MODAL)                    */}
       {/* ========================================================================= */}
       {showResultModal && finalResult && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="w-full max-w-lg rounded-3xl border border-[var(--line)] bg-white p-6 shadow-2xl space-y-5 animate-scale-up">
-            <div className="text-center space-y-1">
-              <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-100 text-2xl text-emerald-600 mb-1">
-                🎯
-              </span>
-              <div>
-                <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold ${getModeBadgeMeta(finalResult.assessmentMode ?? assessmentMode).cls}`}>
-                  {getModeBadgeMeta(finalResult.assessmentMode ?? assessmentMode).label}
-                </span>
-              </div>
-              <h2 className="text-lg font-bold text-[var(--sumi)]">Kết quả đánh giá xếp lớp sơ bộ</h2>
-              <p className="text-xs text-[var(--sumi-muted)]">
-                Dựa trên kịch bản đối thoại tại Khách sạn Sakura (0 Credit)
-              </p>
-            </div>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="placement-result-title"
+        >
+          <div className="w-full max-w-[560px] max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--paper-50)] shadow-2xl animate-scale-up">
+            <div className="p-6 sm:p-7 space-y-5">
+              {/* Đầu đề đồng bộ Giấy & Mực */}
+              <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] pb-4">
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold tracking-wide text-[var(--shu)]">結果</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--sumi-faint)]">
+                      {getModeBadgeMeta(finalResult.assessmentMode ?? assessmentMode).label}
+                    </span>
+                  </div>
+                  <h2
+                    id="placement-result-title"
+                    className="m-0 text-xl sm:text-[22px] font-bold leading-snug text-[var(--sumi)] font-serif"
+                  >
+                    Kết quả đánh giá xếp lớp sơ bộ
+                  </h2>
+                  <p className="m-0 text-xs text-[var(--sumi-muted)]">
+                    Dựa trên kịch bản đối thoại tại Khách sạn Sakura (0 Credit)
+                  </p>
+                </div>
 
-            {/* Estimated Level Highlight */}
-            <div className="rounded-2xl border border-[var(--ai)]/30 bg-[var(--ai-soft)]/60 p-4 text-center space-y-1">
-              <span className="text-[11px] font-bold text-[var(--ai)] uppercase tracking-wider">
-                Trình độ ước tính ban đầu
-              </span>
-              <div className="text-3xl font-black text-[var(--ai)] font-mono">
-                {finalResult.initialEstimatedLevel}
+                {/* Huy hiệu trình độ ước tính (chỉ hiển thị N5/N4/N3 gọn đẹp) */}
+                <div className="flex min-w-[60px] shrink-0 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--ai-soft)] px-4 py-2.5 text-center">
+                  <span className="text-2xl font-extrabold leading-none tabular-nums text-[var(--ai)]">
+                    {finalResult.initialEstimatedLevel}
+                  </span>
+                </div>
               </div>
-              <div className="text-xs text-[var(--sumi-muted)]">
-                Độ tin cậy: <span className="font-bold text-[var(--sumi)]">{finalResult.initialConfidenceTier}</span> • Điểm tổng thể: <span className="font-bold text-[var(--ai)]">{finalResult.overallScore}/100</span>
-              </div>
-            </div>
 
-            {/* 4 Rubric Criteria Grid */}
-            <div className="grid grid-cols-2 gap-2.5 text-xs">
-              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper-50)] p-2.5">
-                <p className="text-[10px] text-[var(--sumi-faint)]">Nhiệm vụ giao tiếp</p>
-                <p className="font-bold text-sm text-[var(--sumi)] font-mono mt-0.5">
-                  {finalResult.taskFulfillmentScore}/100
+              {/* Điểm tổng thể + Độ tin cậy */}
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-[var(--paper-100)] px-4 py-3">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-xs font-medium text-[var(--sumi-muted)]">Điểm tổng thể</span>
+                  <strong className="text-lg font-extrabold tabular-nums text-[var(--sumi)]">
+                    {finalResult.overallScore}/100
+                  </strong>
+                </div>
+                <div className="flex items-center gap-1.5 text-xs">
+                  <span className="text-[var(--sumi-muted)]">Độ tin cậy:</span>
+                  <span className="rounded-md border border-[var(--line)] bg-[var(--paper-50)] px-2 py-0.5 font-bold text-[var(--sumi)]">
+                    {finalResult.initialConfidenceTier}
+                  </span>
+                </div>
+              </div>
+
+              {/* 4 chỉ số đánh giá (đồng bộ 1 tông màu nhấn) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5 py-1">
+                {[
+                  { label: 'Nhiệm vụ giao tiếp', score: finalResult.taskFulfillmentScore },
+                  { label: 'Độ chuẩn ngữ pháp', score: finalResult.grammarAccuracyScore },
+                  { label: 'Vốn từ vựng', score: finalResult.vocabularyRangeScore },
+                  { label: 'Văn phong xã hội', score: finalResult.pragmaticsScore },
+                ].map((metric) => {
+                  const pct = Math.max(0, Math.min(100, Number(metric.score) || 0));
+                  return (
+                    <div key={metric.label}>
+                      <div className="mb-1.5 flex items-center justify-between text-xs">
+                        <span className="text-[var(--sumi-muted)]">{metric.label}</span>
+                        <strong className="tabular-nums text-[var(--sumi)]">{metric.score}/100</strong>
+                      </div>
+                      <div className="h-1.5 overflow-hidden rounded-full bg-[var(--line)]">
+                        <div
+                          className="h-full rounded-full bg-[var(--ai)] transition-all duration-300"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Nhận xét tổng hợp */}
+              {finalResult.summaryFeedback && (
+                <div className="space-y-1.5 border-t border-[var(--line)] pt-4">
+                  <div className="text-xs font-bold text-[var(--sumi)]">Nhận xét tổng hợp</div>
+                  <p className="m-0 text-[13px] leading-relaxed text-[var(--sumi-muted)]">
+                    {finalResult.summaryFeedback}
+                  </p>
+                </div>
+              )}
+
+              {/* Disclaimer */}
+              {finalResult.disclaimer && (
+                <p className="m-0 text-[11px] leading-relaxed text-[var(--sumi-faint)]">
+                  {finalResult.disclaimer}
                 </p>
-              </div>
-              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper-50)] p-2.5">
-                <p className="text-[10px] text-[var(--sumi-faint)]">Độ chuẩn ngữ pháp</p>
-                <p className="font-bold text-sm text-emerald-700 font-mono mt-0.5">
-                  {finalResult.grammarAccuracyScore}/100
-                </p>
-              </div>
-              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper-50)] p-2.5">
-                <p className="text-[10px] text-[var(--sumi-faint)]">Vốn từ vựng</p>
-                <p className="font-bold text-sm text-purple-700 font-mono mt-0.5">
-                  {finalResult.vocabularyRangeScore}/100
-                </p>
-              </div>
-              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper-50)] p-2.5">
-                <p className="text-[10px] text-[var(--sumi-faint)]">Văn phong xã hội</p>
-                <p className="font-bold text-sm text-amber-700 font-mono mt-0.5">
-                  {finalResult.pragmaticsScore}/100
-                </p>
-              </div>
-            </div>
+              )}
 
-            {/* Summary Feedback */}
-            {finalResult.summaryFeedback && (
-              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper-50)] p-3 text-xs text-[var(--sumi-muted)] leading-relaxed">
-                <p className="font-bold text-[var(--sumi)] mb-1">Nhận xét tổng hợp:</p>
-                <p>{finalResult.summaryFeedback}</p>
-              </div>
-            )}
-
-            {/* Disclaimer */}
-            <p className="text-[10.5px] text-[var(--sumi-faint)] italic leading-tight text-center">
-              {finalResult.disclaimer}
-            </p>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap gap-2.5 pt-1">
-              {allowRetakeForTesting && (
+              {/* 3 nút hành động */}
+              <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 border-t border-[var(--line)] pt-3">
+                <div className="flex items-center gap-2">
+                  {allowRetakeForTesting && (
+                    <button
+                      type="button"
+                      onClick={() => void loadPlacementSession(true)}
+                      className="flex-1 sm:flex-initial rounded-lg border border-[var(--line)] bg-transparent px-3.5 py-2 text-xs font-semibold text-[var(--sumi)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition cursor-pointer active:scale-95"
+                    >
+                      Thử lại bài mới
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => navigate('/placement-test/history')}
+                    className="flex-1 sm:flex-initial rounded-lg border border-[var(--line)] bg-transparent px-3.5 py-2 text-xs font-semibold text-[var(--sumi)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition cursor-pointer active:scale-95"
+                  >
+                    Xem lịch sử
+                  </button>
+                </div>
                 <button
                   type="button"
-                  onClick={() => void loadPlacementSession(true)}
-                  className="flex-1 rounded-xl border border-[var(--line)] py-2.5 px-3 text-xs font-bold text-[var(--sumi)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition active:scale-95 cursor-pointer"
+                  onClick={() => navigate('/')}
+                  className="so-btn pri"
+                  style={{ height: 38, borderRadius: 8, paddingInline: 20, fontSize: 12, fontWeight: 700 }}
                 >
-                  🔄 Thử lại bài mới
+                  Về trang chủ
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={() => navigate('/placement-test/history')}
-                className="flex-1 rounded-xl border border-[var(--line)] py-2.5 px-3 text-xs font-bold text-[var(--sumi)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition active:scale-95 cursor-pointer"
-              >
-                📜 Xem lịch sử
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/')}
-                className="flex-1 rounded-xl bg-[var(--ai)] py-2.5 px-3 text-xs font-bold text-white shadow-sm hover:bg-[var(--ai-hover)] transition active:scale-95 cursor-pointer"
-              >
-                Về trang chủ
-              </button>
+              </div>
             </div>
           </div>
         </div>

@@ -264,7 +264,13 @@ const RoleplayPracticeViewInternal: React.FC = () => {
 
 
   // Cấu hình giọng đọc AI & Giọng đọc mẫu của người học (VOICEVOX)
+  // Thứ tự ưu tiên: Giọng đổi tay riêng phiên -> Giọng tự gán theo Persona -> Setting chung (fallback 2)
   const [selectedVoiceId, setSelectedVoiceId] = useState<number>(() => scenarioVoiceService.getSelectedVoiceId());
+  const selectedVoiceIdRef = useRef<number>(selectedVoiceId);
+  const manualVoiceOverrideRef = useRef<number | null>(null);
+  useEffect(() => {
+    selectedVoiceIdRef.current = selectedVoiceId;
+  }, [selectedVoiceId]);
   const [learnerVoiceId, setLearnerVoiceId] = useState<number>(2); // Giọng phát âm mẫu chuẩn (Mặc định: Shikoku Metan - ID 2)
 
 
@@ -891,6 +897,8 @@ const RoleplayPracticeViewInternal: React.FC = () => {
 
   // Adaptive Silence Ring timer (DOM ref update — 0 React re-render overhead)
   const silenceIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const lastSpeechActivityAtRef = useRef<number>(0);
+  const isVadSpeakingRef = useRef<boolean>(false);
 
   // Cleanup ambient and recorded audio Blob on exit
   useEffect(() => {
@@ -988,7 +996,9 @@ const RoleplayPracticeViewInternal: React.FC = () => {
 
     recordingEpochRef.current += 1;
     isRecordingMicRef.current = false;
+    isVadSpeakingRef.current = false;
     setIsRecordingMic(false);
+    scenarioVoiceService.stopRmsVad();
     if (silenceIntervalRef.current) {
       clearInterval(silenceIntervalRef.current);
       silenceIntervalRef.current = null;
@@ -1116,8 +1126,23 @@ const RoleplayPracticeViewInternal: React.FC = () => {
   };
 
 
+  // Nhận diện giọng đọc hiệu lực cho AI:
+  // Ưu tiên: Đổi tay trong phòng (riêng phiên) -> Multi-role theo prefix -> Tự gán theo Persona -> Setting chung (fallback)
+  const getEffectiveAiVoiceId = (): number => {
+    if (manualVoiceOverrideRef.current !== null && manualVoiceOverrideRef.current >= 0) {
+      return manualVoiceOverrideRef.current;
+    }
+    if (typeof session?.recommendedAiVoiceId === 'number' && session.recommendedAiVoiceId > 0) {
+      return session.recommendedAiVoiceId;
+    }
+    return selectedVoiceIdRef.current ?? selectedVoiceId;
+  };
+
   // Nhận diện giọng đọc theo vai khi kịch bản có nhiều nhân vật (Multi-role Voice Mapping)
   const getSpeakerVoiceId = (messageText: string): number => {
+    if (manualVoiceOverrideRef.current !== null && manualVoiceOverrideRef.current >= 0) {
+      return manualVoiceOverrideRef.current;
+    }
     if (session?.roleVoiceMappings) {
       for (const [roleName, voiceId] of Object.entries(session.roleVoiceMappings)) {
         if (
@@ -1129,7 +1154,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
         }
       }
     }
-    return session?.recommendedAiVoiceId || selectedVoiceId;
+    return getEffectiveAiVoiceId();
   };
 
 
@@ -1259,7 +1284,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                 }
                 const filler = getSituationalVocalFiller();
                 lastVocalFillerRef.current = filler;
-                const voiceId = session?.recommendedAiVoiceId || selectedVoiceId;
+                const voiceId = getEffectiveAiVoiceId();
                 await scenarioVoiceService.playAiSpeech(
                   filler,
                   voiceId,
@@ -1436,10 +1461,20 @@ const RoleplayPracticeViewInternal: React.FC = () => {
         }
 
 
-        // Tự động gán giọng AI chuẩn tối ưu theo Persona của kịch bản
-        if (res.data.recommendedAiVoiceId && res.data.recommendedAiVoiceId > 0) {
-          setSelectedVoiceId(res.data.recommendedAiVoiceId);
+        // Thứ tự ưu tiên giọng đọc: Đổi tay riêng phiên (localStorage theo sessionId) -> Persona kịch bản -> Setting chung
+        const sessionOverride = scenarioVoiceService.getSessionVoiceOverride(res.data.sessionId);
+        let initialAiVoiceId = scenarioVoiceService.getSelectedVoiceId();
+        if (sessionOverride !== null) {
+          manualVoiceOverrideRef.current = sessionOverride;
+          initialAiVoiceId = sessionOverride;
+        } else if (res.data.recommendedAiVoiceId && res.data.recommendedAiVoiceId > 0) {
+          manualVoiceOverrideRef.current = null;
+          initialAiVoiceId = res.data.recommendedAiVoiceId;
+        } else {
+          manualVoiceOverrideRef.current = null;
         }
+        selectedVoiceIdRef.current = initialAiVoiceId;
+        setSelectedVoiceId(initialAiVoiceId);
         if (res.data.recommendedLearnerVoiceId && res.data.recommendedLearnerVoiceId > 0) {
           setLearnerVoiceId(res.data.recommendedLearnerVoiceId);
         }
@@ -1462,7 +1497,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
         const hasNoUserMessages = !res.data.messages.some((m) => m.sender === 'User');
         const openingAiMsg = res.data.messages.find((m) => m.sender === 'Ai');
         if (openingAiMsg?.japaneseText) {
-          void scenarioVoiceService.prefetchAudio(openingAiMsg.japaneseText, res.data.recommendedAiVoiceId || undefined);
+          void scenarioVoiceService.prefetchAudio(openingAiMsg.japaneseText, initialAiVoiceId);
         }
         if (
           !hasPlayedOpeningRef.current &&
@@ -1471,7 +1506,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
           openingAiMsg?.japaneseText
         ) {
           hasPlayedOpeningRef.current = true;
-          handlePlayMessageAudio(openingAiMsg.id, openingAiMsg.japaneseText, undefined, undefined, res.data.recommendedAiVoiceId || undefined, adaptiveRate);
+          handlePlayMessageAudio(openingAiMsg.id, openingAiMsg.japaneseText, undefined, undefined, initialAiVoiceId, adaptiveRate);
         } else if (
           isHandsFreeModeRef.current &&
           res.data.status !== 'Completed' &&
@@ -1587,7 +1622,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
           }
           const filler = getSituationalVocalFiller();
           lastVocalFillerRef.current = filler;
-          const voiceId = session?.recommendedAiVoiceId || selectedVoiceId;
+          const voiceId = manualVoiceOverrideRef.current ?? session?.recommendedAiVoiceId ?? selectedVoiceIdRef.current;
           await scenarioVoiceService.playAiSpeech(
             filler,
             voiceId,
@@ -2290,7 +2325,9 @@ const RoleplayPracticeViewInternal: React.FC = () => {
     if (!isRecordingMicRef.current || isSendingRef.current || isOutOfCreditsRef.current) return;
     recordingEpochRef.current += 1;
     isRecordingMicRef.current = false;
+    isVadSpeakingRef.current = false;
     setIsRecordingMic(false);
+    scenarioVoiceService.stopRmsVad();
     if (silenceIntervalRef.current) {
       clearInterval(silenceIntervalRef.current);
       silenceIntervalRef.current = null;
@@ -2744,9 +2781,30 @@ const RoleplayPracticeViewInternal: React.FC = () => {
         }
         setIsRecordingMic(true);
         isRecordingMicRef.current = true;
+        lastSpeechActivityAtRef.current = Date.now();
         if (!micStartedAtRef.current) {
           micStartedAtRef.current = Date.now();
         }
+        // Bật Web Audio RMS VAD thật trên chính stream mic đang mở để phát hiện tiếng nói tức thì
+        scenarioVoiceService.startRmsVad({
+          onSpeechFrame: () => {
+            if (recordingEpochRef.current !== recEpoch || !isRecordingMicRef.current) return;
+            isVadSpeakingRef.current = true;
+            lastSpeechActivityAtRef.current = Date.now();
+            if (deadlockTimerRef.current) {
+              clearTimeout(deadlockTimerRef.current);
+              deadlockTimerRef.current = null;
+            }
+            if (idleTimerRef.current) {
+              clearTimeout(idleTimerRef.current);
+              idleTimerRef.current = null;
+            }
+          },
+          onSilenceFrame: () => {
+            if (recordingEpochRef.current !== recEpoch) return;
+            isVadSpeakingRef.current = false;
+          },
+        });
       });
 
       // Fallback timer cho chế độ Rảnh tay: nới lên 18s (và tự reset khi nói câu dài) để không cắt ngang câu đang nói
@@ -2828,22 +2886,37 @@ const RoleplayPracticeViewInternal: React.FC = () => {
             }
             clearAllAssistance();
             latestTranscriptRef.current = cleanTranscript;
+            lastSpeechActivityAtRef.current = Date.now();
             setInputText(cleanTranscript);
             markLearnerUttering();
 
 
-            // Adaptive Silence Ring: CHỈ tự động nộp câu khi đang bật chế độ Rảnh tay (Hands-Free); giữ nguyên câu dài ở chế độ thủ công
+            // Adaptive Silence Ring kết hợp RMS VAD thật: CHỈ tự động nộp câu khi đang bật chế độ Rảnh tay (Hands-Free)
             if (silenceIntervalRef.current) {
               clearInterval(silenceIntervalRef.current);
               silenceIntervalRef.current = null;
             }
             if (isHandsFreeModeRef.current) {
               const currentLvl = (session?.level || session?.jlptLevel || 'N5').trim().toUpperCase();
-              const silenceTimeoutMs = currentLvl === 'N5' ? 5500 : currentLvl === 'N4' ? 4500 : 4000;
-              const intervalStep = 50;
-              let elapsed = 0;
+              const silenceTimeoutMs = currentLvl === 'N5' ? 2800 : currentLvl === 'N4' ? 2200 : 1800;
+              const intervalStep = 60;
               silenceIntervalRef.current = setInterval(() => {
-                elapsed += intervalStep;
+                if (recordingEpochRef.current !== recEpoch || !isRecordingMicRef.current) {
+                  if (silenceIntervalRef.current) {
+                    clearInterval(silenceIntervalRef.current);
+                    silenceIntervalRef.current = null;
+                  }
+                  return;
+                }
+                // Nếu RMS VAD vẫn nghe thấy năng lượng giọng nói thật, giữ thanh chờ đầy và reset mốc hoạt động
+                if (isVadSpeakingRef.current) {
+                  lastSpeechActivityAtRef.current = Date.now();
+                  if (silenceBarRef.current) {
+                    silenceBarRef.current.style.width = '100%';
+                  }
+                  return;
+                }
+                const elapsed = Math.max(0, Date.now() - lastSpeechActivityAtRef.current);
                 const progress = Math.min(1, elapsed / silenceTimeoutMs);
                 if (silenceBarRef.current) {
                   silenceBarRef.current.style.width = `${Math.max(0, Math.min(100, (1 - progress) * 100))}%`;
@@ -2857,10 +2930,17 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                     silenceBarRef.current.style.width = '0%';
                   }
 
-                  // Bộ lọc từ đệm ngắn: nếu chỉ mới nói từ ngập ngừng (あの, ええと, はい, 嗯) hoặc dưới 3 ký tự, không vội gửi ngay
-                  const currentSnapshot = (latestTranscriptRef.current || inputText || '').trim();
-                  const isShortFiller = currentSnapshot.length < 3 || /^(はい|うん|あの|ええと|えっと|あのー|えー|その)$/.test(currentSnapshot);
+                  // Đọc ref mới nhất để tránh stale closure state inputText
+                  const currentSnapshot = (latestTranscriptRef.current || inputTextRef.current || '').trim();
+                  const isShortFiller = currentSnapshot.length < 2 || /^(あの|ええと|えっと|あのー|えー|その|うーん)$/.test(currentSnapshot);
                   if (isShortFiller && isRecordingMicRef.current) {
+                    // Không return bỏ mặc gây treo vô hạn: đặt lại fallback 18s để chờ tiếp câu trọn vẹn
+                    if (handsFreeFallbackTimerRef.current) clearTimeout(handsFreeFallbackTimerRef.current);
+                    handsFreeFallbackTimerRef.current = setTimeout(() => {
+                      if (isRecordingMicRef.current && !isSendingRef.current && !isOutOfCreditsRef.current) {
+                        void handleAutoSubmitVoiceTurn();
+                      }
+                    }, 18000);
                     return;
                   }
 
@@ -2893,10 +2973,10 @@ const RoleplayPracticeViewInternal: React.FC = () => {
           }
 
 
-          // Nếu người dùng vẫn đang ở trạng thái thu âm, trì hoãn 120ms rồi tái kích hoạt an toàn (chống InvalidStateError của Chrome)
-          if (isRecordingMicRef.current) {
+          // Nếu người dùng vẫn đang ở trạng thái thu âm CÙNG epoch hiện tại, trì hoãn 120ms rồi tái kích hoạt an toàn (chống InvalidStateError & tránh tự bật lại sau khi đã nộp)
+          if (recordingEpochRef.current === recEpoch && isRecordingMicRef.current && !isSendingRef.current && !isPlayingAiSpeechRef.current) {
             setTimeout(() => {
-              if (isRecordingMicRef.current && recognitionRef.current) {
+              if (recordingEpochRef.current === recEpoch && isRecordingMicRef.current && recognitionRef.current) {
                 try {
                   recognitionRef.current.start();
                 } catch {
@@ -2904,9 +2984,10 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                 }
               }
             }, 120);
-          } else {
+          } else if (recordingEpochRef.current === recEpoch) {
             setIsRecordingMic(false);
             isRecordingMicRef.current = false;
+            scenarioVoiceService.stopRmsVad();
           }
         },
       });
@@ -4286,10 +4367,12 @@ const RoleplayPracticeViewInternal: React.FC = () => {
         recommendedVoiceId={session.recommendedAiVoiceId}
         onClose={() => setIsVoiceModalOpen(false)}
         onApply={(newVoiceId) => {
+          manualVoiceOverrideRef.current = newVoiceId;
+          selectedVoiceIdRef.current = newVoiceId;
           setSelectedVoiceId(newVoiceId);
-          localStorage.setItem('jcap_voicevox_selected_id', newVoiceId.toString());
+          scenarioVoiceService.setSessionVoiceOverride(session.sessionId, newVoiceId);
           setIsVoiceModalOpen(false);
-          showToast({ tone: 'success', title: 'Đã cập nhật giọng đọc AI', sub: `${persona} sẽ dùng giọng mới từ lượt tiếp theo.` });
+          showToast({ tone: 'success', title: 'Đã cập nhật giọng đọc AI', sub: `${persona} sẽ dùng giọng mới riêng cho phiên này.` });
         }}
       />
       <FinishingOverlay open={isEnding} />
