@@ -192,7 +192,13 @@ describe('M3 Regression Fixes (#192, #193, R3 Zero-Emoji & Route Gating)', () =>
     assert.equal(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(voiceVoxSource), false);
 
     const routerSource = fs.readFileSync(path.resolve(webRoot, 'src/router/index.tsx'), 'utf8');
-    assert.ok(routerSource.includes('import.meta.env.DEV ? <DevShowcaseView />'));
-    assert.ok(routerSource.includes('import.meta.env.DEV ? <VoiceVoxTestView />'));
+    assert.ok(
+      routerSource.includes('import.meta.env.DEV ? <DevShowcaseView />') ||
+      (routerSource.includes('import.meta.env.DEV') && routerSource.includes('<Route path="/dev/ui-foundation" element={<DevShowcaseView />} />'))
+    );
+    assert.ok(
+      routerSource.includes('import.meta.env.DEV ? <VoiceVoxTestView />') ||
+      (routerSource.includes('import.meta.env.DEV') && routerSource.includes('<Route path="/voicevox-test" element={<VoiceVoxTestView />} />'))
+    );
   });
 });

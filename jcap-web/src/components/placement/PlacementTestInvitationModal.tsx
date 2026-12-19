@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Icon } from '../jcap';
 
 export interface PlacementTestInvitationModalProps {
   open: boolean;
@@ -8,7 +7,7 @@ export interface PlacementTestInvitationModalProps {
 }
 
 /**
- * Hộp thoại mời học viên làm bài Kiểm tra xếp lớp đầu vào (Placement Test)
+ * Hộp thoại mời học viên làm bài Kiểm tra năng lực tiếng Nhật (Placement Test)
  * khi đăng nhập lần đầu (NotStarted & hasSeenPlacementPrompt === false).
  * Không bắt buộc: người học có thể bỏ qua và làm lại bất kỳ lúc nào từ trang Hồ sơ (/profile).
  */
@@ -49,69 +48,48 @@ export const PlacementTestInvitationModal: React.FC<PlacementTestInvitationModal
       aria-modal="true"
       aria-labelledby="placement-invite-title"
     >
-      <div className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-line bg-paper-50 p-6 sm:p-7 shadow-2xl space-y-5">
-        {/* Nút đóng nhanh (coi như bỏ qua, để sau) */}
-        <button
-          type="button"
-          onClick={handleSkipClick}
-          disabled={isSkipping}
-          aria-label="Đóng hộp thoại mời kiểm tra xếp lớp"
-          className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full text-sumi-muted hover:bg-paper-200 hover:text-sumi transition cursor-pointer disabled:opacity-50"
-        >
-          <Icon name="close" size={18} />
-        </button>
+      <div className="w-full max-w-[460px] overflow-hidden rounded-2xl border border-line bg-paper-50 shadow-2xl">
+        {/* Dải màu nhấn mực đậm */}
+        <div className="h-1.5 w-full bg-[var(--sumi)]" />
 
-        {/* Huy hiệu & Tiêu đề */}
-        <div className="space-y-2.5 pr-6">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ai)]/10 px-3 py-1 text-[11px] font-bold text-[var(--ai)] uppercase tracking-wider">
-            <span>🏨</span>
-            <span>Đánh giá đầu vào · Miễn phí 100% Credit</span>
+        <div className="p-6 sm:p-7 space-y-5">
+          <div className="space-y-2.5">
+            <h2
+              id="placement-invite-title"
+              className="m-0 text-xl sm:text-[22px] font-bold leading-snug text-sumi font-serif"
+            >
+              Kiểm tra năng lực tiếng Nhật
+            </h2>
+            <p className="m-0 text-sm leading-relaxed text-sumi-muted">
+              Tham gia một cuộc trò chuyện ngắn khoảng 3–5 phút tại quầy lễ tân{' '}
+              <strong className="text-sumi">Khách sạn Sakura</strong> để xác định trình độ giao
+              tiếp hiện tại của bạn và nhận gợi ý bài học phù hợp.
+            </p>
           </div>
-          <h2 id="placement-invite-title" className="m-0 text-xl sm:text-2xl font-bold leading-tight text-sumi font-serif">
-            Kiểm tra trình độ hội thoại tiếng Nhật?
-          </h2>
-          <p className="m-0 text-sm leading-relaxed text-sumi-muted">
-            Trò chuyện ngắn (~3–5 phút) tại quầy lễ tân <strong>Khách sạn Sakura</strong> cùng AI để hệ thống ước lượng năng lực giao tiếp hiện tại của bạn (tương đương N5 – N3) và gợi ý lộ trình phù hợp hơn.
+
+          <p className="m-0 border-t border-line pt-3 text-xs leading-relaxed text-sumi-faint">
+            Hoàn toàn miễn phí. Nếu chưa sẵn sàng, bạn có thể bỏ qua và thực hiện bất kỳ lúc nào
+            trong mục <strong className="text-sumi-muted">Hồ sơ</strong>.
           </p>
-        </div>
 
-        {/* Điểm nổi bật */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-          <div className="rounded-2xl border border-line bg-paper-100/70 p-3 space-y-1">
-            <span className="font-bold text-sumi block">🎙️ Nói hoặc gõ chữ</span>
-            <span className="text-sumi-muted block leading-snug">Linh hoạt chọn mic hoặc nhập văn bản.</span>
+          <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
+            <button
+              type="button"
+              onClick={handleSkipClick}
+              disabled={isSkipping}
+              className="rounded-lg border border-line bg-transparent px-4 py-2 text-sm font-semibold text-sumi transition hover:bg-paper-200 cursor-pointer disabled:opacity-50"
+            >
+              {isSkipping ? 'Đang lưu...' : 'Để sau'}
+            </button>
+            <button
+              type="button"
+              onClick={onStart}
+              disabled={isSkipping}
+              className="rounded-lg bg-[var(--sumi)] px-5 py-2 text-sm font-semibold text-[var(--paper-50)] transition hover:opacity-90 cursor-pointer disabled:opacity-50"
+            >
+              Bắt đầu kiểm tra
+            </button>
           </div>
-          <div className="rounded-2xl border border-line bg-paper-100/70 p-3 space-y-1">
-            <span className="font-bold text-sumi block">🪙 0 Credit</span>
-            <span className="text-sumi-muted block leading-snug">Hoàn toàn miễn phí, không trừ số dư.</span>
-          </div>
-          <div className="rounded-2xl border border-line bg-paper-100/70 p-3 space-y-1">
-            <span className="font-bold text-sumi block">⏸️ Tự do tạm dừng</span>
-            <span className="text-sumi-muted block leading-snug">Không bắt buộc, có thể bỏ qua làm sau.</span>
-          </div>
-        </div>
-
-        <p className="m-0 text-[11.5px] text-sumi-faint leading-relaxed">
-          Nếu chọn bỏ qua bây giờ, bạn vẫn có thể vào mục <strong>Hồ sơ</strong> bất kỳ lúc nào để bắt đầu làm bài đánh giá.
-        </p>
-
-        {/* Action buttons */}
-        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
-          <Button
-            variant="ghost"
-            onClick={handleSkipClick}
-            disabled={isSkipping}
-          >
-            {isSkipping ? 'Đang lưu...' : 'Bỏ qua, để sau'}
-          </Button>
-          <Button
-            variant="primary"
-            icon="arrow_forward"
-            onClick={onStart}
-            disabled={isSkipping}
-          >
-            Bắt đầu kiểm tra ngay
-          </Button>
         </div>
       </div>
     </div>
