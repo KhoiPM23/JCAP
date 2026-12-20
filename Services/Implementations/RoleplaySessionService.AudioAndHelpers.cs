@@ -55,19 +55,23 @@ public partial class RoleplaySessionService : IRoleplaySessionService
     private static string BuildProfileAdaptationSummary(LearnerIntelligenceProfile profile)
     {
         var cues = new List<string>();
-        if (profile.SpeakingReflexIndex < 55 || profile.AverageMoraRate < 3.4)
+        if (profile.SpeakingReflexIndex is < 55 || profile.AverageMoraRate is < 3.4)
         {
             cues.Add("nói chậm rõ câu ngắn");
         }
-        if (profile.ParticleAccuracyRate < 70)
+        if (profile.ParticleAccuracyRate is < 70)
         {
             cues.Add("giúp tái hiện tự nhiên trợ từ は/が/に/で");
         }
-        if (profile.KeigoCommandScore < 65)
+        if (profile.VocabularyScore is < 65)
+        {
+            cues.Add("ưu tiên từ vựng cốt lõi gần gũi, dễ nhớ");
+        }
+        if (profile.KeigoCommandScore is < 65)
         {
             cues.Add("khuyến khích dùng Desu/Masu tự nhiên");
         }
-        if (profile.HintDependencyRate > 35)
+        if (profile.HintDependencyRate is > 35)
         {
             cues.Add("tạo khoảng mở dễ trả lời để giảm phụ thuộc gợi ý");
         }

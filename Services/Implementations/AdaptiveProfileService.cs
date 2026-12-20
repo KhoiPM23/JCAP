@@ -194,12 +194,16 @@ public class AdaptiveProfileService : IAdaptiveProfileService
                 query,
                 cancellationToken);
 
-        double autonomy = profile != null
-            ? Math.Clamp(Math.Round(100.0 - profile.HintDependencyRate, 1), 0.0, 100.0)
-            : 100.0;
-        double fluency = profile != null
-            ? Math.Round((profile.SpeakingReflexIndex + Math.Clamp((profile.AverageMoraRate / 6.0) * 100.0, 18.0, 100.0)) / 2.0, 1)
-            : 0.0;
+        double? autonomy = profile?.HintDependencyRate.HasValue == true
+            ? Math.Clamp(Math.Round(100.0 - profile.HintDependencyRate.Value, 1), 0.0, 100.0)
+            : null;
+        double? fluency = (profile?.SpeakingReflexIndex, profile?.AverageMoraRate) switch
+        {
+            (double r, double m) when m > 0 => Math.Round((r + Math.Clamp((m / 6.0) * 100.0, 18.0, 100.0)) / 2.0, 1),
+            (double r, _) => Math.Round(r, 1),
+            (null, double m) when m > 0 => Math.Round(Math.Clamp((m / 6.0) * 100.0, 18.0, 100.0), 1),
+            _ => null
+        };
 
         string? directive = BuildRuntimeDirective(recentTrend, consecutiveFails, hotWeaknesses, chronicWeaknesses);
 
@@ -213,10 +217,10 @@ public class AdaptiveProfileService : IAdaptiveProfileService
             TotalCompletedSessions = totalCompleted,
             SkillScores = new AdaptiveSkillScoresDto
             {
-                Grammar = profile?.ParticleAccuracyRate ?? 0.0,
-                Vocabulary = profile?.KeigoCommandScore ?? 0.0,
+                Grammar = profile?.ParticleAccuracyRate,
+                Vocabulary = profile?.VocabularyScore,
                 Fluency = fluency,
-                Pronunciation = profile?.CommunicativeConfidenceScore ?? 0.0,
+                Pronunciation = profile?.PronunciationClarityScore,
                 Autonomy = autonomy
             },
             ChronicWeaknesses = chronicWeaknesses,
@@ -360,12 +364,13 @@ public class AdaptiveProfileService : IAdaptiveProfileService
                     hasVoiceData = hasVoiceDataForPrompt,
                     scores = new
                     {
-                        reflex = Math.Round(profile.SpeakingReflexIndex, 1),
-                        style = Math.Round(profile.KeigoCommandScore, 1),
-                        particle = Math.Round(profile.ParticleAccuracyRate, 1),
-                        mora = hasVoiceDataForPrompt ? Math.Round(profile.AverageMoraRate, 1) : (double?)null,
-                        confidence = Math.Round(profile.CommunicativeConfidenceScore, 1),
-                        autonomy = Math.Clamp(Math.Round(100.0 - profile.HintDependencyRate, 1), 0, 100)
+                        grammar = profile.ParticleAccuracyRate.HasValue ? Math.Round(profile.ParticleAccuracyRate.Value, 1) : (double?)null,
+                        vocabulary = profile.VocabularyScore.HasValue ? Math.Round(profile.VocabularyScore.Value, 1) : (double?)null,
+                        style = profile.KeigoCommandScore.HasValue ? Math.Round(profile.KeigoCommandScore.Value, 1) : (double?)null,
+                        reflex = profile.SpeakingReflexIndex.HasValue ? Math.Round(profile.SpeakingReflexIndex.Value, 1) : (double?)null,
+                        pronunciation = hasVoiceDataForPrompt && profile.PronunciationClarityScore.HasValue ? Math.Round(profile.PronunciationClarityScore.Value, 1) : (double?)null,
+                        mora = hasVoiceDataForPrompt && profile.AverageMoraRate.HasValue ? Math.Round(profile.AverageMoraRate.Value, 1) : (double?)null,
+                        autonomy = profile.HintDependencyRate.HasValue ? Math.Clamp(Math.Round(100.0 - profile.HintDependencyRate.Value, 1), 0, 100) : (double?)null
                     },
                     hotWeaknesses = context.HotWeaknesses,
                     chronicWeaknesses = context.ChronicWeaknesses,

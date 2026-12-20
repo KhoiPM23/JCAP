@@ -158,8 +158,9 @@ public class PlacementAdaptiveBridgeService : IPlacementAdaptiveBridgeService
         profile.ThetaEstimate = metrics.ThetaEstimate;
         profile.CommunicativeProficiencyIndex = metrics.CommunicativeProficiencyIndex;
         profile.ParticleAccuracyRate = metrics.ParticleAccuracyRate;
+        profile.VocabularyScore = metrics.VocabularyScore;
         profile.KeigoCommandScore = metrics.KeigoCommandScore;
-        profile.CommunicativeConfidenceScore = metrics.CommunicativeConfidenceScore;
+        profile.PronunciationClarityScore = metrics.PronunciationClarityScore;
         profile.HintDependencyRate = metrics.HintDependencyRate;
         profile.SpeakingReflexIndex = metrics.SpeakingReflexIndex;
         profile.AverageMoraRate = metrics.AverageMoraRate;
@@ -177,7 +178,7 @@ public class PlacementAdaptiveBridgeService : IPlacementAdaptiveBridgeService
             voiceMetricsUnobserved = metrics.VoiceMetricsUnobserved,
             reflexMetricsUnobserved = metrics.ReflexMetricsUnobserved,
             autonomyMetricsUnobserved = metrics.AutonomyMetricsUnobserved,
-            unobservedAxes = new[] { "reflex", "mora", "confidence", "autonomy" },
+            unobservedAxes = new[] { "reflex", "pronunciation", "mora", "autonomy" },
             placementSeededSkillCodes = seededSkillCodes,
             seededAtUtc = nowUtc
         });
@@ -227,25 +228,22 @@ public class PlacementAdaptiveBridgeService : IPlacementAdaptiveBridgeService
         };
 
         double particleAccuracy = Math.Round(Math.Clamp((double)finalResult.GrammarAccuracyScore, 40.0, 95.0), 1);
+        double vocabularyScore = Math.Round(Math.Clamp((double)finalResult.VocabularyRangeScore, 40.0, 95.0), 1);
         double keigoScore = Math.Round(Math.Clamp((double)finalResult.PragmaticsScore, 40.0, 95.0), 1);
-        // Placement Test không đo phát âm âm học, độ trễ phản xạ chuẩn, gợi ý 3 cấp hay mức độ tự tin hành vi,
-        // nên 4 trục hành vi luyện nói (Phản xạ, Nhịp nói, Tự tin/Chủ động, Tự chủ) được giữ trung tính và gắn cờ chưa đo.
-        const double neutralConfidenceScore = 50.0;
-        const double neutralHintDependencyRate = 20.0;
-        const double neutralSpeakingReflexIndex = 50.0;
-        const double neutralAverageMoraRate = 3.5;
-
+        // Placement Test chỉ đo Ngữ pháp, Từ vựng và Ngữ dụng/Văn phong.
+        // 3 trục luyện nói/hành vi (Phản xạ, Phát âm/Nhịp nói, Tự chủ) chưa được đo nên lưu NULL trung thực.
         var (derivedLevel, derivedLabel) = TelemetryEvaluatorService.DeriveDynamicJlptDetails(theta, proficiencyIndex, 0);
 
         return new PlacementSeedMetrics(
             theta,
             proficiencyIndex,
             particleAccuracy,
+            vocabularyScore,
             keigoScore,
-            neutralConfidenceScore,
-            neutralHintDependencyRate,
-            neutralSpeakingReflexIndex,
-            neutralAverageMoraRate,
+            PronunciationClarityScore: null,
+            HintDependencyRate: null,
+            SpeakingReflexIndex: null,
+            AverageMoraRate: null,
             VoiceMetricsUnobserved: true,
             ReflexMetricsUnobserved: true,
             AutonomyMetricsUnobserved: true,
@@ -437,11 +435,12 @@ public class PlacementAdaptiveBridgeService : IPlacementAdaptiveBridgeService
         double ThetaEstimate,
         double CommunicativeProficiencyIndex,
         double ParticleAccuracyRate,
+        double VocabularyScore,
         double KeigoCommandScore,
-        double CommunicativeConfidenceScore,
-        double HintDependencyRate,
-        double SpeakingReflexIndex,
-        double AverageMoraRate,
+        double? PronunciationClarityScore,
+        double? HintDependencyRate,
+        double? SpeakingReflexIndex,
+        double? AverageMoraRate,
         bool VoiceMetricsUnobserved,
         bool ReflexMetricsUnobserved,
         bool AutonomyMetricsUnobserved,
