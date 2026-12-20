@@ -3,11 +3,12 @@ import { communityService } from '../../services/communityService';
 import type { ForumPost } from '../../types/community';
 import { mergeRefresh, sortPosts, type ForumSort } from './feed';
 
-const REFRESH_MS = 8000;
+const FALLBACK_REFRESH_MS = 30_000;
+const WAIT_ABORT_MS = 22_000;
 
 /**
- * Danh sách bài của Diễn đàn: tải lần đầu, tự làm mới mỗi 8 giây và khi quay lại tab, giữ bài mới ở hàng chờ,
- * và giữ nguyên thứ tự đang xem (chỉ sắp lại khi đổi cách sắp xếp, lấy bài mới, đăng hoặc ghim bài).
+ * Danh sách bài của Diễn đàn: tải lần đầu, lắng nghe cập nhật tức thì qua Long Polling (tự phục hồi & backoff),
+ * đồng bộ ngay khi quay lại tab, giữ bài mới ở hàng chờ và giữ nguyên thứ tự đang xem.
  */
 export function useForumFeed(sort: ForumSort, userKey: string | undefined) {
   const [status, setStatus] = useState<'loading' | 'ok' | 'error'>('loading');
@@ -47,12 +48,62 @@ export function useForumFeed(sort: ForumSort, userKey: string | undefined) {
 
   useEffect(() => {
     void refresh();
-    const timer = window.setInterval(() => void refresh(), REFRESH_MS);
+
+    let disposed = false;
+    let activeController: AbortController | undefined;
+    let retryTimer: number | undefined;
+    let retryDelay = 1000;
+    let currentVersion = 0;
+
+    async function listen() {
+      if (disposed) return;
+
+      const controller = new AbortController();
+      activeController = controller;
+      const abortTimer = window.setTimeout(() => controller.abort(), WAIT_ABORT_MS);
+
+      try {
+        const result = await communityService.waitForPostsUpdate(currentVersion, controller.signal);
+        if (disposed) return;
+
+        if (result) {
+          retryDelay = 1000;
+          const hadChange = result.changed || (currentVersion > 0 && result.version !== currentVersion);
+          currentVersion = result.version;
+          if (hadChange) {
+            await refresh();
+          }
+          if (!disposed) {
+            retryTimer = window.setTimeout(() => void listen(), 50);
+          }
+          return;
+        }
+      } finally {
+        window.clearTimeout(abortTimer);
+      }
+
+      if (!disposed) {
+        retryTimer = window.setTimeout(() => void listen(), retryDelay);
+        retryDelay = Math.min(retryDelay * 2, 10_000);
+      }
+    }
+
+    void listen();
+
+    const fallbackTimer = window.setInterval(() => void refresh(), FALLBACK_REFRESH_MS);
     const onFocus = () => void refresh();
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') void refresh();
+    };
     window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onVisibility);
     return () => {
-      window.clearInterval(timer);
+      disposed = true;
+      activeController?.abort();
+      window.clearTimeout(retryTimer);
+      window.clearInterval(fallbackTimer);
       window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [refresh, userKey]);
 

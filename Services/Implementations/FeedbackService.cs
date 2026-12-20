@@ -27,11 +27,29 @@ namespace JCAP.Services.Implementations
 
         private readonly AppDbContext _dbContext;
         private readonly string? _cloudinaryCloudName;
+        private readonly RealtimeChangeNotifier? _changes;
 
-        public FeedbackService(AppDbContext dbContext, IConfiguration? configuration = null)
+        public FeedbackService(
+            AppDbContext dbContext,
+            IConfiguration? configuration = null,
+            RealtimeChangeNotifier? changes = null)
         {
             _dbContext = dbContext;
             _cloudinaryCloudName = configuration?["Cloudinary:CloudName"];
+            _changes = changes;
+        }
+
+        private void NotifyTicketChanged(string? userId)
+        {
+            if (_changes == null) return;
+            if (!string.IsNullOrWhiteSpace(userId))
+            {
+                _changes.Publish(RealtimeChangeNotifier.FeedbackAdminChannel, RealtimeChangeNotifier.FeedbackUserChannel(userId));
+            }
+            else
+            {
+                _changes.Publish(RealtimeChangeNotifier.FeedbackAdminChannel);
+            }
         }
 
         public async Task<ApiResponse<List<FeedbackTicketDto>>> GetMyTicketsAsync(
@@ -144,6 +162,7 @@ namespace JCAP.Services.Implementations
 
             _dbContext.FeedbackTickets.Add(ticket);
             await _dbContext.SaveChangesAsync(cancellationToken);
+            NotifyTicketChanged(ticket.UserId);
 
             return ApiResponse<FeedbackTicketDto>.Ok(MapToDto(ticket), "Đã gửi bài góp ý ẩn danh thành công.");
         }
@@ -209,6 +228,7 @@ namespace JCAP.Services.Implementations
             ticket.UpdatedAt = now;
 
             await _dbContext.SaveChangesAsync(cancellationToken);
+            NotifyTicketChanged(ticket.UserId);
 
             return await GetMyTicketByIdAsync(userId, ticket.Id, cancellationToken);
         }
@@ -245,6 +265,7 @@ namespace JCAP.Services.Implementations
             {
                 ticket.AdminSeenAt = DateTime.UtcNow;
                 await _dbContext.SaveChangesAsync(cancellationToken);
+                NotifyTicketChanged(ticket.UserId);
             }
 
             return ApiResponse<FeedbackTicketDto>.Ok(MapToDto(ticket), "Đã đánh dấu Admin đã xem bài.");
@@ -316,6 +337,7 @@ namespace JCAP.Services.Implementations
             ticket.UpdatedAt = now;
 
             await _dbContext.SaveChangesAsync(cancellationToken);
+            NotifyTicketChanged(ticket.UserId);
 
             var updated = await _dbContext.FeedbackTickets
                 .AsNoTracking()
@@ -347,6 +369,7 @@ namespace JCAP.Services.Implementations
             ticket.UpdatedAt = now;
 
             await _dbContext.SaveChangesAsync(cancellationToken);
+            NotifyTicketChanged(ticket.UserId);
             return ApiResponse<FeedbackTicketDto>.Ok(MapToDto(ticket), "Đã đóng bài góp ý thành công.");
         }
 
@@ -372,6 +395,7 @@ namespace JCAP.Services.Implementations
             ticket.UpdatedAt = now;
 
             await _dbContext.SaveChangesAsync(cancellationToken);
+            NotifyTicketChanged(ticket.UserId);
             return ApiResponse<FeedbackTicketDto>.Ok(MapToDto(ticket), "Đã mở lại bài góp ý để tiếp tục trao đổi.");
         }
 

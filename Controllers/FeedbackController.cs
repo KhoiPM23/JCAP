@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using JCAP.DTOs.Common;
 using JCAP.DTOs.Feedback;
 using JCAP.Services.Helpers;
+using JCAP.Services.Implementations;
 using JCAP.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -31,15 +32,18 @@ namespace JCAP.Controllers
         private readonly IFeedbackService _feedbackService;
         private readonly ICloudStorageService _cloudStorageService;
         private readonly ILogger<FeedbackController> _logger;
+        private readonly RealtimeChangeNotifier? _changes;
 
         public FeedbackController(
             IFeedbackService feedbackService,
             ICloudStorageService cloudStorageService,
-            ILogger<FeedbackController> logger)
+            ILogger<FeedbackController> logger,
+            RealtimeChangeNotifier? changes = null)
         {
             _feedbackService = feedbackService;
             _cloudStorageService = cloudStorageService;
             _logger = logger;
+            _changes = changes;
         }
 
         private string? GetCurrentUserId()
@@ -60,6 +64,30 @@ namespace JCAP.Controllers
 
             var response = await _feedbackService.GetMyTicketsAsync(userId, cancellationToken);
             return response.Success ? Ok(response) : BadRequest(response);
+        }
+
+        [HttpGet("my/updates")]
+        public async Task<IActionResult> WaitForMyTicketUpdates(
+            [FromQuery] long afterVersion = 0,
+            CancellationToken cancellationToken = default)
+        {
+            var userId = GetCurrentUserId();
+            if (string.IsNullOrWhiteSpace(userId))
+            {
+                return Unauthorized(ApiResponse<object>.Fail("Phiên đăng nhập không hợp lệ."));
+            }
+
+            if (_changes == null)
+            {
+                return Ok(ApiResponse<object>.Ok(new { version = afterVersion, changed = false }));
+            }
+
+            var (version, changed) = await _changes.WaitForChangeAsync(
+                RealtimeChangeNotifier.FeedbackUserChannel(userId),
+                afterVersion,
+                cancellationToken: cancellationToken);
+
+            return Ok(ApiResponse<object>.Ok(new { version, changed }));
         }
 
         [HttpGet("my/{id:int}")]

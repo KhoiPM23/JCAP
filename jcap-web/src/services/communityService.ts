@@ -191,6 +191,27 @@ export const communityService = {
     return null;
   },
 
+  async waitForPostsUpdate(
+    afterVersion: number,
+    signal?: AbortSignal
+  ): Promise<{ version: number; changed: boolean } | null> {
+    try {
+      const res = await fetch(resolveApiUrl(`/api/community/posts/updates?afterVersion=${afterVersion}`), {
+        method: 'GET',
+        headers: getAuthHeaders(),
+        signal,
+      });
+      if (!res.ok) return null;
+      const json = (await res.json().catch(() => null)) as ApiResponse<{ version: number; changed: boolean }> | null;
+      if (json?.success && json.data && typeof json.data.version === 'number') {
+        return { version: json.data.version, changed: Boolean(json.data.changed) };
+      }
+    } catch {
+      // Abort hoặc mất mạng tạm thời
+    }
+    return null;
+  },
+
   async createPost(
     payload: CreateCommunityPostPayload
   ): Promise<ForumPost | null> {

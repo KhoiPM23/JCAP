@@ -324,5 +324,47 @@ export const feedbackService = {
       return { success: false, message: 'Lỗi kết nối máy chủ khi mở lại bài góp ý.' };
     }
   },
+
+  async waitForMyTicketUpdates(
+    afterVersion: number,
+    signal?: AbortSignal
+  ): Promise<{ version: number; changed: boolean } | null> {
+    try {
+      const res = await fetch(resolveApiUrl(`/api/feedback/my/updates?afterVersion=${afterVersion}`), {
+        method: 'GET',
+        headers: getAuthHeaders(),
+        signal,
+      });
+      if (!res.ok) return null;
+      const json = (await res.json().catch(() => null)) as ApiResponse<{ version: number; changed: boolean }> | null;
+      if (json?.success && json.data && typeof json.data.version === 'number') {
+        return { version: json.data.version, changed: Boolean(json.data.changed) };
+      }
+    } catch {
+      // Abort hoặc mất mạng tạm thời -> caller tự retry với backoff
+    }
+    return null;
+  },
+
+  async waitForAdminTicketUpdates(
+    afterVersion: number,
+    signal?: AbortSignal
+  ): Promise<{ version: number; changed: boolean } | null> {
+    try {
+      const res = await fetch(resolveApiUrl(`/api/admin/feedback/updates?afterVersion=${afterVersion}`), {
+        method: 'GET',
+        headers: getAuthHeaders(),
+        signal,
+      });
+      if (!res.ok) return null;
+      const json = (await res.json().catch(() => null)) as ApiResponse<{ version: number; changed: boolean }> | null;
+      if (json?.success && json.data && typeof json.data.version === 'number') {
+        return { version: json.data.version, changed: Boolean(json.data.changed) };
+      }
+    } catch {
+      // Abort hoặc mất mạng tạm thời -> caller tự retry với backoff
+    }
+    return null;
+  },
 };
 

@@ -2,15 +2,29 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FeedbackTicket } from '../../services/feedbackService';
 import type { ApiResponse } from '../../types/auth';
 
-const REFRESH_MS = 10000;
+const FALLBACK_REFRESH_MS = 30_000;
+const WAIT_ABORT_MS = 22_000;
 
-/** Danh sách phiếu: tải lần đầu, tự tải lại mỗi 10 giây (lỗi ngầm thì giữ danh sách đang có) */
-export function useTickets(load: () => Promise<ApiResponse<FeedbackTicket[]>>) {
+export type TicketUpdatesWaiter = (
+  afterVersion: number,
+  signal?: AbortSignal
+) => Promise<{ version: number; changed: boolean } | null>;
+
+/**
+ * Danh sách phiếu: tải lần đầu, lắng nghe thay đổi tức thì bằng Long Polling (có tự phục hồi & backoff),
+ * đồng bộ ngay khi quay lại tab và giữ chu kỳ dự phòng 30 giây.
+ */
+export function useTickets(
+  load: () => Promise<ApiResponse<FeedbackTicket[]>>,
+  waitForUpdates?: TicketUpdatesWaiter
+) {
   const [status, setStatus] = useState<'loading' | 'ok' | 'error'>('loading');
   const [tickets, setTickets] = useState<FeedbackTicket[]>([]);
   const loadedRef = useRef(false);
   const loadRef = useRef(load);
   loadRef.current = load;
+  const waiterRef = useRef(waitForUpdates);
+  waiterRef.current = waitForUpdates;
   /** Tăng sau mỗi thao tác của mình: kết quả tải bắt đầu trước đó đã cũ, bỏ qua */
   const mutationRef = useRef(0);
 
@@ -29,8 +43,67 @@ export function useTickets(load: () => Promise<ApiResponse<FeedbackTicket[]>>) {
 
   useEffect(() => {
     void refresh();
-    const timer = window.setInterval(() => void refresh(), REFRESH_MS);
-    return () => window.clearInterval(timer);
+
+    let disposed = false;
+    let activeController: AbortController | undefined;
+    let retryTimer: number | undefined;
+    let retryDelay = 1000;
+    let currentVersion = 0;
+
+    async function listen() {
+      const waiter = waiterRef.current;
+      if (!waiter || disposed) return;
+
+      const controller = new AbortController();
+      activeController = controller;
+      const abortTimer = window.setTimeout(() => controller.abort(), WAIT_ABORT_MS);
+
+      try {
+        const result = await waiter(currentVersion, controller.signal);
+        if (disposed) return;
+
+        if (result) {
+          retryDelay = 1000;
+          const hadChange = result.changed || (currentVersion > 0 && result.version !== currentVersion);
+          currentVersion = result.version;
+          if (hadChange) {
+            await refresh();
+          }
+          if (!disposed) {
+            retryTimer = window.setTimeout(() => void listen(), 50);
+          }
+          return;
+        }
+      } finally {
+        window.clearTimeout(abortTimer);
+      }
+
+      if (!disposed) {
+        retryTimer = window.setTimeout(() => void listen(), retryDelay);
+        retryDelay = Math.min(retryDelay * 2, 10_000);
+      }
+    }
+
+    if (waiterRef.current) {
+      void listen();
+    }
+
+    const fallbackTimer = window.setInterval(() => void refresh(), FALLBACK_REFRESH_MS);
+    const onFocus = () => void refresh();
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') void refresh();
+    };
+    window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onVisibility);
+
+    return () => {
+      disposed = true;
+      activeController?.abort();
+      window.clearTimeout(retryTimer);
+      window.clearInterval(fallbackTimer);
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, [refresh]);
 
   const retry = () => {

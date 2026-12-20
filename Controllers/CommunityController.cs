@@ -15,6 +15,7 @@ using JCAP.DTOs.Common;
 using JCAP.DTOs.Community;
 using JCAP.Models;
 using JCAP.Services.Helpers;
+using JCAP.Services.Implementations;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -50,12 +51,22 @@ namespace JCAP.Controllers
         private readonly AppDbContext _context;
         private readonly string? _cloudinaryCloudName;
         private readonly string _anonHashSecret;
+        private readonly RealtimeChangeNotifier? _changes;
 
-        public CommunityController(AppDbContext context, IConfiguration? configuration = null)
+        public CommunityController(
+            AppDbContext context,
+            IConfiguration? configuration = null,
+            RealtimeChangeNotifier? changes = null)
         {
             _context = context;
             _cloudinaryCloudName = configuration?["Cloudinary:CloudName"];
             _anonHashSecret = configuration?["Jwt:Key"] ?? "JCAP_Community_Anon_Salt_v1";
+            _changes = changes;
+        }
+
+        private void NotifyCommunityChanged()
+        {
+            _changes?.Publish(RealtimeChangeNotifier.CommunityFeedChannel);
         }
 
         private sealed class ResolvedActor
@@ -250,6 +261,25 @@ END;";
             return Ok(ApiResponse<List<CommunityPostDto>>.Ok(result));
         }
 
+        [HttpGet("posts/updates")]
+        [AllowAnonymous]
+        public async Task<IActionResult> WaitForPostsUpdate(
+            [FromQuery] long afterVersion = 0,
+            CancellationToken cancellationToken = default)
+        {
+            if (_changes == null)
+            {
+                return Ok(ApiResponse<object>.Ok(new { version = afterVersion, changed = false }));
+            }
+
+            var (version, changed) = await _changes.WaitForChangeAsync(
+                RealtimeChangeNotifier.CommunityFeedChannel,
+                afterVersion,
+                cancellationToken: cancellationToken);
+
+            return Ok(ApiResponse<object>.Ok(new { version, changed }));
+        }
+
         [HttpGet("posts/{id}")]
         [AllowAnonymous]
         public async Task<IActionResult> GetPostById(string id, CancellationToken cancellationToken)
@@ -384,6 +414,7 @@ END;";
 
             _context.CommunityPosts.Add(post);
             await _context.SaveChangesAsync(cancellationToken);
+            NotifyCommunityChanged();
 
             return Ok(ApiResponse<CommunityPostDto>.Ok(
                 MapPostToDto(post, actor.UserId, null, null),
@@ -513,6 +544,7 @@ END;";
             _context.CommunityComments.Add(comment);
             post.UpdatedAt = now;
             await _context.SaveChangesAsync(cancellationToken);
+            NotifyCommunityChanged();
 
             if (!post.Comments.Any(c => c.Id == comment.Id))
             {
@@ -591,6 +623,7 @@ END;";
                 : comment.Upvotes + 1;
 
             await _context.SaveChangesAsync(cancellationToken);
+            NotifyCommunityChanged();
 
             if (!wasUpvoted
                 && !string.IsNullOrWhiteSpace(comment.AuthorUserId)
@@ -669,6 +702,7 @@ END;";
                 await RecordCommentEditHistoryAsync(comment.Id, comment.Content, now, cancellationToken);
                 comment.Content = cleanContent;
                 await _context.SaveChangesAsync(cancellationToken);
+                NotifyCommunityChanged();
             }
 
             var post = await _context.CommunityPosts
@@ -739,6 +773,7 @@ END;";
             }
 
             await _context.SaveChangesAsync(cancellationToken);
+            NotifyCommunityChanged();
 
             if (existingUpvote == null
                 && !string.IsNullOrWhiteSpace(post.AuthorUserId)
@@ -795,6 +830,7 @@ END;";
 
             post.IsSolved = !post.IsSolved;
             await _context.SaveChangesAsync(cancellationToken);
+            NotifyCommunityChanged();
 
             return Ok(ApiResponse<CommunityPostDto>.Ok(await BuildPostDtoAsync(post, actor.UserId, cancellationToken)));
         }
@@ -833,6 +869,7 @@ END;";
 
             post.IsPinned = !post.IsPinned;
             await _context.SaveChangesAsync(cancellationToken);
+            NotifyCommunityChanged();
 
             return Ok(ApiResponse<CommunityPostDto>.Ok(await BuildPostDtoAsync(post, actor.UserId, cancellationToken)));
         }
@@ -879,6 +916,7 @@ END;";
 
             _context.CommunityPosts.Remove(post);
             await _context.SaveChangesAsync(cancellationToken);
+            NotifyCommunityChanged();
 
             return Ok(ApiResponse<object>.Ok(new { id = postId }, "Đã xóa bài thảo luận."));
         }
@@ -943,6 +981,7 @@ END;";
             }
 
             await _context.SaveChangesAsync(cancellationToken);
+            NotifyCommunityChanged();
 
             return Ok(ApiResponse<CommunityPostDto>.Ok(
                 await BuildPostDtoAsync(post, actor.UserId, cancellationToken),

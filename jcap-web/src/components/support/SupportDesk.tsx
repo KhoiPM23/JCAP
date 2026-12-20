@@ -24,11 +24,18 @@ const loaders = {
   admin: () => feedbackService.getAllTicketsForAdmin(),
 };
 
+const waiters = {
+  learner: (afterVersion: number, signal?: AbortSignal) =>
+    feedbackService.waitForMyTicketUpdates(afterVersion, signal),
+  admin: (afterVersion: number, signal?: AbortSignal) =>
+    feedbackService.waitForAdminTicketUpdates(afterVersion, signal),
+};
+
 /** Trang Hỗ trợ & Góp ý (HANDOFF 9i), dùng chung cho học viên và admin; khác nhau theo `viewer` */
 export const SupportDesk: React.FC<{ viewer: Viewer; theme: string }> = ({ viewer, theme }) => {
   const admin = viewer === 'admin';
   const navigate = useNavigate();
-  const data = useTickets(loaders[viewer]);
+  const data = useTickets(loaders[viewer], waiters[viewer]);
 
   const [tab, setTab] = useState<SupportTab>('issues');
   const [filter, setFilter] = useState<TicketFilter>('ALL');
