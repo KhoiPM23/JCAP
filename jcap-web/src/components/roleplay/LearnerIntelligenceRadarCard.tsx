@@ -1701,12 +1701,12 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredReviewItems
                 .slice((deckPage - 1) * DECK_PAGE_SIZE, deckPage * DECK_PAGE_SIZE)
-                .map(({ idx, parsed, stability, repetitions, isDueForReview, item }) => {
+                .map(({ idx, parsed, stability, repetitions, isDueForReview, lapses }) => {
                 const itemKey = `${parsed.type}:${parsed.japanese}`;
                 const isSaved = savedItems.has(itemKey);
                 const stabilityVal = Number(stability) || (isDueForReview ? 1.4 : 3.5);
                 const retentionDots = stabilityVal >= 6.0 ? 4 : stabilityVal >= 3.0 ? 3 : stabilityVal >= 1.5 ? 2 : 1;
-                const lapsesCount = Number((item as any)?.lapses) || 0;
+                const lapsesCount = Number(lapses) || 0;
                 const statusLabel = lapsesCount > 0 ? 'Từng nhầm' : isDueForReview ? 'Cần củng cố' : 'Nhớ vững';
                 const statusTitle =
                   lapsesCount > 0

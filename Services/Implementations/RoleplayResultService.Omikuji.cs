@@ -10,10 +10,29 @@ namespace JCAP.Services.Implementations
         /// <summary>Loại giao dịch Credit cho phần thưởng trong app (không phải tiền nạp).</summary>
         public const string RewardTransactionType = "Reward";
 
+        private static readonly TimeSpan VietnamUtcOffset = TimeSpan.FromHours(7);
+        private const int MinOmikujiJapaneseUserTurns = 3;
+        private const int MinOmikujiScore = 60;
+
+        private static (DateTime StartOfDayUtc, DateTime EndOfDayUtc) GetVietnamDayBoundsUtc(DateTime utcNow)
+        {
+            var vnNow = utcNow + VietnamUtcOffset;
+            var vnStart = vnNow.Date;
+            return (vnStart - VietnamUtcOffset, vnStart.AddDays(1) - VietnamUtcOffset);
+        }
+
+        private static bool ContainsJapaneseChars(string? text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return false;
+            return System.Text.RegularExpressions.Regex.IsMatch(text, @"[\u3040-\u30FF\u4E00-\u9FFF]");
+        }
+
         /// <summary>
         /// Nhận thưởng Credit từ quẻ Omikuji của một buổi Hội thoại AI.
-        /// Số Credit do server tính từ điểm buổi luyện; mỗi buổi chỉ nhận một lần,
-        /// gọi lại (hai tab, bấm hai lần) chỉ trả về lần nhận cũ, không cộng thêm.
+        /// Số Credit do server tính từ điểm buổi luyện; mỗi buổi chỉ mở/nhận một lần,
+        /// mỗi ngày (theo giờ Việt Nam UTC+7) chỉ nhận Credit tối đa 1 lần và chỉ áp dụng
+        /// cho buổi luyện nghiêm túc (đạt buổi hoặc >= 60 điểm, và có >= 3 lượt nói tiếng Nhật thật).
+        /// Các buổi chưa đủ điều kiện hoặc vượt giới hạn ngày vẫn mở xem quẻ bình thường nhưng nhận 0 Credit.
         /// </summary>
         public async Task<ApiResponse<ClaimOmikujiResponseDto>> ClaimOmikujiAsync(
             string userId,
@@ -35,7 +54,7 @@ namespace JCAP.Services.Implementations
                 return ApiResponse<ClaimOmikujiResponseDto>.Fail("Không tìm thấy kết quả buổi luyện.");
             }
 
-            var (rank, credits) = RoleplayRankPolicy.Omikuji(result.OverallScore);
+            var (rank, baseCredits) = RoleplayRankPolicy.Omikuji(result.OverallScore);
 
             if (result.OmikujiClaimedAt != null)
             {
@@ -43,6 +62,45 @@ namespace JCAP.Services.Implementations
             }
 
             var now = DateTime.UtcNow;
+            var (dayStartUtc, dayEndUtc) = GetVietnamDayBoundsUtc(now);
+
+            // Kiểm tra giới hạn nhận thưởng Credit 1 lần / ngày (theo giờ Việt Nam UTC+7)
+            var alreadyRewardedToday = await _dbContext.RoleplayResults
+                .AsNoTracking()
+                .AnyAsync(r =>
+                    r.UserId == userId &&
+                    r.Id != result.Id &&
+                    r.OmikujiClaimedAt != null &&
+                    r.OmikujiClaimedAt >= dayStartUtc &&
+                    r.OmikujiClaimedAt < dayEndUtc &&
+                    r.OmikujiRewardCredits > 0, cancellationToken);
+
+            // Kiểm tra độ nghiêm túc của buổi hội thoại: Đạt buổi (hoặc >= 60đ) VÀ có >= 3 lượt nói tiếng Nhật thật
+            var userTexts = await _dbContext.RoleplayMessages
+                .AsNoTracking()
+                .Where(m => m.RoleplaySessionId == result.RoleplaySessionId && m.Sender == "User")
+                .Select(m => m.JapaneseText)
+                .ToListAsync(cancellationToken);
+            var japaneseTurnCount = userTexts.Count(ContainsJapaneseChars);
+            var isSeriousSession = (result.PassStatus || result.OverallScore >= MinOmikujiScore)
+                && japaneseTurnCount >= MinOmikujiJapaneseUserTurns;
+
+            int credits = 0;
+            string responseMessage;
+            if (!isSeriousSession)
+            {
+                responseMessage = "Đã mở quẻ Omikuji. Cần đạt buổi (hoặc ≥ 60 điểm) và có ít nhất 3 lượt nói tiếng Nhật để nhận thưởng Credit.";
+            }
+            else if (alreadyRewardedToday)
+            {
+                responseMessage = "Đã mở quẻ Omikuji. Hôm nay bạn đã nhận thưởng Credit một lần rồi.";
+            }
+            else
+            {
+                credits = baseCredits;
+                responseMessage = $"Đã nhận +{credits} Credit.";
+            }
+
             var relational = _dbContext.Database.IsRelational();
             var dbTransaction = relational
                 ? await _dbContext.Database.BeginTransactionAsync(cancellationToken)
@@ -62,7 +120,7 @@ namespace JCAP.Services.Implementations
                             .SetProperty(r => r.OmikujiClaimAction, normalizedAction), cancellationToken);
                     claimed = affected == 1;
 
-                    if (claimed)
+                    if (claimed && credits > 0)
                     {
                         await _dbContext.Users
                             .Where(u => u.Id == userId)
@@ -80,8 +138,11 @@ namespace JCAP.Services.Implementations
                         tracked.OmikujiClaimedAt = now;
                         tracked.OmikujiRewardCredits = credits;
                         tracked.OmikujiClaimAction = normalizedAction;
-                        var user = await _dbContext.Users.FirstAsync(u => u.Id == userId, cancellationToken);
-                        user.CreditBalance += credits;
+                        if (credits > 0)
+                        {
+                            var user = await _dbContext.Users.FirstAsync(u => u.Id == userId, cancellationToken);
+                            user.CreditBalance += credits;
+                        }
                     }
                 }
 
@@ -93,15 +154,18 @@ namespace JCAP.Services.Implementations
                     return await AlreadyClaimedAsync(userId, rank, latest, cancellationToken);
                 }
 
-                _dbContext.CreditTransactions.Add(new CreditTransaction
+                if (credits > 0)
                 {
-                    UserId = userId,
-                    Amount = credits,
-                    Type = RewardTransactionType,
-                    Status = "Paid",
-                    Description = $"Thưởng quẻ Omikuji ({rank}) buổi hội thoại \"{Truncate(result.ScenarioTitle, 120)}\"",
-                    CreatedAt = now
-                });
+                    _dbContext.CreditTransactions.Add(new CreditTransaction
+                    {
+                        UserId = userId,
+                        Amount = credits,
+                        Type = RewardTransactionType,
+                        Status = "Paid",
+                        Description = $"Thưởng quẻ Omikuji ({rank}) buổi hội thoại \"{Truncate(result.ScenarioTitle, 120)}\"",
+                        CreatedAt = now
+                    });
+                }
                 await _dbContext.SaveChangesAsync(cancellationToken);
 
                 if (dbTransaction != null) await dbTransaction.CommitAsync(cancellationToken);
@@ -115,7 +179,7 @@ namespace JCAP.Services.Implementations
                     Action = normalizedAction,
                     AlreadyClaimed = false,
                     CreditBalance = balance
-                }, $"Đã nhận +{credits} Credit.");
+                }, responseMessage);
             }
             catch
             {

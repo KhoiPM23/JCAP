@@ -499,7 +499,11 @@ export const ConversationResultDetailView: React.FC = () => {
   const mDone = missions.length > 0 ? missions.filter((m) => m.isCompleted).length : result.completedMissions?.length ?? 0;
   const mTotal = missions.length > 0 ? missions.length : result.completedMissions?.length ?? 0;
   const missing = missions.filter((m) => !m.isCompleted);
-  const verdict = pass ? `Đạt · hoàn thành ${mDone}/${mTotal} nhiệm vụ` : notPassedReason(false, score, mDone, mTotal) ?? 'Chưa đạt';
+  const verdict = pass
+    ? `Đạt · hoàn thành ${mDone}/${mTotal} nhiệm vụ`
+    : score >= 60 && mTotal > 0 && mDone < mTotal
+      ? `Chưa đạt: điểm ${score}/100 đã đạt, nhưng còn thiếu ${mTotal - mDone}/${mTotal} nhiệm vụ`
+      : notPassedReason(false, score, mDone, mTotal) ?? 'Chưa đạt';
   const attempt = result.attemptComparison;
   const isRecord = Boolean(attempt?.isPersonalBest && attempt?.previousOverallScore != null);
   const delta = deltaChip(attempt?.previousOverallScore, attempt?.scoreDelta ?? 0, isRecord);
