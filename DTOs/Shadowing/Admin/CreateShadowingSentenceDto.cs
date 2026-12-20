@@ -4,6 +4,8 @@ namespace JCAP.DTOs.Shadowing.Admin
 {
     public class CreateShadowingSentenceDto
     {
+        public int? Id { get; set; }
+
         [Required]
         [Range(1, 1000)]
         public int OrderIndex { get; set; }

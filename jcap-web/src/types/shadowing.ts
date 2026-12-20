@@ -431,6 +431,7 @@ export interface ShadowingPracticeSessionRecord {
 }
 
 export interface CreateShadowingSentencePayload {
+  id?: number;
   orderIndex: number;
   speakerRole: string;
   japaneseText: string;
