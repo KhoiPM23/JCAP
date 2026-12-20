@@ -177,7 +177,7 @@ public class PlacementAdaptiveBridgeService : IPlacementAdaptiveBridgeService
             voiceMetricsUnobserved = metrics.VoiceMetricsUnobserved,
             reflexMetricsUnobserved = metrics.ReflexMetricsUnobserved,
             autonomyMetricsUnobserved = metrics.AutonomyMetricsUnobserved,
-            unobservedAxes = new[] { "reflex", "mora", "autonomy" },
+            unobservedAxes = new[] { "reflex", "mora", "confidence", "autonomy" },
             placementSeededSkillCodes = seededSkillCodes,
             seededAtUtc = nowUtc
         });
@@ -228,12 +228,9 @@ public class PlacementAdaptiveBridgeService : IPlacementAdaptiveBridgeService
 
         double particleAccuracy = Math.Round(Math.Clamp((double)finalResult.GrammarAccuracyScore, 40.0, 95.0), 1);
         double keigoScore = Math.Round(Math.Clamp((double)finalResult.PragmaticsScore, 40.0, 95.0), 1);
-        double confidenceScore = Math.Round(
-            Math.Clamp((finalResult.TaskFulfillmentScore * 0.5) + (overall * 0.5), 45.0, 95.0),
-            1);
-
-        // Placement Test không đo phát âm âm học, không bấm giờ phản xạ khởi lời chuẩn và không có nút gợi ý 3 cấp,
-        // nên 3 trục hành vi luyện nói (Nhịp nói, Phản xạ, Tự chủ) được giữ nguyên mặc định trung tính và gắn cờ chưa đo.
+        // Placement Test không đo phát âm âm học, độ trễ phản xạ chuẩn, gợi ý 3 cấp hay mức độ tự tin hành vi,
+        // nên 4 trục hành vi luyện nói (Phản xạ, Nhịp nói, Tự tin/Chủ động, Tự chủ) được giữ trung tính và gắn cờ chưa đo.
+        const double neutralConfidenceScore = 50.0;
         const double neutralHintDependencyRate = 20.0;
         const double neutralSpeakingReflexIndex = 50.0;
         const double neutralAverageMoraRate = 3.5;
@@ -245,7 +242,7 @@ public class PlacementAdaptiveBridgeService : IPlacementAdaptiveBridgeService
             proficiencyIndex,
             particleAccuracy,
             keigoScore,
-            confidenceScore,
+            neutralConfidenceScore,
             neutralHintDependencyRate,
             neutralSpeakingReflexIndex,
             neutralAverageMoraRate,

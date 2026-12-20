@@ -41,7 +41,7 @@ public class RoleplaySessionDetailsDto
     public Dictionary<string, int> RoleVoiceMappings { get; set; } = [];
 
     // Scene Archetype (Bối cảnh: train, konbini, office, cafe, ramen, zen, medical)
-    public string SceneType { get; set; } = "ramen";
+    public string SceneType { get; set; } = string.Empty;
 
     // NPC Memory & Affinity (Mối quan hệ & ký ức nhân vật với học viên)
     public int NpcAffinityScore { get; set; } = 10;

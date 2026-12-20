@@ -35,6 +35,7 @@ const DOTS = Array.from({ length: 10 }, (_, k) => {
 export const OmikujiBox: React.FC<OmikujiBoxProps> = ({ resultId, rank, credits, claimedAt, claimAction, onClaimed, onStageChange }) => {
   const [stage, setStage] = useState<OmikujiStage>(claimedAt ? 'claimed' : 'unclaimed');
   const [action, setAction] = useState<string | null>(claimAction ?? null);
+  const [drawnRank, setDrawnRank] = useState<string | undefined>(rank);
   const [justDrawn, setJustDrawn] = useState(false);
   const timers = useRef<number[]>([]);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -58,6 +59,7 @@ export const OmikujiBox: React.FC<OmikujiBoxProps> = ({ resultId, rank, credits,
       return;
     }
     setAction(res.data.action);
+    if (res.data.rank) setDrawnRank(res.data.rank);
     setStage('claimed');
     onClaimed(res.data.credits, res.data.creditBalance, res.data.alreadyClaimed);
   };
@@ -72,7 +74,8 @@ export const OmikujiBox: React.FC<OmikujiBoxProps> = ({ resultId, rank, credits,
     }, 1400);
   };
 
-  const vi = (rank && OMIKUJI_VI[rank]) || '';
+  const effectiveRank = drawnRank ?? rank;
+  const vi = (effectiveRank && OMIKUJI_VI[effectiveRank]) || '';
   const showSlip = stage !== 'unclaimed' && stage !== 'shaking';
   const live = stage === 'shaking' ? 'Đang xóc quẻ' : stage === 'claiming' ? 'Đang cộng Credit' : '';
 
@@ -147,12 +150,12 @@ export const OmikujiBox: React.FC<OmikujiBoxProps> = ({ resultId, rank, credits,
             </g>
           </svg>
         </button>
-        {showSlip && rank && (
+        {showSlip && effectiveRank && (
           <div className="kb-slip" aria-hidden="true">
             <span className="hd" lang="ja">
               御神籤
             </span>
-            <b lang="ja">{rank}</b>
+            <b lang="ja">{effectiveRank}</b>
             <span className="vi">{vi}</span>
             {stage === 'claimed' && action === 'tied' && <span className="knot" />}
           </div>

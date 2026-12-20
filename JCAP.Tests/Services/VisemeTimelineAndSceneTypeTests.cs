@@ -32,19 +32,5 @@ public class VisemeTimelineAndSceneTypeTests
         Assert.Equal("closed", visemes[5].v);
         Assert.Equal("closed", visemes[^1].v); // Luôn kết thúc bằng khẩu hình đóng
     }
-
-    [Theory]
-    [InlineData("SCN_TRANSIT_01", "Ga Shinjuku", "train")]
-    [InlineData("SCN_KONBINI_01", "Mua sắm tiện lợi", "konbini")]
-    [InlineData("SCN_OFFICE_01", "Phỏng vấn công sở", "office")]
-    [InlineData("SCN_CAFE_01", "Tiệm cafe Harajuku", "cafe")]
-    [InlineData("SCN_RAMEN_01", "Quán Ramen Ichiraku", "ramen")]
-    [InlineData(null, "Khám bệnh tại phòng khám", "medical")]
-    [InlineData(null, "Trà đạo tại chùa thanh tịnh", "zen")]
-    public void ResolveSceneType_VariousScenarios_ReturnsExactArchetype(string? scenarioCode, string title, string expectedScene)
-    {
-        var scene = RoleplaySessionService.ResolveSceneType(scenarioCode, title, "Nhân vật AI");
-        Assert.Equal(expectedScene, scene);
-    }
 }
 

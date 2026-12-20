@@ -147,18 +147,19 @@ namespace JCAP.Tests.Services
 
             Assert.True(first.Success);
             Assert.False(first.Data!.AlreadyClaimed);
-            Assert.Equal("大吉", first.Data.Rank);
-            Assert.Equal(15, first.Data.Credits);
-            Assert.Equal(35, first.Data.CreditBalance);
+            Assert.Contains(first.Data.Rank, new[] { "大吉", "中吉", "小吉", "吉", "末吉", "凶" });
+            Assert.InRange(first.Data.Credits, 1, 18);
+            var expectedBalance = 20 + first.Data.Credits;
+            Assert.Equal(expectedBalance, first.Data.CreditBalance);
 
             Assert.True(second.Success);
             Assert.True(second.Data!.AlreadyClaimed);
             Assert.Equal("saved", second.Data.Action);
-            Assert.Equal(35, second.Data.CreditBalance);
+            Assert.Equal(expectedBalance, second.Data.CreditBalance);
 
-            Assert.Equal(35, (await db.Users.SingleAsync()).CreditBalance);
+            Assert.Equal(expectedBalance, (await db.Users.SingleAsync()).CreditBalance);
             var tx = Assert.Single(await db.CreditTransactions.ToListAsync());
-            Assert.Equal(15, tx.Amount);
+            Assert.Equal(first.Data.Credits, tx.Amount);
             Assert.Equal("Reward", tx.Type);
             Assert.Equal("Paid", tx.Status);
 
@@ -184,12 +185,13 @@ namespace JCAP.Tests.Services
             var second = await service.ClaimOmikujiAsync("u1", secondResult.Id, "saved");
 
             Assert.True(first.Success);
-            Assert.Equal(15, first.Data!.Credits);
-            Assert.Equal(25, first.Data.CreditBalance);
+            Assert.InRange(first.Data!.Credits, 1, 18);
+            var expectedBalance = 10 + first.Data.Credits;
+            Assert.Equal(expectedBalance, first.Data.CreditBalance);
 
             Assert.True(second.Success);
             Assert.Equal(0, second.Data!.Credits);
-            Assert.Equal(25, second.Data.CreditBalance);
+            Assert.Equal(expectedBalance, second.Data.CreditBalance);
             Assert.Single(await db.CreditTransactions.ToListAsync());
         }
 

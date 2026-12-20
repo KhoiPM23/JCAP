@@ -405,12 +405,12 @@ public class PlacementAdaptiveBridgeServiceTests
         {
             var profile = await db.LearnerIntelligenceProfiles.SingleAsync(p => p.UserId == userId);
 
-            // 3 trục ngôn ngữ đo trực tiếp từ Placement Test
+            // 2 trục ngôn ngữ đo trực tiếp từ Placement Test
             Assert.Equal(88.0, profile.ParticleAccuracyRate);
             Assert.Equal(91.0, profile.KeigoCommandScore);
-            Assert.Equal(88.0, profile.CommunicativeConfidenceScore);
 
-            // 3 trục hành vi luyện nói không đo tương đương trong Placement -> giữ mặc định trung tính
+            // 4 trục hành vi luyện nói không đo tương đương trong Placement -> giữ mặc định trung tính
+            Assert.Equal(50.0, profile.CommunicativeConfidenceScore);
             Assert.Equal(50.0, profile.SpeakingReflexIndex);
             Assert.Equal(3.5, profile.AverageMoraRate);
             Assert.Equal(20.0, profile.HintDependencyRate);
@@ -428,6 +428,7 @@ public class PlacementAdaptiveBridgeServiceTests
                 .ToList();
             Assert.Contains("reflex", unobservedAxes);
             Assert.Contains("mora", unobservedAxes);
+            Assert.Contains("confidence", unobservedAxes);
             Assert.Contains("autonomy", unobservedAxes);
         }
     }
@@ -730,7 +731,7 @@ public class PlacementAdaptiveBridgeServiceTests
         var profile = await db.LearnerIntelligenceProfiles.SingleAsync(p => p.UserId == "user-med-conf");
         Assert.Equal(81.0, profile.ParticleAccuracyRate);
         Assert.Equal(81.0, profile.KeigoCommandScore);
-        Assert.Equal(81.0, profile.CommunicativeConfidenceScore);
+        Assert.Equal(50.0, profile.CommunicativeConfidenceScore);
         Assert.Equal(79.0, profile.CommunicativeProficiencyIndex);
     }
 }

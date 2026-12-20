@@ -96,8 +96,8 @@ const getSkillStatusTheme = (score: number) => {
 const getMasteryRank = (score: number) => {
   if (score >= 90) return { title: 'Xuất sắc', sub: 'Làm chủ phản xạ', shortTag: 'Tốt' };
   if (score >= 80) return { title: 'Thành thạo', sub: 'Đối đáp trôi chảy', shortTag: 'Đạt' };
-  if (score >= 70) return { title: 'Khá tốt', sub: 'Vững vàng thực chiến', shortTag: 'Đạt' };
-  if (score >= 60) return { title: 'Đạt chuẩn', sub: 'Đang tiến bộ đều', shortTag: 'Đạt' };
+  if (score >= 75) return { title: 'Khá tốt', sub: 'Vững vàng thực chiến', shortTag: 'Đạt' };
+  if (score >= 60) return { title: 'Trung bình khá', sub: 'Đang tiến bộ đều', shortTag: 'Khá' };
   return { title: 'Chưa đạt', sub: 'Cần luyện thêm nền tảng', shortTag: 'Cần ôn' };
 };
 
@@ -238,6 +238,7 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
     const unobservedSet = new Set((profile.unobservedAxes ?? []).map((x) => x.toLowerCase()));
     const isReflexUnmeasured = unobservedSet.has('reflex');
     const isMoraUnmeasured = !hasVoiceData || unobservedSet.has('mora');
+    const isConfidenceUnmeasured = unobservedSet.has('confidence');
     const isAutonomyUnmeasured = unobservedSet.has('autonomy');
     const rawMora = !isMoraUnmeasured ? Number((profile.averageMoraRate ?? 0).toFixed(1)) : 0;
     const moraNorm = !isMoraUnmeasured ? Math.max(18, Math.min(100, Math.round((rawMora / 6.0) * 100))) : 0;
@@ -314,13 +315,19 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
             'Bạn chưa thực hiện lượt nói qua micro nên hệ thống chưa đo nhịp độ phát âm. Hãy bật micro ở phiên tới để ghi nhận chỉ số này.',
           drillMethod: 'Bật micro khi luyện Hội thoại AI hoặc luyện Shadowing để đo nhịp nói thực tế.',
         };
-    const confidenceInsight = withAiInsight(
-      'confidence',
-      confidence >= 75
-        ? 'Bạn duy trì luồng đối thoại chủ động, câu trả lời dứt khoát và ít do dự.'
-        : 'Bạn còn ngập ngừng hoặc phụ thuộc trợ giúp khi trả lời. Hãy tự tin hoàn thiện trọn câu ngắn trước.',
-      'Luyện trả lời trọn câu lịch sự không mở gợi ý sớm.',
-    );
+    const confidenceInsight = !isConfidenceUnmeasured
+      ? withAiInsight(
+          'confidence',
+          confidence >= 75
+            ? 'Bạn duy trì luồng đối thoại chủ động, phản xạ nhanh và ít ngập ngừng hoặc phụ thuộc trợ giúp.'
+            : 'Bạn còn ngập ngừng hoặc phụ thuộc trợ giúp khi trả lời. Hãy tự tin hoàn thiện trọn câu ngắn trước.',
+          'Luyện trả lời trọn câu lịch sự không mở gợi ý sớm.',
+        )
+      : {
+          diagnosticDetail:
+            'Bài kiểm tra đầu vào chưa đo chỉ số chủ động đối thoại (tốc độ phản xạ, số lần nói lại và mức dùng trợ giúp). Hoàn thành 1 phiên Hội thoại AI để mở khóa chỉ số này.',
+          drillMethod: 'Hoàn thành 1 phiên hội thoại nhập vai để đo độ tự tin & chủ động khi giao tiếp.',
+        };
     const autonomyInsight = !isAutonomyUnmeasured
       ? withAiInsight(
           'autonomy',
@@ -410,18 +417,25 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
         id: 'confidence',
         shortLabel: 'Tự tin',
         fullTitle: 'Độ tự tin giao tiếp',
-        normalizedScore: confidence,
-        displayValue: `${confidence}`,
-        unitLabel: '/100',
-        statusLabel: confidenceTheme.statusLabel,
-        statusText: confidence >= 75 ? 'Đối đáp tự tin, mạch lạc' : 'Cần diễn đạt dứt khoát hơn',
-        scopeBadge: 'Độ tự tin & độ hoàn chỉnh khi đối thoại',
+        normalizedScore: isConfidenceUnmeasured ? 0 : confidence,
+        displayValue: isConfidenceUnmeasured ? 'Chưa đo' : `${confidence}`,
+        unitLabel: isConfidenceUnmeasured ? '' : '/100',
+        statusLabel: isConfidenceUnmeasured ? 'Chưa đo' : confidenceTheme.statusLabel,
+        statusText: isConfidenceUnmeasured
+          ? 'Chưa có phiên hội thoại nhập vai'
+          : confidence >= 75
+            ? 'Đối đáp chủ động, ít do dự'
+            : 'Cần giảm ngập ngừng & trợ giúp',
+        scopeBadge: isConfidenceUnmeasured
+          ? 'Chỉ đo trong phòng luyện hội thoại'
+          : 'Mức chủ động: phản xạ & ít ngập ngừng/trợ giúp',
         diagnosticDetail: confidenceInsight.diagnosticDetail,
         drillMethod: confidenceInsight.drillMethod,
         topicCode: 'SHOPPING',
         topicName: 'Mua sắm',
-        accentColor: confidenceTheme.hex,
-        badgeClass: confidenceTheme.badgeClass,
+        accentColor: isConfidenceUnmeasured ? '#64748b' : confidenceTheme.hex,
+        badgeClass: isConfidenceUnmeasured ? 'bg-slate-100 text-slate-600 border-slate-200' : confidenceTheme.badgeClass,
+        isUnmeasured: isConfidenceUnmeasured,
       },
       {
         id: 'autonomy',
@@ -991,8 +1005,8 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
         <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-400/15 border border-sky-400/30 px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-sky-200 font-mono">
-                <span className="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse" />
+              <span className="inline-flex items-center gap-2 rounded-full bg-white text-slate-900 border border-white/80 shadow-sm px-3.5 py-1 text-xs font-extrabold tracking-wide">
+                <span className="h-2 w-2 rounded-full bg-sky-600" />
                 <span>Thực lực hiện tại: {derivedJlptLabel}</span>
               </span>
               <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${trendBadge.cls}`}>
