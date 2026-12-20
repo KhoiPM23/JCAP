@@ -133,6 +133,7 @@ builder.Services.AddScoped<IAiClient, AiClientResolver>();
 builder.Services.AddScoped<IAiRoleplayService, AiRoleplayService>();
 builder.Services.AddScoped<IRoleplaySessionService, RoleplaySessionService>();
 builder.Services.AddSingleton<RoleplaySessionChanges>();
+builder.Services.AddSingleton<RealtimeChangeNotifier>();
 builder.Services.AddSingleton<IFluencyAnalyzer, FluencyAnalyzer>();
 builder.Services.AddScoped<IReferenceVoiceProvider, StoredReferenceVoiceProvider>(); // giọng mẫu đã lưu trước, VOICEVOX sau
 builder.Services.AddSingleton<IPhonemeRecognizer, OnnxPhonemeRecognizer>();

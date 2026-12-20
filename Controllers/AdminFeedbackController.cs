@@ -1,7 +1,9 @@
 using System.Threading;
 using System.Threading.Tasks;
 using JCAP.Data.Static;
+using JCAP.DTOs.Common;
 using JCAP.DTOs.Feedback;
+using JCAP.Services.Implementations;
 using JCAP.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -15,10 +17,12 @@ namespace JCAP.Controllers
     public class AdminFeedbackController : ControllerBase
     {
         private readonly IFeedbackService _feedbackService;
+        private readonly RealtimeChangeNotifier? _changes;
 
-        public AdminFeedbackController(IFeedbackService feedbackService)
+        public AdminFeedbackController(IFeedbackService feedbackService, RealtimeChangeNotifier? changes = null)
         {
             _feedbackService = feedbackService;
+            _changes = changes;
         }
 
         [HttpGet]
@@ -26,6 +30,24 @@ namespace JCAP.Controllers
         {
             var response = await _feedbackService.GetAllTicketsForAdminAsync(cancellationToken);
             return response.Success ? Ok(response) : BadRequest(response);
+        }
+
+        [HttpGet("updates")]
+        public async Task<IActionResult> WaitForTicketUpdates(
+            [FromQuery] long afterVersion = 0,
+            CancellationToken cancellationToken = default)
+        {
+            if (_changes == null)
+            {
+                return Ok(ApiResponse<object>.Ok(new { version = afterVersion, changed = false }));
+            }
+
+            var (version, changed) = await _changes.WaitForChangeAsync(
+                RealtimeChangeNotifier.FeedbackAdminChannel,
+                afterVersion,
+                cancellationToken: cancellationToken);
+
+            return Ok(ApiResponse<object>.Ok(new { version, changed }));
         }
 
         [HttpPost("{id:int}/seen")]
