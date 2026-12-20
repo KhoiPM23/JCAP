@@ -245,17 +245,81 @@ export const ConversationResultDetailView: React.FC = () => {
   const { issues, extra } = useMemo(() => pickIssues(turns), [turns]);
   const feedback = useMemo(() => parseGeneralFeedbackSections(result?.generalFeedbackText), [result?.generalFeedbackText]);
   const recs = useMemo(() => (result ? buildAdaptiveRecommendations(result, scenarios, adaptive) : { items: [], weaknessSummary: '' }), [result, scenarios, adaptive]);
+  const targetItems = useMemo(() => {
+    const vEvals = result?.targetVocabularyEvaluations ?? [];
+    const gEvals = result?.targetGrammarEvaluations ?? [];
+    if (vEvals.length > 0 || gEvals.length > 0) {
+      return [
+        ...vEvals.map((v) => ({
+          key: `v${v.id}`,
+          kind: 'vocab' as const,
+          item: v as WeakVocabulary | WeakGrammar,
+          jp: v.word,
+          vi: v.meaning,
+          status: v.status || 'NotAttempted',
+          reason: v.reason || '',
+          matchedExpression: v.matchedExpression || undefined,
+        })),
+        ...gEvals.map((g) => ({
+          key: `g${g.id}`,
+          kind: 'grammar' as const,
+          item: g as WeakVocabulary | WeakGrammar,
+          jp: g.pattern,
+          vi: g.meaning,
+          status: g.status || 'NotAttempted',
+          reason: g.reason || '',
+          matchedExpression: g.matchedExpression || undefined,
+        })),
+      ];
+    }
+    return [
+      ...(result?.weakVocabularies ?? []).map((v) => ({
+        key: `v${v.id}`,
+        kind: 'vocab' as const,
+        item: v as WeakVocabulary | WeakGrammar,
+        jp: v.word,
+        vi: v.meaning,
+        status: v.status || 'NotAttempted',
+        reason: v.reason || '',
+        matchedExpression: undefined as string | undefined,
+      })),
+      ...(result?.weakGrammars ?? []).map((g) => ({
+        key: `g${g.id}`,
+        kind: 'grammar' as const,
+        item: g as WeakVocabulary | WeakGrammar,
+        jp: g.pattern,
+        vi: g.meaning,
+        status: g.status || 'NotAttempted',
+        reason: g.reason || '',
+        matchedExpression: undefined as string | undefined,
+      })),
+    ];
+  }, [result?.targetVocabularyEvaluations, result?.targetGrammarEvaluations, result?.weakVocabularies, result?.weakGrammars]);
+
   const weak = useMemo(
-    () => [
-      ...(result?.weakVocabularies ?? []).map((v) => ({ key: `v${v.id}`, kind: 'vocab' as const, item: v as WeakVocabulary | WeakGrammar, jp: v.word, vi: v.meaning })),
-      ...(result?.weakGrammars ?? []).map((g) => ({ key: `g${g.id}`, kind: 'grammar' as const, item: g as WeakVocabulary | WeakGrammar, jp: g.pattern, vi: g.meaning })),
-    ],
-    [result?.weakVocabularies, result?.weakGrammars],
+    () => targetItems.filter((x) => x.status === 'NeedsPractice' || x.status === 'NotAttempted'),
+    [targetItems],
+  );
+  const needsPracticeItems = useMemo(
+    () => targetItems.filter((x) => x.status === 'NeedsPractice'),
+    [targetItems],
+  );
+  const notAttemptedItems = useMemo(
+    () => targetItems.filter((x) => x.status === 'NotAttempted'),
+    [targetItems],
+  );
+  const usedWellItems = useMemo(
+    () => targetItems.filter((x) => x.status === 'UsedWell'),
+    [targetItems],
+  );
+  const usedEquivalentItems = useMemo(
+    () => targetItems.filter((x) => x.status === 'UsedEquivalent'),
+    [targetItems],
   );
 
   // Đồng bộ trạng thái đã lưu từ server khi mở lại trang kết quả (UC-54)
   useEffect(() => {
-    if (weak.length === 0) return;
+    if (targetItems.length === 0) return;
     let alive = true;
     void flashcardService.getBookmarks('All', 'All', '').then((res) => {
       if (!alive || !res.success || !res.data) return;
@@ -274,7 +338,7 @@ export const ConversationResultDetailView: React.FC = () => {
         }
       }
       const hydrated: Record<string, boolean> = {};
-      for (const w of weak) {
+      for (const w of targetItems) {
         const normJp = w.jp.trim().toLowerCase();
         const isSaved =
           w.kind === 'grammar'
@@ -287,7 +351,7 @@ export const ConversationResultDetailView: React.FC = () => {
     return () => {
       alive = false;
     };
-  }, [weak]);
+  }, [targetItems]);
 
   // ---- đổi cách xem / đổi bước có chuyển động: nội dung cũ rời đi 0,17s rồi nội dung mới vào
   const swap = (out: Dir, apply: () => void) => {
@@ -488,9 +552,10 @@ export const ConversationResultDetailView: React.FC = () => {
       flash('Không thể cập nhật trạng thái lưu thẻ');
     }
   };
-  const allSaved = weak.length > 0 && weak.every((w) => saved[w.key]);
-  const saveAll = async () => {
-    const todo = weak.filter((w) => !saved[w.key]);
+  const allNeedsPracticeSaved = needsPracticeItems.length > 0 && needsPracticeItems.every((w) => saved[w.key]);
+  const allSuggestionsSaved = notAttemptedItems.length > 0 && notAttemptedItems.every((w) => saved[w.key]);
+  const saveItems = async (items: (typeof targetItems)) => {
+    const todo = items.filter((w) => !saved[w.key]);
     if (todo.length === 0) return;
     setSaved((s) => ({ ...s, ...Object.fromEntries(todo.map((w) => [w.key, true])) }));
     const results = await Promise.allSettled(
@@ -685,42 +750,74 @@ export const ConversationResultDetailView: React.FC = () => {
           )}
         </p>
       )}
-      {hasMessages && weak.length > 0 && (
+      {hasMessages && targetItems.length > 0 && (
         <div className="kb-wk" id="kb-wk">
           <div className="hd">
             <h3>
-              Từ và mẫu câu nên ôn<span className="tn">{weak.length}</span>
+              Từ vựng &amp; ngữ pháp mục tiêu<span className="tn">{targetItems.length}</span>
             </h3>
             <div className="btns">
-              <Button variant="secondary" size="sm" icon={allSaved ? 'check_circle' : 'bookmark_add'} disabled={allSaved} onClick={() => void saveAll()}>
-                {allSaved ? 'Đã lưu tất cả' : `Lưu tất cả (${weak.length})`}
-              </Button>
+              {needsPracticeItems.length > 0 && (
+                <Button variant="secondary" size="sm" icon={allNeedsPracticeSaved ? 'check_circle' : 'bookmark_add'} disabled={allNeedsPracticeSaved} onClick={() => void saveItems(needsPracticeItems)}>
+                  {allNeedsPracticeSaved ? 'Đã lưu mục cần ôn' : `Lưu tất cả cần ôn (${needsPracticeItems.length})`}
+                </Button>
+              )}
+              {notAttemptedItems.length > 0 && (
+                <Button variant="ghost" size="sm" icon={allSuggestionsSaved ? 'check_circle' : 'bookmark_add'} disabled={allSuggestionsSaved} onClick={() => void saveItems(notAttemptedItems)}>
+                  {allSuggestionsSaved ? 'Đã lưu gợi ý' : `Lưu cả gợi ý (${notAttemptedItems.length})`}
+                </Button>
+              )}
               <Button variant="ghost" size="sm" icon="style" onClick={() => navigate('/flashcards/bookmarks')}>
                 Kho thẻ
               </Button>
             </div>
           </div>
           <p className="kd-mut">
-            {adaptive?.flashcardAdviceVi || adaptive?.aiCoaching?.flashcardAdviceVi || 'Bấm từng thẻ để lưu vào Flashcard, bạn sẽ gặp lại đúng lúc sắp quên.'}
+            {adaptive?.flashcardAdviceVi || adaptive?.aiCoaching?.flashcardAdviceVi || 'Các mục gợi ý không bắt buộc dùng hết. Bấm từng thẻ để lưu vào Flashcard và ôn đúng lúc sắp quên.'}
           </p>
-          <div className="kb-chips">
-            {weak.map((w) => (
-              <button
-                key={w.key}
-                type="button"
-                className={`kb-chip${saved[w.key] ? ' on' : ''}`}
-                aria-pressed={Boolean(saved[w.key])}
-                aria-label={`${saved[w.key] ? 'Bỏ lưu' : 'Lưu'} thẻ ${w.jp}, ${w.vi}`}
-                onClick={() => void toggleSave(w)}
-              >
-                <Icon name={saved[w.key] ? 'check_circle' : 'bookmark_add'} size={20} fill={Boolean(saved[w.key])} />
-                <span className="t">
-                  <span lang="ja">{w.jp}</span>
-                  <span>{w.vi}</span>
-                </span>
-              </button>
+          {[
+            { id: 'needs', title: 'Cần sửa / luyện thêm', cls: 'st-needs', items: needsPracticeItems, badge: 'Cần sửa' },
+            { id: 'equiv', title: 'Dùng cách nói tương đương tự nhiên', cls: 'st-equiv', items: usedEquivalentItems, badge: 'Tương đương' },
+            { id: 'well', title: 'Đã dùng tốt', cls: 'st-well', items: usedWellItems, badge: 'Đã dùng tốt' },
+            { id: 'unseen', title: 'Gợi ý chưa dùng (không bắt buộc)', cls: 'st-unseen', items: notAttemptedItems, badge: 'Chưa dùng' },
+          ]
+            .filter((g) => g.items.length > 0)
+            .map((group) => (
+              <div key={group.id} className="kb-wk-grp">
+                <p className={`kb-wk-gt ${group.cls}`}>
+                  <span>{group.title}</span>
+                  <span className="tn">{group.items.length}</span>
+                </p>
+                <div className="kb-chips">
+                  {group.items.map((w) => (
+                    <button
+                      key={w.key}
+                      type="button"
+                      className={`kb-chip ${group.cls}${saved[w.key] ? ' on' : ''}`}
+                      aria-pressed={Boolean(saved[w.key])}
+                      aria-label={`${saved[w.key] ? 'Bỏ lưu' : 'Lưu'} thẻ ${w.jp}, ${w.vi}`}
+                      title={w.reason || undefined}
+                      onClick={() => void toggleSave(w)}
+                    >
+                      <Icon name={saved[w.key] ? 'check_circle' : 'bookmark_add'} size={20} fill={Boolean(saved[w.key])} />
+                      <span className="t">
+                        <span className="row-top">
+                          <span lang="ja">{w.jp}</span>
+                          <span className={`kb-st-badge ${group.cls}`}>{group.badge}</span>
+                        </span>
+                        <span>{w.vi}</span>
+                        {w.matchedExpression && w.status === 'UsedEquivalent' && (
+                          <span className="kb-chip-note" lang="ja">Bạn dùng: 「{w.matchedExpression}」</span>
+                        )}
+                        {w.reason && (
+                          <span className="kb-chip-note">{w.reason}</span>
+                        )}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
             ))}
-          </div>
         </div>
       )}
     </section>

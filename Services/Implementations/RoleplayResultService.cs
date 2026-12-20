@@ -1141,8 +1141,34 @@ namespace JCAP.Services.Implementations
             if (result.GrammarScore >= 85) badges.Add("Ngữ pháp Chuẩn xác");
             if (result.VocabularyScore >= 85) badges.Add("Vốn từ Phong phú");
 
-            var weakVocabularies = DetectWeakVocabularies(targetVocabularies, messages, signals, userMasteries);
-            var weakGrammars = DetectWeakGrammars(targetGrammars, messages, signals, userMasteries);
+            var targetVocabularyEvaluations = EvaluateTargetVocabularies(targetVocabularies, messages, signals, userMasteries);
+            var targetGrammarEvaluations = EvaluateTargetGrammars(targetGrammars, messages, signals, userMasteries);
+            var weakVocabularies = targetVocabularyEvaluations
+                .Where(e => e.Status is "NeedsPractice" or "NotAttempted")
+                .Select(e => new WeakVocabularyDto
+                {
+                    Id = e.Id,
+                    Word = e.Word,
+                    Reading = e.Reading,
+                    Meaning = e.Meaning,
+                    MasteryScore = e.MasteryScore,
+                    Status = e.Status,
+                    Reason = e.Reason
+                })
+                .ToList();
+            var weakGrammars = targetGrammarEvaluations
+                .Where(e => e.Status is "NeedsPractice" or "NotAttempted")
+                .Select(e => new WeakGrammarDto
+                {
+                    Id = e.Id,
+                    Pattern = e.Pattern,
+                    Meaning = e.Meaning,
+                    ExampleSentence = e.ExampleSentence,
+                    MasteryScore = e.MasteryScore,
+                    Status = e.Status,
+                    Reason = e.Reason
+                })
+                .ToList();
             var recommendedShadowingDialogues = await RecommendShadowingDialoguesAsync(
                 scenarioId,
                 result.ScenarioTitle,
@@ -1273,6 +1299,8 @@ namespace JCAP.Services.Implementations
                 TargetGrammars = targetGrammars,
                 WeakVocabularies = weakVocabularies,
                 WeakGrammars = weakGrammars,
+                TargetVocabularyEvaluations = targetVocabularyEvaluations,
+                TargetGrammarEvaluations = targetGrammarEvaluations,
                 RecommendedShadowingDialogues = recommendedShadowingDialogues,
 
                 Messages = messages,
