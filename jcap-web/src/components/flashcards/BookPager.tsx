@@ -1,6 +1,6 @@
 import React from 'react';
 import type { FlashcardSetSummary } from '../../types/flashcard';
-import { Button, SegmentedControl } from '../jcap';
+import { SegmentedControl } from '../jcap';
 import { topicKey, topicState, topicStateText, type TypeFilter } from './bookLogic';
 
 const WINDOW = 24;
@@ -44,14 +44,24 @@ export const BookPager: React.FC<{
   current: number;
   tocOpen: boolean;
   type: TypeFilter;
-  onToc: () => void;
+  onView: (showList: boolean) => void;
   onType: (t: TypeFilter) => void;
   onSelect: (i: number) => void;
-}> = ({ list, current, tocOpen, type, onToc, onType, onSelect }) => (
+}> = ({ list, current, tocOpen, type, onView, onType, onSelect }) => (
   <div className="strip">
-    <Button size="sm" icon="list" variant={tocOpen ? 'primary' : 'secondary'} aria-pressed={tocOpen} onClick={onToc}>
-      Mục lục
-    </Button>
+    {list.length > 0 && (
+      <SegmentedControl
+        className="book-view-switch"
+        size="sm"
+        ariaLabel="Cách xem chủ đề"
+        value={tocOpen ? 'list' : 'detail'}
+        onChange={(v) => onView(v === 'list')}
+        options={[
+          { value: 'list', label: 'Danh sách chủ đề', icon: 'list' },
+          { value: 'detail', label: 'Chi tiết chủ đề', icon: 'menu_book' },
+        ]}
+      />
+    )}
     <SegmentedControl
       size="sm"
       ariaLabel="Loại bộ"
@@ -63,15 +73,15 @@ export const BookPager: React.FC<{
         { value: 'grammar', label: 'Ngữ pháp' },
       ]}
     />
-    <PageDots list={list} current={tocOpen ? -1 : current} onSelect={onSelect} />
-    {list.length > 0 && (
+    {!tocOpen && <PageDots list={list} current={current} onSelect={onSelect} />}
+    {!tocOpen && list.length > 0 && (
       <span className="dt-pos tnum">
         {current + 1} / {list.length}
       </span>
     )}
-    <p className="kh">
+    {!tocOpen && list.length > 1 && <p className="kh">
       <kbd>←</kbd>
       <kbd>→</kbd> lật trang
-    </p>
+    </p>}
   </div>
 );

@@ -23,6 +23,7 @@ namespace JCAP.Services.Interfaces
 
         /// <summary>Phiên in_progress hoạt động gần nhất của người dùng (cho "Tiếp tục"); Data = null nếu không có.</summary>
         Task<ApiResponse<ShadowingPracticeProgressDto?>> GetLatestAsync(string userId);
+        Task<ShadowingPracticeProgressDto?> GetSnapshotAsync(string userId, Guid progressId);
 
         Task<ApiResponse<ShadowingPracticeProgressDto>> UpdatePositionAsync(string userId, Guid progressId, UpdateShadowingProgressDto dto);
 

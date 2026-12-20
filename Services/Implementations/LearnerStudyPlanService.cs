@@ -17,28 +17,15 @@ public sealed partial class LearnerStudyPlanService(
         if (profiles == null) return false;
         adaptive = await profiles.GetAdaptiveContextAsync(plan.UserId, ct);
         var scores = adaptive.SkillScores;
-        double? knowledgeScore = (scores.Vocabulary, scores.Grammar) switch
-        {
-            (double v, double g) => Math.Min(v, g),
-            (double v, null) => v,
-            (null, double g) => g,
-            _ => null
-        };
-        var weights = new (string Goal, double? Score)[]
-        {
-            ("shadowing", scores.Pronunciation),
-            ("conversation", scores.Fluency),
-            ("knowledge", knowledgeScore),
-            ("conversation", scores.Autonomy)
-        }
-        .Where(w => w.Score.HasValue)
-        .Select(w => (w.Goal, Score: w.Score!.Value))
-        .ToArray();
-        var goal = adaptive.TotalCompletedSessions > 0 && weights.Length > 0 && weights.Max(w => w.Score) > weights.Min(w => w.Score)
-            ? weights.MinBy(w => w.Score).Goal : "balanced";
+        focusKinds = GetFocusKinds(scores);
+        var goal = focusKinds.Contains("conversation") ? "conversation" : focusKinds.Contains("shadowing") ? "shadowing"
+            : focusKinds.Count > 0 ? "knowledge" : "balanced";
         var level = adaptive.EstimatedJlptLevel;
         if (adaptive.TotalCompletedSessions == 0 || level is not ("N3" or "N4" or "N5")) level = await recommendations.SuggestedLevelAsync(plan.UserId, ct);
-        var signature = System.Text.Json.JsonSerializer.Serialize(new { level, goal, scores, scenarios = adaptive.RecommendedScenarios.Select(r => new { r.ScenarioId, r.RecommendedLevel }), adaptive.RecommendedShadowingIds });
+        startMinute = plan.StartMinute;
+        profilePool = await BuildProfilePoolAsync(plan.UserId, level, ct);
+        var snapshot = System.Text.Json.JsonSerializer.Serialize(new { level, scores, profilePool });
+        var signature = "schedule-v4:" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(snapshot)));
         bool changed = plan.ProfileSignature != signature || plan.Goal != goal || plan.TargetLevel != level || plan.PausedThrough.HasValue;
         plan.ProfileSignature = signature;
         plan.Goal = goal;
@@ -75,6 +62,7 @@ public sealed partial class LearnerStudyPlanService(
         var pastWeeks = await db.LearnerStudyWeeks.AsSplitQuery().Include(entry => entry.Tasks).ThenInclude(task => task.Changes)
             .Where(entry => entry.PlanId == plan.Id && entry.StartsOn < current && !entry.IsClosed)
             .ToListAsync(cancellationToken);
+        var metBudget = (await HabitActivityAsync(plan, current, today, cancellationToken)).MetBudget;
         bool changed = await ReconcileWeeksAsync(userId, week == null ? pastWeeks : [week, .. pastWeeks], today, cancellationToken);
         foreach (var past in pastWeeks)
             past.IsClosed = true;
@@ -83,11 +71,7 @@ public sealed partial class LearnerStudyPlanService(
         if (profileChanged && week != null)
         {
             var replace = week.Tasks.Where(t => t.ScheduledOn >= today && IsUnfinished(t)).ToList();
-            db.LearnerStudyTasks.RemoveRange(replace);
-            foreach (var t in replace) week.Tasks.Remove(t);
-            int retained = week.Tasks.Count;
-            await GenerateDaysAsync(userId, plan, week, today, now, cancellationToken);
-            db.LearnerStudyTasks.AddRange(week.Tasks.Skip(retained));
+            await RebuildDaysAsync(plan, week, replace, today, now, cancellationToken);
             changed = true;
         }
         if (week == null && !(plan.PausedThrough >= today))
@@ -96,7 +80,7 @@ public sealed partial class LearnerStudyPlanService(
                 ?? await LoadWeekAsync(plan.Id, current.AddDays(-7), cancellationToken);
             var previousFocus = previous != null ? Summarize(previous.Tasks, []).NextFocusKind : null;
             week = NewWeek(plan, current);
-            await CarryOverAsync(plan, week, previous, today, now, cancellationToken);
+            await CarryOverAsync(plan, week, previous, today, now, cancellationToken, metBudget);
             await GenerateDaysAsync(userId, plan, week, today, now, cancellationToken, previousFocus);
             db.LearnerStudyWeeks.Add(week);
             changed = true;
@@ -104,13 +88,13 @@ public sealed partial class LearnerStudyPlanService(
 
         else if (week != null && !(plan.PausedThrough >= today))
         {
-            changed |= await CarryOverAsync(plan, week, pastWeeks.FirstOrDefault(entry => entry.StartsOn == current.AddDays(-7)), today, now, cancellationToken);
+            changed |= await CarryOverAsync(plan, week, pastWeeks.FirstOrDefault(entry => entry.StartsOn == current.AddDays(-7)), today, now, cancellationToken, metBudget);
         }
 
         if (week != null && !(plan.PausedThrough >= today))
         {
             changed |= await RefreshCatalogAsync(week, now, cancellationToken);
-            changed |= RescheduleOverdue(plan, week, today, now);
+            changed |= RescheduleOverdue(plan, week, today, now, metBudget);
         }
 
         if (changed)
@@ -179,7 +163,7 @@ public sealed partial class LearnerStudyPlanService(
             var options = await CatalogOptionsAsync(group.Key.Kind, group.Key.Level, null, null, ct);
             foreach (var task in missing)
             {
-                var replacement = task.EditedAt == null ? options.FirstOrDefault(item =>
+                var replacement = adaptive == null && task.EditedAt == null ? options.FirstOrDefault(item =>
                     !week.Tasks.Any(other => other.ScheduledOn == task.ScheduledOn && other.Kind == task.Kind
                         && other.ContentId == item.ContentId && IsUnfinished(other))) : null;
                 string reason = CatalogUnavailableReason;
@@ -199,8 +183,8 @@ public sealed partial class LearnerStudyPlanService(
         return changed;
     }
 
-    private static int MissedDays(LearnerStudyWeek week, DateOnly today) =>
-        week.Tasks.Where(t => IsUnfinished(t) && t.OriginallyScheduledOn < today)
+    private static int MissedDays(LearnerStudyWeek week, DateOnly today, HashSet<DateOnly> metBudget) =>
+        week.Tasks.Where(t => IsUnfinished(t) && !metBudget.Contains(t.OriginallyScheduledOn) && t.OriginallyScheduledOn < today)
             .Select(t => t.OriginallyScheduledOn).Distinct().Count();
 
     private const int ReminderLeadMinutes = 30;
@@ -226,14 +210,21 @@ public sealed partial class LearnerStudyPlanService(
         return (week == null ? Preferred(plan.WeekdayMask, day) : week.Pending > 0) ? new(day, plan.StartMinute) : null;
     }
 
-    private bool RescheduleOverdue(LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly today, DateTime now)
+    private bool RescheduleOverdue(LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly today, DateTime now, HashSet<DateOnly> metBudget)
     {
-        if (MissedDays(week, today) >= 2) return false;
+        if (MissedDays(week, today, metBudget) >= 2) return false;
         bool changed = false;
-        foreach (var task in week.Tasks.Where(task => task.ScheduledOn < today && task.EditedAt == null && IsUnfinished(task))
+        foreach (var task in week.Tasks.Where(task => task.ScheduledOn < today && !metBudget.Contains(task.OriginallyScheduledOn) && task.EditedAt == null && IsUnfinished(task))
             .OrderBy(task => task.ScheduledOn).ThenBy(task => task.Id).ToList())
         {
-            var day = FindRoom(plan, week, today, task.EstimatedMinutes, task.Kind, task.ContentId);
+            var earliest = today;
+            if (profilePool != null)
+            {
+                var current = profilePool[task.Kind].FirstOrDefault(a => a.ContentId == task.ContentId && a.CardKeys == task.CardKeys && a.Level == task.Level);
+                if (current == null) continue;
+                if (current.AvailableOn > earliest) earliest = current.AvailableOn.Value;
+            }
+            var day = FindRoom(plan, week, earliest, task.EstimatedMinutes, task.Kind, task.ContentId, task.CardKeys);
             if (day == null) continue;
             task.AutoMovedFrom = task.ScheduledOn;
             task.ScheduledOn = day.Value;
@@ -301,13 +292,8 @@ public sealed partial class LearnerStudyPlanService(
                 var from = today;
                 var replaceable = week.Tasks.Where(task => task.ScheduledOn >= from
                     && task.CompletedAt == null && task.SkippedAt == null && task.EditedAt == null).ToList();
-                db.LearnerStudyTasks.RemoveRange(replaceable);
-                foreach (var task in replaceable)
-                    week.Tasks.Remove(task);
                 week.PreferredDayMask = plan.WeekdayMask;
-                int retainedTasks = week.Tasks.Count;
-                await GenerateDaysAsync(userId, plan, week, from, now, cancellationToken);
-                db.LearnerStudyTasks.AddRange(week.Tasks.Skip(retainedTasks));
+                await RebuildDaysAsync(plan, week, replaceable, from, now, cancellationToken);
             }
         }
 

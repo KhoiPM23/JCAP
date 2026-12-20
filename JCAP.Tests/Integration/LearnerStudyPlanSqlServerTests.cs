@@ -3,6 +3,7 @@ using JCAP.Models;
 using JCAP.Services.Implementations;
 using JCAP.Tests.Services;
 using Microsoft.EntityFrameworkCore;
+using Moq;
 
 namespace JCAP.Tests.Integration;
 
@@ -51,6 +52,17 @@ public sealed class LearnerStudyPlanSqlServerTests
             var trajectory = await second.GetTrajectoryAsync(user, 8, ct);
             Assert.Equal(8, trajectory.Timeline.Count);
             Assert.Equal(0, trajectory.TotalPracticeSessions);
+
+            db.ChangeTracker.Clear();
+            db.LearnerBookmarks.Add(new() { UserId = user, VocabularyId = word.Id });
+            await db.SaveChangesAsync();
+            var profile = new Mock<JCAP.Services.Interfaces.IAdaptiveProfileService>();
+            profile.Setup(p => p.GetAdaptiveContextAsync(user, ct)).ReturnsAsync(new JCAP.DTOs.Roleplay.AdaptiveContextDto());
+            var planner = new LearnerStudyPlanService(db, new LearningRecommendationService(db),
+                new LearnerStudyPlanServiceTests.StudyClock(new DateTimeOffset(2026, 12, 14, 3, 0, 0, TimeSpan.Zero)), profile.Object);
+            var adaptiveWeek = await planner.SyncAsync(user, ct);
+            var assigned = adaptiveWeek.Week!.Days.SelectMany(d => d.Tasks).First(t => t.HasAssignedDeck);
+            Assert.Equal(new[] { $"v_{word.Id}" }, await StudyPlanDeck.ReadAsync(db, user, assigned.Id, assigned.Kind, ct));
         }
         finally
         {

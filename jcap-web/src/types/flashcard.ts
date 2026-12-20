@@ -69,6 +69,7 @@ export interface FlashcardSetDetail {
 }
 
 export interface StartFlashcardSessionRequest {
+  studyTaskId?: string;
   dailyMode?: string;
   sourceType?: FlashcardSessionSource;
   topicId?: number | null;
@@ -156,6 +157,7 @@ export interface FlashcardReviewLogItem {
 }
 
 export interface FlashcardSessionHistoryItem {
+  studyTaskId?: string | null;
   sessionId: number;
   sourceType: string;
   topicId?: number | null;

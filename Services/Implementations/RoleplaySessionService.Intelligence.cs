@@ -360,38 +360,8 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             alignedProficiency,
             consecutiveFailCount);
 
-        var dueItemsQuery = await _dbContext.LearnerSkillMasteries
-            .AsNoTracking()
-            .Where(m => m.UserId == userId && m.NextRecommendedReviewUtc <= nowUtc)
-            .OrderBy(m => m.NextRecommendedReviewUtc)
-            .Take(40)
-            .ToListAsync(cancellationToken);
-
-        var masteredItemsQuery = await _dbContext.LearnerSkillMasteries
-            .AsNoTracking()
-            .Where(m => m.UserId == userId && m.NextRecommendedReviewUtc > nowUtc)
-            .OrderByDescending(m => m.Stability)
-            .ThenByDescending(m => m.LastPracticedUtc)
-            .Take(32)
-            .ToListAsync(cancellationToken);
-
-        var recurringRaw = await _dbContext.LearnerSkillMasteries
-            .AsNoTracking()
-            .Where(m => m.UserId == userId && m.Lapses >= 2)
-            .OrderByDescending(m => m.Lapses)
-            .ThenByDescending(m => m.LastPracticedUtc)
-            .Take(12)
-            .ToListAsync(cancellationToken);
-
-        // Một lần tra level chung cho toàn bộ mastery hiển thị trên hồ sơ
-        var allProfileMasteries = dueItemsQuery.Concat(masteredItemsQuery).Concat(recurringRaw).ToList();
-        var levelRankMap = await MasteryLevelFilter.ResolveLowestLevelRanksAsync(_dbContext, allProfileMasteries, cancellationToken);
-        int maxJlptRank = MasteryLevelFilter.GetJlptRank(estimatedJlptLevel);
-        bool IsWithinEstimatedLevel(LearnerSkillMastery m) =>
-            maxJlptRank <= 0 || !levelRankMap.TryGetValue(m.SkillCode, out int rank) || rank <= maxJlptRank;
-
-        var dueMasteries = dueItemsQuery.Where(IsWithinEstimatedLevel).Take(20)
-            .Concat(masteredItemsQuery.Where(IsWithinEstimatedLevel).Take(16))
+        var (reviewItems, recurringItems) = await ProfileReviewPool.ReadAsync(_dbContext, userId, estimatedJlptLevel, nowUtc, cancellationToken);
+        var dueMasteries = reviewItems
             .Select(m => new LearnerSkillMasteryItemDto
             {
                 SkillCode = m.SkillCode,
@@ -406,9 +376,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             })
             .ToList();
 
-        var recurringMistakes = recurringRaw
-            .Where(IsWithinEstimatedLevel)
-            .Take(3)
+        var recurringMistakes = recurringItems
             .Select(m => new RecurringMistakeDto
             {
                 SkillCode = m.SkillCode,

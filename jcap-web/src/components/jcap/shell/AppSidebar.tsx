@@ -1,3 +1,4 @@
+import { learnerAccountStudyLinks, isLearnerLinkActive } from './learnerAccountLinks';
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../contexts/AuthContext';
@@ -44,11 +45,9 @@ const NAV: NavDef[] = [
   { id: 'role', label: 'Hội thoại AI', icon: 'forum', to: '/scenarios', match: (p) => p.startsWith('/scenarios') },
   { id: 'shadow', label: 'Shadowing', icon: 'record_voice_over', to: '/shadowing', match: (p) => p.startsWith('/shadowing') },
   { id: 'study-plan', label: 'Tự học theo lịch', icon: 'calendar_month', to: '/learning/plan', match: (p) => p === '/learning/plan' },
-  { id: 'learning', label: 'Kho học liệu', icon: 'auto_stories', to: '/learning/topics', match: (p) => p !== '/learning/recommendations' && p !== '/learning/plan' && (p === '/learning' || p.startsWith('/learning/')) },
+  { id: 'learning', label: 'Kho học liệu', icon: 'auto_stories', to: '/learning/topics', match: p => ['/learning/topics', '/learning/vocabularies', '/learning/grammars'].some(prefix => p === prefix || p.startsWith(prefix + '/')) },
   // Flashcard có trong code nhưng chưa có trong thiết kế: đặt ngay dưới Shadowing, cùng kiểu
   { id: 'flash', label: 'Flashcard', icon: 'style', to: '/flashcards', match: (p) => p.startsWith('/flashcards') },
-  { id: 'results', label: 'Kết quả', icon: 'insights', to: '/roleplay/results', match: (p) => p.startsWith('/roleplay/results') },
-  { id: 'stamps', label: 'Sổ con dấu', icon: 'approval', to: '/stamps', match: (p) => p.startsWith('/stamps') },
   { id: 'community', label: 'Diễn đàn', icon: 'groups', to: '/community', match: (p) => p.startsWith('/community') || p.startsWith('/forum') },
 ];
 
@@ -216,12 +215,9 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({ collapsed, onToggleColla
               on={path === '/profile' || path === '/profile/edit' || path === '/profile/change-password'}
               onClick={() => go('/profile')}
             />
-            <MenuItem
-              icon="psychology"
-              label="Năng lực cá nhân"
-              on={path.startsWith('/profile/competency')}
-              onClick={() => go('/profile/competency')}
-            />
+            {learnerAccountStudyLinks.map(link => (
+              <MenuItem key={link.to} icon={link.icon} label={link.label} on={isLearnerLinkActive(path, link)} onClick={() => go(link.to)} />
+            ))}
             <MenuItem icon="settings" label="Cài đặt" on={path.startsWith('/settings')} onClick={() => go('/settings')} />
             <MenuItem icon="help" label="Hỗ trợ & Góp ý" on={path.startsWith('/feedback') || path.startsWith('/help')} onClick={() => go('/feedback')} />
             <span style={{ height: 1, margin: '4px 0', background: 'var(--line)' }} />

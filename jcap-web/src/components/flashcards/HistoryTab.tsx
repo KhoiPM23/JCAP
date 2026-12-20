@@ -12,7 +12,7 @@ import { resumeSessionUrl, retakeUrl } from './paths';
 
 type Content = 'All' | 'Vocabulary' | 'Grammar' | 'Mixed';
 const sourceName = (source: string) => {
-  if (source === 'Recommendation') return 'Thẻ đề xuất';
+  if (source === 'Recommendation') return '';
   if (source === 'DueReview') return 'Thẻ đến hạn';
   return source === 'Bookmark' ? 'Thẻ đã lưu' : 'Theo chủ đề';
 };
@@ -54,7 +54,7 @@ const SessionRow: React.FC<{ item: FlashcardSessionHistoryItem; onResume: () => 
           {item.isExtraPractice && <span className="tag">Ôn thêm</span>}
         </p>
         <p className="hr3-s">
-          {sourceName(item.sourceType)}
+          {sourceName(item.sourceType) || 'Phiên ôn tập'}
           {item.contentType?.toLowerCase() === 'mixed' ? ', hỗn hợp' : ''}.{' '}
           {item.isIncomplete ? `Lần ôn gần nhất ${formatVnDateTime(item.lastActivityAt || item.startedAt)}` : formatVnDateTime(item.startedAt)}. {formatDuration(item.durationSeconds)}.{' '}
           <span className="tnum">{item.isIncomplete ? `Đã ôn ${reviewed}/${item.totalCards} thẻ, còn ${left}` : `${item.totalCards} thẻ`}</span>
@@ -95,7 +95,7 @@ const TestRow: React.FC<{ item: FlashcardQuizHistoryItem; onRetake: () => void; 
     <div className="hr3-m">
       <p className="hr3-t">{item.setTitle}</p>
       <p className="hr3-s">
-        {sourceName(item.sourceType)}, {typeLabel(item.contentType).toLowerCase()}. {item.totalQuestions} câu. {formatVnDateTime(item.completedAt)}. {formatDuration(item.durationSeconds)}
+        {sourceName(item.sourceType) || 'Bài kiểm tra'}, {typeLabel(item.contentType).toLowerCase()}. {item.totalQuestions} câu. {formatVnDateTime(item.completedAt)}. {formatDuration(item.durationSeconds)}
       </p>
       <RatioBar
         parts={[

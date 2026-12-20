@@ -11,13 +11,16 @@ public partial class LearnerFlashcardService
     private const int RecommendationSessionLimit = 10;
     private const string RecommendationSessionTitle = "Ôn thẻ đề xuất";
 
-    private async Task<ApiResponse<FlashcardSessionDto>> StartRecommendedSessionAsync(string userId, string? dailyMode)
+    private async Task<ApiResponse<FlashcardSessionDto>> StartRecommendedSessionAsync(string userId, string? dailyMode, Guid? studyTaskId)
     {
         var nowUtc = DateTime.UtcNow;
         var quota = await BuildQuotaDtoAsync(userId, nowUtc);
         if (quota == null)
             return ApiResponse<FlashcardSessionDto>.Fail("Không tìm thấy thông tin người dùng.");
 
+        var planKeys = studyTaskId.HasValue ? await StudyPlanDeck.ReadAsync(_db, userId, studyTaskId.Value, "flashcard", default) : null;
+        if (planKeys is { Length: 0 })
+            return ApiResponse<FlashcardSessionDto>.Fail("Bộ thẻ này không còn trong lịch học. Hãy mở lại lịch.");
         var session = await PickOpenSessionAsync(userId, FlashcardSessionSource.Recommendation, null, FlashcardContentType.Mixed);
         bool useDailyCards = dailyMode is "consolidate" or "challenge";
         var title = dailyMode switch
@@ -26,7 +29,7 @@ public partial class LearnerFlashcardService
             "consolidate" => RecommendationSessionTitle + " · Củng cố",
             _ => RecommendationSessionTitle
         };
-        if (session != null && (session.SetTitleSnapshot != title || (useDailyCards &&
+        if (session != null && (session.StudyTaskId != studyTaskId || session.SetTitleSnapshot != title || (useDailyCards &&
             session.StartedAt.AddHours(7).Date != nowUtc.AddHours(7).Date)))
         {
             session.EndedAt = nowUtc;
@@ -34,14 +37,14 @@ public partial class LearnerFlashcardService
             await _db.SaveChangesAsync();
             session = null;
         }
-        var sessionLimit = useDailyCards ? FlashcardQuizService.RecommendationQuestionLimit : RecommendationSessionLimit;
+        var sessionLimit = studyTaskId.HasValue ? StudyPlanDeck.Limit : useDailyCards ? FlashcardQuizService.RecommendationQuestionLimit : RecommendationSessionLimit;
         string[] keys;
         bool selectNewCards = session == null || (session.ReviewLogs.Count == 0 && useDailyCards);
         if (selectNewCards)
         {
-            keys = dailyMode is "consolidate" or "challenge"
+            keys = planKeys ?? (dailyMode is "consolidate" or "challenge"
                 ? await GetDailyCardKeysAsync(userId, dailyMode, default)
-                : await GetRecommendedCardKeysAsync(userId, recallOnly: true);
+                : await GetRecommendedCardKeysAsync(userId, recallOnly: true));
         }
         else
         {
@@ -75,6 +78,7 @@ public partial class LearnerFlashcardService
                 session = new FlashcardStudySession
                 {
                     UserId = userId,
+                    StudyTaskId = studyTaskId,
                     SourceType = FlashcardSessionSource.Recommendation,
                     SetTitleSnapshot = title,
                     ContentType = FlashcardContentType.Mixed,
@@ -116,8 +120,13 @@ public partial class LearnerFlashcardService
     }
 
     public async Task<List<FlashcardCardItemDto>> GetRecommendedQuizCardsAsync(
-        string userId, CancellationToken cancellationToken, string? focusKey = null, IReadOnlyCollection<string>? selectedKeys = null, string? dailyMode = null)
+        string userId, CancellationToken cancellationToken, string? focusKey = null, IReadOnlyCollection<string>? selectedKeys = null, string? dailyMode = null, Guid? studyTaskId = null)
     {
+        if (studyTaskId.HasValue)
+        {
+            var assigned = await StudyPlanDeck.ReadAsync(_db, userId, studyTaskId.Value, "quiz", cancellationToken);
+            return await LoadRecommendationCardsAsync(userId, assigned, DateTime.UtcNow, cancellationToken);
+        }
         if ((dailyMode is "consolidate" or "challenge") && focusKey == null && selectedKeys is not { Count: > 0 })
         {
             var dailyKeys = await GetDailyCardKeysAsync(userId, dailyMode, cancellationToken);

@@ -169,7 +169,12 @@ export const StudyBook: React.FC<{ topicId: string; contentType?: string; savedC
                 Ôn nhanh {s.leech.length} thẻ cần chú ý
               </Button>
             )}
-            <Button variant={earlyExit ? 'secondary' : 'primary'} icon="menu_book" onClick={() => navigate(back)}>
+            {!earlyExit && fromSet && (
+              <Button className="book-quiz-action" icon="quiz" onClick={() => navigate(testUrl(set), { state: { from: back } })}>
+                Làm bài kiểm tra
+              </Button>
+            )}
+            <Button variant={earlyExit || fromSet ? 'secondary' : 'primary'} icon="menu_book" onClick={() => navigate(back)}>
               {backLabel}
             </Button>
             {!earlyExit && !params.isDueReview && !params.isRecommendation && (
@@ -188,11 +193,6 @@ export const StudyBook: React.FC<{ topicId: string; contentType?: string; savedC
                 }
               >
                 {params.isDemo ? 'Học lại bộ mẫu' : 'Ôn tập tự do bộ này'}
-              </Button>
-            )}
-            {!earlyExit && fromSet && (
-              <Button variant="ghost" icon="quiz" onClick={() => navigate(testUrl(set), { state: { from: back } })}>
-                Làm bài kiểm tra
               </Button>
             )}
           </>

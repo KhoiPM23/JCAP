@@ -109,6 +109,7 @@ export function useFlashcardSession(params: StudyParams) {
       const request = {
         sourceType: params.sourceType,
         dailyMode: params.dailyMode,
+        studyTaskId: params.studyTaskId,
         topicId: isDueReview || params.isRecommendation ? null : isBookmarkSource ? undefined : topicId,
         contentType,
         isExtraPractice,
@@ -146,7 +147,7 @@ export function useFlashcardSession(params: StudyParams) {
       alive = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reloadKey, params.dailyMode]);
+  }, [reloadKey, params.dailyMode, params.studyTaskId]);
 
   const card: FlashcardCardItem | undefined = queue[index];
   const isGrammarCard = card ? card.itemType === 'Grammar' : contentType === 'Grammar';

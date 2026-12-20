@@ -102,16 +102,15 @@ public sealed partial class LearnerStudyPlanService
     }
 
     private static DateOnly? FindRoom(
-        LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly today, decimal minutes, string kind, int? contentId)
+        LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly today, decimal minutes, string kind, int? contentId, string? cardKeys = null)
     {
         foreach (var day in Enumerable.Range(0, 7).Select(week.StartsOn.AddDays)
             .Where(date => date >= today && !(plan.PausedThrough >= date) && Preferred(week.PreferredDayMask, date)))
         {
             var tasks = week.Tasks.Where(task => task.ScheduledOn == day && task.SkippedAt == null).ToList();
-            bool repeats = contentId.HasValue && tasks.Any(task =>
-                task.CompletedAt == null && task.Kind == kind && task.ContentId == contentId);
-            int? readingLimit = kind switch { "vocabulary" => 10, "grammar" => 5, _ => null };
-            if (readingLimit.HasValue && tasks.Count(task => task.Kind == kind) >= readingLimit.Value) continue;
+            bool repeats = (cardKeys != null || contentId.HasValue) && tasks.Any(task =>
+                task.CompletedAt == null && task.Kind == kind && task.ContentId == contentId && task.CardKeys == cardKeys);
+            if (tasks.Count(task => task.Kind == kind) >= DailyActivityLimit(kind, plan.MinutesPerDay)) continue;
             if (!repeats && tasks.Sum(task => task.EstimatedMinutes) + minutes <= plan.MinutesPerDay)
                 return day;
         }

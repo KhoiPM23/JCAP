@@ -37,6 +37,11 @@ export const FlashcardBookView: React.FC = () => {
   }
 
   // Mỗi lần điều hướng tới một phiên hay một đề là bắt đầu mới
+  if ((route.kind === 'test' || route.kind === 'study') && route.topicId === 'recommendations'
+    && !(route.kind === 'study' && (location.state?.from || new URLSearchParams(location.search).has('resume')))) {
+    return <Navigate replace to="/flashcards" state={{ toc: true }} />;
+  }
+
   if (route.kind === 'study') {
     return <StudyBook key={location.key} topicId={route.topicId} contentType={route.contentType} savedCount={data.saved.length} />;
   }

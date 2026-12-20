@@ -27,6 +27,7 @@ namespace JCAP.Models
 
     public class FlashcardStudySession
     {
+        public Guid? StudyTaskId { get; set; }
         public int Id { get; set; }
         public string UserId { get; set; } = string.Empty;
         public string SourceType { get; set; } = FlashcardSessionSource.TopicSet;

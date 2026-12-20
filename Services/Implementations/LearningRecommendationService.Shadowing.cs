@@ -23,10 +23,63 @@ public sealed partial class LearningRecommendationService
             return GroupPracticeSuggestions<LearnerShadowingRecommendation>(history.BaseRank, [], pageTime);
 
         var dialogueIds = dialogues.Select(dialogue => dialogue.Id).ToArray();
+        var (soundEvidence, matchingSentences, focus) = await ShadowingEvidenceAsync(userId, dialogueIds, false, cancellationToken);
+
+        var candidates = new List<PracticeCandidate<LearnerShadowingRecommendation>>();
+        foreach (var dialogue in dialogues)
+        {
+            history.ShadowingResults.TryGetValue(dialogue.Id, out var outcome);
+            var topic = ShadowingTopic(dialogue.Scenario);
+            int topicRank = history.RecentTopics.GetValueOrDefault(topic, int.MaxValue);
+            int focusRank = focus.FindIndex(type => matchingSentences.ContainsKey((dialogue.Id, type))
+                && (outcome?.Passed != true || soundEvidence[type].LatestMistake > outcome.CompletedAt));
+            if (outcome?.Passed == true && focusRank < 0)
+                continue;
+            bool needsReview = outcome?.NeedsReview == true;
+            int soundCount = 0;
+            string reasonKind;
+            string reason;
+            if (focusRank >= 0)
+            {
+                var type = focus[focusRank];
+                soundCount = matchingSentences[(dialogue.Id, type)];
+                reasonKind = "review";
+                reason = $"Luyện {ShadowingSessionInsightsService.FocusLabel(type)} sau khi kết quả chấm ghi nhận lỗi ở {soundEvidence[type].Count} câu khác nhau.";
+            }
+            else if (needsReview)
+            {
+                reasonKind = "review";
+                reason = outcome!.FullyPractised ? "Lần luyện gần nhất còn nhiều chỗ đọc chưa khớp câu mẫu."
+                    : "Bài này còn câu bạn chưa hoàn thành.";
+            }
+            else if (topicRank != int.MaxValue)
+            {
+                reasonKind = "related";
+                var topicName = topic == StandaloneShadowingTopic ? "giao tiếp tình huống"
+                    : ScenarioService.GetTopicMetadata(topic).Name.ToLowerInvariant();
+                reason = $"Chủ đề liên quan đến {topicName}.";
+            }
+            else
+            {
+                reasonKind = "level";
+                reason = history.LevelReason;
+            }
+
+            candidates.Add(new(dialogue.Id, LevelRank(dialogue.JLPTLevel), focusRank < 0 ? int.MaxValue : focusRank,
+                needsReview, topicRank, reasonKind, soundCount,
+                new(dialogue.Id, dialogue.Title, dialogue.JLPTLevel, reasonKind, reason), dialogue.SentenceCount));
+        }
+
+        return GroupPracticeSuggestions(history.BaseRank, candidates, pageTime);
+    }
+
+    internal async Task<(Dictionary<string, ShadowingFocusEvidence> Evidence, Dictionary<(int DialogueId, string Type), int> Matches, List<string> Focus)> ShadowingEvidenceAsync(
+        string userId, int[] dialogueIds, bool submittedOnly, CancellationToken cancellationToken)
+    {
         var evaluations = db.ShadowingSentenceEvaluations.AsNoTracking()
             .Where(item => item.UserId == userId && item.OverallScore != null && item.DiffTokensJson != "[]"
                 && item.EvaluationStatus != "unavailable" && item.EvaluationStatus != "failed"
-                && (item.ShadowingPracticeSessionId == null || item.ShadowingPracticeSession!.IsActive)
+                && ((!submittedOnly && item.ShadowingPracticeSessionId == null) || (item.ShadowingPracticeSessionId != null && item.ShadowingPracticeSession!.IsActive && item.ShadowingPracticeSession.UserId == userId))
                 && dialogueIds.Contains(item.ShadowingSentence!.ShadowingDialogueId));
 
         var soundEvidence = ShadowingSessionInsightsService.FocusTypes.ToDictionary(type => type, _ => new ShadowingFocusEvidence());
@@ -78,7 +131,7 @@ public sealed partial class LearningRecommendationService
                     }
                     else if (isClean && (evidence.HasMistake(text) || soundBySentence.Contains((evaluation.ShadowingSentenceId, type))))
                     {
-                        evidence.AddCleanSentence(text);
+                        evidence.AddCleanSentence(text, submittedOnly);
                     }
                 }
             }
@@ -88,52 +141,7 @@ public sealed partial class LearningRecommendationService
             .OrderByDescending(entry => entry.Value.Count).ThenByDescending(entry => entry.Value.LatestMistake)
             .Select(entry => entry.Key).ToList();
 
-        var candidates = new List<PracticeCandidate<LearnerShadowingRecommendation>>();
-        foreach (var dialogue in dialogues)
-        {
-            history.ShadowingResults.TryGetValue(dialogue.Id, out var outcome);
-            var topic = ShadowingTopic(dialogue.Scenario);
-            int topicRank = history.RecentTopics.GetValueOrDefault(topic, int.MaxValue);
-            int focusRank = focus.FindIndex(type => matchingSentences.ContainsKey((dialogue.Id, type))
-                && (outcome?.Passed != true || soundEvidence[type].LatestMistake > outcome.CompletedAt));
-            if (outcome?.Passed == true && focusRank < 0)
-                continue;
-            bool needsReview = outcome?.NeedsReview == true;
-            int soundCount = 0;
-            string reasonKind;
-            string reason;
-            if (focusRank >= 0)
-            {
-                var type = focus[focusRank];
-                soundCount = matchingSentences[(dialogue.Id, type)];
-                reasonKind = "review";
-                reason = $"Luyện {ShadowingSessionInsightsService.FocusLabel(type)} sau khi kết quả chấm ghi nhận lỗi ở {soundEvidence[type].Count} câu khác nhau.";
-            }
-            else if (needsReview)
-            {
-                reasonKind = "review";
-                reason = outcome!.FullyPractised ? "Lần luyện gần nhất còn nhiều chỗ đọc chưa khớp câu mẫu."
-                    : "Bài này còn câu bạn chưa hoàn thành.";
-            }
-            else if (topicRank != int.MaxValue)
-            {
-                reasonKind = "related";
-                var topicName = topic == StandaloneShadowingTopic ? "giao tiếp tình huống"
-                    : ScenarioService.GetTopicMetadata(topic).Name.ToLowerInvariant();
-                reason = $"Chủ đề liên quan đến {topicName}.";
-            }
-            else
-            {
-                reasonKind = "level";
-                reason = history.LevelReason;
-            }
-
-            candidates.Add(new(dialogue.Id, LevelRank(dialogue.JLPTLevel), focusRank < 0 ? int.MaxValue : focusRank,
-                needsReview, topicRank, reasonKind, soundCount,
-                new(dialogue.Id, dialogue.Title, dialogue.JLPTLevel, reasonKind, reason), dialogue.SentenceCount));
-        }
-
-        return GroupPracticeSuggestions(history.BaseRank, candidates, pageTime);
+        return (soundEvidence, matchingSentences, focus);
     }
 
     private static bool TryReadShadowingComparison(string value, out List<ShadowingDiffTokenDto> tokens)
@@ -150,7 +158,7 @@ public sealed partial class LearningRecommendationService
         }
     }
 
-    private sealed class ShadowingFocusEvidence
+    internal sealed class ShadowingFocusEvidence
     {
         private readonly HashSet<string> mistakes = new(StringComparer.Ordinal);
         private readonly HashSet<string> cleanSentences = new(StringComparer.Ordinal);
@@ -166,13 +174,13 @@ public sealed partial class LearningRecommendationService
             LatestMistake = when;
         }
 
-        public void AddCleanSentence(string sentence)
+        public void AddCleanSentence(string sentence, bool requireTwoClean)
         {
             if (mistakes.Count == 0)
                 return;
 
             // A clean retry resolves that sentence. Two clean examples also resolve the same sound in other sentences.
-            mistakes.Remove(sentence);
+            if (!requireTwoClean) mistakes.Remove(sentence);
             cleanSentences.Add(sentence);
             if (mistakes.Count == 0 || cleanSentences.Count >= RequiredShadowingSentences)
             {

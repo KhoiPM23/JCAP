@@ -111,7 +111,7 @@ namespace JCAP.Controllers
         [Authorize(Roles = JCAP.Data.Static.UserRoles.Learner)]
         public async Task<ActionResult<ApiResponse<List<FlashcardCardItemDto>>>> GetRecommendedQuizCards(
             CancellationToken cancellationToken, [FromQuery] string? focusKind, [FromQuery] int? focusId,
-            [FromQuery(Name = "card")] string[]? selectedCards, [FromQuery] string? dailyMode = null)
+            [FromQuery(Name = "card")] string[]? selectedCards, [FromQuery] string? dailyMode = null, [FromQuery] Guid? studyTaskId = null)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (string.IsNullOrEmpty(userId))
@@ -130,7 +130,7 @@ namespace JCAP.Controllers
                 return BadRequest(ApiResponse<List<FlashcardCardItemDto>>.Fail($"Hãy chọn tối đa {FlashcardQuizService.RecommendationQuestionLimit} mục học liệu khác nhau."));
 
             Response.Headers.CacheControl = "no-store";
-            var cards = await _flashcardService.GetRecommendedQuizCardsAsync(userId, cancellationToken, focusKey, selectedCards, dailyMode);
+            var cards = await _flashcardService.GetRecommendedQuizCardsAsync(userId, cancellationToken, focusKey, selectedCards, dailyMode, studyTaskId);
             return Ok(ApiResponse<List<FlashcardCardItemDto>>.Ok(cards));
         }
 

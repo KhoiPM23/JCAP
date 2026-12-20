@@ -21,7 +21,7 @@ export const TestScore: React.FC<{
   onHistory: () => void;
 }> = ({ test, typeText, demo, onStudy, onHistory }) => {
   const s = resultStats(test.questions, test.answers);
-  const missed = test.isRecommendation ? s.wrong : s.total - s.correct;
+  const missed = s.total - s.correct;
   const busy = test.isRecommendation && test.save.status !== 'saved';
   return (
     <div className="pg-l tl res">
@@ -103,7 +103,7 @@ export const TestScore: React.FC<{
       <div className="acts">
         {missed > 0 && (
           <Button variant="primary" icon="replay" block disabled={busy} onClick={test.retakeMissed}>
-            Kiểm tra lại {missed} {test.isRecommendation ? 'câu sai' : 'câu chưa đúng'}
+            Kiểm tra lại {missed} câu chưa đúng
           </Button>
         )}
         {(!test.isRecommendation || s.wrong + s.skipped > 0) && (

@@ -1102,6 +1102,9 @@ namespace JCAP.Migrations
                     b.Property<DateTime>("StartedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<Guid?>("StudyTaskId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int?>("TopicId")
                         .HasColumnType("int");
 
@@ -1324,6 +1327,9 @@ namespace JCAP.Migrations
 
                     b.Property<DateTime>("StartedAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("StudyTaskId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int?>("TopicId")
                         .HasColumnType("int");
@@ -1957,6 +1963,9 @@ namespace JCAP.Migrations
 
                     b.Property<DateOnly?>("AutoMovedFrom")
                         .HasColumnType("date");
+
+                    b.Property<string>("CardKeys")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("CompletedAt")
                         .HasColumnType("datetime2");

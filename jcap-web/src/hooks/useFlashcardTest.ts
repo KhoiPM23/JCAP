@@ -8,7 +8,7 @@ import {
   buildQuestions,
   configureRecommendedQuiz,
   eligibleCards,
-  outcomeOf,
+
   evaluateAnswer,
   finalizeAnswers,
   isAnswered,
@@ -22,6 +22,7 @@ import type { FlashcardCardItem, FlashcardContentType } from '../types/flashcard
 import { readDailyMode, type DailyMode } from '../components/flashcards/study/sessionLogic';
 
 export interface TestSource {
+  studyTaskId?: string;
   dailyMode?: DailyMode;
   isDemo: boolean;
   isBookmark: boolean;
@@ -41,6 +42,7 @@ export function readTestSource(topicId: string, contentType: string, query: URLS
   const focus: TestSource['focus'] = isRecommendation && (kind === 'vocabulary' || kind === 'grammar') && Number.isSafeInteger(id) && id > 0
     ? { kind, id } : undefined;
   return {
+    studyTaskId: isRecommendation ? query.get('task') || undefined : undefined,
     dailyMode: isRecommendation ? readDailyMode(query) : undefined,
     isDemo,
     isBookmark,
@@ -66,7 +68,7 @@ function createSubmissionId(): string {
 export type SaveState = { status: 'idle' } | { status: 'saving' } | { status: 'saved'; id: number } | { status: 'error'; message: string };
 
 /** Bài kiểm tra: tải thẻ, thiết lập, làm bài, nộp, lưu kết quả. Chuyển từ màn kiểm tra cũ, bỏ hẹn giờ */
-export function useFlashcardTest(source: TestSource) {
+export function useFlashcardTest(source: TestSource, questionLimit = Infinity) {
   const [title, setTitle] = useState('');
   const [level, setLevel] = useState('N5');
   const [cards, setCards] = useState<FlashcardCardItem[]>([]);
@@ -102,10 +104,10 @@ export function useFlashcardTest(source: TestSource) {
         setLevel(jlpt);
         setCards(list);
         setPool(source.isRecommendation ? list : [...list, ...fallback]);
-        setConfig(c => source.isRecommendation ? configureRecommendedQuiz(c, list) : { ...c, questionCount: count });
+        setConfig(c => source.isRecommendation ? configureRecommendedQuiz(c, list, source.studyTaskId ? 20 : undefined) : { ...c, questionCount: count });
       };
       if (source.isRecommendation) {
-        const result = await flashcardService.getRecommendedQuizCards(controller.signal, source.focus, source.selectedCards, source.dailyMode);
+        const result = await flashcardService.getRecommendedQuizCards(controller.signal, source.focus, source.selectedCards, source.dailyMode, source.studyTaskId);
         if (!alive) return;
         if (result.success && Array.isArray(result.data)) {
           const list = result.data;
@@ -156,7 +158,7 @@ export function useFlashcardTest(source: TestSource) {
       controller.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reloadKey]);
+  }, [reloadKey, source.studyTaskId]);
 
   useEffect(() => {
     if (phase !== 'testing') return;
@@ -165,17 +167,18 @@ export function useFlashcardTest(source: TestSource) {
   }, [phase, startedAt]);
 
   const eligible = useMemo(() => eligibleCards(cards, config.cardScope), [cards, config.cardScope]);
+  const maxQuestions = Math.min(eligible.length, questionLimit);
 
   useEffect(() => {
-    if (eligible.length === 0) return;
-    if (config.questionCount > eligible.length) setConfig((c) => ({ ...c, questionCount: eligible.length }));
-    else if (config.questionCount === 0) setConfig((c) => ({ ...c, questionCount: Math.min(10, eligible.length) }));
+    if (maxQuestions === 0) return;
+    if (config.questionCount > maxQuestions) setConfig((c) => ({ ...c, questionCount: maxQuestions }));
+    else if (config.questionCount === 0) setConfig((c) => ({ ...c, questionCount: Math.min(10, maxQuestions) }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [eligible.length]);
+  }, [maxQuestions]);
 
   const build = (list: FlashcardCardItem[]) => {
     if (source.isRecommendation) submissionId.current = createSubmissionId();
-    setQuestions(buildQuestions(list, pool, config));
+    setQuestions(buildQuestions(list, pool, { ...config, questionCount: Math.min(config.questionCount, questionLimit) }));
     setAnswers({});
     setStartedAt(Date.now());
     setElapsed(0);
@@ -199,9 +202,7 @@ export function useFlashcardTest(source: TestSource) {
 
   const retakeMissed = () => {
     if (source.isRecommendation && save.status !== 'saved') return;
-    const missed = questions.filter(q => source.isRecommendation
-      ? outcomeOf(answers[q.id]) === 'bad'
-      : !answers[q.id]?.isCorrect).map(q => q.card);
+    const missed = questions.filter(q => !answers[q.id]?.isCorrect).map(q => q.card);
     if (missed.length === 0) return;
     setConfig((c) => ({ ...c, questionCount: missed.length }));
     build(missed);
@@ -248,6 +249,7 @@ export function useFlashcardTest(source: TestSource) {
           isBookmark: source.isBookmark,
           isRecommendation: source.isRecommendation,
           clientSubmissionId: submissionId.current,
+          studyTaskId: source.studyTaskId,
           topicId: source.topicId,
           setTitle: title,
         }, seconds),
@@ -290,12 +292,11 @@ export function useFlashcardTest(source: TestSource) {
     const out: FlashcardCardItem[] = [];
     for (const q of questions) {
       const answer = answers[q.id];
-      if (answer?.isCorrect || (source.isRecommendation && outcomeOf(answer) === 'skip')
-        || q.card.isBookmarked || out.some((c) => same(c, q.card))) continue;
+      if (answer?.isCorrect || q.card.isBookmarked || out.some((c) => same(c, q.card))) continue;
       out.push(q.card);
     }
     return out;
-  }, [questions, answers, source.isRecommendation]);
+  }, [questions, answers]);
 
   const saveMissed = async () => {
     if (bulkBusy || missedUnsaved.length === 0) return;
@@ -310,7 +311,7 @@ export function useFlashcardTest(source: TestSource) {
 
   return {
     title, level, cards, loading, error, isRecommendation: source.isRecommendation, reload: () => setReloadKey((k) => k + 1),
-    config, setConfig, eligible, phase, questions, answers, round, elapsed, revealed,
+    config, setConfig, eligible, maxQuestions, phase, questions, answers, round, elapsed, revealed,
     reveal: (id: string) => setRevealed((r) => ({ ...r, [id]: true })),
     answered: questions.filter((q) => isAnswered(answers[q.id])).length,
     start, newQuiz, retakeMissed, toSetup: () => {

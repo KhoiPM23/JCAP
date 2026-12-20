@@ -23,7 +23,8 @@ export const TestBook: React.FC<{ topicId: string; contentType: string; savedCou
   const [query] = useSearchParams();
   const phone = usePhoneViewport();
   const [source] = useState(() => readTestSource(topicId, contentType, query));
-  const test = useFlashcardTest(source);
+  const fromPlan = query.get('from') === 'plan' || query.get('from') === 'plan-notebook';
+  const test = useFlashcardTest(source, fromPlan ? 20 : undefined);
   const [current, setCurrent] = useState(0);
   const [turn, setTurn] = useState('');
   const [filter, setFilter] = useState<ReviewFilter>('all');
@@ -32,7 +33,6 @@ export const TestBook: React.FC<{ topicId: string; contentType: string; savedCou
 
   const set = { topicId: source.isDemo ? ('demo' as const) : source.topicId, contentType: source.contentType };
   const fromState = (location.state as { from?: string } | null)?.from;
-  const fromPlan = query.get('from') === 'plan' || query.get('from') === 'plan-notebook';
   const planReturn = query.get('from') === 'plan-notebook' ? '/learning/plan?tab=notebook' : '/learning/plan';
   const back = fromState ?? (fromPlan ? planReturn : source.isRecommendation
     ? '/learning/recommendations'

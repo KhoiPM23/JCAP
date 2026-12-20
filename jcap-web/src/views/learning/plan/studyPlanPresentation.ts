@@ -1,5 +1,5 @@
 import type { StudyGoal, StudyKind, StudyTask, StudyTaskStatus } from '../../../types/studyPlan';
-import { RECOMMENDATION_STUDY_URL, RECOMMENDATION_TEST_URL } from '../../../components/flashcards/paths';
+
 
 export const planUrl = '/learning/plan';
 
@@ -44,7 +44,7 @@ export function weekDate(value: string | null) {
 }
 
 export function taskLocation(task: StudyTask): { to: string; state?: { scenarioListUrl: string } } {
-  const { kind, contentId: id, level, usesRecommendation } = task;
+  const { kind, contentId: id, level } = task;
   if (kind === 'vocabulary' || kind === 'grammar') {
     const section = kind === 'vocabulary' ? 'vocabularies' : 'grammars';
     return id ? { to: `/learning/${section}/${id}?from=plan&task=${encodeURIComponent(task.id)}` }
@@ -57,9 +57,9 @@ export function taskLocation(task: StudyTask): { to: string; state?: { scenarioL
   if (kind === 'shadowing') {
     return id ? { to: `/shadowing/dialogues/${id}?return=${encodeURIComponent(planUrl)}` } : { to: '/shadowing' };
   }
-  if (usesRecommendation) {
-    return { to: `${kind === 'quiz' ? RECOMMENDATION_TEST_URL : RECOMMENDATION_STUDY_URL}?from=plan` };
-  }
+
+  if (task.hasAssignedDeck)
+    return { to: `/flashcards/${kind === 'quiz' ? 'test' : 'study'}/recommendations/mixed?from=plan&task=${encodeURIComponent(task.id)}` };
   return id
     ? { to: `/flashcards/${kind === 'quiz' ? 'test' : 'study'}/${id}/vocabulary?from=plan` }
     : { to: `/flashcards?cap=${level}` };

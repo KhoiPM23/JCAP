@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { PracticeConfirmation } from '../components/jcap/PracticeConfirmation';
 import { usePhoneViewport } from '../hooks/usePhoneViewport';
 import { placementTestService } from '../services/placementTestService';
 import { formatDateTime } from '../utils/dateUtils';
@@ -25,7 +24,6 @@ export const PlacementTestHistoryView: React.FC = () => {
   const navigate = useNavigate();
   const mobile = usePhoneViewport();
   const detailRef = useRef<HTMLDivElement>(null);
-  const [confirmRetake, setConfirmRetake] = useState(false);
   const [sessions, setSessions] = useState<PlacementTestHistoryItemDto[]>([]);
   const [selectedSessionId, setSelectedSessionId] = useState<number | null>(null);
   const [detail, setDetail] = useState<PlacementTestHistoryDetailDto | null>(null);
@@ -34,6 +32,31 @@ export const PlacementTestHistoryView: React.FC = () => {
   const [loadingDetail, setLoadingDetail] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [retaking, setRetaking] = useState<boolean>(false);
+
+  const stripRef = useRef<HTMLDivElement>(null);
+  const [arrows, setArrows] = useState({ left: false, right: false });
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const measure = () => {
+      const left = strip.scrollLeft > 1;
+      const right = strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 1;
+      setArrows(previous => previous.left === left && previous.right === right ? previous : { left, right });
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(strip);
+    measure();
+    strip.addEventListener('scroll', measure, { passive: true });
+    return () => {
+      observer.disconnect();
+      strip.removeEventListener('scroll', measure);
+    };
+  }, [sessions, loadingList]);
+
+  function scrollSessions(direction: number) {
+    const strip = stripRef.current;
+    if (strip) strip.scrollBy({ left: direction * strip.clientWidth, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
 
   // Load history sessions list + current Placement Test status
   useEffect(() => {
@@ -150,7 +173,7 @@ export const PlacementTestHistoryView: React.FC = () => {
           {ptStatus?.placementTestStatus !== 'Completed' ? (
             <button
               type="button"
-              onClick={mobile ? () => setConfirmRetake(true) : () => void handleRetake()}
+              onClick={() => void handleRetake()}
               disabled={retaking}
               className="inline-flex items-center gap-2 rounded-xl bg-[var(--ai)] px-4 py-2.5 text-sm font-bold text-[var(--on-ai)] shadow-sm hover:bg-[var(--ai-hover)] transition cursor-pointer disabled:opacity-50"
             >
@@ -195,7 +218,7 @@ export const PlacementTestHistoryView: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Grid: Left Sessions List, Right Session Detail */}
+
       {loadingList ? (
         <div className="py-24 text-center">
           <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-[var(--ai)] border-t-transparent" />
@@ -221,13 +244,26 @@ export const PlacementTestHistoryView: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left Column: Sessions List (4 cols) */}
-          <div className="flex flex-col gap-3 lg:col-span-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[var(--sumi-faint)]">
-              Danh sách các lần thực hiện ({sessions.length})
-            </h2>
-            <div className="flex flex-col gap-2.5 overflow-y-auto max-h-[820px] pr-1">
+        <div className="flex min-w-0 flex-col gap-6">
+          <section className="min-w-0" aria-labelledby="placement-history-heading">
+            <div className="mb-2 flex min-h-11 items-center justify-between gap-2">
+              <h2 id="placement-history-heading" className="text-sm font-bold uppercase tracking-wider text-[var(--sumi-faint)]">
+                Danh sách các lần thực hiện ({sessions.length})
+              </h2>
+              {(arrows.left || arrows.right) && (
+                <div className="flex shrink-0 gap-1">
+                  {[-1, 1].map(direction => (
+                    <button key={direction} type="button" aria-label={direction < 0 ? 'Cuộn sang trái' : 'Cuộn sang phải'}
+                      aria-controls="placement-history-sessions" disabled={direction < 0 ? !arrows.left : !arrows.right}
+                      className="grid size-11 cursor-pointer place-items-center rounded-full border border-[var(--line)] bg-[var(--paper-50)] text-xl text-[var(--ai)] disabled:invisible"
+                      onClick={() => scrollSessions(direction)}>
+                      {direction < 0 ? '←' : '→'}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div ref={stripRef} id="placement-history-sessions" className="flex snap-x snap-proximity gap-3 overflow-x-auto overscroll-x-contain p-1">
               {sessions.map((s) => {
                 const isSelected = s.sessionId === selectedSessionId;
                 const isN3 = s.initialEstimatedLevel === 'N3';
@@ -244,7 +280,7 @@ export const PlacementTestHistoryView: React.FC = () => {
                         detailRef.current?.scrollIntoView({ block: 'start' });
                       }
                     }}
-                    className={`flex flex-col gap-2 rounded-2xl border p-4 text-left transition cursor-pointer ${
+                    className={`flex w-full max-w-80 shrink-0 snap-start flex-col gap-2 rounded-2xl border p-4 text-left transition cursor-pointer ${
                       isSelected
                         ? 'border-[var(--ai)] bg-[var(--ai-soft)] shadow-md ring-2 ring-[var(--ai)]/30'
                         : 'border-[var(--line)] bg-[var(--paper-50)] hover:border-[var(--line-strong)] hover:shadow-xs'
@@ -300,10 +336,9 @@ export const PlacementTestHistoryView: React.FC = () => {
                 );
               })}
             </div>
-          </div>
+          </section>
 
-          {/* Right Column: Detailed Breakdown & Evidence Inspector (8 cols) */}
-          <div ref={detailRef} tabIndex={mobile ? -1 : undefined} role="region" aria-label="Chi tiết bài kiểm tra" className="jx-placement-detail flex min-w-0 flex-col gap-6 lg:col-span-8">
+          <div ref={detailRef} tabIndex={mobile ? -1 : undefined} role="region" aria-label="Chi tiết bài kiểm tra" className="jx-placement-detail flex min-w-0 flex-col gap-6">
             {loadingDetail ? (
               <div className="flex h-96 items-center justify-center rounded-3xl border border-[var(--line)] bg-[var(--paper-50)]">
                 <div className="text-center">
@@ -313,7 +348,7 @@ export const PlacementTestHistoryView: React.FC = () => {
               </div>
             ) : !detail ? (
               <div className="rounded-3xl border border-[var(--line)] bg-[var(--paper-50)] p-12 text-center text-sm text-[var(--sumi-muted)]">
-                Chọn một phiên bên trái để xem chi tiết bằng chứng đánh giá.
+                Chọn một phiên ở hàng trên để xem chi tiết đánh giá.
               </div>
             ) : (
               <>
@@ -610,19 +645,6 @@ export const PlacementTestHistoryView: React.FC = () => {
             )}
           </div>
         </div>
-      )}
-      {mobile && confirmRetake && (
-        <PracticeConfirmation
-          title="Làm bài kiểm tra mới?"
-          description="Bài mới sẽ bắt đầu từ câu đầu tiên. Các kết quả đã lưu vẫn có trong lịch sử."
-          cancelLabel="Xem tiếp lịch sử"
-          confirmLabel="Bắt đầu bài mới"
-          onCancel={() => setConfirmRetake(false)}
-          onConfirm={() => {
-            setConfirmRetake(false);
-            void handleRetake();
-          }}
-        />
       )}
     </div>
   );

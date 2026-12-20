@@ -101,7 +101,7 @@ export function StudyPlanView() {
     {prefs && !editing && <>
       <div className="sp-calendar-nav"><nav className="sp-tabs" aria-label="Kế hoạch học">{['Lịch học', 'Tiến độ tuần'].map((text, index) =>
         <button key={text} aria-current={report === Boolean(index) ? 'page' : undefined} onClick={() => setReport(Boolean(index))}>{text}</button>)}</nav>
-        <span className="sp-streak" data-strength={streak >= 7 ? "high" : streak ? "active" : "none"} title="Đạt 80% thời lượng ngày để nối chuỗi"><Icon name="local_fire_department" size={20} />{streak} ngày</span>
+        <span className="sp-streak" data-strength={streak >= 7 ? "high" : streak ? "active" : "none"} title="Học đủ 80% mục tiêu ngày để tăng chuỗi, kể cả ngày nghỉ. Chuỗi chỉ ngắt khi hai ngày có lịch liên tiếp đều dưới 80%."><Icon name="local_fire_department" size={20} />{streak} ngày</span>
       </div>
       {report && data?.week ? <StudyPlanReport week={data.week} seconds={data.activitySeconds ?? {}} completed={data.weeklyActivities ?? []} /> :
       <section className="sp-agenda lc-paper">

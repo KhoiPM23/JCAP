@@ -13,7 +13,9 @@ export interface TopicPageProps {
   detail?: DetailEntry;
   /** Lớp hoạt ảnh lật trang */
   turnClass: string;
+  previousTitle: string;
   nextTitle: string;
+  onPrevious: () => void;
   onNext: () => void;
   onRetry: () => void;
   onCards: () => void;
@@ -139,22 +141,23 @@ export const TopicPage: React.FC<TopicPageProps> = (p) => {
                 Ôn thêm tự do
               </Button>
             )}
-          </div>
-          <div className="tp-s">
-            <Button variant="ghost" size="sm" icon="visibility" onClick={p.onCards}>
-              Xem cả thẻ
-            </Button>
-            <Button variant="ghost" size="sm" icon="quiz" onClick={p.onTest}>
+            <Button className="book-quiz-action" icon="quiz" onClick={p.onTest}>
               Làm bài kiểm tra
             </Button>
           </div>
         </div>
       </div>
       {p.count > 1 && (
-        <button type="button" className="curl" onClick={p.onNext} aria-label={`Lật sang trang sau: ${p.nextTitle}`}>
-          <span>{p.nextTitle}</span>
-          <Icon name="arrow_forward" size={18} />
-        </button>
+        <nav className="topic-turns" aria-label="Lật trang chủ đề">
+          <button type="button" className="curl previous" onClick={p.onPrevious} aria-label={`Lật về trang trước: ${p.previousTitle}`}>
+            <Icon name="arrow_back" size={18} />
+            <span>{p.previousTitle}</span>
+          </button>
+          <button type="button" className="curl" onClick={p.onNext} aria-label={`Lật sang trang sau: ${p.nextTitle}`}>
+            <span>{p.nextTitle}</span>
+            <Icon name="arrow_forward" size={18} />
+          </button>
+        </nav>
       )}
     </article>
   );

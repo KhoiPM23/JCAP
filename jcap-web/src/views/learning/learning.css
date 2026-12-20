@@ -110,23 +110,12 @@
   box-shadow: 0 3px 0 -1px var(--paper-50), 0 3px 0 var(--line), var(--shadow-md);
 }
 .lc-index-head {
-  position: relative;
   margin: 0 var(--lc-gutter);
-  padding: 17px 0 15px 28px;
+  padding: 17px 0 15px;
   border-bottom: 1px solid var(--line);
   color: var(--sumi-muted);
   font-size: 13px;
 }
-.lc-index-head::before, .ld-article::before, .lr-next::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  width: 15px;
-  height: 39px;
-  background: var(--shu);
-  clip-path: polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
-}
-.lc-index-head::before, .lr-next::before { left: 0; }
 .lc-index-head h2 { font-size: 18px; color: var(--sumi); }
 .lc-index-head small, .lc-index-head a { margin-left: auto; font-size: 13px; }
 .lc-index-head small { font-style: italic; }
@@ -225,10 +214,9 @@
   .lc-search input { font-size: 16px; }
   .lc-pagination { justify-content: center; gap: 6px 18px; }
   .lc-scope > span, .lc-levels > span, .lc-page-numbers { display: none; }
-  .lc-index-head { gap: 6px; padding-left: 21px; }
+  .lc-index-head { gap: 6px; }
   .lc-index-head h2 { font-size: 16px; }
   .lc-index-head small, .lc-index-head h2 [lang=ja] { display: none; }
-  .lc-index-head::before { width: 12px; }
   .lc-entry { gap: 10px; grid-template-columns: 30px 1fr auto; }
   .lc-number { width: 30px; height: 30px; font-size: 13px; }
   .lc-entry-line { gap: 6px; }

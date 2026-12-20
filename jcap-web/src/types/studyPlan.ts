@@ -34,6 +34,7 @@ export interface StudyTask {
   level: StudyLevel;
   contentId: number | null;
   usesRecommendation: boolean;
+  hasAssignedDeck?: boolean;
   estimatedMinutes: number;
   scheduledOn: string;
   originallyScheduledOn: string;

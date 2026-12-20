@@ -29,6 +29,7 @@ export function readDailyMode(query: URLSearchParams): DailyMode | undefined {
 }
 
 export interface StudyParams {
+  studyTaskId?: string;
   dailyMode?: DailyMode;
   isDemo: boolean;
   isDueReview: boolean;
@@ -50,6 +51,7 @@ export function readStudyParams(topicId: string, contentType: string | undefined
   const isDueReview = topicId === 'due';
   const rawType = (contentType || query.get('type') || query.get('contentType') || '').toLowerCase();
   return {
+    studyTaskId: isRecommendation ? query.get('task') || undefined : undefined,
     dailyMode: isRecommendation ? readDailyMode(query) : undefined,
     isDemo,
     isDueReview,

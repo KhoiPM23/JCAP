@@ -29,13 +29,16 @@ namespace JCAP.Controllers
         private readonly IShadowingSessionInsightsService _insights;
         private readonly ILogger<ShadowingController> _logger;
 
+        private readonly RealtimeChangeNotifier _changes;
+        private static string ProgressChannel(string userId) => $"shadowing:user:{userId}";
+
         public ShadowingController(
             IShadowingService shadowingService,
             IAiShadowingAssessmentService aiAssessmentService,
             IShadowingPracticeProgressService progressService,
             IShadowingSentenceAssetService assets,
             IShadowingSessionInsightsService insights,
-            ILogger<ShadowingController> logger)
+            ILogger<ShadowingController> logger, RealtimeChangeNotifier changes)
         {
             _shadowingService = shadowingService;
             _aiAssessmentService = aiAssessmentService;
@@ -43,6 +46,7 @@ namespace JCAP.Controllers
             _assets = assets;
             _insights = insights;
             _logger = logger;
+            _changes = changes;
         }
 
         /// <summary>
@@ -91,6 +95,7 @@ namespace JCAP.Controllers
             {
                 return BadRequest(result);
             }
+            if (request.ProgressId.HasValue) _changes.Publish(ProgressChannel(userId));
             // Tổng kết do backend tính từ các lần chấm đã lưu (số lần gửi, câu cần luyện lại, trạng thái từng chiều)
             if (result.Data != null)
                 result.Data.Summary = await _insights.BuildSummaryAsync(result.Data.SessionId) ?? new ShadowingSessionSummaryDto();
@@ -273,6 +278,7 @@ namespace JCAP.Controllers
                 {
                     result.EvaluationId = await _shadowingService.RecordSentenceEvaluationAsync(
                         userId!, sentence.Id, result, request.ProgressId, request.ClientSubmissionId);
+                    if (request.ProgressId.HasValue) _changes.Publish(ProgressChannel(userId!));
                 }
                 catch (Exception ex)
                 {
@@ -323,6 +329,7 @@ namespace JCAP.Controllers
                 return Unauthorized(ApiResponse<ShadowingPracticeProgressDto>.Fail("Không xác định được danh tính người dùng."));
 
             var result = await _progressService.StartAsync(userId, dto);
+            if (result.Data?.Created == true) _changes.Publish(ProgressChannel(userId));
             return result.Success ? Ok(result) : BadRequest(result);
         }
 
@@ -349,7 +356,24 @@ namespace JCAP.Controllers
             return Ok(await _progressService.GetLatestAsync(userId));
         }
 
-        /// <summary>Cập nhật vị trí câu đang luyện.</summary>
+        /// <summary>Chờ thay đổi tiến độ đã lưu trên các thiết bị của học viên.</summary>
+        [HttpGet("progress/{id:guid}/updates")]
+        public async Task<IActionResult> WaitForProgress(Guid id, [FromQuery] long after, CancellationToken cancellationToken)
+        {
+            var userId = GetCurrentUserId();
+            if (string.IsNullOrEmpty(userId)) return Unauthorized();
+            var channel = ProgressChannel(userId);
+            var version = _changes.GetVersion(channel);
+            if (after == version)
+            {
+                var result = await _changes.WaitForChangeAsync(channel, after, cancellationToken: cancellationToken);
+                version = result.Version;
+                if (version == after) return NoContent();
+            }
+            var progress = await _progressService.GetSnapshotAsync(userId, id);
+            return progress == null ? NotFound() : Ok(new { version, progress });
+        }
+
         [HttpPut("progress/{id:guid}")]
         public async Task<ActionResult<ApiResponse<ShadowingPracticeProgressDto>>> UpdateProgress(Guid id, [FromBody] UpdateShadowingProgressDto dto)
         {
@@ -358,6 +382,7 @@ namespace JCAP.Controllers
                 return Unauthorized(ApiResponse<ShadowingPracticeProgressDto>.Fail("Không xác định được danh tính người dùng."));
 
             var result = await _progressService.UpdatePositionAsync(userId, id, dto);
+            if (result.Success) _changes.Publish(ProgressChannel(userId));
             return result.Success ? Ok(result) : BadRequest(result);
         }
 

@@ -151,6 +151,20 @@ namespace JCAP.Services.Implementations
             return null;
         }
 
+        public async Task<ShadowingPracticeProgressDto?> GetSnapshotAsync(string userId, Guid progressId)
+        {
+            var owned = _context.ShadowingPracticeProgresses.AsNoTracking().Where(p => p.UserId == userId);
+            var progress = await owned.FirstOrDefaultAsync(p => p.Id == progressId);
+            if (progress == null) return null;
+            if (progress.Status == ShadowingPracticeProgress.StatusAbandoned)
+            {
+                progress = await owned.Where(p => p.ShadowingDialogueId == progress.ShadowingDialogueId
+                        && p.LearnerRole == progress.LearnerRole)
+                    .OrderByDescending(p => p.StartedAt).FirstAsync();
+            }
+            return await ToDtoAsync(progress, created: false);
+        }
+
         private Task<ShadowingPracticeProgress?> FindActiveAsync(string userId, int dialogueId, string role) =>
             _context.ShadowingPracticeProgresses.FirstOrDefaultAsync(p =>
                 p.UserId == userId && p.ShadowingDialogueId == dialogueId && p.LearnerRole == role

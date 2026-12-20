@@ -7,9 +7,6 @@
   position: relative;
   padding: 32px 44px;
 }
-.ld-article::before {
-  right: 44px;
-}
 .ld-article .ld-word h1 {
   font-family: var(--font-mincho);
 }
@@ -218,7 +215,6 @@
   .ld-examples .jc-jp {
     font-size: 18px;
   }
-  .ld-article::before { right: 22px; }
   .ld-navigation .jc-btn { min-height: 44px; min-width: 44px; }
   .ld-navigation a:not(:nth-child(2)) .jc-btn__label { display: none; }
   .ld-section-heading { gap: 8px; }

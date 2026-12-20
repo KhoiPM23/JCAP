@@ -267,7 +267,7 @@ export function buildAttemptPayload(
   questions: QuizQuestion[],
   answers: Answers,
   config: QuizConfig,
-  source: { isBookmark: boolean; isRecommendation?: boolean; clientSubmissionId?: string; topicId: number; setTitle: string },
+  source: { isBookmark: boolean; isRecommendation?: boolean; studyTaskId?: string; clientSubmissionId?: string; topicId: number; setTitle: string },
   durationSeconds: number,
 ): SubmitFlashcardQuizAttemptRequest {
   const vocab = questions.some((q) => q.card.itemType === 'Vocabulary');
@@ -276,6 +276,7 @@ export function buildAttemptPayload(
   return {
     sourceType: source.isRecommendation ? 'Recommendation' : source.isBookmark ? 'Bookmark' : 'TopicSet',
     clientSubmissionId: source.clientSubmissionId,
+    studyTaskId: source.studyTaskId,
     topicId: source.isBookmark || source.isRecommendation ? null : source.topicId,
     contentType,
     setTitle: source.setTitle,

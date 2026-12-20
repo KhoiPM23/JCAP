@@ -322,7 +322,7 @@ export const TestQuestion: React.FC<{
         )}
       </div>
       <button type="button" className="curl" onClick={onNext}>
-        <span>{last ? 'Nộp bài' : phone ? 'Câu tiếp theo' : `Câu ${q.index + 1}`}</span>
+        <span>{last ? 'Nộp bài' : 'Câu tiếp theo'}</span>
         <Icon name="arrow_forward" size={18} />
       </button>
     </article>
