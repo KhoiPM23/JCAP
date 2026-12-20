@@ -232,6 +232,7 @@ export const AdminShadowingListView: React.FC = () => {
       setFormIsActive(d.isActive);
       setFormSentences(
         d.sentences.map((s) => ({
+          id: s.id,
           orderIndex: s.orderIndex,
           speakerRole: normalizeSpeakerRole(s.speakerRole, loadedRoles),
           japaneseText: s.japaneseText,
@@ -1026,8 +1027,8 @@ export const AdminShadowingListView: React.FC = () => {
       }
     }
 
-    const roleA = formSpeakerRoles[0] || 'Vai A';
-    const roleB = formSpeakerRoles[1] || 'Vai B';
+    const roleA = formSpeakerRoles[0]?.trim() || 'Vai A';
+    const roleB = formSpeakerRoles[1]?.trim() || 'Vai B';
 
     if (editingId) {
       // UC-31 Update
