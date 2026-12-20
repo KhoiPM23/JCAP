@@ -333,6 +333,16 @@ namespace JCAP.Services.Implementations
                     $"Bạn đang sở hữu {plan.Name}. Không thể đăng ký lại gói này cho đến khi gói hiện tại hết hạn.");
             }
 
+            if (hasActiveSub)
+            {
+                var currentPlan = SubscriptionPlanCatalog.Find(user.SubscriptionPlanId);
+                if (currentPlan != null && plan.Price < currentPlan.Price)
+                {
+                    return ApiResponse<PurchaseCreditResponseDto>.Fail(
+                        $"Bạn đang sở hữu {currentPlan.Name}. Không thể hạ xuống gói thấp hơn ({plan.Name}) trong khi gói hiện tại còn hiệu lực. Bạn chỉ có thể nâng cấp lên gói cao hơn hoặc chờ gói hiện tại hết hạn.");
+                }
+            }
+
             bool isMockMode = await IsMockPaymentEnabledAsync();
 
             if (isMockMode || _payOSClient == null || !_payOsSettings.IsConfigured)

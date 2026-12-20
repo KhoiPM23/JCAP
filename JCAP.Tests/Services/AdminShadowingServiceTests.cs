@@ -553,4 +553,141 @@ public class AdminShadowingServiceTests
         Assert.Equal("A", reloaded.Data!.Sentences[1].SpeakerRole);
         Assert.Equal("B", reloaded.Data!.Sentences[2].SpeakerRole);
     }
+
+    [Fact]
+    public async Task UpdateDialogueAsync_UpdatingRolesAndSentencesInPlace_PreservesIdsAndHandlesAssets()
+    {
+        // Arrange
+        using var context = CreateInMemoryDbContext();
+        var dialogue = new ShadowingDialogue
+        {
+            Id = 40,
+            Title = "Tìm người đón",
+            JLPTLevel = "N5",
+            SpeakerRoleA_Name = "Vai A cũ",
+            SpeakerRoleB_Name = "Vai B cũ",
+            IsActive = true,
+            Sentences = new List<ShadowingSentence>
+            {
+                new() { Id = 401, OrderIndex = 1, SpeakerRole = "A", JapaneseText = "すみません", VietnameseTranslation = "Xin lỗi" },
+                new() { Id = 402, OrderIndex = 2, SpeakerRole = "B", JapaneseText = "はい、何ですか", VietnameseTranslation = "Vâng, có chuyện gì ạ" },
+                new() { Id = 403, OrderIndex = 3, SpeakerRole = "A", JapaneseText = "削除する文", VietnameseTranslation = "Câu sẽ xóa" }
+            }
+        };
+        context.ShadowingDialogues.Add(dialogue);
+        context.ShadowingSentenceAssets.AddRange(
+            new ShadowingSentenceAsset { Id = 1, ShadowingSentenceId = 401, VoiceProvider = "reading", SourceText = "すみません", NormalizedText = "すみません", KanaReading = "すみません", MoraSequence = "[]", WordStartsJson = "[]" },
+            new ShadowingSentenceAsset { Id = 2, ShadowingSentenceId = 402, VoiceProvider = "reading", SourceText = "はい、何ですか", NormalizedText = "はい何ですか", KanaReading = "はいなんですか", MoraSequence = "[]", WordStartsJson = "[]" },
+            new ShadowingSentenceAsset { Id = 3, ShadowingSentenceId = 403, VoiceProvider = "reading", SourceText = "削除する文", NormalizedText = "削除する文", KanaReading = "さくじょするぶん", MoraSequence = "[]", WordStartsJson = "[]" }
+        );
+        await context.SaveChangesAsync();
+
+        var service = CreateService(context);
+
+        // Act: đổi tên Vai A/B, giữ nguyên câu 401, sửa tiếng Nhật câu 402, xóa câu 403, thêm câu mới + gửi trùng từ vựng/ngữ pháp
+        var updateDto = new UpdateShadowingDialogueDto
+        {
+            Title = "Tìm người đón",
+            JLPTLevel = "N5",
+            SpeakerRoleA_Name = "Người đón",
+            SpeakerRoleB_Name = "Hành khách",
+            SpeakerRoles = new List<string> { "Người đón", "Hành khách" },
+            IsActive = true,
+            Sentences = new List<CreateShadowingSentenceDto>
+            {
+                new() { Id = 401, OrderIndex = 1, SpeakerRole = "A", JapaneseText = "すみません", VietnameseTranslation = "Xin lỗi ạ" },
+                new() { Id = 402, OrderIndex = 2, SpeakerRole = "B", JapaneseText = "はい、どうぞ", VietnameseTranslation = "Vâng, xin mời" },
+                new() { Id = null, OrderIndex = 3, SpeakerRole = "A", JapaneseText = "ありがとうございます", VietnameseTranslation = "Cảm ơn" }
+            },
+            TargetVocabularies = new List<CreateShadowingVocabularyDto>
+            {
+                new() { Word = "空港", Reading = "くうこう", Meaning = "Sân bay" },
+                new() { Word = "空港", Reading = "くうこう", Meaning = "Sân bay" }
+            },
+            TargetGrammars = new List<CreateShadowingGrammarDto>
+            {
+                new() { Pattern = "〜ですか", Meaning = "Câu hỏi lịch sự" },
+                new() { Pattern = "〜ですか", Meaning = "Câu hỏi lịch sự" }
+            }
+        };
+
+        var result = await service.UpdateDialogueAsync(40, updateDto);
+
+        // Assert
+        Assert.True(result.Success);
+        Assert.NotNull(result.Data);
+        Assert.Equal("Người đón", result.Data!.SpeakerRoleA_Name);
+        Assert.Equal("Hành khách", result.Data.SpeakerRoleB_Name);
+        Assert.Equal(3, result.Data.Sentences.Count);
+        Assert.Equal(401, result.Data.Sentences[0].Id);
+        Assert.Equal(402, result.Data.Sentences[1].Id);
+        Assert.Equal("はい、どうぞ", result.Data.Sentences[1].JapaneseText);
+
+        // Asset của câu 401 giữ nguyên; asset của câu 402 (đổi chữ Nhật) và 403 (bị xóa) đã được dọn sạch
+        Assert.NotNull(await context.ShadowingSentenceAssets.FindAsync(1));
+        Assert.Null(await context.ShadowingSentenceAssets.FindAsync(2));
+        Assert.Null(await context.ShadowingSentenceAssets.FindAsync(3));
+        Assert.Null(await context.ShadowingSentences.FindAsync(403));
+
+        // Từ vựng và ngữ pháp trùng nhau được lọc gọn còn 1
+        Assert.Single(result.Data.TargetVocabularies);
+        Assert.Single(result.Data.TargetGrammars);
+    }
+
+    [Fact]
+    public async Task UpdateDialogueAsync_RemovingEvaluatedSentence_ReturnsFriendlyError()
+    {
+        // Arrange
+        using var context = CreateInMemoryDbContext();
+        var dialogue = new ShadowingDialogue
+        {
+            Id = 41,
+            Title = "Bài đã có học viên chấm",
+            JLPTLevel = "N5",
+            SpeakerRoleA_Name = "A",
+            SpeakerRoleB_Name = "B",
+            IsActive = true,
+            Sentences = new List<ShadowingSentence>
+            {
+                new() { Id = 411, OrderIndex = 1, SpeakerRole = "A", JapaneseText = "こんにちは", VietnameseTranslation = "Xin chào" },
+                new() { Id = 412, OrderIndex = 2, SpeakerRole = "B", JapaneseText = "こんばんは", VietnameseTranslation = "Chào buổi tối" }
+            }
+        };
+        context.ShadowingDialogues.Add(dialogue);
+        context.ShadowingSentenceEvaluations.Add(new ShadowingSentenceEvaluation
+        {
+            Id = Guid.NewGuid(),
+            UserId = "learner-1",
+            ShadowingSentenceId = 412,
+            RecognitionSource = "web_speech",
+            ScoringVersion = "v3",
+            ComparisonMethod = "kana",
+            AudioQualityStatus = "ok",
+            Feedback = "Good",
+            DiffTokensJson = "[]"
+        });
+        await context.SaveChangesAsync();
+
+        var service = CreateService(context);
+
+        var updateDto = new UpdateShadowingDialogueDto
+        {
+            Title = "Bài đã có học viên chấm",
+            JLPTLevel = "N5",
+            SpeakerRoleA_Name = "A mới",
+            SpeakerRoleB_Name = "B mới",
+            IsActive = true,
+            Sentences = new List<CreateShadowingSentenceDto>
+            {
+                new() { Id = 411, OrderIndex = 1, SpeakerRole = "A", JapaneseText = "こんにちは", VietnameseTranslation = "Xin chào" }
+            }
+        };
+
+        // Act
+        var result = await service.UpdateDialogueAsync(41, updateDto);
+
+        // Assert
+        Assert.False(result.Success);
+        Assert.Contains("lịch sử chấm điểm", result.Message ?? string.Empty);
+    }
 }

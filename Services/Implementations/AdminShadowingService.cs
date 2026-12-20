@@ -200,23 +200,104 @@ namespace JCAP.Services.Implementations
                 dialogue.SpeakerRolesJson = JsonSerializer.Serialize(rolesList, JsonOptions);
                 dialogue.IsActive = dto.IsActive;
 
-                _context.ShadowingSentences.RemoveRange(dialogue.Sentences);
+                // Cập nhật câu thoại tại chỗ (in-place) theo Id để giữ nguyên khóa ngoại tới
+                // ShadowingSentenceAssets và ShadowingSentenceEvaluations (DeleteBehavior.Restrict).
+                var existingSentences = dialogue.Sentences.ToList();
+                var handledExistingSentenceIds = new HashSet<int>();
+                var sentenceIdsWithChangedJapaneseText = new List<int>();
 
                 int autoIndex = 1;
                 foreach (var sDto in dto.Sentences.OrderBy(s => s.OrderIndex))
                 {
-                    var sentence = new ShadowingSentence
+                    var normalizedRole = sDto.SpeakerRole.Trim().ToUpper();
+                    var normalizedJa = sDto.JapaneseText.Trim();
+                    var normalizedRomaji = sDto.RomajiText?.Trim();
+                    var normalizedVi = sDto.VietnameseTranslation.Trim();
+                    var normalizedAudio = string.IsNullOrWhiteSpace(sDto.NativeAudioUrl) ? null : sDto.NativeAudioUrl.Trim();
+
+                    ShadowingSentence? existing = null;
+                    if (sDto.Id.HasValue && sDto.Id.Value > 0)
                     {
-                        ShadowingDialogueId = dialogue.Id,
-                        OrderIndex = autoIndex++,
-                        SpeakerRole = sDto.SpeakerRole.Trim().ToUpper(),
-                        JapaneseText = sDto.JapaneseText.Trim(),
-                        RomajiText = sDto.RomajiText?.Trim(),
-                        VietnameseTranslation = sDto.VietnameseTranslation.Trim(),
-                        NativeAudioUrl = string.IsNullOrWhiteSpace(sDto.NativeAudioUrl) ? null : sDto.NativeAudioUrl.Trim(),
-                        AudioDurationMs = sDto.AudioDurationMs
-                    };
-                    _context.ShadowingSentences.Add(sentence);
+                        existing = existingSentences.FirstOrDefault(s =>
+                            s.Id == sDto.Id.Value && !handledExistingSentenceIds.Contains(s.Id));
+                    }
+
+                    if (existing != null)
+                    {
+                        handledExistingSentenceIds.Add(existing.Id);
+                        if (!string.Equals(existing.JapaneseText, normalizedJa, StringComparison.Ordinal))
+                        {
+                            sentenceIdsWithChangedJapaneseText.Add(existing.Id);
+                        }
+
+                        existing.OrderIndex = autoIndex++;
+                        existing.SpeakerRole = normalizedRole;
+                        existing.JapaneseText = normalizedJa;
+                        existing.RomajiText = normalizedRomaji;
+                        existing.VietnameseTranslation = normalizedVi;
+                        existing.NativeAudioUrl = normalizedAudio;
+                        existing.AudioDurationMs = sDto.AudioDurationMs;
+                    }
+                    else
+                    {
+                        var sentence = new ShadowingSentence
+                        {
+                            ShadowingDialogueId = dialogue.Id,
+                            OrderIndex = autoIndex++,
+                            SpeakerRole = normalizedRole,
+                            JapaneseText = normalizedJa,
+                            RomajiText = normalizedRomaji,
+                            VietnameseTranslation = normalizedVi,
+                            NativeAudioUrl = normalizedAudio,
+                            AudioDurationMs = sDto.AudioDurationMs
+                        };
+                        _context.ShadowingSentences.Add(sentence);
+                    }
+                }
+
+                var sentencesToRemove = existingSentences
+                    .Where(s => !handledExistingSentenceIds.Contains(s.Id))
+                    .ToList();
+
+                if (sentencesToRemove.Count > 0)
+                {
+                    var removedIds = sentencesToRemove.Select(s => s.Id).ToList();
+                    var evaluatedSentenceIds = await _context.ShadowingSentenceEvaluations
+                        .AsNoTracking()
+                        .Where(e => removedIds.Contains(e.ShadowingSentenceId))
+                        .Select(e => e.ShadowingSentenceId)
+                        .Distinct()
+                        .ToListAsync();
+
+                    if (evaluatedSentenceIds.Count > 0)
+                    {
+                        await transaction.RollbackAsync();
+                        return ApiResponse<ShadowingDialogueDetailDto>.Fail(
+                            "Không thể xóa câu thoại đã có lịch sử chấm điểm của học viên. Bạn có thể chỉnh sửa nội dung câu thoại đó thay vì xóa.");
+                    }
+
+                    // Dọn ShadowingSentenceAssets của các câu bị xóa trước khi xóa ShadowingSentence (tránh lỗi FK Restrict)
+                    var assetsOfRemoved = await _context.ShadowingSentenceAssets
+                        .Where(a => removedIds.Contains(a.ShadowingSentenceId))
+                        .ToListAsync();
+                    if (assetsOfRemoved.Count > 0)
+                    {
+                        _context.ShadowingSentenceAssets.RemoveRange(assetsOfRemoved);
+                    }
+
+                    _context.ShadowingSentences.RemoveRange(sentencesToRemove);
+                }
+
+                // Nếu câu thoại giữ nguyên Id nhưng sửa nội dung tiếng Nhật -> xóa asset cũ để hệ thống tự tính lại cách đọc/âm thanh mới
+                if (sentenceIdsWithChangedJapaneseText.Count > 0)
+                {
+                    var staleAssets = await _context.ShadowingSentenceAssets
+                        .Where(a => sentenceIdsWithChangedJapaneseText.Contains(a.ShadowingSentenceId))
+                        .ToListAsync();
+                    if (staleAssets.Count > 0)
+                    {
+                        _context.ShadowingSentenceAssets.RemoveRange(staleAssets);
+                    }
                 }
 
                 _context.ShadowingDialogueVocabularies.RemoveRange(dialogue.DialogueVocabularies);
@@ -870,6 +951,7 @@ Trả về duy nhất JSON thuần túy theo schema:
         {
             if (vocabDtos == null || !vocabDtos.Any()) return;
 
+            var attachedVocabIds = new HashSet<int>();
             int order = 1;
             foreach (var v in vocabDtos)
             {
@@ -902,6 +984,8 @@ Trả về duy nhất JSON thuần túy theo schema:
                     await _context.SaveChangesAsync();
                 }
 
+                if (!attachedVocabIds.Add(vocab.Id)) continue;
+
                 _context.ShadowingDialogueVocabularies.Add(new ShadowingDialogueVocabulary
                 {
                     ShadowingDialogueId = dialogueId,
@@ -915,6 +999,7 @@ Trả về duy nhất JSON thuần túy theo schema:
         {
             if (grammarDtos == null || !grammarDtos.Any()) return;
 
+            var attachedGrammarIds = new HashSet<int>();
             int order = 1;
             foreach (var g in grammarDtos)
             {
@@ -946,6 +1031,8 @@ Trả về duy nhất JSON thuần túy theo schema:
                     _context.Grammars.Add(grammar);
                     await _context.SaveChangesAsync();
                 }
+
+                if (!attachedGrammarIds.Add(grammar.Id)) continue;
 
                 _context.ShadowingDialogueGrammars.Add(new ShadowingDialogueGrammar
                 {

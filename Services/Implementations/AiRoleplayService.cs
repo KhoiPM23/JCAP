@@ -70,12 +70,12 @@ public partial class AiRoleplayService : IAiRoleplayService
         try
         {
             var systemPrompt = BuildSystemInstruction(scenario, levelConfig);
-            var userPrompt = @"Start the conversation as your persona with an appropriate opening line.
-CRITICAL: Only greet the learner and set the scene (e.g. 'いらっしゃいませ！何名様ですか？'). NEVER pre-empt, assume, or confirm any dish/item that the learner has NOT ordered yet (e.g. NEVER say '豚骨ラーメンですね' or 'かしこまりました' in the opening greeting!).
+            var userPrompt = @"Start the conversation as your persona with an appropriate opening line strictly matching the scenario setting.
+CRITICAL: Only greet the learner and set the scene for THIS specific scenario. NEVER use restaurant/cafe phrases (such as asking party size or order) unless the scenario is explicitly a restaurant, cafe, or shop. NEVER pre-empt, assume, or confirm any dish/item/request that the learner has NOT mentioned yet.
 Return strictly pure JSON matching:
 {
-  ""replyJapanese"": ""Opening greeting in Japanese suitable for the persona and context"",
-  ""replyFuriganaHtml"": ""HTML ruby tag markup for reading assistance (e.g. いらっしゃいませ！<ruby>何名様<rt>なんめいさま</rt></ruby>ですか？)"",
+  ""replyJapanese"": ""Opening greeting in Japanese suitable for the persona and scenario context"",
+  ""replyFuriganaHtml"": ""HTML ruby tag markup for reading assistance (format: <ruby>漢字<rt>かんじ</rt></ruby>)"",
   ""replyVietnamese"": ""Natural translation in Vietnamese""
 }";
 
@@ -93,8 +93,13 @@ Return strictly pure JSON matching:
                 if (!string.IsNullOrWhiteSpace(ja))
                 {
                     ja = RoleplaySocialRegister.SanitizeJapaneseReply(ja);
-                    // Chặn trường hợp LLM tự ý nói hộ / xác nhận món ăn ở ngay câu mở đầu khi học viên chưa nói câu nào
-                    if (Regex.IsMatch(ja, @"(ラーメンですね|うどんですね|コーヒーですね|かしこまりました|承知いたしました|ご注文ありがとうございます)"))
+                    var ctxLower = $"{scenario.Title} {levelConfig.AiPersona} {levelConfig.Description}".ToLowerInvariant();
+                    var isDiningContext = Regex.IsMatch(ctxLower, @"(ramen|ラーメン|nhà hàng|quán ăn|quán mì|tiệm|cafe|cà phê|coffee|barista|バリスタ|izakaya|restaurant|dining|飲み屋|居酒屋|カフェ|レストラン|飲食店|食堂)");
+
+                    // Chặn trường hợp LLM tự ý xác nhận món ăn hoặc lọt câu chào nhà hàng (何名様/お席/ご注文) ở kịch bản không phải quán ăn
+                    var hasPrematureConfirm = Regex.IsMatch(ja, @"(ラーメンですね|うどんですね|コーヒーですね|かしこまりました|承知いたしました|ご注文ありがとうございます)");
+                    var hasMisplacedDiningGreeting = !isDiningContext && Regex.IsMatch(ja, @"(何名様|何名ですか|何人様|カウンター席|お席へ|お席に|ご注文は)");
+                    if (hasPrematureConfirm || hasMisplacedDiningGreeting)
                     {
                         return GenerateSimulatorOpeningMessage(scenario, levelConfig);
                     }
