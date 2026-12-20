@@ -1701,11 +1701,19 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredReviewItems
                 .slice((deckPage - 1) * DECK_PAGE_SIZE, deckPage * DECK_PAGE_SIZE)
-                .map(({ idx, parsed, stability, repetitions, isDueForReview }) => {
+                .map(({ idx, parsed, stability, repetitions, isDueForReview, item }) => {
                 const itemKey = `${parsed.type}:${parsed.japanese}`;
                 const isSaved = savedItems.has(itemKey);
                 const stabilityVal = Number(stability) || (isDueForReview ? 1.4 : 3.5);
                 const retentionDots = stabilityVal >= 6.0 ? 4 : stabilityVal >= 3.0 ? 3 : stabilityVal >= 1.5 ? 2 : 1;
+                const lapsesCount = Number((item as any)?.lapses) || 0;
+                const statusLabel = lapsesCount > 0 ? 'Từng nhầm' : isDueForReview ? 'Cần củng cố' : 'Nhớ vững';
+                const statusTitle =
+                  lapsesCount > 0
+                    ? `Từng nhầm ${lapsesCount} lần ở các buổi luyện trước — nên ưu tiên ôn lại.`
+                    : isDueForReview
+                      ? 'Độ nhớ đang giảm — nên ôn lại để giữ phản xạ.'
+                      : 'Đang nhớ vững trong các buổi luyện gần đây.';
 
                 return (
                   <div
@@ -1744,13 +1752,16 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
                             ))}
                           </span>
                           <span
+                            title={statusTitle}
                             className={`font-bold text-[10px] px-2 py-0.5 rounded-full ${
-                              isDueForReview
-                                ? 'bg-amber-100 text-amber-900 border border-amber-200'
-                                : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                              lapsesCount > 0
+                                ? 'bg-rose-50 text-rose-800 border border-rose-200'
+                                : isDueForReview
+                                  ? 'bg-amber-100 text-amber-900 border border-amber-200'
+                                  : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                             }`}
                           >
-                            {isDueForReview ? 'Cần củng cố' : 'Nhớ vững'}
+                            {statusLabel}
                           </span>
                         </div>
                       </div>
@@ -1797,6 +1808,9 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
                     <div className="mt-3.5 pt-2.5 border-t border-[var(--line)]/60 flex items-center justify-between text-[11px]">
                       <span className="text-[var(--sumi-muted)]">
                         Đã luyện: <strong className="text-[var(--sumi)]">{repetitions} lần</strong>
+                        {lapsesCount > 0 && (
+                          <span className="ml-1.5 text-rose-700 font-semibold">· Nhầm {lapsesCount}</span>
+                        )}
                       </span>
                       <Link
                         to="/flashcards/bookmarks"

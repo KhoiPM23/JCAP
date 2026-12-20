@@ -125,6 +125,21 @@ async function toggleWeakBookmark(
   return actualSaved;
 }
 
+const shortMeaning = (raw: string): string => {
+  const beforeBullet = (raw || '').split('•')[0].trim();
+  const withoutBrackets = beforeBullet.replace(/\s*\[[^\]]*\]\s*/g, ' ').replace(/\s*（[^）]*）\s*/g, ' ').trim();
+  // Bỏ phần chú thích tiếng Việt dài trong ngoặc đơn ở cuối (vd: "(Tonkotsu ramen)", "(Mẫu gọi số lượng...)")
+  const withoutTrailingParen = withoutBrackets.replace(/\s*\([^)]*\)\s*$/g, '').trim();
+  return withoutTrailingParen || beforeBullet || raw;
+};
+
+const compactChipTag = (status: string, reason: string): string | null => {
+  if (/hồ sơ ghi nhận/i.test(reason)) return 'Từng nhầm';
+  if (status === 'NeedsPractice') return /gợi ý/i.test(reason) ? 'Dùng gợi ý' : 'Cần sửa';
+  if (status === 'UsedEquivalent') return 'Tương đương';
+  return null;
+};
+
 export const ConversationResultDetailView: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -776,45 +791,50 @@ export const ConversationResultDetailView: React.FC = () => {
             {adaptive?.flashcardAdviceVi || adaptive?.aiCoaching?.flashcardAdviceVi || 'Các mục gợi ý không bắt buộc dùng hết. Bấm từng thẻ để lưu vào Flashcard và ôn đúng lúc sắp quên.'}
           </p>
           {[
-            { id: 'needs', title: 'Cần sửa / luyện thêm', cls: 'st-needs', items: needsPracticeItems, badge: 'Cần sửa' },
-            { id: 'equiv', title: 'Dùng cách nói tương đương tự nhiên', cls: 'st-equiv', items: usedEquivalentItems, badge: 'Tương đương' },
-            { id: 'well', title: 'Đã dùng tốt', cls: 'st-well', items: usedWellItems, badge: 'Đã dùng tốt' },
-            { id: 'unseen', title: 'Gợi ý chưa dùng (không bắt buộc)', cls: 'st-unseen', items: notAttemptedItems, badge: 'Chưa dùng' },
+            { id: 'needs', title: 'Cần sửa / luyện thêm', sub: 'Đã dùng nhưng còn lỗi hoặc phụ thuộc gợi ý mức cao.', cls: 'st-needs', items: needsPracticeItems },
+            { id: 'equiv', title: 'Dùng cách nói tương đương tự nhiên', sub: 'Bạn đã diễn đạt đúng ý bằng cách nói khác tự nhiên.', cls: 'st-equiv', items: usedEquivalentItems },
+            { id: 'well', title: 'Đã dùng tốt', sub: 'Vận dụng đúng và tự chủ trong hội thoại.', cls: 'st-well', items: usedWellItems },
+            { id: 'unseen', title: 'Gợi ý chưa dùng (không bắt buộc)', sub: 'Không tính lỗi — lưu thêm nếu bạn muốn ôn.', cls: 'st-unseen', items: notAttemptedItems },
           ]
             .filter((g) => g.items.length > 0)
             .map((group) => (
               <div key={group.id} className="kb-wk-grp">
-                <p className={`kb-wk-gt ${group.cls}`}>
-                  <span>{group.title}</span>
-                  <span className="tn">{group.items.length}</span>
-                </p>
-                <div className="kb-chips">
-                  {group.items.map((w) => (
-                    <button
-                      key={w.key}
-                      type="button"
-                      className={`kb-chip ${group.cls}${saved[w.key] ? ' on' : ''}`}
-                      aria-pressed={Boolean(saved[w.key])}
-                      aria-label={`${saved[w.key] ? 'Bỏ lưu' : 'Lưu'} thẻ ${w.jp}, ${w.vi}`}
-                      title={w.reason || undefined}
-                      onClick={() => void toggleSave(w)}
-                    >
-                      <Icon name={saved[w.key] ? 'check_circle' : 'bookmark_add'} size={20} fill={Boolean(saved[w.key])} />
-                      <span className="t">
-                        <span className="row-top">
-                          <span lang="ja">{w.jp}</span>
-                          <span className={`kb-st-badge ${group.cls}`}>{group.badge}</span>
+                <div className="kb-wk-gh">
+                  <p className={`kb-wk-gt ${group.cls}`}>
+                    <span>{group.title}</span>
+                    <span className="tn">{group.items.length}</span>
+                  </p>
+                  <span className="kb-wk-gs">{group.sub}</span>
+                </div>
+                <div className="kb-chips kb-chips-grid">
+                  {group.items.map((w) => {
+                    const tag = compactChipTag(w.status, w.reason);
+                    const meaningShort = shortMeaning(w.vi);
+                    const tooltip = [w.vi, w.matchedExpression && w.status === 'UsedEquivalent' ? `Bạn dùng: 「${w.matchedExpression}」` : '', w.reason].filter(Boolean).join('\n');
+                    return (
+                      <button
+                        key={w.key}
+                        type="button"
+                        className={`kb-chip ${group.cls}${saved[w.key] ? ' on' : ''}`}
+                        aria-pressed={Boolean(saved[w.key])}
+                        aria-label={`${saved[w.key] ? 'Bỏ lưu' : 'Lưu'} thẻ ${w.jp}, ${meaningShort}`}
+                        title={tooltip || undefined}
+                        onClick={() => void toggleSave(w)}
+                      >
+                        <Icon name={saved[w.key] ? 'check_circle' : 'bookmark_add'} size={18} fill={Boolean(saved[w.key])} />
+                        <span className="t">
+                          <span className="row-top">
+                            <span className="jp" lang="ja">{w.jp}</span>
+                            {tag && <span className={`kb-st-badge ${group.cls}`}>{tag}</span>}
+                          </span>
+                          <span className="vi">{meaningShort}</span>
+                          {w.matchedExpression && w.status === 'UsedEquivalent' && (
+                            <span className="kb-chip-note" lang="ja">「{w.matchedExpression}」</span>
+                          )}
                         </span>
-                        <span>{w.vi}</span>
-                        {w.matchedExpression && w.status === 'UsedEquivalent' && (
-                          <span className="kb-chip-note" lang="ja">Bạn dùng: 「{w.matchedExpression}」</span>
-                        )}
-                        {w.reason && (
-                          <span className="kb-chip-note">{w.reason}</span>
-                        )}
-                      </span>
-                    </button>
-                  ))}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             ))}
