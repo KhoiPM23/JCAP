@@ -686,7 +686,7 @@ namespace JCAP.Services.Implementations
                 bool anyIssue = matches.Any(x => x.HasIssue);
                 var firstMatch = matches[0];
                 var issueReason = anyIssue
-                    ? "Đã vận dụng nhưng còn sai sót trợ từ/chia thể cần lưu ý."
+                    ? "Đã vận dụng nhưng còn sai sót về trợ từ/chia thể cần lưu ý."
                     : "Đã vận dụng nhưng phụ thuộc gợi ý mức cao — nên luyện phản xạ tự chủ thêm.";
 
                 evaluations.Add((new TargetGrammarEvaluationDto
