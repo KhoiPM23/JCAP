@@ -17,11 +17,11 @@ export const TopicToc: React.FC<{
   const at = Math.min(page, pages);
   return (
     <section className="pg-r toc" aria-labelledby="fc-toc-title">
-      <h2 id="fc-toc-title" className="pg-h jp" lang="ja">
-        目次
+      <h2 id="fc-toc-title" className="pg-h">
+        Danh sách chủ đề
       </h2>
       <p className="pg-hs">
-        Mục lục {heading}, {list.length} chủ đề. Bấm một dòng để mở trang.
+        {heading} · {list.length} chủ đề
       </p>
       <div className="toc-c">
         {list.slice((at - 1) * PER_PAGE, at * PER_PAGE).map((s, k) => {

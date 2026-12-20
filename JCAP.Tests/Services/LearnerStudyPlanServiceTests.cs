@@ -14,6 +14,65 @@ public sealed class LearnerStudyPlanServiceTests
     private static readonly DateOnly MondayDate = new(2026, 12, 14);
     private static readonly CancellationToken Ct = CancellationToken.None;
 
+    [Theory]
+    [InlineData(15, 1, 1, 1, 1, 10, 5)]
+    [InlineData(30, 2, 2, 2, 2, 20, 10)]
+    [InlineData(60, 3, 3, 3, 3, 20, 10)]
+    public async Task AdaptiveFocusRespectsDailyLimitsAndMinuteBudget(
+        int minutes, int conversations, int shadows, int quizzes, int flashcards, int words, int grammars)
+    {
+        var limits = new Dictionary<string, int> {
+            ["conversation"] = conversations, ["shadowing"] = shadows, ["quiz"] = quizzes,
+            ["flashcard"] = flashcards, ["vocabulary"] = words, ["grammar"] = grammars
+        };
+        foreach (var (kind, limit) in limits)
+            Assert.Equal(limit, LearnerStudyPlanService.DailyActivityLimit(kind, minutes));
+
+        await using var db = Context();
+        for (int i = 0; i < 6; i++)
+            db.ShadowingDialogues.Add(new() { Title = $"Dialogue {i}", Sentences = [new() { JapaneseText = "こんにちは" }] });
+        await db.SaveChangesAsync();
+        var profile = new Mock<JCAP.Services.Interfaces.IAdaptiveProfileService>();
+        profile.Setup(p => p.GetAdaptiveContextAsync(Learner, Ct)).ReturnsAsync(new JCAP.DTOs.Roleplay.AdaptiveContextDto {
+            EstimatedJlptLevel = "N5", TotalCompletedSessions = 2, SkillScores = new() { Pronunciation = 25, Grammar = 80 }
+        });
+        var service = new LearnerStudyPlanService(db, new LearningRecommendationService(db), new StudyClock(Monday), profile.Object);
+        var result = await service.SavePreferencesAsync(Learner, Preferences() with { MinutesPerDay = minutes }, Ct);
+        Assert.Equal(shadows, result.Week!.Days[0].Tasks.Count(t => t.Kind == "shadowing"));
+        foreach (var day in result.Week.Days)
+        {
+            Assert.True(day.Tasks.Sum(t => t.EstimatedMinutes) <= minutes);
+            foreach (var group in day.Tasks.GroupBy(t => t.Kind))
+                Assert.True(group.Count() <= limits[group.Key]);
+        }
+    }
+
+    [Theory]
+    [InlineData(15, 1)]
+    [InlineData(30, 2)]
+    [InlineData(60, 3)]
+    public async Task GeneratesDistinctRecommendedScenariosUpToTheDailyCap(int minutes, int expected)
+    {
+        await using var db = Context();
+        var context = new JCAP.DTOs.Roleplay.AdaptiveContextDto { TotalCompletedSessions = 1 };
+        for (int i = 1; i <= 3; i++)
+        {
+            db.Scenarios.Add(new() { Id = i, Title = $"Scenario {i}",
+                LevelConfigurations = [new() { JLPTLevel = "N5", Status = "Published" }] });
+            context.RecommendedScenarios.Add(new() { ScenarioId = i, RecommendedLevel = "N5" });
+        }
+        await db.SaveChangesAsync();
+        var profile = new Mock<JCAP.Services.Interfaces.IAdaptiveProfileService>();
+        profile.Setup(p => p.GetAdaptiveContextAsync(Learner, Ct)).ReturnsAsync(context);
+        var service = new LearnerStudyPlanService(db, new LearningRecommendationService(db), new StudyClock(Monday), profile.Object);
+        var result = await service.SavePreferencesAsync(Learner, Preferences() with { MinutesPerDay = minutes }, Ct);
+        var tasks = result.Week!.Days[0].Tasks;
+        Assert.Equal(expected, tasks.Count);
+        Assert.Equal(expected, tasks.Select(t => t.ContentId).Distinct().Count());
+        Assert.All(tasks, t => Assert.Equal("conversation", t.Kind));
+        Assert.Equal(expected * 15m, tasks.Sum(t => t.EstimatedMinutes));
+    }
+
     [Fact]
     public async Task BuildsAWeekWithinBudgetAndPreservesManualChangesWhenUpdatingThePlan()
     {
@@ -203,7 +262,7 @@ public sealed class LearnerStudyPlanServiceTests
     public async Task ManualOverBudgetAdditionRequiresExplicitConsentAfterRegeneration()
     {
         await using var db = Context();
-        for (var index = 1; index <= 12; index++)
+        for (var index = 1; index <= 24; index++)
             db.Vocabularies.Add(new Vocabulary { Word = $"単語{index}", Meaning = $"Từ {index}", JLPTLevel = "N5" });
         await db.SaveChangesAsync();
         var service = Service(db);
@@ -211,8 +270,8 @@ public sealed class LearnerStudyPlanServiceTests
         var plan = await service.SavePreferencesAsync(Learner, Preferences() with { MinutesPerDay = 60 }, Ct);
         var monday = plan.Week!.Days[0];
         var words = monday.Tasks.Where(task => task.Kind == "vocabulary").ToList();
-        Assert.Equal(10, words.Count);
-        Assert.Equal(10, words.Select(word => word.ContentId).Distinct().Count());
+        Assert.Equal(20, words.Count);
+        Assert.Equal(20, words.Select(word => word.ContentId).Distinct().Count());
         Assert.All(words, word => Assert.Equal(0.5m, word.EstimatedMinutes));
         var manual = await service.SavePreferencesAsync(Learner, Preferences(plan.Preferences!.Revision) with { MinutesPerDay = 15 }, Ct);
         var date = MondayDate.AddDays(1);
@@ -475,8 +534,10 @@ public sealed class LearnerStudyPlanServiceTests
         quiz.CorrectCount = 5;
         quiz.WrongCount = 6;
         quiz.SkippedCount = 3;
+        quiz.TotalQuestions = 14;
         db.FlashcardQuizAttempts.Add(quiz);
-        db.StudyReadingDays.Add(new() { UserId = Learner, Kind = "vocabulary", Day = MondayDate, ContentId = 1 });
+        for (int id = 1; id <= 6; id++)
+            db.StudyReadingDays.Add(new() { UserId = Learner, Kind = "grammar", Day = MondayDate, ContentId = id });
         await db.SaveChangesAsync();
         var below = await service.SyncAsync(Learner, Ct);
         Assert.Equal(690, below.ActivitySeconds![MondayDate]);
@@ -486,7 +547,7 @@ public sealed class LearnerStudyPlanServiceTests
         Assert.Equal(1, (await service.SyncAsync(Learner, Ct)).Streak);
         clock.Now = Monday.AddDays(1);
         var outside = AnsweredQuiz(Learner, clock.Now.UtcDateTime, 99, 100);
-        outside.CorrectCount = 12;
+        outside.TotalQuestions = outside.CorrectCount = 24;
         db.FlashcardQuizAttempts.Add(outside);
         await db.SaveChangesAsync();
         var tuesday = await service.SyncAsync(Learner, Ct);
@@ -495,6 +556,31 @@ public sealed class LearnerStudyPlanServiceTests
         var changed = await service.SavePreferencesAsync(Learner, Preferences(tuesday.Preferences!.Revision) with { MinutesPerDay = 60 }, Ct);
         Assert.Equal(2, changed.Streak);
         clock.Now = Monday.AddDays(3);
+        Assert.Equal(2, (await service.SyncAsync(Learner, Ct)).Streak);
+        clock.Now = Monday.AddDays(4);
+        Assert.Equal(2, (await service.SyncAsync(Learner, Ct)).Streak);
+        clock.Now = Monday.AddDays(5);
+        Assert.Equal(0, (await service.SyncAsync(Learner, Ct)).Streak);
+    }
+
+    [Fact]
+    public async Task MeetingTheTargetOnARestDayClearsThePreviousMiss()
+    {
+        await using var db = Context();
+        var clock = new StudyClock(Monday);
+        var service = Service(db, clock);
+        await service.SavePreferencesAsync(Learner, Preferences() with { MinutesPerDay = 15 }, Ct);
+        // Monday qualifies, Wednesday is missed, Thursday qualifies, Friday is missed.
+        foreach (var offset in new[] { 0, 3 })
+        {
+            var quiz = AnsweredQuiz(Learner, Monday.AddDays(offset).UtcDateTime, 42, 100);
+            quiz.TotalQuestions = quiz.CorrectCount = 24;
+            db.FlashcardQuizAttempts.Add(quiz);
+        }
+        await db.SaveChangesAsync();
+        clock.Now = Monday.AddDays(5);
+        Assert.Equal(2, (await service.SyncAsync(Learner, Ct)).Streak);
+        clock.Now = Monday.AddDays(8);
         Assert.Equal(0, (await service.SyncAsync(Learner, Ct)).Streak);
     }
 
@@ -502,6 +588,8 @@ public sealed class LearnerStudyPlanServiceTests
     public async Task SyncRebuildsRemainingDaysOnlyWhenProfileChanges()
     {
         await using var db = Context();
+        db.ShadowingDialogues.Add(new() { Title = "N4", JLPTLevel = "N4", Sentences = [new() { JapaneseText = "こんにちは" }] });
+        await db.SaveChangesAsync();
         var context = new JCAP.DTOs.Roleplay.AdaptiveContextDto {
             TotalCompletedSessions = 3, EstimatedJlptLevel = "N4",
             SkillScores = new() { Grammar = 70, Vocabulary = 75, Fluency = 70, Pronunciation = 30, Autonomy = 80 }
@@ -518,6 +606,93 @@ public sealed class LearnerStudyPlanServiceTests
         var rebuilt = await service.SyncAsync(Learner, Ct);
         Assert.Equal("knowledge", rebuilt.Preferences!.Goal);
         Assert.NotEqual(opened.Preferences.Revision, rebuilt.Preferences.Revision);
+    }
+
+    [Fact]
+    public async Task ScheduledDecksUseOwnedProfileItemsAndValidateActualQuizSubmission()
+    {
+        await using var db = Context();
+        db.Users.Add(new() { Id = Learner, UserName = Learner });
+        for (int i = 1; i <= 42; i++)
+        {
+            var word = new Vocabulary { Id = i, Word = $"語{i}", Meaning = $"Nghĩa {i}", IsActive = true, JLPTLevel = "N5" };
+            db.Vocabularies.Add(word);
+            db.LearnerBookmarks.Add(new() { UserId = Learner, Vocabulary = word, CreatedAt = Monday.UtcDateTime.AddSeconds(-i) });
+        }
+        db.Grammars.Add(new() { Id = 1, Pattern = "〜たい", Meaning = "muốn", IsActive = true, JLPTLevel = "N5" });
+        db.LearnerSkillMasteries.Add(new() { UserId = Learner, SkillCode = "GRAMMAR_〜たい", SkillName = "〜たい",
+            LastPracticedUtc = Monday.UtcDateTime.AddDays(-1), NextRecommendedReviewUtc = Monday.UtcDateTime });
+        db.Vocabularies.Add(new() { Id = 99, Word = "外", IsActive = true });
+        await db.SaveChangesAsync();
+        var profile = new Mock<JCAP.Services.Interfaces.IAdaptiveProfileService>();
+        profile.Setup(p => p.GetAdaptiveContextAsync(Learner, Ct)).ReturnsAsync(new JCAP.DTOs.Roleplay.AdaptiveContextDto());
+        var service = new LearnerStudyPlanService(db, new LearningRecommendationService(db), new StudyClock(Monday), profile.Object);
+        var result = await service.SavePreferencesAsync(Learner, Preferences() with { MinutesPerDay = 60 }, Ct);
+        var day = result.Week!.Days[0].Tasks;
+        Assert.DoesNotContain(day, t => t.Kind == "conversation" || t.Kind == "shadowing" || t.ContentId == 99);
+        var decks = db.LearnerStudyTasks.Where(t => t.ScheduledOn == MondayDate && t.CardKeys != null).ToList();
+        var first = decks.First(t => t.Kind == "flashcard" && t.CardKeys!.Contains("g_1"));
+        var quiz = decks.Single(t => t.Kind == "quiz" && t.CardKeys == first.CardKeys);
+        foreach (var group in decks.GroupBy(t => t.Kind))
+        {
+            var all = group.SelectMany(t => t.CardKeys!.Split(',')).ToList();
+            Assert.Equal(all.Count, all.Distinct().Count());
+        }
+
+        var lookup = new DefaultLearningTopicLookup(db);
+        var cards = new LearnerFlashcardService(db, new SrsCalculationService(), lookup,
+            Microsoft.Extensions.Options.Options.Create(new JCAP.DTOs.Flashcard.FlashcardQuotaOptions()));
+        var session = await cards.StartSessionAsync(Learner, new() { SourceType = "Recommendation", StudyTaskId = first.Id });
+        Assert.True(session.Success, session.Message);
+        Assert.Equal(20, session.Data!.Cards.Count);
+        var questions = await cards.GetRecommendedQuizCardsAsync(Learner, Ct, studyTaskId: quiz.Id);
+        Assert.Equal(session.Data.Cards.Select(c => (c.ItemType, c.ItemId)), questions.Select(c => (c.ItemType, c.ItemId)));
+        Assert.Empty(await cards.GetRecommendedQuizCardsAsync("other", Ct, studyTaskId: quiz.Id));
+        var exam = new FlashcardQuizService(db, lookup);
+        var request = new JCAP.DTOs.Flashcard.SubmitFlashcardQuizAttemptRequestDto
+        {
+            StudyTaskId = quiz.Id, SourceType = "Recommendation", ClientSubmissionId = Guid.NewGuid(),
+            Items = questions.Select(c => new JCAP.DTOs.Flashcard.SubmitFlashcardQuizAttemptItemDto
+            { ItemId = c.ItemId, ItemType = c.ItemType, QuestionType = "written", UserAnswer = c.Meaning }).ToList()
+        };
+        request.Items[0].ItemId = 99;
+        Assert.False((await exam.SubmitAttemptAsync(Learner, request)).Success);
+        request.Items[0].ItemId = questions[0].ItemId;
+        var submitted = await exam.SubmitAttemptAsync(Learner, request);
+        Assert.True(submitted.Success, submitted.Message);
+        var attempt = Assert.Single(db.FlashcardQuizAttempts);
+        Assert.Equal(quiz.Id, attempt.StudyTaskId);
+        attempt.CompletedAt = Monday.UtcDateTime;
+        await db.SaveChangesAsync();
+        var synced = await service.SyncAsync(Learner, Ct);
+        Assert.Equal(600, synced.ActivitySeconds![MondayDate]);
+        Assert.Equal("completed", synced.Week!.Days[0].Tasks.Single(t => t.Id == quiz.Id).Status);
+    }
+
+    [Fact]
+    public async Task ShadowingUsesLastSubmittedScoreAndEnforces24Hours()
+    {
+        await using var db = Context();
+        for (int id = 1; id <= 3; id++)
+        {
+            db.ShadowingDialogues.Add(new() { Id = id, Title = $"Bài {id}", Sentences = [new() { JapaneseText = "そう" }] });
+            db.ShadowingPracticeSessions.Add(new() { UserId = Learner, ShadowingDialogueId = id,
+                WeightedOverallScore = id == 1 ? 60 : 59, CompletedAt = Monday.UtcDateTime.AddHours(id == 3 ? -23 : -25) });
+        }
+        await db.SaveChangesAsync();
+        var profile = new Mock<JCAP.Services.Interfaces.IAdaptiveProfileService>();
+        profile.Setup(p => p.GetAdaptiveContextAsync(Learner, Ct)).ReturnsAsync(new JCAP.DTOs.Roleplay.AdaptiveContextDto
+            { TotalCompletedSessions = 1, RecommendedShadowings = [new() { DialogueId = 1, ReasonVi = "Hồ sơ" }] });
+        var clock = new StudyClock(Monday);
+        var service = new LearnerStudyPlanService(db, new LearningRecommendationService(db), clock, profile.Object);
+        var opened = await service.SavePreferencesAsync(Learner, Preferences() with { MinutesPerDay = 15 }, Ct);
+        Assert.Equal(2, Assert.Single(opened.Week!.Days[0].Tasks).ContentId);
+        db.ShadowingPracticeSessions.Add(new() { UserId = Learner, ShadowingDialogueId = 2, WeightedOverallScore = 65, CompletedAt = Monday.UtcDateTime.AddMinutes(-30) });
+        await db.SaveChangesAsync();
+        var next = await service.SyncAsync(Learner, Ct);
+        Assert.Equal(1, Assert.Single(next.Week!.Days[0].Tasks).ContentId);
+        clock.Now = Monday.AddHours(1);
+        Assert.Equal(3, Assert.Single((await service.SyncAsync(Learner, Ct)).Week!.Days[0].Tasks).ContentId);
     }
 
     internal static AppDbContext Context() => new(new DbContextOptionsBuilder<AppDbContext>()

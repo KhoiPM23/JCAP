@@ -7,6 +7,7 @@ import { roleplayResultService } from '../services/roleplayResultService';
 import { scenarioVoiceService } from '../services/scenarioVoiceService';
 import { creditService } from '../services/creditService';
 import { MIN_CREDITS_REQUIRED } from '../utils/roleplayTurnGuards';
+import { scenarioActions } from '../utils/scenarioActionLabels';
 import type { UserQuota } from '../types/credit';
 import { ukiyoSound } from '../utils/ukiyoSoundEngine';
 import { cleanPedagogicMeaning } from '../utils/japaneseSanitizer';
@@ -505,11 +506,11 @@ export const ScenarioDetailsView: React.FC = () => {
           ) : isActiveSessionMissionsDone ? (
             <span>Chốt & Xem kết quả (JLPT {selectedLevel.jlptLevel}) →</span>
           ) : isSelectedLevelActive ? (
-            <span>Tiếp tục phiên này (JLPT {selectedLevel.jlptLevel}) →</span>
+            <span>{scenarioActions.resume(activeSession?.completedMissionsCount ?? 0, activeSession?.totalMissionsCount ?? selectedLevel.missions.length)}</span>
           ) : hasActiveSession ? (
             <span>Bắt đầu phiên mới (JLPT {selectedLevel.jlptLevel}) →</span>
           ) : (
-            <span>Bắt đầu hội thoại (JLPT {selectedLevel.jlptLevel}) →</span>
+            <span>{scenarioActions.start}</span>
           )}
         </button>
 
@@ -522,16 +523,12 @@ export const ScenarioDetailsView: React.FC = () => {
           >
             {isActiveSessionMissionsDone
               ? `Bắt đầu phiên mới (JLPT ${selectedLevel.jlptLevel})`
-              : `Làm lại từ đầu (JLPT ${selectedLevel.jlptLevel})`}
+              : scenarioActions.restart}
           </button>
         )}
 
         <p className="text-center text-[11px] text-[var(--sumi-faint)] pt-0.5">
-          {isAdmin
-            ? 'Chế độ Quản trị · Không trừ credit'
-            : isSelectedLevelActive
-              ? 'Tiếp tục phiên không trừ thêm phí mở phòng'
-              : 'Tính credit tự động theo lượt thoại thực tế'}
+          {scenarioActions.credit(isAdmin)}
         </p>
       </div>
     </>

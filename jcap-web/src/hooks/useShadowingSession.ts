@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { getPracticePrefs } from '../utils/practicePrefs';
 import { shadowingService } from '../services/shadowingService';
 import { shadowingStorageService } from '../services/shadowingStorageService';
@@ -10,7 +10,7 @@ import { PREROLL_MS, WarmMic, isMicPermissionGranted } from '../utils/warmMic';
 import { allowedPrerollMs } from '../utils/pcmTakeBuffer';
 import { entriesFromServer, initialEntry, mergeServerStates, nextSentenceState, type SentenceEvent, type SentenceStateEntry } from '../utils/sentencePracticeState';
 import { serverToLocalProgress, suggestedIndexFromLocal } from '../utils/shadowingProgressSync';
-import type { FuriganaSegment, ShadowingEvaluationDimensions, ShadowingServerProgress, ShadowingSessionSummary } from '../types/shadowing';
+import type { FuriganaSegment, ShadowingEvaluationDimensions, ShadowingPracticeSessionRecord, ShadowingServerProgress, ShadowingSessionSummary } from '../types/shadowing';
 import { type DevRecordingTake } from '../components/shadowing/RecordingDevTools';
 import { useAuth } from '../contexts/AuthContext';
 import { SpeechTranscriptCollector } from '../utils/speechTranscriptCollector';
@@ -204,6 +204,7 @@ export function useShadowingSession(options: UseShadowingSessionOptions) {
   const [serverSummary, setServerSummary] = useState<ShadowingSessionSummary | null>(null);
   const [serverOverall, setServerOverall] = useState<number | null>(null);
   const [completedSessionId, setCompletedSessionId] = useState<string | null>(null);
+  const [remoteResult, setRemoteResult] = useState<ShadowingPracticeSessionRecord | null>(null);
   // Rỗng = mặc định của hệ thống (người mới chưa chọn gì luôn ở chế độ này; giá trị "default" cũ cũng là mặc định)
   const [selectedAudioInputDeviceId, setSelectedAudioInputDeviceId] = useState<string>(
     normalizeDeviceId(localStorage.getItem(INPUT_DEVICE_STORAGE_KEY))
@@ -394,12 +395,14 @@ export function useShadowingSession(options: UseShadowingSessionOptions) {
     setSentenceStates((prev) => new Map(prev).set(sentenceId, nextSentenceState(prev.get(sentenceId) ?? initialEntry(), event)));
 
   /** Lưu vị trí câu lên server (không chặn giao diện; lỗi mạng chỉ làm vị trí server cũ hơn, lần sau cập nhật lại). */
+  const [positionWrites, setPositionWrites] = useState(0);
   const persistPosition = (index: number) => {
     const progress = serverProgressRef.current;
     if (!progress || progress.status !== 'in_progress') return;
+    setPositionWrites(count => count + 1);
     shadowingService.updateProgress(progress.id, index).then((res) => {
       if (res.success && res.data && serverProgressRef.current?.id === res.data.id) applyServerProgress(res.data, 'merge');
-    });
+    }).finally(() => setPositionWrites(count => count - 1));
   };
 
   /** Bỏ bản thu chưa gửi (thu lại, sang câu khác, đổi vai, rời trang). */
@@ -1779,7 +1782,7 @@ export function useShadowingSession(options: UseShadowingSessionOptions) {
 
 
   /** Nhảy tới một câu (luyện lại câu đã qua): bỏ bản thu chưa gửi, dừng âm thanh, câu của người học thì sẵn sàng thu. */
-  const goToSentence = (index: number) => {
+  const goToSentence = (index: number, persist = true) => {
     const currentDialogue = dialogueRef.current || dialogue;
     if (!currentDialogue || index < 0 || index >= currentDialogue.sentences.length) return;
     clearResendableTake();
@@ -1793,7 +1796,7 @@ export function useShadowingSession(options: UseShadowingSessionOptions) {
     setCurrentRecognizedText('');
     setMicError(null);
     setCurrentEvaluationStatus('completed');
-    persistPosition(index);
+    if (persist) persistPosition(index);
     const target = currentDialogue.sentences[index];
     if (target.speakerRole === userRoleRef.current) {
       setIsOpponentPausedForResume(false);
@@ -1803,6 +1806,78 @@ export function useShadowingSession(options: UseShadowingSessionOptions) {
       setPracticeState('opponent-speaking');
     }
   };
+
+  const receiveProgress = useEffectEvent((progress: ShadowingServerProgress, saved?: {
+    summary: ShadowingSessionSummary; session: ShadowingPracticeSessionRecord;
+  }) => {
+    if (progress.learnerRole !== userRoleRef.current || progress.dialogueId !== dialogueRef.current?.id
+      || pendingTakeRef.current || isRecordingRef.current || isSubmittingRef.current) return;
+    const replaced = serverProgressRef.current?.id !== progress.id;
+    if (replaced) {
+      setSentenceResults(new Map());
+      setSentenceAttemptsMap(new Map());
+      setRecordedAudioUrls(new Map());
+    }
+    applyServerProgress(progress, replaced ? 'replace' : 'merge');
+    if (saved) {
+      stopAllAudio();
+      setRemoteResult(saved.session);
+      setCompletedSessionId(progress.sessionId ?? null);
+      setServerOverall(saved.session.weightedOverallScore);
+      setSessionDurationSeconds(saved.session.durationSeconds);
+      setServerSummary(saved.summary);
+      setHistorySaveState('saved');
+      setPracticeState('completed');
+      optionsRef.current.onFinish?.();
+    } else if (replaced || progress.currentSentenceIndex !== currentSentenceIndex) {
+      goToSentence(progress.currentSentenceIndex, false);
+    }
+  });
+
+  // Resume from an authoritative snapshot after a local recording, navigation or connection loss.
+  const syncId = !isLoading && !positionWrites && serverProgress?.status === 'in_progress'
+    && !['listening', 'recorded', 'analyzing', 'completed'].includes(practiceState)
+    ? serverProgress.id : null;
+  useEffect(() => {
+    if (!syncId) return;
+    const id = syncId;
+    const lifetime = new AbortController();
+    let version = 0;
+    let delay = 500;
+    let retry: number;
+    async function listen() {
+      try {
+        const signal = AbortSignal.any([lifetime.signal, AbortSignal.timeout(25_000)]);
+        const update = await shadowingService.waitForProgress(id, version, signal);
+        if (lifetime.signal.aborted || update === 'closed') return;
+        if (update) {
+          const p = update.progress;
+          let saved;
+          if (p.status === 'completed' && p.sessionId) {
+            const detail = await shadowingService.getSavedSession(p.sessionId, signal);
+            if (!detail.data) throw new Error(detail.message);
+            saved = detail.data;
+          }
+          if (lifetime.signal.aborted || serverProgressRef.current?.id !== id) return;
+          receiveProgress(p, saved);
+          version = update.version;
+        }
+        delay = 500;
+        retry = window.setTimeout(listen, 0);
+      } catch {
+        if (!lifetime.signal.aborted) {
+          version = 0;
+          retry = window.setTimeout(listen, delay);
+          delay = Math.min(delay * 2, 8000);
+        }
+      }
+    }
+    void listen();
+    return () => {
+      lifetime.abort();
+      window.clearTimeout(retry);
+    };
+  }, [syncId]);
 
   const currentSentence = dialogue?.sentences?.[currentSentenceIndex];
 
@@ -1819,6 +1894,7 @@ export function useShadowingSession(options: UseShadowingSessionOptions) {
     closeWarmMic,
     collectorRef,
     completedSessionId,
+    remoteResult: remoteResult?.id === completedSessionId ? remoteResult : null,
     currentDiffTokens,
     currentDimensions,
     currentEvaluationStatus,

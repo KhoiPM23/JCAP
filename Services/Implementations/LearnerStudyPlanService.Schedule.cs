@@ -6,15 +6,54 @@ namespace JCAP.Services.Implementations;
 
 public sealed partial class LearnerStudyPlanService
 {
-    private static readonly Dictionary<string, (string Title, decimal Minutes)> Activities = new(StringComparer.Ordinal)
+    private static readonly Dictionary<string, (string Title, decimal Minutes, int Max15, int Max30, int Max60)> Activities = new(StringComparer.Ordinal)
     {
-        ["vocabulary"] = ("Ôn từ vựng", 0.5m),
-        ["grammar"] = ("Ôn mẫu ngữ pháp", 1),
-        ["flashcard"] = ("Ôn bằng flashcard", 5),
-        ["quiz"] = ("Tự kiểm tra bằng quiz", 10),
-        ["conversation"] = ("Luyện hội thoại AI", 15),
-        ["shadowing"] = ("Luyện Shadowing", 5)
+        ["vocabulary"] = ("Ôn từ vựng", 0.5m, 10, 20, 20),
+        ["grammar"] = ("Ôn mẫu ngữ pháp", 1, 5, 10, 10),
+        ["flashcard"] = ("Ôn bằng flashcard", 10, 1, 2, 3),
+        ["quiz"] = ("Tự kiểm tra bằng quiz", 10, 1, 2, 3),
+        ["conversation"] = ("Luyện hội thoại AI", 15, 1, 2, 3),
+        ["shadowing"] = ("Luyện Shadowing", 5, 1, 2, 3)
     };
+
+    internal static int DailyActivityLimit(string kind, int minutesPerDay)
+    {
+        var activity = Activities[kind];
+        return minutesPerDay switch
+        {
+            15 => activity.Max15,
+            30 => activity.Max30,
+            60 => activity.Max60,
+            _ => throw new ArgumentOutOfRangeException(nameof(minutesPerDay))
+        };
+    }
+
+    private async Task RebuildDaysAsync(LearnerStudyPlan plan, LearnerStudyWeek week, List<LearnerStudyTask> replace,
+        DateOnly from, DateTime now, CancellationToken ct)
+    {
+        foreach (var old in replace) week.Tasks.Remove(old);
+        var retained = week.Tasks.Count;
+        await GenerateDaysAsync(plan.UserId, plan, week, from, now, ct);
+        foreach (var generated in week.Tasks.Skip(retained).ToArray())
+        {
+            // Preserve open links and completion eligibility for assignments that survived the rebuild.
+            var existing = generated.CardKeys == null ? null : replace.FirstOrDefault(t => t.ScheduledOn == generated.ScheduledOn && t.Kind == generated.Kind &&
+                t.ContentId == generated.ContentId && t.Level == generated.Level && t.CardKeys == generated.CardKeys);
+            if (existing == null)
+            {
+                db.LearnerStudyTasks.Add(generated);
+                continue;
+            }
+            existing.Title = generated.Title;
+            existing.Reason = generated.Reason;
+            existing.EstimatedMinutes = generated.EstimatedMinutes;
+            existing.UsesRecommendation = generated.UsesRecommendation;
+            week.Tasks.Remove(generated);
+            week.Tasks.Add(existing);
+            replace.Remove(existing);
+        }
+        db.LearnerStudyTasks.RemoveRange(replace);
+    }
 
     private async Task GenerateDaysAsync(
         string userId, LearnerStudyPlan plan, LearnerStudyWeek week, DateOnly from, DateTime now, CancellationToken ct,
@@ -38,6 +77,15 @@ public sealed partial class LearnerStudyPlanService
         var used = week.Tasks.Where(task => task.ContentId.HasValue && task.SkippedAt == null)
             .Select(task => (task.Kind, task.ContentId)).ToHashSet();
 
+        bool MatchesFocus(string kind, string? keys)
+        {
+            if (!focusKinds.Contains(kind)) return false;
+            if (kind is not ("quiz" or "flashcard")) return true;
+            return keys?.Split(',').Any(key => focusKinds.Contains(key.StartsWith("g_", StringComparison.Ordinal)
+                ? "grammar" : "vocabulary")) == true;
+        }
+        decimal focusedMinutes = week.Tasks.Where(t => t.SkippedAt == null && !IsCarriedOver(t) && MatchesFocus(t.Kind, t.CardKeys))
+            .Sum(t => t.EstimatedMinutes);
         var studyDays = Enumerable.Range(0, 7).Select(week.StartsOn.AddDays)
             .Where(day => Preferred(plan.WeekdayMask, day)).ToArray();
         foreach (var day in days)
@@ -49,21 +97,29 @@ public sealed partial class LearnerStudyPlanService
             var dailyCounts = sameDay.GroupBy(task => task.Kind).ToDictionary(group => group.Key, group => group.Count());
             var dailyItems = sameDay.Select(task => (task.Kind, task.ContentId)).ToHashSet();
 
-            bool Focused(string kind) => plan.Goal == "knowledge"
-                ? kind is "vocabulary" or "grammar" or "quiz"
-                : kind == preferredSkill;
+            // Both study modes start from the same slice on each day.
+            foreach (var kind in new[] { "quiz", "flashcard" })
+            {
+                if (adaptive == null || pool[kind].Count == 0) continue;
+                var offset = Array.IndexOf(studyDays, day) * DailyActivityLimit(kind, plan.MinutesPerDay) % pool[kind].Count;
+                var batches = profilePool![kind];
+                pool = new(pool) { [kind] = batches.Skip(offset).Concat(batches.Take(offset)).ToList() };
+            }
+            bool Eligible(PlannedActivity item) => (item.AvailableOn == null || item.AvailableOn <= day)
+                && (item.CardKeys != null ? !sameDay.Any(t => t.Kind == item.Kind && t.CardKeys == item.CardKeys)
+                    : !dailyItems.Contains((item.Kind, item.ContentId)));
+
+            bool Focused(string kind) => MatchesFocus(kind, pool[kind].FirstOrDefault(Eligible)?.CardKeys);
             while (budget > 0)
             {
                 decimal allocated = weeklyCount.Sum(p => p.Value * Activities[p.Key].Minutes);
-                decimal focused = weeklyCount.Where(p => Focused(p.Key)).Sum(p => p.Value * Activities[p.Key].Minutes);
-                bool prioritizeFocus = adaptive != null && plan.Goal != "balanced" && focused * 3 <= allocated * 2;
+                bool prioritizeFocus = adaptive != null && plan.Goal != "balanced" && focusedMinutes * 3 <= allocated * 2;
                 var kind = order.Where(item => Activities[item].Minutes <= budget
-                        && dailyCounts.GetValueOrDefault(item) < (adaptive != null && item == preferredSkill && plan.Goal != "balanced" ? plan.MinutesPerDay : item switch { "vocabulary" => 10, "grammar" => 5, _ => plan.MinutesPerDay == 60 ? 2 : 1 })
-                        && (dailyCounts.GetValueOrDefault(item) == 0 || pool[item].Any(candidate => !dailyItems.Contains((item, candidate.ContentId)))))
-                    .OrderByDescending(item => prioritizeFocus && Focused(item))
+                        && dailyCounts.GetValueOrDefault(item) < DailyActivityLimit(item, plan.MinutesPerDay)
+                        && ((adaptive == null && dailyCounts.GetValueOrDefault(item) == 0) || pool[item].Any(Eligible)))
+                    .OrderByDescending(item => adaptive != null && focusKinds.Count > 0 && Focused(item) == prioritizeFocus)
                     .ThenBy(item => adaptive != null && plan.Goal != "balanced"
-                        ? (weeklyCount[item] + 1) * Activities[item].Minutes /
-                            (plan.Goal == "knowledge" && item is ("vocabulary" or "grammar" or "quiz") ? 4m : item == preferredSkill ? 10m : 1m)
+                        ? weeklyCount[item] * Activities[item].Minutes
                         : 0m)
                     .ThenByDescending(item => priority?.Kind == item && !dailyItems.Contains((item, priority.ContentId)))
                     .ThenBy(item => weeklyCount[item] - (item == preferredSkill ? 1 : 0))
@@ -73,7 +129,10 @@ public sealed partial class LearnerStudyPlanService
                     break;
 
                 bool applyPriority = priority?.Kind == kind && !dailyItems.Contains((kind, priority.ContentId));
-                var candidate = applyPriority ? priority! : pool[kind].FirstOrDefault(item => !used.Contains((kind, item.ContentId)))
+                var candidate = adaptive != null ? pool[kind].Where(Eligible)
+                    .OrderBy(item => item.Priority)
+                    .ThenBy(item => item.CardKeys == null && used.Contains((kind, item.ContentId))).First()
+                    : applyPriority ? priority! : pool[kind].FirstOrDefault(item => !used.Contains((kind, item.ContentId)))
                     ?? pool[kind].FirstOrDefault(item => !dailyItems.Contains((kind, item.ContentId)))
                     ?? ChooseCandidate(kind, pool, used, plan.TargetLevel);
                 var task = new LearnerStudyTask
@@ -92,6 +151,8 @@ public sealed partial class LearnerStudyPlanService
                     priority = null;
                 }
                 week.Tasks.Add(task);
+                sameDay.Add(task);
+                if (MatchesFocus(kind, task.CardKeys)) focusedMinutes += task.EstimatedMinutes;
                 weeklyCount[kind]++;
                 dailyCounts[kind] = dailyCounts.GetValueOrDefault(kind) + 1;
                 dailyItems.Add((kind, candidate.ContentId));
@@ -135,6 +196,7 @@ public sealed partial class LearnerStudyPlanService
 
     private async Task<Dictionary<string, List<PlannedActivity>>> BuildPoolAsync(string userId, string level, CancellationToken ct)
     {
+        if (adaptive != null) return profilePool ??= await BuildProfilePoolAsync(userId, level, ct);
         var suggested = await recommendations.GetRecommendationsAsync(userId, ct);
         var pool = Activities.Keys.ToDictionary(kind => kind, _ => new List<PlannedActivity>());
         pool["vocabulary"].AddRange(suggested.Vocabularies.Where(item => item.JlptLevel == level)
@@ -146,7 +208,7 @@ public sealed partial class LearnerStudyPlanService
         var keepWords = pool["vocabulary"].Select(item => item.ContentId!.Value).ToArray();
         var words = await LearnerLearningService.VisibleVocabulary(db)
             .Where(item => (item.JLPTLevel ?? "N5") == level && !keepWords.Contains(item.Id))
-            .OrderBy(item => item.Id).Take(10)
+            .OrderBy(item => item.Id).Take(Activities["vocabulary"].Max60)
             .Select(item => new { item.Id, item.Word }).ToListAsync(ct);
         pool["vocabulary"].AddRange(words.Select(item =>
             new PlannedActivity("vocabulary", $"Ôn từ {item.Word}", "Từ vựng theo trình độ trong kế hoạch.", level, item.Id, false)));
@@ -154,17 +216,10 @@ public sealed partial class LearnerStudyPlanService
         var keepPatterns = pool["grammar"].Select(item => item.ContentId!.Value).ToArray();
         var patterns = await LearnerLearningService.VisibleGrammar(db)
             .Where(item => (item.JLPTLevel ?? "N5") == level && !keepPatterns.Contains(item.Id))
-            .OrderBy(item => item.Id).Take(8)
+            .OrderBy(item => item.Id).Take(Activities["grammar"].Max60)
             .Select(item => new { item.Id, item.Pattern }).ToListAsync(ct);
         pool["grammar"].AddRange(patterns.Select(item =>
             new PlannedActivity("grammar", $"Ôn mẫu {item.Pattern}", "Mẫu ngữ pháp theo trình độ trong kế hoạch.", level, item.Id, false)));
-
-        if (suggested.RecallItemCount > 0)
-            pool["flashcard"].Add(new("flashcard", "Ôn thẻ cần luyện", "Ôn lại các mục đánh dấu cần luyện từ những buổi trước.", level, null, true));
-        if (suggested.PendingItemCount > 0)
-        {
-            pool["quiz"].Add(new("quiz", "Quiz từ các mục cần ôn", "Tự kiểm tra lại những mục gần đây còn trả lời sai.", level, null, true));
-        }
 
         pool["conversation"].AddRange(ForLevel(suggested.Scenarios, level)
             .Select(item => new PlannedActivity("conversation", item.Title, $"{item.Reason} · {item.CreditCost} credit", level, item.ScenarioId, true))
@@ -203,24 +258,6 @@ public sealed partial class LearnerStudyPlanService
                 "Kiểm tra vốn từ của một chủ đề trong kế hoạch.", level, topic.Id, false));
         }
 
-        if (adaptive != null)
-        {
-            var ids = adaptive.RecommendedScenarioIds;
-            var versions = await db.ScenarioLevelConfigurations.AsNoTracking().Where(v => v.Status == "Published"
-                && v.Scenario!.IsActive && ids.Contains(v.ScenarioId))
-                .Select(v => new { v.ScenarioId, v.JLPTLevel, v.CreditCost, Title = v.Title == "" ? v.Scenario!.Title : v.Title }).ToListAsync(ct);
-            var dialoguesRanked = adaptive.RecommendedShadowingIds;
-            var visible = await db.ShadowingDialogues.AsNoTracking().Where(d => dialoguesRanked.Contains(d.Id) &&
-                d.IsActive && (d.Scenario == null || d.Scenario.IsActive) && d.Sentences.Any())
-                .Select(d => new { d.Id, d.Title, d.JLPTLevel }).ToListAsync(ct);
-            var ranked = from r in adaptive.RecommendedScenarios
-                join v in versions on new { r.ScenarioId, Level = r.RecommendedLevel } equals new { v.ScenarioId, Level = v.JLPTLevel }
-                select new PlannedActivity("conversation", v.Title, $"{r.ReasonVi} · {v.CreditCost} credit", v.JLPTLevel, v.ScenarioId, true);
-            pool["conversation"] = ranked.Concat(pool["conversation"]).DistinctBy(a => a.ContentId).ToList();
-            var shadow = from r in adaptive.RecommendedShadowings join d in visible on r.DialogueId equals d.Id
-                select new PlannedActivity("shadowing", d.Title, r.ReasonVi, d.JLPTLevel, d.Id, true);
-            pool["shadowing"] = shadow.Concat(pool["shadowing"]).DistinctBy(a => a.ContentId).ToList();
-        }
         return pool;
     }
 
@@ -239,6 +276,7 @@ public sealed partial class LearnerStudyPlanService
 
     private static void AssignActivity(LearnerStudyTask task, PlannedActivity activity)
     {
+        task.CardKeys = activity.CardKeys;
         task.Kind = activity.Kind;
         task.Title = Limit(activity.Title, 240);
         task.Reason = Limit(activity.Reason, 400);
@@ -256,5 +294,5 @@ public sealed partial class LearnerStudyPlanService
         _ => ["vocabulary", "conversation", "grammar", "shadowing", "flashcard", "quiz"]
     };
 
-    private sealed record PlannedActivity(string Kind, string Title, string Reason, string Level, int? ContentId, bool UsesRecommendation);
+    private sealed record PlannedActivity(string Kind, string Title, string Reason, string Level, int? ContentId, bool UsesRecommendation, string? CardKeys = null, DateOnly? AvailableOn = null, int Priority = 0);
 }

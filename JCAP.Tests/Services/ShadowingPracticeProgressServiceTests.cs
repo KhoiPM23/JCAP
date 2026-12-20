@@ -56,6 +56,22 @@ public class ShadowingPracticeProgressServiceTests
     };
 
     [Fact]
+    public async Task Snapshot_FollowsRestartForSameLearnerAndRole_AndReadsStoredScores()
+    {
+        using var db = await SeedAsync();
+        var service = new ShadowingPracticeProgressService(db);
+        var first = (await service.StartAsync(User, Start())).Data!;
+        var next = (await service.StartAsync(User, Start(restart: true, expected: first.Id))).Data!;
+        await service.StartAsync(User, Start(role: "B"));
+        await new ShadowingService(db).RecordSentenceEvaluationAsync(User, 1, Result(88), next.Id);
+
+        var update = await service.GetSnapshotAsync(User, first.Id);
+        Assert.Equal(next.Id, update!.Id);
+        Assert.Equal(88, update.Sentences.Single(s => s.SentenceId == 1).BestScore);
+        Assert.Null(await service.GetSnapshotAsync("another-learner", next.Id));
+    }
+
+    [Fact]
     public async Task Start_CreatesOnce_ThenResumesTheSameProgress()
     {
         using var context = await SeedAsync();

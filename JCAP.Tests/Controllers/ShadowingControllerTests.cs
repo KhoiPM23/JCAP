@@ -45,7 +45,7 @@ public class ShadowingControllerTests
             new ShadowingService(context), assessment.Object, new ShadowingPracticeProgressService(context),
             new Mock<IShadowingSentenceAssetService>().Object,
             new ShadowingSessionInsightsService(context),
-            new Mock<ILogger<ShadowingController>>().Object)
+            new Mock<ILogger<ShadowingController>>().Object, new RealtimeChangeNotifier())
         {
             ControllerContext = new ControllerContext
             {

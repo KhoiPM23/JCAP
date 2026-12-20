@@ -20,6 +20,7 @@ export interface SubmitFlashcardQuizAttemptItem {
 
 export interface SubmitFlashcardQuizAttemptRequest {
   sourceType: 'TopicSet' | 'Bookmark' | 'Recommendation';
+  studyTaskId?: string;
   clientSubmissionId?: string;
   topicId?: number | null;
   contentType: FlashcardContentType | 'Mixed';

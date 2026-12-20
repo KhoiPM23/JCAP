@@ -27,7 +27,7 @@ const canStart = (t: FlashcardTestState) => t.eligible.length > 0 && enabledType
 
 /** Trang trái khi thiết lập: tóm tắt đề và nút bắt đầu */
 export const TestSummary: React.FC<{ test: FlashcardTestState; typeText: string }> = ({ test, typeText }) => {
-  const count = Math.min(test.config.questionCount, test.eligible.length);
+  const count = Math.min(test.config.questionCount, test.maxQuestions);
   const mix = typeCounts(count, test.config);
   return (
     <div className="pg-l tl">
@@ -78,7 +78,7 @@ export const TestSummary: React.FC<{ test: FlashcardTestState; typeText: string 
 /** Trang phải khi thiết lập */
 export const TestSetup: React.FC<{ test: FlashcardTestState; onHistory: () => void }> = ({ test, onHistory }) => {
   const { config, setConfig, cards, eligible } = test;
-  const max = eligible.length;
+  const max = test.maxQuestions;
   const supported = test.isRecommendation ? recommendationQuestionTypes(cards) : null;
   const count = Math.min(config.questionCount, Math.max(1, max));
   const quick = [5, 10, 15, 20].filter((n) => n < max).concat(max ? [max] : []);
@@ -128,7 +128,7 @@ export const TestSetup: React.FC<{ test: FlashcardTestState; onHistory: () => vo
           <div className="chips">
             {quick.map((n) => (
               <button key={n} type="button" aria-pressed={count === n} className={`ch${count === n ? ' on' : ''}`} onClick={() => set({ questionCount: n })}>
-                {n === max ? 'Tất cả' : n}
+                {n === eligible.length ? 'Tất cả' : n}
               </button>
             ))}
           </div>

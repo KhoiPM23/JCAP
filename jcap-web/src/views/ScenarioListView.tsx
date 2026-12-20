@@ -1,14 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, useSearchParams, useNavigate } from 'react-router-dom';
-import { Badge, Button, CreditBadge, EmptyState, Icon, JlptBadge, SegmentedControl, TextField } from '../components/jcap';
-import { useLearnerAccount } from '../components/jcap/shell/useLearnerAccount';
+import { useSearchParams, useNavigate } from 'react-router-dom';
+import { Badge, Button, EmptyState, Icon, JlptBadge, SegmentedControl, TextField } from '../components/jcap';
 import { usePhoneViewport } from '../hooks/usePhoneViewport';
 import { useAuth } from '../contexts/AuthContext';
 import { roleplayService } from '../services/roleplayService';
 import { scenarioService } from '../services/scenarioService';
 import { creditService } from '../services/creditService';
 import { MIN_CREDITS_REQUIRED } from '../utils/roleplayTurnGuards';
+import { scenarioActions } from '../utils/scenarioActionLabels';
 import type { UserQuota } from '../types/credit';
 import { ukiyoSound } from '../utils/ukiyoSoundEngine';
 import { cleanPedagogicMeaning } from '../utils/japaneseSanitizer';
@@ -57,7 +57,6 @@ export const ScenarioListView: React.FC<ScenarioListViewProps> = ({ onSelectScen
   const navigate = useNavigate();
   const mobile = usePhoneViewport();
   const { user } = useAuth();
-  const { credit } = useLearnerAccount();
   const [searchParams, setSearchParams] = useSearchParams();
   const searchQuery = searchParams.get('query') || searchParams.get('search') || '';
   const initialTopic = searchParams.get('topic') || 'ALL';
@@ -223,14 +222,7 @@ export const ScenarioListView: React.FC<ScenarioListViewProps> = ({ onSelectScen
             </span>
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="m-0 text-[28px] font-bold leading-[38px] text-sumi font-serif">Hội thoại AI</h1>
-          {user?.role?.toLowerCase() === 'learner' && (
-            <Link to="/learning/plan" className="jc-btn jc-btn--secondary min-h-11 no-underline">
-              <Icon name="lightbulb" size={18} /> Xem lịch học
-            </Link>
-          )}
-        </div>
+        <h1 className="m-0 text-[28px] font-bold leading-[38px] text-sumi font-serif">Hội thoại AI</h1>
         <p className="m-0 text-[14px] leading-6 text-sumi-muted">
           Chọn một tình huống nhiệm vụ, nhập vai đối thoại tự nhiên cùng AI. Rèn luyện từ vựng, ngữ pháp và hoàn thành mục tiêu giao tiếp thực tế.
         </p>
@@ -438,7 +430,6 @@ export const ScenarioListView: React.FC<ScenarioListViewProps> = ({ onSelectScen
           <ScenarioPreview
             key={selectedId}
             scenarioId={selectedId}
-            credit={credit}
             onOpenDetails={() => {
               const item = scenarios.find((x) => x.id === selectedId);
               if (item) onSelectScenario(toScenario(item));
@@ -576,7 +567,7 @@ const InventoryPropBadge: React.FC<{
 };
 
 /** Panel xem trước tình huống đang chọn, có nút bắt đầu / tiếp tục / làm lại */
-const ScenarioPreview: React.FC<{ scenarioId: number; credit: number; onOpenDetails: () => void }> = ({ scenarioId, credit, onOpenDetails }) => {
+const ScenarioPreview: React.FC<{ scenarioId: number; onOpenDetails: () => void }> = ({ scenarioId, onOpenDetails }) => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const isAdmin = user?.role === 'Admin' || Boolean(user?.roles?.includes('Admin'));
@@ -636,7 +627,6 @@ const ScenarioPreview: React.FC<{ scenarioId: number; credit: number; onOpenDeta
   const resumeHere = hasActive && activeLevel === cfg?.jlptLevel;
   const hasMeaningfulProgress = (active?.messageCount ?? 0) > 2 || (active?.completedMissionsCount ?? 0) > 0;
   const progressText = active?.totalMissionsCount ? `${active.completedMissionsCount ?? 0}/${active.totalMissionsCount}` : undefined;
-  const cost = cfg?.creditCost ?? 0;
 
   const evaluatePreEntryWarning = (
     quota: UserQuota,
@@ -1022,34 +1012,7 @@ const ScenarioPreview: React.FC<{ scenarioId: number; credit: number; onOpenDeta
       {/* Sticky Bottom Action Footer - Cố định ở đáy, Nút Bắt đầu LUÔN TRONG TẦM MẮT, không cần cuộn! */}
       {details && cfg && (
         <div className="shrink-0 border-t border-line bg-paper-50 p-3 flex flex-col gap-2 z-20">
-          {resumeHere ? (
-            <div className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 text-xs font-bold text-emerald-700">
-                <Icon name="check_circle" size={14} />
-                <span>Phiên đang dở · Miễn phí tiếp tục</span>
-              </span>
-              <Badge tone="success">Tiếp tục</Badge>
-            </div>
-          ) : (
-            <div className="flex flex-col gap-0.5 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="font-semibold text-sumi-muted">
-                  {cost === 0 ? `Khởi tạo cấp ${cfg.jlptLevel}:` : `Chi phí cấp ${cfg.jlptLevel}:`}
-                </span>
-                <div className="flex items-center gap-2">
-                  <CreditBadge amount={cost} variant="cost" low={credit < cost} />
-                  <span className="text-[11px] text-sumi-faint font-mono">
-                    (còn {Math.max(0, credit - cost).toLocaleString('vi-VN')})
-                  </span>
-                </div>
-              </div>
-              {cost === 0 && (
-                <span className="text-[10px] text-sumi-muted text-right">
-                  Vào học miễn phí · tiêu hao credit hoặc token gói tháng theo mỗi lượt trả lời của AI
-                </span>
-              )}
-            </div>
-          )}
+          <p className="m-0 text-xs text-sumi-muted">{scenarioActions.credit(isAdmin)}</p>
 
           {startError && (
             <p role="alert" className="m-0 text-xs text-danger">
@@ -1066,9 +1029,7 @@ const ScenarioPreview: React.FC<{ scenarioId: number; credit: number; onOpenDeta
                 icon="play_arrow"
                 onClick={() => void handleResume()}
               >
-                {active?.completedMissionsCount && active.completedMissionsCount > 0
-                  ? `Tiếp tục (${active.completedMissionsCount}/${active.totalMissionsCount ?? cfg.missions.length})`
-                  : 'Tiếp tục hội thoại'}
+                {scenarioActions.resume(active?.completedMissionsCount ?? 0, active?.totalMissionsCount ?? cfg.missions.length)}
               </Button>
               {hasMeaningfulProgress && (
                 <Button
@@ -1079,7 +1040,7 @@ const ScenarioPreview: React.FC<{ scenarioId: number; credit: number; onOpenDeta
                   loading={starting}
                   onClick={() => (confirmRestart ? start(true) : setConfirmRestart(true))}
                 >
-                  {confirmRestart ? 'Bấm lần nữa để xác nhận làm lại' : 'Làm lại từ đầu'}
+                  {confirmRestart ? 'Bấm lần nữa để xác nhận làm lại' : scenarioActions.restart}
                 </Button>
               )}
             </div>
@@ -1101,7 +1062,7 @@ const ScenarioPreview: React.FC<{ scenarioId: number; credit: number; onOpenDeta
             </div>
           ) : (
             <Button variant="primary" size="md" block icon="forum" loading={starting} onClick={() => start(false)}>
-              Bắt đầu hội thoại
+              {scenarioActions.start}
             </Button>
           )}
         </div>

@@ -136,6 +136,7 @@ namespace JCAP.DTOs.Flashcard
 
     public class StartFlashcardSessionRequestDto
     {
+        public Guid? StudyTaskId { get; set; }
         public string? DailyMode { get; set; }
         public string SourceType { get; set; } = "TopicSet"; // "TopicSet" | "Bookmark" | "DueReview" | "Recommendation"
         public int? TopicId { get; set; }
@@ -223,6 +224,7 @@ namespace JCAP.DTOs.Flashcard
 
     public class FlashcardSessionHistoryItemDto
     {
+        public Guid? StudyTaskId { get; set; }
         public int SessionId { get; set; }
         public string SourceType { get; set; } = string.Empty;
         public int? TopicId { get; set; }

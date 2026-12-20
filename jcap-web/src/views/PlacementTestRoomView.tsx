@@ -5,7 +5,6 @@ import { useTheme } from '../contexts/ThemeContext';
 import { Icon, Switch } from '../components/jcap';
 import '../components/roleplay/room/room.css';
 import { roomRootProps } from '../components/roleplay/room/RoomStates';
-import { PracticeConfirmation } from '../components/jcap/PracticeConfirmation';
 import { usePracticeViewport } from '../hooks/usePracticeViewport';
 import { LivingAvatar } from '../components/roleplay/LivingAvatar';
 import { TypewriterText } from '../components/roleplay/TypewriterText';
@@ -72,7 +71,6 @@ export const PlacementTestRoomView: React.FC = () => {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isContextExpanded, setIsContextExpanded] = useState(true);
   const { mobile, room } = usePracticeViewport();
-  const [pendingAction, setPendingAction] = useState<'restart' | 'finish' | null>(null);
   const [inputText, setInputText] = useState('');
   const [isRecordingMic, setIsRecordingMic] = useState(false);
   const [playingMessageId, setPlayingMessageId] = useState<number | null>(null);
@@ -774,7 +772,7 @@ export const PlacementTestRoomView: React.FC = () => {
                 <button
                   type="button"
                   disabled={isLoading || isSending}
-                  onClick={() => (mobile ? setPendingAction('restart') : void loadPlacementSession(true))}
+                  onClick={() => void loadPlacementSession(true)}
                   className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[var(--line)] bg-[var(--paper-50)] px-2 sm:px-2.5 py-1.5 text-xs font-semibold text-[var(--sumi)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition active:scale-95 cursor-pointer disabled:opacity-50"
                   title="Huỷ phiên đang làm dở và bắt đầu lại bài kiểm tra từ đầu (Reset)"
                 >
@@ -859,36 +857,21 @@ export const PlacementTestRoomView: React.FC = () => {
                   title="Đã đến bước tổng kết cuối cùng! Bấm để hoàn tất phiên và nhận bảng điểm"
                 >
                   <span>✓</span>
-                  <span className="hidden sm:inline">Hoàn thành phiên</span>
-                  <span className="sm:hidden">Hoàn thành</span>
+                  <span>Hoàn thành phiên</span>
                 </button>
               ) : (
                 <button
                   type="button"
-                  onClick={() => (mobile ? setPendingAction('finish') : void handleConcludeAndFetchResult())}
+                  onClick={() => void handleConcludeAndFetchResult()}
                   className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[var(--danger)]/30 bg-[var(--danger-soft)] px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[var(--danger)] transition hover:opacity-90 whitespace-nowrap cursor-pointer active:scale-95"
                   title="Hoàn tất bài thi sớm để xem bảng điểm và trình độ ước tính"
                 >
-                  <span className="hidden sm:inline">Kết thúc sớm</span>
-                  <span className="sm:hidden">Kết thúc</span>
+                  <span>Kết thúc sớm</span>
                 </button>
               )}
             </div>
           </header>
 
-          {mobile && pendingAction && (
-            <PracticeConfirmation
-              title={pendingAction === 'restart' ? 'Làm lại bài kiểm tra?' : 'Kết thúc sớm bài kiểm tra?'}
-              description={pendingAction === 'restart' ? 'Bài đang làm sẽ bị hủy. Bài mới bắt đầu từ câu đầu tiên.' : 'Bạn sẽ dừng bài kiểm tra và xem kết quả hiện tại.'}
-              confirmLabel={pendingAction === 'restart' ? 'Làm lại từ đầu' : 'Kết thúc sớm'}
-              onCancel={() => setPendingAction(null)}
-              onConfirm={() => {
-                setPendingAction(null);
-                if (pendingAction === 'restart') void loadPlacementSession(true);
-                else void handleConcludeAndFetchResult();
-              }}
-            />
-          )}
 
           {/* Cảnh báo vi phạm / Lạc đề nếu có */}
           {strikeWarning && (

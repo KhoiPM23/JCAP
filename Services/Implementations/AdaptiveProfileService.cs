@@ -207,6 +207,8 @@ public class AdaptiveProfileService : IAdaptiveProfileService
 
         string? directive = BuildRuntimeDirective(recentTrend, consecutiveFails, hotWeaknesses, chronicWeaknesses);
 
+        var unobserved = totalCompleted == 0 ? RoleplaySessionService.ParsePlacementSeedInfo(profile?.InferredTraitsJson).UnobservedAxes : [];
+        bool Observed(string axis) => !unobserved.Contains(axis, StringComparer.OrdinalIgnoreCase);
         var dto = new AdaptiveContextDto
         {
             UserId = userId,
@@ -217,11 +219,13 @@ public class AdaptiveProfileService : IAdaptiveProfileService
             TotalCompletedSessions = totalCompleted,
             SkillScores = new AdaptiveSkillScoresDto
             {
-                Grammar = profile?.ParticleAccuracyRate,
-                Vocabulary = profile?.VocabularyScore,
+                Grammar = Observed("grammar") && Observed("particle") ? profile?.ParticleAccuracyRate : null,
+                Vocabulary = Observed("vocabulary") ? profile?.VocabularyScore : null,
+                Style = Observed("style") ? profile?.KeigoCommandScore : null,
+                Reflex = Observed("reflex") ? profile?.SpeakingReflexIndex : null,
                 Fluency = fluency,
-                Pronunciation = profile?.PronunciationClarityScore,
-                Autonomy = autonomy
+                Pronunciation = hasVoiceData && Observed("pronunciation") ? profile?.PronunciationClarityScore : null,
+                Autonomy = Observed("autonomy") ? autonomy : null
             },
             ChronicWeaknesses = chronicWeaknesses,
             RecentTrend = recentTrend,

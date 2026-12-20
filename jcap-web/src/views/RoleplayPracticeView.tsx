@@ -4257,7 +4257,7 @@ const RoleplayPracticeViewInternal: React.FC = () => {
                                         return;
                                       }
                                     }}
-                                    placeholder={mobile ? 'Trả lời bằng tiếng Nhật' : 'Nhập câu trả lời bằng tiếng Nhật hoặc bấm Nói'}
+                                    placeholder="Trả lời bằng tiếng Nhật"
                                     disabled={isSending || isOutOfCredits}
                                   />
                                   {typedText && (

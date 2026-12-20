@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { PracticePanel } from '../../components/jcap/PracticePanel';
-import { PracticeConfirmation } from '../../components/jcap/PracticeConfirmation';
 import { usePracticeViewport } from '../../hooks/usePracticeViewport';
 import { Badge as JBadge, Button as JButton, Icon as JIcon, IconButton as JIconButton, JlptBadge as JJlptBadge, Logo as JLogo } from '../../components/jcap';
 import type { ShadowingSentenceItem } from '../../types/shadowing';
@@ -24,7 +23,6 @@ import { useShadowingSession, displayRoleName } from '../../hooks/useShadowingSe
 export const LearnerShadowingPracticeView: React.FC = () => {
   const { mobile, room } = usePracticeViewport();
   const [showContext, setShowContext] = useState(false);
-  const [confirmFinish, setConfirmFinish] = useState(false);
   const { themeFor } = useTheme();
   const { id } = useParams<{ id?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -84,6 +82,7 @@ export const LearnerShadowingPracticeView: React.FC = () => {
   const {
     cancelRecording,
     completedSessionId,
+    remoteResult,
     currentDiffTokens,
     currentDimensions,
     currentEvaluationStatus,
@@ -216,9 +215,9 @@ export const LearnerShadowingPracticeView: React.FC = () => {
   const finalContentMatchScore = serverSummary?.contentAccuracy ?? sessionSummary.contentMatch;
   const finalWeightedScore = serverOverall ?? sessionSummary.overall;
   const finalGateStatus = sessionSummary.gateStatus;
-  const finalGreenCount = sessionSummary.greenCount;
-  const finalYellowCount = sessionSummary.yellowCount;
-  const finalRedCount = sessionSummary.redCount;
+  const finalGreenCount = remoteResult?.sentences.filter(s => s.tier === 'green').length ?? sessionSummary.greenCount;
+  const finalYellowCount = remoteResult?.sentences.filter(s => s.tier === 'yellow').length ?? sessionSummary.yellowCount;
+  const finalRedCount = remoteResult?.sentences.filter(s => s.tier === 'red').length ?? sessionSummary.redCount;
   const hasScoredSentence = practicedSentencesCount > 0;
 
   // Render text directly without popup annotations (Bỏ qua popup từ vựng/ngữ pháp theo yêu cầu)
@@ -321,7 +320,7 @@ export const LearnerShadowingPracticeView: React.FC = () => {
         <JJlptBadge level={(dialogue.jlptLevel || selectedLevel) as 'N5' | 'N4' | 'N3'} size="sm" />
         {!mobile && <div className="flex-auto" />}
         {mobile && <JIconButton icon="menu_book" label="Thông tin bài luyện" onClick={() => setShowContext(true)} />}
-        {mobile && <JIconButton icon="stop_circle" label="Kết thúc bài luyện" onClick={() => setConfirmFinish(true)} />}
+        {mobile && practiceState !== 'completed' && <JIconButton icon="stop_circle" label="Kết thúc bài luyện" onClick={handleFinishDialogue} />}
         <JIconButton icon="tune" label="Cài đặt âm thanh" onClick={() => setIsAudioDeviceModalOpen(true)} />
       </header>
 
@@ -571,17 +570,18 @@ export const LearnerShadowingPracticeView: React.FC = () => {
                             ? currentScore
                             : (sentenceResult ? (sentenceResult.overallScore ?? sentenceResult.accuracyScore) : serverBest);
 
-                          if (activeScore === null || activeScore === undefined) return null;
+                          const displayedScore = activeScore == null ? serverBest : Math.max(activeScore, serverBest ?? activeScore);
+                          if (displayedScore == null) return null;
 
                           return (
                             <span className={`font-bold text-[11px] px-2.5 py-0.5 rounded-full border transition-all duration-300 ${
-                              activeScore >= 80
+                              displayedScore >= 80
                                 ? 'bg-success-soft text-success border-success'
-                                : activeScore >= 65
+                                : displayedScore >= 65
                                 ? 'bg-warning-soft text-warning border-warning-soft'
                                 : 'bg-danger-soft text-danger border-danger-soft'
                             }`}>
-                              {activeScore}%
+                              {displayedScore}%
                             </span>
                           );
                         })()}
@@ -1043,13 +1043,15 @@ export const LearnerShadowingPracticeView: React.FC = () => {
 
                 <ol className="space-y-3">
                   {learnerSentences.map((s, index) => {
-                    const res = sentenceResults.get(s.id);
+                    const local = sentenceResults.get(s.id);
+                    const saved = remoteResult?.sentences.find(row => row.sentenceId === s.id);
+                    const res = saved ?? local;
                     // Điểm và tier do backend tính; không tái tạo ở client.
-                    const tier = res?.evaluationTier;
+                    const tier = saved?.tier ?? local?.evaluationTier;
                     const hasUserRecording = recordedAudioUrls.has(s.id);
                     const isPlayingUser = playingUserAudioSentenceId === s.id;
                     const isPlayingNative = isPlayingAudio && loadingAudioSentenceId === s.id;
-                    const attempts = res?.attemptsCount ?? sentenceAttemptsMap.get(s.id) ?? 0;
+                    const attempts = serverProgress?.sentences.find(row => row.sentenceId === s.id)?.submissionCount ?? local?.attemptsCount ?? 0;
                     const isOpen = openSentenceIds.has(s.id);
                     const detailId = `sentence-detail-${s.id}`;
 
@@ -1192,18 +1194,6 @@ export const LearnerShadowingPracticeView: React.FC = () => {
       </div>
     )}
 
-      {mobile && confirmFinish && practiceState !== 'completed' && (
-        <PracticeConfirmation
-          title="Kết thúc bài Shadowing?"
-          description="Bạn sẽ rời phần luyện và xem tổng kết các câu đã hoàn thành."
-          confirmLabel="Kết thúc bài luyện"
-          onCancel={() => setConfirmFinish(false)}
-          onConfirm={() => {
-            setConfirmFinish(false);
-            void handleFinishDialogue();
-          }}
-        />
-      )}
 
       <RoleSelectionModal
         isOpen={isRoleModalOpen}

@@ -6,7 +6,7 @@ namespace JCAP.Services.Implementations;
 
 public sealed partial class LearnerStudyPlanService
 {
-    private async Task<(Dictionary<DateOnly, int> Seconds, int Streak, List<StudyActivityTotal> Activities)> HabitActivityAsync(
+    private async Task<(Dictionary<DateOnly, int> Seconds, int Streak, List<StudyActivityTotal> Activities, HashSet<DateOnly> MetBudget)> HabitActivityAsync(
         LearnerStudyPlan plan, DateOnly week, DateOnly today, CancellationToken ct)
     {
         var firstDay = LocalDate(plan.CreatedAt);
@@ -28,7 +28,7 @@ public sealed partial class LearnerStudyPlanService
         var quizzes = await db.FlashcardQuizAttempts.AsNoTracking()
             .Where(a => a.UserId == plan.UserId && a.CompletedAt >= from && a.CompletedAt < until)
             .Select(a => new { a.CompletedAt, Count = a.CorrectCount + a.WrongCount }).ToListAsync(ct);
-        foreach (var a in quizzes) Add(LocalDate(a.CompletedAt), "quiz", a.Count, 60);
+        foreach (var a in quizzes) Add(LocalDate(a.CompletedAt), "quiz", a.Count, 30);
 
         var cards = await db.FlashcardReviewLogs.AsNoTracking()
             .Where(r => r.UserId == plan.UserId && r.Session.EndedAt >= from && r.Session.EndedAt < until)
@@ -54,14 +54,26 @@ public sealed partial class LearnerStudyPlanService
 
         var rules = await db.StudyScheduleRules.AsNoTracking().Where(r => r.PlanId == plan.Id)
             .OrderBy(r => r.EffectiveOn).ToListAsync(ct);
+        var metBudget = new HashSet<DateOnly>();
         int streak = 0, index = 0;
+        int missedScheduledDays = 0;
         for (var day = firstDay; day <= today; day = day.AddDays(1))
         {
             while (index + 1 < rules.Count && rules[index + 1].EffectiveOn <= day) index++;
             var rule = rules.ElementAtOrDefault(index);
-            if (totals.GetValueOrDefault(day) >= (rule?.Minutes ?? plan.MinutesPerDay) * 48) streak++;
-            else if (day < today && Preferred(rule?.DayMask ?? plan.WeekdayMask, day)) streak = 0;
+            var minutes = rule?.Minutes ?? plan.MinutesPerDay;
+            if (totals.GetValueOrDefault(day) >= minutes * 60) metBudget.Add(day);
+            if (totals.GetValueOrDefault(day) >= minutes * 48)
+            {
+                streak++;
+                missedScheduledDays = 0;
+            }
+            else if (day < today && Preferred(rule?.DayMask ?? plan.WeekdayMask, day))
+            {
+                missedScheduledDays++;
+                if (missedScheduledDays >= 2) streak = 0;
+            }
         }
-        return (totals.Where(pair => pair.Key >= week && pair.Key < week.AddDays(7)).ToDictionary(p => p.Key, p => p.Value), streak, activities.Values.OrderByDescending(a => a.Seconds).ToList());
+        return (totals.Where(pair => pair.Key >= week && pair.Key < week.AddDays(7)).ToDictionary(p => p.Key, p => p.Value), streak, activities.Values.OrderByDescending(a => a.Seconds).ToList(), metBudget);
     }
 }

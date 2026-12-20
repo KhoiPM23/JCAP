@@ -323,7 +323,7 @@ namespace JCAP.Services.Implementations
             StartFlashcardSessionRequestDto request)
         {
             if (string.Equals(request.SourceType, FlashcardSessionSource.Recommendation, StringComparison.OrdinalIgnoreCase))
-                return await WithReviewLockAsync(userId, () => StartRecommendedSessionAsync(userId, request.DailyMode));
+                return await WithReviewLockAsync(userId, () => StartRecommendedSessionAsync(userId, request.DailyMode, request.StudyTaskId));
 
             var nowUtc = DateTime.UtcNow;
             var quota = await BuildQuotaDtoAsync(userId, nowUtc);
@@ -1489,6 +1489,7 @@ namespace JCAP.Services.Implementations
             return new FlashcardSessionHistoryItemDto
             {
                 SessionId = s.Id,
+                StudyTaskId = s.StudyTaskId,
                 SourceType = s.SourceType,
                 TopicId = s.TopicId,
                 SetTitle = s.SetTitleSnapshot,

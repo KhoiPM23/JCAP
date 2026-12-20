@@ -22,7 +22,7 @@ namespace JCAP.Services.Interfaces
             string contentType);
 
         Task<List<FlashcardCardItemDto>> GetRecommendedQuizCardsAsync(string userId, CancellationToken cancellationToken, string? focusKey = null,
-            IReadOnlyCollection<string>? selectedKeys = null, string? dailyMode = null);
+            IReadOnlyCollection<string>? selectedKeys = null, string? dailyMode = null, Guid? studyTaskId = null);
 
         Task<ApiResponse<FlashcardSessionDto>> StartSessionAsync(
             string userId,

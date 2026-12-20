@@ -8,6 +8,7 @@ import type {
   ShadowingPracticeSessionRecord,
   ShadowingAudioEvaluationResult,
   ShadowingServerProgress,
+  ShadowingSessionSummary,
   StartShadowingProgressPayload,
   FuriganaSegment,
   ShadowingRecommendation,
@@ -262,6 +263,21 @@ class ShadowingService {
   /** Phiên đang luyện gần nhất (cho "Tiếp tục"); data = null nếu không có. */
   public getLatestProgress(): Promise<ApiResponse<ShadowingServerProgress | null>> {
     return this.progressRequest('/api/shadowing/progress/latest', { method: 'GET' }, 'Không tải được phiên đang luyện.');
+  }
+
+  public async waitForProgress(id: string, after: number, signal: AbortSignal) {
+    const response = await fetch(resolveApiUrl(`/api/shadowing/progress/${encodeURIComponent(id)}/updates?after=${after}`), {
+      headers: this.getHeaders(), signal, cache: 'no-store',
+    });
+    if (response.status === 204) return null;
+    if ([401, 403, 404].includes(response.status)) return 'closed' as const;
+    if (!response.ok) throw new Error('Không tải được tiến độ.');
+    return await response.json() as { version: number; progress: ShadowingServerProgress };
+  }
+
+  public getSavedSession(id: string, signal: AbortSignal) {
+    return this.progressRequest<{ summary: ShadowingSessionSummary; session: ShadowingPracticeSessionRecord }>(
+      `/api/shadowing/history/${encodeURIComponent(id)}`, { method: 'GET', signal }, 'Không tải được buổi luyện.');
   }
 
   /** Cập nhật vị trí câu đang luyện. */

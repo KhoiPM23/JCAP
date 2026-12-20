@@ -70,7 +70,7 @@ public sealed record StudyPlanTaskDto(
     string? CompletionSource,
     string? ResultPath,
     int? Score,
-    List<StudyTaskChangeDto> Changes, DateOnly? AutoMovedFrom = null, bool ContentUnavailable = false);
+    List<StudyTaskChangeDto> Changes, DateOnly? AutoMovedFrom = null, bool ContentUnavailable = false, bool HasAssignedDeck = false);
 
 public sealed record StudyTaskChangeDto(string Action, string Detail, DateTime ChangedAt);
 

@@ -55,6 +55,7 @@ public sealed partial class LearnerStudyPlanService
 
     private static bool Matches(LearnerStudyTask task, ActivityEvidence activity)
     {
+        if ((task.CardKeys != null || activity.StudyTaskId != null) && task.Id != activity.StudyTaskId) return false;
         if (task.Kind != activity.Kind)
             return false;
         if (task.ContentId.HasValue && task.ContentId != activity.ContentId)
@@ -72,9 +73,9 @@ public sealed partial class LearnerStudyPlanService
             var attempts = await db.FlashcardQuizAttempts.AsNoTracking()
                 .Where(item => item.UserId == userId && item.CompletedAt >= from && item.CompletedAt < until
                     && (item.CorrectCount > 0 || item.WrongCount > 0))
-                .Select(item => new { item.Id, item.TopicId, item.ScorePercent, item.CompletedAt }).ToListAsync(ct);
+                .Select(item => new { item.Id, item.TopicId, item.StudyTaskId, item.ScorePercent, item.CompletedAt }).ToListAsync(ct);
             evidence.AddRange(attempts.Select(item =>
-                new ActivityEvidence($"quiz:{item.Id}", "quiz", item.TopicId, null, item.ScorePercent, Utc(item.CompletedAt))));
+                new ActivityEvidence($"quiz:{item.Id}", "quiz", item.TopicId, null, item.ScorePercent, Utc(item.CompletedAt), item.StudyTaskId)));
         }
 
         if (kinds.Contains("flashcard"))
@@ -82,9 +83,9 @@ public sealed partial class LearnerStudyPlanService
             var sessions = await db.FlashcardStudySessions.AsNoTracking()
                 .Where(item => item.UserId == userId && !item.IsExtraPractice && item.EndedAt >= from && item.EndedAt < until
                     && (item.GoodCount > 0 || item.EasyCount > 0 || item.AgainCount > 0))
-                .Select(item => new { item.Id, item.TopicId, item.EndedAt }).ToListAsync(ct);
+                .Select(item => new { item.Id, item.TopicId, item.StudyTaskId, item.EndedAt }).ToListAsync(ct);
             evidence.AddRange(sessions.Select(item =>
-                new ActivityEvidence($"flashcard:{item.Id}", "flashcard", item.TopicId, null, null, Utc(item.EndedAt!.Value))));
+                new ActivityEvidence($"flashcard:{item.Id}", "flashcard", item.TopicId, null, null, Utc(item.EndedAt!.Value), item.StudyTaskId)));
         }
 
         if (kinds.Contains("vocabulary") || kinds.Contains("grammar"))
@@ -167,10 +168,12 @@ public sealed partial class LearnerStudyPlanService
             .Where(task => db.LearnerStudyWeeks.Any(entry => entry.Id == task.WeekId && entry.PlanId == plan.Id
                 && entry.StartsOn == requested.AddDays(-7)) && task.CompletedAt != null && task.Score != null)
             .Select(task => new { task.Kind, Score = task.Score!.Value }).ToListAsync(ct);
-        var previousMissed = requested == currentWeek ? await db.LearnerStudyTasks.AsNoTracking()
+        var previousMissedDates = requested == currentWeek ? await db.LearnerStudyTasks.AsNoTracking()
             .Where(t => t.CompletedAt == null && t.SkippedAt == null && !t.Changes.Any(c => c.Action == CarriedOutAction)
                 && db.LearnerStudyWeeks.Any(w => w.Id == t.WeekId && w.PlanId == plan.Id && w.StartsOn == requested.AddDays(-7)))
-            .Select(t => t.OriginallyScheduledOn).Distinct().CountAsync(ct) : 0;
+            .Select(t => t.OriginallyScheduledOn).Distinct().ToListAsync(ct) : [];
+        var (seconds, streak, activities, metBudget) = await HabitActivityAsync(plan, requested, today, ct);
+        int previousMissed = previousMissedDates.Count(d => !metBudget.Contains(d));
         var previousScores = previous.GroupBy(task => task.Kind)
             .ToDictionary(group => group.Key, group => Math.Round(group.Average(task => task.Score), 1));
         var byDate = week.Tasks.ToLookup(task => task.ScheduledOn);
@@ -179,7 +182,7 @@ public sealed partial class LearnerStudyPlanService
                 byDate[date].OrderBy(task => task.Kind, StringComparer.Ordinal).ThenBy(task => task.Id)
                     .Select(task => ToTaskDto(task, today)).ToList()))
             .ToList();
-        var (seconds, streak, activities) = await HabitActivityAsync(plan, requested, today, ct);
+
         return new(today, currentWeek, preferences, available,
             new(requested, requested == currentWeek, days, Summarize(week.Tasks, previousScores),
                 requested == currentWeek ? GetAdjustments(plan, week, today) : [], previousMissed), plan.TargetLevel, streak, seconds, activities);
@@ -202,7 +205,7 @@ public sealed partial class LearnerStudyPlanService
                 : IsCarriedOver(task) ? "carried" : task.ScheduledOn < today ? "overdue" : "planned",
             task.CompletedAt is { } completed ? Utc(completed) : null, source?[0], resultPath, task.Score,
             task.Changes.OrderByDescending(change => change.ChangedAt).ThenBy(change => change.Id)
-                .Select(change => new StudyTaskChangeDto(change.Action, change.Detail, Utc(change.ChangedAt))).ToList(), task.AutoMovedFrom, task.Reason == CatalogUnavailableReason);
+                .Select(change => new StudyTaskChangeDto(change.Action, change.Detail, Utc(change.ChangedAt))).ToList(), task.AutoMovedFrom, task.Reason == CatalogUnavailableReason, task.CardKeys != null);
     }
 
     private static StudyPlanWeekSummary Summarize(List<LearnerStudyTask> tasks, Dictionary<string, double> previousScores)
@@ -228,5 +231,5 @@ public sealed partial class LearnerStudyPlanService
 
     private static DateTime Utc(DateTime value) => DateTime.SpecifyKind(value, DateTimeKind.Utc);
 
-    private sealed record ActivityEvidence(string Key, string Kind, int? ContentId, string? Level, int? Score, DateTime At);
+    private sealed record ActivityEvidence(string Key, string Kind, int? ContentId, string? Level, int? Score, DateTime At, Guid? StudyTaskId = null);
 }

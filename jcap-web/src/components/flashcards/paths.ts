@@ -51,8 +51,9 @@ export function bookUrl(at: { level?: string; type?: string; topic?: SetRef } = 
 
 export function resumeSessionUrl(item: FlashcardSessionHistoryItem): string {
   if (item.sourceType === 'Recommendation') {
+    if (item.studyTaskId) return RECOMMENDATION_STUDY_URL + '?resume=1&from=plan&task=' + encodeURIComponent(item.studyTaskId);
     const mode = item.setTitle.endsWith(' · Thử thách') ? 'challenge' : item.setTitle.endsWith(' · Củng cố') ? 'consolidate' : null;
-    return mode ? RECOMMENDATION_STUDY_URL + '?dailyMode=' + mode : RECOMMENDATION_STUDY_URL;
+    return RECOMMENDATION_STUDY_URL + '?resume=1' + (mode ? '&dailyMode=' + mode : '');
   }
   const ct = item.contentType?.toLowerCase() || 'vocabulary';
   if (item.sourceType === 'DueReview') {
@@ -67,7 +68,7 @@ export function resumeSessionUrl(item: FlashcardSessionHistoryItem): string {
 }
 
 export function retakeUrl(item: FlashcardQuizHistoryItem): string {
-  if (item.sourceType === 'Recommendation') return RECOMMENDATION_TEST_URL;
+  if (item.sourceType === 'Recommendation') return bookUrl();
   const ct = item.contentType?.toLowerCase() === 'grammar' ? 'grammar' : 'vocabulary';
   if (item.sourceType === 'Bookmark' || !item.topicId) return `/flashcards/test/bookmarks/${ct}?source=bookmark`;
   return `/flashcards/test/${item.topicId}/${ct}`;

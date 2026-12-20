@@ -21,6 +21,7 @@ namespace JCAP.DTOs.Flashcard
     public class SubmitFlashcardQuizAttemptRequestDto
     {
         public string SourceType { get; set; } = "TopicSet"; // "TopicSet" | "Bookmark" | "Recommendation"
+        public Guid? StudyTaskId { get; set; }
         public Guid? ClientSubmissionId { get; set; }
         public int? TopicId { get; set; }
         public string ContentType { get; set; } = "Vocabulary"; // "Vocabulary" | "Grammar" | "Mixed"

@@ -9,6 +9,7 @@ import { cleanPedagogicMeaning } from '../../utils/japaneseSanitizer';
 import { resolveMediaUrl, resolveApiUrl } from '../../utils/apiBase';
 import { TargetIcon, BarChartIcon, SparkIcon, BookmarkIcon, ArrowRightIcon, VolumeIcon, CompassIcon } from '../common/Icons';
 import type { LearnerIntelligenceProfileDto } from '../../types/roleplay';
+import type { BookmarkItem } from '../../types/flashcard';
 import type { ScenarioListItem } from '../../types/scenarioDetails';
 import type { AdaptiveContextSummary } from '../../utils/roleplayResultHelpers';
 
@@ -122,35 +123,23 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
   const [deckFilter, setDeckFilter] = useState<'all' | 'due' | 'vocab' | 'grammar'>('all');
   const [deckPage, setDeckPage] = useState<number>(1);
   const DECK_PAGE_SIZE = 3;
-  const [savedItems, setSavedItems] = useState<Set<string>>(new Set());
+  const [bookmarks, setBookmarks] = useState<BookmarkItem[]>([]);
+  const savedItems = useMemo(() => new Set(bookmarks.map(item =>
+    `${item.itemType === 'Grammar' ? 'grammar' : 'vocab'}:${item.frontText}`)), [bookmarks]);
+  const bookmarkPending = React.useRef(new Set<string>());
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   useEffect(() => {
     let isCurrent = true;
 
-    // Đọc ngay từ localStorage "jcap_saved_flashcards" để các từ đã lưu lập tức sáng màu Bookmark
-    const syncSavedFromStorage = () => {
-      try {
-        const rawLocal = localStorage.getItem('jcap_saved_flashcards');
-        if (rawLocal) {
-          const parsed = JSON.parse(rawLocal);
-          if (Array.isArray(parsed)) {
-            const loadedKeys = new Set<string>();
-            parsed.forEach((it: any) => {
-              const type = (it.type === 'grammar' || it.itemType === 'grammar' || it.pattern) ? 'grammar' : 'vocab';
-              const word = it.word || it.pattern || it.frontText;
-              if (word) loadedKeys.add(`${type}:${word}`);
-            });
-            setSavedItems(loadedKeys);
-          }
-        }
-      } catch {}
+    let bookmarkRequest = 0;
+    const handleBookmarksChanged = async () => {
+      const request = ++bookmarkRequest;
+      const response = await flashcardService.getBookmarks();
+      if (isCurrent && request === bookmarkRequest && response.success && response.data)
+        setBookmarks(response.data.items.filter(item => item.isAvailable));
     };
-    syncSavedFromStorage();
-
-    const handleBookmarksChanged = () => {
-      syncSavedFromStorage();
-    };
+    void handleBookmarksChanged();
     window.addEventListener('jcap_bookmarks_updated', handleBookmarksChanged);
 
     const fetchProfileAndScenarios = async () => {
@@ -583,7 +572,7 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
     };
 
     const backendRecs = adaptiveContext?.recommendedScenarios;
-    if (backendRecs && backendRecs.length > 0) {
+    if (backendRecs) {
       const mapped = backendRecs
         .map((rec) => {
           const scn = availableScenarios.find((s) => s.id === rec.scenarioId);
@@ -618,9 +607,7 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
         })
         .filter((item): item is NonNullable<typeof item> => item !== null);
 
-      if (mapped.length > 0) {
-        return mapped;
-      }
+      return mapped;
     }
 
     const sortedWeakest = [...radarAxes].sort((a, b) => a.normalizedScore - b.normalizedScore);
@@ -725,32 +712,18 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
   const allDeckItems = useMemo(() => {
     const rawList: any[] = profile?.dueReviewItems ? [...profile.dueReviewItems] : [];
 
-    // Bổ sung các thẻ học viên đã bookmark từ localStorage "jcap_saved_flashcards"
-    try {
-      const rawSaved = localStorage.getItem('jcap_saved_flashcards');
-      if (rawSaved) {
-        const parsedList = JSON.parse(rawSaved);
-        if (Array.isArray(parsedList)) {
-          parsedList.forEach((bm: any) => {
-            const word = bm.word || bm.pattern || bm.frontText;
-            if (word && !rawList.some((it) => it.skillName && it.skillName.includes(word))) {
-              const isVocab = bm.type === 'vocab' || bm.word;
-              rawList.unshift({
-                skillCode: `SAVED_${Date.now()}_${word}`,
-                skillName: isVocab ? `Từ vựng: ${word} (${bm.meaning || 'Đã lưu vào Flashcard'})` : `Ngữ pháp: ${word} (${bm.meaning || 'Đã lưu vào Flashcard'})`,
-                category: isVocab ? 'Vocabulary' : 'Grammar',
-                stability: 1.8,
-                difficulty: 5.0,
-                repetitions: 1,
-                lapses: 0,
-                isDueForReview: true,
-                nextRecommendedReviewUtc: new Date().toISOString(),
-              });
-            }
-          });
-        }
-      }
-    } catch {}
+    for (const item of bookmarks) {
+      const type = item.itemType === 'Grammar' ? 'grammar' : 'vocab';
+      if (rawList.some(m => {
+        const parsed = parseSkillItem(m.skillName || '');
+        return parsed.type === type && parsed.japanese === item.frontText;
+      })) continue;
+      rawList.push({
+        skillCode: `SAVED_${item.itemType}_${item.itemId}`,
+        skillName: `${type === 'vocab' ? 'Từ vựng' : 'Ngữ pháp'}: ${item.frontText} (${item.meaning})`,
+        category: item.itemType, isDueForReview: item.srsState === 'Due' || item.srsState === 'New',
+      });
+    }
 
     return rawList.map((item, idx) => {
       const parsed = parseSkillItem(item.skillName || '');
@@ -770,7 +743,7 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
         parsed,
       };
     });
-  }, [profile?.dueReviewItems]);
+  }, [profile?.dueReviewItems, bookmarks]);
 
   // Bộ lọc FSRS
   const filteredReviewItems = useMemo(() => {
@@ -792,64 +765,26 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
     };
   }, [allDeckItems]);
 
-  const handleBookmarkSkillItem = async (parsed: ParsedSkillItem, idx: number) => {
+  const handleBookmarkSkillItem = async (parsed: ParsedSkillItem) => {
     const key = `${parsed.type}:${parsed.japanese}`;
     const isVocab = parsed.type === 'vocab';
-    const wasSaved = savedItems.has(key);
-
-    // Lưu ngay vào localStorage cache để đảm bảo vào Flashcard Bookmarks luôn thấy tức thì 100%
+    if (bookmarkPending.current.has(key)) return;
+    bookmarkPending.current.add(key);
     try {
-      const rawLocal = localStorage.getItem('jcap_saved_flashcards');
-      let localList: any[] = [];
-      try { localList = rawLocal ? JSON.parse(rawLocal) : []; } catch {}
-      if (!Array.isArray(localList)) localList = [];
-      const existsIndex = localList.findIndex((it: any) => (
-        (it.word && it.word.trim().toLowerCase() === parsed.japanese.trim().toLowerCase()) ||
-        (it.pattern && it.pattern.trim().toLowerCase() === parsed.japanese.trim().toLowerCase()) ||
-        (it.frontText && it.frontText.trim().toLowerCase() === parsed.japanese.trim().toLowerCase())
-      ));
-      if (wasSaved && existsIndex >= 0) {
-        localList.splice(existsIndex, 1);
-      } else if (!wasSaved && existsIndex < 0) {
-        localList.push({
-          id: Date.now(),
-          type: parsed.type,
-          word: isVocab ? parsed.japanese : undefined,
-          pattern: !isVocab ? parsed.japanese : undefined,
-          meaning: parsed.vietnamese,
-          jlptLevel: localStorage.getItem('jcap_level') || 'N5',
-          savedAt: new Date().toISOString(),
-        });
-      }
-      localStorage.setItem('jcap_saved_flashcards', JSON.stringify(localList));
-    } catch {}
-
-    setSavedItems((prev) => {
-      const next = new Set(prev);
-      if (wasSaved) next.delete(key);
-      else next.add(key);
-      return next;
-    });
-
-    window.dispatchEvent(new CustomEvent('jcap_bookmarks_updated'));
-    window.dispatchEvent(new CustomEvent('jcap_profile_updated'));
-
-    if (!wasSaved) {
-      setToastMsg(`Đã đồng bộ 「${parsed.japanese}」 vào Kho Flashcard Đã Lưu!`);
-    } else {
-      setToastMsg(`Đã bỏ lưu 「${parsed.japanese}」 khỏi Flashcard.`);
+      const existing = bookmarks.find(item => item.frontText === parsed.japanese &&
+        item.itemType === (isVocab ? 'Vocabulary' : 'Grammar'));
+      const response = await flashcardService.toggleBookmark(
+        isVocab ? 'Vocabulary' : 'Grammar', existing?.itemId ?? 0,
+        isVocab ? { word: parsed.japanese, meaning: parsed.vietnamese } : { pattern: parsed.japanese, meaning: parsed.vietnamese });
+      if (response.success && response.data) {
+        setToastMsg(response.data.isBookmarked ? `Đã lưu 「${parsed.japanese}」 vào Flashcard.` : `Đã bỏ lưu 「${parsed.japanese}」.`);
+        window.dispatchEvent(new CustomEvent('jcap_bookmarks_updated'));
+        window.dispatchEvent(new CustomEvent('jcap_profile_updated'));
+      } else setToastMsg(response.message || 'Chưa cập nhật được thẻ đã lưu.');
+    } finally {
+      bookmarkPending.current.delete(key);
+      setTimeout(() => setToastMsg(null), 2800);
     }
-    setTimeout(() => setToastMsg(null), 2800);
-
-    try {
-      await flashcardService.toggleBookmark(
-        isVocab ? 'Vocabulary' : 'Grammar',
-        0,
-        isVocab
-          ? { word: parsed.japanese, meaning: parsed.vietnamese, jlptLevel: localStorage.getItem('jcap_level') || 'N5' }
-          : { pattern: parsed.japanese, meaning: parsed.vietnamese, jlptLevel: localStorage.getItem('jcap_level') || 'N5' }
-      );
-    } catch {}
   };
 
   const handleTriggerAxisDrill = (axis: RadarAxisConfig) => {
@@ -1682,9 +1617,141 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
           </div>
         </div>
 
-        {/* ===================================================================== */}
-        {/* 3. TỪ VỰNG & MẪU CÂU CẦN ÔN                                           */}
-        {/* ===================================================================== */}
+        {adaptiveRecommendations.length > 0 && (
+          <section aria-label="Tình huống hội thoại gợi ý" className="pt-6 border-t border-[var(--line)]">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--ai)] text-white">
+                <CompassIcon className="h-5 w-5" />
+              </span>
+              <h4 className="text-base font-bold text-[var(--sumi)]">Tình huống hội thoại gợi ý</h4>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
+              {adaptiveRecommendations.map((item) => (
+                <div
+                  key={item.id}
+                  className={`relative overflow-hidden flex flex-col justify-between rounded-3xl p-5 transition-all duration-300 h-full ${
+                    item.isTopPick
+                      ? 'border-2 border-amber-400 bg-gradient-to-b from-amber-50/70 via-white to-amber-50/20 shadow-lg shadow-amber-500/10 ring-2 ring-amber-400/20'
+                      : 'border border-[var(--line)] bg-white hover:border-[var(--line-strong)] hover:shadow-md shadow-2xs'
+                  }`}
+                >
+                  <div className="flex flex-col flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-[var(--line)]/60">
+                      <span
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap select-none ${
+                          item.isTopPick
+                            ? 'bg-amber-100 text-amber-950 border border-amber-300'
+                            : 'bg-slate-100 text-slate-700 border border-slate-200'
+                        }`}
+                      >
+                        {item.tag}
+                      </span>
+
+                      <div
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold font-mono whitespace-nowrap select-none shrink-0 ${
+                          item.isTopPick
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-sky-50 text-sky-800 border border-sky-200'
+                        }`}
+                        title={`Mức độ phù hợp: ${item.matchScore}%`}
+                      >
+                        <span className="font-black text-xs leading-none">{item.matchScore}%</span>
+                        <span className="text-[10px] font-sans font-medium opacity-90">phù hợp</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3 mb-3 min-w-0">
+                      <span className="inline-flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-2xl bg-slate-100 border border-[var(--line)] text-[var(--ai)] shadow-2xs shrink-0">
+                        {item.thumbnail ? (
+                          <img src={item.thumbnail} alt="" className="h-full w-full object-cover" />
+                        ) : (
+                          <TargetIcon className="w-5 h-5 text-[var(--ai)]" />
+                        )}
+                      </span>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5 mb-1 flex-wrap">
+                          {item.supportedJLPTLevels.map((lv) => (
+                            <span
+                              key={lv}
+                              className="px-1.5 py-0.5 rounded-md bg-[var(--ai-soft)] text-[var(--ai)] text-[10px] font-extrabold font-mono border border-[var(--ai)]/20 uppercase"
+                            >
+                              {lv}
+                            </span>
+                          ))}
+                          {item.topicName && (
+                            <span className="text-[11px] font-medium text-[var(--sumi-muted)] truncate">
+                              · {item.topicName}
+                            </span>
+                          )}
+                        </div>
+                        <h4 className="text-[15px] font-bold text-[var(--sumi)] leading-snug line-clamp-2 min-h-[2.6rem] break-words">
+                          {item.title}
+                        </h4>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-[var(--sumi-muted)] leading-relaxed line-clamp-2 min-h-[2.3rem] break-words mb-3">
+                      {item.description}
+                    </p>
+
+                    <div className="rounded-2xl bg-[var(--paper-100)] px-3 py-2.5 border border-[var(--line)]/70 text-xs mb-4 min-h-[3.6rem] flex flex-col justify-center min-w-0">
+                      <p className="text-[var(--sumi-muted)] leading-snug text-[11px] line-clamp-2 break-words">
+                        <strong className="text-[var(--sumi)]">Trọng tâm: </strong>
+                        {item.actionReason}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-3 border-t border-[var(--line)]/80 mt-auto">
+                    <Link
+                      to={`/scenarios/${item.id}?level=${encodeURIComponent(item.recommendedLevel)}`}
+                      className={`w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition active:scale-95 shadow-sm ${
+                        item.isTopPick
+                          ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                          : 'bg-[var(--ai)] hover:bg-[var(--ai-hover)] text-white'
+                      }`}
+                    >
+                      <span>Luyện tình huống này</span>
+                      <span className="text-sm">➔</span>
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {(adaptiveRecommendations.length > 0 || !!adaptiveContext?.recommendedShadowings?.length) && (
+          <section aria-labelledby="profile-shadowing-title" className="pt-6 border-t border-[var(--line)]">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-teal-50 text-teal-800">
+                <VolumeIcon className="h-5 w-5" />
+              </span>
+              <h4 id="profile-shadowing-title" className="text-base font-bold text-[var(--sumi)]">Bài Shadowing gợi ý</h4>
+            </div>
+            {adaptiveContext?.recommendedShadowings?.length ? (
+              <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+                {adaptiveContext.recommendedShadowings.slice(0, 3).map(item => (
+                  <li key={item.dialogueId} className="min-w-0">
+                    <Link to={'/shadowing/dialogues/' + item.dialogueId}
+                      className="group flex h-full flex-col gap-3 rounded-3xl border border-[var(--line)] bg-white p-5 shadow-2xs transition hover:border-[var(--line-strong)] hover:shadow-md focus-visible:outline-2 focus-visible:outline-teal-700">
+                      <span className="self-start rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-xs font-bold text-teal-800">
+                        {item.matchScore}% phù hợp
+                      </span>
+                      <h5 className="break-words text-[15px] font-bold leading-snug text-[var(--sumi)]">{item.title || 'Bài luyện Shadowing'}</h5>
+                      {item.reasonVi && <p className="rounded-2xl border border-[var(--line)]/70 bg-[var(--paper-100)] px-3 py-2.5 text-xs leading-relaxed text-[var(--sumi-muted)]">{item.reasonVi}</p>}
+                      <span className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-teal-800 px-4 py-2.5 text-xs font-bold text-white group-hover:bg-teal-900">
+                        Xem bài Shadowing <ArrowRightIcon className="h-4 w-4" />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="text-sm text-[var(--sumi-muted)]">Chưa có bài Shadowing được gợi ý.</p>}
+          </section>
+        )}
+
         {allDeckItems.length > 0 ? (
           <div className="pt-6 border-t border-[var(--line)]">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
@@ -1693,7 +1760,7 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
                   <BookmarkIcon className="w-4 h-4 text-[var(--ai)] mt-0.5 shrink-0" />
                   <div className="flex items-center gap-2 flex-wrap">
                     <h4 className="text-sm font-extrabold uppercase tracking-wider text-[var(--sumi)]">
-                      Từ vựng &amp; Mẫu câu cần ôn
+                      Từ vựng &amp; ngữ pháp cần ôn
                     </h4>
                     <span className="rounded-full bg-[var(--ai-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--ai)] whitespace-nowrap">
                       {deckStats.total} mục
@@ -1708,7 +1775,7 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
               </div>
 
               <div className="flex flex-wrap items-center gap-2 shrink-0">
-                <div className="inline-flex rounded-xl border border-[var(--line)] bg-[var(--paper-100)] p-1 text-[11px] font-bold">
+                <div className="inline-flex flex-wrap rounded-xl border border-[var(--line)] bg-[var(--paper-100)] p-1 text-[11px] font-bold">
                   {[
                     { key: 'all', label: `Tất cả (${deckStats.total})` },
                     { key: 'due', label: `Cần củng cố (${deckStats.dueCount})` },
@@ -1842,7 +1909,7 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
 
                           <button
                             type="button"
-                            onClick={() => void handleBookmarkSkillItem(parsed, idx)}
+                            onClick={() => void handleBookmarkSkillItem(parsed)}
                             className={`inline-flex h-8 w-8 items-center justify-center rounded-xl border text-xs font-bold transition active:scale-90 cursor-pointer ${
                               isSaved
                                 ? 'border-amber-300 bg-amber-50 text-amber-700'
@@ -1912,7 +1979,7 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
             <div className="rounded-2xl border border-dashed border-[var(--line-strong)] bg-[var(--paper-100)]/60 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
                 <h4 className="text-xs font-extrabold uppercase tracking-wider text-[var(--sumi)]">
-                  Từ vựng &amp; Mẫu câu cần ôn
+                  Từ vựng &amp; ngữ pháp cần ôn
                 </h4>
                 <p className="text-xs text-[var(--sumi-muted)] mt-1">
                   Từ vựng và mẫu câu cần củng cố sau mỗi phiên sẽ tự động lưu tại đây.
@@ -1925,148 +1992,6 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
                 <BookmarkIcon className="w-3.5 h-3.5" />
                 <span>Mở thẻ đã lưu</span>
               </Link>
-            </div>
-          </div>
-        )}
-
-        {/* ===================================================================== */}
-        {/* 4. GỢI Ý LUYỆN TẬP TIẾP THEO (CHỐNG TRÀN & CỐ ĐỊNH CHIỀU CAO)         */}
-        {/* ===================================================================== */}
-        {(adaptiveRecommendations.length > 0 || !!adaptiveContext?.recommendedShadowings?.length) && (
-          <div className="pt-6 border-t border-[var(--line)]">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[var(--ai)] text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <CompassIcon className="w-5 h-5 text-white" />
-                </div>
-                <div className="min-w-0">
-                  <h4 className="text-base font-bold text-[var(--sumi)]">
-                    Gợi ý luyện tập tiếp theo
-                  </h4>
-                  <p className="mt-0.5 text-xs text-[var(--sumi-muted)] leading-relaxed">
-                    Hội thoại và Shadowing phù hợp với năng lực hiện tại.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                <Link
-                  to="/flashcards/bookmarks"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 text-xs font-bold text-amber-900 shadow-2xs transition active:scale-95"
-                >
-                  <BookmarkIcon className="w-3.5 h-3.5 text-amber-700" />
-                  <span>Thẻ đã lưu</span>
-                </Link>
-                <Link
-                  to="/shadowing"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 px-3.5 py-2 text-xs font-bold text-teal-800 shadow-2xs transition active:scale-95"
-                >
-                  <SparkIcon className="w-3.5 h-3.5 text-teal-700" />
-                  <span>Luyện Shadowing</span>
-                </Link>
-              </div>
-            </div>
-
-            {!!adaptiveContext?.recommendedShadowings?.length && <ul className="mb-4 grid gap-2">
-              {adaptiveContext.recommendedShadowings.slice(0, 3).map(item => <li key={item.dialogueId}>
-                <Link className="block rounded-xl border border-teal-200 bg-teal-50 p-3 text-teal-900" to={'/shadowing/dialogues/' + item.dialogueId}>
-                  <strong>Shadowing · {item.title}</strong> · {item.reasonVi}
-                </Link>
-              </li>)}
-            </ul>}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-              {adaptiveRecommendations.map((item) => (
-                <div
-                  key={item.id}
-                  className={`relative overflow-hidden flex flex-col justify-between rounded-3xl p-5 transition-all duration-300 h-full ${
-                    item.isTopPick
-                      ? 'border-2 border-amber-400 bg-gradient-to-b from-amber-50/70 via-white to-amber-50/20 shadow-lg shadow-amber-500/10 ring-2 ring-amber-400/20'
-                      : 'border border-[var(--line)] bg-white hover:border-[var(--line-strong)] hover:shadow-md shadow-2xs'
-                  }`}
-                >
-                  <div className="flex flex-col flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-[var(--line)]/60">
-                      <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap select-none ${
-                          item.isTopPick
-                            ? 'bg-amber-100 text-amber-950 border border-amber-300'
-                            : 'bg-slate-100 text-slate-700 border border-slate-200'
-                        }`}
-                      >
-                        {item.tag}
-                      </span>
-
-                      <div
-                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold font-mono whitespace-nowrap select-none shrink-0 ${
-                          item.isTopPick
-                            ? 'bg-emerald-600 text-white'
-                            : 'bg-sky-50 text-sky-800 border border-sky-200'
-                        }`}
-                        title={`Mức độ phù hợp: ${item.matchScore}%`}
-                      >
-                        <span className="font-black text-xs leading-none">{item.matchScore}%</span>
-                        <span className="text-[10px] font-sans font-medium opacity-90">phù hợp</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3 mb-3 min-w-0">
-                      <span className="inline-flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-2xl bg-slate-100 border border-[var(--line)] text-[var(--ai)] shadow-2xs shrink-0">
-                        {item.thumbnail ? (
-                          <img src={item.thumbnail} alt="" className="h-full w-full object-cover" />
-                        ) : (
-                          <TargetIcon className="w-5 h-5 text-[var(--ai)]" />
-                        )}
-                      </span>
-
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-                          {item.supportedJLPTLevels.map((lv) => (
-                            <span
-                              key={lv}
-                              className="px-1.5 py-0.5 rounded-md bg-[var(--ai-soft)] text-[var(--ai)] text-[10px] font-extrabold font-mono border border-[var(--ai)]/20 uppercase"
-                            >
-                              {lv}
-                            </span>
-                          ))}
-                          {item.topicName && (
-                            <span className="text-[11px] font-medium text-[var(--sumi-muted)] truncate">
-                              · {item.topicName}
-                            </span>
-                          )}
-                        </div>
-                        <h4 className="text-[15px] font-bold text-[var(--sumi)] leading-snug line-clamp-2 min-h-[2.6rem] break-words">
-                          {item.title}
-                        </h4>
-                      </div>
-                    </div>
-
-                    <p className="text-xs text-[var(--sumi-muted)] leading-relaxed line-clamp-2 min-h-[2.3rem] break-words mb-3">
-                      {item.description}
-                    </p>
-
-                    <div className="rounded-2xl bg-[var(--paper-100)] px-3 py-2.5 border border-[var(--line)]/70 text-xs mb-4 min-h-[3.6rem] flex flex-col justify-center min-w-0">
-                      <p className="text-[var(--sumi-muted)] leading-snug text-[11px] line-clamp-2 break-words">
-                        <strong className="text-[var(--sumi)]">Trọng tâm: </strong>
-                        {item.actionReason}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="pt-3 border-t border-[var(--line)]/80 mt-auto">
-                    <Link
-                      to={`/scenarios/${item.id}?level=${encodeURIComponent(item.recommendedLevel)}`}
-                      className={`w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition active:scale-95 shadow-sm ${
-                        item.isTopPick
-                          ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                          : 'bg-[var(--ai)] hover:bg-[var(--ai-hover)] text-white'
-                      }`}
-                    >
-                      <span>Luyện tình huống này</span>
-                      <span className="text-sm">➔</span>
-                    </Link>
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         )}

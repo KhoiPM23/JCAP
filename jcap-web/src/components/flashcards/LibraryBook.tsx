@@ -301,7 +301,9 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
         count={list.length}
         detail={details[currentKey]}
         turnClass={turn ? `turn-${turn.dir}${turn.n}` : ''}
+        previousTitle={list[(index - 1 + list.length) % list.length].topicTitle}
         nextTitle={list[(index + 1) % list.length].topicTitle}
+        onPrevious={() => step(-1)}
         onNext={() => step(1)}
         onRetry={() => void loadDetail(currentKey, String(current.topicId), current.contentType, true)}
         onCards={() => navigate(cardsUrl(ref(current)) + (type === 'all' ? '' : `?loai=${type}`), { replace: true })}
@@ -318,7 +320,6 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
     <FlashcardBook
       search={{ value: query, onChange: setQuery }}
       tabs={tabs}
-      turnBack={canTurn ? { label: `Lật về trang trước: ${list[(index - 1 + list.length) % list.length].topicTitle}`, onClick: () => step(-1) } : undefined}
       left={
         status === 'loading' ? (
           <PageSkeleton label="" side="l" />
@@ -358,8 +359,8 @@ export const LibraryBook: React.FC<{ route: Extract<BookRoute, { kind: 'book' | 
             current={index}
             tocOpen={toc}
             type={type}
-            onToc={() => {
-              setToc((t) => !t);
+            onView={(showList) => {
+              setToc(showList);
               if (route.kind === 'cards') navigate(bookUrl({ level, type, topic: current ? ref(current) : undefined }), { replace: true });
             }}
             onType={(t) => navigate(bookUrl({ level, type: t }), { replace: true })}

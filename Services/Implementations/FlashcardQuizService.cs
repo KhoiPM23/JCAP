@@ -48,8 +48,15 @@ namespace JCAP.Services.Implementations
                 if (existing != null)
                     return ApiResponse<FlashcardQuizHistoryItemDto>.Ok(MapHistoryItemDto(existing));
 
-                if (request.Items.Count > RecommendationQuestionLimit || !HasUniqueRecommendationItems(request.Items))
-                    return ApiResponse<FlashcardQuizHistoryItemDto>.Fail($"Bài đề xuất cần có các mục khác nhau và tối đa {RecommendationQuestionLimit} câu.");
+                var limit = request.StudyTaskId.HasValue ? StudyPlanDeck.Limit : RecommendationQuestionLimit;
+                if (request.StudyTaskId is Guid taskId)
+                {
+                    var assigned = (await StudyPlanDeck.ReadAsync(_db, userId, taskId, "quiz", default)).ToHashSet();
+                    if (request.Items.Any(i => !assigned.Contains((string.Equals(i.ItemType, FlashcardContentType.Grammar, StringComparison.OrdinalIgnoreCase) ? "g_" : "v_") + i.ItemId)))
+                        return ApiResponse<FlashcardQuizHistoryItemDto>.Fail("Nội dung không thuộc bài quiz trong lịch học.");
+                }
+                if (request.Items.Count > limit || !HasUniqueRecommendationItems(request.Items))
+                    return ApiResponse<FlashcardQuizHistoryItemDto>.Fail($"Bài đề xuất cần có các mục khác nhau và tối đa {limit} câu.");
             }
 
             var rawItems = request.Items.Take(200).ToList();
@@ -235,6 +242,7 @@ namespace JCAP.Services.Implementations
                 UserId = userId,
                 SourceType = resolvedSourceType,
                 ClientSubmissionId = submissionId,
+                StudyTaskId = fromRecommendations ? request.StudyTaskId : null,
                 TopicId = resolvedTopicId,
                 SetTitleSnapshot = Truncate(resolvedTitle, 200),
                 ContentType = contentType,

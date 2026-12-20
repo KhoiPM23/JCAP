@@ -40,6 +40,7 @@ public sealed class LearnerStudyTask
     public string Reason { get; set; } = string.Empty;
     public string Level { get; set; } = string.Empty;
     public int? ContentId { get; set; }
+    public string? CardKeys { get; set; }
     public bool UsesRecommendation { get; set; }
     public decimal EstimatedMinutes { get; set; }
     public DateTime EligibleFrom { get; set; }
