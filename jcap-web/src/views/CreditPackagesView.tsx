@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { Alert, Badge, Button, CreditBadge, Icon } from '../components/jcap';
+import { Badge, Button, CreditBadge, Icon } from '../components/jcap';
 import { ConfirmModal } from '../components/common/ConfirmModal';
 import { creditService } from '../services/creditService';
 import { profileService } from '../services/profileService';
@@ -48,10 +48,11 @@ export const CreditPackagesView: React.FC = () => {
   const [activeQuota, setActiveQuota] = useState<UserQuota | null>(null);
   const [subscriptionPopularity, setSubscriptionPopularity] = useState<Record<string, number>>({});
   const [pendingSwitchPlan, setPendingSwitchPlan] = useState<SubscriptionPlanItem | null>(null);
+  const [downgradeBlockedPlan, setDowngradeBlockedPlan] = useState<SubscriptionPlanItem | null>(null);
 
-  // Tự động mờ dần và tắt thông báo sau 5 giây
+  // Tự động mờ dần và tắt thông báo thành công sau 5 giây (lỗi giữ đến khi người dùng đóng)
   useEffect(() => {
-    if (!error && !successMessage) {
+    if (!successMessage) {
       setIsFadingOut(false);
       return;
     }
@@ -59,19 +60,18 @@ export const CreditPackagesView: React.FC = () => {
     setIsFadingOut(false);
     const fadeTimer = setTimeout(() => {
       setIsFadingOut(true);
-    }, 5000);
+    }, 4500);
 
     const clearTimer = setTimeout(() => {
-      setError(null);
       setSuccessMessage(null);
       setIsFadingOut(false);
-    }, 5500);
+    }, 5000);
 
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(clearTimer);
     };
-  }, [error, successMessage]);
+  }, [successMessage]);
 
   const [currentBalance, setCurrentBalance] = useState<number>(() => {
     if (typeof user?.creditBalance === 'number') {
@@ -415,9 +415,18 @@ export const CreditPackagesView: React.FC = () => {
   );
   const activePlanId = hasActiveSubscription ? activeQuota?.planId?.toLowerCase() ?? null : null;
   const activePlanName = hasActiveSubscription ? activeQuota?.planName || 'gói hiện tại' : '';
+  const activePlanItem = useMemo(
+    () => (activePlanId ? monthlyPlans.find((p) => p.id.toLowerCase() === activePlanId) ?? null : null),
+    [activePlanId, monthlyPlans],
+  );
+  const activePlanPrice = activePlanItem?.price ?? null;
 
   const handleClickMonthlyPlan = (plan: SubscriptionPlanItem) => {
     if (hasActiveSubscription && activePlanId === plan.id.toLowerCase()) {
+      return;
+    }
+    if (hasActiveSubscription && activePlanPrice !== null && plan.price < activePlanPrice) {
+      setDowngradeBlockedPlan(plan);
       return;
     }
     if (hasActiveSubscription && activePlanId !== plan.id.toLowerCase()) {
@@ -463,29 +472,6 @@ export const CreditPackagesView: React.FC = () => {
           </div>
         </header>
 
-        {/* Thông báo */}
-        {(successMessage || error) && (
-          <div className={`jx-cp-alerts${isFadingOut ? ' is-fading' : ''}`}>
-            {successMessage && (
-              <Alert
-                tone="success"
-                title={successMessage}
-                action={
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <Button variant="secondary" size="sm" onClick={() => navigate('/subscription')}>
-                      Xem gói &amp; hạn mức
-                    </Button>
-                    <Button variant="secondary" size="sm" onClick={() => navigate('/credits/history')}>
-                      Lịch sử
-                    </Button>
-                  </div>
-                }
-              />
-            )}
-            {error && <Alert tone="danger" title={error} />}
-          </div>
-        )}
-
         {/* 3. Gói hội viên theo tháng */}
         <section className="jx-um-sec" aria-labelledby="cp-1">
           <div className="jx-um-line">
@@ -501,6 +487,8 @@ export const CreditPackagesView: React.FC = () => {
             <div className="jx-cp-list">
               {processedMonthlyPlans.map((plan) => {
                 const isOwnedPlan = hasActiveSubscription && activePlanId === plan.id.toLowerCase();
+                const isLowerPlan = hasActiveSubscription && activePlanPrice !== null && plan.price < activePlanPrice;
+                const isHigherPlan = hasActiveSubscription && activePlanPrice !== null && plan.price > activePlanPrice;
                 const expiryText = formatExpiryDate(activeQuota?.subscriptionExpiresAt);
                 const daysLeft = activeQuota?.subscriptionDaysRemaining;
 
@@ -527,6 +515,11 @@ export const CreditPackagesView: React.FC = () => {
                           {typeof daysLeft === 'number' && daysLeft > 0 ? ` (còn ${daysLeft} ngày)` : ''}
                         </p>
                       )}
+                      {isLowerPlan && (
+                        <p className="jx-cp-meta" style={{ color: 'var(--warning, #b45309)', fontWeight: 600, marginTop: 4 }}>
+                          Không thể hạ xuống gói thấp hơn khi gói hiện tại còn hiệu lực.
+                        </p>
+                      )}
                     </div>
                     <div className="jx-cp-buy">
                       <div className="jx-cp-price">
@@ -536,17 +529,21 @@ export const CreditPackagesView: React.FC = () => {
                         </span>
                       </div>
                       <Button
-                        variant={isOwnedPlan ? 'secondary' : plan.isMostPopular ? 'primary' : 'secondary'}
+                        variant={isOwnedPlan || isLowerPlan ? 'secondary' : plan.isMostPopular || isHigherPlan ? 'primary' : 'secondary'}
                         size="md"
-                        icon={isOwnedPlan ? 'check_circle' : undefined}
+                        icon={isOwnedPlan ? 'check_circle' : isLowerPlan ? 'lock' : undefined}
                         loading={subscribingPlanId === plan.id}
                         disabled={anyBusy || isOwnedPlan}
                         onClick={() => handleClickMonthlyPlan(plan)}
                       >
                         {isOwnedPlan
                           ? 'Đang sở hữu'
+                          : isLowerPlan
+                          ? 'Không thể hạ gói'
                           : subscribingPlanId === plan.id
                           ? 'Đang kích hoạt…'
+                          : isHigherPlan
+                          ? 'Nâng cấp gói'
                           : hasActiveSubscription
                           ? 'Đổi sang gói này'
                           : 'Đăng ký'}
@@ -612,26 +609,66 @@ export const CreditPackagesView: React.FC = () => {
         {/* 5. Hỗ trợ */}
         <div className="jx-cp-foot">
           <span>Gặp sự cố khi thanh toán? Liên hệ quản trị viên JCAP để được hỗ trợ.</span>
-          <Link to="/credits/history" className="jx-um-link">
-            Tra cứu lịch sử nạp tiền
+          <Link to="/feedback" className="jx-um-link">
+            Gửi yêu cầu hỗ trợ
           </Link>
         </div>
       </div>
 
+      {/* Toast popup nổi góc phải trên (đồng bộ .jc-toast của hệ thống) */}
+      {(successMessage || error) && (
+        <div
+          className={`fixed top-5 right-5 z-[110] max-w-[min(420px,calc(100vw-2rem))] transition-opacity duration-300${isFadingOut && !error ? ' opacity-0' : ' opacity-100'}`}
+        >
+          <div
+            className={`jc-toast ${error ? 'jc-toast--danger' : 'jc-toast--success'}`}
+            role={error ? 'alert' : 'status'}
+            aria-live={error ? 'assertive' : 'polite'}
+          >
+            <Icon
+              name={error ? 'error' : 'check_circle'}
+              size={22}
+              fill
+              className="jc-toast__icon"
+            />
+            <div className="jc-toast__body">
+              <p className="jc-toast__title">{error || successMessage}</p>
+              {!error && (
+                <p className="jc-toast__text">
+                  Bạn có thể quay lại Gói &amp; Hạn mức hoặc mở Lịch sử giao dịch để kiểm tra chi tiết.
+                </p>
+              )}
+            </div>
+            <button
+              type="button"
+              className="jc-iconbtn jc-iconbtn--sm"
+              aria-label="Đóng thông báo"
+              onClick={() => {
+                setError(null);
+                setSuccessMessage(null);
+                setIsFadingOut(false);
+              }}
+            >
+              <Icon name="close" size={18} />
+            </button>
+          </div>
+        </div>
+      )}
+
       <ConfirmModal
         isOpen={pendingSwitchPlan !== null}
         variant="warning"
-        title="Xác nhận đổi gói hội viên"
+        title="Cảnh báo nâng cấp gói hội viên"
         message={
           pendingSwitchPlan
             ? `Bạn đang sở hữu ${activePlanName}${
                 activeQuota?.subscriptionExpiresAt
                   ? ` (hiệu lực đến ${formatExpiryDate(activeQuota.subscriptionExpiresAt)})`
                   : ''
-              }. Nếu mua ${pendingSwitchPlan.name}, gói cũ sẽ bị mất ngay khi gói mới được kích hoạt và không được cộng dồn thời hạn. Bạn có chắc muốn tiếp tục không?`
+              }. Nếu nâng cấp lên ${pendingSwitchPlan.name}, toàn bộ quyền lợi và thời hạn còn lại của gói hiện tại sẽ bị mất ngay lập tức và KHÔNG được bồi hoàn hay hoàn tiền. Bạn có chắc chắn muốn tiếp tục không?`
             : ''
         }
-        confirmLabel="Tiếp tục mua gói mới"
+        confirmLabel="Tiếp tục nâng cấp"
         cancelLabel="Giữ gói hiện tại"
         isProcessing={subscribingPlanId !== null}
         onConfirm={() => {
@@ -642,6 +679,25 @@ export const CreditPackagesView: React.FC = () => {
           }
         }}
         onCancel={() => setPendingSwitchPlan(null)}
+      />
+
+      <ConfirmModal
+        isOpen={downgradeBlockedPlan !== null}
+        variant="warning"
+        title="Không thể hạ xuống gói thấp hơn"
+        message={
+          downgradeBlockedPlan
+            ? `Bạn đang sở hữu ${activePlanName}${
+                activeQuota?.subscriptionExpiresAt
+                  ? ` (hiệu lực đến ${formatExpiryDate(activeQuota.subscriptionExpiresAt)})`
+                  : ''
+              }. Hệ thống không hỗ trợ chuyển xuống gói thấp hơn (${downgradeBlockedPlan.name}) trong khi gói hiện tại còn hiệu lực. Bạn chỉ có thể nâng cấp lên gói cao hơn hoặc chờ gói hiện tại hết hạn.`
+            : ''
+        }
+        confirmLabel="Đã hiểu"
+        cancelLabel="Đóng"
+        onConfirm={() => setDowngradeBlockedPlan(null)}
+        onCancel={() => setDowngradeBlockedPlan(null)}
       />
     </div>
   );
