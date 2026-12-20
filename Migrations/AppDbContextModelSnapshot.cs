@@ -1513,6 +1513,9 @@ namespace JCAP.Migrations
                     b.Property<double>("PauseRatio")
                         .HasColumnType("float");
 
+                    b.Property<double?>("PronunciationClarityScore")
+                        .HasColumnType("float");
+
                     b.Property<int>("RetryCount")
                         .HasColumnType("int");
 
@@ -1722,10 +1725,10 @@ namespace JCAP.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<double>("AverageMoraRate")
+                    b.Property<double?>("AverageMoraRate")
                         .HasColumnType("float");
 
-                    b.Property<double>("CommunicativeConfidenceScore")
+                    b.Property<double?>("CommunicativeConfidenceScore")
                         .HasColumnType("float");
 
                     b.Property<double>("CommunicativeProficiencyIndex")
@@ -1734,20 +1737,23 @@ namespace JCAP.Migrations
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("datetime2");
 
-                    b.Property<double>("HintDependencyRate")
+                    b.Property<double?>("HintDependencyRate")
                         .HasColumnType("float");
 
                     b.Property<string>("InferredTraitsJson")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<double>("KeigoCommandScore")
+                    b.Property<double?>("KeigoCommandScore")
                         .HasColumnType("float");
 
-                    b.Property<double>("ParticleAccuracyRate")
+                    b.Property<double?>("ParticleAccuracyRate")
                         .HasColumnType("float");
 
-                    b.Property<double>("SpeakingReflexIndex")
+                    b.Property<double?>("PronunciationClarityScore")
+                        .HasColumnType("float");
+
+                    b.Property<double?>("SpeakingReflexIndex")
                         .HasColumnType("float");
 
                     b.Property<double>("ThetaEstimate")
@@ -1759,6 +1765,9 @@ namespace JCAP.Migrations
                     b.Property<string>("UserId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
+
+                    b.Property<double?>("VocabularyScore")
+                        .HasColumnType("float");
 
                     b.HasKey("Id");
 

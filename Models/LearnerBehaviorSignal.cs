@@ -70,6 +70,11 @@ namespace JCAP.Models
         /// </summary>
         public double TurnScore { get; set; }
 
+        /// <summary>
+        /// S11: Độ rõ phát âm từ Faster-Whisper (40-100). NULL nếu là lượt gõ phím hoặc không có audio xác thực.
+        /// </summary>
+        public double? PronunciationClarityScore { get; set; }
+
         public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
     }
 }
