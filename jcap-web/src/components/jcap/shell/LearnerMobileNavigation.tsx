@@ -1,3 +1,4 @@
+import { learnerAccountStudyLinks, isLearnerLinkActive } from './learnerAccountLinks';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../contexts/AuthContext';
@@ -11,17 +12,16 @@ const tabs = [
   { to: '/', label: 'Hành trình', icon: 'travel_explore', paths: ['/explore'] },
   { to: '/scenarios', label: 'Hội thoại', icon: 'forum', paths: ['/scenarios', '/roleplay'] },
   { to: '/shadowing', label: 'Shadowing', icon: 'record_voice_over', paths: ['/shadowing'] },
-  { to: '/learning/topics', label: 'Học liệu', icon: 'auto_stories', paths: ['/learning'] },
+  { to: '/learning/plan', label: 'Lịch học', icon: 'calendar_month', paths: ['/learning/plan'] },
 ];
 
 const moreLinks = [
-  { to: '/learning/plan', label: 'Tự học theo lịch', icon: 'calendar_month' },
+  { to: '/learning/topics', label: 'Kho học liệu', icon: 'auto_stories', aliases: ['/learning/vocabularies', '/learning/grammars'] },
   { to: '/flashcards', label: 'Flashcard', icon: 'style' },
-  { to: '/roleplay/results', label: 'Kết quả luyện tập', icon: 'insights', aliases: ['/placement-test/history'] },
-  { to: '/stamps', label: 'Sổ con dấu', icon: 'approval' },
   { to: '/community', label: 'Diễn đàn', icon: 'groups', aliases: ['/forum'] },
   { to: '/subscription', label: 'Gói và Credit', icon: 'toll', aliases: ['/credits'] },
   { to: '/profile', label: 'Hồ sơ', icon: 'person' },
+  ...learnerAccountStudyLinks,
   { to: '/settings', label: 'Cài đặt', icon: 'settings' },
   { to: '/feedback', label: 'Hỗ trợ và góp ý', icon: 'help', aliases: ['/help'] },
 ];
@@ -38,19 +38,22 @@ export function LearnerMobileNavigation() {
   const sheet = useRef<HTMLDialogElement>(null);
   const [signingOut, setSigningOut] = useState(false);
   const [confirmSignOut, setConfirmSignOut] = useState(false);
-  const extra = moreLinks.find(item => [item.to, ...(item.aliases ?? [])].some(path => matches(location.pathname, path)));
+  const extra = moreLinks.find(item => item.to === location.pathname)
+    ?? moreLinks.find(item => isLearnerLinkActive(location.pathname, item));
   const tab = location.pathname === '/' ? tabs[0] : tabs.find(item => item.paths.some(path => matches(location.pathname, path)));
-  const title = extra?.label ?? tab?.label ?? 'Tổng quan';
+  const title = tab?.to === '/learning/plan' ? 'Tự học theo lịch' : extra?.label ?? tab?.label ?? 'Tổng quan';
 
   useEffect(() => {
-    sheet.current?.close();
-  }, [location.key]);
+    const closeSheet = () => sheet.current?.close();
+    window.addEventListener('popstate', closeSheet);
+    return () => window.removeEventListener('popstate', closeSheet);
+  }, []);
 
   return (
     <>
       <header className="jx-mobile-header">
         <Link to="/" className="jx-mobile-home" aria-label="JCAP, về Hành trình"><Logo size={28} withName={false} /></Link>
-        <span className="jx-mobile-title" data-wrap={extra?.to === '/learning/plan' || undefined}>{title}</span>
+        <span className="jx-mobile-title" data-wrap={tab?.to === '/learning/plan' || undefined}>{title}</span>
         <Link className="jx-mobile-credit" to="/subscription" aria-label={`${credit} Credit, xem gói và Credit`}>
           <Icon name="toll" size={19} />
           {new Intl.NumberFormat('vi-VN', { notation: 'compact' }).format(credit)}

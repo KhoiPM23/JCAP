@@ -839,7 +839,7 @@ const LegendRow: React.FC<{ sw: React.ReactNode; title: string; text: string }> 
 const ClosedNotice: React.FC<{ pref: PrefectureShape; onClose: () => void }> = ({ pref, onClose }) => (
   <div
     role="status"
-    className="jm-reveal absolute z-20 top-5 left-1/2 -translate-x-1/2 w-[min(360px,calc(100%-2rem))] rounded-[16px] bg-[var(--paper-50)] border border-[var(--line)] px-4 py-3 shadow-[0_14px_36px_rgba(8,26,56,.38)] text-[var(--sumi)]"
+    className="jm-reveal absolute z-20 top-5 inset-x-0 mx-auto w-[min(360px,calc(100%-2rem))] rounded-[16px] bg-[var(--paper-50)] border border-[var(--line)] px-4 py-3 shadow-[0_14px_36px_rgba(8,26,56,.38)] text-[var(--sumi)]"
   >
     <div className="flex items-start gap-3">
       <div className="min-w-0 flex-1">

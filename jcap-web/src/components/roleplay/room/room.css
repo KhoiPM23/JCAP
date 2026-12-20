@@ -474,7 +474,7 @@
 .so .so-mtabs{scrollbar-width:none}
 
 /* ---------- điện thoại ---------- */
-@media (max-width:760px){
+@media (max-width:767px), (max-width:1023px) and (max-height:500px) and (pointer:coarse){
   .ht-hint .hd{gap:8px;font-size:12px}
   .ht-hint .hd>b{white-space:nowrap}
   .ht-hl{grid-template-columns:26px minmax(0,1fr);align-items:start}

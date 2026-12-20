@@ -143,6 +143,7 @@
 /* Tài khoản */
 .jx-acct { position: relative; }
 .jx-acct-menu {
+  max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain;
   position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 50; width: 248px; box-sizing: border-box; display: flex; flex-direction: column;
   gap: 2px; padding: 8px; border-radius: 16px; background: var(--paper-50); border: 1px solid var(--line); box-shadow: 0 14px 32px rgba(8, 26, 56, .3);
   opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .12s linear, transform .18s var(--e), visibility 0s .18s;
