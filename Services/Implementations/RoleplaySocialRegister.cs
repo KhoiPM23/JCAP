@@ -420,6 +420,18 @@ public sealed record RoleplaySocialRegister
             case SocialRegisterType.ServiceStaff:
             {
                 var ctx = $"{scenario.Title} {levelConfig.AiPersona} {levelConfig.Description}".ToLowerInvariant();
+                if (ctx.Contains("sân bay") || ctx.Contains("airport") || ctx.Contains("空港") || ctx.Contains("đón khách") || ctx.Contains("お迎え"))
+                {
+                    string ja = jlpt == "N5"
+                        ? "こんにちは！ようこそ。長旅お疲れ様でした。"
+                        : "こんにちは！ようこそお越しくださいました。長旅お疲れ様でした。";
+                    return new AiOpeningMessageResult
+                    {
+                        JapaneseText = ja,
+                        FuriganaHtml = GenerateFuriganaHtml(ja),
+                        VietnameseMeaning = $"Xin chào {reg.AiAddressLearner}! Chào mừng đến Nhật Bản. Chuyến bay vừa rồi chắc vất vả rồi ạ."
+                    };
+                }
                 if (ctx.Contains("ga") || ctx.Contains("tàu") || ctx.Contains("station") || ctx.Contains("駅") || ctx.Contains("切符") || ctx.Contains("案内係") || ctx.Contains("駅長"))
                 {
                     string ja = jlpt == "N5"
@@ -431,6 +443,20 @@ public sealed record RoleplaySocialRegister
                         JapaneseText = ja,
                         FuriganaHtml = GenerateFuriganaHtml(ja),
                         VietnameseMeaning = $"Xin chào {reg.AiAddressLearner}! {aiSelfCap} có thể giúp gì cho {reg.AiAddressLearner} ạ?"
+                    };
+                }
+                if (ctx.Contains("khách sạn") || ctx.Contains("hotel") || ctx.Contains("ホテル") || ctx.Contains("lễ tân") || ctx.Contains("フロント") || ctx.Contains("チェックイン"))
+                {
+                    string ja = jlpt == "N5"
+                        ? "いらっしゃいませ！何かお手伝いしましょうか？"
+                        : "いらっしゃいませ。チェックインですか？";
+                    return new AiOpeningMessageResult
+                    {
+                        JapaneseText = ja,
+                        FuriganaHtml = GenerateFuriganaHtml(ja),
+                        VietnameseMeaning = jlpt == "N5"
+                            ? $"Kính chào {reg.AiAddressLearner}! Tôi có thể giúp gì cho {reg.AiAddressLearner} ạ?"
+                            : $"Kính chào {reg.AiAddressLearner}! {reg.AiAddressLearner} muốn làm thủ tục nhận phòng ạ?"
                     };
                 }
                 if (ctx.Contains("tiện lợi") || ctx.Contains("konbini") || ctx.Contains("コンビニ") || ctx.Contains("siêu thị"))
@@ -454,11 +480,22 @@ public sealed record RoleplaySocialRegister
                         VietnameseMeaning = $"Kính chào {reg.AiAddressLearner}! {reg.AiAddressLearner} muốn gọi món gì ạ?"
                     };
                 }
+                bool isRestaurant = ctx.Contains("ramen") || ctx.Contains("ラーメン") || ctx.Contains("nhà hàng") || ctx.Contains("quán ăn") || ctx.Contains("quán mì") || ctx.Contains("restaurant") || ctx.Contains("レストラン") || ctx.Contains("居酒屋") || ctx.Contains("食堂");
+                if (isRestaurant)
+                {
+                    return new AiOpeningMessageResult
+                    {
+                        JapaneseText = "いらっしゃいませ！何名様ですか？",
+                        FuriganaHtml = "いらっしゃいませ！<ruby>何名様<rt>なんめいさま</rt></ruby>ですか？",
+                        VietnameseMeaning = $"Kính chào {reg.AiAddressLearner}! {reg.AiAddressLearner} đi mấy người ạ?"
+                    };
+                }
+                // Mặc định an toàn cho mọi tình huống dịch vụ khác (TUYỆT ĐỐI không hỏi "mấy người" ngoài quán ăn)
                 return new AiOpeningMessageResult
                 {
-                    JapaneseText = "いらっしゃいませ！何名様ですか？",
-                    FuriganaHtml = "いらっしゃいませ！<ruby>何名様<rt>なんめいさま</rt></ruby>ですか？",
-                    VietnameseMeaning = $"Kính chào {reg.AiAddressLearner}! {reg.AiAddressLearner} đi mấy người ạ?"
+                    JapaneseText = "こんにちは！何かお手伝いしましょうか？",
+                    FuriganaHtml = GenerateFuriganaHtml("こんにちは！何かお手伝いしましょうか？"),
+                    VietnameseMeaning = $"Xin chào {reg.AiAddressLearner}! Tôi có thể giúp gì cho {reg.AiAddressLearner} ạ?"
                 };
             }
 

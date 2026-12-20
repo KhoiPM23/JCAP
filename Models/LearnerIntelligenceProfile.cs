@@ -25,34 +25,45 @@ namespace JCAP.Models
         public double ThetaEstimate { get; set; } = 0.0;
 
         /// <summary>
-        /// Chỉ số phản xạ giao tiếp (0-100), tính từ độ trễ phản hồi (Response Latency)
+        /// Chỉ số phản xạ khởi lời (0-100), tính từ độ trễ phản hồi (Response Latency). NULL nếu chưa đo.
         /// </summary>
-        public double SpeakingReflexIndex { get; set; } = 50.0;
+        public double? SpeakingReflexIndex { get; set; }
 
         /// <summary>
-        /// Điểm sử dụng Kính ngữ / Thể lịch sự (0-100)
+        /// Điểm văn phong &amp; ngữ dụng / thể lịch sự (0-100). NULL nếu chưa đo.
         /// </summary>
-        public double KeigoCommandScore { get; set; } = 50.0;
+        public double? KeigoCommandScore { get; set; }
 
         /// <summary>
-        /// Tỉ lệ chính xác trợ từ tiếng Nhật (0-100%)
+        /// Điểm ngữ pháp &amp; trợ từ (0-100%). NULL nếu chưa đo.
         /// </summary>
-        public double ParticleAccuracyRate { get; set; } = 70.0;
+        public double? ParticleAccuracyRate { get; set; }
 
         /// <summary>
-        /// Tốc độ nói trung bình (Mora per second: âm/giây, chuẩn người bản xứ ~6.5 - 7.5, người học ~3.0 - 5.0)
+        /// Điểm vốn từ vựng (0-100). NULL nếu chưa đo.
         /// </summary>
-        public double AverageMoraRate { get; set; } = 3.5;
+        public double? VocabularyScore { get; set; }
 
         /// <summary>
-        /// Tỉ lệ phụ thuộc vào gợi ý (0-100%)
+        /// Độ rõ phát âm từ Faster-Whisper (40-100). NULL nếu chưa có lượt nói micro xác thực.
         /// </summary>
-        public double HintDependencyRate { get; set; } = 20.0;
+        public double? PronunciationClarityScore { get; set; }
 
         /// <summary>
-        /// Điểm tự tin giao tiếp tổng hợp (Communicative Confidence Score: 0-100)
+        /// Tốc độ nói trung bình (Mora per second: âm/giây — chỉ số phụ tham khảo). NULL nếu chưa nói micro.
         /// </summary>
-        public double CommunicativeConfidenceScore { get; set; } = 60.0;
+        public double? AverageMoraRate { get; set; }
+
+        /// <summary>
+        /// Tỉ lệ phụ thuộc vào gợi ý (0-100%). Tự chủ = 100 - HintDependencyRate. NULL nếu chưa đo.
+        /// </summary>
+        public double? HintDependencyRate { get; set; }
+
+        /// <summary>
+        /// [Deprecated] Giữ cột nullable để đảm bảo an toàn rollback trên deploy; không ghi mới hoặc hiển thị trên UI/DTO.
+        /// </summary>
+        [Obsolete("Deprecated: replaced by VocabularyScore and PronunciationClarityScore.")]
+        public double? CommunicativeConfidenceScore { get; set; }
 
         /// <summary>
         /// Điểm thành thạo giao tiếp (Communicative Proficiency Index: 0-100)

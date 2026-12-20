@@ -361,7 +361,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             {
                 nextSessionCoachingFocus = AdaptiveProfileService.ExtractNextSessionFocus(learnerProf.InferredTraitsJson, jlptLevelUpper);
 
-                if ((learnerProf.SpeakingReflexIndex < 55 || learnerProf.AverageMoraRate < 3.4) && ddaDecision.SpeedScale >= 1.0)
+                if ((learnerProf.SpeakingReflexIndex is < 55 || learnerProf.AverageMoraRate is < 3.4) && ddaDecision.SpeedScale >= 1.0)
                 {
                     ddaDecision.SpeedScale = 0.88;
                 }
@@ -834,6 +834,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                             : (double?)null)))
                 : null;
 
+            int? savedPronClarity = null;
             if (turnResult.LinguisticFeedback != null)
             {
                 var jlpt = (levelConfig.JLPTLevel ?? "N4").Trim().ToUpperInvariant();
@@ -947,6 +948,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                 int? pronClarity = isVerifiedVoice
                     ? (int)Math.Clamp(Math.Round(request.SpeechConfidence!.Value * 100), 40, 100)
                     : null;
+                savedPronClarity = pronClarity;
 
                 var turnFluency = isVerifiedVoice ? 85 : 0;
                 string? latencyAssessment = null;
@@ -1078,6 +1080,7 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             if (turnSignal != null)
             {
                 turnSignal.MoraRate = isVerifiedVoiceInput && pace is >= 1.0 ? pace.Value : 0.0;
+                turnSignal.PronunciationClarityScore = savedPronClarity;
             }
 
             if (turnResult.LinguisticFeedback != null)

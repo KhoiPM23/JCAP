@@ -16,34 +16,39 @@ namespace JCAP.DTOs.Roleplay
         public double ThetaEstimate { get; set; }
 
         /// <summary>
-        /// Chỉ số phản xạ giao tiếp (0-100)
+        /// Chỉ số phản xạ khởi lời (0-100). NULL nếu chưa đo.
         /// </summary>
-        public double SpeakingReflexIndex { get; set; }
+        public double? SpeakingReflexIndex { get; set; }
 
         /// <summary>
-        /// Điểm làm chủ Kính ngữ / Thể lịch sự (0-100)
+        /// Điểm văn phong &amp; ngữ dụng / thể lịch sự (0-100). NULL nếu chưa đo.
         /// </summary>
-        public double KeigoCommandScore { get; set; }
+        public double? KeigoCommandScore { get; set; }
 
         /// <summary>
-        /// Tỉ lệ chính xác trợ từ (0-100%)
+        /// Điểm ngữ pháp &amp; trợ từ (0-100%). NULL nếu chưa đo.
         /// </summary>
-        public double ParticleAccuracyRate { get; set; }
+        public double? ParticleAccuracyRate { get; set; }
 
         /// <summary>
-        /// Tốc độ phát âm trung bình (Mora/giây, chuẩn Tokyo ~6.5 - 7.5)
+        /// Điểm vốn từ vựng (0-100). NULL nếu chưa đo.
         /// </summary>
-        public double AverageMoraRate { get; set; }
+        public double? VocabularyScore { get; set; }
 
         /// <summary>
-        /// Tỉ lệ phụ thuộc gợi ý (0-100%)
+        /// Độ rõ phát âm từ Faster-Whisper (40-100). NULL nếu chưa có lượt nói micro.
         /// </summary>
-        public double HintDependencyRate { get; set; }
+        public double? PronunciationClarityScore { get; set; }
 
         /// <summary>
-        /// Điểm tự tin giao tiếp tổng hợp (0-100)
+        /// Tốc độ phát âm trung bình (Mora/giây, chỉ số phụ tham khảo). NULL nếu chưa nói micro.
         /// </summary>
-        public double CommunicativeConfidenceScore { get; set; }
+        public double? AverageMoraRate { get; set; }
+
+        /// <summary>
+        /// Tỉ lệ phụ thuộc gợi ý (0-100%). Tự chủ = 100 - HintDependencyRate. NULL nếu chưa đo.
+        /// </summary>
+        public double? HintDependencyRate { get; set; }
 
         /// <summary>
         /// Chỉ số thành thạo giao tiếp (0-100)

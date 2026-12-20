@@ -54,7 +54,7 @@ namespace JCAP.Services.Implementations
                 return ApiResponse<ClaimOmikujiResponseDto>.Fail("Không tìm thấy kết quả buổi luyện.");
             }
 
-            var (rank, baseCredits) = RoleplayRankPolicy.Omikuji(result.OverallScore);
+            var (rank, baseCredits) = RoleplayRankPolicy.RollOmikuji(result.OverallScore);
 
             if (result.OmikujiClaimedAt != null)
             {

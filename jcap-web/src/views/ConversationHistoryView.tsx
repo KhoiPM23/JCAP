@@ -70,11 +70,20 @@ const ProfileMetric: React.FC<{ m: Metric; weak: boolean }> = ({ m, weak }) => {
 const ProfileBlock: React.FC<{ profile: LearnerIntelligenceProfileDto; lastAt?: string }> = ({ profile, lastAt }) => {
   const navigate = useNavigate();
   const metrics: Metric[] = [
-    { key: 'reflex', name: 'Phản xạ', value: Math.round(profile.speakingReflexIndex), desc: 'Bạn trả lời nhanh và tự nhiên đến đâu, tính trên các buổi nói qua micro.' },
-    { key: 'particle', name: 'Trợ từ', value: Math.round(profile.particleAccuracyRate), desc: 'Mức dùng đúng は, が, を, に, で trong câu bạn nói.' },
-    { key: 'keigo', name: 'Kính ngữ', value: Math.round(profile.keigoCommandScore), desc: 'Mức nói lịch sự đúng với từng người trong tình huống.' },
+    ...(profile.speakingReflexIndex != null
+      ? [{ key: 'reflex', name: 'Phản xạ khởi lời', value: Math.round(profile.speakingReflexIndex), desc: 'Bạn bắt nhịp trả lời nhanh đến đâu sau khi AI nói.' }]
+      : []),
+    ...(profile.particleAccuracyRate != null
+      ? [{ key: 'grammar', name: 'Ngữ pháp & Trợ từ', value: Math.round(profile.particleAccuracyRate), desc: 'Mức dùng đúng cấu trúc câu và は, が, を, に, で.' }]
+      : []),
+    ...(profile.vocabularyScore != null
+      ? [{ key: 'vocabulary', name: 'Từ vựng', value: Math.round(profile.vocabularyScore), desc: 'Độ đa dạng và chính xác khi chọn từ theo tình huống.' }]
+      : []),
+    ...(profile.keigoCommandScore != null
+      ? [{ key: 'style', name: 'Văn phong & Ngữ dụng', value: Math.round(profile.keigoCommandScore), desc: 'Mức nói lịch sự hoặc thân mật đúng với vai vế trong tình huống.' }]
+      : []),
   ];
-  const weakest = metrics.reduce((a, b) => (b.value < a.value ? b : a));
+  const weakest = metrics.length > 0 ? metrics.reduce((a, b) => (b.value < a.value ? b : a)) : null;
   const strengths = profile.strengths?.filter(Boolean) ?? [];
   const focus = profile.targetFocusAreas?.filter(Boolean) ?? [];
   const updated = profile.lastPracticedAtUtc || lastAt;

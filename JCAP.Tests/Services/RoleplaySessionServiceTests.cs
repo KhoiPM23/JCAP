@@ -495,9 +495,10 @@ public class RoleplaySessionServiceTests
                 SpeakingReflexIndex = 75.0,
                 KeigoCommandScore = 80.0,
                 ParticleAccuracyRate = 85.0,
+                VocabularyScore = 82.0,
+                PronunciationClarityScore = 84.0,
                 AverageMoraRate = 4.8,
-                CommunicativeProficiencyIndex = 88.0,
-                CommunicativeConfidenceScore = 82.0
+                CommunicativeProficiencyIndex = 88.0
             });
 
         var personaMemory = new Mock<IPersonaMemoryService>();
@@ -971,9 +972,10 @@ public class RoleplaySessionServiceTests
             SpeakingReflexIndex = 60,
             KeigoCommandScore = 62,
             ParticleAccuracyRate = 65,
+            VocabularyScore = 64,
+            PronunciationClarityScore = 70,
             AverageMoraRate = 3.8,
             HintDependencyRate = 25,
-            CommunicativeConfidenceScore = 64,
             CommunicativeProficiencyIndex = 62
         });
 

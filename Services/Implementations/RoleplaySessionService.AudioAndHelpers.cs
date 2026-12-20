@@ -55,19 +55,23 @@ public partial class RoleplaySessionService : IRoleplaySessionService
     private static string BuildProfileAdaptationSummary(LearnerIntelligenceProfile profile)
     {
         var cues = new List<string>();
-        if (profile.SpeakingReflexIndex < 55 || profile.AverageMoraRate < 3.4)
+        if (profile.SpeakingReflexIndex is < 55 || profile.AverageMoraRate is < 3.4)
         {
             cues.Add("nói chậm rõ câu ngắn");
         }
-        if (profile.ParticleAccuracyRate < 70)
+        if (profile.ParticleAccuracyRate is < 70)
         {
             cues.Add("giúp tái hiện tự nhiên trợ từ は/が/に/で");
         }
-        if (profile.KeigoCommandScore < 65)
+        if (profile.VocabularyScore is < 65)
+        {
+            cues.Add("ưu tiên từ vựng cốt lõi gần gũi, dễ nhớ");
+        }
+        if (profile.KeigoCommandScore is < 65)
         {
             cues.Add("khuyến khích dùng Desu/Masu tự nhiên");
         }
-        if (profile.HintDependencyRate > 35)
+        if (profile.HintDependencyRate is > 35)
         {
             cues.Add("tạo khoảng mở dễ trả lời để giảm phụ thuộc gợi ý");
         }
@@ -138,26 +142,6 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         {
             return null;
         }
-    }
-
-    internal static string ResolveSceneType(string? scenarioCode, string? title, string? aiPersona)
-    {
-        var code = (scenarioCode ?? string.Empty).ToUpperInvariant();
-        if (code.Contains("TRANSIT") || code.Contains("STATION") || code.Contains("SHINJUKU")) return "train";
-        if (code.Contains("KONBINI") || code.Contains("STORE") || code.Contains("RETAIL")) return "konbini";
-        if (code.Contains("OFFICE") || code.Contains("INTERVIEW") || code.Contains("BUSINESS")) return "office";
-        if (code.Contains("CAFE") || code.Contains("COFFEE")) return "cafe";
-        if (code.Contains("RAMEN") || code.Contains("IZAKAYA") || code.Contains("RESTAURANT")) return "ramen";
-
-        var text = $"{title} {aiPersona}".ToLowerInvariant();
-        if (text.Contains("ga") || text.Contains("tàu") || text.Contains("vé tàu") || text.Contains("shinkansen")) return "train";
-        if (text.Contains("tiện lợi") || text.Contains("konbini") || text.Contains("siêu thị") || text.Contains("thu ngân")) return "konbini";
-        if (text.Contains("phỏng vấn") || text.Contains("công sở") || text.Contains("văn phòng") || text.Contains("công ty")) return "office";
-        if (text.Contains("cafe") || text.Contains("cà phê") || text.Contains("quán trà")) return "cafe";
-        if (text.Contains("chùa") || text.Contains("đền") || text.Contains("onsen") || text.Contains("ryokan")) return "zen";
-        if (text.Contains("bác sĩ") || text.Contains("bệnh viện") || text.Contains("khám")) return "medical";
-
-        return "ramen";
     }
 
     private static string ExtractMissionTarget(string? criteriaJson)

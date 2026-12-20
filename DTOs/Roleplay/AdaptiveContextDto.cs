@@ -86,9 +86,9 @@ public sealed class AiAxisInsightDto
 
 public sealed class AdaptiveSkillScoresDto
 {
-    public double Grammar { get; set; }
-    public double Vocabulary { get; set; }
-    public double Fluency { get; set; }
-    public double Pronunciation { get; set; }
-    public double Autonomy { get; set; }
+    public double? Grammar { get; set; }
+    public double? Vocabulary { get; set; }
+    public double? Fluency { get; set; }
+    public double? Pronunciation { get; set; }
+    public double? Autonomy { get; set; }
 }

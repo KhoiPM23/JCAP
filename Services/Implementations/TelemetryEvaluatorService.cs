@@ -32,12 +32,13 @@ namespace JCAP.Services.Implementations
                 {
                     UserId = userId,
                     ThetaEstimate = 0.0,
-                    SpeakingReflexIndex = 50.0,
-                    KeigoCommandScore = 50.0,
-                    ParticleAccuracyRate = 70.0,
-                    AverageMoraRate = 3.5,
-                    HintDependencyRate = 20.0,
-                    CommunicativeConfidenceScore = 60.0,
+                    SpeakingReflexIndex = null,
+                    KeigoCommandScore = null,
+                    ParticleAccuracyRate = null,
+                    VocabularyScore = null,
+                    PronunciationClarityScore = null,
+                    AverageMoraRate = null,
+                    HintDependencyRate = null,
                     CommunicativeProficiencyIndex = 50.0,
                     InferredTraitsJson = JsonSerializer.Serialize(new { strengths = new string[] { }, weaknesses = new string[] { } }),
                     CreatedAtUtc = DateTime.UtcNow,
@@ -200,21 +201,12 @@ namespace JCAP.Services.Implementations
 
             var sessionJlpt = session?.ScenarioLevelConfiguration?.JLPTLevel ?? roleplayResult?.JLPTLevel ?? "N5";
 
-            // Cập nhật điểm tự tin (Communicative Confidence Score)
-            // CCS giảm nếu độ trễ cao, phụ thuộc hint nhiều, hoặc lặp lại nhiều lần
+            // Cập nhật các chỉ số năng lực thực tế (EMA 80/20 khi đã có dữ liệu, lần đo đầu tiên nhận thẳng điểm thực)
             var validLatencySignals = signals.Where(s => s.LatencyMs > 0).ToList();
             double? avgLatencySec = validLatencySignals.Count > 0
                 ? validLatencySignals.Average(s => Math.Clamp(s.LatencyMs, 200, 30000)) / 1000.0
                 : null;
             double avgHintLevel = signals.Average(s => s.HintLevelUsed);
-            double avgRetries = signals.Average(s => s.RetryCount);
-
-            // Dùng Single Source of Truth AssistancePolicy cho điểm phản xạ theo cấp JLPT (chỉ tính khi có dữ liệu độ trễ thực)
-            double reflexScore = avgLatencySec.HasValue
-                ? AssistancePolicy.CalculateReflexScore(avgLatencySec.Value, sessionJlpt)
-                : profile.SpeakingReflexIndex;
-            double hintPenalty = avgHintLevel * 12.0;
-            double retryPenalty = avgRetries * 8.0;
 
             var scoredSignals = signals.Where(s => s.TurnScore > 0).ToList();
             double rawAvgSignalScore = scoredSignals.Count > 0
@@ -224,15 +216,29 @@ namespace JCAP.Services.Implementations
                 ? Math.Round((rawAvgSignalScore * 0.30) + (roleplayResult.OverallScore * 0.70), 1)
                 : rawAvgSignalScore;
 
-            double calculatedCcs = Math.Clamp(reflexScore - hintPenalty - retryPenalty + (avgScore * 0.3), 10.0, 99.0);
+            static double EmaUpdate(double? current, double next, int decimals = 1)
+                => current.HasValue
+                    ? Math.Round(current.Value * 0.8 + next * 0.2, decimals)
+                    : Math.Round(next, decimals);
 
-            // Cập nhật EMA (Exponential Moving Average) 80% cũ, 20% mới
+            // 1. Phản xạ khởi lời (chỉ cập nhật khi có dữ liệu độ trễ thực)
             if (avgLatencySec.HasValue)
             {
-                profile.SpeakingReflexIndex = Math.Round(profile.SpeakingReflexIndex * 0.8 + reflexScore * 0.2, 1);
+                double reflexScore = AssistancePolicy.CalculateReflexScore(avgLatencySec.Value, sessionJlpt);
+                profile.SpeakingReflexIndex = EmaUpdate(profile.SpeakingReflexIndex, reflexScore);
             }
-            profile.CommunicativeConfidenceScore = Math.Round(profile.CommunicativeConfidenceScore * 0.8 + calculatedCcs * 0.2, 1);
+
             profile.CommunicativeProficiencyIndex = Math.Round(profile.CommunicativeProficiencyIndex * 0.8 + avgScore * 0.2, 1);
+
+            // 2. Độ rõ phát âm (Whisper PronunciationClarityScore) & tốc độ âm/giây (chỉ số phụ)
+            var voiceClarityValues = signals
+                .Where(s => !s.FallbackToTextInput && s.PronunciationClarityScore.HasValue && s.PronunciationClarityScore.Value > 0)
+                .Select(s => Math.Clamp(s.PronunciationClarityScore!.Value, 40.0, 100.0))
+                .ToList();
+            if (voiceClarityValues.Count > 0)
+            {
+                profile.PronunciationClarityScore = EmaUpdate(profile.PronunciationClarityScore, voiceClarityValues.Average());
+            }
 
             var voiceMoraValues = signals
                 .Where(s => !s.FallbackToTextInput && s.MoraRate > 0)
@@ -241,21 +247,27 @@ namespace JCAP.Services.Implementations
             if (voiceMoraValues.Count > 0)
             {
                 double avgMora = voiceMoraValues.Average();
-                profile.AverageMoraRate = Math.Round(profile.AverageMoraRate * 0.8 + avgMora * 0.2, 2);
+                profile.AverageMoraRate = EmaUpdate(profile.AverageMoraRate, avgMora, 2);
             }
 
-            // 1. Cập nhật ParticleAccuracyRate (Độ chuẩn trợ từ dựa trên quét lỗi E01 và GrammarScore thực tế)
+            // 3. Ngữ pháp & Trợ từ (dựa trên quét lỗi E01 và GrammarScore thực tế)
             int particleErrors = signals.Count(s => !string.IsNullOrEmpty(s.DetectedRuleErrorCodes) && s.DetectedRuleErrorCodes.Contains("E01"));
             double sessionParticleAccuracy = Math.Clamp(100.0 - (particleErrors / (double)signals.Count * 50.0), 30.0, 100.0);
             if (roleplayResult != null && roleplayResult.GrammarScore > 0)
             {
                 sessionParticleAccuracy = Math.Clamp((sessionParticleAccuracy * 0.6) + (roleplayResult.GrammarScore * 0.4), 20.0, 100.0);
             }
-            profile.ParticleAccuracyRate = Math.Round(profile.ParticleAccuracyRate * 0.8 + sessionParticleAccuracy * 0.2, 1);
+            profile.ParticleAccuracyRate = EmaUpdate(profile.ParticleAccuracyRate, sessionParticleAccuracy);
 
-            // 2. Cập nhật HintDependencyRate
+            // 4. Vốn từ vựng (từ RoleplayResult.VocabularyScore)
+            if (roleplayResult != null && roleplayResult.VocabularyScore > 0)
+            {
+                profile.VocabularyScore = EmaUpdate(profile.VocabularyScore, Math.Clamp(roleplayResult.VocabularyScore, 20.0, 100.0));
+            }
+
+            // 5. Tự chủ đối đáp (HintDependencyRate)
             double sessionHintDep = Math.Clamp(avgHintLevel * 33.3, 0.0, 100.0);
-            profile.HintDependencyRate = Math.Round(profile.HintDependencyRate * 0.8 + sessionHintDep * 0.2, 1);
+            profile.HintDependencyRate = EmaUpdate(profile.HintDependencyRate, sessionHintDep);
 
             // 3. Suy luận SocialRegister phù hợp từ Session & Scenario đã tải
 
@@ -294,7 +306,7 @@ namespace JCAP.Services.Implementations
                 {
                     sessionKeigoScore = Math.Clamp((sessionKeigoScore * 0.6) + (roleplayResult.ImpressionScore * 0.4), 20.0, 100.0);
                 }
-                profile.KeigoCommandScore = Math.Round(profile.KeigoCommandScore * 0.8 + sessionKeigoScore * 0.2, 1);
+                profile.KeigoCommandScore = EmaUpdate(profile.KeigoCommandScore, sessionKeigoScore);
             }
 
             // 5. Ước lượng Theta động (IRT Communicative Ability: -3.0 .. +3.0) phản ánh cả kết quả Đạt/Chưa đạt
@@ -316,17 +328,23 @@ namespace JCAP.Services.Implementations
             var strengths = new System.Collections.Generic.List<string>();
             var weaknesses = new System.Collections.Generic.List<string>();
 
-            if (profile.SpeakingReflexIndex >= 65) strengths.Add("Phản xạ giao tiếp nhanh nhạy");
-            else if (profile.SpeakingReflexIndex < 45) weaknesses.Add("Còn ngập ngừng khi bắt đầu câu");
+            if (profile.SpeakingReflexIndex is >= 65) strengths.Add("Phản xạ khởi lời nhanh nhạy");
+            else if (profile.SpeakingReflexIndex is < 45) weaknesses.Add("Còn ngập ngừng khi bắt đầu câu");
 
-            if (profile.ParticleAccuracyRate >= 75) strengths.Add("Dùng chuẩn xác trợ từ は/が/を/に");
-            else weaknesses.Add("Dễ nhầm lẫn cặp trợ từ に vs で, は vs が");
+            if (profile.ParticleAccuracyRate is >= 75) strengths.Add("Vững ngữ pháp và trợ từ は/が/を/に");
+            else if (profile.ParticleAccuracyRate.HasValue) weaknesses.Add("Cần củng cố ngữ pháp và trợ từ に vs で, は vs が");
 
-            if (profile.KeigoCommandScore >= 70) strengths.Add("Làm chủ tốt thể lịch sự và văn phong ngữ cảnh");
-            else weaknesses.Add("Cần củng cố văn phong giao tiếp phù hợp đối tượng");
+            if (profile.VocabularyScore is >= 75) strengths.Add("Vốn từ vựng giao tiếp phong phú, dùng đúng ngữ cảnh");
+            else if (profile.VocabularyScore is < 60) weaknesses.Add("Nên mở rộng thêm vốn từ vựng theo tình huống");
 
-            if (hasVoiceData && profile.AverageMoraRate >= 4.2) strengths.Add("Tốc độ phát âm tự nhiên theo nhịp phách Tokyo");
-            if (profile.HintDependencyRate <= 20) strengths.Add("Tự tin đối thoại chủ động không lệ thuộc gợi ý");
+            if (profile.KeigoCommandScore is >= 70) strengths.Add("Làm chủ tốt thể lịch sự và văn phong ngữ cảnh");
+            else if (profile.KeigoCommandScore.HasValue) weaknesses.Add("Cần củng cố văn phong giao tiếp phù hợp đối tượng");
+
+            if (hasVoiceData && profile.PronunciationClarityScore is >= 80) strengths.Add("Phát âm rõ ràng, độ nhận diện giọng nói tốt");
+            else if (hasVoiceData && profile.PronunciationClarityScore is < 65) weaknesses.Add("Cần luyện phát âm rõ ràng từng âm tiết hơn");
+
+            if (hasVoiceData && profile.AverageMoraRate is >= 4.2) strengths.Add("Tốc độ phát âm tự nhiên theo nhịp phách Tokyo");
+            if (profile.HintDependencyRate is <= 20) strengths.Add("Tự chủ đối đáp cao không lệ thuộc gợi ý");
 
             // Đo lường hành vi ngầm bổ sung (TikTok-Style Telemetry):
             int hesitationTurns = validLatencySignals.Count(s => s.LatencyMs > 4500);
@@ -342,19 +360,21 @@ namespace JCAP.Services.Implementations
                 : avgHintLevel <= 2.2 ? "Tier2_Cloze"
                 : "Tier3_FullSentence";
 
-            string dominantWeaknessCategory = (particleErrors > 0 || profile.ParticleAccuracyRate < 70) ? "Particles"
-                : profile.KeigoCommandScore < 65 ? "Keigo"
-                : profile.SpeakingReflexIndex < 55 ? "Reflex_Latency"
+            string dominantWeaknessCategory = (particleErrors > 0 || profile.ParticleAccuracyRate is < 70) ? "Particles"
+                : profile.KeigoCommandScore is < 65 ? "Keigo"
+                : profile.SpeakingReflexIndex is < 55 ? "Reflex_Latency"
                 : "Vocabulary";
 
             string preferredTone = userMsgs.Any(t => t.Contains("存じます") || t.Contains("いたします") || t.Contains("参ります"))
                 ? "Business_Keigo"
-                : profile.KeigoCommandScore >= 60 ? "Polite_Teineigo" : "Casual_Friendly";
+                : profile.KeigoCommandScore is >= 60 ? "Polite_Teineigo" : "Casual_Friendly";
 
-            double toneConsistencyScore = Math.Round(Math.Clamp(profile.KeigoCommandScore * 0.9 + 10.0, 50.0, 99.0), 1);
+            double toneConsistencyScore = profile.KeigoCommandScore.HasValue
+                ? Math.Round(Math.Clamp(profile.KeigoCommandScore.Value * 0.9 + 10.0, 50.0, 99.0), 1)
+                : 0.0;
 
-            string adaptivePathStatus = profile.HintDependencyRate <= 15 ? "Mastery_Autonomous"
-                : profile.HintDependencyRate <= 45 ? "Fading_Assistance"
+            string adaptivePathStatus = profile.HintDependencyRate is <= 15 ? "Mastery_Autonomous"
+                : profile.HintDependencyRate is <= 45 ? "Fading_Assistance"
                 : "Scaffold_Active";
 
             string? existingAiCoachingRaw = null;
@@ -696,34 +716,34 @@ namespace JCAP.Services.Implementations
             double sum = 0.0;
             int measuredCount = 0;
 
-            if (unobserved == null || !unobserved.Contains("reflex"))
+            if (profile.SpeakingReflexIndex.HasValue && (unobserved == null || !unobserved.Contains("reflex")))
             {
-                sum += profile.SpeakingReflexIndex;
+                sum += profile.SpeakingReflexIndex.Value;
                 measuredCount++;
             }
-            if (unobserved == null || !unobserved.Contains("style"))
+            if (profile.KeigoCommandScore.HasValue && (unobserved == null || !unobserved.Contains("style")))
             {
-                sum += profile.KeigoCommandScore;
+                sum += profile.KeigoCommandScore.Value;
                 measuredCount++;
             }
-            if (unobserved == null || !unobserved.Contains("particle"))
+            if (profile.ParticleAccuracyRate.HasValue && (unobserved == null || (!unobserved.Contains("particle") && !unobserved.Contains("grammar"))))
             {
-                sum += profile.ParticleAccuracyRate;
+                sum += profile.ParticleAccuracyRate.Value;
                 measuredCount++;
             }
-            if (unobserved == null || !unobserved.Contains("confidence"))
+            if (profile.VocabularyScore.HasValue && (unobserved == null || !unobserved.Contains("vocabulary")))
             {
-                sum += profile.CommunicativeConfidenceScore;
+                sum += profile.VocabularyScore.Value;
                 measuredCount++;
             }
-            if (unobserved == null || !unobserved.Contains("autonomy"))
+            if (hasVoiceData && profile.PronunciationClarityScore.HasValue && (unobserved == null || !unobserved.Contains("pronunciation")))
             {
-                sum += Math.Clamp(100.0 - profile.HintDependencyRate, 0.0, 100.0);
+                sum += profile.PronunciationClarityScore.Value;
                 measuredCount++;
             }
-            if (hasVoiceData && profile.AverageMoraRate > 0 && (unobserved == null || !unobserved.Contains("mora")))
+            if (profile.HintDependencyRate.HasValue && (unobserved == null || !unobserved.Contains("autonomy")))
             {
-                sum += Math.Clamp((profile.AverageMoraRate / 6.0) * 100.0, 18.0, 100.0);
+                sum += Math.Clamp(100.0 - profile.HintDependencyRate.Value, 0.0, 100.0);
                 measuredCount++;
             }
 

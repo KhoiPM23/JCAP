@@ -240,28 +240,31 @@ public partial class RoleplaySessionService : IRoleplaySessionService
         bool hasVoiceData = voiceTurns > 0;
 
         string? seededFrom = null;
-        List<string> unobservedAxes;
+        var unobservedSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (totalSessions == 0)
         {
             var (parsedSeededFrom, parsedUnobservedAxes) = ParsePlacementSeedInfo(profile.InferredTraitsJson);
             seededFrom = parsedSeededFrom;
-            if (string.Equals(seededFrom, "PlacementTest", StringComparison.OrdinalIgnoreCase))
+            foreach (var axis in parsedUnobservedAxes)
             {
-                unobservedAxes = parsedUnobservedAxes.Count > 0
-                    ? parsedUnobservedAxes
-                    : new List<string> { "reflex", "mora", "autonomy" };
+                unobservedSet.Add(axis);
             }
-            else
-            {
-                unobservedAxes = hasVoiceData ? new List<string>() : new List<string> { "mora" };
-            }
-        }
-        else
-        {
-            unobservedAxes = hasVoiceData ? new List<string>() : new List<string> { "mora" };
         }
 
-        var unobservedSet = new HashSet<string>(unobservedAxes, StringComparer.OrdinalIgnoreCase);
+        // Bất kỳ trục nào mang giá trị NULL trong DB đều trung thực là chưa đo
+        if (!profile.ParticleAccuracyRate.HasValue)
+        {
+            unobservedSet.Add("grammar");
+            unobservedSet.Add("particle");
+        }
+        if (!profile.VocabularyScore.HasValue) unobservedSet.Add("vocabulary");
+        if (!profile.KeigoCommandScore.HasValue) unobservedSet.Add("style");
+        if (!profile.SpeakingReflexIndex.HasValue) unobservedSet.Add("reflex");
+        if (!hasVoiceData || !profile.PronunciationClarityScore.HasValue) unobservedSet.Add("pronunciation");
+        if (!hasVoiceData || !profile.AverageMoraRate.HasValue) unobservedSet.Add("mora");
+        if (!profile.HintDependencyRate.HasValue) unobservedSet.Add("autonomy");
+
+        var unobservedAxes = unobservedSet.ToList();
 
         DateTime? lastPracticed = await _dbContext.RoleplaySessions
             .Where(s => s.UserId == userId && s.SessionType != "PlacementTest" && s.CompletedAt != null)
@@ -269,45 +272,53 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             .Select(s => s.CompletedAt)
             .FirstOrDefaultAsync(cancellationToken);
 
-        // Suy luận điểm mạnh & điểm cần tôi luyện từ chỉ số thực (bỏ qua trục chưa đo)
+        // Suy luận điểm mạnh & điểm cần tôi luyện từ chỉ số thực (bỏ qua trục chưa đo / NULL)
         var strengths = new List<string>();
         var focusAreas = new List<string>();
 
-        if (!unobservedSet.Contains("reflex"))
+        if (!unobservedSet.Contains("reflex") && profile.SpeakingReflexIndex.HasValue)
         {
-            if (profile.SpeakingReflexIndex >= 65)
-                strengths.Add("Phản xạ hội thoại nhạy bén");
+            if (profile.SpeakingReflexIndex.Value >= 65)
+                strengths.Add("Phản xạ khởi lời nhạy bén");
             else
-                focusAreas.Add("Cải thiện tốc độ phản xạ khởi đầu câu");
+                focusAreas.Add("Cải thiện tốc độ phản xạ khởi lời");
         }
 
-        if (!unobservedSet.Contains("style"))
+        if (!unobservedSet.Contains("style") && profile.KeigoCommandScore.HasValue)
         {
-            if (profile.KeigoCommandScore >= 65)
-                strengths.Add("Dùng thể lịch sự tự nhiên đúng vai vế");
+            if (profile.KeigoCommandScore.Value >= 65)
+                strengths.Add("Dùng văn phong và thể lịch sự đúng vai vế");
             else
-                focusAreas.Add("Củng cố thể lịch sự trong giao tiếp");
+                focusAreas.Add("Củng cố văn phong và thể lịch sự trong giao tiếp");
         }
 
-        if (!unobservedSet.Contains("particle"))
+        if (!unobservedSet.Contains("grammar") && profile.ParticleAccuracyRate.HasValue)
         {
-            if (profile.ParticleAccuracyRate >= 70)
-                strengths.Add("Làm chủ chính xác trợ từ は, が, に, で");
+            if (profile.ParticleAccuracyRate.Value >= 70)
+                strengths.Add("Vững ngữ pháp và trợ từ は, が, に, で");
             else
-                focusAreas.Add("Chú ý phân biệt cặp trợ từ に vs で, は vs が");
+                focusAreas.Add("Chú ý ngữ pháp và cặp trợ từ に vs で, は vs が");
         }
 
-        if (hasVoiceData && !unobservedSet.Contains("mora"))
+        if (!unobservedSet.Contains("vocabulary") && profile.VocabularyScore.HasValue)
         {
-            if (profile.AverageMoraRate >= 4.0)
-                strengths.Add("Nhịp điệu phát âm lưu loát (≥ 4.0 âm/giây)");
+            if (profile.VocabularyScore.Value >= 70)
+                strengths.Add("Vốn từ vựng giao tiếp phong phú");
             else
-                focusAreas.Add("Luyện tập nối âm và ngắt nghỉ tự nhiên hơn");
+                focusAreas.Add("Mở rộng vốn từ vựng theo tình huống");
         }
 
-        if (!unobservedSet.Contains("autonomy"))
+        if (hasVoiceData && !unobservedSet.Contains("pronunciation") && profile.PronunciationClarityScore.HasValue)
         {
-            if (profile.HintDependencyRate <= 25)
+            if (profile.PronunciationClarityScore.Value >= 75)
+                strengths.Add("Phát âm rõ ràng, dễ nhận diện qua micro");
+            else
+                focusAreas.Add("Luyện phát âm rõ ràng từng âm tiết hơn");
+        }
+
+        if (!unobservedSet.Contains("autonomy") && profile.HintDependencyRate.HasValue)
+        {
+            if (profile.HintDependencyRate.Value <= 25)
                 strengths.Add("Tự chủ giao tiếp cao (ít dựa gợi ý)");
             else
                 focusAreas.Add("Thử thách tự diễn đạt trước khi mở thẻ gợi ý");
@@ -464,9 +475,10 @@ public partial class RoleplaySessionService : IRoleplaySessionService
             SpeakingReflexIndex = profile.SpeakingReflexIndex,
             KeigoCommandScore = profile.KeigoCommandScore,
             ParticleAccuracyRate = profile.ParticleAccuracyRate,
-            AverageMoraRate = hasVoiceData ? profile.AverageMoraRate : 0.0,
+            VocabularyScore = profile.VocabularyScore,
+            PronunciationClarityScore = hasVoiceData ? profile.PronunciationClarityScore : null,
+            AverageMoraRate = hasVoiceData ? profile.AverageMoraRate : null,
             HintDependencyRate = profile.HintDependencyRate,
-            CommunicativeConfidenceScore = profile.CommunicativeConfidenceScore,
             CommunicativeProficiencyIndex = alignedProficiency,
             TotalSessionsCompleted = totalSessions,
             TotalPracticeTurns = totalTurns,

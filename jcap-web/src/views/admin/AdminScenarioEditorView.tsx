@@ -1478,43 +1478,9 @@ export const AdminScenarioEditorView: React.FC = () => {
                         className="w-full px-3 py-2 border border-line rounded-lg text-xs outline-none focus:ring-1 focus:ring-ai"
                       />
                       {lvlData.aiPersona && (
-                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-sumi-muted">
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-ai-soft text-ai font-bold border border-ai/30">
-                            <span>🎙️ Giọng gán:</span>
-                            <span>
-                              {(() => {
-                                const text = `${lvlData.aiPersona} ${formData.title} ${lvlData.description}`.toLowerCase();
-                                if (/cụ|ông lão|bà lão|người già|cao tuổi/.test(text)) {
-                                  return /bà|nữ|lady/.test(text) ? 'Sayo (Bà lão)' : 'Chibi Shiki-jii (Cụ già)';
-                                }
-                                if (/bác sĩ|bệnh viện|phòng khám/.test(text)) {
-                                  return /y tá|nữ/.test(text) ? 'Amehare Hau (Y tá)' : 'Kenzaki Mesuo (Bác sĩ)';
-                                }
-                                if (/phỏng vấn|giám đốc|trưởng phòng|công ty|tuyển dụng/.test(text)) {
-                                  return 'Aoyama Ryusei (Trưởng phòng/Phỏng vấn)';
-                                }
-                                if (/bạn bè|đồng nghiệp|trẻ|quán cafe/.test(text)) {
-                                  return 'Kasukabe Tsumugi (Bạn bè trẻ)';
-                                }
-                                return 'Shikoku Metan (Lịch sự chuẩn)';
-                              })()}
-                            </span>
-                          </span>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-warning-soft text-warning font-bold border border-warning/30">
-                            <span>🎭 Sân khấu:</span>
-                            <span>
-                              {(() => {
-                                const text = `${lvlData.aiPersona} ${formData.title} ${formData.scenarioCode}`.toLowerCase();
-                                if (/transit|ga|tàu|station/.test(text)) return 'Nhà ga JR 🚄';
-                                if (/konbini|tiện lợi|siêu thị/.test(text)) return 'Cửa hàng tiện lợi 🏪';
-                                if (/office|phỏng vấn|văn phòng/.test(text)) return 'Phòng họp công sở 💼';
-                                if (/cafe|cà phê/.test(text)) return 'Tiệm Cafe Harajuku ☕';
-                                if (/chùa|đền|zen|ryokan/.test(text)) return 'Trà đạo Zen 🍵';
-                                return 'Quán Ramen / Tiệm ăn 🍜';
-                              })()}
-                            </span>
-                          </span>
-                        </div>
+                        <p className="mt-1.5 text-[11px] text-sumi-muted">
+                          Giọng đọc AI sẽ tự động chọn phù hợp từ kho VOICEVOX Engine dựa trên vai nhân vật và ngữ cảnh khi học viên vào phòng luyện.
+                        </p>
                       )}
                     </div>
                   </div>

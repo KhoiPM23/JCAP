@@ -226,12 +226,13 @@ export interface LearnerSkillMasteryItemDto {
 export interface LearnerIntelligenceProfileDto {
   userId: string;
   thetaEstimate: number;
-  speakingReflexIndex: number;
-  keigoCommandScore: number;
-  particleAccuracyRate: number;
-  averageMoraRate: number;
-  hintDependencyRate: number;
-  communicativeConfidenceScore: number;
+  speakingReflexIndex: number | null;
+  keigoCommandScore: number | null;
+  particleAccuracyRate: number | null;
+  vocabularyScore: number | null;
+  pronunciationClarityScore: number | null;
+  averageMoraRate: number | null;
+  hintDependencyRate: number | null;
   communicativeProficiencyIndex: number;
   totalSessionsCompleted: number;
   totalPracticeTurns: number;

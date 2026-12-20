@@ -17,10 +17,25 @@ public sealed partial class LearnerStudyPlanService(
         if (profiles == null) return false;
         adaptive = await profiles.GetAdaptiveContextAsync(plan.UserId, ct);
         var scores = adaptive.SkillScores;
-        var weights = new[] { ("shadowing", scores.Pronunciation), ("conversation", scores.Fluency),
-            ("knowledge", Math.Min(scores.Vocabulary, scores.Grammar)), ("conversation", scores.Autonomy) };
-        var goal = adaptive.TotalCompletedSessions > 0 && weights.Max(w => w.Item2) > weights.Min(w => w.Item2)
-            ? weights.MinBy(w => w.Item2).Item1 : "balanced";
+        double? knowledgeScore = (scores.Vocabulary, scores.Grammar) switch
+        {
+            (double v, double g) => Math.Min(v, g),
+            (double v, null) => v,
+            (null, double g) => g,
+            _ => null
+        };
+        var weights = new (string Goal, double? Score)[]
+        {
+            ("shadowing", scores.Pronunciation),
+            ("conversation", scores.Fluency),
+            ("knowledge", knowledgeScore),
+            ("conversation", scores.Autonomy)
+        }
+        .Where(w => w.Score.HasValue)
+        .Select(w => (w.Goal, Score: w.Score!.Value))
+        .ToArray();
+        var goal = adaptive.TotalCompletedSessions > 0 && weights.Length > 0 && weights.Max(w => w.Score) > weights.Min(w => w.Score)
+            ? weights.MinBy(w => w.Score).Goal : "balanced";
         var level = adaptive.EstimatedJlptLevel;
         if (adaptive.TotalCompletedSessions == 0 || level is not ("N3" or "N4" or "N5")) level = await recommendations.SuggestedLevelAsync(plan.UserId, ct);
         var signature = System.Text.Json.JsonSerializer.Serialize(new { level, goal, scores, scenarios = adaptive.RecommendedScenarios.Select(r => new { r.ScenarioId, r.RecommendedLevel }), adaptive.RecommendedShadowingIds });

@@ -586,11 +586,6 @@ public partial class RoleplaySessionService : IRoleplaySessionService
                 }).ToList()
         };
 
-        dto.SceneType = ResolveSceneType(
-            session.ScenarioLevelConfiguration?.Scenario?.ScenarioCode,
-            session.ScenarioLevelConfiguration?.Title,
-            session.ScenarioLevelConfiguration?.AiPersona);
-
         var npcCode = ResolveNpcCode(
             session.ScenarioLevelConfiguration?.Scenario?.ScenarioCode,
             session.ScenarioLevelConfiguration?.ScenarioId ?? 0,

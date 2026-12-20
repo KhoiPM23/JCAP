@@ -73,8 +73,8 @@ const RoleplayPracticeViewInternal: React.FC = () => {
 
   // Bảng màu bối cảnh Nhật Bản truyền thống (Nippon Colors - 3% nhẹ nhàng theo chủ đề)
   const scenarioTheme = useMemo(
-    () => getScenarioThemePalette(session?.scenarioCode, session?.scenarioTitle, session?.sceneType),
-    [session?.scenarioCode, session?.scenarioTitle, session?.sceneType]
+    () => getScenarioThemePalette(session?.scenarioCode, session?.scenarioTitle),
+    [session?.scenarioCode, session?.scenarioTitle]
   );
 
 
