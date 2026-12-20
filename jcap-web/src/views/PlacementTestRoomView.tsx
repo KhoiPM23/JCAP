@@ -1222,7 +1222,7 @@ export const PlacementTestRoomView: React.FC = () => {
                     id="placement-result-title"
                     className="m-0 text-xl sm:text-[22px] font-bold leading-snug text-[var(--sumi)] font-serif"
                   >
-                    Kết quả đánh giá xếp lớp sơ bộ
+                    Kết quả đánh giá trình độ ban đầu
                   </h2>
                   <p className="m-0 text-xs text-[var(--sumi-muted)]">
                     Dựa trên kịch bản đối thoại tại Khách sạn Sakura (0 Credit)
@@ -1299,15 +1299,13 @@ export const PlacementTestRoomView: React.FC = () => {
               {/* 3 nút hành động */}
               <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 border-t border-[var(--line)] pt-3">
                 <div className="flex items-center gap-2">
-                  {allowRetakeForTesting && (
-                    <button
-                      type="button"
-                      onClick={() => void loadPlacementSession(true)}
-                      className="flex-1 sm:flex-initial rounded-lg border border-[var(--line)] bg-transparent px-3.5 py-2 text-xs font-semibold text-[var(--sumi)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition cursor-pointer active:scale-95"
-                    >
-                      Thử lại bài mới
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => navigate('/profile/competency')}
+                    className="flex-1 sm:flex-initial rounded-lg border border-[var(--line)] bg-transparent px-3.5 py-2 text-xs font-semibold text-[var(--sumi)] hover:border-[var(--ai)] hover:text-[var(--ai)] transition cursor-pointer active:scale-95"
+                  >
+                    Xem hồ sơ năng lực
+                  </button>
                   <button
                     type="button"
                     onClick={() => navigate('/placement-test/history')}
