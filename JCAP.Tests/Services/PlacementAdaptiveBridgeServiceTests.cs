@@ -405,15 +405,16 @@ public class PlacementAdaptiveBridgeServiceTests
         {
             var profile = await db.LearnerIntelligenceProfiles.SingleAsync(p => p.UserId == userId);
 
-            // 2 trục ngôn ngữ đo trực tiếp từ Placement Test
+            // 3 trục ngôn ngữ đo trực tiếp từ Placement Test
             Assert.Equal(88.0, profile.ParticleAccuracyRate);
+            Assert.Equal(75.0, profile.VocabularyScore);
             Assert.Equal(91.0, profile.KeigoCommandScore);
 
-            // 4 trục hành vi luyện nói không đo tương đương trong Placement -> giữ mặc định trung tính
-            Assert.Equal(50.0, profile.CommunicativeConfidenceScore);
-            Assert.Equal(50.0, profile.SpeakingReflexIndex);
-            Assert.Equal(3.5, profile.AverageMoraRate);
-            Assert.Equal(20.0, profile.HintDependencyRate);
+            // 3 trục hành vi luyện nói không đo tương đương trong Placement -> lưu NULL trung thực
+            Assert.Null(profile.PronunciationClarityScore);
+            Assert.Null(profile.SpeakingReflexIndex);
+            Assert.Null(profile.AverageMoraRate);
+            Assert.Null(profile.HintDependencyRate);
 
             using var doc = JsonDocument.Parse(profile.InferredTraitsJson);
             var root = doc.RootElement;
@@ -427,8 +428,8 @@ public class PlacementAdaptiveBridgeServiceTests
                 .Select(x => x.GetString())
                 .ToList();
             Assert.Contains("reflex", unobservedAxes);
+            Assert.Contains("pronunciation", unobservedAxes);
             Assert.Contains("mora", unobservedAxes);
-            Assert.Contains("confidence", unobservedAxes);
             Assert.Contains("autonomy", unobservedAxes);
         }
     }
@@ -543,25 +544,26 @@ public class PlacementAdaptiveBridgeServiceTests
             SpeakingReflexIndex = 50.0,
             KeigoCommandScore = 86.0,
             ParticleAccuracyRate = 90.0,
-            CommunicativeConfidenceScore = 86.0,
+            VocabularyScore = 82.0,
+            PronunciationClarityScore = 88.0,
             HintDependencyRate = 20.0, // autonomy = 80.0
-            AverageMoraRate = 4.2      // moraNorm = 70.0
+            AverageMoraRate = 4.2
         };
 
-        // 3 trục đo từ Placement: (86 + 90 + 86) / 3 = 87.3
+        // 3 trục đo từ Placement: (86 + 90 + 82) / 3 = 86.0
         double subsetAvg = TelemetryEvaluatorService.ComputeAlignedProficiency(
             profile,
             hasVoiceData: false,
-            unobservedAxes: new[] { "reflex", "mora", "autonomy" });
-        Assert.Equal(87.3, subsetAvg);
+            unobservedAxes: new[] { "reflex", "pronunciation", "mora", "autonomy" });
+        Assert.Equal(86.0, subsetAvg);
 
-        // Hành vi cũ không truyền unobservedAxes & chưa có voice -> chia 5: (50 + 86 + 90 + 86 + 80) / 5 = 78.4
+        // Chưa có voice -> chia 5: (50 + 86 + 90 + 82 + 80) / 5 = 77.6
         double legacyNoVoice = TelemetryEvaluatorService.ComputeAlignedProficiency(profile, hasVoiceData: false);
-        Assert.Equal(78.4, legacyNoVoice);
+        Assert.Equal(77.6, legacyNoVoice);
 
-        // Hành vi cũ có voice -> chia 6: (50 + 86 + 90 + 86 + 80 + 70) / 6 = 77.0
+        // Có voice -> chia 6: (50 + 86 + 90 + 82 + 88 + 80) / 6 = 79.3
         double legacyWithVoice = TelemetryEvaluatorService.ComputeAlignedProficiency(profile, hasVoiceData: true);
-        Assert.Equal(77.0, legacyWithVoice);
+        Assert.Equal(79.3, legacyWithVoice);
     }
 
     [Fact]
@@ -603,11 +605,12 @@ public class PlacementAdaptiveBridgeServiceTests
             ThetaEstimate = 0.7,
             CommunicativeProficiencyIndex = 79.0,
             ParticleAccuracyRate = 90.0,
+            VocabularyScore = 84.0,
             KeigoCommandScore = 86.0,
-            CommunicativeConfidenceScore = 86.0,
-            SpeakingReflexIndex = 50.0,
-            AverageMoraRate = 3.5,
-            HintDependencyRate = 15.0,
+            SpeakingReflexIndex = null,
+            PronunciationClarityScore = null,
+            AverageMoraRate = null,
+            HintDependencyRate = null,
             InferredTraitsJson = JsonSerializer.Serialize(new
             {
                 profileOrigin = "placement_seed",
@@ -669,10 +672,8 @@ public class PlacementAdaptiveBridgeServiceTests
         Assert.NotNull(res.Data);
         Assert.Null(res.Data!.SeededFrom);
         Assert.Equal(1, res.Data.TotalSessionsCompleted);
-        Assert.DoesNotContain("reflex", res.Data.UnobservedAxes);
-        Assert.DoesNotContain("autonomy", res.Data.UnobservedAxes);
-        Assert.Single(res.Data.UnobservedAxes);
-        Assert.Equal("mora", res.Data.UnobservedAxes[0]);
+        Assert.Contains("pronunciation", res.Data.UnobservedAxes);
+        Assert.Contains("mora", res.Data.UnobservedAxes);
     }
 
     [Fact]
@@ -730,8 +731,9 @@ public class PlacementAdaptiveBridgeServiceTests
 
         var profile = await db.LearnerIntelligenceProfiles.SingleAsync(p => p.UserId == "user-med-conf");
         Assert.Equal(81.0, profile.ParticleAccuracyRate);
+        Assert.Equal(81.0, profile.VocabularyScore);
         Assert.Equal(81.0, profile.KeigoCommandScore);
-        Assert.Equal(50.0, profile.CommunicativeConfidenceScore);
+        Assert.Null(profile.PronunciationClarityScore);
         Assert.Equal(79.0, profile.CommunicativeProficiencyIndex);
     }
 }

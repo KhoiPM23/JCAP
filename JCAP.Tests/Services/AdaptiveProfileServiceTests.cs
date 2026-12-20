@@ -55,8 +55,9 @@ public class AdaptiveProfileServiceTests
             SpeakingReflexIndex = 62.0,
             KeigoCommandScore = 70.0,
             ParticleAccuracyRate = 66.0,
+            VocabularyScore = 71.0,
+            PronunciationClarityScore = 78.0,
             AverageMoraRate = 4.2,
-            CommunicativeConfidenceScore = 72.0,
             HintDependencyRate = 18.0
         });
 
@@ -147,8 +148,9 @@ public class AdaptiveProfileServiceTests
             SpeakingReflexIndex = 70.0,
             KeigoCommandScore = 72.0,
             ParticleAccuracyRate = 68.0,
+            VocabularyScore = 73.0,
+            PronunciationClarityScore = 80.0,
             AverageMoraRate = 4.0,
-            CommunicativeConfidenceScore = 74.0,
             HintDependencyRate = 15.0
         });
 
@@ -252,8 +254,9 @@ public class AdaptiveProfileServiceTests
             SpeakingReflexIndex = 62.0,
             KeigoCommandScore = 76.0,
             ParticleAccuracyRate = 64.0,
+            VocabularyScore = 70.0,
+            PronunciationClarityScore = 75.0,
             AverageMoraRate = 4.1,
-            CommunicativeConfidenceScore = 73.0,
             HintDependencyRate = 15.0,
             InferredTraitsJson = """{"preferredTone":"Polite_Normal","hesitationRate":14.5,"strengths":["Văn phong"]}"""
         });

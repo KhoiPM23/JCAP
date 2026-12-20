@@ -242,7 +242,17 @@ public sealed class LearningRecommendationServiceTests
     {
         await using var db = CreateContext();
         db.Users.Add(new ApplicationUser { Id = Learner, PlacementTestStatus = "Completed", InitialEstimatedLevel = "N3" });
-        db.LearnerIntelligenceProfiles.Add(new LearnerIntelligenceProfile { UserId = Learner });
+        db.LearnerIntelligenceProfiles.Add(new LearnerIntelligenceProfile
+        {
+            UserId = Learner,
+            ThetaEstimate = 0.2,
+            CommunicativeProficiencyIndex = 65.0,
+            ParticleAccuracyRate = 70.0,
+            VocabularyScore = 65.0,
+            KeigoCommandScore = 65.0,
+            SpeakingReflexIndex = 62.0,
+            HintDependencyRate = 25.0
+        });
         db.Vocabularies.Add(Word(1, "切符"));
         var matched = Level(201, new Scenario { Id = 201, Title = "Mua vé tàu", ScenarioCode = "TRAIN" }, "N4");
         matched.TargetVocabularies.Add(new TargetVocabulary { VocabularyId = 1, Word = "切符" });

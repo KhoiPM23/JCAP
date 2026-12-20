@@ -353,8 +353,8 @@ namespace JCAP.Tests.Services
             await dbContext.SaveChangesAsync();
 
             var profileBefore = await service.GetOrCreateProfileAsync("user-synth-1");
-            double baselineMora = profileBefore.AverageMoraRate;
-            double baselineKeigo = profileBefore.KeigoCommandScore;
+            double? baselineMora = profileBefore.AverageMoraRate;
+            double? baselineKeigo = profileBefore.KeigoCommandScore;
             double baselineProf = profileBefore.CommunicativeProficiencyIndex;
 
             await service.FinalizeSessionTelemetryAsync(880, "user-synth-1");
@@ -363,9 +363,12 @@ namespace JCAP.Tests.Services
                 .AsNoTracking()
                 .FirstOrDefaultAsync(p => p.UserId == "user-synth-1");
             Assert.NotNull(profileAfter);
-            Assert.True(profileAfter!.KeigoCommandScore > baselineKeigo);
+            Assert.Null(baselineKeigo);
+            Assert.NotNull(profileAfter!.KeigoCommandScore);
+            Assert.True(profileAfter.KeigoCommandScore > 60.0);
             Assert.True(profileAfter.CommunicativeProficiencyIndex > baselineProf);
             Assert.Equal(baselineMora, profileAfter.AverageMoraRate);
+            Assert.Null(profileAfter.AverageMoraRate);
         }
 
         [Fact]
@@ -443,9 +446,10 @@ namespace JCAP.Tests.Services
                 SpeakingReflexIndex = 62.5,
                 KeigoCommandScore = 60.0,
                 ParticleAccuracyRate = 75.0,
+                VocabularyScore = 70.0,
+                PronunciationClarityScore = 76.0,
                 AverageMoraRate = 4.1,
                 HintDependencyRate = 10.0,
-                CommunicativeConfidenceScore = 70.0,
                 CommunicativeProficiencyIndex = 65.0
             });
 
@@ -520,9 +524,10 @@ namespace JCAP.Tests.Services
                 SpeakingReflexIndex = 64.0,
                 KeigoCommandScore = 58.0,
                 ParticleAccuracyRate = 72.0,
+                VocabularyScore = 66.0,
+                PronunciationClarityScore = 72.0,
                 AverageMoraRate = 4.0,
                 HintDependencyRate = 15.0,
-                CommunicativeConfidenceScore = 66.0,
                 CommunicativeProficiencyIndex = 63.0
             });
 
@@ -629,9 +634,10 @@ namespace JCAP.Tests.Services
                 SpeakingReflexIndex = 85,
                 KeigoCommandScore = 85,
                 ParticleAccuracyRate = 85,
+                VocabularyScore = 85,
+                PronunciationClarityScore = 85,
                 AverageMoraRate = 4.8,
                 HintDependencyRate = 10,
-                CommunicativeConfidenceScore = 85,
                 CommunicativeProficiencyIndex = 55
             });
             var cfgA = new ScenarioLevelConfiguration
@@ -668,9 +674,10 @@ namespace JCAP.Tests.Services
                 SpeakingReflexIndex = 90,
                 KeigoCommandScore = 90,
                 ParticleAccuracyRate = 90,
+                VocabularyScore = 90,
+                PronunciationClarityScore = 90,
                 AverageMoraRate = 5.2,
                 HintDependencyRate = 5,
-                CommunicativeConfidenceScore = 90,
                 CommunicativeProficiencyIndex = 88
             });
             dbContext.RoleplaySessions.AddRange(
