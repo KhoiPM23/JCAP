@@ -228,22 +228,36 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
   const radarAxes: RadarAxisConfig[] = useMemo(() => {
     if (!profile) return [];
 
-    const reflex = Math.round(profile.speakingReflexIndex ?? 75);
-    const styleScore = Math.round(profile.keigoCommandScore ?? 75);
-    const particles = Math.round(profile.particleAccuracyRate ?? 80);
     const hasVoiceData =
       typeof profile.hasVoiceData === 'boolean'
         ? profile.hasVoiceData
-        : (profile.averageMoraRate ?? 0) > 0;
+        : (profile.pronunciationClarityScore ?? 0) > 0 || (profile.averageMoraRate ?? 0) > 0;
     const unobservedSet = new Set((profile.unobservedAxes ?? []).map((x) => x.toLowerCase()));
-    const isReflexUnmeasured = unobservedSet.has('reflex');
-    const isMoraUnmeasured = !hasVoiceData || unobservedSet.has('mora');
-    const isConfidenceUnmeasured = unobservedSet.has('confidence');
-    const isAutonomyUnmeasured = unobservedSet.has('autonomy');
-    const rawMora = !isMoraUnmeasured ? Number((profile.averageMoraRate ?? 0).toFixed(1)) : 0;
-    const moraNorm = !isMoraUnmeasured ? Math.max(18, Math.min(100, Math.round((rawMora / 6.0) * 100))) : 0;
-    const confidence = Math.round(profile.communicativeConfidenceScore ?? 75);
-    const autonomy = Math.max(0, 100 - Math.round(profile.hintDependencyRate ?? 20));
+
+    const isGrammarUnmeasured =
+      profile.particleAccuracyRate == null || unobservedSet.has('grammar') || unobservedSet.has('particle');
+    const isVocabularyUnmeasured =
+      profile.vocabularyScore == null || unobservedSet.has('vocabulary');
+    const isStyleUnmeasured =
+      profile.keigoCommandScore == null || unobservedSet.has('style');
+    const isReflexUnmeasured =
+      profile.speakingReflexIndex == null || unobservedSet.has('reflex');
+    const isPronunciationUnmeasured =
+      !hasVoiceData || profile.pronunciationClarityScore == null || unobservedSet.has('pronunciation');
+    const isAutonomyUnmeasured =
+      profile.hintDependencyRate == null || unobservedSet.has('autonomy');
+
+    const grammar = isGrammarUnmeasured ? 0 : Math.round(profile.particleAccuracyRate as number);
+    const vocabulary = isVocabularyUnmeasured ? 0 : Math.round(profile.vocabularyScore as number);
+    const styleScore = isStyleUnmeasured ? 0 : Math.round(profile.keigoCommandScore as number);
+    const reflex = isReflexUnmeasured ? 0 : Math.round(profile.speakingReflexIndex as number);
+    const pronunciation = isPronunciationUnmeasured ? 0 : Math.round(profile.pronunciationClarityScore as number);
+    const rawMora = hasVoiceData && typeof profile.averageMoraRate === 'number' && profile.averageMoraRate > 0
+      ? Number(profile.averageMoraRate.toFixed(1))
+      : null;
+    const autonomy = isAutonomyUnmeasured
+      ? 0
+      : Math.max(0, Math.min(100, 100 - Math.round(profile.hintDependencyRate as number)));
 
     const getReflexAssessment = (val: number) => {
       if (val >= 80) return 'Bật lời nhạy bén';
@@ -252,29 +266,65 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
       return 'Độ trễ khởi lời còn cao';
     };
 
-    const getMoraAssessment = (mora: number) => {
-      if (mora >= 5.5) return 'Lưu loát tự nhiên';
-      if (mora >= 4.2) return 'Nhịp điệu đều đặn';
-      if (mora >= 3.0) return 'Chậm rãi, rõ ràng';
-      return 'Cần nối cụm từ mượt hơn';
+    const getPronunciationAssessment = (clarity: number, mora: number | null) => {
+      const clarityText =
+        clarity >= 85 ? 'Rõ chữ, dễ nghe' : clarity >= 70 ? 'Khá rõ âm' : 'Cần phát âm rõ hơn';
+      return mora != null ? `${clarityText} · ${mora.toFixed(1)} âm/s` : clarityText;
     };
 
-    const reflexTheme = getSkillStatusTheme(reflex);
+    const grammarTheme = getSkillStatusTheme(grammar);
+    const vocabularyTheme = getSkillStatusTheme(vocabulary);
     const styleTheme = getSkillStatusTheme(styleScore);
-    const particleTheme = getSkillStatusTheme(particles);
-    const moraTheme = getSkillStatusTheme(moraNorm);
-    const confidenceTheme = getSkillStatusTheme(confidence);
+    const reflexTheme = getSkillStatusTheme(reflex);
+    const pronunciationTheme = getSkillStatusTheme(pronunciation);
     const autonomyTheme = getSkillStatusTheme(autonomy);
 
     const axisInsights = adaptiveContext?.aiCoaching?.axisInsights;
-    const withAiInsight = (axisId: string, fallbackDiagnostic: string, fallbackDrill: string) => {
-      const insight = axisInsights?.[axisId];
+    const withAiInsight = (axisIds: string | string[], fallbackDiagnostic: string, fallbackDrill: string) => {
+      const keys = Array.isArray(axisIds) ? axisIds : [axisIds];
+      const insight = keys.map((k) => axisInsights?.[k]).find(Boolean);
       return {
         diagnosticDetail: insight?.diagnosticVi?.trim() || fallbackDiagnostic,
         drillMethod: insight?.drillMethodVi?.trim() || fallbackDrill,
       };
     };
 
+    const grammarInsight = !isGrammarUnmeasured
+      ? withAiInsight(
+          ['grammar', 'particle'],
+          grammar >= 80
+            ? 'Khung câu vững vàng, sử dụng chính xác ngữ pháp và các trợ từ cơ bản.'
+            : 'Cần củng cố cấu trúc câu và phân biệt rõ trợ từ に, で, は, が.',
+          'Luyện hỏi đường và đặt câu với nhiều trợ từ chỉ nơi chốn.',
+        )
+      : {
+          diagnosticDetail: 'Chưa có dữ liệu ngữ pháp & trợ từ. Hoàn thành bài kiểm tra đầu vào hoặc 1 phiên hội thoại để đo.',
+          drillMethod: 'Hoàn thành 1 phiên hội thoại nhập vai để đánh giá ngữ pháp & trợ từ.',
+        };
+    const vocabularyInsight = !isVocabularyUnmeasured
+      ? withAiInsight(
+          'vocabulary',
+          vocabulary >= 75
+            ? 'Vốn từ vựng phong phú, chọn từ tự nhiên đúng tình huống giao tiếp.'
+            : 'Cần mở rộng thêm từ vựng theo chủ đề và luyện dùng trong câu trọn vẹn.',
+          'Ôn tập thẻ từ vựng mục tiêu và chủ động vận dụng trong hội thoại.',
+        )
+      : {
+          diagnosticDetail: 'Chưa có dữ liệu từ vựng. Hoàn thành bài kiểm tra đầu vào hoặc 1 phiên hội thoại mới để mở khóa.',
+          drillMethod: 'Hoàn thành 1 phiên hội thoại nhập vai để ghi nhận điểm vốn từ vựng.',
+        };
+    const styleInsight = !isStyleUnmeasured
+      ? withAiInsight(
+          'style',
+          styleScore >= 80
+            ? 'Bạn chọn đúng thể lịch sự hoặc thân mật theo vai vế tình huống.'
+            : 'Đôi lúc còn trộn lẫn thể ngắn và thể lịch sự trong cùng cuộc trò chuyện.',
+          'Luyện chuyển đổi cách xưng hô và thể văn theo vai vế.',
+        )
+      : {
+          diagnosticDetail: 'Chưa có dữ liệu văn phong & ngữ dụng. Hoàn thành 1 phiên hội thoại để hệ thống ghi nhận.',
+          drillMethod: 'Hoàn thành 1 phiên hội thoại nhập vai để đo khả năng thích ứng văn phong.',
+        };
     const reflexInsight = !isReflexUnmeasured
       ? withAiInsight(
           'reflex',
@@ -288,45 +338,18 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
             'Bài kiểm tra đầu vào chưa đo phản xạ bật lời theo chuẩn hội thoại. Hãy hoàn thành 1 phiên hội thoại để mở khóa chỉ số này.',
           drillMethod: 'Hoàn thành 1 phiên hội thoại nhập vai để hệ thống đo tốc độ bật lời thực tế.',
         };
-    const styleInsight = withAiInsight(
-      'style',
-      styleScore >= 80
-        ? 'Bạn chọn đúng thể lịch sự hoặc thân mật theo vai vế tình huống.'
-        : 'Đôi lúc còn trộn lẫn thể ngắn và thể lịch sự trong cùng cuộc trò chuyện.',
-      'Luyện chuyển đổi cách xưng hô và thể văn theo vai vế.',
-    );
-    const particleInsight = withAiInsight(
-      'particle',
-      particles >= 85
-        ? 'Khung câu vững vàng, dùng chính xác các trợ từ cơ bản.'
-        : 'Cần phân biệt rõ trợ từ に và で khi nói về địa điểm, phương tiện.',
-      'Luyện hỏi đường và mua vé với nhiều trợ từ chỉ nơi chốn.',
-    );
-    const moraInsight = !isMoraUnmeasured
+    const pronunciationInsight = !isPronunciationUnmeasured
       ? withAiInsight(
-          'mora',
-          rawMora >= 4.0
-            ? 'Bạn giữ nhịp trường âm, âm ngắt ổn định, dễ nghe.'
-            : 'Tốc độ nói còn ngắt quãng. Hãy luyện nối cụm từ thành một hơi liền mạch.',
-          'Nghe mẫu rồi lặp lại theo nhịp câu đời thường.',
+          ['pronunciation', 'mora'],
+          pronunciation >= 80
+            ? `Độ rõ phát âm tốt qua nhận diện giọng nói${rawMora != null ? ` (tốc độ tham khảo ${rawMora.toFixed(1)} âm/giây)` : ''}.`
+            : 'Phát âm còn một số âm chưa rõ. Hãy nói chậm rãi, tách bạch trường âm và âm ngắt.',
+          'Nghe mẫu Shadowing rồi lặp lại rõ từng âm tiết qua micro.',
         )
       : {
           diagnosticDetail:
-            'Bạn chưa thực hiện lượt nói qua micro nên hệ thống chưa đo nhịp độ phát âm. Hãy bật micro ở phiên tới để ghi nhận chỉ số này.',
-          drillMethod: 'Bật micro khi luyện Hội thoại AI hoặc luyện Shadowing để đo nhịp nói thực tế.',
-        };
-    const confidenceInsight = !isConfidenceUnmeasured
-      ? withAiInsight(
-          'confidence',
-          confidence >= 75
-            ? 'Bạn duy trì luồng đối thoại chủ động, phản xạ nhanh và ít ngập ngừng hoặc phụ thuộc trợ giúp.'
-            : 'Bạn còn ngập ngừng hoặc phụ thuộc trợ giúp khi trả lời. Hãy tự tin hoàn thiện trọn câu ngắn trước.',
-          'Luyện trả lời trọn câu lịch sự không mở gợi ý sớm.',
-        )
-      : {
-          diagnosticDetail:
-            'Bài kiểm tra đầu vào chưa đo chỉ số chủ động đối thoại (tốc độ phản xạ, số lần nói lại và mức dùng trợ giúp). Hoàn thành 1 phiên Hội thoại AI để mở khóa chỉ số này.',
-          drillMethod: 'Hoàn thành 1 phiên hội thoại nhập vai để đo độ tự tin & chủ động khi giao tiếp.',
+            'Chưa có lượt nói micro được chấm độ rõ phát âm. Hãy bật micro ở phiên hội thoại tiếp theo để mở khóa chỉ số này.',
+          drillMethod: 'Bật micro khi luyện Hội thoại AI để đo độ rõ phát âm thực tế từ Whisper.',
         };
     const autonomyInsight = !isAutonomyUnmeasured
       ? withAiInsight(
@@ -344,10 +367,76 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
 
     return [
       {
+        id: 'grammar',
+        shortLabel: 'Ngữ pháp',
+        fullTitle: 'Ngữ pháp & Trợ từ',
+        normalizedScore: grammar,
+        displayValue: isGrammarUnmeasured ? 'Chưa đo' : `${grammar}`,
+        unitLabel: isGrammarUnmeasured ? '' : '/100',
+        statusLabel: isGrammarUnmeasured ? 'Chưa đo' : grammarTheme.statusLabel,
+        statusText: isGrammarUnmeasured
+          ? 'Chưa có dữ liệu ngữ pháp'
+          : grammar >= 80
+            ? 'Vững khung câu & trợ từ は, が, を, に, で'
+            : 'Lưu ý cấu trúc câu & trợ từ に, で, を',
+        scopeBadge: isGrammarUnmeasured ? 'Đo qua Placement Test & Hội thoại AI' : 'Tổng hợp cấu trúc câu & độ chuẩn trợ từ',
+        diagnosticDetail: grammarInsight.diagnosticDetail,
+        drillMethod: grammarInsight.drillMethod,
+        topicCode: 'TRANSPORT',
+        topicName: 'Di chuyển',
+        accentColor: isGrammarUnmeasured ? '#64748b' : grammarTheme.hex,
+        badgeClass: isGrammarUnmeasured ? 'bg-slate-100 text-slate-600 border-slate-200' : grammarTheme.badgeClass,
+        isUnmeasured: isGrammarUnmeasured,
+      },
+      {
+        id: 'vocabulary',
+        shortLabel: 'Từ vựng',
+        fullTitle: 'Vốn từ vựng',
+        normalizedScore: vocabulary,
+        displayValue: isVocabularyUnmeasured ? 'Chưa đo' : `${vocabulary}`,
+        unitLabel: isVocabularyUnmeasured ? '' : '/100',
+        statusLabel: isVocabularyUnmeasured ? 'Chưa đo' : vocabularyTheme.statusLabel,
+        statusText: isVocabularyUnmeasured
+          ? 'Chưa có dữ liệu từ vựng'
+          : vocabulary >= 75
+            ? 'Dùng từ tự nhiên, đúng ngữ cảnh'
+            : 'Nên mở rộng từ vựng theo tình huống',
+        scopeBadge: isVocabularyUnmeasured ? 'Đo qua Placement Test & Hội thoại AI' : 'Độ đa dạng & chính xác từ vựng',
+        diagnosticDetail: vocabularyInsight.diagnosticDetail,
+        drillMethod: vocabularyInsight.drillMethod,
+        topicCode: 'SHOPPING',
+        topicName: 'Mua sắm',
+        accentColor: isVocabularyUnmeasured ? '#64748b' : vocabularyTheme.hex,
+        badgeClass: isVocabularyUnmeasured ? 'bg-slate-100 text-slate-600 border-slate-200' : vocabularyTheme.badgeClass,
+        isUnmeasured: isVocabularyUnmeasured,
+      },
+      {
+        id: 'style',
+        shortLabel: 'Văn phong',
+        fullTitle: 'Văn phong & Ngữ dụng',
+        normalizedScore: styleScore,
+        displayValue: isStyleUnmeasured ? 'Chưa đo' : `${styleScore}`,
+        unitLabel: isStyleUnmeasured ? '' : '/100',
+        statusLabel: isStyleUnmeasured ? 'Chưa đo' : styleTheme.statusLabel,
+        statusText: isStyleUnmeasured
+          ? 'Chưa có dữ liệu văn phong'
+          : styleScore >= 80
+            ? 'Đúng vai vế giao tiếp'
+            : 'Cần đồng nhất thể văn',
+        scopeBadge: isStyleUnmeasured ? 'Đo qua Placement Test & Hội thoại AI' : 'Linh hoạt lịch sự / thân mật đúng vai vế',
+        diagnosticDetail: styleInsight.diagnosticDetail,
+        drillMethod: styleInsight.drillMethod,
+        topicCode: 'STUDY_WORK',
+        topicName: 'Công sở',
+        accentColor: isStyleUnmeasured ? '#64748b' : styleTheme.hex,
+        badgeClass: isStyleUnmeasured ? 'bg-slate-100 text-slate-600 border-slate-200' : styleTheme.badgeClass,
+        isUnmeasured: isStyleUnmeasured,
+      },
+      {
         id: 'reflex',
         shortLabel: 'Phản xạ',
         fullTitle: 'Phản xạ khởi lời',
-        normalizedScore: isReflexUnmeasured ? 0 : reflex,
+        normalizedScore: reflex,
         displayValue: isReflexUnmeasured ? 'Chưa đo' : `${reflex}`,
         unitLabel: isReflexUnmeasured ? '' : '/100',
         statusLabel: isReflexUnmeasured ? 'Chưa đo' : reflexTheme.statusLabel,
@@ -362,86 +451,34 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
         isUnmeasured: isReflexUnmeasured,
       },
       {
-        id: 'style',
-        shortLabel: 'Văn phong',
-        fullTitle: 'Thích ứng văn phong',
-        normalizedScore: styleScore,
-        displayValue: `${styleScore}`,
-        unitLabel: '/100',
-        statusLabel: styleTheme.statusLabel,
-        statusText: styleScore >= 80 ? 'Đúng vai vế giao tiếp' : 'Cần đồng nhất thể văn',
-        scopeBadge: 'Linh hoạt lịch sự / thân mật',
-        diagnosticDetail: styleInsight.diagnosticDetail,
-        drillMethod: styleInsight.drillMethod,
-        topicCode: 'STUDY_WORK',
-        topicName: 'Công sở',
-        accentColor: styleTheme.hex,
-        badgeClass: styleTheme.badgeClass,
-      },
-      {
-        id: 'particle',
-        shortLabel: 'Trợ từ',
-        fullTitle: 'Độ chuẩn trợ từ',
-        normalizedScore: particles,
-        displayValue: `${particles}`,
-        unitLabel: '%',
-        statusLabel: particleTheme.statusLabel,
-        statusText: particles >= 85 ? 'Chuẩn xác は, が, を, に, で' : 'Lưu ý trợ từ に, で, を',
-        scopeBadge: 'Cấu trúc trợ từ trong câu',
-        diagnosticDetail: particleInsight.diagnosticDetail,
-        drillMethod: particleInsight.drillMethod,
-        topicCode: 'TRANSPORT',
-        topicName: 'Di chuyển',
-        accentColor: particleTheme.hex,
-        badgeClass: particleTheme.badgeClass,
-      },
-      {
-        id: 'mora',
-        shortLabel: 'Nhịp nói',
-        fullTitle: 'Nhịp điệu phát âm',
-        normalizedScore: moraNorm,
-        displayValue: !isMoraUnmeasured ? `${rawMora.toFixed(1)}` : 'Chưa đo',
-        unitLabel: !isMoraUnmeasured ? ' âm/s' : '',
-        statusLabel: !isMoraUnmeasured ? moraTheme.statusLabel : 'Chưa thu âm',
-        statusText: !isMoraUnmeasured ? getMoraAssessment(rawMora) : 'Chưa có lượt nói qua micro',
-        scopeBadge: !isMoraUnmeasured ? 'Chuẩn giao tiếp: 4.0–6.0 âm/giây' : 'Chỉ đo khi nói qua micro',
-        diagnosticDetail: moraInsight.diagnosticDetail,
-        drillMethod: moraInsight.drillMethod,
+        id: 'pronunciation',
+        shortLabel: 'Phát âm',
+        fullTitle: 'Độ rõ phát âm',
+        normalizedScore: pronunciation,
+        displayValue: isPronunciationUnmeasured ? 'Chưa đo' : `${pronunciation}`,
+        unitLabel: isPronunciationUnmeasured ? '' : '/100',
+        statusLabel: isPronunciationUnmeasured ? 'Chưa thu âm' : pronunciationTheme.statusLabel,
+        statusText: isPronunciationUnmeasured
+          ? 'Chưa có lượt nói micro xác thực'
+          : getPronunciationAssessment(pronunciation, rawMora),
+        scopeBadge: isPronunciationUnmeasured
+          ? 'Chỉ đo khi nói qua micro (Whisper)'
+          : rawMora != null
+            ? `Nhận diện giọng nói Whisper · Tốc độ phụ: ${rawMora.toFixed(1)} âm/giây`
+            : 'Điểm độ rõ giọng nói từ Whisper',
+        diagnosticDetail: pronunciationInsight.diagnosticDetail,
+        drillMethod: pronunciationInsight.drillMethod,
         topicCode: 'DAILY_LIFE',
         topicName: 'Đời sống',
-        accentColor: !isMoraUnmeasured ? moraTheme.hex : '#64748b',
-        badgeClass: !isMoraUnmeasured ? moraTheme.badgeClass : 'bg-slate-100 text-slate-600 border-slate-200',
-        isUnmeasured: isMoraUnmeasured,
-      },
-      {
-        id: 'confidence',
-        shortLabel: 'Tự tin',
-        fullTitle: 'Độ tự tin giao tiếp',
-        normalizedScore: isConfidenceUnmeasured ? 0 : confidence,
-        displayValue: isConfidenceUnmeasured ? 'Chưa đo' : `${confidence}`,
-        unitLabel: isConfidenceUnmeasured ? '' : '/100',
-        statusLabel: isConfidenceUnmeasured ? 'Chưa đo' : confidenceTheme.statusLabel,
-        statusText: isConfidenceUnmeasured
-          ? 'Chưa có phiên hội thoại nhập vai'
-          : confidence >= 75
-            ? 'Đối đáp chủ động, ít do dự'
-            : 'Cần giảm ngập ngừng & trợ giúp',
-        scopeBadge: isConfidenceUnmeasured
-          ? 'Chỉ đo trong phòng luyện hội thoại'
-          : 'Mức chủ động: phản xạ & ít ngập ngừng/trợ giúp',
-        diagnosticDetail: confidenceInsight.diagnosticDetail,
-        drillMethod: confidenceInsight.drillMethod,
-        topicCode: 'SHOPPING',
-        topicName: 'Mua sắm',
-        accentColor: isConfidenceUnmeasured ? '#64748b' : confidenceTheme.hex,
-        badgeClass: isConfidenceUnmeasured ? 'bg-slate-100 text-slate-600 border-slate-200' : confidenceTheme.badgeClass,
-        isUnmeasured: isConfidenceUnmeasured,
+        accentColor: isPronunciationUnmeasured ? '#64748b' : pronunciationTheme.hex,
+        badgeClass: isPronunciationUnmeasured ? 'bg-slate-100 text-slate-600 border-slate-200' : pronunciationTheme.badgeClass,
+        isUnmeasured: isPronunciationUnmeasured,
       },
       {
         id: 'autonomy',
         shortLabel: 'Tự chủ',
         fullTitle: 'Tự chủ đối đáp',
-        normalizedScore: isAutonomyUnmeasured ? 0 : autonomy,
+        normalizedScore: autonomy,
         displayValue: isAutonomyUnmeasured ? 'Chưa đo' : `${autonomy}`,
         unitLabel: isAutonomyUnmeasured ? '' : '%',
         statusLabel: isAutonomyUnmeasured ? 'Chưa đo' : autonomyTheme.statusLabel,
@@ -617,7 +654,7 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
     const secondScn = pickScenario(adaptiveIds[1], secondaryWeak?.topicCode);
     const thirdScn = pickScenario(adaptiveIds[2], strongest?.topicCode);
 
-    const sameMatch = Math.min(96, Math.max(82, Math.round(80 + (profile.communicativeConfidenceScore || 75) * 0.16)));
+    const sameMatch = Math.min(96, Math.max(82, Math.round(80 + (profile.communicativeProficiencyIndex || 75) * 0.16)));
     const belowMatch = Math.min(sameMatch - 3, Math.max(68, Math.round(88 - (primaryWeak?.normalizedScore ?? 70) * 0.12)));
     const aboveMatch = Math.min(sameMatch - 5, Math.max(64, Math.round((strongest?.normalizedScore ?? 75) * 0.88)));
 
@@ -873,7 +910,7 @@ export const LearnerIntelligenceRadarCard: React.FC<LearnerIntelligenceRadarCard
         </div>
         <h4 className="text-base font-bold text-[var(--sumi)] mb-1">Chưa có dữ liệu luyện hội thoại</h4>
         <p className="text-xs text-[var(--sumi-muted)] max-w-md mx-auto mb-4">
-          Hoàn thành ít nhất một phiên hội thoại nhập vai để hệ thống phân tích phản xạ, độ chuẩn trợ từ và văn phong thực tế của bạn.
+          Hoàn thành ít nhất một phiên hội thoại nhập vai để hệ thống phân tích ngữ pháp, từ vựng, văn phong, phản xạ và phát âm thực tế của bạn.
         </p>
         <Link
           to="/scenarios"
