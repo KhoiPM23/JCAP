@@ -50,6 +50,30 @@ export interface WeakVocabulary {
   reason: string;
 }
 
+export type TargetEvaluationStatus = 'UsedWell' | 'UsedEquivalent' | 'NeedsPractice' | 'NotAttempted' | string;
+
+export interface TargetVocabularyEvaluation {
+  id: number;
+  word: string;
+  reading?: string | null;
+  meaning: string;
+  masteryScore: number;
+  status: TargetEvaluationStatus;
+  matchedExpression?: string | null;
+  reason: string;
+}
+
+export interface TargetGrammarEvaluation {
+  id: number;
+  pattern: string;
+  meaning: string;
+  exampleSentence?: string | null;
+  masteryScore: number;
+  status: TargetEvaluationStatus;
+  matchedExpression?: string | null;
+  reason: string;
+}
+
 export interface WeakGrammar {
   id: number;
   pattern: string;
@@ -166,6 +190,8 @@ export interface RoleplayResultDetail extends RoleplayResultSummary {
   topicId?: number;
   weakVocabularies?: WeakVocabulary[];
   weakGrammars?: WeakGrammar[];
+  targetVocabularyEvaluations?: TargetVocabularyEvaluation[];
+  targetGrammarEvaluations?: TargetGrammarEvaluation[];
   recommendedShadowingDialogues?: RecommendedShadowingDialogue[];
 }
 

@@ -57,6 +57,8 @@ namespace JCAP.DTOs.Roleplay
         public List<TargetGrammarDto> TargetGrammars { get; set; } = [];
         public List<WeakVocabularyDto> WeakVocabularies { get; set; } = [];
         public List<WeakGrammarDto> WeakGrammars { get; set; } = [];
+        public List<TargetVocabularyEvaluationDto> TargetVocabularyEvaluations { get; set; } = [];
+        public List<TargetGrammarEvaluationDto> TargetGrammarEvaluations { get; set; } = [];
         public List<RecommendedShadowingDialogueDto> RecommendedShadowingDialogues { get; set; } = [];
         public List<RoleplayMessageDto> Messages { get; set; } = [];
         public RoleplayAttemptComparisonDto? AttemptComparison { get; set; }
@@ -183,6 +185,32 @@ namespace JCAP.DTOs.Roleplay
         public string? ExampleSentence { get; set; }
         public int MasteryScore { get; set; }
         public string Status { get; set; } = string.Empty; // "NeedsPractice" | "NotAttempted"
+        public string Reason { get; set; } = string.Empty;
+    }
+
+    public class TargetVocabularyEvaluationDto
+    {
+        public int Id { get; set; }
+        public string Word { get; set; } = string.Empty;
+        public string? Reading { get; set; }
+        public string Meaning { get; set; } = string.Empty;
+        public int MasteryScore { get; set; }
+        /// <summary>"UsedWell" | "UsedEquivalent" | "NeedsPractice" | "NotAttempted"</summary>
+        public string Status { get; set; } = "NotAttempted";
+        public string? MatchedExpression { get; set; }
+        public string Reason { get; set; } = string.Empty;
+    }
+
+    public class TargetGrammarEvaluationDto
+    {
+        public int Id { get; set; }
+        public string Pattern { get; set; } = string.Empty;
+        public string Meaning { get; set; } = string.Empty;
+        public string? ExampleSentence { get; set; }
+        public int MasteryScore { get; set; }
+        /// <summary>"UsedWell" | "UsedEquivalent" | "NeedsPractice" | "NotAttempted"</summary>
+        public string Status { get; set; } = "NotAttempted";
+        public string? MatchedExpression { get; set; }
         public string Reason { get; set; } = string.Empty;
     }
 

@@ -117,6 +117,20 @@ namespace JCAP.Tests.Services
             Assert.Null(detail.Data.OmikujiClaimedAt);
         }
 
+        private static void SeedSeriousJapaneseTurns(AppDbContext db, int sessionId, int count = 3)
+        {
+            for (var i = 1; i <= count; i++)
+            {
+                db.RoleplayMessages.Add(new RoleplayMessage
+                {
+                    RoleplaySessionId = sessionId,
+                    Sender = "User",
+                    JapaneseText = $"とんこつラーメンを{i}つお願いします。",
+                    CreatedAt = DateTime.UtcNow.AddMinutes(-count + i)
+                });
+            }
+        }
+
         [Fact]
         public async Task ClaimOmikujiAsync_AddsRealCreditsOnce_AndRecordsRewardTransaction()
         {
@@ -124,6 +138,7 @@ namespace JCAP.Tests.Services
             db.Users.Add(User("u1", 20));
             var result = Result(8, "u1", 92, true);
             db.RoleplayResults.Add(result);
+            SeedSeriousJapaneseTurns(db, 8, 3);
             await db.SaveChangesAsync();
             var service = CreateService(db);
 
@@ -150,6 +165,56 @@ namespace JCAP.Tests.Services
             var detail = await service.GetDetailAsync("u1", result.Id);
             Assert.NotNull(detail.Data!.OmikujiClaimedAt);
             Assert.Equal("saved", detail.Data.OmikujiClaimAction);
+        }
+
+        [Fact]
+        public async Task ClaimOmikujiAsync_LimitsCreditRewardToOncePerVietnamDay_WhileStillOpeningFortune()
+        {
+            using var db = CreateDb();
+            db.Users.Add(User("u1", 10));
+            var firstResult = Result(20, "u1", 92, true);
+            var secondResult = Result(21, "u1", 85, true);
+            db.RoleplayResults.AddRange(firstResult, secondResult);
+            SeedSeriousJapaneseTurns(db, 20, 3);
+            SeedSeriousJapaneseTurns(db, 21, 3);
+            await db.SaveChangesAsync();
+            var service = CreateService(db);
+
+            var first = await service.ClaimOmikujiAsync("u1", firstResult.Id, "saved");
+            var second = await service.ClaimOmikujiAsync("u1", secondResult.Id, "saved");
+
+            Assert.True(first.Success);
+            Assert.Equal(15, first.Data!.Credits);
+            Assert.Equal(25, first.Data.CreditBalance);
+
+            Assert.True(second.Success);
+            Assert.Equal(0, second.Data!.Credits);
+            Assert.Equal(25, second.Data.CreditBalance);
+            Assert.Single(await db.CreditTransactions.ToListAsync());
+        }
+
+        [Fact]
+        public async Task ClaimOmikujiAsync_GivesZeroCreditsForLowEffortSession_WhileStillOpeningFortune()
+        {
+            using var db = CreateDb();
+            db.Users.Add(User("u1", 10));
+            var tooFewTurns = Result(30, "u1", 90, true);
+            var lowScoreNotPass = Result(31, "u1", 45, false);
+            db.RoleplayResults.AddRange(tooFewTurns, lowScoreNotPass);
+            SeedSeriousJapaneseTurns(db, 30, 2);
+            SeedSeriousJapaneseTurns(db, 31, 4);
+            await db.SaveChangesAsync();
+            var service = CreateService(db);
+
+            var res1 = await service.ClaimOmikujiAsync("u1", tooFewTurns.Id, "saved");
+            var res2 = await service.ClaimOmikujiAsync("u1", lowScoreNotPass.Id, "tied");
+
+            Assert.True(res1.Success);
+            Assert.Equal(0, res1.Data!.Credits);
+            Assert.True(res2.Success);
+            Assert.Equal(0, res2.Data!.Credits);
+            Assert.Equal(10, (await db.Users.SingleAsync()).CreditBalance);
+            Assert.Empty(await db.CreditTransactions.ToListAsync());
         }
 
         [Fact]
